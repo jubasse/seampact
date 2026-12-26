@@ -880,6 +880,13 @@
         "role": "operation"
       },
       "surface": "internalWrites",
+      "resource": {
+        "type": "tasks",
+        "idProperty": "taskId"
+      },
+      "method": "post",
+      "path": "/internal-writes/v1/channels/{channelId}/tasks",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -911,6 +918,21 @@
         "query": [],
         "header": []
       },
+      "unknownQuery": {
+        "policy": "refuse"
+      },
+      "input": {
+        "media": "application/json",
+        "schema": {
+          "kind": "ref",
+          "schema": "CreateTask"
+        },
+        "origin": {
+          "api": "tasks",
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/channels/member/routes/tasks/ops/create/input"
+        }
+      },
       "responses": [
         {
           "status": 201,
@@ -938,40 +960,18 @@
           }
         }
       ],
-      "method": "post",
-      "safe": false,
-      "path": "/internal-writes/v1/channels/{channelId}/tasks",
-      "input": {
-        "media": "application/json",
-        "schema": {
-          "kind": "ref",
-          "schema": "CreateTask"
-        },
-        "origin": {
-          "api": "tasks",
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/channels/member/routes/tasks/ops/create/input"
-        }
-      },
-      "format": "laravel",
-      "resource": {
-        "type": "tasks",
-        "idProperty": "taskId"
-      },
       "relays": {
         "kind": "httpOperation",
         "api": "tasks",
         "id": "createTask"
       },
-      "unknownQuery": {
-        "policy": "refuse"
-      },
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
-      "examples": {},
       "origin": {
         "layer": "api",
         "pointer": "/surfaces/internalWrites/routes/createTask"

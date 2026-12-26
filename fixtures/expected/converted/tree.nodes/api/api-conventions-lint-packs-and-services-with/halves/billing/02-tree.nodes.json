@@ -208,8 +208,8 @@
         "type": "invoices"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/invoices/list",
+      "safe": true,
       "params": {
         "path": [],
         "query": [
@@ -221,15 +221,15 @@
               "refinements": {}
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/invoices/routes/list/query/apiKey?"
-            },
             "wire": {
               "kind": "text",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/invoices/routes/list/query/apiKey?"
             }
           }
         ],
@@ -263,11 +263,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -286,8 +286,8 @@
       },
       "surface": "ops",
       "method": "get",
-      "safe": true,
       "path": "/v1/ops/health",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -321,11 +321,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

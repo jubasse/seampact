@@ -39,16 +39,11 @@
           }
         }
       ],
-      "fieldRights": [],
       "input": {
         "media": "application/json",
         "schema": {
           "kind": "ref",
           "schema": "ApiEmptyBody"
-        },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/hooks/routes/pong/requires/0"
         },
         "rawBody": true,
         "proofs": [
@@ -73,8 +68,13 @@
               ]
             }
           }
-        ]
-      }
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/hooks/routes/pong/requires/0"
+        }
+      },
+      "fieldRights": []
     },
     "peek": {
       "scopes": [],

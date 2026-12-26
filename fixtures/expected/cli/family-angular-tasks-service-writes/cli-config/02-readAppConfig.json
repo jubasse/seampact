@@ -20,7 +20,7 @@
         {
           "entry": {
             "id": "types",
-            "use": "@seampact/codegen-ts",
+            "use": "ts",
             "apis": [
               "tasksServiceWrites"
             ]
@@ -30,7 +30,7 @@
         {
           "entry": {
             "id": "client",
-            "use": "@seampact/codegen-fetch",
+            "use": "fetch",
             "apis": [
               "tasksServiceWrites"
             ],
@@ -43,7 +43,7 @@
         {
           "entry": {
             "id": "queries",
-            "use": "@seampact/codegen-angular",
+            "use": "angular",
             "apis": [
               "tasksServiceWrites"
             ],

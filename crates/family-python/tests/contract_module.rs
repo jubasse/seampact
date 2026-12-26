@@ -14,8 +14,8 @@ const ORACLE: &str = concat!(
     "/../../fixtures/expected/native/fastapi"
 );
 const GENERATED_HEADER_LINE: usize = 1;
-/// The version the recorded 1.x trees are stamped with.
-const RECORDED_VERSION: &str = "1.1.0";
+/// The token the expected trees write in place of the version of the build.
+const RECORDED_VERSION: &str = "<version>";
 
 fn without_header(text: &str) -> String {
     let body: Vec<&str> = text.lines().skip(GENERATED_HEADER_LINE).collect();

@@ -3,10 +3,10 @@ info:
   title: reference
   version: tasks 1
 servers:
-  - url: https://api.example.test
+  - url: "https://api.example.test"
     description: Production
 paths:
-  /v1/channels/{channelId}/tasks:
+  "/v1/channels/{channelId}/tasks":
     post:
       operationId: Tasks.createTask
       parameters:
@@ -51,7 +51,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Tasks.api.unauthenticated"
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/problem+json:
               schema:

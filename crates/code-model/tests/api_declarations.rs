@@ -5,8 +5,9 @@ use std::fs;
 
 use seampact_code_model::{
     ApiDeclaration, ApiDeclarationsInput, ApiLayout, Argument, Attribute, DeclarationIdioms,
-    DeclarationRole, Expression, HandlerAccessForm, IdentityPart, Item, OperationPart, PHP,
-    PHP_TYPES, SourceFile, build_api_declarations, print_source_file,
+    DeclarationRole, Expression, HandlerAccessForm, IdentityPart, Item, LanguageRules,
+    OperationPart, PHP, PHP_LARAVEL, PHP_TYPES, SourceFile, build_api_declarations,
+    print_source_file,
 };
 use seampact_ir::{ContractIr, EnumId, ErrorCode, IdentityId, OperationId, SchemaId};
 use seampact_plan::server_forms::{KeptFormsRequest, Refusals, plan_kept_forms};
@@ -105,6 +106,11 @@ fn only_refusal(ir: &ContractIr) -> TestResult<Refusal> {
 }
 
 fn printed(declaration: &ApiDeclaration) -> String {
+    printed_with(declaration, &PHP)
+}
+
+// The Laravel generator prints in the style Pint expects.
+fn printed_with(declaration: &ApiDeclaration, rules: &LanguageRules) -> String {
     let file = SourceFile {
         namespace: declaration.namespace.clone(),
         doc: Vec::new(),
@@ -112,14 +118,15 @@ fn printed(declaration: &ApiDeclaration) -> String {
         items: vec![Item::Declaration(declaration.declaration.clone())],
     };
 
-    print_source_file(&file, &PHP)
+    print_source_file(&file, rules)
 }
 
-// The 1.x file without the line the writer adds under `<?php`.
+// The expected file without the header the writer adds under `<?php`, and the blank line before it.
 fn oracle(case: &str, target: &str, relative_path: &str) -> TestResult<String> {
     let text = fs::read_to_string(format!(
         "{ORACLE}/{target}/{case}/app/Generated/Api/{relative_path}"
-    ))?;
+    ))?
+    .replacen("<?php\n\n", "<?php\n", 1);
     let lines: Vec<&str> = text.split_inclusive('\n').collect();
 
     Ok(lines
@@ -160,11 +167,11 @@ fn a_schema_and_an_enum_print_as_the_one_x_files() -> TestResult {
     )?;
 
     assert_eq!(
-        printed(task),
+        printed_with(task, &PHP_LARAVEL),
         oracle("tasks", "laravel", "Schemas/Task.php")?
     );
     assert_eq!(
-        printed(state),
+        printed_with(state, &PHP_LARAVEL),
         oracle("tasks", "laravel", "Schemas/TaskState.php")?
     );
 

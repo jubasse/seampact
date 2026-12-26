@@ -161,8 +161,8 @@
         "idProperty": "projectId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/projects/{projectId}/ping",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -206,11 +206,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

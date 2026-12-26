@@ -161,8 +161,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/tasks",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -196,11 +196,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -226,8 +226,8 @@
         "idProperty": "taskId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/tasks/{taskId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -275,11 +275,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -305,8 +305,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/notes/{noteId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -354,11 +354,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -384,8 +384,8 @@
         "idProperty": "key"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/memos/{memoId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -433,11 +433,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

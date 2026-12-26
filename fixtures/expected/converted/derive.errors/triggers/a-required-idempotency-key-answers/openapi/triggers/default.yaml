@@ -396,7 +396,7 @@ paths:
             type: array
             items:
               type: string
-              pattern: ^(?:title|-title|memo|-memo)$
+              pattern: "^(?:title|-title|memo|-memo)$"
       responses:
         "200":
           description: Success.
@@ -467,7 +467,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/notes/{noteId}:
+  "/v1/notes/{noteId}":
     patch:
       operationId: updateNote
       parameters:
@@ -664,7 +664,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:
@@ -1140,7 +1140,7 @@ components:
       name: Stripe-Signature
       x-seampact-signature:
         verify: template
-        format: t={ts},v1={sig}
+        format: "t={ts},v1={sig}"
         algorithm: hmac-sha256
         payload: "{ts}.{rawBody}"
         encoding: hex

@@ -557,8 +557,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/notes",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -611,11 +611,11 @@
           "pointer": "/surfaces/app/routes/notes/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -641,8 +641,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/notes/{noteId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -690,11 +690,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -720,8 +720,8 @@
         "idProperty": "noteId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/notes/{noteId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -787,11 +787,11 @@
         },
         "field": "revision"
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -817,8 +817,8 @@
         "idProperty": "noteId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/notes/{noteId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -868,11 +868,11 @@
         },
         "field": "revision"
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -897,8 +897,8 @@
         "idProperty": "docId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/docs",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -943,11 +943,11 @@
           "pointer": "/surfaces/app/routes/docs/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -973,8 +973,8 @@
         "idProperty": "docId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/docs/{docId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1022,11 +1022,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1052,8 +1052,8 @@
         "idProperty": "docId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/docs/{docId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1119,11 +1119,11 @@
         },
         "field": "etag"
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1148,8 +1148,8 @@
         "idProperty": "draftId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/drafts",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -1209,11 +1209,11 @@
           "pointer": "/surfaces/app/routes/drafts/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1239,8 +1239,8 @@
         "idProperty": "draftId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/drafts/{draftId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1306,11 +1306,11 @@
         },
         "field": "revision"
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1336,8 +1336,8 @@
         "idProperty": "draftId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/drafts/{draftId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1387,11 +1387,11 @@
         },
         "field": "revision"
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1416,8 +1416,8 @@
         "idProperty": "draftId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/drafts/{draftId}/publish",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1483,11 +1483,11 @@
         },
         "field": "revision"
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1506,8 +1506,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/feed",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -1553,11 +1553,11 @@
           "pointer": "/surfaces/app/routes/feed/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1576,8 +1576,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/board",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -1611,11 +1611,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1634,8 +1634,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/history",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -1688,11 +1688,11 @@
           "pointer": "/surfaces/app/routes/history/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1711,8 +1711,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/plain",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -1757,11 +1757,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1780,8 +1780,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/keys",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -1815,11 +1815,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1839,8 +1839,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/rotate-key",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1874,11 +1874,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1898,8 +1898,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/never-keys",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -1933,11 +1933,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1956,8 +1956,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/legacy",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -1991,8 +1991,6 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "deprecated": {
         "since": "2026-01-15",
         "sunset": "2027-06-30",
@@ -2009,7 +2007,9 @@
       },
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2028,8 +2028,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/retired",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -2063,8 +2063,6 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "deprecated": {
         "since": "2026-01-15",
         "sunset": "2027-06-30",
@@ -2075,7 +2073,9 @@
       },
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2094,8 +2094,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/prices",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -2129,14 +2129,14 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [
         "billing",
         "catalog"
       ],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2155,8 +2155,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/beta",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -2190,8 +2190,6 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [
         "catalog"
       ],
@@ -2205,7 +2203,9 @@
         }
       },
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2224,8 +2224,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/export",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -2252,11 +2252,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2275,8 +2275,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/callback",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -2296,11 +2296,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2319,8 +2319,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/moved",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -2374,11 +2374,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

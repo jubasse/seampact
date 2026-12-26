@@ -1,4 +1,11 @@
 {
+  "api": {
+    "wire": {
+      "int64": "string",
+      "outputEnums": "enum",
+      "urls": "relative"
+    }
+  },
   "operations": {
     "listAccounts": {
       "params": {
@@ -6659,13 +6666,6 @@
           "pointer": "/api/maturity"
         }
       }
-    }
-  },
-  "api": {
-    "wire": {
-      "int64": "string",
-      "outputEnums": "enum",
-      "urls": "relative"
     }
   }
 }

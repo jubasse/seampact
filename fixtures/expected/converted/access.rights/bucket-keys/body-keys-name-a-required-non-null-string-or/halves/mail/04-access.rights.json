@@ -174,20 +174,20 @@
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perRecipient",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/send/requires/0"
-          },
-          "bucket": "perRecipient"
+          }
         },
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perCount",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/send/requires/1"
-          },
-          "bucket": "perCount"
+          }
         }
       ],
       "fieldRights": []

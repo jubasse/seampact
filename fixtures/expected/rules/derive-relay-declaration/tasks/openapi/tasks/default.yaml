@@ -34,7 +34,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: node.errors
-              origin: api#/surfaces/app/routes/getTask
+              origin: "api#/surfaces/app/routes/getTask"
         "500":
           description: api.internal
           content:
@@ -57,7 +57,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:

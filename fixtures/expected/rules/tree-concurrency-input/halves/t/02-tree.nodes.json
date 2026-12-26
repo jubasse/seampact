@@ -172,8 +172,8 @@
         "idProperty": "noteId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/notes/{noteId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -199,15 +199,15 @@
               "refinements": {}
             },
             "required": true,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/notes/ops/update/query/ver"
-            },
             "wire": {
               "kind": "number",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/notes/ops/update/query/ver"
             }
           }
         ],
@@ -259,11 +259,11 @@
         },
         "field": "text"
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

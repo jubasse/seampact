@@ -9,7 +9,7 @@
     "problems": [
       {
         "code": "config.yaml.syntax",
-        "message": "Flow map in block collection must be sufficiently indented and end with a }.",
+        "message": "invalid indentation in flow construct.",
         "fix": "Correct the YAML at that position.",
         "where": "broken.config.txt:2:1"
       }

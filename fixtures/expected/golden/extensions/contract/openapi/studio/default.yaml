@@ -11,7 +11,7 @@ x-acme-audience:
   - staff
 x-acme-owner-team: studio
 paths:
-  /v1/studios/{studioId}/events:
+  "/v1/studios/{studioId}/events":
     post:
       operationId: eventsStudio
       parameters:
@@ -107,13 +107,13 @@ paths:
           x-seampact-errors:
             - code: studio.encoder_offline
               derivedFrom: node.errors
-              origin: api#/surfaces/app/routes/studios/member/routes/events
+              origin: "api#/surfaces/app/routes/studios/member/routes/events"
       security:
         - sessionCookie: []
       x-seampact-access:
         identity: user
       x-seampact-csrf:
-        exempt: Stream events come from the studio's own encoder.
+        exempt: "Stream events come from the studio's own encoder."
       x-seampact-scopes:
         - scope: studio
           from: path.studioId
@@ -131,7 +131,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/studios/{studioId}/profile:
+  "/v1/studios/{studioId}/profile":
     patch:
       operationId: profileStudio
       parameters:
@@ -163,8 +163,8 @@ paths:
                       x-seampact-derived-from:
                         derivation: rule.proof
                         from:
-                          - api#/surfaces/app/routes/studios/member/routes/profile/requires/1
-                          - api#/rules/recentAuth/proof
+                          - "api#/surfaces/app/routes/studios/member/routes/profile/requires/1"
+                          - "api#/rules/recentAuth/proof"
                   required:
                     - reauthToken
       responses:
@@ -198,7 +198,7 @@ paths:
             - code: api.schema_invalid
               derivedFrom: input.invalid
         "401":
-          description: api.reauthentication_required, api.unauthenticated
+          description: "api.reauthentication_required, api.unauthenticated"
           content:
             application/problem+json:
               schema:
@@ -213,7 +213,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/problem+json:
               schema:
@@ -353,7 +353,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:
@@ -394,7 +394,7 @@ components:
         price:
           type: string
           format: decimal
-          pattern: ^-?(0|[1-9][0-9]*)(\.[0-9]+)?$
+          pattern: "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
           x-seampact-minimum: "0"
           x-seampact-maximum: "1000"
           x-seampact-multipleOf: "0.01"
@@ -402,7 +402,7 @@ components:
         viewers:
           type: string
           format: int64
-          pattern: ^-?(0|[1-9][0-9]*)$
+          pattern: "^-?(0|[1-9][0-9]*)$"
           x-seampact-exclusiveMinimum: "-1"
           x-seampact-exclusiveMaximum: "1000000000000"
         state:

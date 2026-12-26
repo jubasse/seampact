@@ -221,16 +221,16 @@
         {
           "kind": "right",
           "right": "docs.edit",
-          "origin": {
-            "layer": "api",
-            "pointer": "/surfaces/app/routes/writer/requires/0"
-          },
           "subject": {
             "source": {
               "in": "principal",
               "name": "profile.docId"
             },
             "defaulted": false
+          },
+          "origin": {
+            "layer": "api",
+            "pointer": "/surfaces/app/routes/writer/requires/0"
           }
         }
       ],

@@ -6,7 +6,7 @@ x-seampact-api:
   kind: product
 x-seampact-format: bare
 paths:
-  /v1/projects/{projectId}/touch:
+  "/v1/projects/{projectId}/touch":
     post:
       operationId: touchProject
       parameters:
@@ -82,7 +82,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:

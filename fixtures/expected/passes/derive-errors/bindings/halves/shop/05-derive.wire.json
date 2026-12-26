@@ -1,4 +1,11 @@
 {
+  "api": {
+    "wire": {
+      "int64": "string",
+      "outputEnums": "enum",
+      "urls": "relative"
+    }
+  },
   "operations": {
     "listMembers": {
       "maturity": {
@@ -29,13 +36,6 @@
           "pointer": "/api"
         }
       }
-    }
-  },
-  "api": {
-    "wire": {
-      "int64": "string",
-      "outputEnums": "enum",
-      "urls": "relative"
     }
   }
 }

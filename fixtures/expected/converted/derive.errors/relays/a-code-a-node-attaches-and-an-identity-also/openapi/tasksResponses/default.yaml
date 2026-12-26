@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: tasksResponses
   version: "1"
-  summary: Notes whose routes answer several successes, cache directives, a sensitive field, a deprecation and If-Match, and memos deleted with a body-sourced version.
+  summary: "Notes whose routes answer several successes, cache directives, a sensitive field, a deprecation and If-Match, and memos deleted with a body-sourced version."
 x-seampact-api:
   kind: product
 x-seampact-format: bare
@@ -18,9 +18,9 @@ paths:
               schema:
                 type: string
                 enum:
-                  - public, max-age=60, s-maxage=120, stale-while-revalidate=30, stale-if-error=3600, immutable, no-cache, must-revalidate
+                  - "public, max-age=60, s-maxage=120, stale-while-revalidate=30, stale-if-error=3600, immutable, no-cache, must-revalidate"
               x-seampact-cache-control:
-                anonymous: public, max-age=60, s-maxage=120, stale-while-revalidate=30, stale-if-error=3600, immutable, no-cache, must-revalidate
+                anonymous: "public, max-age=60, s-maxage=120, stale-while-revalidate=30, stale-if-error=3600, immutable, no-cache, must-revalidate"
           content:
             application/json:
               schema:
@@ -49,7 +49,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /responses/v1/memos/{memoId}:
+  "/responses/v1/memos/{memoId}":
     get:
       operationId: getMemo
       parameters:
@@ -102,7 +102,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:
@@ -186,7 +186,7 @@ paths:
             - code: api.not_found
               derivedFrom: member.notFound
         "409":
-          description: api.idempotency_in_progress, state.conflict
+          description: "api.idempotency_in_progress, state.conflict"
           content:
             application/problem+json:
               schema:
@@ -218,7 +218,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:
@@ -246,7 +246,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /responses/v1/notes/{noteId}:
+  "/responses/v1/notes/{noteId}":
     get:
       operationId: getNote
       parameters:
@@ -268,9 +268,9 @@ paths:
               schema:
                 type: string
                 enum:
-                  - private, max-age=60, stale-while-revalidate=30, stale-if-error=3600, immutable, no-cache, must-revalidate
+                  - "private, max-age=60, stale-while-revalidate=30, stale-if-error=3600, immutable, no-cache, must-revalidate"
               x-seampact-cache-control:
-                identified: private, max-age=60, stale-while-revalidate=30, stale-if-error=3600, immutable, no-cache, must-revalidate
+                identified: "private, max-age=60, stale-while-revalidate=30, stale-if-error=3600, immutable, no-cache, must-revalidate"
           content:
             application/json:
               schema:
@@ -311,7 +311,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:
@@ -459,7 +459,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "428":
           description: api.precondition_required
           content:
@@ -496,7 +496,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /responses/v1/notes/{noteId}/key:
+  "/responses/v1/notes/{noteId}/key":
     get:
       operationId: keyNote
       parameters:
@@ -557,7 +557,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:
@@ -575,7 +575,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /responses/v1/notes/{noteId}/legacy:
+  "/responses/v1/notes/{noteId}/legacy":
     get:
       operationId: legacyNote
       deprecated: true
@@ -605,7 +605,7 @@ paths:
                 type: string
               x-seampact-semantic: sunset
             Link:
-              description: The successor operation, with rel "successor-version".
+              description: "The successor operation, with rel \"successor-version\"."
               required: true
               schema:
                 type: string
@@ -650,7 +650,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:
@@ -675,7 +675,7 @@ paths:
           api: tasksResponses
           operationId: getNote
         successorRel: successor-version
-  /responses/v1/notes/{noteId}/save:
+  "/responses/v1/notes/{noteId}/save":
     post:
       operationId: saveNote
       parameters:
@@ -806,7 +806,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:

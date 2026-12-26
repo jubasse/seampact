@@ -170,8 +170,8 @@
         "idProperty": "itemId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/items/{itemId}/reprice",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -231,11 +231,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

@@ -31,7 +31,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: shop.banned, shop.suspended
+          description: "shop.banned, shop.suspended"
           content:
             application/problem+json:
               schema:
@@ -43,10 +43,10 @@ paths:
           x-seampact-errors:
             - code: shop.banned
               derivedFrom: identity.authenticate
-              origin: api#/identities/viewer/errors/1
+              origin: "api#/identities/viewer/errors/1"
             - code: shop.suspended
               derivedFrom: identity.authenticate
-              origin: api#/identities/viewer/errors/0
+              origin: "api#/identities/viewer/errors/0"
         "500":
           description: api.internal
           content:
@@ -118,7 +118,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: shop.banned, shop.suspended
+          description: "shop.banned, shop.suspended"
           content:
             application/problem+json:
               schema:
@@ -130,10 +130,10 @@ paths:
           x-seampact-errors:
             - code: shop.banned
               derivedFrom: identity.authenticate
-              origin: api#/identities/viewer/errors/1
+              origin: "api#/identities/viewer/errors/1"
             - code: shop.suspended
               derivedFrom: identity.authenticate
-              origin: api#/identities/viewer/errors/0
+              origin: "api#/identities/viewer/errors/0"
         "500":
           description: api.internal
           content:
@@ -157,7 +157,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:

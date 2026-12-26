@@ -162,8 +162,8 @@
         "idProperty": "noteId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/notes/{noteId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -222,11 +222,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -252,8 +252,8 @@
         "idProperty": "noteId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/notes/{noteId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -296,11 +296,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -325,8 +325,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/notes/{noteId}/peek",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -369,11 +369,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -398,8 +398,8 @@
         "idProperty": "noteId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/notes/{noteId}/tag",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -457,11 +457,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

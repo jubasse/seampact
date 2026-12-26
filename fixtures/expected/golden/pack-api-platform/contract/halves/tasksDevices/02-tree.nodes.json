@@ -748,8 +748,8 @@
       },
       "surface": "devices",
       "method": "get",
-      "safe": true,
       "path": "/devices/v1/status",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -783,11 +783,11 @@
           }
         }
       ],
-      "format": "jsonld",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "jsonld",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

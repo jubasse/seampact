@@ -112,8 +112,8 @@
       "text": "# yaml-language-server: $schema=.seampact/schemas/api.schema.json\n# The contract of your api. Add its schemas and routes, then run `seampact compile`.\napi:\n  name: api\n  version: 1\n  kind: product\n  maturity: provisional\n  summary: The api this app serves.\n"
     },
     "seampact.config.yaml": {
-      "sha256": "839de4c6d1db0703d89dd08a3bf839094b98d5f40164da66aeffa4e08b5366e9",
-      "text": "# Where the contract is and what seampact generates from it.\noutDir: src/__generated__\nsources:\n  api:\n    path: ./contract\ntargets:\n  # The TypeScript types of the api (npm package @seampact/codegen-ts). Add a server or a client target beside it.\n  - id: types\n    use: \"@seampact/codegen-ts\"\n    apis: [api]\n"
+      "sha256": "3d8c18b3972f37aa42fe7ce74e94821291fb5c1346c045ef4c3dd7e3e6d9d633",
+      "text": "# Where the contract is and what seampact generates from it.\noutDir: src/__generated__\nsources:\n  api:\n    path: ./contract\ntargets:\n  # The TypeScript types of the api. Add a server or a client target beside it.\n  - id: types\n    use: ts\n    apis: [api]\n"
     }
   },
   "removed": []

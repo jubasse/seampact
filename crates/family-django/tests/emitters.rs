@@ -29,6 +29,8 @@ const NINJA_BOUNDARY: BoundaryBase = BoundaryBase {
     name: "NinjaContractBoundary",
 };
 const ACCESS_ANNOTATION: &str = "_abc.Mapping[str, _abc.Mapping[str, _abc.Sequence[str]]]";
+/// What the expected trees write in place of the version of the build.
+const VERSION_TOKEN: &str = "<version>";
 
 // The 1.x file without the header comment the writer adds.
 fn oracle_file(target: &str, case: &str, file: &str) -> TestResult<String> {
@@ -86,7 +88,7 @@ fn the_boundary_of_a_drf_api_is_the_one_x_boundary() -> TestResult {
     let file = boundary_module(&BoundaryInput {
         api: "tasksOptionalAuth",
         api_class: "TasksOptionalAuth",
-        generated_by: "1.1.0",
+        generated_by: VERSION_TOKEN,
         handler_resources: &resources,
         run_time_options: &run_time_options,
         matrix: Some(row),
@@ -117,7 +119,7 @@ fn the_boundary_of_a_ninja_api_is_the_one_x_boundary() -> TestResult {
     let file = boundary_module(&BoundaryInput {
         api: "tasksDevices",
         api_class: "TasksDevices",
-        generated_by: "1.1.0",
+        generated_by: VERSION_TOKEN,
         handler_resources: &IndexMap::new(),
         run_time_options: &run_time_options,
         matrix: Some(row),

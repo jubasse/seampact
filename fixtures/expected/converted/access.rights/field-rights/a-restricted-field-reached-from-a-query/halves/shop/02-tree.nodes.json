@@ -155,8 +155,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/search",
+      "safe": true,
       "params": {
         "path": [],
         "query": [
@@ -167,15 +167,15 @@
               "schema": "Filter"
             },
             "required": true,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/search/query/filter"
-            },
             "wire": {
               "kind": "object",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/search/query/filter"
             }
           }
         ],
@@ -204,11 +204,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

@@ -583,8 +583,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/paging/v1/notes",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -629,11 +629,11 @@
           "pointer": "/surfaces/notes/routes/notes/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -658,8 +658,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/paging/v1/capped",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -704,11 +704,11 @@
           "pointer": "/surfaces/notes/routes/capped/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -733,8 +733,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/paging/v1/changes",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -780,11 +780,11 @@
           "pointer": "/surfaces/notes/routes/changes/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -809,8 +809,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/paging/v1/events",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -856,11 +856,11 @@
           "pointer": "/surfaces/notes/routes/events/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

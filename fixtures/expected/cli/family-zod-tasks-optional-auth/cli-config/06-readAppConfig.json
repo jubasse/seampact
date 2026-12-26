@@ -20,7 +20,7 @@
         {
           "entry": {
             "id": "validators",
-            "use": "@seampact/codegen-zod",
+            "use": "zod",
             "apis": [
               "tasksOptionalAuth"
             ]

@@ -289,8 +289,8 @@
         "idProperty": "accountId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -335,11 +335,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -365,8 +365,8 @@
         "idProperty": "accountId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -415,11 +415,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -444,8 +444,8 @@
         "idProperty": "invoiceId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/invoices",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -505,11 +505,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -534,8 +534,8 @@
         "idProperty": "invoiceId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/invoices",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -595,7 +595,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -606,9 +609,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -634,8 +634,8 @@
         "idProperty": "invoiceId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/invoices/{invoiceId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -698,7 +698,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "invoice.missing",
@@ -719,9 +722,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -747,8 +747,8 @@
         "idProperty": "invoiceId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/invoices/{invoiceId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -822,11 +822,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -852,8 +852,8 @@
         "idProperty": "invoiceId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/invoices/{invoiceId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -911,11 +911,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -940,8 +940,8 @@
         "idProperty": "invoiceId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/invoices/{invoiceId}/send",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1015,11 +1015,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1044,8 +1044,8 @@
         "idProperty": "paymentId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/payments",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1105,11 +1105,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1134,8 +1134,8 @@
         "idProperty": "paymentId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/payments",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1195,7 +1195,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -1206,9 +1209,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1234,8 +1234,8 @@
         "idProperty": "paymentId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/payments/{paymentId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1298,7 +1298,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "invoice.locked",
@@ -1319,9 +1322,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1347,8 +1347,8 @@
         "idProperty": "paymentId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/payments/{paymentId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1422,11 +1422,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1452,8 +1452,8 @@
         "idProperty": "paymentId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/payments/{paymentId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1511,11 +1511,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1540,8 +1540,8 @@
         "idProperty": "paymentId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/payments/{paymentId}/capture",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1615,11 +1615,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1644,8 +1644,8 @@
         "idProperty": "refundId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/refunds",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1705,11 +1705,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1734,8 +1734,8 @@
         "idProperty": "refundId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/refunds",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1795,7 +1795,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -1806,9 +1809,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1834,8 +1834,8 @@
         "idProperty": "refundId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/refunds/{refundId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1898,7 +1898,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "invoice.expired",
@@ -1924,9 +1927,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1952,8 +1952,8 @@
         "idProperty": "refundId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/refunds/{refundId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2027,11 +2027,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2057,8 +2057,8 @@
         "idProperty": "refundId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/refunds/{refundId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2116,11 +2116,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2145,8 +2145,8 @@
         "idProperty": "refundId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/refunds/{refundId}/approve",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2220,11 +2220,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2250,8 +2250,8 @@
         "idProperty": "taxRateId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/tax-rates",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -2311,11 +2311,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2341,8 +2341,8 @@
         "idProperty": "taxRateId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/tax-rates",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2402,7 +2402,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -2413,9 +2416,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2442,8 +2442,8 @@
         "idProperty": "taxRateId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/tax-rates/{taxRateId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -2506,7 +2506,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "invoice.duplicated",
@@ -2527,9 +2530,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2556,8 +2556,8 @@
         "idProperty": "taxRateId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/tax-rates/{taxRateId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2631,11 +2631,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2662,8 +2662,8 @@
         "idProperty": "taxRateId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/tax-rates/{taxRateId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2721,11 +2721,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2751,8 +2751,8 @@
         "idProperty": "taxRateId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/tax-rates/{taxRateId}/publish",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2826,11 +2826,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2855,8 +2855,8 @@
         "idProperty": "customerId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/customers",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -2916,11 +2916,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2945,8 +2945,8 @@
         "idProperty": "customerId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/customers",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3006,7 +3006,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -3017,9 +3020,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3045,8 +3045,8 @@
         "idProperty": "customerId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/customers/{customerId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -3109,7 +3109,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "invoice.limited",
@@ -3130,9 +3133,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3158,8 +3158,8 @@
         "idProperty": "customerId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/customers/{customerId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3233,11 +3233,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3263,8 +3263,8 @@
         "idProperty": "customerId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/customers/{customerId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3322,11 +3322,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3351,8 +3351,8 @@
         "idProperty": "customerId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/customers/{customerId}/cancel",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3426,11 +3426,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3455,8 +3455,8 @@
         "idProperty": "subscriptionId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/subscriptions",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -3516,11 +3516,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3545,8 +3545,8 @@
         "idProperty": "subscriptionId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/subscriptions",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3606,7 +3606,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -3617,9 +3620,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3645,8 +3645,8 @@
         "idProperty": "subscriptionId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/subscriptions/{subscriptionId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -3709,7 +3709,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "invoice.mismatched",
@@ -3730,9 +3733,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3758,8 +3758,8 @@
         "idProperty": "subscriptionId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/subscriptions/{subscriptionId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3833,11 +3833,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3863,8 +3863,8 @@
         "idProperty": "subscriptionId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/subscriptions/{subscriptionId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3922,11 +3922,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3951,8 +3951,8 @@
         "idProperty": "subscriptionId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/subscriptions/{subscriptionId}/apply",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4026,11 +4026,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4055,8 +4055,8 @@
         "idProperty": "planId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/plans",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -4116,11 +4116,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4145,8 +4145,8 @@
         "idProperty": "planId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/plans",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4206,7 +4206,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -4217,9 +4220,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4245,8 +4245,8 @@
         "idProperty": "planId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/plans/{planId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -4309,7 +4309,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "invoice.unavailable",
@@ -4335,9 +4338,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4363,8 +4363,8 @@
         "idProperty": "planId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/plans/{planId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4438,11 +4438,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4468,8 +4468,8 @@
         "idProperty": "planId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/plans/{planId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4527,11 +4527,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4556,8 +4556,8 @@
         "idProperty": "planId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/plans/{planId}/close",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4631,11 +4631,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4660,8 +4660,8 @@
         "idProperty": "couponId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/coupons",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -4721,11 +4721,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4750,8 +4750,8 @@
         "idProperty": "couponId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/coupons",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4811,7 +4811,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -4822,9 +4825,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4850,8 +4850,8 @@
         "idProperty": "couponId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/coupons/{couponId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -4914,7 +4914,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "invoice.suspended",
@@ -4935,9 +4938,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4963,8 +4963,8 @@
         "idProperty": "couponId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/coupons/{couponId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5038,11 +5038,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5068,8 +5068,8 @@
         "idProperty": "couponId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/coupons/{couponId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5127,11 +5127,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5157,8 +5157,8 @@
         "idProperty": "creditNoteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/credit-notes",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -5218,11 +5218,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5248,8 +5248,8 @@
         "idProperty": "creditNoteId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/credit-notes",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5309,7 +5309,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -5320,9 +5323,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5349,8 +5349,8 @@
         "idProperty": "creditNoteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/credit-notes/{creditNoteId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -5413,7 +5413,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "invoice.rejected",
@@ -5439,9 +5442,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5468,8 +5468,8 @@
         "idProperty": "creditNoteId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/credit-notes/{creditNoteId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5543,11 +5543,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5574,8 +5574,8 @@
         "idProperty": "creditNoteId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/credit-notes/{creditNoteId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5633,11 +5633,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5662,8 +5662,8 @@
         "idProperty": "payoutId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/payouts",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -5723,11 +5723,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5752,8 +5752,8 @@
         "idProperty": "payoutId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/payouts",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5813,7 +5813,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -5824,9 +5827,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5852,8 +5852,8 @@
         "idProperty": "payoutId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/payouts/{payoutId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -5916,7 +5916,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "invoice.outdated",
@@ -5937,9 +5940,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5965,8 +5965,8 @@
         "idProperty": "payoutId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/payouts/{payoutId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6040,11 +6040,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6070,8 +6070,8 @@
         "idProperty": "payoutId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/payouts/{payoutId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6129,11 +6129,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6158,8 +6158,8 @@
         "idProperty": "disputeId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/disputes",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -6219,11 +6219,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6248,8 +6248,8 @@
         "idProperty": "disputeId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/disputes",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6309,7 +6309,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -6320,9 +6323,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6348,8 +6348,8 @@
         "idProperty": "disputeId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/disputes/{disputeId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -6412,7 +6412,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "payment.missing",
@@ -6433,9 +6436,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6461,8 +6461,8 @@
         "idProperty": "disputeId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/disputes/{disputeId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6536,11 +6536,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6566,8 +6566,8 @@
         "idProperty": "disputeId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/disputes/{disputeId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6625,11 +6625,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6655,8 +6655,8 @@
         "idProperty": "priceListId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/price-lists",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -6716,11 +6716,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6746,8 +6746,8 @@
         "idProperty": "priceListId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/price-lists",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6807,7 +6807,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -6818,9 +6821,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6847,8 +6847,8 @@
         "idProperty": "priceListId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/price-lists/{priceListId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -6911,7 +6911,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "payment.locked",
@@ -6937,9 +6940,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6966,8 +6966,8 @@
         "idProperty": "priceListId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/price-lists/{priceListId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7041,11 +7041,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7072,8 +7072,8 @@
         "idProperty": "priceListId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/price-lists/{priceListId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7131,11 +7131,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7161,8 +7161,8 @@
         "idProperty": "ledgerEntryId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/ledger-entries",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -7222,11 +7222,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7252,8 +7252,8 @@
         "idProperty": "ledgerEntryId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/ledger-entries",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7313,7 +7313,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -7324,9 +7327,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7353,8 +7353,8 @@
         "idProperty": "ledgerEntryId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/ledger-entries/{ledgerEntryId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -7417,7 +7417,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "payment.expired",
@@ -7443,9 +7446,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7472,8 +7472,8 @@
         "idProperty": "ledgerEntryId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/ledger-entries/{ledgerEntryId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7547,11 +7547,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7578,8 +7578,8 @@
         "idProperty": "ledgerEntryId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/ledger-entries/{ledgerEntryId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7637,11 +7637,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7666,8 +7666,8 @@
         "idProperty": "statementId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/statements",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -7727,11 +7727,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7756,8 +7756,8 @@
         "idProperty": "statementId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/statements",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7817,7 +7817,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -7828,9 +7831,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7856,8 +7856,8 @@
         "idProperty": "statementId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/statements/{statementId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -7920,7 +7920,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "payment.duplicated",
@@ -7935,9 +7938,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7963,8 +7963,8 @@
         "idProperty": "statementId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/statements/{statementId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8038,11 +8038,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8068,8 +8068,8 @@
         "idProperty": "statementId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/statements/{statementId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8127,11 +8127,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8156,8 +8156,8 @@
         "idProperty": "receiptId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/receipts",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -8217,11 +8217,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8246,8 +8246,8 @@
         "idProperty": "receiptId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/receipts",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8307,7 +8307,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -8318,9 +8321,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8346,8 +8346,8 @@
         "idProperty": "receiptId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/receipts/{receiptId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -8410,7 +8410,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "payment.limited",
@@ -8425,9 +8428,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8453,8 +8453,8 @@
         "idProperty": "receiptId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/receipts/{receiptId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8528,11 +8528,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8558,8 +8558,8 @@
         "idProperty": "receiptId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/receipts/{receiptId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8617,11 +8617,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8646,8 +8646,8 @@
         "idProperty": "reminderId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/reminders",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -8707,11 +8707,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8736,8 +8736,8 @@
         "idProperty": "reminderId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/reminders",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8797,7 +8797,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -8808,9 +8811,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8836,8 +8836,8 @@
         "idProperty": "reminderId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/reminders/{reminderId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -8900,11 +8900,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8930,8 +8930,8 @@
         "idProperty": "reminderId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/reminders/{reminderId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -9005,11 +9005,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -9035,8 +9035,8 @@
         "idProperty": "reminderId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/reminders/{reminderId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -9094,11 +9094,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -9118,8 +9118,8 @@
       },
       "surface": "hooks",
       "method": "post",
-      "safe": false,
       "path": "/v1/hooks/stripe-events",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -9159,11 +9159,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

@@ -89,7 +89,7 @@ paths:
         - {}
       x-seampact-access:
         identity: user
-        optionalAuth: A bad token must be told, not read as a visitor.
+        optionalAuth: "A bad token must be told, not read as a visitor."
         onRefused: reject
       x-seampact-maturity:
         level: provisional

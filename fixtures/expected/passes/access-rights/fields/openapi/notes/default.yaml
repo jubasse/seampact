@@ -6,7 +6,7 @@ x-seampact-api:
   kind: product
 x-seampact-format: bare
 paths:
-  /v1/workspaces/{workspaceId}/notes:
+  "/v1/workspaces/{workspaceId}/notes":
     get:
       operationId: listNotes
       parameters:
@@ -42,7 +42,7 @@ paths:
             type: array
             items:
               type: string
-              pattern: ^(?:title|-title|rating|-rating|memo|-memo)$
+              pattern: "^(?:title|-title|rating|-rating|memo|-memo)$"
       responses:
         "200":
           description: Success.
@@ -249,7 +249,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/workspaces/{workspaceId}/notes/by-label:
+  "/v1/workspaces/{workspaceId}/notes/by-label":
     get:
       operationId: byLabelNotes
       parameters:
@@ -318,7 +318,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/workspaces/{workspaceId}/notes/feed:
+  "/v1/workspaces/{workspaceId}/notes/feed":
     get:
       operationId: feedNotes
       parameters:
@@ -392,7 +392,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/workspaces/{workspaceId}/notes/{noteId}:
+  "/v1/workspaces/{workspaceId}/notes/{noteId}":
     patch:
       operationId: updateNote
       parameters:
@@ -556,7 +556,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:

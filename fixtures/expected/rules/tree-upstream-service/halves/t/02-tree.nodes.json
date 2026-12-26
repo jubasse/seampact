@@ -241,8 +241,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/up",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -276,13 +276,13 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [
         "ledger"
       ],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

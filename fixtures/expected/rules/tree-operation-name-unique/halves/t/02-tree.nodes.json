@@ -166,8 +166,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/one",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -201,11 +201,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -225,8 +225,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/two",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -260,11 +260,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

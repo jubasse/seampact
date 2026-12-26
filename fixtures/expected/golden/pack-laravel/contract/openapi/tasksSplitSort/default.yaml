@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: tasksSplitSort
   version: "1"
-  summary: Notes listed by GitHub-style pages, sorted by one key and its direction.
+  summary: "Notes listed by GitHub-style pages, sorted by one key and its direction."
 x-seampact-api:
   kind: product
 x-seampact-format: laravel
@@ -35,7 +35,7 @@ paths:
           explode: true
           schema:
             type: string
-            pattern: ^(?:created)$
+            pattern: "^(?:created)$"
         - name: direction
           in: query
           required: false
@@ -43,7 +43,7 @@ paths:
           explode: true
           schema:
             type: string
-            pattern: ^(?:asc|desc)$
+            pattern: "^(?:asc|desc)$"
       responses:
         "200":
           description: Success.

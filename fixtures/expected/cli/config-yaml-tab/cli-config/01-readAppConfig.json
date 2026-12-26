@@ -9,9 +9,9 @@
     "problems": [
       {
         "code": "config.yaml.syntax",
-        "message": "Tabs are not allowed as indentation.",
+        "message": "tabs disallowed within this context (block indentation).",
         "fix": "Correct the YAML at that position.",
-        "where": "broken.config.txt:2:1"
+        "where": "broken.config.txt:2:2"
       }
     ]
   }

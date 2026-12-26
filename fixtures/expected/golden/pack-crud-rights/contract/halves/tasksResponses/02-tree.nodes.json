@@ -342,8 +342,8 @@
       },
       "surface": "responses",
       "method": "get",
-      "safe": true,
       "path": "/responses/v1/digest",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -377,11 +377,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -407,8 +407,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/responses/v1/notes/{noteId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -457,11 +457,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -487,8 +487,8 @@
         "idProperty": "noteId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/responses/v1/notes/{noteId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -555,11 +555,11 @@
         },
         "field": "revision"
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -584,8 +584,8 @@
         "idProperty": "noteId"
       },
       "method": "post",
-      "safe": false,
       "path": "/responses/v1/notes/{noteId}/save",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -668,11 +668,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -697,8 +697,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/responses/v1/notes/{noteId}/key",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -747,11 +747,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -776,8 +776,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/responses/v1/notes/{noteId}/legacy",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -826,8 +826,6 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "deprecated": {
         "since": "2026-12-31",
         "sunset": "2027-06-30",
@@ -844,7 +842,9 @@
       },
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -870,8 +870,8 @@
         "idProperty": "memoId"
       },
       "method": "get",
-      "safe": true,
       "path": "/responses/v1/memos/{memoId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -920,11 +920,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -950,8 +950,8 @@
         "idProperty": "memoId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/responses/v1/memos/{memoId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1002,11 +1002,11 @@
         },
         "field": "version"
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

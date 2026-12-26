@@ -268,23 +268,6 @@
       "callerKinds": [
         "identified"
       ],
-      "csrf": {
-        "kind": "derived",
-        "header": "X-Csrf-Token",
-        "derivedFrom": {
-          "derivation": "csrf.cookieWrite",
-          "from": [
-            {
-              "layer": "api",
-              "pointer": "/identities/viewer_or_device"
-            },
-            {
-              "layer": "api",
-              "pointer": "/schemes/sessionCookie"
-            }
-          ]
-        }
-      },
       "principalRequires": [
         {
           "field": "workspaceId",
@@ -309,7 +292,24 @@
             "pointer": "/surfaces/app/routes/notes/bindings/body.workspaceId"
           }
         }
-      ]
+      ],
+      "csrf": {
+        "kind": "derived",
+        "header": "X-Csrf-Token",
+        "derivedFrom": {
+          "derivation": "csrf.cookieWrite",
+          "from": [
+            {
+              "layer": "api",
+              "pointer": "/identities/viewer_or_device"
+            },
+            {
+              "layer": "api",
+              "pointer": "/schemes/sessionCookie"
+            }
+          ]
+        }
+      }
     },
     "logout": {
       "access": {
@@ -327,6 +327,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "exempt",
         "reason": "Logging out with a forged request only signs the caller out.",
@@ -334,9 +336,7 @@
           "layer": "api",
           "pointer": "/surfaces/app/routes/logout/csrf"
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "tiles": {
       "access": {

@@ -159,8 +159,8 @@
         "type": "ping"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/ping/first",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -189,11 +189,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -216,8 +216,8 @@
         "type": "ping"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/ping/second",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -246,11 +246,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

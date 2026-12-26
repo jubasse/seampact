@@ -22,7 +22,7 @@
           {
             "entry": {
               "id": "types",
-              "use": "@seampact/codegen-ts",
+              "use": "ts",
               "apis": [
                 "tasksPaging"
               ]
@@ -32,7 +32,7 @@
           {
             "entry": {
               "id": "validators",
-              "use": "@seampact/codegen-zod",
+              "use": "zod",
               "apis": [
                 "tasksPaging"
               ]
@@ -42,7 +42,7 @@
           {
             "entry": {
               "id": "server",
-              "use": "@seampact/codegen-fastify",
+              "use": "fastify",
               "apis": [
                 "tasksPaging"
               ],

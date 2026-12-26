@@ -880,8 +880,8 @@
       },
       "surface": "devices",
       "method": "get",
-      "safe": true,
       "path": "/devices/v1/status",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -915,11 +915,11 @@
           }
         }
       ],
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

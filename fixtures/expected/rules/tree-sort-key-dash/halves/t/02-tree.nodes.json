@@ -247,8 +247,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tags",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -301,11 +301,11 @@
           "pointer": "/surfaces/app/routes/tags/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

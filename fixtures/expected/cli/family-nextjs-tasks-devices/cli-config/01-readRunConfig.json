@@ -22,7 +22,7 @@
           {
             "entry": {
               "id": "types",
-              "use": "@seampact/codegen-ts",
+              "use": "ts",
               "apis": [
                 "tasksDevices"
               ]
@@ -32,7 +32,7 @@
           {
             "entry": {
               "id": "validators",
-              "use": "@seampact/codegen-zod",
+              "use": "zod",
               "apis": [
                 "tasksDevices"
               ]
@@ -42,7 +42,7 @@
           {
             "entry": {
               "id": "server",
-              "use": "@seampact/codegen-nextjs",
+              "use": "nextjs",
               "apis": [
                 "tasksDevices"
               ],

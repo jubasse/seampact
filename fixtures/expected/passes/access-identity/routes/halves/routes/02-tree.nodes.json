@@ -155,8 +155,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/health",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -190,11 +190,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -213,8 +213,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/feed",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -248,11 +248,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -271,8 +271,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/notes",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -312,11 +312,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -335,8 +335,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/logout",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -365,11 +365,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -388,8 +388,8 @@
       },
       "surface": "partner",
       "method": "get",
-      "safe": true,
       "path": "/v1/tiles",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -423,11 +423,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -446,8 +446,8 @@
       },
       "surface": "hooks",
       "method": "post",
-      "safe": false,
       "path": "/v1/stripe",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -487,11 +487,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -510,8 +510,8 @@
       },
       "surface": "hooks",
       "method": "post",
-      "safe": false,
       "path": "/v1/clerk",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -551,11 +551,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -574,8 +574,8 @@
       },
       "surface": "hooks",
       "method": "post",
-      "safe": false,
       "path": "/v1/slack",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -590,10 +590,6 @@
           "kind": "ref",
           "schema": "SlashCommand"
         },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/hooks/routes/slack/input"
-        },
         "fields": [
           {
             "name": "command",
@@ -604,7 +600,11 @@
               "brackets": false
             }
           }
-        ]
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/hooks/routes/slack/input"
+        }
       },
       "responses": [
         {
@@ -626,11 +626,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

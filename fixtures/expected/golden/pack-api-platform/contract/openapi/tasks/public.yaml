@@ -130,7 +130,7 @@ paths:
         roles:
           page: query.page
           limit: query.itemsPerPage
-          sort: query.order[{key}]
+          sort: "query.order[{key}]"
         maxLimit: 100
         defaultLimit: 100
         overLimit: reject
@@ -138,7 +138,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}:
+  "/v1/channels/{channelId}":
     get:
       operationId: getChannel
       parameters:
@@ -216,7 +216,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks:
+  "/v1/channels/{channelId}/tasks":
     get:
       operationId: listTasks
       parameters:
@@ -253,14 +253,14 @@ paths:
             minimum: 1
             maximum: 50
             default: 50
-        - name: order[createdAt]
+        - name: "order[createdAt]"
           in: query
           required: false
           style: form
           explode: true
           schema:
             type: string
-            pattern: ^(?:asc|desc)$
+            pattern: "^(?:asc|desc)$"
       responses:
         "200":
           description: Success.
@@ -381,7 +381,7 @@ paths:
         roles:
           page: query.page
           limit: query.itemsPerPage
-          sort: query.order[{key}]
+          sort: "query.order[{key}]"
         maxLimit: 50
         defaultLimit: 50
         overLimit: reject
@@ -445,7 +445,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/ld+json:
               schema:
@@ -496,7 +496,7 @@ paths:
             - code: api.unsupported_media_type
               derivedFrom: body.media
         "422":
-          description: api.idempotency_key_reused, api.validation_failed
+          description: "api.idempotency_key_reused, api.validation_failed"
           content:
             application/ld+json:
               schema:
@@ -577,7 +577,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks/batch:
+  "/v1/channels/{channelId}/tasks/batch":
     post:
       operationId: getTasksBatch
       parameters:
@@ -673,9 +673,9 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks/search:
+  "/v1/channels/{channelId}/tasks/search":
     post:
-      summary: Search the channel's tasks with a structured query.
+      summary: "Search the channel's tasks with a structured query."
       operationId: searchTasks
       parameters:
         - name: channelId
@@ -721,7 +721,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/ld+json:
               schema:
@@ -804,7 +804,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks/{taskId}:
+  "/v1/channels/{channelId}/tasks/{taskId}":
     get:
       operationId: getTask
       parameters:
@@ -955,7 +955,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/ld+json:
               schema:
@@ -979,7 +979,7 @@ paths:
             - code: api.not_found
               derivedFrom: member.notFound
         "409":
-          description: api.idempotency_in_progress, state.conflict
+          description: "api.idempotency_in_progress, state.conflict"
           content:
             application/ld+json:
               schema:
@@ -1012,7 +1012,7 @@ paths:
             - code: api.unsupported_media_type
               derivedFrom: body.media
         "422":
-          description: api.idempotency_key_reused, api.validation_failed
+          description: "api.idempotency_key_reused, api.validation_failed"
           content:
             application/ld+json:
               schema:
@@ -1071,7 +1071,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks/{taskId}/assign:
+  "/v1/channels/{channelId}/tasks/{taskId}/assign":
     post:
       operationId: assignTask
       parameters:
@@ -1133,7 +1133,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/ld+json:
               schema:
@@ -1184,7 +1184,7 @@ paths:
             - code: api.unsupported_media_type
               derivedFrom: body.media
         "422":
-          description: api.idempotency_key_reused, api.validation_failed
+          description: "api.idempotency_key_reused, api.validation_failed"
           content:
             application/ld+json:
               schema:
@@ -1239,7 +1239,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks/{taskId}/purge:
+  "/v1/channels/{channelId}/tasks/{taskId}/purge":
     post:
       operationId: purgeTask
       parameters:
@@ -1275,8 +1275,8 @@ paths:
                   x-seampact-derived-from:
                     derivation: rule.proof
                     from:
-                      - api#/surfaces/app/routes/channels/member/routes/tasks/member/routes/purge/requires/0
-                      - shared#/rules/recentAuth/proof
+                      - "api#/surfaces/app/routes/channels/member/routes/tasks/member/routes/purge/requires/0"
+                      - "shared#/rules/recentAuth/proof"
               required:
                 - reauthToken
       responses:
@@ -1287,7 +1287,7 @@ paths:
               schema:
                 type: boolean
         "401":
-          description: api.reauthentication_required, api.unauthenticated
+          description: "api.reauthentication_required, api.unauthenticated"
           content:
             application/ld+json:
               schema:
@@ -1347,7 +1347,7 @@ paths:
             - code: api.unsupported_media_type
               derivedFrom: body.media
         "422":
-          description: api.idempotency_key_reused, api.validation_failed
+          description: "api.idempotency_key_reused, api.validation_failed"
           content:
             application/ld+json:
               schema:
@@ -1440,7 +1440,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/me/drafts/{draftId}:
+  "/v1/me/drafts/{draftId}":
     get:
       operationId: getDraft
       parameters:
@@ -1592,7 +1592,7 @@ paths:
             - code: api.idempotency_in_progress
               derivedFrom: idempotency.write
         "422":
-          description: api.idempotency_key_reused, api.validation_failed
+          description: "api.idempotency_key_reused, api.validation_failed"
           content:
             application/ld+json:
               schema:
@@ -1652,9 +1652,9 @@ paths:
               schema:
                 type: string
                 enum:
-                  - private, max-age=60
+                  - "private, max-age=60"
               x-seampact-cache-control:
-                identified: private, max-age=60
+                identified: "private, max-age=60"
           content:
             application/ld+json:
               schema:
@@ -1684,9 +1684,9 @@ paths:
               schema:
                 type: string
                 enum:
-                  - private, max-age=60
+                  - "private, max-age=60"
               x-seampact-cache-control:
-                identified: private, max-age=60
+                identified: "private, max-age=60"
         "401":
           description: api.unauthenticated
           content:
@@ -1826,7 +1826,7 @@ paths:
             - code: api.unsupported_media_type
               derivedFrom: body.media
         "422":
-          description: api.idempotency_key_reused, api.validation_failed
+          description: "api.idempotency_key_reused, api.validation_failed"
           content:
             application/ld+json:
               schema:

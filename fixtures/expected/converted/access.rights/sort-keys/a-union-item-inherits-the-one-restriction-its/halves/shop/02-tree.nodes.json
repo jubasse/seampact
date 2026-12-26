@@ -212,8 +212,8 @@
         "idProperty": "itemId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/items",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -266,11 +266,11 @@
           "pointer": "/surfaces/app/routes/items/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -295,8 +295,8 @@
         "idProperty": "mixedId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/mixed",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -349,11 +349,11 @@
           "pointer": "/surfaces/app/routes/mixed/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -378,8 +378,8 @@
         "idProperty": "sharedId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/shared",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -432,11 +432,11 @@
           "pointer": "/surfaces/app/routes/shared/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

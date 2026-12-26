@@ -893,8 +893,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/absolute-urls/v1/notes",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -939,11 +939,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -969,8 +969,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/absolute-urls/v1/notes/{noteId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1019,11 +1019,11 @@
           }
         }
       ],
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

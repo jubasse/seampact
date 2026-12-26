@@ -880,8 +880,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/health",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -915,11 +915,11 @@
           }
         }
       ],
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -944,8 +944,8 @@
         "idProperty": "channelId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/channels",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -990,11 +990,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1020,8 +1020,8 @@
         "idProperty": "channelId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/channels/{channelId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1070,11 +1070,11 @@
           }
         }
       ],
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1099,8 +1099,8 @@
         "idProperty": "taskId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/channels/{channelId}/tasks",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1129,15 +1129,15 @@
               }
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/channels/member/routes/tasks/ops/list/query/state?"
-            },
             "wire": {
               "kind": "list",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/channels/member/routes/tasks/ops/list/query/state?"
             }
           }
         ],
@@ -1182,11 +1182,11 @@
           "pointer": "/surfaces/app/routes/channels/member/routes/tasks/ops/list/paging"
         }
       },
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1211,8 +1211,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/channels/{channelId}/tasks",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1272,11 +1272,11 @@
           }
         }
       ],
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1302,8 +1302,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": true,
       "path": "/v1/channels/{channelId}/tasks/batch",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1359,11 +1359,11 @@
           }
         }
       ],
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1387,8 +1387,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/channels/{channelId}/tasks/search",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1448,7 +1448,11 @@
           }
         }
       ],
+      "budgetMs": 300,
+      "upstream": [],
+      "internal": false,
       "format": "laravel",
+      "tags": [],
       "examples": {
         "firstPage": {
           "status": 200,
@@ -1466,10 +1470,6 @@
           }
         }
       },
-      "budgetMs": 300,
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {
         "summary": "Search the channel's tasks with a structured query."
       },
@@ -1497,8 +1497,8 @@
         "idProperty": "taskId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/channels/{channelId}/tasks/{taskId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1561,11 +1561,11 @@
           }
         }
       ],
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1591,8 +1591,8 @@
         "idProperty": "taskId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/channels/{channelId}/tasks/{taskId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1673,11 +1673,11 @@
         },
         "field": "version"
       },
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1702,8 +1702,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/channels/{channelId}/tasks/{taskId}/assign",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1777,11 +1777,11 @@
           }
         }
       ],
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1806,8 +1806,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/channels/{channelId}/tasks/{taskId}/archive",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1888,11 +1888,11 @@
         },
         "field": "version"
       },
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": true,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1917,8 +1917,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/channels/{channelId}/tasks/{taskId}/purge",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1976,11 +1976,11 @@
           }
         }
       ],
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2004,8 +2004,8 @@
         "type": "preferences"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/me/preferences",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -2046,11 +2046,11 @@
           "pointer": "/surfaces/app/routes/me/routes/preferences/owner"
         }
       },
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2074,8 +2074,8 @@
         "type": "preferences"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/me/preferences",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -2127,11 +2127,11 @@
           "pointer": "/surfaces/app/routes/me/routes/preferences/owner"
         }
       },
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2157,8 +2157,8 @@
         "idProperty": "draftId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/me/drafts/{draftId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -2214,11 +2214,11 @@
           "pointer": "/surfaces/app/routes/me/routes/drafts/owner"
         }
       },
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2244,8 +2244,8 @@
         "idProperty": "draftId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/me/drafts/{draftId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2301,11 +2301,11 @@
           "pointer": "/surfaces/app/routes/me/routes/drafts/owner"
         }
       },
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2324,8 +2324,8 @@
       },
       "surface": "hooks",
       "method": "post",
-      "safe": false,
       "path": "/v1/hooks/payments",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -2365,11 +2365,11 @@
           }
         }
       ],
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

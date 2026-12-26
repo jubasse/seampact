@@ -166,8 +166,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/search",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -201,11 +201,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -224,8 +224,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/strict",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -254,11 +254,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -281,8 +281,8 @@
         "type": "pages"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/pages/home",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -316,11 +316,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

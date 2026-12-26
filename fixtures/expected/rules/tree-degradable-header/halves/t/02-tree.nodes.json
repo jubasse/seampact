@@ -241,8 +241,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/partial",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -285,11 +285,11 @@
           "pointer": "/surfaces/app/routes/partial/degradable"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

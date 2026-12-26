@@ -155,8 +155,8 @@
       },
       "surface": "internal",
       "method": "get",
-      "safe": true,
       "path": "/internal/v1/ping",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -191,11 +191,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": true,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -214,8 +214,8 @@
       },
       "surface": "internal",
       "method": "get",
-      "safe": true,
       "path": "/internal/v1/pong",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -250,11 +250,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": true,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

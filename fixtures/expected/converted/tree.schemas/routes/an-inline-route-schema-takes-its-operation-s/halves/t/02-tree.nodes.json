@@ -161,8 +161,8 @@
         "idProperty": "taskId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks",
+      "safe": true,
       "params": {
         "path": [],
         "query": [
@@ -173,15 +173,15 @@
               "schema": "ListTasksQueryFilter"
             },
             "required": true,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/tasks/ops/list/query/filter"
-            },
             "wire": {
               "kind": "object",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/tasks/ops/list/query/filter"
             }
           }
         ],
@@ -215,11 +215,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -244,8 +244,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/tasks/{taskId}/assign",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -318,11 +318,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
