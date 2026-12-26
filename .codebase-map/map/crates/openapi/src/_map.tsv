@@ -94,7 +94,7 @@ sym	crates/openapi/src/emitter_options.rs	ExtensionName	enum	pub		The name of on
 sym	crates/openapi/src/emitter_options.rs	ExtensionName.ALL	constant	pub		Every extension the emitter writes, in the TypeScript's `EXTENSION_NAMES` order.
 sym	crates/openapi/src/emitter_options.rs	ExtensionName.as_str	method	pub	3	The name without the `x-seampact-` prefix.
 sym	crates/openapi/src/emitter_options.rs	ExtensionName.from_text	method	pub		The extension a name designates, if it is one the emitter writes.
-sym	crates/openapi/src/emitter_options.rs	ExtensionName.schema_path	method	pub		The path of the extension's JSON Schema, relative to the package.
+sym	crates/openapi/src/emitter_options.rs	ExtensionName.schema_path	method	pub		The path of the extension's JSON Schema, relative to the crate.
 sym	crates/openapi/src/emitter_options.rs	ExtensionSelection	enum	pub		Which extensions a document keeps.
 sym	crates/openapi/src/emitter_options.rs	INPUT_SCHEMAS_VALUES	constant	private		The values of the `inputSchemas` option, each with its text.
 sym	crates/openapi/src/emitter_options.rs	InputSchemasOption	enum	pub		Whether request bodies point at the shared schemas or at strict input schemas.

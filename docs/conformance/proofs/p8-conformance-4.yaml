@@ -90,8 +90,8 @@ proofs:
       - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#x-seampact-idempotency'
       - 'core: fixtures/expected/reference/openapi/tasksService/default.yaml#x-seampact-relays'
       - 'core: fixtures/expected/reference/openapi/tasks/full.yaml#derivedFrom'
-      - 'core: packages/core/openapi/src/golden-documents.test.ts#golden documents extension values match their schemas'
-      - 'core: packages/core/openapi/src/golden-documents.test.ts#golden documents every extension schema is exercised'
+      - 'core: crates/openapi/tests/extension_schemas.rs#every_extension_value_of_the_recorded_documents_matches_its_schema'
+      - 'core: crates/openapi/tests/extension_schemas.rs#every_extension_schema_has_a_name_and_a_recorded_value'
   - id: CHK-136
     fixtures: [fixtures/golden/reference]
     tests:

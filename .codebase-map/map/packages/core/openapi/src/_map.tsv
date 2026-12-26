@@ -129,10 +129,10 @@ sym	packages/core/openapi/src/golden-documents.test-support.ts	OPENAPI_DIRECTORY
 sym	packages/core/openapi/src/golden-documents.test-support.ts	REPOSITORY_ROOT	constant	private		
 sym	packages/core/openapi/src/golden-documents.test-support.ts	VENDOR_DIRECTORY	constant	private		
 sym	packages/core/openapi/src/golden-documents.test-support.ts	at	function	export	4	The value at a path of members and indexes, or undefined when a step is missing.
-sym	packages/core/openapi/src/golden-documents.test-support.ts	createExtensionValidators	function	export		One validator per extension, from the schemas the package publishes.
+sym	packages/core/openapi/src/golden-documents.test-support.ts	createExtensionValidators	function	export		One validator per extension, from the published schemas.
 sym	packages/core/openapi/src/golden-documents.test-support.ts	createOasValidator	function	export		Validates a document against the vendored OAS 3.1 `schema-base` (2022-10-07).
 sym	packages/core/openapi/src/golden-documents.test-support.ts	extensionMembers	function	export		Every `x-<key>` member of a document, with its JSON Pointer.
-sym	packages/core/openapi/src/golden-documents.test-support.ts	extensionSchemaFiles	function	export		The schema files the package publishes under `schemas/extensions`.
+sym	packages/core/openapi/src/golden-documents.test-support.ts	extensionSchemaFiles	function	export		The published extension schema files.
 sym	packages/core/openapi/src/golden-documents.test-support.ts	goldenDocument	function	export		
 sym	packages/core/openapi/src/golden-documents.test-support.ts	goldenDocuments	function	export		
 sym	packages/core/openapi/src/golden-documents.test-support.ts	goldenIrNames	function	export		The golden IR files, as `<case>/<api>`.
