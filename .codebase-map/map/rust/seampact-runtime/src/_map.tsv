@@ -16,6 +16,7 @@ sym	rust/seampact-runtime/src/content_coding.rs	ContentCoding.decode	method	pub(
 sym	rust/seampact-runtime/src/content_coding.rs	ContentCoding.from_header	method	pub(crate)		The coding a header value names, whatever its case; none for one the boundary does not read.
 sym	rust/seampact-runtime/src/content_coding.rs	DecodeCodingError	enum	pub(crate)		Why a body could not be decoded.
 sym	rust/seampact-runtime/src/content_coding.rs	INFLATE_STEP_BYTES	constant	private		How much room each step of the zlib decoder gets.
+sym	rust/seampact-runtime/src/content_coding.rs	MAX_GZIP_MEMBERS	constant	private		The most gzip members of one body.
 sym	rust/seampact-runtime/src/content_coding.rs	gunzip	function	private	2	
 sym	rust/seampact-runtime/src/content_coding.rs	inflate	function	private	2	Drives the decoder by hand: `flate2::read::ZlibDecoder` gives a stream cut short as if it were whole.
 file	rust/seampact-runtime/src/digest.rs	The SHA-256 digests of the boundary, with the same bytes on every seampact server target.

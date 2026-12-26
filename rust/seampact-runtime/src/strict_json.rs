@@ -177,7 +177,7 @@ mod tests {
     use super::*;
     use proptest::collection::vec;
     use proptest::prelude::*;
-    use proptest::sample::select;
+    use proptest::sample::{Index, select};
     use serde_json::json;
 
     fn nested_lists(depth: usize) -> String {
@@ -319,7 +319,14 @@ mod tests {
 
     proptest! {
         #[test]
-        fn any_bytes_are_read_or_refused(body in vec(any::<u8>(), 0..64)) {
+        fn a_document_with_a_changed_byte_is_read_or_refused(
+            document in json_value(),
+            position in any::<Index>(),
+            byte in prop_oneof![any::<u8>(), select(b"0123456789 ,:.-eE[]{}\"\\".as_slice())],
+        ) {
+            let mut body = serde_json::to_vec(&document).unwrap();
+            *position.get_mut(&mut body) = byte;
+
             if let Ok(value) = parse(&body) {
                 let reference: Value = serde_json::from_slice(&body).unwrap();
 

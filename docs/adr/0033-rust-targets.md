@@ -265,6 +265,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 
 - Two answers follow Node where PHP differs. A path parameter that holds `;`, or decodes to `.` or `..`, is served; PHP answers 404. A body both over the limit and of another media type is a 415; PHP and Python answer 413.
 - `Content-Encoding: x-gzip` is a 415; PHP decodes it.
+- A gzip body of more than 1024 members is a 400: each member costs a decoder before authentication, and the other servers have no such limit.
 - A header is read as Latin-1, and a reply header given as text is written so, as on Node. A text with a character past U+00FF goes out as UTF-8, where Node refuses it.
 - `Options` takes a `client_address` function, defaulting to the connection's peer: `ConnectInfo` on axum, present only when the app serves with it, and `peer_addr()` on actix-web. The default reads no forwarded header. A throttle keyed on an absent address refuses the request.
 

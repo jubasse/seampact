@@ -1,9 +1,15 @@
 //! The compression of a request body, undone within the route's limit.
 
+use std::borrow::Cow;
 use std::io::Read;
 
-use flate2::read::MultiGzDecoder;
+use flate2::bufread::GzDecoder;
 use flate2::{Decompress, FlushDecompress, Status};
+
+/// The most gzip members of one body. Each costs a new decoder, and twenty bytes are enough to send one.
+///
+/// The tools that write several put 64 KiB of the body in each.
+const MAX_GZIP_MEMBERS: usize = 1024;
 
 /// How much room each step of the zlib decoder gets.
 const INFLATE_STEP_BYTES: usize = 8 * 1024;
@@ -24,7 +30,7 @@ pub(crate) enum ContentCoding {
 pub(crate) enum DecodeCodingError {
     /// The decoded body is over the limit.
     TooLarge,
-    /// Corrupt or cut short, or followed by other bytes.
+    /// Corrupt or cut short, followed by other bytes, or in too many gzip members.
     Corrupt,
 }
 
@@ -44,15 +50,15 @@ impl ContentCoding {
         self,
         encoded: &[u8],
         limit_bytes: usize,
-    ) -> Result<Vec<u8>, DecodeCodingError> {
+    ) -> Result<Cow<'_, [u8]>, DecodeCodingError> {
         if encoded.len() > limit_bytes {
             return Err(DecodeCodingError::TooLarge);
         }
 
         match self {
-            Self::Identity => Ok(encoded.to_vec()),
-            Self::Gzip => gunzip(encoded, limit_bytes),
-            Self::Deflate => inflate(encoded, limit_bytes),
+            Self::Identity => Ok(Cow::Borrowed(encoded)),
+            Self::Gzip => gunzip(encoded, limit_bytes).map(Cow::Owned),
+            Self::Deflate => inflate(encoded, limit_bytes).map(Cow::Owned),
         }
     }
 }
@@ -62,17 +68,26 @@ fn gunzip(encoded: &[u8], limit_bytes: usize) -> Result<Vec<u8>, DecodeCodingErr
         .unwrap_or(u64::MAX)
         .saturating_add(1);
     let mut decoded = Vec::new();
+    let mut remaining = encoded;
 
-    MultiGzDecoder::new(encoded)
-        .take(one_past_limit)
-        .read_to_end(&mut decoded)
-        .map_err(|_| DecodeCodingError::Corrupt)?;
+    for _ in 0..MAX_GZIP_MEMBERS {
+        let mut member = GzDecoder::new(remaining).take(one_past_limit);
+        member
+            .read_to_end(&mut decoded)
+            .map_err(|_| DecodeCodingError::Corrupt)?;
 
-    if decoded.len() > limit_bytes {
-        return Err(DecodeCodingError::TooLarge);
+        if decoded.len() > limit_bytes {
+            return Err(DecodeCodingError::TooLarge);
+        }
+
+        remaining = member.into_inner().into_inner();
+
+        if remaining.is_empty() {
+            return Ok(decoded);
+        }
     }
 
-    Ok(decoded)
+    Err(DecodeCodingError::Corrupt)
 }
 
 /// Drives the decoder by hand: `flate2::read::ZlibDecoder` gives a stream cut short as if it were whole.
@@ -121,6 +136,7 @@ mod tests {
     use flate2::write::{GzEncoder, ZlibEncoder};
     use proptest::collection::vec;
     use proptest::prelude::*;
+    use proptest::sample::Index;
     use std::io::Write;
 
     const LIMIT_BYTES: usize = 100_000;
@@ -170,7 +186,10 @@ mod tests {
         let longer_body = vec![b'a'; LIMIT_BYTES + 1];
 
         for (coding, encoded) in compressed(&body) {
-            assert_eq!(coding.decode(&encoded, LIMIT_BYTES), Ok(body.clone()));
+            assert_eq!(
+                coding.decode(&encoded, LIMIT_BYTES),
+                Ok(Cow::Borrowed(body.as_slice()))
+            );
         }
 
         for (coding, encoded) in compressed(&longer_body) {
@@ -222,23 +241,67 @@ mod tests {
 
         assert_eq!(
             ContentCoding::Gzip.decode(&members, LIMIT_BYTES),
-            Ok(b"one two".to_vec())
+            Ok(Cow::Borrowed(b"one two".as_slice()))
         );
+    }
+
+    #[test]
+    fn gzip_members_are_read_to_their_limit_and_refused_past_it() {
+        for member in [gzipped(b""), gzipped(b"a")] {
+            let most = member.repeat(MAX_GZIP_MEMBERS);
+            let too_many = member.repeat(MAX_GZIP_MEMBERS + 1);
+
+            assert!(ContentCoding::Gzip.decode(&most, LIMIT_BYTES).is_ok());
+            assert_eq!(
+                ContentCoding::Gzip.decode(&too_many, LIMIT_BYTES),
+                Err(DecodeCodingError::Corrupt)
+            );
+        }
+    }
+
+    #[test]
+    fn the_limit_counts_every_gzip_member() {
+        let member = gzipped(&vec![b'a'; LIMIT_BYTES / 2]);
+        let within = member.repeat(2);
+        let over = [within.clone(), gzipped(b"a")].concat();
+
+        assert!(ContentCoding::Gzip.decode(&within, LIMIT_BYTES).is_ok());
+        assert_eq!(
+            ContentCoding::Gzip.decode(&over, LIMIT_BYTES),
+            Err(DecodeCodingError::TooLarge)
+        );
+    }
+
+    #[test]
+    fn an_uncompressed_body_is_not_copied() {
+        let decoded = ContentCoding::Identity.decode(b"{}", LIMIT_BYTES);
+
+        assert!(matches!(decoded, Ok(Cow::Borrowed(b"{}"))));
     }
 
     proptest! {
         #[test]
         fn a_compressed_body_reads_back(body in vec(any::<u8>(), 0..30_000)) {
             for (coding, encoded) in compressed(&body) {
-                prop_assert_eq!(coding.decode(&encoded, LIMIT_BYTES), Ok(body.clone()));
+                prop_assert_eq!(
+                    coding.decode(&encoded, LIMIT_BYTES),
+                    Ok(Cow::Borrowed(body.as_slice()))
+                );
             }
         }
 
         #[test]
-        fn any_bytes_decode_or_are_refused(encoded in vec(any::<u8>(), 0..256)) {
-            for coding in [ContentCoding::Gzip, ContentCoding::Deflate] {
+        fn a_changed_byte_is_refused_or_changes_nothing(
+            body in vec(any::<u8>(), 0..64),
+            position in any::<Index>(),
+            byte in any::<u8>(),
+        ) {
+            for (coding, mut encoded) in compressed(&body) {
+                *position.get_mut(&mut encoded) = byte;
+
+                // A gzip header holds bytes no decoder reads, such as a date.
                 if let Ok(decoded) = coding.decode(&encoded, LIMIT_BYTES) {
-                    prop_assert!(decoded.len() <= LIMIT_BYTES);
+                    prop_assert_eq!(decoded, body.as_slice(), "{:?}", coding);
                 }
             }
         }

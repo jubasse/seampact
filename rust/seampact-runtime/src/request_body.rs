@@ -117,7 +117,7 @@ impl PendingBody {
 
         let value = strict_json::parse(&raw).map_err(|_| malformed_body())?;
         let raw = match self.contract.raw_body {
-            RawBody::Kept => Some(raw),
+            RawBody::Kept => Some(raw.into_owned()),
             RawBody::Dropped => None,
         };
 
