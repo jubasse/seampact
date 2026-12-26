@@ -193,6 +193,14 @@ sym	go/seampact/request.go	malformedError.Error	method	export	2
 sym	go/seampact/request.go	malformedError.Unwrap	method	export		
 sym	go/seampact/request.go	payloadTooLargeError	struct	private	3	payloadTooLargeError is the 413.
 sym	go/seampact/request.go	payloadTooLargeError.Error	method	export		
+file	go/seampact/response_contract.go	
+sym	go/seampact/response_contract.go	ResponseContract	struct	export	2	ResponseContract is a success the contract declares.
+sym	go/seampact/response_contract.go	ResponseContract.body	method	private	7	
+sym	go/seampact/response_contract.go	ResponseContract.isKnownToClient	method	private	3	isKnownToClient adds the ETag, and makes the header the one of a 304 when the request already holds that tag.
+sym	go/seampact/response_contract.go	ResponseContract.reply	method	private	4	reply encodes a handler's result.
+sym	go/seampact/response_contract.go	holdsTag	function	private	3	holdsTag reads an If-None-Match, whose comparison is weak.
+sym	go/seampact/response_contract.go	isControl	function	private	2	
+sym	go/seampact/response_contract.go	sendableHeader	function	private	3	sendableHeader copies the header of a handler's result under canonical names.
 file	go/seampact/template.go	
 sym	go/seampact/template.go	Template	interface	export	3	Template is the JSON a wire format of the contract writes, filled with the slots of one reply.
 sym	go/seampact/template.go	TemplateBool	type	export	2	TemplateBool is a fixed boolean.
