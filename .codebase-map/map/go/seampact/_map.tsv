@@ -45,7 +45,9 @@ sym	go/seampact/check.go	T.bool	method	private	9
 sym	go/seampact/check.go	UUID	function	export	2	UUID is the uuid format, in either case.
 sym	go/seampact/check.go	checked	function	private	2	checked records every rule the value breaks, and gives the value back.
 sym	go/seampact/check.go	isDate	function	private	2	
+sym	go/seampact/check.go	isExactMultiple	function	private	3	isExactMultiple holds for numbers of any size, and costs far more than an integer remainder.
 sym	go/seampact/check.go	parseDateTime	function	private		
+sym	go/seampact/check.go	shortDecimal	function	private	2	
 file	go/seampact/content_coding.go	
 sym	go/seampact/content_coding.go	contentCoding	type	private	2	contentCoding is a Content-Encoding the boundary reads.
 sym	go/seampact/content_coding.go	contentCoding.decode	method	private	2	decode undoes the coding.
@@ -84,6 +86,13 @@ sym	go/seampact/cursor.go	ObjectCursor.Members	method	export	2	Members gives eve
 sym	go/seampact/cursor.go	ObjectCursor.Optional	method	export	2	Optional reads a member; it is false when the member is absent.
 sym	go/seampact/cursor.go	ObjectCursor.RefuseUnknown	method	export	2	RefuseUnknown refuses each member the contract does not name.
 sym	go/seampact/cursor.go	ObjectCursor.Required	method	export	2	Required reads a member and refuses its absence.
+file	go/seampact/decimal.go	
+sym	go/seampact/decimal.go	decimal	struct	private	2	decimal is coefficient * 10^exponent.
+sym	go/seampact/decimal.go	decimal.at	method	private	2	at is the coefficient for a lower exponent; it is false when an int64 does not hold it.
+sym	go/seampact/decimal.go	decimal.isMultipleOf	method	private	2	isMultipleOf answers when both numbers fit in an int64 at a common scale, which known says.
+sym	go/seampact/decimal.go	decimalOf	function	private	2	decimalOf is false for a number whose digits do not fit in an int64.
+sym	go/seampact/decimal.go	powerOfTen	function	private	3	
+sym	go/seampact/decimal.go	shortestDecimal	function	private	2	shortestDecimal is the shortest decimal that reads back to the double; it is false for what is not a finite number.
 file	go/seampact/digest.go	
 sym	go/seampact/digest.go	idempotencyKeyParts	struct	private	2	idempotencyKeyParts keeps the idempotency keys of two callers, operations or apis apart.
 sym	go/seampact/digest.go	idempotencyKeyParts.digest	method	private	2	digest is the key, of fixed size, that an idempotency store keeps.
