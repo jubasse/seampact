@@ -1,0 +1,235 @@
+package seampact
+
+import (
+	"encoding/json/jsontext"
+	"iter"
+	"math"
+	"slices"
+	"strconv"
+	"time"
+)
+
+// The rules a cursor refuses by itself, beside those of its checks.
+const (
+	ruleRequired    = "required"
+	ruleUnknownKeys = "unknownKeys"
+	ruleFormat      = "format"
+)
+
+// maxSafeInteger is the largest whole number every server and client reads exactly; a larger one needs int64.
+const maxSafeInteger = 1<<53 - 1
+
+// Cursor is a value of a request, its place, and where its issues go. The generated checks read the typed input
+// through it: a value it refuses reads as the zero one, and the request is then answered with the issues. It prints
+// as [redacted]. For generated code.
+type Cursor struct {
+	redacted
+
+	value  Value
+	in     RequestPart
+	parent *Cursor
+	name   string
+	issues *Issues
+}
+
+func (c Cursor) child(name string, value Value) Cursor {
+	return Cursor{value: value, in: c.in, parent: &c, name: name, issues: c.issues}
+}
+
+func (c Cursor) pointer() string {
+	var steps []string
+	for at := &c; at.parent != nil; at = at.parent {
+		steps = append(steps, pointerStep(at.name))
+	}
+
+	slices.Reverse(steps)
+
+	var pointer []byte
+	for _, step := range steps {
+		pointer = append(pointer, step...)
+	}
+
+	return string(pointer)
+}
+
+// Refuse records the rule this value breaks.
+func (c Cursor) Refuse(rule string) {
+	if c.issues.isFull() {
+		return
+	}
+
+	c.issues.add(Issue{In: c.in, Pointer: c.pointer(), Rule: rule})
+}
+
+// IsNull tells a JSON null.
+func (c Cursor) IsNull() bool { return c.value.kind == kindNull }
+
+// JSON is the value as it was sent, for a member the contract leaves opaque.
+func (c Cursor) JSON() jsontext.Value { return appendJSON(nil, c.value) }
+
+// Text reads a string.
+func (c Cursor) Text(checks ...Check[string]) string {
+	if c.value.kind != kindText {
+		c.Refuse(ruleType)
+
+		return ""
+	}
+
+	return checked(c, c.value.text, checks)
+}
+
+// Boolean reads a boolean.
+func (c Cursor) Boolean() bool {
+	if c.value.kind != kindTrue && c.value.kind != kindFalse {
+		c.Refuse(ruleType)
+	}
+
+	return c.value.kind == kindTrue
+}
+
+// Integer reads a whole number in the range a double holds exactly.
+func (c Cursor) Integer(checks ...Check[int64]) int64 {
+	integer, isWhole := c.value.Int64()
+	if !isWhole || integer > maxSafeInteger || integer < -maxSafeInteger {
+		c.Refuse(ruleType)
+
+		return 0
+	}
+
+	return checked(c, integer, checks)
+}
+
+// Int64 reads an int64 the contract sends as a JSON number.
+func (c Cursor) Int64(checks ...Check[int64]) int64 {
+	integer, isWhole := c.value.Int64()
+	if !isWhole {
+		c.Refuse(ruleType)
+
+		return 0
+	}
+
+	return checked(c, integer, checks)
+}
+
+// Int64Text reads an int64 the contract sends as a string of digits.
+func (c Cursor) Int64Text(checks ...Check[int64]) int64 {
+	if c.value.kind != kindText {
+		c.Refuse(ruleType)
+
+		return 0
+	}
+
+	integer, err := strconv.ParseInt(c.value.text, 10, 64)
+	if err != nil || !int64Digits.MatchString(c.value.text) {
+		c.Refuse(ruleFormat)
+
+		return 0
+	}
+
+	return checked(c, integer, checks)
+}
+
+// Number reads a number as the nearest double.
+func (c Cursor) Number(checks ...Check[float64]) float64 {
+	number, isNumber := c.value.Float64()
+	if !isNumber || math.IsInf(number, 0) {
+		c.Refuse(ruleType)
+
+		return 0
+	}
+
+	return checked(c, number, checks)
+}
+
+// DateTime reads an RFC 3339 date-time, with its offset.
+func (c Cursor) DateTime() time.Time {
+	if c.value.kind != kindText {
+		c.Refuse(ruleType)
+
+		return time.Time{}
+	}
+
+	instant, isDateTime := parseDateTime(c.value.text)
+	if !isDateTime {
+		c.Refuse(ruleFormat)
+	}
+
+	return instant
+}
+
+// Items reads a list; the checks read its length. It is empty, never nil, for an empty one.
+func (c Cursor) Items(checks ...Check[int]) []Cursor {
+	if c.value.kind != kindArray {
+		c.Refuse(ruleType)
+
+		return nil
+	}
+
+	checked(c, len(c.value.items), checks)
+
+	items := make([]Cursor, len(c.value.items))
+	for position, item := range c.value.items {
+		items[position] = c.child(strconv.Itoa(position), item)
+	}
+
+	return items
+}
+
+// Object reads an object; it is false for another value.
+func (c Cursor) Object() (ObjectCursor, bool) {
+	if c.value.kind != kindObject {
+		c.Refuse(ruleType)
+
+		return ObjectCursor{}, false
+	}
+
+	return ObjectCursor{at: c}, true
+}
+
+// ObjectCursor is an object under check. For generated code.
+type ObjectCursor struct {
+	redacted
+
+	at Cursor
+}
+
+// RefuseUnknown refuses each member the contract does not name. An object the contract leaves open skips it.
+func (o ObjectCursor) RefuseUnknown(known ...string) {
+	for _, each := range o.at.value.members {
+		if !slices.Contains(known, each.name) {
+			o.at.child(each.name, each.value).Refuse(ruleUnknownKeys)
+		}
+	}
+}
+
+// Optional reads a member; it is false when the member is absent.
+func (o ObjectCursor) Optional(name string) (Cursor, bool) {
+	for _, each := range o.at.value.members {
+		if each.name == name {
+			return o.at.child(name, each.value), true
+		}
+	}
+
+	return Cursor{}, false
+}
+
+// Required reads a member and refuses its absence.
+func (o ObjectCursor) Required(name string) (Cursor, bool) {
+	found, isPresent := o.Optional(name)
+	if !isPresent {
+		o.at.child(name, Value{}).Refuse(ruleRequired)
+	}
+
+	return found, isPresent
+}
+
+// Members gives every member in the order sent, for a map.
+func (o ObjectCursor) Members() iter.Seq2[string, Cursor] {
+	return func(yield func(string, Cursor) bool) {
+		for _, each := range o.at.value.members {
+			if !yield(each.name, o.at.child(each.name, each.value)) {
+				return
+			}
+		}
+	}
+}

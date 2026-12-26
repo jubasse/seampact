@@ -21,6 +21,31 @@ sym	go/seampact/canonical_json.go	arrayIndex	function	private	4	arrayIndex is th
 sym	go/seampact/canonical_json.go	compareNames	function	private	3	compareNames puts array-index names first in numeric order, as a JavaScript object keeps its own keys, then the others by UTF-16 code uni...
 sym	go/seampact/canonical_json.go	compareUTF16	function	private	2	
 sym	go/seampact/canonical_json.go	firstUnit	function	private	3	firstUnit orders a character among those of the basic plane; two past it compare by their own order.
+file	go/seampact/check.go	
+sym	go/seampact/check.go	Check	type	export	2	Check is one rule of the contract on a value of its type.
+sym	go/seampact/check.go	Date	function	export	2	Date is the date format: a day of the calendar.
+sym	go/seampact/check.go	ExclusiveMaximum	function	export	2	ExclusiveMaximum is an upper bound the value may not equal.
+sym	go/seampact/check.go	ExclusiveMinimum	function	export	2	ExclusiveMinimum is a lower bound the value may not equal.
+sym	go/seampact/check.go	Format	function	export	2	Format is a format of the contract that a pattern describes whole.
+sym	go/seampact/check.go	MaxItems	function	export	2	MaxItems is the greatest length of a list.
+sym	go/seampact/check.go	MaxLength	function	export	2	MaxLength counts code points, as JSON Schema does.
+sym	go/seampact/check.go	Maximum	function	export	2	Maximum is an inclusive upper bound.
+sym	go/seampact/check.go	MinItems	function	export	2	MinItems is the least length of a list.
+sym	go/seampact/check.go	MinLength	function	export	2	MinLength counts code points, as JSON Schema does.
+sym	go/seampact/check.go	Minimum	function	export	2	Minimum is an inclusive lower bound.
+sym	go/seampact/check.go	MultipleOf	function	export	2	MultipleOf compares exact decimals, so 0.3 is a multiple of 0.1.
+sym	go/seampact/check.go	OneOf	function	export	2	OneOf is an enum.
+sym	go/seampact/check.go	Pattern	function	export	2	Pattern is a pattern of the contract.
+sym	go/seampact/check.go	T.bool	method	private	4	
+sym	go/seampact/check.go	T.bool	method	private	5	
+sym	go/seampact/check.go	T.bool	method	private	6	
+sym	go/seampact/check.go	T.bool	method	private	7	
+sym	go/seampact/check.go	T.bool	method	private	8	
+sym	go/seampact/check.go	T.bool	method	private	9	
+sym	go/seampact/check.go	UUID	function	export	2	UUID is the uuid format, in either case.
+sym	go/seampact/check.go	checked	function	private	2	checked records every rule the value breaks, and gives the value back.
+sym	go/seampact/check.go	isDate	function	private	2	
+sym	go/seampact/check.go	parseDateTime	function	private		
 file	go/seampact/content_coding.go	
 sym	go/seampact/content_coding.go	contentCoding	type	private	2	contentCoding is a Content-Encoding the boundary reads.
 sym	go/seampact/content_coding.go	contentCoding.decode	method	private	2	decode undoes the coding.
@@ -28,6 +53,27 @@ sym	go/seampact/content_coding.go	gunzip	function	private	2
 sym	go/seampact/content_coding.go	inflate	function	private	2	
 sym	go/seampact/content_coding.go	parseContentCoding	function	private	2	parseContentCoding is false for a coding, or a list of them, that the boundary does not read.
 sym	go/seampact/content_coding.go	readAtMost	function	private	4	readAtMost reads to the end, or fails past the limit, where io.LimitReader alone would cut in silence.
+file	go/seampact/cursor.go	
+sym	go/seampact/cursor.go	Cursor	struct	export	2	Cursor is a value of a request, its place, and where its issues go.
+sym	go/seampact/cursor.go	Cursor.Boolean	method	export	2	Boolean reads a boolean.
+sym	go/seampact/cursor.go	Cursor.DateTime	method	export	2	DateTime reads an RFC 3339 date-time, with its offset.
+sym	go/seampact/cursor.go	Cursor.Int64	method	export	3	Int64 reads an int64 the contract sends as a JSON number.
+sym	go/seampact/cursor.go	Cursor.Int64Text	method	export	2	Int64Text reads an int64 the contract sends as a string of digits.
+sym	go/seampact/cursor.go	Cursor.Integer	method	export	2	Integer reads a whole number in the range a double holds exactly.
+sym	go/seampact/cursor.go	Cursor.IsNull	method	export	2	IsNull tells a JSON null.
+sym	go/seampact/cursor.go	Cursor.Items	method	export	2	Items reads a list; the checks read its length.
+sym	go/seampact/cursor.go	Cursor.JSON	method	export	3	JSON is the value as it was sent, for a member the contract leaves opaque.
+sym	go/seampact/cursor.go	Cursor.Number	method	export	2	Number reads a number as the nearest double.
+sym	go/seampact/cursor.go	Cursor.Object	method	export	2	Object reads an object; it is false for another value.
+sym	go/seampact/cursor.go	Cursor.Refuse	method	export	2	Refuse records the rule this value breaks.
+sym	go/seampact/cursor.go	Cursor.Text	method	export	2	Text reads a string.
+sym	go/seampact/cursor.go	Cursor.child	method	private		
+sym	go/seampact/cursor.go	Cursor.pointer	method	private		
+sym	go/seampact/cursor.go	ObjectCursor	struct	export	5	ObjectCursor is an object under check.
+sym	go/seampact/cursor.go	ObjectCursor.Members	method	export	2	Members gives every member in the order sent, for a map.
+sym	go/seampact/cursor.go	ObjectCursor.Optional	method	export	2	Optional reads a member; it is false when the member is absent.
+sym	go/seampact/cursor.go	ObjectCursor.RefuseUnknown	method	export	2	RefuseUnknown refuses each member the contract does not name.
+sym	go/seampact/cursor.go	ObjectCursor.Required	method	export	2	Required reads a member and refuses its absence.
 file	go/seampact/digest.go	
 sym	go/seampact/digest.go	idempotencyKeyParts	struct	private	2	idempotencyKeyParts keeps the idempotency keys of two callers, operations or apis apart.
 sym	go/seampact/digest.go	idempotencyKeyParts.digest	method	private	2	digest is the key, of fixed size, that an idempotency store keeps.
@@ -57,8 +103,17 @@ sym	go/seampact/idempotency_store.go	IdempotencyState	type	export	3	IdempotencyS
 sym	go/seampact/idempotency_store.go	IdempotencyStore	interface	export	2	IdempotencyStore keeps the claims and the replies of the app's idempotent operations.
 file	go/seampact/issue.go	
 sym	go/seampact/issue.go	Issue	struct	export	2	Issue is one rule of the contract a request breaks.
+sym	go/seampact/issue.go	Issues	struct	export	2	Issues collects what a request gets wrong, in the order it is found.
+sym	go/seampact/issue.go	Issues.Any	method	export	2	Any tells whether the request breaks a rule.
+sym	go/seampact/issue.go	Issues.add	method	private		
+sym	go/seampact/issue.go	Issues.isFull	method	private		
+sym	go/seampact/issue.go	Issues.value	method	private	6	value is the `issues` datum of an invalid request.
 sym	go/seampact/issue.go	RequestPart	type	export	2	RequestPart is the part of a request an issue is about, as a reply names it.
 sym	go/seampact/issue.go	pointerStep	function	private	2	pointerStep is a name as one step of a JSON Pointer.
+file	go/seampact/json_encoding.go	
+sym	go/seampact/json_encoding.go	ValueOf	function	export	2	ValueOf is a Go value as the JSON a reply writes.
+sym	go/seampact/json_encoding.go	appendJSON	function	private	2	appendJSON writes a value with its members and its numbers as they are.
+sym	go/seampact/json_encoding.go	encodeJSON	function	private	3	encodeJSON sorts the names of a map, so that equal replies have equal bytes, and one strong ETag.
 file	go/seampact/json_number.go	
 sym	go/seampact/json_number.go	Value.Float64	method	export	2	Float64 is the double nearest to a number; it is false for another value.
 sym	go/seampact/json_number.go	Value.Int64	method	export	2	Int64 is the exact value of a whole number; it is false for another value, and past an int64.
@@ -129,3 +184,6 @@ sym	go/seampact/request.go	payloadTooLargeError.Error	method	export
 file	go/seampact/utf8_repair.go	
 sym	go/seampact/utf8_repair.go	invalidSequenceLength	function	private	3	invalidSequenceLength counts the bytes of an invalid sequence that could have started a character (Unicode table 3-7).
 sym	go/seampact/utf8_repair.go	repairedUTF8	function	private	2	repairedUTF8 replaces what is not UTF-8 by U+FFFD, as the WHATWG decoder of the Node servers does: one for each start of a character that...
+file	go/seampact/version.go	
+sym	go/seampact/version.go	CheckVersion	function	export	2	CheckVersion refuses the code of an api that a module at the installed version does not serve.
+sym	go/seampact/version.go	servesVersion	function	private	3	servesVersion lets a prerelease serve itself only.

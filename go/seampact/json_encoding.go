@@ -1,0 +1,66 @@
+package seampact
+
+import (
+	"encoding/json/v2"
+	"fmt"
+)
+
+// ValueOf is a Go value as the JSON a reply writes. For generated code.
+func ValueOf(value any) (Value, error) {
+	encoded, err := encodeJSON(value)
+	if err != nil {
+		return Value{}, err
+	}
+
+	decoded, err := decodeJSON(encoded)
+	if err != nil {
+		return Value{}, fmt.Errorf("read back the JSON of a %T: %w", value, err)
+	}
+
+	return decoded, nil
+}
+
+// encodeJSON sorts the names of a map, so that equal replies have equal bytes, and one strong ETag.
+func encodeJSON(value any) ([]byte, error) {
+	encoded, err := json.Marshal(value, json.Deterministic(true))
+	if err != nil {
+		return nil, fmt.Errorf("write a %T as JSON: %w", value, err)
+	}
+
+	return encoded, nil
+}
+
+// appendJSON writes a value with its members and its numbers as they are.
+func appendJSON(out []byte, value Value) []byte {
+	switch value.kind {
+	case kindNumber:
+		return append(out, value.text...)
+	case kindArray:
+		out = append(out, '[')
+
+		for position, item := range value.items {
+			if position > 0 {
+				out = append(out, ',')
+			}
+
+			out = appendJSON(out, item)
+		}
+
+		return append(out, ']')
+	case kindObject:
+		out = append(out, '{')
+
+		for position, each := range value.members {
+			if position > 0 {
+				out = append(out, ',')
+			}
+
+			out = append(appendCanonicalText(out, each.name), ':')
+			out = appendJSON(out, each.value)
+		}
+
+		return append(out, '}')
+	default:
+		return appendCanonical(out, value)
+	}
+}
