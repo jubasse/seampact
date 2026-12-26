@@ -180,11 +180,13 @@ sym	rust/seampact-runtime/src/issue.rs	Issue	struct	pub		One rule of the contrac
 sym	rust/seampact-runtime/src/issue.rs	Issue.new	method	pub		An issue about the value at a JSON Pointer.
 sym	rust/seampact-runtime/src/issue.rs	Issues	struct	pub		The rules of the contract a request breaks, in the order they were found.
 sym	rust/seampact-runtime/src/issue.rs	Issues.from	method	public		
-sym	rust/seampact-runtime/src/issue.rs	Issues.is_empty	method	pub		Whether the request breaks no rule.
-sym	rust/seampact-runtime/src/issue.rs	Issues.iter	method	pub(crate)		
+sym	rust/seampact-runtime/src/issue.rs	Issues.has_room_for	method	private	2	
+sym	rust/seampact-runtime/src/issue.rs	Issues.is_empty	method	pub	2	Whether the request breaks no rule.
+sym	rust/seampact-runtime/src/issue.rs	Issues.iter	method	pub(crate)	2	
 sym	rust/seampact-runtime/src/issue.rs	Issues.new	method	pub	2	No issue.
 sym	rust/seampact-runtime/src/issue.rs	Issues.push	method	pub		Adds an issue after the others.
 sym	rust/seampact-runtime/src/issue.rs	Issues.to_value	method	pub(crate)		The issues as the `issues` datum of an invalid request.
+sym	rust/seampact-runtime/src/issue.rs	MAX_POINTER_BYTES	constant	private		The most text their pointers hold.
 sym	rust/seampact-runtime/src/issue.rs	MAX_REPORTED_ISSUES	constant	pub(crate)		The most issues a reply reports, as on every seampact server.
 sym	rust/seampact-runtime/src/issue.rs	RequestPart	enum	pub		The part of a request an issue is about.
 sym	rust/seampact-runtime/src/issue.rs	RequestPart.as_str	method	pub		The part as an issue names it.

@@ -178,6 +178,47 @@ fn every_issue_of_a_request_is_reported_up_to_a_hundred() {
     );
 }
 
+/// The pointers of the issues a request with these wrong values reports.
+fn reported_pointers(pointers: impl IntoIterator<Item = String>) -> Vec<String> {
+    let mut issues = Issues::new();
+
+    for pointer in pointers {
+        issues.push(Issue::new(RequestPart::Body, pointer, "type"));
+    }
+
+    let (_, _, body) = declared(&UPDATE_TASK.failure_reply(issues.into()));
+
+    body.get("issues")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|issue| issue.get("pointer")?.as_str().map(str::to_owned))
+        .collect()
+}
+
+#[test]
+fn a_long_key_over_many_wrong_values_is_reported_once() {
+    let long_key = "k".repeat(1024 * 1024);
+    let reported = reported_pointers((0..100).map(|index| format!("/{long_key}/{index}")));
+
+    assert_eq!(reported, [format!("/{long_key}/0")]);
+}
+
+#[test]
+fn the_issues_end_before_their_pointers_pass_64_kib() {
+    let pointer = |length: usize| format!("/{}", "k".repeat(length - 1));
+
+    let fits_exactly = [pointer(32 * 1024), pointer(32 * 1024)];
+    let one_byte_more = [pointer(32 * 1024), pointer(32 * 1024 + 1), pointer(1)];
+
+    assert_eq!(reported_pointers(fits_exactly.clone()), fits_exactly);
+    assert_eq!(
+        reported_pointers(one_byte_more),
+        [pointer(32 * 1024)],
+        "an issue after the end is not kept, however short"
+    );
+}
+
 #[test]
 fn each_refusal_of_step_1_has_its_reply() {
     let malformed = RequestRefusal::Malformed(Issue::new(RequestPart::Body, "", "type"));
