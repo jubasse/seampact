@@ -20,7 +20,7 @@ function isLanguage(language: unknown): language is Language {
 }
 
 // One entry per language this implementation names, read by its key; the schema pins each list's
-// `usedBy` to its key. A list for another language (`python`) serves that language's own
+// `usedBy` to its key. A list for another language (`python`, `rust`) serves that language's own
 // implementation and is not read here.
 const LISTS = new Map<Language, Lists>();
 

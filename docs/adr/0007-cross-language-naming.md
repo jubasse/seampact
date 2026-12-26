@@ -91,15 +91,17 @@ Casing joins the segments, then appends the suffix words:
 | upper snake | segments uppercased, joined by `_` | `ASSIGN_TASK_INPUT` |
 | snake | segments joined by `_` | `assign_task_input` |
 
-| Role | TypeScript | Kotlin and Java | PHP | Python |
-|---|---|---|---|---|
-| types (`schema`, derived types, `endpoints`) | Pascal | Pascal | Pascal | Pascal |
-| `operation`, `member` | camel | camel | camel | snake |
-| `enumMember` | none (enums are string literal unions) | upper snake | Pascal (enum cases) | upper snake |
+| Role | TypeScript | Kotlin and Java | PHP | Python | Rust |
+|---|---|---|---|---|---|
+| types (`schema`, derived types, `endpoints`) | Pascal | Pascal | Pascal | Pascal | Pascal |
+| `operation`, `member` | camel | camel | camel | snake | snake |
+| `enumMember` | none (enums are string literal unions) | upper snake | Pascal (enum cases) | upper snake | Pascal (variants) |
 
 The first letter of each Pascal segment is uppercased and a digit stays as it is (`_404Gone`).
 
 Python follows PEP 8: Pascal classes, snake case attributes and functions, upper snake enum members (as a `StrEnum` names them).
+
+Rust follows its own API guidelines: Pascal types and enum variants, snake case functions and fields ([ADR 0033](0033-rust-targets.md)). A digit-led member keeps the leading `_` of the shared rule, which Rust accepts in a field name.
 
 An identifier whose first segment starts with a digit gets a leading `_`, in every role. A declared schema name starts with a letter, but an error code may start with a digit (`1042`, `404-gone`, ADR 0002 section 4), and so do the types derived from it: its params type and its exception give `_1042Params` and `_404GoneError`. A member or enum member gives `_2fa`, `_2FA`; split segments keep their `_` in the snake styles. The suffix words stay last, so `suffixes` renames them as for any other name.
 
@@ -122,12 +124,13 @@ The lists, part of the published algorithm:
 - Java and Kotlin: the keywords and literals of both languages (Kotlin's keywords are its hard keywords, Java's the JLS keywords, and Kotlin shadows the names it imports by default where Java does not); for types, every simple name of `java.lang` (`Error`, `Exception`, `Integer`, `Object`, `Override`, `Record`, `String`, `Thread` and the rest), the names Kotlin imports by default that a generated type would shadow (`Any`, `Unit`, `Nothing`, `Pair`, `Result`), and the collection types generated code uses unqualified (`List`, `Map`, `Set`, `Collection`, `Iterable`, `Optional`).
 - PHP: the reserved keywords and reserved class names, compared case-insensitively because PHP class names are, and blocking class names only, since PHP allows them as method, property and class constant names (the one enum case it refuses is `class`) (`List`, `Match`, `Enum`, `Readonly`, `Fn`, `Array`, `Object`, `String`, `Int`, `Float`, `Bool`, `Mixed`, `Never`, `Void`, `Null`, `True`, `False`, `Iterable`, `Callable`, `Parent`, `Self`, `Static`).
 - Python: the keywords and soft keywords (`match`, `case`, `type`, `_`, `lazy`), compared case-sensitively; for types, the capitalized builtins a generated class would shadow (`Exception`, `Warning` and the other builtin exceptions, `Ellipsis`, `NotImplemented`); for members and operations, the other builtins (`list`, `dict`, `str`, `int`, `id`, `filter`, `format`, `hash`, `input`, `len`, `map`, `max`, `min`, `next`, `open`, `range`, `set`, `sum` and the rest) and the attributes of Pydantic's `BaseModel` a field would shadow (`model_config`, `model_dump` and the other `model_*` attributes, as exact names, `copy`, `dict`, `json`, `schema`, `construct`, `validate`, and the metaclass attributes `register` and `mro`). The list does not hold the names generated code imports (`date`, `BaseModel`, `Field`), since generated Python imports them qualified or under a private alias. The trailing `_` is PEP 8's own habit (`class_`). Python is the fifth language of the algorithm ([A48](../decisions.md#a48)). The list is the union of Python 3.12.16 and 3.15.2, the oldest and the latest Python the targets support. Keywords are `keyword.kwlist` and `keyword.softkwlist`; a soft keyword is escaped though Python accepts it as a name. Types are the public names of `dir(builtins)` that start with an uppercase letter, members the other public names, read under `python -S`, so the helpers `site` adds (`exit`, `help`, `license`) are not in it. Members add the public names of `dir(pydantic.BaseModel)` and `dir(type(pydantic.BaseModel))` on Pydantic 2.14.2. A keyword is not repeated in the other lists. The lists hold exact names: a prefix rule, such as Pydantic's protected `model_dump` and `model_validate` namespaces, is not part of them. The Python list is re-read when the CI of the Python targets moves its latest Python or the supported Pydantic range moves: the re-read is a naming-list PR on `@seampact/spec` that updates the versions in `source`, and since a new word renames generated code, it takes the IR change path below.
+- Rust: the strict and reserved keywords of edition 2024 (`Self`, `async`, `gen`, `try` and `_` among them), compared case-sensitively, and no weak keyword (`union`, `raw`, `safe`, `macro_rules`), since those are valid identifiers; for types, the types, traits and variants of `std::prelude::rust_2024` as Rust 1.99.1 declares it (`Option`, `Result`, `String`, `Vec`, `Ok`, `None`), which a generated type would shadow (`Debug` and `Hash` bring in a derive macro only, in another namespace); nothing for members and operations, since a field or a method never shadows a prelude name; for enum members, `Internal`, the variant a generated error enum adds (variants are scoped, so a variant `None` needs no escape). Rust is the sixth language of the algorithm ([ADR 0033](0033-rust-targets.md)).
 
 The exact lists ship with the vectors. Adding a language, its list and its column of the vectors, is additive and not an IR change: no IR value and no identifier of an existing language changes, so `irRevision` stays. A change to an existing list or vector renames generated code and takes the IR change path (ADR 0005).
 
 ### 6. Shared test vectors
 
-`@seampact/spec` publishes `naming/vectors.json`, language-neutral. The TypeScript implementation lives in `@seampact/spec/naming`, because the compiler's tree pass needs the splitting and the derived names before any target exists. The reserved-word lists ship as `naming/reserved-words.json` beside the vectors (a list per language, Python included, and a `python` identifier in every vector), with `reserved-words.schema.json` and `vectors.schema.json` describing the two files (the vectors are an array sorted by id).
+`@seampact/spec` publishes `naming/vectors.json`, language-neutral. The TypeScript implementation lives in `@seampact/spec/naming`, because the compiler's tree pass needs the splitting and the derived names before any target exists. The reserved-word lists ship as `naming/reserved-words.json` beside the vectors (a list per language, Python and Rust included, and a `python` and a `rust` identifier in every vector), with `reserved-words.schema.json` and `vectors.schema.json` describing the two files (the vectors are an array sorted by id).
 
 ```json
 { "written": "List", "role": "schema",

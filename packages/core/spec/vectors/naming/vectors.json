@@ -10,7 +10,8 @@
       "kotlin": "TasksEndpoints",
       "java": "TasksEndpoints",
       "php": "TasksEndpoints",
-      "python": "TasksEndpoints"
+      "python": "TasksEndpoints",
+      "rust": "TasksEndpoints"
     },
     "canonicalId": "TasksEndpoints"
   },
@@ -25,7 +26,8 @@
       "kotlin": "TasksLockedError",
       "java": "TasksLockedError",
       "php": "TasksLockedError",
-      "python": "TasksLockedError"
+      "python": "TasksLockedError",
+      "rust": "TasksLockedError"
     },
     "canonicalId": "TasksLockedError"
   },
@@ -40,7 +42,8 @@
       "kotlin": "_404GoneError",
       "java": "_404GoneError",
       "php": "_404GoneError",
-      "python": "_404GoneError"
+      "python": "_404GoneError",
+      "rust": "_404GoneError"
     },
     "canonicalId": "_404GoneError"
   },
@@ -55,7 +58,8 @@
       "kotlin": "UpdateTaskErrors",
       "java": "UpdateTaskErrors",
       "php": "UpdateTaskErrors",
-      "python": "UpdateTaskErrors"
+      "python": "UpdateTaskErrors",
+      "rust": "UpdateTaskErrors"
     },
     "canonicalId": "UpdateTaskErrors"
   },
@@ -70,7 +74,8 @@
       "kotlin": "CreateTaskHeaders",
       "java": "CreateTaskHeaders",
       "php": "CreateTaskHeaders",
-      "python": "CreateTaskHeaders"
+      "python": "CreateTaskHeaders",
+      "rust": "CreateTaskHeaders"
     },
     "canonicalId": "CreateTaskHeaders"
   },
@@ -85,7 +90,8 @@
       "kotlin": "AssignTaskInput",
       "java": "AssignTaskInput",
       "php": "AssignTaskInput",
-      "python": "AssignTaskInput"
+      "python": "AssignTaskInput",
+      "rust": "AssignTaskInput"
     },
     "canonicalId": "AssignTaskInput"
   },
@@ -100,7 +106,8 @@
       "kotlin": "_2faInput",
       "java": "_2faInput",
       "php": "_2faInput",
-      "python": "_2faInput"
+      "python": "_2faInput",
+      "rust": "_2faInput"
     },
     "canonicalId": "_2faInput"
   },
@@ -115,7 +122,8 @@
       "kotlin": "OrderLinesItem",
       "java": "OrderLinesItem",
       "php": "OrderLinesItem",
-      "python": "OrderLinesItem"
+      "python": "OrderLinesItem",
+      "rust": "OrderLinesItem"
     },
     "canonicalId": "OrderLinesItem"
   },
@@ -130,7 +138,8 @@
       "kotlin": "createdAt",
       "java": "createdAt",
       "php": "createdAt",
-      "python": "created_at"
+      "python": "created_at",
+      "rust": "created_at"
     }
   },
   {
@@ -144,7 +153,8 @@
       "kotlin": "userId",
       "java": "userId",
       "php": "userId",
-      "python": "user_id"
+      "python": "user_id",
+      "rust": "user_id"
     }
   },
   {
@@ -158,7 +168,8 @@
       "kotlin": "assignTask",
       "java": "assignTask",
       "php": "assignTask",
-      "python": "assign_task"
+      "python": "assign_task",
+      "rust": "assign_task"
     },
     "operationId": {
       "camel": "assignTask",
@@ -176,7 +187,8 @@
       "kotlin": "getTasksBatch",
       "java": "getTasksBatch",
       "php": "getTasksBatch",
-      "python": "get_tasks_batch"
+      "python": "get_tasks_batch",
+      "rust": "get_tasks_batch"
     },
     "operationId": {
       "camel": "getTasksBatch",
@@ -194,7 +206,8 @@
       "kotlin": "listTasks",
       "java": "listTasks",
       "php": "listTasks",
-      "python": "list_tasks"
+      "python": "list_tasks",
+      "rust": "list_tasks"
     },
     "operationId": {
       "camel": "listTasks",
@@ -212,7 +225,8 @@
       "kotlin": "tasksList",
       "java": "tasksList",
       "php": "tasksList",
-      "python": "tasks_list"
+      "python": "tasks_list",
+      "rust": "tasks_list"
     },
     "operationId": {
       "camel": "tasksList",
@@ -230,7 +244,8 @@
       "kotlin": "list",
       "java": "list",
       "php": "list",
-      "python": "list_"
+      "python": "list_",
+      "rust": "list"
     },
     "operationId": {
       "camel": "list",
@@ -248,7 +263,8 @@
       "kotlin": "GetTaskOutput",
       "java": "GetTaskOutput",
       "php": "GetTaskOutput",
-      "python": "GetTaskOutput"
+      "python": "GetTaskOutput",
+      "rust": "GetTaskOutput"
     },
     "canonicalId": "GetTaskOutput"
   },
@@ -263,7 +279,8 @@
       "kotlin": "_1042Params",
       "java": "_1042Params",
       "php": "_1042Params",
-      "python": "_1042Params"
+      "python": "_1042Params",
+      "rust": "_1042Params"
     },
     "canonicalId": "_1042Params"
   },
@@ -278,7 +295,8 @@
       "kotlin": "ApiRateLimitedParams",
       "java": "ApiRateLimitedParams",
       "php": "ApiRateLimitedParams",
-      "python": "ApiRateLimitedParams"
+      "python": "ApiRateLimitedParams",
+      "rust": "ApiRateLimitedParams"
     },
     "canonicalId": "ApiRateLimitedParams"
   },
@@ -293,7 +311,8 @@
       "kotlin": "TasksUpdateParams",
       "java": "TasksUpdateParams",
       "php": "TasksUpdateParams",
-      "python": "TasksUpdateParams"
+      "python": "TasksUpdateParams",
+      "rust": "TasksUpdateParams"
     },
     "canonicalId": "TasksUpdateParams"
   },
@@ -308,7 +327,8 @@
       "kotlin": "GetTaskPath",
       "java": "GetTaskPath",
       "php": "GetTaskPath",
-      "python": "GetTaskPath"
+      "python": "GetTaskPath",
+      "rust": "GetTaskPath"
     },
     "canonicalId": "GetTaskPath"
   },
@@ -323,7 +343,8 @@
       "kotlin": "OrderAddress",
       "java": "OrderAddress",
       "php": "OrderAddress",
-      "python": "OrderAddress"
+      "python": "OrderAddress",
+      "rust": "OrderAddress"
     },
     "canonicalId": "OrderAddress"
   },
@@ -338,7 +359,8 @@
       "kotlin": "RolesParamsScope",
       "java": "RolesParamsScope",
       "php": "RolesParamsScope",
-      "python": "RolesParamsScope"
+      "python": "RolesParamsScope",
+      "rust": "RolesParamsScope"
     },
     "canonicalId": "RolesParamsScope"
   },
@@ -353,7 +375,8 @@
       "kotlin": "ListTasksQuery",
       "java": "ListTasksQuery",
       "php": "ListTasksQuery",
-      "python": "ListTasksQuery"
+      "python": "ListTasksQuery",
+      "rust": "ListTasksQuery"
     },
     "canonicalId": "ListTasksQuery"
   },
@@ -369,7 +392,8 @@
       "kotlin": "ListTasksResponse200",
       "java": "ListTasksResponse200",
       "php": "ListTasksResponse200",
-      "python": "ListTasksResponse200"
+      "python": "ListTasksResponse200",
+      "rust": "ListTasksResponse200"
     },
     "canonicalId": "ListTasksResponse200"
   },
@@ -385,7 +409,8 @@
       "kotlin": "CreateTaskResponse201",
       "java": "CreateTaskResponse201",
       "php": "CreateTaskResponse201",
-      "python": "CreateTaskResponse201"
+      "python": "CreateTaskResponse201",
+      "rust": "CreateTaskResponse201"
     },
     "canonicalId": "CreateTaskResponse201"
   },
@@ -400,7 +425,8 @@
       "kotlin": "OrderLabelsValue",
       "java": "OrderLabelsValue",
       "php": "OrderLabelsValue",
-      "python": "OrderLabelsValue"
+      "python": "OrderLabelsValue",
+      "rust": "OrderLabelsValue"
     },
     "canonicalId": "OrderLabelsValue"
   },
@@ -415,7 +441,8 @@
       "kotlin": "NoticeAssigned",
       "java": "NoticeAssigned",
       "php": "NoticeAssigned",
-      "python": "NoticeAssigned"
+      "python": "NoticeAssigned",
+      "rust": "NoticeAssigned"
     },
     "canonicalId": "NoticeAssigned"
   },
@@ -432,7 +459,8 @@
       "kotlin": "_2_FA",
       "java": "_2_FA",
       "php": "_2Fa",
-      "python": "_2_FA"
+      "python": "_2_FA",
+      "rust": "_2Fa"
     }
   },
   {
@@ -448,7 +476,8 @@
       "kotlin": "_2FA",
       "java": "_2FA",
       "php": "_2fa",
-      "python": "_2FA"
+      "python": "_2FA",
+      "rust": "_2fa"
     }
   },
   {
@@ -464,7 +493,8 @@
       "kotlin": "_1",
       "java": "_1",
       "php": "_1",
-      "python": "_1"
+      "python": "_1",
+      "rust": "_1"
     }
   },
   {
@@ -479,7 +509,8 @@
       "kotlin": "_1042Error",
       "java": "_1042Error",
       "php": "_1042Error",
-      "python": "_1042Error"
+      "python": "_1042Error",
+      "rust": "_1042Error"
     }
   },
   {
@@ -494,7 +525,8 @@
       "kotlin": "_404GoneError",
       "java": "_404GoneError",
       "php": "_404GoneError",
-      "python": "_404GoneError"
+      "python": "_404GoneError",
+      "rust": "_404GoneError"
     }
   },
   {
@@ -509,7 +541,8 @@
       "kotlin": "_1042Params",
       "java": "_1042Params",
       "php": "_1042Params",
-      "python": "_1042Params"
+      "python": "_1042Params",
+      "rust": "_1042Params"
     }
   },
   {
@@ -524,7 +557,8 @@
       "kotlin": "_404GoneParams",
       "java": "_404GoneParams",
       "php": "_404GoneParams",
-      "python": "_404GoneParams"
+      "python": "_404GoneParams",
+      "rust": "_404GoneParams"
     }
   },
   {
@@ -539,7 +573,8 @@
       "kotlin": "_2Fa",
       "java": "_2Fa",
       "php": "_2Fa",
-      "python": "field_2_fa"
+      "python": "field_2_fa",
+      "rust": "_2_fa"
     }
   },
   {
@@ -554,7 +589,8 @@
       "kotlin": "_2fa",
       "java": "_2fa",
       "php": "_2fa",
-      "python": "field_2fa"
+      "python": "field_2fa",
+      "rust": "_2fa"
     }
   },
   {
@@ -569,7 +605,8 @@
       "kotlin": "_2faVerify",
       "java": "_2faVerify",
       "php": "_2faVerify",
-      "python": "_2fa_verify"
+      "python": "_2fa_verify",
+      "rust": "_2fa_verify"
     }
   },
   {
@@ -584,7 +621,8 @@
       "kotlin": "_3dSecure",
       "java": "_3dSecure",
       "php": "_3dSecure",
-      "python": "_3dSecure"
+      "python": "_3dSecure",
+      "rust": "_3dSecure"
     }
   },
   {
@@ -599,7 +637,8 @@
       "kotlin": "_3dSecure",
       "java": "_3dSecure",
       "php": "_3dSecure",
-      "python": "_3dSecure"
+      "python": "_3dSecure",
+      "rust": "_3dSecure"
     }
   },
   {
@@ -625,7 +664,8 @@
       "kotlin": "VALUE2",
       "java": "VALUE2",
       "php": "Value2",
-      "python": "VALUE2"
+      "python": "VALUE2",
+      "rust": "Value2"
     }
   },
   {
@@ -641,7 +681,8 @@
       "kotlin": "VALUE1",
       "java": "VALUE1",
       "php": "Value1",
-      "python": "VALUE1"
+      "python": "VALUE1",
+      "rust": "Value1"
     }
   },
   {
@@ -657,7 +698,8 @@
       "kotlin": "VALUE7",
       "java": "VALUE7",
       "php": "Value7",
-      "python": "VALUE7"
+      "python": "VALUE7",
+      "rust": "Value7"
     }
   },
   {
@@ -673,7 +715,8 @@
       "kotlin": "IN_PROGRESS",
       "java": "IN_PROGRESS",
       "php": "InProgress",
-      "python": "IN_PROGRESS"
+      "python": "IN_PROGRESS",
+      "rust": "InProgress"
     }
   },
   {
@@ -689,7 +732,8 @@
       "kotlin": "VALUE3",
       "java": "VALUE3",
       "php": "Value3",
-      "python": "VALUE3"
+      "python": "VALUE3",
+      "rust": "Value3"
     }
   },
   {
@@ -705,7 +749,8 @@
       "kotlin": "DONE",
       "java": "DONE",
       "php": "Done",
-      "python": "DONE"
+      "python": "DONE",
+      "rust": "Done"
     }
   },
   {
@@ -721,7 +766,8 @@
       "kotlin": "VALUE12",
       "java": "VALUE12",
       "php": "Value12",
-      "python": "VALUE12"
+      "python": "VALUE12",
+      "rust": "Value12"
     }
   },
   {
@@ -736,7 +782,8 @@
       "kotlin": "Array_",
       "java": "Array",
       "php": "Array_",
-      "python": "Array"
+      "python": "Array",
+      "rust": "Array"
     }
   },
   {
@@ -752,7 +799,8 @@
       "kotlin": "CLASS",
       "java": "CLASS",
       "php": "Class_",
-      "python": "CLASS"
+      "python": "CLASS",
+      "rust": "Class"
     }
   },
   {
@@ -768,7 +816,8 @@
       "kotlin": "CLASS",
       "java": "CLASS",
       "php": "Class_",
-      "python": "CLASS"
+      "python": "CLASS",
+      "rust": "Class"
     }
   },
   {
@@ -783,7 +832,8 @@
       "kotlin": "Fn",
       "java": "Fn",
       "php": "Fn_",
-      "python": "Fn"
+      "python": "Fn",
+      "rust": "Fn_"
     }
   },
   {
@@ -798,7 +848,8 @@
       "kotlin": "List_",
       "java": "List_",
       "php": "List_",
-      "python": "List"
+      "python": "List",
+      "rust": "List"
     }
   },
   {
@@ -813,7 +864,8 @@
       "kotlin": "List_",
       "java": "List_",
       "php": "List_",
-      "python": "List"
+      "python": "List",
+      "rust": "List"
     }
   },
   {
@@ -828,7 +880,8 @@
       "kotlin": "List_",
       "java": "List_",
       "php": "List_",
-      "python": "List"
+      "python": "List",
+      "rust": "List"
     }
   },
   {
@@ -843,7 +896,8 @@
       "kotlin": "Match",
       "java": "Match",
       "php": "Match_",
-      "python": "Match"
+      "python": "Match",
+      "rust": "Match"
     }
   },
   {
@@ -858,7 +912,8 @@
       "kotlin": "list",
       "java": "list",
       "php": "list",
-      "python": "list_"
+      "python": "list_",
+      "rust": "list"
     }
   },
   {
@@ -874,7 +929,8 @@
       "kotlin": "CLASS",
       "java": "CLASS",
       "php": "Class_",
-      "python": "CLASS"
+      "python": "CLASS",
+      "rust": "Class"
     }
   },
   {
@@ -890,7 +946,8 @@
       "kotlin": "ENUM",
       "java": "ENUM",
       "php": "Enum",
-      "python": "ENUM"
+      "python": "ENUM",
+      "rust": "Enum"
     }
   },
   {
@@ -906,7 +963,8 @@
       "kotlin": "LIST",
       "java": "LIST",
       "php": "List",
-      "python": "LIST"
+      "python": "LIST",
+      "rust": "List"
     }
   },
   {
@@ -922,7 +980,8 @@
       "kotlin": "MATCH",
       "java": "MATCH",
       "php": "Match",
-      "python": "MATCH"
+      "python": "MATCH",
+      "rust": "Match"
     }
   },
   {
@@ -938,7 +997,8 @@
       "kotlin": "NEW",
       "java": "NEW",
       "php": "New",
-      "python": "NEW"
+      "python": "NEW",
+      "rust": "New"
     }
   },
   {
@@ -954,7 +1014,8 @@
       "kotlin": "NULL",
       "java": "NULL",
       "php": "Null",
-      "python": "NULL"
+      "python": "NULL",
+      "rust": "Null"
     }
   },
   {
@@ -969,7 +1030,8 @@
       "kotlin": "arguments",
       "java": "arguments",
       "php": "arguments",
-      "python": "arguments"
+      "python": "arguments",
+      "rust": "arguments"
     }
   },
   {
@@ -984,7 +1046,8 @@
       "kotlin": "class_",
       "java": "class_",
       "php": "class",
-      "python": "class_"
+      "python": "class_",
+      "rust": "class"
     }
   },
   {
@@ -999,7 +1062,8 @@
       "kotlin": "constructor",
       "java": "constructor",
       "php": "constructor",
-      "python": "constructor"
+      "python": "constructor",
+      "rust": "constructor"
     }
   },
   {
@@ -1014,7 +1078,8 @@
       "kotlin": "default",
       "java": "default_",
       "php": "default",
-      "python": "default"
+      "python": "default",
+      "rust": "default"
     }
   },
   {
@@ -1029,7 +1094,8 @@
       "kotlin": "delete",
       "java": "delete",
       "php": "delete",
-      "python": "delete"
+      "python": "delete",
+      "rust": "delete"
     }
   },
   {
@@ -1044,7 +1110,8 @@
       "kotlin": "fun_",
       "java": "fun",
       "php": "fun",
-      "python": "fun"
+      "python": "fun",
+      "rust": "fun"
     }
   },
   {
@@ -1059,7 +1126,8 @@
       "kotlin": "function",
       "java": "function",
       "php": "function",
-      "python": "function"
+      "python": "function",
+      "rust": "function"
     }
   },
   {
@@ -1074,7 +1142,8 @@
       "kotlin": "hashCode",
       "java": "hashCode_",
       "php": "hashCode",
-      "python": "hash_code"
+      "python": "hash_code",
+      "rust": "hash_code"
     }
   },
   {
@@ -1089,7 +1158,8 @@
       "kotlin": "is_",
       "java": "is",
       "php": "is",
-      "python": "is_"
+      "python": "is_",
+      "rust": "is"
     }
   },
   {
@@ -1104,7 +1174,8 @@
       "kotlin": "json",
       "java": "json",
       "php": "json",
-      "python": "json_"
+      "python": "json_",
+      "rust": "json"
     }
   },
   {
@@ -1119,7 +1190,8 @@
       "kotlin": "let",
       "java": "let",
       "php": "let",
-      "python": "let"
+      "python": "let",
+      "rust": "let_"
     }
   },
   {
@@ -1134,7 +1206,8 @@
       "kotlin": "list",
       "java": "list",
       "php": "list",
-      "python": "list_"
+      "python": "list_",
+      "rust": "list"
     }
   },
   {
@@ -1149,7 +1222,8 @@
       "kotlin": "match",
       "java": "match",
       "php": "match",
-      "python": "match_"
+      "python": "match_",
+      "rust": "match_"
     }
   },
   {
@@ -1164,7 +1238,8 @@
       "kotlin": "modelConfig",
       "java": "modelConfig",
       "php": "modelConfig",
-      "python": "model_config_"
+      "python": "model_config_",
+      "rust": "model_config"
     }
   },
   {
@@ -1179,7 +1254,8 @@
       "kotlin": "print",
       "java": "print",
       "php": "print",
-      "python": "print_"
+      "python": "print_",
+      "rust": "print"
     }
   },
   {
@@ -1194,7 +1270,8 @@
       "kotlin": "record",
       "java": "record",
       "php": "record",
-      "python": "record"
+      "python": "record",
+      "rust": "record"
     }
   },
   {
@@ -1209,7 +1286,8 @@
       "kotlin": "string",
       "java": "string",
       "php": "string",
-      "python": "string"
+      "python": "string",
+      "rust": "string"
     }
   },
   {
@@ -1224,7 +1302,8 @@
       "kotlin": "this_",
       "java": "this_",
       "php": "this_",
-      "python": "this"
+      "python": "this",
+      "rust": "this"
     }
   },
   {
@@ -1239,7 +1318,8 @@
       "kotlin": "type",
       "java": "type",
       "php": "type",
-      "python": "type_"
+      "python": "type_",
+      "rust": "type_"
     }
   },
   {
@@ -1254,7 +1334,8 @@
       "kotlin": "val_",
       "java": "val",
       "php": "val",
-      "python": "val"
+      "python": "val",
+      "rust": "val"
     }
   },
   {
@@ -1269,7 +1350,8 @@
       "kotlin": "delete",
       "java": "delete",
       "php": "delete",
-      "python": "delete"
+      "python": "delete",
+      "rust": "delete"
     }
   },
   {
@@ -1284,7 +1366,8 @@
       "kotlin": "hashCode",
       "java": "hashCode_",
       "php": "hashCode",
-      "python": "hash_code"
+      "python": "hash_code",
+      "rust": "hash_code"
     }
   },
   {
@@ -1299,7 +1382,8 @@
       "kotlin": "list",
       "java": "list",
       "php": "list",
-      "python": "list_"
+      "python": "list_",
+      "rust": "list"
     }
   },
   {
@@ -1314,7 +1398,8 @@
       "kotlin": "type",
       "java": "type",
       "php": "type",
-      "python": "type_"
+      "python": "type_",
+      "rust": "type_"
     }
   },
   {
@@ -1329,7 +1414,8 @@
       "kotlin": "Any_",
       "java": "Any",
       "php": "Any",
-      "python": "Any"
+      "python": "Any",
+      "rust": "Any"
     }
   },
   {
@@ -1344,7 +1430,8 @@
       "kotlin": "Array_",
       "java": "Array",
       "php": "Array_",
-      "python": "Array"
+      "python": "Array",
+      "rust": "Array"
     }
   },
   {
@@ -1359,7 +1446,8 @@
       "kotlin": "Bool",
       "java": "Bool",
       "php": "Bool_",
-      "python": "Bool"
+      "python": "Bool",
+      "rust": "Bool"
     }
   },
   {
@@ -1374,7 +1462,8 @@
       "kotlin": "Class_",
       "java": "Class_",
       "php": "Class_",
-      "python": "Class"
+      "python": "Class",
+      "rust": "Class"
     }
   },
   {
@@ -1389,7 +1478,8 @@
       "kotlin": "Date",
       "java": "Date",
       "php": "Date",
-      "python": "Date"
+      "python": "Date",
+      "rust": "Date"
     }
   },
   {
@@ -1404,7 +1494,8 @@
       "kotlin": "Enum_",
       "java": "Enum_",
       "php": "Enum_",
-      "python": "Enum"
+      "python": "Enum",
+      "rust": "Enum"
     }
   },
   {
@@ -1419,7 +1510,8 @@
       "kotlin": "Error_",
       "java": "Error_",
       "php": "Error",
-      "python": "Error"
+      "python": "Error",
+      "rust": "Error"
     }
   },
   {
@@ -1434,7 +1526,8 @@
       "kotlin": "Exception_",
       "java": "Exception_",
       "php": "Exception",
-      "python": "Exception_"
+      "python": "Exception_",
+      "rust": "Exception"
     }
   },
   {
@@ -1449,7 +1542,8 @@
       "kotlin": "File",
       "java": "File",
       "php": "File",
-      "python": "File"
+      "python": "File",
+      "rust": "File"
     }
   },
   {
@@ -1464,7 +1558,8 @@
       "kotlin": "Float_",
       "java": "Float_",
       "php": "Float_",
-      "python": "Float"
+      "python": "Float",
+      "rust": "Float"
     }
   },
   {
@@ -1479,7 +1574,8 @@
       "kotlin": "Fn",
       "java": "Fn",
       "php": "Fn_",
-      "python": "Fn"
+      "python": "Fn",
+      "rust": "Fn_"
     }
   },
   {
@@ -1494,7 +1590,8 @@
       "kotlin": "Function",
       "java": "Function",
       "php": "Function_",
-      "python": "Function"
+      "python": "Function",
+      "rust": "Function"
     }
   },
   {
@@ -1509,7 +1606,8 @@
       "kotlin": "Headers",
       "java": "Headers",
       "php": "Headers",
-      "python": "Headers"
+      "python": "Headers",
+      "rust": "Headers"
     }
   },
   {
@@ -1524,7 +1622,8 @@
       "kotlin": "Int_",
       "java": "Int",
       "php": "Int_",
-      "python": "Int"
+      "python": "Int",
+      "rust": "Int"
     }
   },
   {
@@ -1539,7 +1638,8 @@
       "kotlin": "Integer_",
       "java": "Integer_",
       "php": "Integer",
-      "python": "Integer"
+      "python": "Integer",
+      "rust": "Integer"
     }
   },
   {
@@ -1554,7 +1654,8 @@
       "kotlin": "Iterable_",
       "java": "Iterable_",
       "php": "Iterable_",
-      "python": "Iterable"
+      "python": "Iterable",
+      "rust": "Iterable"
     }
   },
   {
@@ -1569,7 +1670,8 @@
       "kotlin": "List_",
       "java": "List_",
       "php": "List_",
-      "python": "List"
+      "python": "List",
+      "rust": "List"
     }
   },
   {
@@ -1584,7 +1686,8 @@
       "kotlin": "Map_",
       "java": "Map_",
       "php": "Map",
-      "python": "Map"
+      "python": "Map",
+      "rust": "Map"
     }
   },
   {
@@ -1599,7 +1702,8 @@
       "kotlin": "Match",
       "java": "Match",
       "php": "Match_",
-      "python": "Match"
+      "python": "Match",
+      "rust": "Match"
     }
   },
   {
@@ -1614,7 +1718,8 @@
       "kotlin": "Mixed",
       "java": "Mixed",
       "php": "Mixed_",
-      "python": "Mixed"
+      "python": "Mixed",
+      "rust": "Mixed"
     }
   },
   {
@@ -1629,7 +1734,8 @@
       "kotlin": "Never",
       "java": "Never",
       "php": "Never_",
-      "python": "Never"
+      "python": "Never",
+      "rust": "Never"
     }
   },
   {
@@ -1644,7 +1750,8 @@
       "kotlin": "None",
       "java": "None",
       "php": "None",
-      "python": "None_"
+      "python": "None_",
+      "rust": "None_"
     }
   },
   {
@@ -1659,7 +1766,8 @@
       "kotlin": "Null",
       "java": "Null",
       "php": "Null_",
-      "python": "Null"
+      "python": "Null",
+      "rust": "Null"
     }
   },
   {
@@ -1674,7 +1782,8 @@
       "kotlin": "Object_",
       "java": "Object_",
       "php": "Object_",
-      "python": "Object"
+      "python": "Object",
+      "rust": "Object"
     }
   },
   {
@@ -1689,7 +1798,8 @@
       "kotlin": "Optional",
       "java": "Optional_",
       "php": "Optional",
-      "python": "Optional"
+      "python": "Optional",
+      "rust": "Optional"
     }
   },
   {
@@ -1704,7 +1814,8 @@
       "kotlin": "Override_",
       "java": "Override_",
       "php": "Override",
-      "python": "Override"
+      "python": "Override",
+      "rust": "Override"
     }
   },
   {
@@ -1719,7 +1830,8 @@
       "kotlin": "Pair_",
       "java": "Pair",
       "php": "Pair",
-      "python": "Pair"
+      "python": "Pair",
+      "rust": "Pair"
     }
   },
   {
@@ -1734,7 +1846,8 @@
       "kotlin": "Partial",
       "java": "Partial",
       "php": "Partial",
-      "python": "Partial"
+      "python": "Partial",
+      "rust": "Partial"
     }
   },
   {
@@ -1749,7 +1862,8 @@
       "kotlin": "Promise",
       "java": "Promise",
       "php": "Promise",
-      "python": "Promise"
+      "python": "Promise",
+      "rust": "Promise"
     }
   },
   {
@@ -1764,7 +1878,8 @@
       "kotlin": "Readonly",
       "java": "Readonly",
       "php": "Readonly_",
-      "python": "Readonly"
+      "python": "Readonly",
+      "rust": "Readonly"
     }
   },
   {
@@ -1779,7 +1894,8 @@
       "kotlin": "Record_",
       "java": "Record_",
       "php": "Record",
-      "python": "Record"
+      "python": "Record",
+      "rust": "Record"
     }
   },
   {
@@ -1794,7 +1910,8 @@
       "kotlin": "RegExp",
       "java": "RegExp",
       "php": "RegExp",
-      "python": "RegExp"
+      "python": "RegExp",
+      "rust": "RegExp"
     }
   },
   {
@@ -1809,7 +1926,8 @@
       "kotlin": "Request",
       "java": "Request",
       "php": "Request",
-      "python": "Request"
+      "python": "Request",
+      "rust": "Request"
     }
   },
   {
@@ -1824,7 +1942,8 @@
       "kotlin": "Response",
       "java": "Response",
       "php": "Response",
-      "python": "Response"
+      "python": "Response",
+      "rust": "Response"
     }
   },
   {
@@ -1839,7 +1958,8 @@
       "kotlin": "Result_",
       "java": "Result",
       "php": "Result",
-      "python": "Result"
+      "python": "Result",
+      "rust": "Result_"
     }
   },
   {
@@ -1854,7 +1974,8 @@
       "kotlin": "Self",
       "java": "Self",
       "php": "Self_",
-      "python": "Self"
+      "python": "Self",
+      "rust": "Self_"
     }
   },
   {
@@ -1869,7 +1990,8 @@
       "kotlin": "Set_",
       "java": "Set_",
       "php": "Set",
-      "python": "Set"
+      "python": "Set",
+      "rust": "Set"
     }
   },
   {
@@ -1884,7 +2006,8 @@
       "kotlin": "Static",
       "java": "Static",
       "php": "Static_",
-      "python": "Static"
+      "python": "Static",
+      "rust": "Static"
     }
   },
   {
@@ -1899,7 +2022,8 @@
       "kotlin": "String_",
       "java": "String_",
       "php": "String_",
-      "python": "String"
+      "python": "String",
+      "rust": "String_"
     }
   },
   {
@@ -1914,7 +2038,8 @@
       "kotlin": "Symbol",
       "java": "Symbol",
       "php": "Symbol",
-      "python": "Symbol"
+      "python": "Symbol",
+      "rust": "Symbol"
     }
   },
   {
@@ -1929,7 +2054,8 @@
       "kotlin": "Task",
       "java": "Task",
       "php": "Task",
-      "python": "Task"
+      "python": "Task",
+      "rust": "Task"
     }
   },
   {
@@ -1944,7 +2070,8 @@
       "kotlin": "Thread_",
       "java": "Thread_",
       "php": "Thread",
-      "python": "Thread"
+      "python": "Thread",
+      "rust": "Thread"
     }
   },
   {
@@ -1959,7 +2086,8 @@
       "kotlin": "True",
       "java": "True",
       "php": "True_",
-      "python": "True_"
+      "python": "True_",
+      "rust": "True"
     }
   },
   {
@@ -1974,7 +2102,8 @@
       "kotlin": "Unit_",
       "java": "Unit",
       "php": "Unit",
-      "python": "Unit"
+      "python": "Unit",
+      "rust": "Unit"
     }
   },
   {
@@ -1989,7 +2118,8 @@
       "kotlin": "Void_",
       "java": "Void_",
       "php": "Void_",
-      "python": "Void"
+      "python": "Void",
+      "rust": "Void"
     }
   },
   {
@@ -2005,7 +2135,8 @@
       "kotlin": "EditTask",
       "java": "EditTask",
       "php": "EditTask",
-      "python": "EditTask"
+      "python": "EditTask",
+      "rust": "EditTask"
     }
   },
   {
@@ -2021,7 +2152,8 @@
       "kotlin": "Any_",
       "java": "Any",
       "php": "Any",
-      "python": "Any"
+      "python": "Any",
+      "rust": "Any"
     }
   },
   {
@@ -2036,7 +2168,8 @@
       "kotlin": "TasksWrite",
       "java": "TasksWrite",
       "php": "TasksWrite",
-      "python": "TasksWrite"
+      "python": "TasksWrite",
+      "rust": "TasksWrite"
     }
   },
   {
@@ -2051,7 +2184,8 @@
       "kotlin": "TasksUpdate",
       "java": "TasksUpdate",
       "php": "TasksUpdate",
-      "python": "TasksUpdate"
+      "python": "TasksUpdate",
+      "rust": "TasksUpdate"
     }
   },
   {
@@ -2067,7 +2201,8 @@
       "kotlin": "Wildcard",
       "java": "Wildcard",
       "php": "Wildcard",
-      "python": "Wildcard"
+      "python": "Wildcard",
+      "rust": "Wildcard"
     }
   },
   {
@@ -2092,7 +2227,8 @@
       "kotlin": "AnyRight",
       "java": "AnyRight",
       "php": "AnyRight",
-      "python": "AnyRight"
+      "python": "AnyRight",
+      "rust": "AnyRight"
     }
   },
   {
@@ -2123,7 +2259,8 @@
       "kotlin": "Tasks",
       "java": "Tasks",
       "php": "Tasks",
-      "python": "Tasks"
+      "python": "Tasks",
+      "rust": "Tasks"
     }
   },
   {
@@ -2138,7 +2275,8 @@
       "kotlin": "UserId",
       "java": "UserId",
       "php": "UserId",
-      "python": "UserId"
+      "python": "UserId",
+      "rust": "UserId"
     }
   },
   {
@@ -2153,7 +2291,8 @@
       "kotlin": "HttpServer2",
       "java": "HttpServer2",
       "php": "HttpServer2",
-      "python": "HttpServer2"
+      "python": "HttpServer2",
+      "rust": "HttpServer2"
     }
   },
   {
@@ -2168,7 +2307,8 @@
       "kotlin": "Http2Server",
       "java": "Http2Server",
       "php": "Http2Server",
-      "python": "Http2Server"
+      "python": "Http2Server",
+      "rust": "Http2Server"
     }
   },
   {
@@ -2183,7 +2323,8 @@
       "kotlin": "HttpServer",
       "java": "HttpServer",
       "php": "HttpServer",
-      "python": "HttpServer"
+      "python": "HttpServer",
+      "rust": "HttpServer"
     }
   },
   {
@@ -2198,7 +2339,8 @@
       "kotlin": "UserId2",
       "java": "UserId2",
       "php": "UserId2",
-      "python": "UserId2"
+      "python": "UserId2",
+      "rust": "UserId2"
     }
   },
   {
@@ -2213,7 +2355,8 @@
       "kotlin": "Url",
       "java": "Url",
       "php": "Url",
-      "python": "Url"
+      "python": "Url",
+      "rust": "Url"
     }
   },
   {
@@ -2228,7 +2371,8 @@
       "kotlin": "Id",
       "java": "Id",
       "php": "Id",
-      "python": "Id"
+      "python": "Id",
+      "rust": "Id"
     }
   },
   {
@@ -2243,7 +2387,8 @@
       "kotlin": "UserId",
       "java": "UserId",
       "php": "UserId",
-      "python": "UserId"
+      "python": "UserId",
+      "rust": "UserId"
     }
   },
   {
@@ -2258,7 +2403,8 @@
       "kotlin": "Oauth2Token",
       "java": "Oauth2Token",
       "php": "Oauth2Token",
-      "python": "Oauth2Token"
+      "python": "Oauth2Token",
+      "rust": "Oauth2Token"
     }
   },
   {
@@ -2273,7 +2419,8 @@
       "kotlin": "A1B2",
       "java": "A1B2",
       "php": "A1B2",
-      "python": "A1B2"
+      "python": "A1B2",
+      "rust": "A1B2"
     }
   },
   {
@@ -2288,7 +2435,8 @@
       "kotlin": "A1b2",
       "java": "A1b2",
       "php": "A1b2",
-      "python": "A1b2"
+      "python": "A1b2",
+      "rust": "A1b2"
     }
   },
   {
@@ -2303,7 +2451,8 @@
       "kotlin": "ApiRateLimited",
       "java": "ApiRateLimited",
       "php": "ApiRateLimited",
-      "python": "ApiRateLimited"
+      "python": "ApiRateLimited",
+      "rust": "ApiRateLimited"
     }
   },
   {
@@ -2318,7 +2467,8 @@
       "kotlin": "Init",
       "java": "Init",
       "php": "Init",
-      "python": "Init"
+      "python": "Init",
+      "rust": "Init"
     }
   },
   {
@@ -2333,7 +2483,8 @@
       "kotlin": "User",
       "java": "User",
       "php": "User",
-      "python": "User"
+      "python": "User",
+      "rust": "User"
     }
   },
   {
@@ -2356,7 +2507,8 @@
       "kotlin": "V2",
       "java": "V2",
       "php": "V2",
-      "python": "V2"
+      "python": "V2",
+      "rust": "V2"
     }
   },
   {
@@ -2371,7 +2523,8 @@
       "kotlin": "AB",
       "java": "AB",
       "php": "AB",
-      "python": "AB"
+      "python": "AB",
+      "rust": "AB"
     }
   },
   {
@@ -2386,7 +2539,8 @@
       "kotlin": "ABCDE",
       "java": "ABCDE",
       "php": "ABCDE",
-      "python": "ABCDE"
+      "python": "ABCDE",
+      "rust": "ABCDE"
     }
   },
   {
@@ -2401,7 +2555,8 @@
       "kotlin": "CafAuLait",
       "java": "CafAuLait",
       "php": "CafAuLait",
-      "python": "CafAuLait"
+      "python": "CafAuLait",
+      "rust": "CafAuLait"
     }
   },
   {
@@ -2416,7 +2571,8 @@
       "kotlin": "TaskList",
       "java": "TaskList",
       "php": "TaskList",
-      "python": "TaskList"
+      "python": "TaskList",
+      "rust": "TaskList"
     }
   },
   {
@@ -2431,7 +2587,8 @@
       "kotlin": "ABC",
       "java": "ABC",
       "php": "ABC",
-      "python": "ABC"
+      "python": "ABC",
+      "rust": "ABC"
     }
   },
   {
@@ -2454,7 +2611,8 @@
       "kotlin": "X",
       "java": "X",
       "php": "X",
-      "python": "X"
+      "python": "X",
+      "rust": "X"
     }
   },
   {
@@ -2469,7 +2627,8 @@
       "kotlin": "HelloWorld",
       "java": "HelloWorld",
       "php": "HelloWorld",
-      "python": "HelloWorld"
+      "python": "HelloWorld",
+      "rust": "HelloWorld"
     }
   },
   {
@@ -2484,7 +2643,8 @@
       "kotlin": "ABC",
       "java": "ABC",
       "php": "ABC",
-      "python": "ABC"
+      "python": "ABC",
+      "rust": "ABC"
     }
   },
   {
@@ -2499,7 +2659,8 @@
       "kotlin": "GetHttpResponseCode",
       "java": "GetHttpResponseCode",
       "php": "GetHttpResponseCode",
-      "python": "GetHttpResponseCode"
+      "python": "GetHttpResponseCode",
+      "rust": "GetHttpResponseCode"
     }
   },
   {
@@ -2514,7 +2675,8 @@
       "kotlin": "IoError",
       "java": "IoError",
       "php": "IoError",
-      "python": "IoError"
+      "python": "IoError",
+      "rust": "IoError"
     }
   },
   {
@@ -2529,7 +2691,8 @@
       "kotlin": "RateLimited",
       "java": "RateLimited",
       "php": "RateLimited",
-      "python": "RateLimited"
+      "python": "RateLimited",
+      "rust": "RateLimited"
     }
   },
   {
@@ -2544,7 +2707,8 @@
       "kotlin": "ABc",
       "java": "ABc",
       "php": "ABc",
-      "python": "ABc"
+      "python": "ABc",
+      "rust": "ABc"
     }
   },
   {
@@ -2559,7 +2723,8 @@
       "kotlin": "UpperSnakeCase",
       "java": "UpperSnakeCase",
       "php": "UpperSnakeCase",
-      "python": "UpperSnakeCase"
+      "python": "UpperSnakeCase",
+      "rust": "UpperSnakeCase"
     }
   },
   {
@@ -2574,7 +2739,8 @@
       "kotlin": "XmlHttpRequest",
       "java": "XmlHttpRequest",
       "php": "XmlHttpRequest",
-      "python": "XmlHttpRequest"
+      "python": "XmlHttpRequest",
+      "rust": "XmlHttpRequest"
     }
   }
 ]

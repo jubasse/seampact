@@ -96,7 +96,7 @@
         "expected": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["typescript", "kotlin", "java", "php", "python"],
+          "required": ["typescript", "kotlin", "java", "php", "python", "rust"],
           "properties": {
             "typescript": {
               "type": ["string", "null"],
@@ -115,6 +115,10 @@
               "minLength": 1
             },
             "python": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rust": {
               "type": "string",
               "minLength": 1
             }
