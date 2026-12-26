@@ -11,10 +11,11 @@ macro_rules! case_file {
 }
 
 /// Every case file of `cases/`, by id, so the binary runs them without the repository.
-const CASE_FILES: [(&str, &str); 22] = [
+const CASE_FILES: [(&str, &str); 23] = [
     case_file!("absent-optionals-and-booleans"),
     case_file!("batch-table"),
     case_file!("caller-headers"),
+    case_file!("caller-identities"),
     case_file!("create-201"),
     case_file!("deadline-and-trace"),
     case_file!("declared-error-no-params"),

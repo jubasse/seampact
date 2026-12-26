@@ -1,0 +1,171 @@
+{
+  "id": "caller-identities",
+  "title": "Each route is called with its own identity: public, user, service and signed webhook",
+  "checks": ["CHK-004"],
+  "profiles": ["default"],
+  "steps": [
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "health"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/health",
+        "headers": {
+          "authorization": {
+            "absent": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "item",
+        "body": {
+          "status": "ok"
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{userToken}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "20000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks/20000000-0000-4000-8000-000000000001",
+        "headers": {
+          "authorization": {
+            "equals": "Bearer {{userToken}}"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "item",
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        }
+      }
+    },
+    {
+      "call": {
+        "api": "tasksService",
+        "operation": "getTask",
+        "clientHeaders": {
+          "authorization": "Bearer {{serviceJwt}}"
+        },
+        "input": {
+          "path": {
+            "channelId": "10000000-0000-4000-8000-000000000001",
+            "taskId": "20000000-0000-4000-8000-000000000001"
+          }
+        },
+        "timeoutMs": 5000
+      },
+      "request": {
+        "method": "GET",
+        "path": "/internal/v1/channels/10000000-0000-4000-8000-000000000001/tasks/20000000-0000-4000-8000-000000000001",
+        "headers": {
+          "authorization": {
+            "equals": "Bearer {{serviceJwt}}"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "shape": "item",
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        }
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 200,
+        "body": {
+          "taskId": "20000000-0000-4000-8000-000000000001",
+          "title": "First",
+          "state": "open",
+          "version": 1,
+          "createdAt": "2026-12-01T09:00:00Z"
+        }
+      }
+    },
+    {
+      "call": {
+        "api": "tasks",
+        "operation": "payments",
+        "input": {
+          "headers": {
+            "stripe-signature": "t=1,v1=signed"
+          },
+          "body": {
+            "id": "evt_1",
+            "type": "invoice.paid",
+            "data": {}
+          }
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/v1/hooks/payments",
+        "headers": {
+          "authorization": {
+            "absent": true
+          },
+          "stripe-signature": {
+            "equals": "t=1,v1=signed"
+          }
+        },
+        "body": {
+          "id": "evt_1",
+          "type": "invoice.paid",
+          "data": {}
+        }
+      },
+      "response": {
+        "status": 204,
+        "shape": "empty"
+      },
+      "outcome": {
+        "kind": "ok",
+        "status": 204
+      }
+    }
+  ]
+}

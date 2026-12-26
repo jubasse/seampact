@@ -1,0 +1,73 @@
+# Page shapes and error codes the reference contract has no api for.
+api:
+  name: pageShapes
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: Notes answered in several page shapes, with error codes outside the dotted form.
+
+conventions:
+  format: enveloped
+
+formats:
+  enveloped:
+    success:
+      item: { body: $payload }
+      list: { body: $payload }
+      page: { body: { data: $items, meta: $meta } }
+
+# `meta` joins the format's page; `body` replaces it.
+pagings:
+  metaPages:
+    request:
+      cursor: { query: cursor }
+      limit: { query: limit }
+    response:
+      meta: { nextCursor: $nextCursor, perPage: $limit }
+  headerPages:
+    request:
+      cursor: { query: cursor }
+      limit: { query: limit }
+    response:
+      body: $items
+      headers: { X-Total-Count: $total, X-More: $more }
+      links: { next: $next }
+
+schemas:
+  NoteId: { type: string, format: uuid }
+  Note:
+    type: object
+    required: [noteId]
+    properties:
+      noteId: NoteId
+
+surfaces:
+  app:
+    prefix: /shapes/v{version}
+    access: { public: "Only a test server answers these routes." }
+    routes:
+      meta:
+        kind: collection
+        id: { noteId: NoteId }
+        item: Note
+        ops:
+          list: { paging: { metaPages: { maxLimit: 10 } } }
+      headed:
+        kind: collection
+        id: { noteId: NoteId }
+        item: Note
+        ops:
+          list: { paging: { headerPages: { maxLimit: 10 } } }
+      whole:
+        kind: collection
+        id: { noteId: NoteId }
+        item: Note
+        ops:
+          list: { paging: none }
+      coded:
+        method: get
+        output: Note
+        errors:
+          TASK_NOT_FOUND: { status: 404, nature: refused }
+          E1042: { status: 409, nature: refused }
+          not-found: { status: 410, nature: refused }

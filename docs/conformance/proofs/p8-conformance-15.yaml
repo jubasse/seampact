@@ -4,7 +4,7 @@ proofs:
   - id: CHK-004
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#each route is called with its own identity: public, user, service and signed webhook'
+      - 'fetch: crates/test-client/cases/caller-identities.json#caller-identities'
       - 'axios: crates/test-client/cases/caller-headers.json#caller-headers'
   - id: CHK-011
     fixtures: [fixtures/golden/reference]
@@ -21,7 +21,7 @@ proofs:
     tests:
       - 'fetch: crates/test-client/cases/list-link-cursor.json#list-link-cursor'
       - 'axios: crates/test-client/cases/list-link-cursor.json#list-link-cursor'
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#a page whose facts travel in headers and in Link'
+      - 'fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#a page whose facts travel in headers and in Link'
       - 'axios: crates/test-client/cases/query-encoding-text.json#query-encoding-text'
   - id: CHK-034
     fixtures: [fixtures/golden/reference]
@@ -44,8 +44,8 @@ proofs:
   - id: CHK-038
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#the budget aborts a slow call'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#the budget aborts a slow call with a TimeoutError'
+      - 'fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#the budget aborts a slow call'
+      - 'axios: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#the budget aborts a slow call'
   - id: CHK-043
     fixtures: [fixtures/golden/reference]
     tests:
@@ -85,11 +85,11 @@ proofs:
     fixtures: [fixtures/golden/reference]
     tests:
       - 'fetch: crates/test-client/cases/list-link-cursor.json#list-link-cursor'
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#a { data, meta } page joins the style''s meta members'
+      - "fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#a { data, meta } page joins the style's meta members"
       - 'fetch: crates/test-client/cases/page-facts-in-body.json#page-facts-in-body'
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#a page whose facts travel in headers and in Link'
+      - 'fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#a page whose facts travel in headers and in Link'
       - 'axios: crates/test-client/cases/list-link-cursor.json#list-link-cursor'
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#a paging none list reads a bare array, and an object comes back as unexpected'
+      - 'fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#a paging none list reads a bare array, and an object comes back as unexpected'
   - id: CHK-109
     fixtures: [fixtures/golden/reference]
     tests:
@@ -107,8 +107,8 @@ proofs:
   - id: CHK-124
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#error codes outside the dotted form reach the caller unchanged'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#error codes outside the dotted form reach the caller unchanged over axios'
+      - 'fetch: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#error codes outside the dotted form reach the caller unchanged'
+      - 'axios: scripts/consumers/targets/fetch-client/test/client-shapes.test.mts#error codes outside the dotted form reach the caller unchanged'
   - id: CHK-126
     fixtures: [fixtures/golden/reference]
     refusals:

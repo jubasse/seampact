@@ -1,0 +1,35 @@
+# Tasks answered as Laravel API resources and paginators answer them.
+api:
+  name: laravelTasks
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: Tasks in Laravel's wire format.
+
+schemas:
+  TaskId: { type: string }
+  Task:
+    type: object
+    required: [taskId]
+    properties:
+      taskId: TaskId
+
+surfaces:
+  app:
+    prefix: /laravel/v{version}
+    access: { public: "Only a test server answers these routes." }
+    routes:
+      tasks:
+        kind: collection
+        id: { taskId: TaskId }
+        item: Task
+        ops:
+          list: { paging: { laravelPages: { maxLimit: 100 } } }
+          get: {}
+          batch: { maxIds: 100 }
+      channels:
+        kind: collection
+        id: { taskId: TaskId }
+        item: Task
+        ops:
+          list: { paging: none }
