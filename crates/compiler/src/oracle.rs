@@ -23,6 +23,9 @@ mod replay;
 
 pub use recorded_service::RecordedSchemaService;
 
+/// The halves of one run.
+pub const HALVES_IN_A_RUN: usize = Half::RUN_ORDER.len();
+
 /// The stage name of the load rules: the second segment of their ids.
 const LOAD_STAGE: &str = "load";
 

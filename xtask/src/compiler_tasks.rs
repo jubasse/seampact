@@ -157,7 +157,9 @@ fn bless_run(
 
     Ok(match ending {
         bless::BlessEnding::Settled { .. } => OracleEnding::Passed,
-        bless::BlessEnding::NotPassing | bless::BlessEnding::NotSettled { .. } => {
+        bless::BlessEnding::NotPassing
+        | bless::BlessEnding::Looped { .. }
+        | bless::BlessEnding::NotSettled { .. } => {
             OracleEnding::Failed
         }
     })

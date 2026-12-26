@@ -1,10 +1,12 @@
 //! The expected files `--bless` writes: what a run produced, collected case by case and written
 //! only once every case has produced its outputs.
 
+use std::collections::BTreeMap;
+
 use camino::{Utf8Path, Utf8PathBuf};
 use indexmap::IndexMap;
 
-use crate::OracleError;
+use crate::{OracleError, sha256_hex};
 
 /// What a run does with the outputs of its subject.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -120,6 +122,30 @@ impl BlessSession {
         }
 
         Ok(summary)
+    }
+
+    /// A digest of what differs from the start: two equal digests are the same expected files.
+    ///
+    /// # Errors
+    ///
+    /// [`OracleError::Read`] when a file cannot be read.
+    pub fn state(&self) -> Result<String, OracleError> {
+        let mut differing = BTreeMap::new();
+
+        for (path, before) in &self.held_at_start {
+            let held = held_bytes(path)?;
+
+            if held != *before {
+                differing.insert(path, held.as_deref().map(sha256_hex));
+            }
+        }
+
+        let lines: Vec<String> = differing
+            .iter()
+            .map(|(path, hash)| format!("{path}\0{}", hash.as_deref().unwrap_or_default()))
+            .collect();
+
+        Ok(sha256_hex(lines.join("\n").as_bytes()))
     }
 
     /// Puts every file back as it was before the first write.
