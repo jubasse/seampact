@@ -225,6 +225,7 @@ sym	rust/seampact-runtime/src/lib.rs	response_contract	module	private
 sym	rust/seampact-runtime/src/lib.rs	strict_json	module	private		
 sym	rust/seampact-runtime/src/lib.rs	task_spawner	module	private		
 sym	rust/seampact-runtime/src/lib.rs	template	module	private		
+sym	rust/seampact-runtime/src/lib.rs	unexpected_error	module	private		
 sym	rust/seampact-runtime/src/lib.rs	validator_errors	module	private		
 sym	rust/seampact-runtime/src/lib.rs	violation	module	private		
 file	rust/seampact-runtime/src/method.rs	The HTTP methods a contract declares.
@@ -405,6 +406,11 @@ sym	rust/seampact-runtime/src/template.rs	member_name	function	private	2
 sym	rust/seampact-runtime/src/template.rs	object	function	private	9	
 sym	rust/seampact-runtime/src/template.rs	scalar_text	function	private	3	A string as it is, a number or a boolean as JavaScript writes it; nothing else reads as text.
 sym	rust/seampact-runtime/src/template.rs	text	function	private	6	
+file	rust/seampact-runtime/src/unexpected_error.rs	A failure the contract does not declare, as the app's hook hears it.
+sym	rust/seampact-runtime/src/unexpected_error.rs	OperationContract.unexpected_error	method	pub		The cause of a [`FailureReply`](crate::FailureReply), with the request it ended.
+sym	rust/seampact-runtime/src/unexpected_error.rs	UnexpectedError	struct	pub		What the hook `on_unexpected_error` receives once a request answers the api's 500.
+sym	rust/seampact-runtime/src/unexpected_error.rs	UnexpectedError.fmt	method	public	3	
+sym	rust/seampact-runtime/src/unexpected_error.rs	log_unexpected_error	function	pub		Logs the failure through `tracing`, its path left out.
 file	rust/seampact-runtime/src/validator_errors.rs	The errors of the `validator` crate, as violations of the app's input rules.
 sym	rust/seampact-runtime/src/validator_errors.rs	COLLECTION_KEY	constant	private		The key under which `validator` keeps the errors of a collection's items inside another collection.
 sym	rust/seampact-runtime/src/validator_errors.rs	Place	struct	private	3	A value of the request, and what is known of its fields.

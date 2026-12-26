@@ -32,6 +32,7 @@ mod response_contract;
 mod strict_json;
 mod task_spawner;
 mod template;
+mod unexpected_error;
 #[cfg(feature = "validator")]
 mod validator_errors;
 mod violation;
@@ -64,6 +65,7 @@ pub use template::{
     AbsentMember, EachTemplate, GroupTemplate, Literal, MemberName, ObjectTemplate, SlotPath,
     Template, TemplateMember, TextPart,
 };
+pub use unexpected_error::{UnexpectedError, log_unexpected_error};
 #[cfg(feature = "validator")]
 pub use validator_errors::violations_from;
 pub use violation::Violation;

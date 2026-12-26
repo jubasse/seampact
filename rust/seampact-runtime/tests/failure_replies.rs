@@ -1,9 +1,13 @@
 //! The reply of each failure, in the error format the contract writes.
 
+mod event_log;
+
+use event_log::Log;
 use seampact_runtime::{
     AbsentMember, ApiContract, DelayHeader, DelayUnit, ErrorContract, ErrorFormat, Failure,
     FailureReply, Issue, Issues, MemberName, ObjectTemplate, OperationContract, RefusalContract,
     RefusalRole, Reply, RequestPart, RequestRefusal, SlotPath, Template, TemplateMember,
+    log_unexpected_error,
 };
 use serde::{Serialize, Serializer, ser};
 use serde_json::{Value, json};
@@ -268,6 +272,36 @@ fn the_cause_of_an_unexpected_failure_stays_out_of_the_reply() {
         answer.unexpected.map(|cause| cause.to_string()).as_deref(),
         Some("password=hunter2")
     );
+}
+
+#[test]
+fn the_log_of_an_unexpected_failure_names_its_operation_and_cause_but_not_its_path()
+-> Result<(), String> {
+    let answer = UPDATE_TASK.failure_reply(Failure::unexpected("the database is down"));
+    let cause = answer.unexpected.ok_or("the failure has no cause")?;
+    let failure = UPDATE_TASK.unexpected_error("PATCH", "/v1/links/a-secret", &cause);
+    let log = Log::default();
+
+    tracing::subscriber::with_default(log.clone(), || log_unexpected_error(failure));
+
+    let lines = log.lines();
+    let line = lines.first().ok_or("nothing is logged")?;
+
+    for shown in [
+        failure.api,
+        failure.operation,
+        "PATCH",
+        "the database is down",
+    ] {
+        assert!(line.contains(shown), "'{shown}' is not in: {line}");
+    }
+
+    assert_eq!(lines.len(), 1);
+    assert_eq!(failure.path, "/v1/links/a-secret");
+    assert!(!line.contains("a-secret"), "{line}");
+    assert!(!format!("{failure:?}").contains("a-secret"));
+
+    Ok(())
 }
 
 #[test]
