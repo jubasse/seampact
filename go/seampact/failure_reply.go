@@ -41,6 +41,10 @@ func (a *API) failure(operation *Operation, err error) failureReply {
 
 // declaredError is the operation's code for an error. Its own error is the cause of a 500.
 func (a *API) declaredError(operation *Operation, err error) (*ErrorContract, errorData, error) {
+	if _, isHookError := errors.AsType[*hookError](err); isHookError {
+		return nil, errorData{}, err
+	}
+
 	if refused, isRefused := refusalOf(err); isRefused {
 		return operation.refusalError(refused, err)
 	}
