@@ -712,6 +712,27 @@ pub(crate) static DIFF_TABLE: &[(DiffKind, RowCases)] = &[
                     (DiffPosition::None, INFORMATIVE),
                 ],
             ),
+            (
+                "identifier",
+                &[
+                    (DiffPosition::Output, BOTH),
+                    (DiffPosition::None, INFORMATIVE),
+                ],
+            ),
+            (
+                "relationship",
+                &[
+                    (DiffPosition::Output, BOTH),
+                    (DiffPosition::None, INFORMATIVE),
+                ],
+            ),
+            (
+                "request",
+                &[
+                    (DiffPosition::Output, BOTH),
+                    (DiffPosition::None, INFORMATIVE),
+                ],
+            ),
         ],
     ),
     (

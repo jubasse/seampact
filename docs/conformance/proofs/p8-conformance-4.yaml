@@ -138,8 +138,7 @@ proofs:
   - id: CHK-175
     fixtures: [fixtures/golden]
     tests:
-      - 'core: packages/core/diff/src/table/member-rows.test.ts#the member table every IR member has a row'
-      - 'core: packages/core/diff/src/table/member-rows.test.ts#the member table every row names an IR member'
+      - 'core: crates/diff-table/src/member_row.rs#the_table_has_one_row_for_each_member_of_the_ir_schema'
       - 'core: fixtures/expected/converted/diff/classification/classifies-operation-removed-removed-at-none/diff/report.txt#operation.removed'
       - 'core: fixtures/expected/converted/diff/classification/classifies-enum-value-added-at-output-when-output/diff/report.txt#enum.value added'
       - 'core: fixtures/expected/converted/diff/response-rows/classifies-responseheader-removed-required-at-outp/diff/report.txt#diff.policy.breaking'

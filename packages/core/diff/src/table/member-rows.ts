@@ -551,7 +551,20 @@ export const MEMBER_ROWS: Readonly<Record<string, MemberRows>> = {
     type: ANNOTATION_ONLY,
     idParam: ANNOTATION_ONLY,
     idProperty: ANNOTATION_ONLY,
+    relationships: ANNOTATION_ONLY,
   },
+  // Held whole by the resource of the operation.
+  Relationship: wholeMembers(ANNOTATION_ONLY, "name", "field", "many", "target", "origin"),
+  RelationshipTarget: wholeMembers(
+    ANNOTATION_ONLY,
+    "type",
+    "idParam",
+    "idProperty",
+    "item",
+    "memberPath",
+  ),
+  // The include parameter is classified among the operation's params.
+  OperationInclude: wholeMembers(ANNOTATION_ONLY, "param", "derivedFrom"),
   OperationExample: {
     status: ANNOTATION_ONLY,
     request: ANNOTATION_ONLY,
@@ -599,6 +612,7 @@ export const MEMBER_ROWS: Readonly<Record<string, MemberRows>> = {
     maturity: "maturity",
     internal: ANNOTATION_ONLY,
     csrf: "csrf",
+    include: ANNOTATION_ONLY,
     format: "operation.format",
     tags: ANNOTATION_ONLY,
     examples: ANNOTATION_ONLY,
@@ -620,8 +634,13 @@ export const MEMBER_ROWS: Readonly<Record<string, MemberRows>> = {
     success: fixed("format", "success"),
     meta: fixed("format", "meta"),
     error: fixed("format", "error"),
+    identifier: fixed("format", "identifier"),
+    relationship: fixed("format", "relationship"),
+    request: fixed("format", "request"),
     origin: ANNOTATION_ONLY,
   },
+  FormatRequest: wholeMembers("format", "include"),
+  IncludeRole: wholeMembers("format", "in", "name", "style"),
   PagingRequestRole: wholeMembers(
     "pagingStyle",
     "role",
@@ -654,6 +673,9 @@ export const MEMBER_ROWS: Readonly<Record<string, MemberRows>> = {
   ObjectTemplate: wholeMembers("format", "kind", "members", "merge"),
   ArrayTemplate: wholeMembers("format", "kind", "items"),
   EachTemplate: wholeMembers("format", "kind", "of", "as"),
+  SlotGroupKey: wholeMembers("format", "kind", "slot", "path"),
+  TextGroupKey: wholeMembers("format", "kind", "parts"),
+  GroupTemplate: wholeMembers("format", "kind", "of", "by", "as"),
 
   // the document and the api
   ContractIR: {

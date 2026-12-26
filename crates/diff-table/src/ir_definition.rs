@@ -209,6 +209,12 @@ pub enum IrDefinition {
     OperationMaturity,
     /// `OperationResource`.
     OperationResource,
+    /// `Relationship`.
+    Relationship,
+    /// `RelationshipTarget`.
+    RelationshipTarget,
+    /// `OperationInclude`.
+    OperationInclude,
     /// `OperationExample`.
     OperationExample,
     /// `Operation`.
@@ -225,6 +231,10 @@ pub enum IrDefinition {
     ErrorShape,
     /// `WireFormat`.
     WireFormat,
+    /// `FormatRequest`.
+    FormatRequest,
+    /// `IncludeRole`.
+    IncludeRole,
     /// `PagingRequestRole`.
     PagingRequestRole,
     /// `NamedTemplate`.
@@ -257,6 +267,12 @@ pub enum IrDefinition {
     ArrayTemplate,
     /// `EachTemplate`.
     EachTemplate,
+    /// `SlotGroupKey`.
+    SlotGroupKey,
+    /// `TextGroupKey`.
+    TextGroupKey,
+    /// `GroupTemplate`.
+    GroupTemplate,
     /// `ContractIR`.
     ContractIr,
     /// `PackRef`.
@@ -399,6 +415,9 @@ impl IrDefinition {
             Self::Deprecation => "Deprecation",
             Self::OperationMaturity => "OperationMaturity",
             Self::OperationResource => "OperationResource",
+            Self::Relationship => "Relationship",
+            Self::RelationshipTarget => "RelationshipTarget",
+            Self::OperationInclude => "OperationInclude",
             Self::OperationExample => "OperationExample",
             Self::Operation => "Operation",
             Self::HeaderTemplate => "HeaderTemplate",
@@ -407,6 +426,8 @@ impl IrDefinition {
             Self::MetaMember => "MetaMember",
             Self::ErrorShape => "ErrorShape",
             Self::WireFormat => "WireFormat",
+            Self::FormatRequest => "FormatRequest",
+            Self::IncludeRole => "IncludeRole",
             Self::PagingRequestRole => "PagingRequestRole",
             Self::NamedTemplate => "NamedTemplate",
             Self::PagingLink => "PagingLink",
@@ -423,6 +444,9 @@ impl IrDefinition {
             Self::ObjectTemplate => "ObjectTemplate",
             Self::ArrayTemplate => "ArrayTemplate",
             Self::EachTemplate => "EachTemplate",
+            Self::SlotGroupKey => "SlotGroupKey",
+            Self::TextGroupKey => "TextGroupKey",
+            Self::GroupTemplate => "GroupTemplate",
             Self::ContractIr => "ContractIR",
             Self::PackRef => "PackRef",
             Self::Surface => "Surface",

@@ -620,6 +620,35 @@ const ROW_CASES: RowCase[] = [
     },
   },
   {
+    kind: "format",
+    case: "identifier",
+    position: "output",
+    expected: "CS",
+    after: (ir) => {
+      entry(ir.formats, "bare").identifier = { kind: "literal", value: 1 };
+    },
+  },
+  {
+    kind: "format",
+    case: "relationship",
+    position: "output",
+    expected: "CS",
+    after: (ir) => {
+      entry(ir.formats, "bare").relationship = { kind: "literal", value: 2 };
+    },
+  },
+  {
+    kind: "format",
+    case: "request",
+    position: "output",
+    expected: "CS",
+    after: (ir) => {
+      entry(ir.formats, "bare").request = {
+        include: { in: "query", name: "include", style: "comma" },
+      };
+    },
+  },
+  {
     kind: "pagingStyle",
     case: "position",
     position: "input",

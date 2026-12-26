@@ -1966,6 +1966,7 @@ dependencies = [
  "seampact-diagnostics",
  "seampact-ir",
  "seampact-json",
+ "serde_json",
  "thiserror",
 ]
 
