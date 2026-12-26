@@ -36,6 +36,8 @@ type ErrorContract struct {
 	Nature string
 	// Title is empty when the contract writes none.
 	Title string
+	// RequiredParams are the names of the parameters it never goes without, a union's discriminator among them.
+	RequiredParams []string
 	// DelayHeader is nil for none.
 	DelayHeader *DelayHeader
 	// Sensitive parameters make a reply that no cache may store.

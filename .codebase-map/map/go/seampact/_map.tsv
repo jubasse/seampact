@@ -204,6 +204,15 @@ sym	go/seampact/json_value.go	member	struct	private	3	member is one member of an
 sym	go/seampact/json_value.go	readContainer	function	private	2	
 sym	go/seampact/json_value.go	readValue	function	private	2	
 sym	go/seampact/json_value.go	textValue	function	private	2	textValue is a string.
+file	go/seampact/middleware_refusal.go	
+sym	go/seampact/middleware_refusal.go	API.RenderRefusal	method	export	2	RenderRefusal writes a 401, a 403 or a 429 of the app's middleware as the operation's own: the code of the status's role, else its one co...
+sym	go/seampact/middleware_refusal.go	API.operationServing	method	private	2	
+sym	go/seampact/middleware_refusal.go	MiddlewareRefusal	struct	export	2	MiddlewareRefusal is a request the app's middleware refused outside the boundary.
+sym	go/seampact/middleware_refusal.go	Operation.codeOfRefusal	method	private	2	
+sym	go/seampact/middleware_refusal.go	Operation.middlewareError	method	private	3	middlewareError is the operation's code for a refusal.
+sym	go/seampact/middleware_refusal.go	delayOf	function	private	3	delayOf reads a Retry-After, seconds or a date, in milliseconds.
+sym	go/seampact/middleware_refusal.go	errorData.missing	method	private	3	
+sym	go/seampact/middleware_refusal.go	roleOfStatus	function	private	2	
 file	go/seampact/mounted.go	
 sym	go/seampact/mounted.go	API.Matches	method	export	2	Matches tells whether a path as received is one of the api's, whatever the method.
 sym	go/seampact/mounted.go	API.MountedUnder	method	export	2	MountedUnder tells whether the prefix of a group starts every base path, cut at a segment.
@@ -258,7 +267,7 @@ file	go/seampact/refusal.go
 sym	go/seampact/refusal.go	Issues.refusal	method	private	3	refusal is the error of a request that breaks its schemas.
 sym	go/seampact/refusal.go	RefusalContract	struct	export	2	RefusalContract is the code an operation answers a refusal with.
 sym	go/seampact/refusal.go	RefusalContract.data	method	private		
-sym	go/seampact/refusal.go	RefusalRole	type	export	2	RefusalRole is what the boundary refuses by itself, as the contract names it.
+sym	go/seampact/refusal.go	RefusalRole	type	export	2	RefusalRole is why a request is refused outside the hooks and the handler, as the contract names it.
 sym	go/seampact/refusal.go	refusalOf	function	private	2	refusalOf is false for an error that is not a refusal of the boundary.
 sym	go/seampact/refusal.go	refusedError	struct	private	2	refusedError ends a request the boundary refuses after step 1.
 sym	go/seampact/refusal.go	refusedError.Error	method	export	2	
