@@ -2,8 +2,8 @@
 
 use seampact_runtime::{
     AbsentMember, ApiContract, DelayHeader, DelayUnit, ErrorContract, ErrorFormat, Failure,
-    FailureReply, Issue, Issues, MemberName, OperationContract, RefusalContract, RefusalRole,
-    Reply, RequestPart, RequestRefusal, SlotPath, Template, TemplateMember,
+    FailureReply, Issue, Issues, MemberName, ObjectTemplate, OperationContract, RefusalContract,
+    RefusalRole, Reply, RequestPart, RequestRefusal, SlotPath, Template, TemplateMember,
 };
 use serde::{Serialize, Serializer, ser};
 use serde_json::{Value, json};
@@ -17,31 +17,29 @@ const fn member(name: &'static str) -> TemplateMember {
 
 static PROBLEM: ErrorFormat = ErrorFormat::new(
     "application/problem+json",
-    Template::Object {
-        members: &[
+    Template::Object(
+        ObjectTemplate::new(&[
             member("title"),
             member("status"),
             member("code"),
             member("nature"),
-        ],
-        merge: Some("params"),
-    },
+        ])
+        .merging("params"),
+    ),
     AbsentMember::Omitted,
 );
 
 /// An envelope that keeps the parameters apart and writes what is missing.
 static ENVELOPE: ErrorFormat = ErrorFormat::new(
     "application/json",
-    Template::Object {
-        members: &[TemplateMember::new(
-            MemberName::Fixed("error"),
-            Template::Object {
-                members: &[member("code"), member("title"), member("params")],
-                merge: None,
-            },
-        )],
-        merge: None,
-    },
+    Template::Object(ObjectTemplate::new(&[TemplateMember::new(
+        MemberName::Fixed("error"),
+        Template::Object(ObjectTemplate::new(&[
+            member("code"),
+            member("title"),
+            member("params"),
+        ])),
+    )])),
     AbsentMember::Null,
 );
 
@@ -70,18 +68,13 @@ static UPDATE_TASK: OperationContract = OperationContract::new(
     &PROBLEM,
     &[
         RefusalContract::new(RefusalRole::NotFound, &TASK_NOT_FOUND),
-        RefusalContract::new(RefusalRole::SchemaInvalid, &INVALID).with_params(Template::Object {
-            members: &[member("issues")],
-            merge: None,
-        }),
+        RefusalContract::new(RefusalRole::SchemaInvalid, &INVALID)
+            .with_params(Template::Object(ObjectTemplate::new(&[member("issues")]))),
         RefusalContract::new(RefusalRole::PayloadTooLarge, &TOO_LARGE).with_params(
-            Template::Object {
-                members: &[TemplateMember::new(
-                    MemberName::Fixed("limit"),
-                    Template::Slot(SlotPath::new("limitBytes", &[])),
-                )],
-                merge: None,
-            },
+            Template::Object(ObjectTemplate::new(&[TemplateMember::new(
+                MemberName::Fixed("limit"),
+                Template::Slot(SlotPath::new("limitBytes", &[])),
+            )])),
         ),
     ],
 );

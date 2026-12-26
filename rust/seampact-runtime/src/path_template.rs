@@ -12,6 +12,7 @@ const ESCAPE_DIGITS: usize = 2;
 
 /// One segment of a contract path.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum PathSegment {
     /// A text to find as is, still percent-encoded.
     Literal(&'static str),

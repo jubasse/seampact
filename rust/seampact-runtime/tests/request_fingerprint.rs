@@ -7,25 +7,22 @@ use seampact_runtime::{
 
 const TEXT: WireDecoding = WireDecoding::One(ScalarDecoding::Text);
 
-const CREATE_TASK: RequestContract = RequestContract {
-    path: PathTemplate::new(&[
-        PathSegment::Literal("v1"),
-        PathSegment::Literal("channels"),
-        PathSegment::Parameter(ParameterRule::new("channelId", TEXT)),
-        PathSegment::Literal("tasks"),
-    ]),
-    query: &[],
-    headers: &[
-        ParameterRule::new("authorization", TEXT),
-        ParameterRule::new("idempotency-key", TEXT),
-        ParameterRule::new("x-request-source", TEXT),
-    ],
-    body: Some(BodyContract::new(
-        "application/json",
-        1024,
-        RawBody::Dropped,
-    )),
-};
+const CREATE_TASK: RequestContract = RequestContract::new(PathTemplate::new(&[
+    PathSegment::Literal("v1"),
+    PathSegment::Literal("channels"),
+    PathSegment::Parameter(ParameterRule::new("channelId", TEXT)),
+    PathSegment::Literal("tasks"),
+]))
+.with_headers(&[
+    ParameterRule::new("authorization", TEXT),
+    ParameterRule::new("idempotency-key", TEXT),
+    ParameterRule::new("x-request-source", TEXT),
+])
+.with_body(BodyContract::new(
+    "application/json",
+    1024,
+    RawBody::Dropped,
+));
 
 /// The values of `idempotency-fingerprint.test.ts` in the Node server runtime.
 const NO_HEADER_FINGERPRINT: &str =

@@ -9,6 +9,7 @@ pub(crate) const MAX_REPORTED_ISSUES: usize = 100;
 
 /// The part of a request an issue is about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum RequestPart {
     /// A path parameter.
     Path,

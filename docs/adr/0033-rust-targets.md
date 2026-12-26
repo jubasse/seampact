@@ -47,6 +47,7 @@ Three crates on crates.io, at the generators' version ([ADR 0025](0025-runtime-p
 - The crates live in a Cargo workspace of their own, `rust/`, beside `jvm/`, `php/` and `python/`. The root workspace's minimum Rust is its pinned toolchain (ADR 0031), which is too high for apps.
 - ADR 0025's guards apply to `seampact-runtime` and the adapter crate. `generate` reads both installed versions from the app's `Cargo.lock` (`runtime.missing`, `runtime.version-mismatch`), and the constructor checks both again at start (`runtime.generated-for-other-version`).
 - `Options`, `BootError`, `ClaimId`, `IdempotencyClaim`, `IdempotencyBegin`, `StoredReply` and `Violation` are `#[non_exhaustive]` with constructors, so a minor release can add to them.
+- The tables the generated code writes (`RequestContract`, `IdempotencyContract`, the templates and the others) have private fields: a `const` constructor takes what is required and a `const` `with_` method each optional part, so a patch can add the optional field ADR 0025 allows. The enums only generated code or an adapter writes are `#[non_exhaustive]`.
 - `seampact-axum` also exports its per-request steps (body read, conversions, panic catch) without an `axum::Router`, for an adapter whose router cannot merge one.
 - Rust has no launcher: the app downloads the binary (ADR 0031, "Launchers").
 

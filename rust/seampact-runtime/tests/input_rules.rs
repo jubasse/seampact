@@ -3,8 +3,9 @@
 mod event_log;
 
 use seampact_runtime::{
-    AbsentMember, ApiContract, ErrorContract, ErrorFormat, MemberName, OperationContract,
-    RefusalContract, RefusalRole, RequestPart, SlotPath, Template, TemplateMember, Violation,
+    AbsentMember, ApiContract, ErrorContract, ErrorFormat, MemberName, ObjectTemplate,
+    OperationContract, RefusalContract, RefusalRole, RequestPart, SlotPath, Template,
+    TemplateMember, Violation,
 };
 use serde_json::{Value, json};
 
@@ -19,10 +20,7 @@ const fn slot(name: &'static str) -> TemplateMember {
 
 static FORMAT: ErrorFormat = ErrorFormat::new(
     "application/json",
-    Template::Object {
-        members: &[slot("code")],
-        merge: Some("params"),
-    },
+    Template::Object(ObjectTemplate::new(&[slot("code")]).merging("params")),
     AbsentMember::Omitted,
 );
 static INTERNAL: ErrorContract = ErrorContract::new("api.internal", 500, "failed");
@@ -30,10 +28,7 @@ static INVALID: ErrorContract = ErrorContract::new("api.invalid", 400, "refused"
 static API: ApiContract = ApiContract::new("tasks", &["/v1"], &FORMAT, &INTERNAL);
 
 static REFUSALS: &[RefusalContract] = &[RefusalContract::new(RefusalRole::SchemaInvalid, &INVALID)
-    .with_params(Template::Object {
-        members: &[slot("issues")],
-        merge: None,
-    })];
+    .with_params(Template::Object(ObjectTemplate::new(&[slot("issues")])))];
 
 const fn operation(id: &'static str) -> OperationContract {
     OperationContract::new(&API, id, &FORMAT, REFUSALS)

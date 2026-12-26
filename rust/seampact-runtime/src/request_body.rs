@@ -15,6 +15,7 @@ const UTF8_CHARSETS: [&str; 2] = ["utf-8", "utf8"];
 
 /// Whether the decoded request keeps the bytes of its body.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum RawBody {
     /// Only the value is kept.
     Dropped,

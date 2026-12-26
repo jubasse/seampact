@@ -3,7 +3,8 @@
 use seampact_runtime::{
     AbsentMember, ApiContract, Authentication, CredentialLocation, CredentialSource, Credentials,
     Decision, ErrorContract, ErrorFormat, Failure, Headers, IdentityContract, Issue, Issues,
-    OperationContract, RefusalContract, RefusalRole, RequestPart, ScopeResolution, Template,
+    ObjectTemplate, OperationContract, RefusalContract, RefusalRole, RequestPart, ScopeResolution,
+    Template,
 };
 
 static SOURCES: &[CredentialSource] = &[
@@ -16,10 +17,7 @@ static WRITER: IdentityContract = READER.with_csrf_header("X-CSRF-Token");
 
 static FORMAT: ErrorFormat = ErrorFormat::new(
     "application/json",
-    Template::Object {
-        members: &[],
-        merge: None,
-    },
+    Template::Object(ObjectTemplate::new(&[])),
     AbsentMember::Omitted,
 );
 static INTERNAL: ErrorContract = ErrorContract::new("api.internal", 500, "failed");

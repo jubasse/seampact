@@ -17,33 +17,28 @@ const LIMIT_BYTES: usize = 64;
 const JSON_BODY: BodyContract =
     BodyContract::new("application/json", LIMIT_BYTES, RawBody::Dropped);
 
-const UPDATE_TASK: RequestContract = RequestContract {
-    path: PathTemplate::new(&[
-        PathSegment::Literal("tasks"),
-        PathSegment::Parameter(ParameterRule::new(
-            "taskId",
-            WireDecoding::One(ScalarDecoding::Text),
-        )),
-    ]),
-    query: &[ParameterRule::new(
-        "dryRun",
-        WireDecoding::One(ScalarDecoding::Boolean),
-    )],
-    headers: &[
-        ParameterRule::new("x-attempt", WireDecoding::One(ScalarDecoding::Number)),
-        ParameterRule::new("x-tags", WireDecoding::CommaList(ScalarDecoding::Text)),
-    ],
-    body: Some(JSON_BODY),
-};
-
-const SIGNED_TASK: RequestContract = RequestContract {
-    body: Some(BodyContract::new(
-        "application/json",
-        LIMIT_BYTES,
-        RawBody::Kept,
+const UPDATE_TASK: RequestContract = RequestContract::new(PathTemplate::new(&[
+    PathSegment::Literal("tasks"),
+    PathSegment::Parameter(ParameterRule::new(
+        "taskId",
+        WireDecoding::One(ScalarDecoding::Text),
     )),
-    ..UPDATE_TASK
-};
+]))
+.with_query(&[ParameterRule::new(
+    "dryRun",
+    WireDecoding::One(ScalarDecoding::Boolean),
+)])
+.with_headers(&[
+    ParameterRule::new("x-attempt", WireDecoding::One(ScalarDecoding::Number)),
+    ParameterRule::new("x-tags", WireDecoding::CommaList(ScalarDecoding::Text)),
+])
+.with_body(JSON_BODY);
+
+const SIGNED_TASK: RequestContract = UPDATE_TASK.with_body(BodyContract::new(
+    "application/json",
+    LIMIT_BYTES,
+    RawBody::Kept,
+));
 
 const TOO_LARGE: RequestRefusal = RequestRefusal::PayloadTooLarge {
     limit_bytes: LIMIT_BYTES,
@@ -252,12 +247,11 @@ fn a_signed_operation_keeps_the_decompressed_bytes() {
 
 #[test]
 fn an_operation_without_a_body_never_reads_one() {
-    let contract = RequestContract {
-        body: None,
-        ..UPDATE_TASK
-    };
+    const LIST_TASKS: RequestContract =
+        RequestContract::new(PathTemplate::new(&[PathSegment::Literal("tasks")]));
+
     let headers = Headers::from_iter([("content-length", "1000")]);
-    let head = contract.open("/tasks/1", "", &headers).unwrap();
+    let head = LIST_TASKS.open("/tasks", "", &headers).unwrap();
 
     assert_eq!(head.body_limit_bytes(), None);
     assert_eq!(head.decode_body(b"not read").unwrap().body(), None);

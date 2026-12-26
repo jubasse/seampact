@@ -1,8 +1,8 @@
 //! The reply of a handler's result.
 
 use seampact_runtime::{
-    AbsentMember, EmptyResponse, Failure, Headers, JsonResponse, MemberName, Reply, SlotPath,
-    Template, TemplateMember,
+    AbsentMember, EmptyResponse, Failure, Headers, JsonResponse, MemberName, ObjectTemplate, Reply,
+    SlotPath, Template, TemplateMember,
 };
 use serde_json::json;
 
@@ -33,23 +33,20 @@ fn a_bare_payload_is_the_whole_body() -> Result<(), Failure> {
 
 #[test]
 fn an_envelope_holds_the_payload_even_a_null_one() -> Result<(), Failure> {
-    const ENVELOPE: Template = Template::Object {
-        members: &[
-            TemplateMember::new(
-                MemberName::Fixed("data"),
-                Template::Slot(SlotPath::new("payload", &[])),
-            ),
-            TemplateMember::new(
-                MemberName::Fixed("self"),
-                Template::Slot(SlotPath::new("path", &[])),
-            ),
-            TemplateMember::new(
-                MemberName::Fixed("status"),
-                Template::Slot(SlotPath::new("status", &[])),
-            ),
-        ],
-        merge: None,
-    };
+    const ENVELOPE: Template = Template::Object(ObjectTemplate::new(&[
+        TemplateMember::new(
+            MemberName::Fixed("data"),
+            Template::Slot(SlotPath::new("payload", &[])),
+        ),
+        TemplateMember::new(
+            MemberName::Fixed("self"),
+            Template::Slot(SlotPath::new("path", &[])),
+        ),
+        TemplateMember::new(
+            MemberName::Fixed("status"),
+            Template::Slot(SlotPath::new("status", &[])),
+        ),
+    ]));
     let response =
         JsonResponse::new(200, "application/json").enveloped(ENVELOPE, AbsentMember::Omitted);
 

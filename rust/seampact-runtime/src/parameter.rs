@@ -9,6 +9,7 @@ const LIST_SEPARATOR: char = ',';
 
 /// How one value is written.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum ScalarDecoding {
     /// As is.
     Text,
@@ -36,6 +37,7 @@ impl ScalarDecoding {
 
 /// How a parameter is written.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum WireDecoding {
     /// One value.
     One(ScalarDecoding),

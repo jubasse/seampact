@@ -14,9 +14,9 @@ use seampact_runtime::{
     AbsentMember, ApiContract, BoxError, Caller, ClaimId, Claimed, DecodedRequest, EmptyResponse,
     ErrorContract, ErrorFormat, Failure, Headers, IdempotencyBegin, IdempotencyClaim,
     IdempotencyContract, IdempotencyGuard, IdempotencyKeyParts, IdempotencyStore, Method,
-    OperationContract, ParameterRule, PathSegment, PathTemplate, RefusalContract, RefusalRole,
-    Reply, RequestContract, RequestRefusal, ScalarDecoding, StoreTask, StoredReply, TaskSpawner,
-    Template, WireDecoding, idempotency_key, request_fingerprint,
+    ObjectTemplate, OperationContract, ParameterRule, PathSegment, PathTemplate, RefusalContract,
+    RefusalRole, Reply, RequestContract, RequestRefusal, ScalarDecoding, StoreTask, StoredReply,
+    TaskSpawner, Template, WireDecoding, idempotency_key, request_fingerprint,
 };
 use serde_json::json;
 
@@ -30,10 +30,7 @@ const NO_CALL: [Call; 0] = [];
 
 static FORMAT: ErrorFormat = ErrorFormat::new(
     "application/json",
-    Template::Object {
-        members: &[],
-        merge: None,
-    },
+    Template::Object(ObjectTemplate::new(&[])),
     AbsentMember::Omitted,
 );
 static INTERNAL: ErrorContract = ErrorContract::new("api.internal", 500, "failed");
@@ -49,24 +46,24 @@ static CREATE_TASK: OperationContract = OperationContract::new(
         RefusalContract::new(RefusalRole::IdempotencyKeyReused, &KEY_REUSED),
     ],
 );
-static IDEMPOTENCY: IdempotencyContract = IdempotencyContract {
-    operation: &CREATE_TASK,
-    method: Method::Post,
-    path: PATH,
-    key_header: "Idempotency-Key",
-    replay_header: "Idempotency-Replayed",
-    counted_headers: &["x-source"],
-    lifetime: LIFETIME,
-};
-static REQUEST: RequestContract = RequestContract {
-    path: PathTemplate::new(&[PathSegment::Literal("v1"), PathSegment::Literal("tasks")]),
-    query: &[ParameterRule::new("title", TEXT)],
-    headers: &[
-        ParameterRule::new("idempotency-key", TEXT),
-        ParameterRule::new("x-source", TEXT),
-    ],
-    body: None,
-};
+static IDEMPOTENCY: IdempotencyContract = IdempotencyContract::new(
+    &CREATE_TASK,
+    Method::Post,
+    PATH,
+    "Idempotency-Key",
+    "Idempotency-Replayed",
+    LIFETIME,
+)
+.with_counted_headers(&["x-source"]);
+static REQUEST: RequestContract = RequestContract::new(PathTemplate::new(&[
+    PathSegment::Literal("v1"),
+    PathSegment::Literal("tasks"),
+]))
+.with_query(&[ParameterRule::new("title", TEXT)])
+.with_headers(&[
+    ParameterRule::new("idempotency-key", TEXT),
+    ParameterRule::new("x-source", TEXT),
+]);
 
 fn locked<Shared>(shared: &Mutex<Shared>) -> MutexGuard<'_, Shared> {
     shared.lock().unwrap_or_else(PoisonError::into_inner)
@@ -407,10 +404,7 @@ fn a_claim_names_its_request_and_its_owner() {
     let app = App::default();
     let request = request(Some("k1"), "Plan").unwrap();
     let principal = json!({ "id": "u_1" });
-    let caller = Caller {
-        identity: "user",
-        principal: &principal,
-    };
+    let caller = Caller::new("user", &principal);
     let mut owners = Vec::new();
 
     for _ in 0..2 {
@@ -427,13 +421,11 @@ fn a_claim_names_its_request_and_its_owner() {
 
         assert_eq!(
             claim.id.key,
-            idempotency_key(&IdempotencyKeyParts {
-                api: "tasks",
-                operation: "createTask",
-                identity: Some("user"),
-                principal: Some(&principal),
-                client_key: "k1",
-            })
+            idempotency_key(
+                &IdempotencyKeyParts::new("tasks", "createTask", "k1")
+                    .with_identity("user")
+                    .with_principal(&principal)
+            )
         );
         assert_eq!(
             claim.fingerprint,
@@ -778,10 +770,7 @@ fn debug_shows_no_value_of_a_stored_reply_nor_of_a_caller() {
     let headers = Headers::from_iter([("set-cookie", "s3cret")]);
     let stored = IdempotencyBegin::Replay(StoredReply::new(200, headers, b"s3cret".to_vec()));
     let principal = json!("s3cret");
-    let caller = Caller {
-        identity: "user",
-        principal: &principal,
-    };
+    let caller = Caller::new("user", &principal);
     let shown = format!("{stored:?} {caller:?}");
 
     assert!(

@@ -22,6 +22,9 @@ file	rust/seampact-runtime/src/digest.rs	The SHA-256 digests of the boundary, wi
 sym	rust/seampact-runtime/src/digest.rs	BASE64_URL_ALPHABET	constant	private		
 sym	rust/seampact-runtime/src/digest.rs	IdempotencyKeyParts	struct	pub		What keeps the idempotency keys of two callers, operations or apis apart.
 sym	rust/seampact-runtime/src/digest.rs	IdempotencyKeyParts.fmt	method	public	3	
+sym	rust/seampact-runtime/src/digest.rs	IdempotencyKeyParts.new	method	pub		The key an anonymous caller sent, for the contract's ids of the api and the operation.
+sym	rust/seampact-runtime/src/digest.rs	IdempotencyKeyParts.with_identity	method	pub		The same for a caller that identity authenticated.
+sym	rust/seampact-runtime/src/digest.rs	IdempotencyKeyParts.with_principal	method	pub		The same for the caller of that validated principal.
 sym	rust/seampact-runtime/src/digest.rs	base64_url	function	private	2	
 sym	rust/seampact-runtime/src/digest.rs	idempotency_key	function	pub		The fixed-size key an idempotency store keeps for a request.
 sym	rust/seampact-runtime/src/digest.rs	list_digest	function	private	5	
@@ -85,14 +88,17 @@ file	rust/seampact-runtime/src/idempotency.rs	What the contract says of an opera
 sym	rust/seampact-runtime/src/idempotency.rs	CLAIM_ENDED_EARLY	constant	private		
 sym	rust/seampact-runtime/src/idempotency.rs	Caller	struct	pub		The authenticated caller of a request: the keys of two callers never meet.
 sym	rust/seampact-runtime/src/idempotency.rs	Caller.fmt	method	public	3	
+sym	rust/seampact-runtime/src/idempotency.rs	Caller.new	method	pub		The caller an identity authenticated, with its validated principal.
 sym	rust/seampact-runtime/src/idempotency.rs	Claimed	enum	pub		What a request may do once its key is claimed.
 sym	rust/seampact-runtime/src/idempotency.rs	Claimed.fmt	method	public	5	
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract	struct	pub		What the contract says of an operation whose retries are safe.
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.begin	method	private	2	
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.claim	method	pub	4	Claims the key of a request that passed its validation, before the app's input rules and the handler.
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.client_key	method	private	3	
+sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.new	method	pub	2	An operation by its method and its declared path, with the `{name}` parameters.
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.new_claim	method	private	2	
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.replay	method	private	3	Only a success says it is a replay, as on every seampact server.
+sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.with_counted_headers	method	pub		The same with the declared headers that tell two requests apart, in lower case.
 sym	rust/seampact-runtime/src/idempotency.rs	OWNER_TOKEN_BYTES	constant	private		
 sym	rust/seampact-runtime/src/idempotency.rs	new_owner_token	function	private	2	
 sym	rust/seampact-runtime/src/idempotency.rs	refused	function	private	3	
@@ -261,14 +267,18 @@ sym	rust/seampact-runtime/src/reply.rs	Reply.status	method	pub	7	The HTTP status
 sym	rust/seampact-runtime/src/reply.rs	SERVER_ERROR_STATUS	constant	pub(crate)		
 file	rust/seampact-runtime/src/request.rs	Step 1 of the check order: the raw request read as the contract writes it.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest	struct	pub	3	A request as the contract's types write it, not validated yet.
-sym	rust/seampact-runtime/src/request.rs	DecodedRequest.body	method	pub	20	The body; none when none was sent, which differs from a `null` one.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.body	method	pub	24	The body; none when none was sent, which differs from a `null` one.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest.fmt	method	public	5	
-sym	rust/seampact-runtime/src/request.rs	DecodedRequest.headers	method	pub	13	The declared headers by lower-case name.
-sym	rust/seampact-runtime/src/request.rs	DecodedRequest.path	method	pub	13	The path parameters by name.
-sym	rust/seampact-runtime/src/request.rs	DecodedRequest.query	method	pub	10	The query parameters by name, undeclared ones included.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.headers	method	pub	16	The declared headers by lower-case name.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.path	method	pub	15	The path parameters by name.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.query	method	pub	13	The query parameters by name, undeclared ones included.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest.raw_body	method	pub		The bytes a signature covers, when the contract keeps them and a body was sent.
 sym	rust/seampact-runtime/src/request.rs	RequestContract	struct	pub		What the contract says of an operation's request.
+sym	rust/seampact-runtime/src/request.rs	RequestContract.new	method	pub		A request with that path and nothing else: a body sent all the same is never read.
 sym	rust/seampact-runtime/src/request.rs	RequestContract.open	method	pub		Decodes all that comes before the body.
+sym	rust/seampact-runtime/src/request.rs	RequestContract.with_body	method	pub		The same with the body the operation accepts.
+sym	rust/seampact-runtime/src/request.rs	RequestContract.with_headers	method	pub		The same with the headers the operation declares, named in lower case.
+sym	rust/seampact-runtime/src/request.rs	RequestContract.with_query	method	pub		The same with the query parameters the operation declares.
 sym	rust/seampact-runtime/src/request.rs	RequestHead	struct	pub	3	A request decoded up to its body.
 sym	rust/seampact-runtime/src/request.rs	RequestHead.body_limit_bytes	method	pub		The most bytes to read from the body; none when it is not to be read at all.
 sym	rust/seampact-runtime/src/request.rs	RequestHead.decode_body	method	pub		Completes the request with the bytes of its body as received, empty when there is none.
@@ -344,17 +354,24 @@ sym	rust/seampact-runtime/src/task_spawner.rs	TaskSpawner.spawn	method	pub(crate
 sym	rust/seampact-runtime/src/task_spawner.rs	lock	function	private	5	A poisoned lock still holds a whole value: nothing that can panic runs between two of its writes.
 file	rust/seampact-runtime/src/template.rs	The wire templates of a contract's formats, filled with the values of one reply.
 sym	rust/seampact-runtime/src/template.rs	AbsentMember	enum	pub		How a format writes a member that has no value.
+sym	rust/seampact-runtime/src/template.rs	EachTemplate	struct	pub		What a template writes for each element of a slot.
+sym	rust/seampact-runtime/src/template.rs	EachTemplate.new	method	pub	4	The slot that holds the elements, and the template read with the slot `item` holding one of them.
+sym	rust/seampact-runtime/src/template.rs	GroupTemplate	struct	pub		What a template writes for each element of a slot, and the key it goes under.
+sym	rust/seampact-runtime/src/template.rs	GroupTemplate.new	method	pub	5	The slot that holds the elements, then the key and the template read with the slot `item` holding one of them.
 sym	rust/seampact-runtime/src/template.rs	ITEM_SLOT	constant	private		The slot `Each` and `Group` bind to the element they render.
 sym	rust/seampact-runtime/src/template.rs	Literal	enum	pub		A fixed value a template writes.
 sym	rust/seampact-runtime/src/template.rs	Literal.value	method	private	5	
 sym	rust/seampact-runtime/src/template.rs	MemberName	enum	pub		How a template names a member of an object.
+sym	rust/seampact-runtime/src/template.rs	ObjectTemplate	struct	pub		The members of an object a template writes.
+sym	rust/seampact-runtime/src/template.rs	ObjectTemplate.merging	method	pub		The same joined by the members of the object in a slot, which win over those of the same name.
+sym	rust/seampact-runtime/src/template.rs	ObjectTemplate.new	method	pub	3	An object with those members.
 sym	rust/seampact-runtime/src/template.rs	Scope	struct	private	4	The values a template reads: the reply's, and the element an `Each` or a `Group` is at.
 sym	rust/seampact-runtime/src/template.rs	Scope.elements	method	private	5	
-sym	rust/seampact-runtime/src/template.rs	Scope.slot	method	private	16	
+sym	rust/seampact-runtime/src/template.rs	Scope.slot	method	private	18	
 sym	rust/seampact-runtime/src/template.rs	SlotPath	struct	pub		A value of the reply: a slot, and the members that lead from it to the value.
 sym	rust/seampact-runtime/src/template.rs	SlotPath.new	method	pub		The value of a slot, or of the member the names lead to inside it.
 sym	rust/seampact-runtime/src/template.rs	SlotPath.read	method	private		
-sym	rust/seampact-runtime/src/template.rs	Template	enum	pub	3	The JSON a wire format writes, with slots for the values of a reply.
+sym	rust/seampact-runtime/src/template.rs	Template	enum	pub	7	The JSON a wire format writes, with slots for the values of a reply.
 sym	rust/seampact-runtime/src/template.rs	Template.render	method	pub(crate)	2	The value written at the top of a body or of an error's parameters: `{}` when it has none.
 sym	rust/seampact-runtime/src/template.rs	Template.render_in	method	private	2	
 sym	rust/seampact-runtime/src/template.rs	TemplateMember	struct	pub		A member of an object a template writes.
@@ -362,7 +379,7 @@ sym	rust/seampact-runtime/src/template.rs	TemplateMember.new	method	pub	2	A memb
 sym	rust/seampact-runtime/src/template.rs	TextPart	enum	pub		A piece of a text a template composes.
 sym	rust/seampact-runtime/src/template.rs	group	function	private	2	
 sym	rust/seampact-runtime/src/template.rs	member_name	function	private	2	
-sym	rust/seampact-runtime/src/template.rs	object	function	private	6	
+sym	rust/seampact-runtime/src/template.rs	object	function	private	9	
 sym	rust/seampact-runtime/src/template.rs	scalar_text	function	private	3	A string as it is, a number or a boolean as JavaScript writes it; nothing else reads as text.
 sym	rust/seampact-runtime/src/template.rs	text	function	private	6	
 file	rust/seampact-runtime/src/validator_errors.rs	The errors of the `validator` crate, as violations of the app's input rules.

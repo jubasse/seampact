@@ -61,7 +61,8 @@ pub use request_body::{BodyContract, RawBody};
 pub use response_contract::{EmptyResponse, JsonResponse};
 pub use task_spawner::{StoreTask, TaskSpawner};
 pub use template::{
-    AbsentMember, Literal, MemberName, SlotPath, Template, TemplateMember, TextPart,
+    AbsentMember, EachTemplate, GroupTemplate, Literal, MemberName, ObjectTemplate, SlotPath,
+    Template, TemplateMember, TextPart,
 };
 #[cfg(feature = "validator")]
 pub use validator_errors::violations_from;

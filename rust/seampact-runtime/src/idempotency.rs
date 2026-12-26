@@ -26,29 +26,31 @@ const CLAIM_ENDED_EARLY: &str = "the task that claims a key in the idempotency s
 /// What the contract says of an operation whose retries are safe.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct IdempotencyContract {
-    /// The operation.
-    pub operation: &'static OperationContract,
-    /// Its method.
-    pub method: Method,
-    /// Its declared path, with the `{name}` parameters.
-    pub path: &'static str,
-    /// The header that holds the client's key.
-    pub key_header: &'static str,
-    /// The header that marks a replayed success.
-    pub replay_header: &'static str,
-    /// In lower case, the declared headers that tell two requests apart. A credential is never one.
-    pub counted_headers: &'static [&'static str],
-    /// How long a key is remembered.
-    pub lifetime: Duration,
+    operation: &'static OperationContract,
+    method: Method,
+    path: &'static str,
+    key_header: &'static str,
+    replay_header: &'static str,
+    counted_headers: &'static [&'static str],
+    lifetime: Duration,
 }
 
 /// The authenticated caller of a request: the keys of two callers never meet.
 #[derive(Clone, Copy)]
 pub struct Caller<'request> {
-    /// The identity that authenticated the caller.
-    pub identity: &'request str,
-    /// The validated principal.
-    pub principal: &'request Value,
+    identity: &'request str,
+    principal: &'request Value,
+}
+
+impl<'request> Caller<'request> {
+    /// The caller an identity authenticated, with its validated principal.
+    #[must_use]
+    pub const fn new(identity: &'request str, principal: &'request Value) -> Self {
+        Self {
+            identity,
+            principal,
+        }
+    }
 }
 
 impl fmt::Debug for Caller<'_> {
@@ -80,6 +82,38 @@ impl<Store: IdempotencyStore> fmt::Debug for Claimed<Store> {
 }
 
 impl IdempotencyContract {
+    /// An operation by its method and its declared path, with the `{name}` parameters.
+    ///
+    /// `key_header` holds the client's key, and `replay_header` marks a replayed success. A key is remembered for the
+    /// `lifetime`.
+    #[must_use]
+    pub const fn new(
+        operation: &'static OperationContract,
+        method: Method,
+        path: &'static str,
+        key_header: &'static str,
+        replay_header: &'static str,
+        lifetime: Duration,
+    ) -> Self {
+        Self {
+            operation,
+            method,
+            path,
+            key_header,
+            replay_header,
+            counted_headers: &[],
+            lifetime,
+        }
+    }
+
+    /// The same with the declared headers that tell two requests apart, in lower case. A credential is never one.
+    #[must_use]
+    pub const fn with_counted_headers(mut self, names: &'static [&'static str]) -> Self {
+        self.counted_headers = names;
+
+        self
+    }
+
     /// Claims the key of a request that passed its validation, before the app's input rules and the handler.
     ///
     /// Without a key from the client, the guard it starts records nothing. No `caller` is an anonymous one.
@@ -165,13 +199,15 @@ impl IdempotencyContract {
         caller: Option<Caller<'_>>,
     ) -> Result<IdempotencyClaim, Failure> {
         let (api, operation) = (self.operation.api.id, self.operation.id);
-        let key = digest::idempotency_key(&IdempotencyKeyParts {
-            api,
-            operation,
-            identity: caller.map(|caller| caller.identity),
-            principal: caller.map(|caller| caller.principal),
-            client_key,
-        });
+        let mut key_parts = IdempotencyKeyParts::new(api, operation, client_key);
+
+        if let Some(caller) = caller {
+            key_parts = key_parts
+                .with_identity(caller.identity)
+                .with_principal(caller.principal);
+        }
+
+        let key = digest::idempotency_key(&key_parts);
         let fingerprint =
             digest::request_fingerprint(self.method, self.path, request, self.counted_headers);
 

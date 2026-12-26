@@ -15,17 +15,48 @@ use crate::request_body::{BodyContract, DecodedBody, PendingBody};
 /// What the contract says of an operation's request.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct RequestContract {
-    /// The path, with its parameters.
-    pub path: PathTemplate,
-    /// The query parameters.
-    pub query: &'static [ParameterRule],
-    /// The headers, named in lower case.
-    pub headers: &'static [ParameterRule],
-    /// The body; none when the operation takes none, and one sent is then never read.
-    pub body: Option<BodyContract>,
+    path: PathTemplate,
+    query: &'static [ParameterRule],
+    headers: &'static [ParameterRule],
+    body: Option<BodyContract>,
 }
 
 impl RequestContract {
+    /// A request with that path and nothing else: a body sent all the same is never read.
+    #[must_use]
+    pub const fn new(path: PathTemplate) -> Self {
+        Self {
+            path,
+            query: &[],
+            headers: &[],
+            body: None,
+        }
+    }
+
+    /// The same with the query parameters the operation declares.
+    #[must_use]
+    pub const fn with_query(mut self, query: &'static [ParameterRule]) -> Self {
+        self.query = query;
+
+        self
+    }
+
+    /// The same with the headers the operation declares, named in lower case.
+    #[must_use]
+    pub const fn with_headers(mut self, headers: &'static [ParameterRule]) -> Self {
+        self.headers = headers;
+
+        self
+    }
+
+    /// The same with the body the operation accepts.
+    #[must_use]
+    pub const fn with_body(mut self, body: BodyContract) -> Self {
+        self.body = Some(body);
+
+        self
+    }
+
     /// Decodes all that comes before the body.
     ///
     /// The path and the query are those of the request line, still percent-encoded and without the

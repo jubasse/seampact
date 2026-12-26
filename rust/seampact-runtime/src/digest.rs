@@ -15,16 +15,45 @@ const BASE64_URL_ALPHABET: &[u8; 64] =
 /// What keeps the idempotency keys of two callers, operations or apis apart.
 #[derive(Clone, Copy)]
 pub struct IdempotencyKeyParts<'request> {
-    /// The contract's api id.
-    pub api: &'request str,
-    /// The contract's operation id.
-    pub operation: &'request str,
-    /// The identity that authenticated the caller; none on a public operation.
-    pub identity: Option<&'request str>,
-    /// The validated principal; none for an anonymous caller.
-    pub principal: Option<&'request Value>,
-    /// The key the client sent.
-    pub client_key: &'request str,
+    api: &'request str,
+    operation: &'request str,
+    identity: Option<&'request str>,
+    principal: Option<&'request Value>,
+    client_key: &'request str,
+}
+
+impl<'request> IdempotencyKeyParts<'request> {
+    /// The key an anonymous caller sent, for the contract's ids of the api and the operation.
+    #[must_use]
+    pub const fn new(
+        api: &'request str,
+        operation: &'request str,
+        client_key: &'request str,
+    ) -> Self {
+        Self {
+            api,
+            operation,
+            identity: None,
+            principal: None,
+            client_key,
+        }
+    }
+
+    /// The same for a caller that identity authenticated.
+    #[must_use]
+    pub const fn with_identity(mut self, identity: &'request str) -> Self {
+        self.identity = Some(identity);
+
+        self
+    }
+
+    /// The same for the caller of that validated principal.
+    #[must_use]
+    pub const fn with_principal(mut self, principal: &'request Value) -> Self {
+        self.principal = Some(principal);
+
+        self
+    }
 }
 
 impl fmt::Debug for IdempotencyKeyParts<'_> {
@@ -206,13 +235,7 @@ mod tests {
 
     #[test]
     fn a_request_without_a_principal_keys_as_the_shared_vector() {
-        let parts = IdempotencyKeyParts {
-            api: "tasks",
-            operation: "createTask",
-            identity: Some("user"),
-            principal: None,
-            client_key: "key-1",
-        };
+        let parts = IdempotencyKeyParts::new("tasks", "createTask", "key-1").with_identity("user");
 
         assert_eq!(
             idempotency_key(&parts),
@@ -223,13 +246,11 @@ mod tests {
     #[test]
     fn principals_split_the_keys_and_the_order_of_their_members_does_not() {
         let key_of = |principal: &Value| {
-            idempotency_key(&IdempotencyKeyParts {
-                api: "tasks",
-                operation: "createTask",
-                identity: Some("user"),
-                principal: Some(principal),
-                client_key: "key-1",
-            })
+            idempotency_key(
+                &IdempotencyKeyParts::new("tasks", "createTask", "key-1")
+                    .with_identity("user")
+                    .with_principal(principal),
+            )
         };
 
         let first: Value = serde_json::from_str(r#"{"userId":"u1","plan":"pro"}"#).unwrap();
@@ -245,13 +266,9 @@ mod tests {
     #[test]
     fn debug_shows_neither_the_principal_nor_the_client_key() {
         let principal = json!({"email": "secret@example.com"});
-        let parts = IdempotencyKeyParts {
-            api: "tasks",
-            operation: "createTask",
-            identity: Some("user"),
-            principal: Some(&principal),
-            client_key: "secret-key",
-        };
+        let parts = IdempotencyKeyParts::new("tasks", "createTask", "secret-key")
+            .with_identity("user")
+            .with_principal(&principal);
 
         assert!(!format!("{parts:?}").contains("secret"));
     }

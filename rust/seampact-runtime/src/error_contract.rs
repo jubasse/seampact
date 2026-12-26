@@ -10,6 +10,7 @@ const MILLISECONDS_PER_SECOND: f64 = 1000.0;
 
 /// The unit a header writes a delay in.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum DelayUnit {
     /// Whole seconds, rounded up.
     Seconds,

@@ -30,6 +30,7 @@ impl SlotPath {
 
 /// A piece of a text a template composes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum TextPart {
     /// Fixed text.
     Fixed(&'static str),
@@ -39,6 +40,7 @@ pub enum TextPart {
 
 /// A fixed value a template writes.
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[non_exhaustive]
 pub enum Literal {
     /// `null`.
     Null,
@@ -66,6 +68,7 @@ impl Literal {
 
 /// How a template names a member of an object.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum MemberName {
     /// Always this name.
     Fixed(&'static str),
@@ -88,8 +91,68 @@ impl TemplateMember {
     }
 }
 
+/// The members of an object a template writes.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ObjectTemplate {
+    members: &'static [TemplateMember],
+    merge: Option<&'static str>,
+}
+
+impl ObjectTemplate {
+    /// An object with those members.
+    #[must_use]
+    pub const fn new(members: &'static [TemplateMember]) -> Self {
+        Self {
+            members,
+            merge: None,
+        }
+    }
+
+    /// The same joined by the members of the object in a slot, which win over those of the same name.
+    #[must_use]
+    pub const fn merging(mut self, slot: &'static str) -> Self {
+        self.merge = Some(slot);
+
+        self
+    }
+}
+
+/// What a template writes for each element of a slot.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct EachTemplate {
+    of: &'static str,
+    item: &'static Template,
+}
+
+impl EachTemplate {
+    /// The slot that holds the elements, and the template read with the slot `item` holding one of them.
+    #[must_use]
+    pub const fn new(of: &'static str, item: &'static Template) -> Self {
+        Self { of, item }
+    }
+}
+
+/// What a template writes for each element of a slot, and the key it goes under.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct GroupTemplate {
+    of: &'static str,
+    by: &'static [TextPart],
+    item: &'static Template,
+}
+
+impl GroupTemplate {
+    /// The slot that holds the elements, then the key and the template read with the slot `item` holding one of them.
+    ///
+    /// An element without a key is dropped.
+    #[must_use]
+    pub const fn new(of: &'static str, by: &'static [TextPart], item: &'static Template) -> Self {
+        Self { of, by, item }
+    }
+}
+
 /// How a format writes a member that has no value.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum AbsentMember {
     /// The member is left out.
     Omitted,
@@ -101,6 +164,7 @@ pub enum AbsentMember {
 ///
 /// A slot the reply does not fill has no value, which differs from one filled with `null`.
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[non_exhaustive]
 pub enum Template {
     /// A value of the reply as it is.
     Slot(SlotPath),
@@ -109,30 +173,13 @@ pub enum Template {
     /// A fixed value.
     Literal(Literal),
     /// An object; no value when no member has one.
-    Object {
-        /// The members of the format.
-        members: &'static [TemplateMember],
-        /// The slot whose own members join them, and win over those of the same name.
-        merge: Option<&'static str>,
-    },
+    Object(ObjectTemplate),
     /// The templates that have a value, in order.
     Array(&'static [Template]),
     /// An array of what `item` writes for each element of a slot.
-    Each {
-        /// The slot that holds the elements.
-        of: &'static str,
-        /// Read with the slot `item` holding the element.
-        item: &'static Template,
-    },
+    Each(EachTemplate),
     /// An object of arrays: what `item` writes for each element, under the element's key.
-    Group {
-        /// The slot that holds the elements.
-        of: &'static str,
-        /// The key of an element; one without a key is dropped.
-        by: &'static [TextPart],
-        /// Read with the slot `item` holding the element.
-        item: &'static Template,
-    },
+    Group(GroupTemplate),
 }
 
 impl Template {
@@ -147,20 +194,24 @@ impl Template {
             Self::Slot(path) => path.read(scope).cloned(),
             Self::Text(parts) => text(parts, scope).map(Value::String),
             Self::Literal(literal) => Some(literal.value()),
-            Self::Object { members, merge } => object(members, *merge, scope, absent),
+            Self::Object(ObjectTemplate { members, merge }) => {
+                object(members, *merge, scope, absent)
+            }
             Self::Array(items) => Some(
                 items
                     .iter()
                     .filter_map(|item| item.render_in(scope, absent))
                     .collect(),
             ),
-            Self::Each { of, item } => Some(
+            Self::Each(EachTemplate { of, item }) => Some(
                 scope
                     .elements(of)?
                     .filter_map(|element| item.render_in(element, absent))
                     .collect(),
             ),
-            Self::Group { of, by, item } => Some(group(scope.elements(of)?, by, item, absent)),
+            Self::Group(GroupTemplate { of, by, item }) => {
+                Some(group(scope.elements(of)?, by, item, absent))
+            }
         }
     }
 }
@@ -295,13 +346,10 @@ mod tests {
 
     #[test]
     fn a_member_without_a_value_is_left_out_or_null_as_the_format_says() {
-        const TEMPLATE: Template = Template::Object {
-            members: &[
-                member("data", slot("payload")),
-                member("meta", slot("meta")),
-            ],
-            merge: None,
-        };
+        const TEMPLATE: Template = Template::Object(ObjectTemplate::new(&[
+            member("data", slot("payload")),
+            member("meta", slot("meta")),
+        ]));
         let slots = json!({ "payload": [1] });
 
         assert_eq!(
@@ -316,10 +364,8 @@ mod tests {
 
     #[test]
     fn a_slot_filled_with_null_has_a_value() {
-        const TEMPLATE: Template = Template::Object {
-            members: &[member("data", slot("payload"))],
-            merge: None,
-        };
+        const TEMPLATE: Template =
+            Template::Object(ObjectTemplate::new(&[member("data", slot("payload"))]));
 
         assert_eq!(
             rendered(
@@ -333,19 +379,13 @@ mod tests {
 
     #[test]
     fn an_object_left_with_no_member_has_no_value() {
-        const TEMPLATE: Template = Template::Object {
-            members: &[
-                member(
-                    "source",
-                    Template::Object {
-                        members: &[member("pointer", slot("pointer"))],
-                        merge: None,
-                    },
-                ),
-                member("code", slot("code")),
-            ],
-            merge: None,
-        };
+        const TEMPLATE: Template = Template::Object(ObjectTemplate::new(&[
+            member(
+                "source",
+                Template::Object(ObjectTemplate::new(&[member("pointer", slot("pointer"))])),
+            ),
+            member("code", slot("code")),
+        ]));
 
         assert_eq!(
             rendered(&TEMPLATE, &json!({ "code": "x" }), AbsentMember::Omitted),
@@ -356,13 +396,13 @@ mod tests {
 
     #[test]
     fn merged_members_win_over_those_of_the_format() {
-        const TEMPLATE: Template = Template::Object {
-            members: &[
+        const TEMPLATE: Template = Template::Object(
+            ObjectTemplate::new(&[
                 member("code", slot("code")),
                 member("status", slot("status")),
-            ],
-            merge: Some("params"),
-        };
+            ])
+            .merging("params"),
+        );
         let slots = json!({ "code": "a", "status": 409, "params": { "code": "b", "extra": 1 } });
 
         assert_eq!(
@@ -404,19 +444,16 @@ mod tests {
 
     #[test]
     fn each_element_is_read_through_the_item_slot() {
-        const TEMPLATE: Template = Template::Each {
-            of: "issues",
-            item: &Template::Object {
-                members: &[
-                    TemplateMember::new(
-                        MemberName::Slot(SlotPath::new("item", &["in"])),
-                        Template::Slot(SlotPath::new("item", &["pointer"])),
-                    ),
-                    member("status", slot("status")),
-                ],
-                merge: None,
-            },
-        };
+        const TEMPLATE: Template = Template::Each(EachTemplate::new(
+            "issues",
+            &Template::Object(ObjectTemplate::new(&[
+                TemplateMember::new(
+                    MemberName::Slot(SlotPath::new("item", &["in"])),
+                    Template::Slot(SlotPath::new("item", &["pointer"])),
+                ),
+                member("status", slot("status")),
+            ])),
+        ));
         let slots = json!({
             "status": 400,
             "issues": [{ "in": "body", "pointer": "/a" }, { "in": "query", "pointer": "/b" }]
@@ -441,11 +478,11 @@ mod tests {
 
     #[test]
     fn a_group_gathers_the_elements_of_one_key_and_drops_those_without_one() {
-        const TEMPLATE: Template = Template::Group {
-            of: "issues",
-            by: &[TextPart::Slot(SlotPath::new("item", &["pointer"]))],
-            item: &Template::Slot(SlotPath::new("item", &["rule"])),
-        };
+        const TEMPLATE: Template = Template::Group(GroupTemplate::new(
+            "issues",
+            &[TextPart::Slot(SlotPath::new("item", &["pointer"]))],
+            &Template::Slot(SlotPath::new("item", &["rule"])),
+        ));
         let slots = json!({ "issues": [
             { "pointer": "/title", "rule": "minLength" },
             { "rule": "lost" },

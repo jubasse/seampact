@@ -15,6 +15,7 @@ const COOKIE_WHITESPACE: [char; 2] = [' ', '\t'];
 
 /// Where a request carries a credential.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum CredentialLocation {
     /// The `Authorization` header, after `Bearer`.
     Bearer,
