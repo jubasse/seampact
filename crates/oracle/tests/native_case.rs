@@ -4,6 +4,7 @@
 
 mod support;
 
+use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::fs;
 use std::num::NonZeroUsize;
@@ -91,6 +92,10 @@ impl ToolSubject for NativeSubject {
     }
 
     fn lint(&self, _: &Fixture, _: &str) -> SubjectAnswer<JsonValue> {
+        SubjectAnswer::NotPorted
+    }
+
+    fn compiled_irs(&self, _: &Fixture) -> SubjectAnswer<BTreeMap<String, String>> {
         SubjectAnswer::NotPorted
     }
 

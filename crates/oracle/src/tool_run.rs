@@ -123,6 +123,14 @@ fn start_rank(tool: Tool) -> usize {
         .unwrap_or(SLOWEST_FIRST.len())
 }
 
+/// The apis of one fixture that lint and openapi run for.
+struct PlannedApis {
+    /// Each api, with the IR this run compiled when blessing; without one the expected IR is read.
+    apis: Vec<(String, Option<String>)>,
+    /// The apis with expected files that no longer compile to an IR, none but when blessing.
+    gone: Vec<String>,
+}
+
 /// What the cases of one tool run share: the repository, the case selection and the subject.
 pub(crate) struct ToolRun<'run> {
     pub(crate) repository_root: &'run Utf8Path,
@@ -212,14 +220,25 @@ impl ToolRun<'_> {
                 continue;
             }
 
-            for api in self.expected_api_names(&fixture)? {
+            let planned = self.planned_apis(&fixture)?;
+
+            for (api, compiled_ir) in planned.apis {
                 let case = fixture.path.clone();
                 let work = ToolWork::OpenapiFixture {
                     fixture: fixture.clone(),
                     api,
+                    compiled_ir,
                 };
 
                 jobs.push(ToolJob::new(Tool::Openapi, case, work));
+            }
+
+            for api in planned.gone {
+                let work = ToolWork::Removed {
+                    files: self.openapi_files(&fixture.path, &api)?,
+                };
+
+                jobs.push(ToolJob::new(Tool::Openapi, fixture.path.clone(), work));
             }
         }
 
@@ -233,18 +252,72 @@ impl ToolRun<'_> {
         Ok(jobs)
     }
 
-    /// The api of `fixture` the job names, converted from its expected IR.
+    /// The apis of `fixture` lint and openapi run for: those with an expected IR, or when blessing
+    /// those this run compiles.
+    fn planned_apis(&self, fixture: &Fixture) -> Result<PlannedApis, OracleError> {
+        let expected = self.expected_api_names(fixture)?;
+
+        if self.expected_files == ExpectedFilesUse::Compare {
+            return Ok(PlannedApis {
+                apis: expected.into_iter().map(|api| (api, None)).collect(),
+                gone: Vec::new(),
+            });
+        }
+
+        let unplanned = |problem: String| OracleError::Shape {
+            path: fixture.directory.clone(),
+            problem,
+        };
+        let compiled = match self.subject.compiled_irs(fixture) {
+            SubjectAnswer::Ported(compiled) => compiled,
+            SubjectAnswer::NotPorted => {
+                return Err(unplanned("no subject compiles this fixture".to_owned()));
+            }
+            SubjectAnswer::InternalError { message } => return Err(unplanned(message)),
+        };
+        let gone = expected
+            .into_iter()
+            .filter(|api| !compiled.contains_key(api))
+            .collect();
+
+        Ok(PlannedApis {
+            apis: compiled.into_iter().map(|(api, ir)| (api, Some(ir))).collect(),
+            gone,
+        })
+    }
+
+    /// The expected OpenAPI files of `api`.
+    fn openapi_files(&self, case: &str, api: &str) -> Result<Vec<Utf8PathBuf>, OracleError> {
+        let directory = self.expected_directory(case);
+        let mut names = vec![format!("openapi/{api}.refusals.json")];
+
+        files_below(
+            &directory.join("openapi").join(api),
+            &format!("openapi/{api}"),
+            &mut names,
+        )?;
+
+        Ok(names.iter().map(|name| directory.join(name)).collect())
+    }
+
+    /// The api of `fixture` the job names, converted from `compiled_ir`, else from its expected IR.
     pub(crate) fn fixture_openapi_case(
         &self,
         fixture: &Fixture,
         api: &str,
+        compiled_ir: Option<&str>,
     ) -> Result<CaseOutcome, OracleError> {
         let options = read_optional_json(&fixture.directory.join(OPENAPI_OPTIONS_FILE))?;
-        let ir = read_json(
-            &self
-                .expected_directory(&fixture.path)
-                .join(format!("ir/{api}.json")),
-        )?;
+        let ir_path = self
+            .expected_directory(&fixture.path)
+            .join(format!("ir/{api}.json"));
+        let ir = match compiled_ir {
+            Some(text) => serde_json::from_str(text).map_err(|source| OracleError::Json {
+                path: ir_path,
+                source,
+            })?,
+            None => read_json(&ir_path)?,
+        };
 
         self.openapi_case(&fixture.path, api, &ir, options.as_ref())
     }
@@ -442,7 +515,9 @@ impl ToolRun<'_> {
                 continue;
             }
 
-            for api in self.expected_api_names(&fixture)? {
+            let planned = self.planned_apis(&fixture)?;
+
+            for (api, _) in planned.apis {
                 let case = fixture.path.clone();
                 let work = ToolWork::Lint {
                     fixture: fixture.clone(),
@@ -450,6 +525,15 @@ impl ToolRun<'_> {
                 };
 
                 jobs.push(ToolJob::new(Tool::Lint, case, work));
+            }
+
+            for api in planned.gone {
+                let file = self
+                    .expected_directory(&fixture.path)
+                    .join(format!("lint/{api}.json"));
+                let work = ToolWork::Removed { files: vec![file] };
+
+                jobs.push(ToolJob::new(Tool::Lint, fixture.path.clone(), work));
             }
         }
 

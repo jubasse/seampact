@@ -1,7 +1,9 @@
-//! The lint cases: the diagnostics of one compiled api.
+//! The lint cases: the diagnostics of one compiled api, and the IR a bless plans them from.
+
+use std::collections::BTreeMap;
 
 use indexmap::IndexMap;
-use seampact_compiler::{PipelineOptions, compile_workspace};
+use seampact_compiler::{PipelineOptions, PipelineResult, compile_workspace};
 use seampact_diagnostics::diagnostic_list_json;
 use seampact_json::JsonValue;
 use seampact_lint::{RunLintInput, run_lint};
@@ -16,7 +18,31 @@ pub(crate) fn lint_answer(fixture: &Fixture, api: &str) -> SubjectAnswer<JsonVal
     }
 }
 
-fn lint_diagnostics(fixture: &Fixture, api: &str) -> Result<JsonValue, String> {
+/// The text of the IR of each api of `fixture` that compiles to one.
+pub(crate) fn compiled_irs_answer(
+    fixture: &Fixture,
+) -> SubjectAnswer<BTreeMap<String, String>> {
+    match compiled_irs(fixture) {
+        Ok(irs) => SubjectAnswer::Ported(irs),
+        Err(message) => SubjectAnswer::InternalError { message },
+    }
+}
+
+fn compiled_irs(fixture: &Fixture) -> Result<BTreeMap<String, String>, String> {
+    let mut irs = BTreeMap::new();
+
+    for compiled in compiled_fixture(fixture)?.apis {
+        if let Some(ir) = &compiled.ir {
+            let text = ir.canonical_text().map_err(|error| error.to_string())?;
+
+            irs.insert(compiled.api, text);
+        }
+    }
+
+    Ok(irs)
+}
+
+fn compiled_fixture(fixture: &Fixture) -> Result<PipelineResult, String> {
     let reader = FsReader::new(&fixture.directory).map_err(|error| error.to_string())?;
     let no_imports = IndexMap::new();
     let options = PipelineOptions {
@@ -26,7 +52,12 @@ fn lint_diagnostics(fixture: &Fixture, api: &str) -> Result<JsonValue, String> {
         },
         imports: &no_imports,
     };
-    let result = compile_workspace(&options).map_err(|error| error.to_string())?;
+
+    compile_workspace(&options).map_err(|error| error.to_string())
+}
+
+fn lint_diagnostics(fixture: &Fixture, api: &str) -> Result<JsonValue, String> {
+    let result = compiled_fixture(fixture)?;
     let compiled = result
         .apis
         .iter()
