@@ -256,8 +256,9 @@ fn adr_0007_examples() {
         let derived = name(owner, table_role, status);
 
         for language in LANGUAGES {
-            // Python writes an operation in snake case.
-            let want = if language == Language::Python && table_role == Role::Operation {
+            // Python and Rust write an operation in snake case.
+            let snake = matches!(language, Language::Python | Language::Rust);
+            let want = if snake && table_role == Role::Operation {
                 "assign_task"
             } else {
                 expected
@@ -289,7 +290,7 @@ fn adr_0007_examples() {
 
     assert_eq!(
         listed,
-        ["List", "List_", "List_", "List_", "List"].map(|text| Some(text.to_owned()))
+        ["List", "List_", "List_", "List_", "List", "List"].map(|text| Some(text.to_owned()))
     );
 
     let schema_list = &all[find(&all, "reserved/schema-list")];
@@ -301,6 +302,7 @@ fn adr_0007_examples() {
         ("java", "List_"),
         ("php", "List_"),
         ("python", "List"),
+        ("rust", "List"),
     ] {
         assert_eq!(expected_of(schema_list, language), Some(want));
     }
@@ -339,7 +341,10 @@ fn reserved_words_file_is_sorted_and_names_each_language_once() {
 
     served.sort_unstable();
 
-    assert_eq!(served, ["java", "kotlin", "php", "python", "typescript"]);
+    assert_eq!(
+        served,
+        ["java", "kotlin", "php", "python", "rust", "typescript"]
+    );
 
     for (language, list) in &file.lists {
         assert_eq!(list.used_by, std::slice::from_ref(language));
@@ -1155,4 +1160,27 @@ fn python_reserved_names_follow_the_one_x_generator() {
         Ok(false)
     );
     assert_eq!(is_reserved("_", Language::Python, Role::Member), Ok(true));
+}
+
+#[test]
+fn rust_reserved_names_are_the_keywords_and_the_prelude_types() {
+    let escaped = |segments: &[&str], role: Role| {
+        id_of(&name(segments, role, None), Language::Rust).expect("an identifier")
+    };
+
+    assert_eq!(escaped(&["type"], Role::Member), "type_");
+    assert_eq!(escaped(&["gen"], Role::Operation), "gen_");
+    assert_eq!(escaped(&["self"], Role::Schema), "Self_");
+    // Weak keywords are valid identifiers.
+    assert_eq!(escaped(&["union"], Role::Member), "union");
+    // A prelude name escapes a type, never a field, a method or a variant.
+    assert_eq!(escaped(&["option"], Role::Schema), "Option_");
+    assert_eq!(escaped(&["into", "future"], Role::Schema), "IntoFuture_");
+    assert_eq!(escaped(&["drop"], Role::Operation), "drop");
+    assert_eq!(escaped(&["none"], Role::EnumMember), "None");
+    assert_eq!(escaped(&["debug"], Role::Schema), "Debug");
+    // `Internal` is the variant a generated error enum adds.
+    assert_eq!(escaped(&["internal"], Role::EnumMember), "Internal_");
+    assert_eq!(escaped(&["internal"], Role::Schema), "Internal");
+    assert_eq!(escaped(&["2", "fa"], Role::Member), "_2_fa");
 }

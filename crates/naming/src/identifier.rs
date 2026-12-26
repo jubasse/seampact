@@ -76,14 +76,14 @@ const PYTHON_MEMBER_DIGIT_PREFIX: &str = "field_";
 pub const fn style_of(role: Role, language: Language) -> Option<Style> {
     match role {
         Role::Operation | Role::Member => match language {
-            Language::Python => Some(Style::Snake),
+            Language::Python | Language::Rust => Some(Style::Snake),
             Language::TypeScript | Language::Kotlin | Language::Java | Language::Php => {
                 Some(Style::Camel)
             }
         },
         Role::EnumMember => match language {
             Language::TypeScript => None,
-            Language::Php => Some(Style::Pascal),
+            Language::Php | Language::Rust => Some(Style::Pascal),
             Language::Kotlin | Language::Java | Language::Python => Some(Style::UpperSnake),
         },
         Role::Schema

@@ -30,15 +30,18 @@ pub enum Language {
     Php,
     /// Python, whose list holds the soft keywords (`match`, `case`, `type`, `_`) beside the keywords.
     Python,
+    /// Rust, whose list holds the type names of the prelude and no weak keyword.
+    Rust,
 }
 
 /// Every language, in the order the vectors name them.
-pub const LANGUAGES: [Language; 5] = [
+pub const LANGUAGES: [Language; 6] = [
     Language::TypeScript,
     Language::Kotlin,
     Language::Java,
     Language::Php,
     Language::Python,
+    Language::Rust,
 ];
 
 impl Language {
@@ -51,6 +54,7 @@ impl Language {
             Self::Java => "java",
             Self::Php => "php",
             Self::Python => "python",
+            Self::Rust => "rust",
         }
     }
 }
