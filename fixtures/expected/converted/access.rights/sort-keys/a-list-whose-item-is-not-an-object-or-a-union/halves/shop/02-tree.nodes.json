@@ -212,8 +212,8 @@
         "idProperty": "itemId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/items",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -266,11 +266,11 @@
           "pointer": "/surfaces/app/routes/items/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -295,8 +295,8 @@
         "idProperty": "tallyId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tallies",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -349,11 +349,11 @@
           "pointer": "/surfaces/app/routes/tallies/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

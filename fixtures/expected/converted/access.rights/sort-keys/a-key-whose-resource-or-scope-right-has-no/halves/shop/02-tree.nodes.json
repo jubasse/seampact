@@ -212,8 +212,8 @@
         "idProperty": "itemId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/items",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -273,11 +273,11 @@
           "pointer": "/surfaces/app/routes/items/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

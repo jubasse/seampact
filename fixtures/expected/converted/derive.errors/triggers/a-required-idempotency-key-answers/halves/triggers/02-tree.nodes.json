@@ -322,8 +322,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/notes",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -383,11 +383,11 @@
           "pointer": "/surfaces/app/routes/notes/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -413,8 +413,8 @@
         "idProperty": "noteId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/notes/{noteId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -480,11 +480,11 @@
         },
         "field": "etag"
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -509,8 +509,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/changes",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -556,11 +556,11 @@
           "pointer": "/surfaces/app/routes/changes/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -579,8 +579,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/drafts",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -620,11 +620,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -643,8 +643,8 @@
       },
       "surface": "robots",
       "method": "get",
-      "safe": true,
       "path": "/v1/jobs",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -678,11 +678,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -701,8 +701,8 @@
       },
       "surface": "hooks",
       "method": "post",
-      "safe": false,
       "path": "/v1/stripe",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -742,11 +742,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -765,8 +765,8 @@
       },
       "surface": "hooks",
       "method": "post",
-      "safe": false,
       "path": "/v1/github",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -806,11 +806,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

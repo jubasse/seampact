@@ -216,16 +216,16 @@
         {
           "kind": "right",
           "right": "docs.edit",
-          "origin": {
-            "layer": "api",
-            "pointer": "/surfaces/app/routes/ping/requires/2"
-          },
           "subject": {
             "source": {
               "in": "query",
               "name": "mainDoc"
             },
             "defaulted": false
+          },
+          "origin": {
+            "layer": "api",
+            "pointer": "/surfaces/app/routes/ping/requires/2"
           }
         }
       ],

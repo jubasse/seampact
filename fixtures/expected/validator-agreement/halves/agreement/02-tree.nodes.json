@@ -156,8 +156,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-notice",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -202,11 +202,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -227,8 +227,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-strict-keys",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -273,11 +273,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -298,8 +298,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-subtree-keys",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -344,11 +344,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -369,8 +369,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-ignore-keys",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -423,11 +423,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -448,8 +448,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-keep-keys",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -502,11 +502,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -526,8 +526,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-profile",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -572,11 +572,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -597,8 +597,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-patch-article",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -643,11 +643,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -667,8 +667,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-bounds",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -713,11 +713,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -738,8 +738,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-opaque-items",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -784,11 +784,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -808,8 +808,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-receipt",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -854,11 +854,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -878,8 +878,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-labelled",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -924,11 +924,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -948,8 +948,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-tags",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1004,11 +1004,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1028,8 +1028,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-point",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1074,11 +1074,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1098,8 +1098,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-quantity",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1144,11 +1144,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1168,8 +1168,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-percent",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1214,11 +1214,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1238,8 +1238,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-instant",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1284,11 +1284,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1308,8 +1308,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-day",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1354,11 +1354,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1378,8 +1378,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-envelope",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1424,11 +1424,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1449,8 +1449,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-optional-envelope",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1495,11 +1495,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1519,8 +1519,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-member",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1565,11 +1565,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1589,8 +1589,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-owner",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1635,11 +1635,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1659,8 +1659,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-formats",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1705,11 +1705,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1729,8 +1729,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-patterns",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1775,11 +1775,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1799,8 +1799,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-comment",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1845,11 +1845,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1869,8 +1869,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/echo-counts",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1915,11 +1915,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

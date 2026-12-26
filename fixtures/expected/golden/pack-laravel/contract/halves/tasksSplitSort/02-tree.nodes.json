@@ -945,8 +945,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/split-sort/v1/notes",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -999,11 +999,11 @@
           "pointer": "/surfaces/notes/routes/notes/ops/list/paging"
         }
       },
-      "format": "laravel",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

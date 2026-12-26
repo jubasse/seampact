@@ -421,8 +421,8 @@
         "idProperty": "id"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -464,11 +464,11 @@
           "pointer": "/surfaces/app/routes/tasks/ops/list/paging"
         }
       },
-      "format": "jsonApi",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "jsonApi",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -494,8 +494,8 @@
         "idProperty": "id"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks/{taskId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -543,11 +543,11 @@
           }
         }
       ],
-      "format": "jsonApi",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "jsonApi",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -572,8 +572,8 @@
         "idProperty": "id"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks/{taskId}/comments",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -629,11 +629,11 @@
           "pointer": "/surfaces/app/routes/tasks/member/routes/comments/ops/list/paging"
         }
       },
-      "format": "jsonApi",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "jsonApi",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -659,8 +659,8 @@
         "idProperty": "id"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks/{taskId}/comments/{commentId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -721,11 +721,11 @@
           }
         }
       ],
-      "format": "jsonApi",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "jsonApi",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

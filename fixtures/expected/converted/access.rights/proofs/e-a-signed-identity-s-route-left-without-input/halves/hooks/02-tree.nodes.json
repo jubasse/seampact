@@ -155,8 +155,8 @@
       },
       "surface": "hooks",
       "method": "post",
-      "safe": false,
       "path": "/v1/ping",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -185,11 +185,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -208,8 +208,8 @@
       },
       "surface": "hooks",
       "method": "post",
-      "safe": false,
       "path": "/v1/pong",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -238,11 +238,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -261,8 +261,8 @@
       },
       "surface": "hooks",
       "method": "get",
-      "safe": true,
       "path": "/v1/peek",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -291,11 +291,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -314,8 +314,8 @@
       },
       "surface": "hooks",
       "method": "delete",
-      "safe": false,
       "path": "/v1/drop",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -344,11 +344,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

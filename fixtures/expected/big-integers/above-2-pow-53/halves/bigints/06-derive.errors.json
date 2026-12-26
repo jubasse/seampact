@@ -9,7 +9,7 @@
       },
       "params": "ApiLimitExceededParams",
       "example": {
-        "limit": 9007199254740992
+        "limit": 9007199254740993
       },
       "docs": {},
       "origin": {

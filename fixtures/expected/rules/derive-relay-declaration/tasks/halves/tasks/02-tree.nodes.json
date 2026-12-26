@@ -156,8 +156,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/get-task",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -191,11 +191,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

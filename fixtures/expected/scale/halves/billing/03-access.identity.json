@@ -297,6 +297,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -313,9 +315,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getInvoice": {
       "access": {
@@ -355,6 +355,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -371,9 +373,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteInvoice": {
       "access": {
@@ -391,6 +391,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -407,9 +409,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "sendInvoice": {
       "input": {
@@ -430,6 +430,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -446,9 +448,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listPayments": {
       "access": {
@@ -488,6 +488,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -504,9 +506,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getPayment": {
       "access": {
@@ -546,6 +546,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -562,9 +564,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deletePayment": {
       "access": {
@@ -582,6 +582,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -598,9 +600,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "capturePayment": {
       "input": {
@@ -621,6 +621,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -637,9 +639,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listRefunds": {
       "access": {
@@ -679,6 +679,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -695,9 +697,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getRefund": {
       "access": {
@@ -737,6 +737,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -753,9 +755,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteRefund": {
       "access": {
@@ -773,6 +773,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -789,9 +791,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "approveRefund": {
       "input": {
@@ -812,6 +812,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -828,9 +830,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listTaxRates": {
       "access": {
@@ -870,6 +870,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -886,9 +888,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getTaxRate": {
       "access": {
@@ -928,6 +928,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -944,9 +946,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteTaxRate": {
       "access": {
@@ -964,6 +964,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -980,9 +982,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "publishTaxRate": {
       "input": {
@@ -1003,6 +1003,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1019,9 +1021,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listCustomers": {
       "access": {
@@ -1061,6 +1061,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1077,9 +1079,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getCustomer": {
       "access": {
@@ -1119,6 +1119,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1135,9 +1137,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteCustomer": {
       "access": {
@@ -1155,6 +1155,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1171,9 +1173,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "cancelCustomer": {
       "input": {
@@ -1194,6 +1194,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1210,9 +1212,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listSubscriptions": {
       "access": {
@@ -1252,6 +1252,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1268,9 +1270,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getSubscription": {
       "access": {
@@ -1310,6 +1310,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1326,9 +1328,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteSubscription": {
       "access": {
@@ -1346,6 +1346,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1362,9 +1364,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "applySubscription": {
       "input": {
@@ -1385,6 +1385,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1401,9 +1403,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listPlans": {
       "access": {
@@ -1443,6 +1443,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1459,9 +1461,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getPlan": {
       "access": {
@@ -1501,6 +1501,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1517,9 +1519,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deletePlan": {
       "access": {
@@ -1537,6 +1537,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1553,9 +1555,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "closePlan": {
       "input": {
@@ -1576,6 +1576,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1592,9 +1594,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listCoupons": {
       "access": {
@@ -1634,6 +1634,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1650,9 +1652,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getCoupon": {
       "access": {
@@ -1692,6 +1692,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1708,9 +1710,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteCoupon": {
       "access": {
@@ -1728,6 +1728,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1744,9 +1746,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listCreditNotes": {
       "access": {
@@ -1786,6 +1786,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1802,9 +1804,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getCreditNote": {
       "access": {
@@ -1844,6 +1844,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1860,9 +1862,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteCreditNote": {
       "access": {
@@ -1880,6 +1880,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1896,9 +1898,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listPayouts": {
       "access": {
@@ -1938,6 +1938,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -1954,9 +1956,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getPayout": {
       "access": {
@@ -1996,6 +1996,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2012,9 +2014,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deletePayout": {
       "access": {
@@ -2032,6 +2032,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2048,9 +2050,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listDisputes": {
       "access": {
@@ -2090,6 +2090,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2106,9 +2108,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getDispute": {
       "access": {
@@ -2148,6 +2148,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2164,9 +2166,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteDispute": {
       "access": {
@@ -2184,6 +2184,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2200,9 +2202,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listPriceLists": {
       "access": {
@@ -2242,6 +2242,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2258,9 +2260,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getPriceList": {
       "access": {
@@ -2300,6 +2300,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2316,9 +2318,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deletePriceList": {
       "access": {
@@ -2336,6 +2336,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2352,9 +2354,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listLedgerEntries": {
       "access": {
@@ -2394,6 +2394,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2410,9 +2412,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getLedgerEntry": {
       "access": {
@@ -2452,6 +2452,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2468,9 +2470,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteLedgerEntry": {
       "access": {
@@ -2488,6 +2488,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2504,9 +2506,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listStatements": {
       "access": {
@@ -2546,6 +2546,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2562,9 +2564,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getStatement": {
       "access": {
@@ -2604,6 +2604,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2620,9 +2622,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteStatement": {
       "access": {
@@ -2640,6 +2640,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2656,9 +2658,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listReceipts": {
       "access": {
@@ -2698,6 +2698,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2714,9 +2716,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getReceipt": {
       "access": {
@@ -2756,6 +2756,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2772,9 +2774,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteReceipt": {
       "access": {
@@ -2792,6 +2792,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2808,9 +2810,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "listReminders": {
       "access": {
@@ -2850,6 +2850,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2866,9 +2868,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "getReminder": {
       "access": {
@@ -2908,6 +2908,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2924,9 +2926,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "deleteReminder": {
       "access": {
@@ -2944,6 +2944,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -2960,9 +2962,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "stripeEvents": {
       "input": {

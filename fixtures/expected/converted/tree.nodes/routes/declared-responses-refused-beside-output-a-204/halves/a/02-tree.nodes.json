@@ -155,8 +155,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/both",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -190,11 +190,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -213,8 +213,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/empty",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -248,11 +248,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -271,8 +271,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/told",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -286,9 +286,6 @@
           "status": 202,
           "shape": "empty",
           "headers": [],
-          "docs": {
-            "description": "Accepted for later."
-          },
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/told/responses/202"
@@ -301,14 +298,17 @@
                 "pointer": "/formats/bare"
               }
             ]
+          },
+          "docs": {
+            "description": "Accepted for later."
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -327,8 +327,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/twice",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -371,11 +371,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

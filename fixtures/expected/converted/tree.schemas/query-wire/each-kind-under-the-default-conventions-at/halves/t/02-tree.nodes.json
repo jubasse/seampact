@@ -161,8 +161,8 @@
         "idProperty": "itemId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/items",
+      "safe": true,
       "params": {
         "path": [],
         "query": [
@@ -174,15 +174,15 @@
               "refinements": {}
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/items/ops/list/query/limit?"
-            },
             "wire": {
               "kind": "number",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/items/ops/list/query/limit?"
             }
           },
           {
@@ -196,15 +196,15 @@
               }
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/items/ops/list/query/tags?"
-            },
             "wire": {
               "kind": "list",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/items/ops/list/query/tags?"
             }
           },
           {
@@ -214,15 +214,15 @@
               "schema": "Filter"
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/items/ops/list/query/filter?"
-            },
             "wire": {
               "kind": "object",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/items/ops/list/query/filter?"
             }
           }
         ],
@@ -232,11 +232,11 @@
         "policy": "refuse"
       },
       "responses": [],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -255,8 +255,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/send",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -270,10 +270,6 @@
         "schema": {
           "kind": "ref",
           "schema": "SendInput"
-        },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/send/input"
         },
         "fields": [
           {
@@ -294,7 +290,11 @@
               "brackets": false
             }
           }
-        ]
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/send/input"
+        }
       },
       "responses": [
         {
@@ -316,11 +316,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

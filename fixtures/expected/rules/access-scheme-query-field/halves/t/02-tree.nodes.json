@@ -155,8 +155,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/ping",
+      "safe": true,
       "params": {
         "path": [],
         "query": [
@@ -168,15 +168,15 @@
               "refinements": {}
             },
             "required": true,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/ping/query/key"
-            },
             "wire": {
               "kind": "text",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/ping/query/key"
             }
           }
         ],
@@ -205,11 +205,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

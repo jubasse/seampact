@@ -9,7 +9,7 @@ x-seampact-api:
     right: callerService
 x-seampact-format: laravel
 paths:
-  /internal-writes/v1/channels/{channelId}/tasks:
+  "/internal-writes/v1/channels/{channelId}/tasks":
     post:
       operationId: createTask
       parameters:

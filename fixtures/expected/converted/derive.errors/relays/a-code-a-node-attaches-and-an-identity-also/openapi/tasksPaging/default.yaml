@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: tasksPaging
   version: "1"
-  summary: Notes read through a changes feed, a Stripe-style list and a clamped list that reports its limit.
+  summary: "Notes read through a changes feed, a Stripe-style list and a clamped list that reports its limit."
 x-seampact-api:
   kind: product
 x-seampact-format: bare
@@ -75,7 +75,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:
@@ -182,7 +182,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:
@@ -293,7 +293,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:
@@ -400,7 +400,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:

@@ -355,6 +355,13 @@
         {
           "kind": "right",
           "right": "notes.get",
+          "subject": {
+            "source": {
+              "in": "path",
+              "name": "noteId"
+            },
+            "defaulted": true
+          },
           "derivedFrom": {
             "derivation": "pack.@seampact/pack-crud-rights.crud",
             "from": [
@@ -363,13 +370,6 @@
                 "pointer": "/derive/0/require"
               }
             ]
-          },
-          "subject": {
-            "source": {
-              "in": "path",
-              "name": "noteId"
-            },
-            "defaulted": true
           }
         }
       ],
@@ -381,6 +381,13 @@
         {
           "kind": "right",
           "right": "notes.update",
+          "subject": {
+            "source": {
+              "in": "path",
+              "name": "noteId"
+            },
+            "defaulted": true
+          },
           "derivedFrom": {
             "derivation": "pack.@seampact/pack-crud-rights.crud",
             "from": [
@@ -389,13 +396,6 @@
                 "pointer": "/derive/0/require"
               }
             ]
-          },
-          "subject": {
-            "source": {
-              "in": "path",
-              "name": "noteId"
-            },
-            "defaulted": true
           }
         }
       ],
@@ -422,6 +422,13 @@
         {
           "kind": "right",
           "right": "memos.get",
+          "subject": {
+            "source": {
+              "in": "path",
+              "name": "memoId"
+            },
+            "defaulted": true
+          },
           "derivedFrom": {
             "derivation": "pack.@seampact/pack-crud-rights.crud",
             "from": [
@@ -430,13 +437,6 @@
                 "pointer": "/derive/0/require"
               }
             ]
-          },
-          "subject": {
-            "source": {
-              "in": "path",
-              "name": "memoId"
-            },
-            "defaulted": true
           }
         }
       ],
@@ -448,6 +448,13 @@
         {
           "kind": "right",
           "right": "memos.delete",
+          "subject": {
+            "source": {
+              "in": "path",
+              "name": "memoId"
+            },
+            "defaulted": true
+          },
           "derivedFrom": {
             "derivation": "pack.@seampact/pack-crud-rights.crud",
             "from": [
@@ -456,13 +463,6 @@
                 "pointer": "/derive/0/require"
               }
             ]
-          },
-          "subject": {
-            "source": {
-              "in": "path",
-              "name": "memoId"
-            },
-            "defaulted": true
           }
         }
       ],

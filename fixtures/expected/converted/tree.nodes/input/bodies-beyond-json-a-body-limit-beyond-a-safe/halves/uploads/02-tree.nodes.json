@@ -164,8 +164,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/attach",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -180,10 +180,6 @@
           "kind": "ref",
           "schema": "AttachInput"
         },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/attach/input"
-        },
         "fields": [
           {
             "name": "file",
@@ -191,7 +187,11 @@
               "kind": "file"
             }
           }
-        ]
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/attach/input"
+        }
       },
       "responses": [
         {
@@ -213,11 +213,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

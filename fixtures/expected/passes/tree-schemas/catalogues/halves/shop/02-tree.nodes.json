@@ -161,8 +161,8 @@
         "idProperty": "orderId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/orders",
+      "safe": true,
       "params": {
         "path": [],
         "query": [
@@ -176,17 +176,17 @@
               }
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/orders/ops/list/query/limit?"
-            },
             "wire": {
               "kind": "number",
               "style": "form",
               "explode": true,
               "brackets": false
             },
-            "default": 20
+            "default": 20,
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/orders/ops/list/query/limit?"
+            }
           }
         ],
         "header": []
@@ -219,11 +219,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {
         "acme": {
@@ -252,8 +252,8 @@
         "idProperty": "orderId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/orders",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -305,11 +305,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {
         "acme": {
@@ -338,8 +338,8 @@
         "idProperty": "orderId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/orders/{orderId}/reopen",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -388,11 +388,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {
         "acme": {
@@ -421,8 +421,8 @@
         "idProperty": "orderId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/orders/{orderId}/archive",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -471,11 +471,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {
         "acme": {

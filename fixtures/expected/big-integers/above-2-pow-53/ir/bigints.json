@@ -674,7 +674,7 @@
       },
       "properties": [
         {
-          "default": 9223372036854776000,
+          "default": 9223372036854775807,
           "deprecated": false,
           "docs": {},
           "extensions": {},

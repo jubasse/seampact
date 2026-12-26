@@ -453,8 +453,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/absolute-urls/v1/notes",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -499,11 +499,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -529,8 +529,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/absolute-urls/v1/notes/{noteId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -579,11 +579,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

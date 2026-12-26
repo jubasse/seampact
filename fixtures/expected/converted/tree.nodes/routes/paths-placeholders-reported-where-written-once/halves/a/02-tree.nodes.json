@@ -159,8 +159,8 @@
         "type": "orgs"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/orgs/{orgId}/show",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -189,11 +189,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -216,8 +216,8 @@
         "type": "orgs"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/orgs/{orgId}/audit",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -246,11 +246,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -273,8 +273,8 @@
         "type": "orgs"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/orgs/{orgId}/pair/{key}/{key}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -317,11 +317,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

@@ -221,6 +221,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -237,9 +239,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "hook": {
       "input": {

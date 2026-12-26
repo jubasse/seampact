@@ -335,8 +335,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/notes/{noteId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -384,11 +384,11 @@
           }
         }
       ],
-      "format": "twin",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "twin",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

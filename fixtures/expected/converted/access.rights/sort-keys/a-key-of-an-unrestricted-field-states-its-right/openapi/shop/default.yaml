@@ -37,7 +37,7 @@ paths:
             type: array
             items:
               type: string
-              pattern: ^(?:name|-name)$
+              pattern: "^(?:name|-name)$"
       responses:
         "200":
           description: Success.
@@ -126,7 +126,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:

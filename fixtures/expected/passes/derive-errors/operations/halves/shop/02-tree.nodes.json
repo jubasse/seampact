@@ -193,8 +193,8 @@
         "idProperty": "taskId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -236,11 +236,11 @@
           "pointer": "/surfaces/app/routes/tasks/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -266,8 +266,8 @@
         "idProperty": "taskId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks/{taskId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -315,11 +315,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -345,8 +345,8 @@
         "idProperty": "taskId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/tasks/{taskId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -405,11 +405,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -434,8 +434,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/tasks/{taskId}/assign",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -489,7 +489,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "locked": {
           "error": "tasks.locked",
@@ -502,9 +505,6 @@
           "value": {}
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -529,8 +529,8 @@
         "idProperty": "commentId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks/{taskId}/comments",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -586,11 +586,11 @@
           "pointer": "/surfaces/app/routes/tasks/member/routes/comments/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -616,8 +616,8 @@
         "idProperty": "commentId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/tasks/{taskId}/comments/{commentId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -689,11 +689,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

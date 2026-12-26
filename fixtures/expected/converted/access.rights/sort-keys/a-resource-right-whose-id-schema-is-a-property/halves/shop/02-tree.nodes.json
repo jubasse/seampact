@@ -212,8 +212,8 @@
         "idProperty": "itemId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/items",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -266,11 +266,11 @@
           "pointer": "/surfaces/app/routes/items/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -295,8 +295,8 @@
         "idProperty": "childId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/items/{itemId}/children",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -364,11 +364,11 @@
           "pointer": "/surfaces/app/routes/items/member/routes/children/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

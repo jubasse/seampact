@@ -156,8 +156,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/slack-command",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -171,10 +171,6 @@
         "schema": {
           "kind": "ref",
           "schema": "SlackCommand"
-        },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/slackCommand/input"
         },
         "fields": [
           {
@@ -210,7 +206,11 @@
               "kind": "json"
             }
           }
-        ]
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/slackCommand/input"
+        }
       },
       "responses": [
         {
@@ -232,11 +232,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -255,8 +255,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/attach",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -270,10 +270,6 @@
         "schema": {
           "kind": "ref",
           "schema": "AttachInput"
-        },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/attach/input"
         },
         "fields": [
           {
@@ -297,7 +293,11 @@
               "brackets": false
             }
           }
-        ]
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/attach/input"
+        }
       },
       "responses": [
         {
@@ -319,11 +319,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

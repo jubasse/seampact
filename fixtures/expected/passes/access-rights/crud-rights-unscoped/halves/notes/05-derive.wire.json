@@ -1,4 +1,11 @@
 {
+  "api": {
+    "wire": {
+      "int64": "string",
+      "outputEnums": "enum",
+      "urls": "relative"
+    }
+  },
   "operations": {
     "listNotes": {
       "params": {
@@ -149,13 +156,6 @@
           "pointer": "/api"
         }
       }
-    }
-  },
-  "api": {
-    "wire": {
-      "int64": "string",
-      "outputEnums": "enum",
-      "urls": "relative"
     }
   }
 }

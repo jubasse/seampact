@@ -162,8 +162,8 @@
         "idProperty": "id"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks/{taskId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -211,11 +211,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

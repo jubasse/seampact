@@ -9,7 +9,7 @@ x-seampact-api:
     right: callerService
 x-seampact-format: jsonld
 paths:
-  /internal-writes/v1/channels/{channelId}/tasks:
+  "/internal-writes/v1/channels/{channelId}/tasks":
     post:
       operationId: createTask
       parameters:
@@ -119,7 +119,7 @@ paths:
             - code: api.unsupported_media_type
               derivedFrom: body.media
         "422":
-          description: api.idempotency_key_reused, api.validation_failed
+          description: "api.idempotency_key_reused, api.validation_failed"
           content:
             application/ld+json:
               schema:

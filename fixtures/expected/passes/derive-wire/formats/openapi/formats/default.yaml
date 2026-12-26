@@ -52,7 +52,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/tasks/{taskId}:
+  "/v1/tasks/{taskId}":
     get:
       operationId: getTask
       parameters:
@@ -131,7 +131,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/tasks/{taskId}/comments:
+  "/v1/tasks/{taskId}/comments":
     get:
       operationId: listComments
       parameters:
@@ -192,7 +192,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/tasks/{taskId}/comments/{commentId}:
+  "/v1/tasks/{taskId}/comments/{commentId}":
     get:
       operationId: getComment
       parameters:
@@ -283,7 +283,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:

@@ -17,38 +17,38 @@ paths:
           explode: true
           schema:
             type: string
-        - name: order[a{key}b]
+        - name: "order[a{key}b]"
           in: query
           required: false
           style: form
           explode: true
           schema:
             type: string
-            pattern: ^(?:asc|desc)$
-        - name: order[c$d]
+            pattern: "^(?:asc|desc)$"
+        - name: "order[c$d]"
           in: query
           required: false
           style: form
           explode: true
           schema:
             type: string
-            pattern: ^(?:asc|desc)$
-        - name: order[eorder[f]
+            pattern: "^(?:asc|desc)$"
+        - name: "order[eorder[f]"
           in: query
           required: false
           style: form
           explode: true
           schema:
             type: string
-            pattern: ^(?:asc|desc)$
-        - name: order[g]h]
+            pattern: "^(?:asc|desc)$"
+        - name: "order[g]h]"
           in: query
           required: false
           style: form
           explode: true
           schema:
             type: string
-            pattern: ^(?:asc|desc)$
+            pattern: "^(?:asc|desc)$"
       responses:
         "200":
           description: Success.
@@ -84,15 +84,15 @@ paths:
         position: cursor
         roles:
           cursor: query.cursor
-          sort: query.order[{key}]
+          sort: "query.order[{key}]"
         maxLimit: 50
         defaultLimit: 50
         overLimit: reject
         sortKeys:
           - key: a$&b
           - key: c$$d
-          - key: e$`f
-          - key: g$'h
+          - key: "e$`f"
+          - key: "g$'h"
       x-seampact-maturity:
         level: experimental
         source: api
@@ -103,7 +103,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:
@@ -132,9 +132,9 @@ components:
           type: string
         c$$d:
           type: string
-        e$`f:
+        "e$`f":
           type: string
-        g$'h:
+        "g$'h":
           type: string
       required:
         - noteId

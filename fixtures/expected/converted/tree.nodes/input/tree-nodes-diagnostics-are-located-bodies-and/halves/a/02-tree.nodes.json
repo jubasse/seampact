@@ -211,8 +211,8 @@
         "idProperty": "taskId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -258,11 +258,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -282,8 +282,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/list-tasks",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -312,11 +312,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -336,8 +336,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/archive",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -366,11 +366,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

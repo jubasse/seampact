@@ -248,8 +248,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tags/{noteId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -297,11 +297,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -326,8 +326,8 @@
         "idProperty": "noteId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/tags/{noteId}/flag",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -370,11 +370,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

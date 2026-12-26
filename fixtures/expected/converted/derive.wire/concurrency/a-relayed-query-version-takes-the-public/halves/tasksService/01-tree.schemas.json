@@ -2,6 +2,26 @@
   "schemas": {
     "ApiForbiddenParams": {
       "kind": "object",
+      "properties": [
+        {
+          "name": "pointer",
+          "type": {
+            "kind": "scalar",
+            "type": "string",
+            "refinements": {}
+          },
+          "optional": true,
+          "nullable": false,
+          "sensitive": false,
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "origin": {
+            "layer": "core",
+            "pointer": "/errors/api.forbidden/params/pointer"
+          }
+        }
+      ],
       "id": "ApiForbiddenParams",
       "name": {
         "segments": [
@@ -19,30 +39,30 @@
       "origin": {
         "layer": "core",
         "pointer": "/errors/api.forbidden/params"
-      },
+      }
+    },
+    "ApiSortKeyForbiddenParams": {
+      "kind": "object",
       "properties": [
         {
-          "name": "pointer",
+          "name": "key",
           "type": {
             "kind": "scalar",
             "type": "string",
             "refinements": {}
           },
-          "optional": true,
-          "origin": {
-            "layer": "core",
-            "pointer": "/errors/api.forbidden/params/pointer"
-          },
+          "optional": false,
           "nullable": false,
           "sensitive": false,
           "deprecated": false,
           "docs": {},
-          "extensions": {}
+          "extensions": {},
+          "origin": {
+            "layer": "core",
+            "pointer": "/errors/api.sort_key_forbidden/params/key"
+          }
         }
-      ]
-    },
-    "ApiSortKeyForbiddenParams": {
-      "kind": "object",
+      ],
       "id": "ApiSortKeyForbiddenParams",
       "name": {
         "segments": [
@@ -62,30 +82,32 @@
       "origin": {
         "layer": "core",
         "pointer": "/errors/api.sort_key_forbidden/params"
-      },
+      }
+    },
+    "ApiPayloadTooLargeParams": {
+      "kind": "object",
       "properties": [
         {
-          "name": "key",
+          "name": "limitBytes",
           "type": {
             "kind": "scalar",
-            "type": "string",
-            "refinements": {}
+            "type": "integer",
+            "refinements": {
+              "minimum": "0"
+            }
           },
-          "optional": false,
-          "origin": {
-            "layer": "core",
-            "pointer": "/errors/api.sort_key_forbidden/params/key"
-          },
+          "optional": true,
           "nullable": false,
           "sensitive": false,
           "deprecated": false,
           "docs": {},
-          "extensions": {}
+          "extensions": {},
+          "origin": {
+            "layer": "core",
+            "pointer": "/errors/api.payload_too_large/params/limitBytes"
+          }
         }
-      ]
-    },
-    "ApiPayloadTooLargeParams": {
-      "kind": "object",
+      ],
       "id": "ApiPayloadTooLargeParams",
       "name": {
         "segments": [
@@ -105,32 +127,71 @@
       "origin": {
         "layer": "core",
         "pointer": "/errors/api.payload_too_large/params"
-      },
+      }
+    },
+    "ApiSchemaInvalidIssue": {
+      "kind": "object",
       "properties": [
         {
-          "name": "limitBytes",
+          "name": "in",
           "type": {
             "kind": "scalar",
-            "type": "integer",
+            "type": "string",
             "refinements": {
-              "minimum": "0"
+              "pattern": {
+                "source": "^(?:path|query|header|body)$",
+                "normalized": "^(?:path|query|header|body)$"
+              }
             }
           },
-          "optional": true,
-          "origin": {
-            "layer": "core",
-            "pointer": "/errors/api.payload_too_large/params/limitBytes"
-          },
+          "optional": false,
           "nullable": false,
           "sensitive": false,
           "deprecated": false,
           "docs": {},
-          "extensions": {}
+          "extensions": {},
+          "origin": {
+            "layer": "core",
+            "pointer": "/errors/api.schema_invalid/params/issues/items/properties/in"
+          }
+        },
+        {
+          "name": "pointer",
+          "type": {
+            "kind": "scalar",
+            "type": "string",
+            "refinements": {}
+          },
+          "optional": false,
+          "nullable": false,
+          "sensitive": false,
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "origin": {
+            "layer": "core",
+            "pointer": "/errors/api.schema_invalid/params/issues/items/properties/pointer"
+          }
+        },
+        {
+          "name": "rule",
+          "type": {
+            "kind": "scalar",
+            "type": "string",
+            "refinements": {}
+          },
+          "optional": false,
+          "nullable": false,
+          "sensitive": false,
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "origin": {
+            "layer": "core",
+            "pointer": "/errors/api.schema_invalid/params/issues/items/properties/rule"
+          }
         }
-      ]
-    },
-    "ApiSchemaInvalidIssue": {
-      "kind": "object",
+      ],
       "id": "ApiSchemaInvalidIssue",
       "name": {
         "segments": [
@@ -150,71 +211,11 @@
       "origin": {
         "layer": "core",
         "pointer": "/errors/api.schema_invalid/params/issues/items"
-      },
-      "properties": [
-        {
-          "name": "in",
-          "type": {
-            "kind": "scalar",
-            "type": "string",
-            "refinements": {
-              "pattern": {
-                "source": "^(?:path|query|header|body)$",
-                "normalized": "^(?:path|query|header|body)$"
-              }
-            }
-          },
-          "optional": false,
-          "origin": {
-            "layer": "core",
-            "pointer": "/errors/api.schema_invalid/params/issues/items/properties/in"
-          },
-          "nullable": false,
-          "sensitive": false,
-          "deprecated": false,
-          "docs": {},
-          "extensions": {}
-        },
-        {
-          "name": "pointer",
-          "type": {
-            "kind": "scalar",
-            "type": "string",
-            "refinements": {}
-          },
-          "optional": false,
-          "origin": {
-            "layer": "core",
-            "pointer": "/errors/api.schema_invalid/params/issues/items/properties/pointer"
-          },
-          "nullable": false,
-          "sensitive": false,
-          "deprecated": false,
-          "docs": {},
-          "extensions": {}
-        },
-        {
-          "name": "rule",
-          "type": {
-            "kind": "scalar",
-            "type": "string",
-            "refinements": {}
-          },
-          "optional": false,
-          "origin": {
-            "layer": "core",
-            "pointer": "/errors/api.schema_invalid/params/issues/items/properties/rule"
-          },
-          "nullable": false,
-          "sensitive": false,
-          "deprecated": false,
-          "docs": {},
-          "extensions": {}
-        }
-      ]
+      }
     },
     "ApiEmptyBody": {
       "kind": "object",
+      "properties": [],
       "id": "ApiEmptyBody",
       "name": {
         "segments": [
@@ -233,8 +234,7 @@
       "origin": {
         "layer": "core",
         "pointer": "/schemas/ApiEmptyBody"
-      },
-      "properties": []
+      }
     },
     "UserPrincipal": {
       "kind": "object",
@@ -817,9 +817,9 @@
           "docs": {},
           "extensions": {},
           "origin": {
+            "api": "tasks",
             "layer": "shared",
-            "pointer": "/schemas/Task/properties/title",
-            "api": "tasks"
+            "pointer": "/schemas/Task/properties/title"
           }
         },
         {
@@ -835,9 +835,9 @@
           "docs": {},
           "extensions": {},
           "origin": {
+            "api": "tasks",
             "layer": "shared",
-            "pointer": "/schemas/Task/properties/state",
-            "api": "tasks"
+            "pointer": "/schemas/Task/properties/state"
           }
         },
         {
@@ -855,18 +855,18 @@
           "restrictedTo": {
             "right": "tasks.seeEffort",
             "origin": {
+              "api": "tasks",
               "layer": "shared",
-              "pointer": "/schemas/Task/properties/effort/restrictedTo",
-              "api": "tasks"
+              "pointer": "/schemas/Task/properties/effort/restrictedTo"
             }
           },
           "deprecated": false,
           "docs": {},
           "extensions": {},
           "origin": {
+            "api": "tasks",
             "layer": "shared",
-            "pointer": "/schemas/Task/properties/effort",
-            "api": "tasks"
+            "pointer": "/schemas/Task/properties/effort"
           }
         }
       ],
@@ -885,9 +885,9 @@
       "docs": {},
       "extensions": {},
       "origin": {
+        "api": "tasks",
         "layer": "api",
-        "pointer": "/schemas/UpdateTask",
-        "api": "tasks"
+        "pointer": "/schemas/UpdateTask"
       }
     }
   },

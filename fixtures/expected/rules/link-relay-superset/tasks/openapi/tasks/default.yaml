@@ -23,7 +23,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Note"
         "400":
-          description: api.schema_invalid, tasks.invalid
+          description: "api.schema_invalid, tasks.invalid"
           content:
             application/problem+json:
               schema:
@@ -74,7 +74,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:

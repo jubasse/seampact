@@ -1,4 +1,11 @@
 {
+  "api": {
+    "wire": {
+      "int64": "string",
+      "outputEnums": "enum",
+      "urls": "relative"
+    }
+  },
   "operations": {
     "getTask": {
       "input": {
@@ -12,13 +19,6 @@
           "pointer": "/api"
         }
       }
-    }
-  },
-  "api": {
-    "wire": {
-      "int64": "string",
-      "outputEnums": "enum",
-      "urls": "relative"
     }
   }
 }

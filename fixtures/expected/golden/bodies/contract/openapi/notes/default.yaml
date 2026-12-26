@@ -7,7 +7,7 @@ x-seampact-api:
   kind: product
 x-seampact-format: bare
 paths:
-  /v1/spaces/{spaceId}:
+  "/v1/spaces/{spaceId}":
     get:
       operationId: getSpace
       parameters:
@@ -70,7 +70,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/spaces/{spaceId}/notes:
+  "/v1/spaces/{spaceId}/notes":
     get:
       operationId: listNotes
       parameters:
@@ -146,7 +146,7 @@ paths:
             type: array
             items:
               type: string
-              pattern: ^(?:createdAt|-createdAt|wordCount|-wordCount)$
+              pattern: "^(?:createdAt|-createdAt|wordCount|-wordCount)$"
       responses:
         "200":
           description: Success.
@@ -237,7 +237,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/spaces/{spaceId}/notes/attach:
+  "/v1/spaces/{spaceId}/notes/attach":
     post:
       operationId: attachNotes
       parameters:
@@ -255,7 +255,7 @@ paths:
               $ref: "#/components/schemas/AttachNotesInput"
             encoding:
               file:
-                contentType: image/png, application/pdf
+                contentType: "image/png, application/pdf"
       responses:
         "200":
           description: Success.
@@ -329,7 +329,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/spaces/{spaceId}/notes/feedback:
+  "/v1/spaces/{spaceId}/notes/feedback":
     post:
       operationId: feedbackNotes
       parameters:

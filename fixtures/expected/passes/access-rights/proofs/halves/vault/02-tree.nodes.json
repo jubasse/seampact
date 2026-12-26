@@ -162,8 +162,8 @@
         "idProperty": "secretId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/secrets/{secretId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -223,11 +223,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -252,8 +252,8 @@
         "idProperty": "secretId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/secrets/{secretId}/reveal",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -297,11 +297,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -326,8 +326,8 @@
         "idProperty": "secretId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/secrets/{secretId}/share",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -357,10 +357,6 @@
           "kind": "ref",
           "schema": "ShareForm"
         },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/secrets/member/routes/share/input"
-        },
         "fields": [
           {
             "name": "email",
@@ -380,7 +376,11 @@
               "brackets": false
             }
           }
-        ]
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/secrets/member/routes/share/input"
+        }
       },
       "responses": [
         {
@@ -402,11 +402,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -425,8 +425,8 @@
       },
       "surface": "hooks",
       "method": "post",
-      "safe": false,
       "path": "/v1/hooks/events",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -466,11 +466,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -489,8 +489,8 @@
       },
       "surface": "hooks",
       "method": "post",
-      "safe": false,
       "path": "/v1/hooks/ping",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -519,11 +519,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

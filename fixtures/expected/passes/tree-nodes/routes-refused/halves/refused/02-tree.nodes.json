@@ -161,8 +161,8 @@
         "idProperty": "noteId"
       },
       "method": "post",
-      "safe": false,
       "path": "/vbeta/v2/app/notes",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -196,11 +196,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -226,8 +226,8 @@
         "idProperty": "draftId"
       },
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/drafts/{draftId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -251,11 +251,11 @@
         "policy": "refuse"
       },
       "responses": [],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -274,8 +274,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/vbeta/v2/app/upload",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -304,11 +304,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -327,8 +327,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/raw",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -357,11 +357,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -380,8 +380,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/batch",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -410,11 +410,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -433,8 +433,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/attached",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -463,11 +463,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -486,8 +486,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/items/{itemId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -513,15 +513,15 @@
               "refinements": {}
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/shadowed/query/itemId?"
-            },
             "wire": {
               "kind": "text",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/shadowed/query/itemId?"
             }
           },
           {
@@ -535,15 +535,15 @@
               }
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/shadowed/query/tags?"
-            },
             "wire": {
               "kind": "list",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/shadowed/query/tags?"
             }
           }
         ],
@@ -572,11 +572,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -595,8 +595,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app//rooted",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -625,11 +625,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -648,8 +648,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/twice",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -678,11 +678,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -701,8 +701,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/both",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -736,11 +736,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -759,8 +759,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/vbeta/v2/app/emptied",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -794,11 +794,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -817,8 +817,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/told",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -832,9 +832,6 @@
           "status": 202,
           "shape": "empty",
           "headers": [],
-          "docs": {
-            "description": "Accepted for later."
-          },
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/told/responses/202"
@@ -847,14 +844,17 @@
                 "pointer": "/formats/bare"
               }
             ]
+          },
+          "docs": {
+            "description": "Accepted for later."
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -873,8 +873,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/listed",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -903,11 +903,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -926,8 +926,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/x/{missing}",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -956,11 +956,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -979,8 +979,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/twice",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -1023,11 +1023,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1046,8 +1046,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/vbeta/v2/app/hook",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1101,11 +1101,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1124,8 +1124,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/vbeta/v2/app/moved",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -1145,11 +1145,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

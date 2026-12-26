@@ -22,7 +22,7 @@
           {
             "entry": {
               "id": "validators",
-              "use": "@seampact/codegen-yup",
+              "use": "yup",
               "apis": [
                 "tasksServiceWrites"
               ]

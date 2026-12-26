@@ -4,7 +4,7 @@
 use std::fs;
 
 use seampact_code_model::{
-    ApiLayout, BoundaryNames, ContractClassInput, PHP, PHP_TYPES, RouteHelpersInput,
+    ApiLayout, BoundaryNames, ContractClassInput, PHP, PHP_LARAVEL, PHP_TYPES, RouteHelpersInput,
     claim_route_helper_classes, contract_class_declaration, identifier_of, print_source_file,
     route_helper_declarations,
 };
@@ -21,7 +21,8 @@ const ORACLE: &str = concat!(
     "/../../fixtures/expected/native/laravel"
 );
 const GENERATED_HEADER_LINE: usize = 1;
-const RECORDED_VERSION: &str = "'1.1.0'";
+// The expected trees write the version of the build as a token.
+const RECORDED_VERSION: &str = "'<version>'";
 const TARGET: TargetId = TargetId::new("laravel");
 
 struct Api {
@@ -50,9 +51,14 @@ fn api(case: &str, contract: &str) -> TestResult<Api> {
     Ok(Api { ir, kept, layout })
 }
 
-// The 1.x file without the line the writer adds under `<?php`, and the version it was recorded with.
+// The expected file without the header the writer adds under `<?php`, the blank line before it, and
+// with the version token replaced by the version of this build.
 fn oracle(case: &str, file: &str) -> TestResult<String> {
-    let text = fs::read_to_string(format!("{ORACLE}/{case}/app/Generated/Api/{file}"))?;
+    let text = fs::read_to_string(format!("{ORACLE}/{case}/app/Generated/Api/{file}"))?.replacen(
+        "<?php\n\n",
+        "<?php\n",
+        1,
+    );
 
     Ok(text
         .split_inclusive('\n')
@@ -109,7 +115,7 @@ fn assert_contract_class(case: &str, contract: &str, api_type: &str) -> TestResu
         framework_route_scope: FrameworkRouteScope::Contract,
         mount: "",
     })?;
-    let printed = print_source_file(&file.source_file(declaration), &PHP);
+    let printed = print_source_file(&file.source_file(declaration), &PHP_LARAVEL);
 
     assert_eq!(
         printed,
@@ -156,7 +162,7 @@ fn the_route_names_and_the_url_builders_print_as_the_one_x_files() -> TestResult
 
     let printed: Vec<String> = declarations
         .into_iter()
-        .map(|(file, declaration)| print_source_file(&file.source_file(declaration), &PHP))
+        .map(|(file, declaration)| print_source_file(&file.source_file(declaration), &PHP_LARAVEL))
         .collect();
 
     assert_eq!(printed[0], oracle("tasks", "Laravel/TasksRouteNames.php")?);

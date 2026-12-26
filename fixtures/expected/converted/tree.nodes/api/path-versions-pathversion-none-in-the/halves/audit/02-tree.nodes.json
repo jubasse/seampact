@@ -165,8 +165,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/stripe/audit-log",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -195,11 +195,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

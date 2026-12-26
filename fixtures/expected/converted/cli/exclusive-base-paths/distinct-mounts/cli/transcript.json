@@ -4,12 +4,12 @@
   "stderr": "",
   "written": {
     "__generated__/one/.seampact-manifest.json": {
-      "sha256": "5012db71d5c26dfbdd86c7b847d98aef7db8e123dd795da2c4a5224e59b3f8db",
-      "text": "{\n  \"owner\": \"one\",\n  \"files\": []\n}\n"
+      "sha256": "71bf608daa3ba07ecbc15fcbfe2f1f18d61bec57a594e52f271f67e31b3f901c",
+      "text": "{\n  \"version\": 2,\n  \"owner\": \"one\",\n  \"files\": []\n}\n"
     },
     "__generated__/two/.seampact-manifest.json": {
-      "sha256": "1b8e067e8a5138b7c4ceffc22c762c32d7dbe578cd84b408d0d0d9e9a607d1dc",
-      "text": "{\n  \"owner\": \"two\",\n  \"files\": []\n}\n"
+      "sha256": "d326c44f7c43f2b144da7287dd3ed25fe7295fd7459334c53103bdf092ffd51c",
+      "text": "{\n  \"version\": 2,\n  \"owner\": \"two\",\n  \"files\": []\n}\n"
     }
   },
   "removed": []

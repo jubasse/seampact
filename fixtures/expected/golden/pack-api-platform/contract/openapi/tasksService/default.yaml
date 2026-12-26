@@ -9,7 +9,7 @@ x-seampact-api:
     right: callerService
 x-seampact-format: jsonld
 paths:
-  /internal/v1/channels/{channelId}/tasks/{taskId}:
+  "/internal/v1/channels/{channelId}/tasks/{taskId}":
     get:
       operationId: getTask
       parameters:

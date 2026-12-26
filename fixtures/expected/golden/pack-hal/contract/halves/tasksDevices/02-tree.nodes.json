@@ -793,8 +793,8 @@
       },
       "surface": "devices",
       "method": "get",
-      "safe": true,
       "path": "/devices/v1/status",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -828,11 +828,11 @@
           }
         }
       ],
-      "format": "hal",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "hal",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

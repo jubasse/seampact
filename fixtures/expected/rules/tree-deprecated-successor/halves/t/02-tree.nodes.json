@@ -241,8 +241,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/old",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -276,8 +276,6 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "deprecated": {
         "since": "2026-12-31",
         "sunset": "2027-06-30",
@@ -294,7 +292,9 @@
       },
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

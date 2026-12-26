@@ -23,7 +23,7 @@
         {
           "entry": {
             "id": "types",
-            "use": "@seampact/codegen-ts",
+            "use": "ts",
             "apis": [
               "notes"
             ]

@@ -22,7 +22,7 @@
           {
             "entry": {
               "id": "types",
-              "use": "@seampact/codegen-ts",
+              "use": "ts",
               "apis": [
                 "tasksService"
               ]
@@ -32,7 +32,7 @@
           {
             "entry": {
               "id": "client",
-              "use": "@seampact/codegen-fetch",
+              "use": "fetch",
               "apis": [
                 "tasksService"
               ],
@@ -45,7 +45,7 @@
           {
             "entry": {
               "id": "queries",
-              "use": "@seampact/codegen-vue",
+              "use": "vue",
               "apis": [
                 "tasksService"
               ],

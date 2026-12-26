@@ -1,4 +1,11 @@
 {
+  "api": {
+    "wire": {
+      "int64": "number",
+      "outputEnums": "open",
+      "urls": "absolute"
+    }
+  },
   "operations": {
     "digest": {
       "cache": {
@@ -866,13 +873,6 @@
           "pointer": "/api/maturity"
         }
       }
-    }
-  },
-  "api": {
-    "wire": {
-      "int64": "number",
-      "outputEnums": "open",
-      "urls": "absolute"
     }
   }
 }

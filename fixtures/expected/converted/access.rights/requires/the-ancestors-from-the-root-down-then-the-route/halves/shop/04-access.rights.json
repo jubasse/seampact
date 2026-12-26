@@ -110,12 +110,12 @@
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perUser",
           "entry": "writeThrottle",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/orders/routes/refund/requires/0"
-          },
-          "bucket": "perUser"
+          }
         },
         {
           "kind": "right",

@@ -1,4 +1,11 @@
 {
+  "api": {
+    "wire": {
+      "int64": "number",
+      "outputEnums": "open",
+      "urls": "absolute"
+    }
+  },
   "operations": {
     "getTask": {
       "params": {
@@ -80,13 +87,6 @@
           "pointer": "/api/maturity"
         }
       }
-    }
-  },
-  "api": {
-    "wire": {
-      "int64": "number",
-      "outputEnums": "open",
-      "urls": "absolute"
     }
   }
 }

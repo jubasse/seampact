@@ -14,7 +14,7 @@
     {
       "severity": "error",
       "rule": "seampact/load/yaml-syntax",
-      "message": "YAML syntax error: Flow map in block collection must be sufficiently indented and end with a }",
+      "message": "YAML syntax error: while parsing a flow mapping, did not find expected ',' or '}'",
       "fix": "fix the YAML syntax at this position",
       "origin": {
         "layer": "api",

@@ -4,8 +4,8 @@
   "stderr": "",
   "written": {
     ".seampact-manifest.json": {
-      "sha256": "ed7351e8839eb0fdabd5a2257d8cc22aff28802113250dc3b8a379e9c7ffa8be",
-      "text": "{\n  \"owner\": \"openapi\",\n  \"files\": []\n}\n"
+      "sha256": "c548ea90e44e3774ff68bae5c370df52f5c0e66590b7d57877d755731176e631",
+      "text": "{\n  \"version\": 2,\n  \"owner\": \"openapi\",\n  \"files\": []\n}\n"
     }
   },
   "removed": [

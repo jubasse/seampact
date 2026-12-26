@@ -162,8 +162,8 @@
         "idProperty": "channelId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/channels/{channelId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -212,11 +212,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -241,8 +241,8 @@
         "idProperty": "taskId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/channels/{channelId}/tasks",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -299,11 +299,11 @@
           "pointer": "/surfaces/app/routes/channels/member/routes/tasks/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -328,8 +328,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/channels/{channelId}/tasks",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -389,11 +389,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -419,8 +419,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": true,
       "path": "/v1/channels/{channelId}/tasks/batch",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -476,11 +476,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -506,8 +506,8 @@
         "idProperty": "taskId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/channels/{channelId}/tasks/{taskId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -581,11 +581,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -610,8 +610,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/channels/{channelId}/tasks/{taskId}/archive",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -674,11 +674,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

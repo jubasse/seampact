@@ -289,8 +289,8 @@
         "idProperty": "templateId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/templates",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -343,11 +343,11 @@
           "pointer": "/surfaces/app/routes/templates/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -372,8 +372,8 @@
         "idProperty": "templateId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/templates",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -418,7 +418,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -429,9 +432,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -457,8 +457,8 @@
         "idProperty": "templateId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/templates/{templateId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -507,11 +507,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -537,8 +537,8 @@
         "idProperty": "templateId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/templates/{templateId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -598,11 +598,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -628,8 +628,8 @@
         "idProperty": "templateId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/templates/{templateId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -673,11 +673,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -702,8 +702,8 @@
         "idProperty": "templateId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/templates/{templateId}/publish",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -763,11 +763,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -792,8 +792,8 @@
         "idProperty": "deliveryId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/deliveries",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -846,11 +846,11 @@
           "pointer": "/surfaces/app/routes/deliveries/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -875,8 +875,8 @@
         "idProperty": "deliveryId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/deliveries",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -921,7 +921,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -932,9 +935,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -960,8 +960,8 @@
         "idProperty": "deliveryId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/deliveries/{deliveryId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1010,11 +1010,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1040,8 +1040,8 @@
         "idProperty": "deliveryId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/deliveries/{deliveryId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1101,11 +1101,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1131,8 +1131,8 @@
         "idProperty": "deliveryId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/deliveries/{deliveryId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1176,11 +1176,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1205,8 +1205,8 @@
         "idProperty": "deliveryId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/deliveries/{deliveryId}/retry",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1266,11 +1266,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1289,8 +1289,8 @@
       },
       "surface": "internal",
       "method": "post",
-      "safe": false,
       "path": "/internal/v1/dispatch",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -1330,11 +1330,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

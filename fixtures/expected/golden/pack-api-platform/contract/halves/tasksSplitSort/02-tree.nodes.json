@@ -813,8 +813,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/split-sort/v1/notes",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -867,11 +867,11 @@
           "pointer": "/surfaces/notes/routes/notes/ops/list/paging"
         }
       },
-      "format": "jsonld",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "jsonld",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

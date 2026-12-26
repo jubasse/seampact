@@ -221,7 +221,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/problem+json:
               schema:
@@ -468,7 +468,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:
@@ -745,7 +745,7 @@ components:
       name: Stripe-Signature
       x-seampact-signature:
         verify: template
-        format: t={ts},v1={sig}
+        format: "t={ts},v1={sig}"
         algorithm: hmac-sha256
         payload: "{ts}.{rawBody}"
         encoding: hex

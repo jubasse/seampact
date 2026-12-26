@@ -68,7 +68,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:
@@ -97,7 +97,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /absolute-urls/v1/notes/{noteId}:
+  "/absolute-urls/v1/notes/{noteId}":
     get:
       operationId: getNote
       parameters:
@@ -150,7 +150,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:

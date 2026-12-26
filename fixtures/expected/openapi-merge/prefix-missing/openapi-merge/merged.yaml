@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: reference
-  version: tasks 1, tasksService 1
+  version: "tasks 1, tasksService 1"
 x-seampact-apis:
   - name: tasks
     kind: product
@@ -15,7 +15,7 @@ x-seampact-apis:
     version: "1"
 x-seampact-format: bare
 paths:
-  /internal/v1/channels/{channelId}/tasks/{taskId}:
+  "/internal/v1/channels/{channelId}/tasks/{taskId}":
     get:
       operationId: getTask
       parameters:
@@ -120,7 +120,7 @@ paths:
         api: tasks
         operationId: getTask
       x-seampact-source-api: tasksService
-  /v1/channels/{channelId}/tasks:
+  "/v1/channels/{channelId}/tasks":
     post:
       operationId: createTask
       parameters:
@@ -171,7 +171,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/problem+json:
               schema:

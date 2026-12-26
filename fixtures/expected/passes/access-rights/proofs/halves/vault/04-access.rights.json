@@ -220,16 +220,11 @@
           }
         }
       ],
-      "fieldRights": [],
       "input": {
         "media": "application/json",
         "schema": {
           "kind": "ref",
           "schema": "ApiEmptyBody"
-        },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/secrets/member/routes/reveal/requires/1"
         },
         "rawBody": false,
         "proofs": [
@@ -265,8 +260,13 @@
               ]
             }
           }
-        ]
-      }
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/secrets/member/routes/reveal/requires/1"
+        }
+      },
+      "fieldRights": []
     },
     "shareSecret": {
       "input": {
@@ -281,6 +281,12 @@
                 "maxLength": 512
               }
             },
+            "wire": {
+              "kind": "text",
+              "style": "form",
+              "explode": true,
+              "brackets": false
+            },
             "derivedFrom": {
               "derivation": "rule.proof",
               "from": [
@@ -293,12 +299,6 @@
                   "pointer": "/rules/recentAuth/proof"
                 }
               ]
-            },
-            "wire": {
-              "kind": "text",
-              "style": "form",
-              "explode": true,
-              "brackets": false
             }
           }
         ]
@@ -316,20 +316,20 @@
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perEmail",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/secrets/member/routes/share/requires/1"
-          },
-          "bucket": "perEmail"
+          }
         },
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perUser",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/secrets/member/routes/share/requires/2"
-          },
-          "bucket": "perUser"
+          }
         }
       ],
       "fieldRights": []
@@ -388,7 +388,6 @@
           }
         }
       ],
-      "fieldRights": [],
       "input": {
         "media": "application/json",
         "schema": {
@@ -407,10 +406,6 @@
               ]
             }
           }
-        },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/hooks/routes/ping/requires/0"
         },
         "rawBody": true,
         "proofs": [
@@ -438,8 +433,13 @@
               ]
             }
           }
-        ]
-      }
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/hooks/routes/ping/requires/0"
+        }
+      },
+      "fieldRights": []
     }
   }
 }

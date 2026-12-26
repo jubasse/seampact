@@ -2,6 +2,26 @@
   "schemas": {
     "ApiForbiddenParams": {
       "kind": "object",
+      "properties": [
+        {
+          "name": "pointer",
+          "type": {
+            "kind": "scalar",
+            "type": "string",
+            "refinements": {}
+          },
+          "optional": true,
+          "nullable": false,
+          "sensitive": false,
+          "deprecated": false,
+          "docs": {},
+          "extensions": {},
+          "origin": {
+            "layer": "core",
+            "pointer": "/errors/api.forbidden/params/pointer"
+          }
+        }
+      ],
       "id": "ApiForbiddenParams",
       "name": {
         "segments": [
@@ -19,30 +39,30 @@
       "origin": {
         "layer": "core",
         "pointer": "/errors/api.forbidden/params"
-      },
+      }
+    },
+    "ApiSortKeyForbiddenParams": {
+      "kind": "object",
       "properties": [
         {
-          "name": "pointer",
+          "name": "key",
           "type": {
             "kind": "scalar",
             "type": "string",
             "refinements": {}
           },
-          "optional": true,
-          "origin": {
-            "layer": "core",
-            "pointer": "/errors/api.forbidden/params/pointer"
-          },
+          "optional": false,
           "nullable": false,
           "sensitive": false,
           "deprecated": false,
           "docs": {},
-          "extensions": {}
+          "extensions": {},
+          "origin": {
+            "layer": "core",
+            "pointer": "/errors/api.sort_key_forbidden/params/key"
+          }
         }
-      ]
-    },
-    "ApiSortKeyForbiddenParams": {
-      "kind": "object",
+      ],
       "id": "ApiSortKeyForbiddenParams",
       "name": {
         "segments": [
@@ -62,30 +82,32 @@
       "origin": {
         "layer": "core",
         "pointer": "/errors/api.sort_key_forbidden/params"
-      },
+      }
+    },
+    "ApiPayloadTooLargeParams": {
+      "kind": "object",
       "properties": [
         {
-          "name": "key",
+          "name": "limitBytes",
           "type": {
             "kind": "scalar",
-            "type": "string",
-            "refinements": {}
+            "type": "integer",
+            "refinements": {
+              "minimum": "0"
+            }
           },
-          "optional": false,
-          "origin": {
-            "layer": "core",
-            "pointer": "/errors/api.sort_key_forbidden/params/key"
-          },
+          "optional": true,
           "nullable": false,
           "sensitive": false,
           "deprecated": false,
           "docs": {},
-          "extensions": {}
+          "extensions": {},
+          "origin": {
+            "layer": "core",
+            "pointer": "/errors/api.payload_too_large/params/limitBytes"
+          }
         }
-      ]
-    },
-    "ApiPayloadTooLargeParams": {
-      "kind": "object",
+      ],
       "id": "ApiPayloadTooLargeParams",
       "name": {
         "segments": [
@@ -105,32 +127,33 @@
       "origin": {
         "layer": "core",
         "pointer": "/errors/api.payload_too_large/params"
-      },
+      }
+    },
+    "ApiRateLimitedParams": {
+      "kind": "object",
       "properties": [
         {
-          "name": "limitBytes",
+          "name": "retryAfterMs",
           "type": {
             "kind": "scalar",
             "type": "integer",
             "refinements": {
-              "minimum": "0"
+              "minimum": "0",
+              "maximum": "9007199254740991"
             }
           },
           "optional": true,
-          "origin": {
-            "layer": "core",
-            "pointer": "/errors/api.payload_too_large/params/limitBytes"
-          },
           "nullable": false,
           "sensitive": false,
           "deprecated": false,
           "docs": {},
-          "extensions": {}
+          "extensions": {},
+          "origin": {
+            "layer": "core",
+            "pointer": "/errors/api.rate_limited/params/retryAfterMs"
+          }
         }
-      ]
-    },
-    "ApiRateLimitedParams": {
-      "kind": "object",
+      ],
       "id": "ApiRateLimitedParams",
       "name": {
         "segments": [
@@ -149,30 +172,7 @@
       "origin": {
         "layer": "core",
         "pointer": "/errors/api.rate_limited/params"
-      },
-      "properties": [
-        {
-          "name": "retryAfterMs",
-          "type": {
-            "kind": "scalar",
-            "type": "integer",
-            "refinements": {
-              "minimum": "0",
-              "maximum": "9007199254740991"
-            }
-          },
-          "optional": true,
-          "origin": {
-            "layer": "core",
-            "pointer": "/errors/api.rate_limited/params/retryAfterMs"
-          },
-          "nullable": false,
-          "sensitive": false,
-          "deprecated": false,
-          "docs": {},
-          "extensions": {}
-        }
-      ]
+      }
     },
     "ApiSchemaInvalidIssue": {
       "kind": "object",
@@ -219,6 +219,7 @@
     },
     "ApiEmptyBody": {
       "kind": "object",
+      "properties": [],
       "id": "ApiEmptyBody",
       "name": {
         "segments": [
@@ -237,8 +238,7 @@
       "origin": {
         "layer": "core",
         "pointer": "/schemas/ApiEmptyBody"
-      },
-      "properties": []
+      }
     },
     "ApiSchemaInvalidParams": {
       "kind": "object",

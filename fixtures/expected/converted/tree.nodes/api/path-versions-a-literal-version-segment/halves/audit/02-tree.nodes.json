@@ -156,8 +156,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/v2/app/audit-log",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -186,11 +186,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

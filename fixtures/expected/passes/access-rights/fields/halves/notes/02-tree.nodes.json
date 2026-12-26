@@ -217,8 +217,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/workspaces/{workspaceId}/notes",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -300,11 +300,11 @@
           "pointer": "/surfaces/app/routes/workspaces/member/routes/notes/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -329,8 +329,8 @@
         "idProperty": "noteId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/workspaces/{workspaceId}/notes",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -390,11 +390,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -418,8 +418,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/workspaces/{workspaceId}/notes/feed",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -468,11 +468,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -497,8 +497,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/workspaces/{workspaceId}/notes/by-label",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -547,11 +547,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -577,8 +577,8 @@
         "idProperty": "noteId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/workspaces/{workspaceId}/notes/{noteId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -652,11 +652,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

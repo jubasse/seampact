@@ -4,20 +4,20 @@
   "stderr": "",
   "written": {
     "__generated__/client/.seampact-manifest.json": {
-      "sha256": "955eec2f8fa78bf8776a7d36217705d3b69588e6478227512808782c60a7769a",
-      "text": "{\n  \"owner\": \"client\",\n  \"files\": [\n    {\n      \"path\": \"request.json\",\n      \"sha256\": \"e33dc3fde4e85e91ed4346aa3a8489ac562c66d4cc8b50ce36699c6d18d7f53a\"\n    }\n  ]\n}\n"
+      "sha256": "13b15e289d80b112a5d98a86ff7b5da1c058052424ee609e3641d29e97dc34d9",
+      "text": "{\n  \"version\": 2,\n  \"owner\": \"client\",\n  \"files\": [\n    {\n      \"path\": \"request.json\",\n      \"source\": \"a3bd8f546779af4893f46f19d18069c8732dc7397d1e2227b7f1de30b07eef72\",\n      \"sha256\": \"a3bd8f546779af4893f46f19d18069c8732dc7397d1e2227b7f1de30b07eef72\"\n    }\n  ]\n}\n"
     },
     "__generated__/client/request.json": {
-      "sha256": "e33dc3fde4e85e91ed4346aa3a8489ac562c66d4cc8b50ce36699c6d18d7f53a",
-      "text": "{\n  \"api\": \"tasks\",\n  \"operations\": [\"getTask\", \"health\", \"listTasks\", \"purge\"],\n  \"links\": {\n    \"client\": {\n      \"descriptor\": {\n        \"kind\": \"client\",\n        \"style\": \"fetch\",\n        \"errorStyle\": \"result\",\n        \"exports\": {\n          \"createClient\": {\n            \"module\": \"client\",\n            \"export\": \"createClient\"\n          },\n          \"Client\": {\n            \"module\": \"client\",\n            \"export\": \"Client\"\n          },\n          \"ContractError\": {\n            \"module\": \"client\",\n            \"export\": \"ContractError\"\n          },\n          \"CallOptions\": {\n            \"module\": \"client\",\n            \"export\": \"CallOptions\"\n          }\n        },\n        \"operations\": {}\n      },\n      \"location\": {\n        \"kind\": \"relative\",\n        \"path\": \"../shared\"\n      }\n    }\n  },\n  \"artefacts\": [\"mutations\", \"queries\"],\n  \"frameworkRoutes\": {\n    \"status\": \"on\",\n    \"allowed\": [],\n    \"scope\": \"contract\"\n  },\n  \"hookCheck\": \"error\",\n  \"mount\": \"\",\n  \"importSpecifiers\": \"extensionless\",\n  \"installedRuntimes\": {}\n}\n"
+      "sha256": "a3bd8f546779af4893f46f19d18069c8732dc7397d1e2227b7f1de30b07eef72",
+      "text": "{\n  \"api\": \"tasks\",\n  \"operations\": [\n    \"getTask\",\n    \"health\",\n    \"listTasks\",\n    \"purge\"\n  ],\n  \"links\": {\n    \"client\": {\n      \"descriptor\": {\n        \"kind\": \"client\",\n        \"style\": \"fetch\",\n        \"errorStyle\": \"result\",\n        \"exports\": {\n          \"createClient\": {\n            \"module\": \"client\",\n            \"export\": \"createClient\"\n          },\n          \"Client\": {\n            \"module\": \"client\",\n            \"export\": \"Client\"\n          },\n          \"ContractError\": {\n            \"module\": \"client\",\n            \"export\": \"ContractError\"\n          },\n          \"CallOptions\": {\n            \"module\": \"client\",\n            \"export\": \"CallOptions\"\n          }\n        },\n        \"operations\": {}\n      },\n      \"location\": {\n        \"kind\": \"relative\",\n        \"path\": \"../shared\"\n      }\n    }\n  },\n  \"artefacts\": [\n    \"mutations\",\n    \"queries\"\n  ],\n  \"frameworkRoutes\": {\n    \"status\": \"on\",\n    \"allowed\": [],\n    \"scope\": \"contract\"\n  },\n  \"hookCheck\": \"error\",\n  \"mount\": \"\",\n  \"importSpecifiers\": \"extensionless\",\n  \"installedRuntimes\": {}\n}\n"
     },
     "__generated__/shared/.seampact-manifest.json": {
-      "sha256": "a4fa7d4bfbe3809ecb500b5a5d2df7d5eceb564dcc02ce0f488eec7a7c159d5d",
-      "text": "{\n  \"owner\": \"shared\",\n  \"files\": [\n    {\n      \"path\": \"request.json\",\n      \"sha256\": \"9d4a6ab4ae97b9d144beb77c78cbf47f4f21e6f4706c4b84896653fbfba8596a\"\n    }\n  ]\n}\n"
+      "sha256": "29cbb85f222b35b8901c260643ec2a33e8fa66f315db65aaa6b5d03ebfea1efa",
+      "text": "{\n  \"version\": 2,\n  \"owner\": \"shared\",\n  \"files\": [\n    {\n      \"path\": \"request.json\",\n      \"source\": \"335fe5321fc9aaf656f9ed88be873d3ac06d0619dd522c94c8f71593a4b6a7cf\",\n      \"sha256\": \"335fe5321fc9aaf656f9ed88be873d3ac06d0619dd522c94c8f71593a4b6a7cf\"\n    }\n  ]\n}\n"
     },
     "__generated__/shared/request.json": {
-      "sha256": "9d4a6ab4ae97b9d144beb77c78cbf47f4f21e6f4706c4b84896653fbfba8596a",
-      "text": "{\n  \"api\": \"tasks\",\n  \"operations\": [\"getTask\", \"health\", \"listTasks\", \"purge\"],\n  \"links\": {},\n  \"artefacts\": [],\n  \"frameworkRoutes\": {\n    \"status\": \"on\",\n    \"allowed\": [],\n    \"scope\": \"contract\"\n  },\n  \"hookCheck\": \"error\",\n  \"mount\": \"\",\n  \"importSpecifiers\": \"extensionless\",\n  \"installedRuntimes\": {}\n}\n"
+      "sha256": "335fe5321fc9aaf656f9ed88be873d3ac06d0619dd522c94c8f71593a4b6a7cf",
+      "text": "{\n  \"api\": \"tasks\",\n  \"operations\": [\n    \"getTask\",\n    \"health\",\n    \"listTasks\",\n    \"purge\"\n  ],\n  \"links\": {},\n  \"artefacts\": [],\n  \"frameworkRoutes\": {\n    \"status\": \"on\",\n    \"allowed\": [],\n    \"scope\": \"contract\"\n  },\n  \"hookCheck\": \"error\",\n  \"mount\": \"\",\n  \"importSpecifiers\": \"extensionless\",\n  \"installedRuntimes\": {}\n}\n"
     }
   },
   "removed": []

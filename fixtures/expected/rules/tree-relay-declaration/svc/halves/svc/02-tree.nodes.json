@@ -313,16 +313,16 @@
         "query": [],
         "header": []
       },
-      "responses": [],
       "unknownQuery": {
         "policy": "refuse"
       },
+      "responses": [],
       "upstream": [],
       "internal": false,
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
-      "examples": {},
       "origin": {
         "layer": "api",
         "pointer": "/surfaces/internal/routes/getTask"

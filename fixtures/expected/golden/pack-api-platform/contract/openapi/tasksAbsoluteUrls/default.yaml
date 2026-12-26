@@ -130,7 +130,7 @@ paths:
         roles:
           page: query.page
           limit: query.itemsPerPage
-          sort: query.order[{key}]
+          sort: "query.order[{key}]"
         maxLimit: 100
         defaultLimit: 100
         overLimit: reject
@@ -138,7 +138,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /absolute-urls/v1/notes/{noteId}:
+  "/absolute-urls/v1/notes/{noteId}":
     get:
       operationId: getNote
       parameters:

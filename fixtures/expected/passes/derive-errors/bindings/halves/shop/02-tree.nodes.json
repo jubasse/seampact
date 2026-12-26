@@ -217,8 +217,8 @@
         "idProperty": "userId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/members",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -260,11 +260,11 @@
           "pointer": "/surfaces/app/routes/members/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -290,8 +290,8 @@
         "idProperty": "userId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/members/{userId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -339,11 +339,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -368,8 +368,8 @@
         "idProperty": "userId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/members/{userId}/history",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -412,11 +412,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

@@ -12,8 +12,8 @@
       "text": "{\n  \"name\": \"@seampact-fixtures/notes\",\n  \"version\": \"1.0.0\",\n  \"seampact\": {\n    \"role\": \"bundle\"\n  }\n}\n"
     },
     "pkg/seampact-bundle.json": {
-      "sha256": "945923e2d273fa83edca5c85d5e1d654b1e9ebf8ce97795fa31c1bfc7dbd05dd",
-      "text": "{\n  \"apis\": [\n    {\n      \"file\": \"ir/notes.json\",\n      \"irRevision\": 6,\n      \"irVersion\": 1,\n      \"name\": \"notes\"\n    }\n  ],\n  \"compiler\": {\n    \"name\": \"@seampact/compiler\",\n    \"version\": \"1.1.0\"\n  },\n  \"contract\": {\n    \"name\": \"@seampact-fixtures/notes\",\n    \"version\": \"1.0.0\"\n  },\n  \"files\": [\n    {\n      \"path\": \"ir/notes.json\",\n      \"sha256\": \"fa8e4b59a69abd56d416a08bb1fcafd212b64efdea2d38cb6e6746bc8bc30656\",\n      \"size\": 21684\n    },\n    {\n      \"path\": \"sources/api.yaml\",\n      \"sha256\": \"a0a2817e9ab85eee4964323af8e0381e5d8e3f0f4f1ba7af571505417716d3ce\",\n      \"size\": 1267\n    }\n  ],\n  \"formatVersion\": 1,\n  \"integrity\": \"sha256-m1Dx5GL/JzlteMx5ojBeXbRHBV8Wx7YgA3+v5h4xLDs=\",\n  \"packs\": []\n}\n"
+      "sha256": "6f1fee904c9cc42ca70b009ac5ed510c8b5ef285db23c97655567c003ef35afe",
+      "text": "{\n  \"apis\": [\n    {\n      \"file\": \"ir/notes.json\",\n      \"irRevision\": 6,\n      \"irVersion\": 1,\n      \"name\": \"notes\"\n    }\n  ],\n  \"compiler\": {\n    \"name\": \"seampact\",\n    \"version\": \"<version>\"\n  },\n  \"contract\": {\n    \"name\": \"@seampact-fixtures/notes\",\n    \"version\": \"1.0.0\"\n  },\n  \"files\": [\n    {\n      \"path\": \"ir/notes.json\",\n      \"sha256\": \"fa8e4b59a69abd56d416a08bb1fcafd212b64efdea2d38cb6e6746bc8bc30656\",\n      \"size\": 21684\n    },\n    {\n      \"path\": \"sources/api.yaml\",\n      \"sha256\": \"a0a2817e9ab85eee4964323af8e0381e5d8e3f0f4f1ba7af571505417716d3ce\",\n      \"size\": 1267\n    }\n  ],\n  \"formatVersion\": 1,\n  \"integrity\": \"sha256-m1Dx5GL/JzlteMx5ojBeXbRHBV8Wx7YgA3+v5h4xLDs=\",\n  \"packs\": []\n}\n"
     },
     "pkg/sources/api.yaml": {
       "sha256": "a0a2817e9ab85eee4964323af8e0381e5d8e3f0f4f1ba7af571505417716d3ce",

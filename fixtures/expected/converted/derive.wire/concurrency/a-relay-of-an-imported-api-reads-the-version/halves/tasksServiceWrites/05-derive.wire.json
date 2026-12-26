@@ -1,4 +1,11 @@
 {
+  "api": {
+    "wire": {
+      "int64": "string",
+      "outputEnums": "enum",
+      "urls": "relative"
+    }
+  },
   "operations": {
     "createTask": {
       "params": {
@@ -110,6 +117,9 @@
           }
         ]
       },
+      "input": {
+        "bodyLimitBytes": 1048576
+      },
       "responses": {
         "0": {
           "headers": [
@@ -153,9 +163,6 @@
           ]
         }
       },
-      "input": {
-        "bodyLimitBytes": 1048576
-      },
       "idempotency": {
         "kind": "derived",
         "header": "Idempotency-Key",
@@ -182,13 +189,6 @@
           "pointer": "/api/maturity"
         }
       }
-    }
-  },
-  "api": {
-    "wire": {
-      "int64": "string",
-      "outputEnums": "enum",
-      "urls": "relative"
     }
   }
 }

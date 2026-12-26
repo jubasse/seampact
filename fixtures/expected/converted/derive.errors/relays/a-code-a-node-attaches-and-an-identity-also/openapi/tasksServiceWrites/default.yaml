@@ -9,7 +9,7 @@ x-seampact-api:
     right: callerService
 x-seampact-format: bare
 paths:
-  /internal-writes/v1/channels/{channelId}/tasks:
+  "/internal-writes/v1/channels/{channelId}/tasks":
     post:
       operationId: createTask
       parameters:
@@ -131,7 +131,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: relay.route
-              origin: tasks#api#/surfaces/app/routes/channels/member/routes/tasks
+              origin: "tasks#api#/surfaces/app/routes/channels/member/routes/tasks"
         "500":
           description: api.internal
           content:

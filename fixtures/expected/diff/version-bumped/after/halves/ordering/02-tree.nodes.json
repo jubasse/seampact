@@ -155,8 +155,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v2/mixed",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -201,10 +201,9 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [
         "zebra",
         "Zebra",
@@ -214,6 +213,7 @@
         "😀",
         "ꙮ"
       ],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -232,8 +232,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v2/event",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -273,10 +273,9 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [
         "zebra",
         "Zebra",
@@ -286,6 +285,7 @@
         "😀",
         "ꙮ"
       ],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

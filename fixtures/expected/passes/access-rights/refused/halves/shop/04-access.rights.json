@@ -180,16 +180,16 @@
         {
           "kind": "right",
           "right": "items.edit",
-          "origin": {
-            "layer": "api",
-            "pointer": "/surfaces/app/routes/shops/member/routes/items/member/routes/restock/requires/6"
-          },
           "subject": {
             "source": {
               "in": "path",
               "name": "itemId"
             },
             "defaulted": true
+          },
+          "origin": {
+            "layer": "api",
+            "pointer": "/surfaces/app/routes/shops/member/routes/items/member/routes/restock/requires/6"
           }
         }
       ],

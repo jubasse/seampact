@@ -159,8 +159,8 @@
         "type": "projects"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/orgs/{orgId}/projects/{projectId}/show",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -199,15 +199,15 @@
               "refinements": {}
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/projects/query/verbose?"
-            },
             "wire": {
               "kind": "boolean",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/projects/query/verbose?"
             }
           },
           {
@@ -218,15 +218,15 @@
               "refinements": {}
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/schemas/Filter/properties/state"
-            },
             "wire": {
               "kind": "text",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/schemas/Filter/properties/state"
             }
           }
         ],
@@ -269,11 +269,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -296,8 +296,8 @@
         "type": "projects"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/orgs/{orgId}/projects/{projectId}/rename",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -336,15 +336,15 @@
               "refinements": {}
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/projects/routes/rename/query/dryRun?"
-            },
             "wire": {
               "kind": "boolean",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/projects/routes/rename/query/dryRun?"
             }
           }
         ],
@@ -387,11 +387,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -414,8 +414,8 @@
         "type": "projects"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/orgs/{orgId}/projects/{projectId}/x/{missing}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -467,15 +467,15 @@
               "refinements": {}
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/projects/query/verbose?"
-            },
             "wire": {
               "kind": "boolean",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/projects/query/verbose?"
             }
           }
         ],
@@ -518,11 +518,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

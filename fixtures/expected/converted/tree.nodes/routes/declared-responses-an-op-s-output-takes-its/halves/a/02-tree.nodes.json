@@ -161,8 +161,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/tasks",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -207,11 +207,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -237,8 +237,8 @@
         "idProperty": "taskId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/tasks/{taskId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -286,11 +286,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -315,8 +315,8 @@
         "idProperty": "taskId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/tasks/{taskId}/archive",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -354,11 +354,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

@@ -289,8 +289,8 @@
         "idProperty": "accountId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -335,11 +335,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -364,8 +364,8 @@
         "idProperty": "warehouseId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/warehouses",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -433,11 +433,11 @@
           "pointer": "/surfaces/app/routes/accounts/member/routes/warehouses/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -462,8 +462,8 @@
         "idProperty": "warehouseId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/warehouses",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -523,7 +523,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -534,9 +537,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -561,8 +561,8 @@
         "idProperty": "binId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/warehouses/bins",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -622,11 +622,11 @@
           "pointer": "/surfaces/app/routes/accounts/member/routes/warehouses/collection/routes/bins/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -651,8 +651,8 @@
         "idProperty": "binId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/warehouses/bins",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -712,7 +712,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -723,9 +726,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -751,8 +751,8 @@
         "idProperty": "binId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/warehouses/bins/{binId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -815,11 +815,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -845,8 +845,8 @@
         "idProperty": "binId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/warehouses/bins/{binId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -920,11 +920,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -950,8 +950,8 @@
         "idProperty": "binId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/warehouses/bins/{binId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1009,11 +1009,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1039,8 +1039,8 @@
         "idProperty": "warehouseId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/warehouses/{warehouseId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1103,11 +1103,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1133,8 +1133,8 @@
         "idProperty": "warehouseId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/warehouses/{warehouseId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1208,11 +1208,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1238,8 +1238,8 @@
         "idProperty": "warehouseId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/warehouses/{warehouseId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1297,11 +1297,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1326,8 +1326,8 @@
         "idProperty": "productId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/products",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1395,11 +1395,11 @@
           "pointer": "/surfaces/app/routes/accounts/member/routes/products/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1424,8 +1424,8 @@
         "idProperty": "productId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/products",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1485,7 +1485,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -1496,9 +1499,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1524,8 +1524,8 @@
         "idProperty": "productId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/products/{productId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1588,11 +1588,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1618,8 +1618,8 @@
         "idProperty": "productId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/products/{productId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1693,11 +1693,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1723,8 +1723,8 @@
         "idProperty": "productId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/products/{productId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1782,11 +1782,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1811,8 +1811,8 @@
         "idProperty": "productId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/products/{productId}/reserve",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1886,11 +1886,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1915,8 +1915,8 @@
         "idProperty": "productId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/products/{productId}/release",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1990,11 +1990,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2019,8 +2019,8 @@
         "idProperty": "shipmentId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/shipments",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -2088,11 +2088,11 @@
           "pointer": "/surfaces/app/routes/accounts/member/routes/shipments/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2117,8 +2117,8 @@
         "idProperty": "shipmentId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/shipments",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2178,7 +2178,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -2189,9 +2192,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2217,8 +2217,8 @@
         "idProperty": "shipmentId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/accounts/{accountId}/shipments/{shipmentId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -2281,11 +2281,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2311,8 +2311,8 @@
         "idProperty": "shipmentId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/shipments/{shipmentId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2386,11 +2386,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2416,8 +2416,8 @@
         "idProperty": "shipmentId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/shipments/{shipmentId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2475,11 +2475,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2504,8 +2504,8 @@
         "idProperty": "shipmentId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/accounts/{accountId}/shipments/{shipmentId}/dispatch",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2579,11 +2579,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2609,8 +2609,8 @@
         "idProperty": "accountId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -2659,11 +2659,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2688,8 +2688,8 @@
         "idProperty": "palletId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/pallets",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -2749,11 +2749,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2778,8 +2778,8 @@
         "idProperty": "palletId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/pallets",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -2839,7 +2839,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -2850,9 +2853,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2878,8 +2878,8 @@
         "idProperty": "palletId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/pallets/{palletId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -2942,7 +2942,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "stock.expired",
@@ -2969,9 +2972,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -2997,8 +2997,8 @@
         "idProperty": "palletId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/pallets/{palletId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3072,11 +3072,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3102,8 +3102,8 @@
         "idProperty": "palletId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/pallets/{palletId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3161,11 +3161,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3190,8 +3190,8 @@
         "idProperty": "palletId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/pallets/{palletId}/seal",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3265,11 +3265,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3294,8 +3294,8 @@
         "idProperty": "crateId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/crates",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -3355,11 +3355,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3384,8 +3384,8 @@
         "idProperty": "crateId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/crates",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3445,7 +3445,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -3456,9 +3459,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3484,8 +3484,8 @@
         "idProperty": "crateId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/crates/{crateId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -3548,7 +3548,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "stock.duplicated",
@@ -3580,9 +3583,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3608,8 +3608,8 @@
         "idProperty": "crateId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/crates/{crateId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3683,11 +3683,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3713,8 +3713,8 @@
         "idProperty": "crateId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/crates/{crateId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3772,11 +3772,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3801,8 +3801,8 @@
         "idProperty": "crateId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/crates/{crateId}/inspect",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -3876,11 +3876,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3905,8 +3905,8 @@
         "idProperty": "lotId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/lots",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -3966,11 +3966,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -3995,8 +3995,8 @@
         "idProperty": "lotId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/lots",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4056,7 +4056,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -4067,9 +4070,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4095,8 +4095,8 @@
         "idProperty": "lotId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/lots/{lotId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -4159,7 +4159,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "stock.limited",
@@ -4180,9 +4183,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4208,8 +4208,8 @@
         "idProperty": "lotId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/lots/{lotId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4283,11 +4283,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4313,8 +4313,8 @@
         "idProperty": "lotId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/lots/{lotId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4372,11 +4372,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4401,8 +4401,8 @@
         "idProperty": "lotId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/lots/{lotId}/quarantine",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4476,11 +4476,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4505,8 +4505,8 @@
         "idProperty": "supplierId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/suppliers",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -4566,11 +4566,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4595,8 +4595,8 @@
         "idProperty": "supplierId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/suppliers",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4656,7 +4656,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -4667,9 +4670,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4695,8 +4695,8 @@
         "idProperty": "supplierId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/suppliers/{supplierId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -4759,7 +4759,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "stock.mismatched",
@@ -4780,9 +4783,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4808,8 +4808,8 @@
         "idProperty": "supplierId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/suppliers/{supplierId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4883,11 +4883,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -4913,8 +4913,8 @@
         "idProperty": "supplierId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/suppliers/{supplierId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -4972,11 +4972,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5001,8 +5001,8 @@
         "idProperty": "carrierId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/carriers",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -5062,11 +5062,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5091,8 +5091,8 @@
         "idProperty": "carrierId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/carriers",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5152,7 +5152,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -5163,9 +5166,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5191,8 +5191,8 @@
         "idProperty": "carrierId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/carriers/{carrierId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -5255,7 +5255,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "stock.unavailable",
@@ -5276,9 +5279,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5304,8 +5304,8 @@
         "idProperty": "carrierId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/carriers/{carrierId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5379,11 +5379,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5409,8 +5409,8 @@
         "idProperty": "carrierId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/carriers/{carrierId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5468,11 +5468,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5498,8 +5498,8 @@
         "idProperty": "dockDoorId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/dock-doors",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -5559,11 +5559,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5589,8 +5589,8 @@
         "idProperty": "dockDoorId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/dock-doors",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5650,7 +5650,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -5661,9 +5664,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5690,8 +5690,8 @@
         "idProperty": "dockDoorId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/dock-doors/{dockDoorId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -5754,7 +5754,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "stock.suspended",
@@ -5775,9 +5778,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5804,8 +5804,8 @@
         "idProperty": "dockDoorId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/dock-doors/{dockDoorId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5879,11 +5879,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5910,8 +5910,8 @@
         "idProperty": "dockDoorId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/dock-doors/{dockDoorId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -5969,11 +5969,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -5998,8 +5998,8 @@
         "idProperty": "forkliftId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/forklifts",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -6059,11 +6059,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6088,8 +6088,8 @@
         "idProperty": "forkliftId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/forklifts",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6149,7 +6149,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -6160,9 +6163,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6188,8 +6188,8 @@
         "idProperty": "forkliftId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/forklifts/{forkliftId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -6252,7 +6252,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "stock.rejected",
@@ -6278,9 +6281,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6306,8 +6306,8 @@
         "idProperty": "forkliftId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/forklifts/{forkliftId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6381,11 +6381,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6411,8 +6411,8 @@
         "idProperty": "forkliftId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/forklifts/{forkliftId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6470,11 +6470,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6499,8 +6499,8 @@
         "idProperty": "zoneId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/zones",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -6560,11 +6560,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6589,8 +6589,8 @@
         "idProperty": "zoneId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/zones",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6650,7 +6650,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -6661,9 +6664,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6689,8 +6689,8 @@
         "idProperty": "zoneId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/zones/{zoneId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -6753,7 +6753,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "stock.outdated",
@@ -6774,9 +6777,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6802,8 +6802,8 @@
         "idProperty": "zoneId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/zones/{zoneId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6877,11 +6877,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6907,8 +6907,8 @@
         "idProperty": "zoneId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/zones/{zoneId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -6966,11 +6966,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -6995,8 +6995,8 @@
         "idProperty": "labelId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/labels",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -7056,11 +7056,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7085,8 +7085,8 @@
         "idProperty": "labelId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/labels",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7146,7 +7146,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -7157,9 +7160,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7185,8 +7185,8 @@
         "idProperty": "labelId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/labels/{labelId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -7249,7 +7249,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "shelf.expired",
@@ -7275,9 +7278,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7303,8 +7303,8 @@
         "idProperty": "labelId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/labels/{labelId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7378,11 +7378,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7408,8 +7408,8 @@
         "idProperty": "labelId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/labels/{labelId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7467,11 +7467,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7497,8 +7497,8 @@
         "idProperty": "stockCountId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/stock-counts",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -7558,11 +7558,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7588,8 +7588,8 @@
         "idProperty": "stockCountId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/stock-counts",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7649,7 +7649,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -7660,9 +7663,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7689,8 +7689,8 @@
         "idProperty": "stockCountId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/stock-counts/{stockCountId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -7753,7 +7753,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "shelf.duplicated",
@@ -7774,9 +7777,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7803,8 +7803,8 @@
         "idProperty": "stockCountId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/stock-counts/{stockCountId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7878,11 +7878,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7909,8 +7909,8 @@
         "idProperty": "stockCountId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/stock-counts/{stockCountId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -7968,11 +7968,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -7998,8 +7998,8 @@
         "idProperty": "returnOrderId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/return-orders",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -8059,11 +8059,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8089,8 +8089,8 @@
         "idProperty": "returnOrderId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/return-orders",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8150,7 +8150,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -8161,9 +8164,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8190,8 +8190,8 @@
         "idProperty": "returnOrderId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/return-orders/{returnOrderId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -8254,7 +8254,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "shelf.limited",
@@ -8275,9 +8278,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8304,8 +8304,8 @@
         "idProperty": "returnOrderId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/return-orders/{returnOrderId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8379,11 +8379,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8410,8 +8410,8 @@
         "idProperty": "returnOrderId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/return-orders/{returnOrderId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8469,11 +8469,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8499,8 +8499,8 @@
         "idProperty": "pickListId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/pick-lists",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -8560,11 +8560,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8590,8 +8590,8 @@
         "idProperty": "pickListId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/pick-lists",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8651,7 +8651,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -8662,9 +8665,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8691,8 +8691,8 @@
         "idProperty": "pickListId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/pick-lists/{pickListId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -8755,7 +8755,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "shelf.mismatched",
@@ -8781,9 +8784,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8810,8 +8810,8 @@
         "idProperty": "pickListId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/pick-lists/{pickListId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8885,11 +8885,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -8916,8 +8916,8 @@
         "idProperty": "pickListId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/pick-lists/{pickListId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -8975,11 +8975,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -9004,8 +9004,8 @@
         "idProperty": "adjustmentId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/adjustments",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -9065,11 +9065,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -9094,8 +9094,8 @@
         "idProperty": "adjustmentId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/adjustments",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -9155,7 +9155,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "minimal": {
           "request": true,
@@ -9166,9 +9169,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -9194,8 +9194,8 @@
         "idProperty": "adjustmentId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/bulk/tenants/{accountId}/adjustments/{adjustmentId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -9258,7 +9258,10 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "e1": {
           "error": "shelf.unavailable",
@@ -9279,9 +9282,6 @@
           }
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {
@@ -9307,8 +9307,8 @@
         "idProperty": "adjustmentId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/adjustments/{adjustmentId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -9382,11 +9382,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -9412,8 +9412,8 @@
         "idProperty": "adjustmentId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/v1/bulk/tenants/{accountId}/adjustments/{adjustmentId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -9471,11 +9471,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

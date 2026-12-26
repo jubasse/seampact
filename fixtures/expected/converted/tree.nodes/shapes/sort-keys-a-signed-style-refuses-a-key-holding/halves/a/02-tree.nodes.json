@@ -242,8 +242,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/signed",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -310,11 +310,11 @@
           "pointer": "/surfaces/app/routes/signed/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -333,8 +333,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/pair",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -401,11 +401,11 @@
           "pointer": "/surfaces/app/routes/pair/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

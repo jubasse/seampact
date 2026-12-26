@@ -6,7 +6,7 @@ x-seampact-api:
   kind: product
 x-seampact-format: plain
 paths:
-  /v1/tasks/{taskId}:
+  "/v1/tasks/{taskId}":
     get:
       operationId: getTask
       parameters:
@@ -62,7 +62,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:
@@ -94,7 +94,7 @@ components:
       type: object
       properties:
         type:
-          const: https://errors.example.com/api.internal
+          const: "https://errors.example.com/api.internal"
       required:
         - type
       x-seampact-nature:
@@ -103,7 +103,7 @@ components:
       type: object
       properties:
         type:
-          const: https://errors.example.com/api.not_found
+          const: "https://errors.example.com/api.not_found"
       required:
         - type
       x-seampact-nature:
@@ -112,7 +112,7 @@ components:
       type: object
       properties:
         type:
-          const: https://errors.example.com/api.schema_invalid
+          const: "https://errors.example.com/api.schema_invalid"
       required:
         - type
       x-seampact-nature:

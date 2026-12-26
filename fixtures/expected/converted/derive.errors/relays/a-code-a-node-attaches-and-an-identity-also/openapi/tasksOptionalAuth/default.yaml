@@ -35,7 +35,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:
@@ -93,7 +93,7 @@ paths:
           x-seampact-errors:
             - code: tasks.locked
               derivedFrom: identity.authenticate
-              origin: shared#/identities/user/errors/0
+              origin: "shared#/identities/user/errors/0"
         "500":
           description: api.internal
           content:
@@ -109,7 +109,7 @@ paths:
         - {}
       x-seampact-access:
         identity: user
-        optionalAuth: A bad token must be told, not read as a visitor.
+        optionalAuth: "A bad token must be told, not read as a visitor."
         onRefused: reject
       x-seampact-maturity:
         level: provisional

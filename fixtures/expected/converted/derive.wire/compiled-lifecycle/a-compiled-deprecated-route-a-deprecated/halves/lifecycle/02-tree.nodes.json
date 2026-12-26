@@ -165,8 +165,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks/{id}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -224,11 +224,11 @@
           "pointer": "/surfaces/app/routes/getTask/degradable"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -248,8 +248,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/legacy/tasks/{id}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -297,8 +297,6 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "deprecated": {
         "since": "2026-06-01",
         "sunset": "2027-01-31",
@@ -315,7 +313,9 @@
       },
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -335,8 +335,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/legacy/links/{id}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -370,8 +370,6 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "deprecated": {
         "since": "2026-06-01",
         "sunset": "2027-01-31",
@@ -382,7 +380,9 @@
       },
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

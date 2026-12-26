@@ -44,7 +44,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/members/{userId}:
+  "/v1/members/{userId}":
     get:
       operationId: getUser
       parameters:
@@ -93,7 +93,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/members/{userId}/history:
+  "/v1/members/{userId}/history":
     get:
       operationId: historyUser
       parameters:
