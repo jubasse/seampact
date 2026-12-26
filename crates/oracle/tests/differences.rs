@@ -48,22 +48,11 @@ fn problems(entries: &[Value]) -> Vec<String> {
 }
 
 #[test]
-fn the_committed_file_is_valid_and_lists_the_exact_big_integers() {
+fn the_committed_file_is_valid_and_lists_nothing() {
     let root = repository_root();
     let differences = read_differences(&root, &root.join(DIFFERENCES_FILE)).unwrap();
-    let ids: Vec<&str> = differences
-        .differences
-        .iter()
-        .map(|entry| entry.id.as_str())
-        .collect();
 
-    for id in [
-        "big-integers-exact",
-        "big-integers-exact-tree-schemas",
-        "big-integers-exact-derive-errors",
-    ] {
-        assert!(ids.contains(&id), "{ids:?}");
-    }
+    assert_eq!(differences.differences.len(), 0);
 }
 
 #[test]

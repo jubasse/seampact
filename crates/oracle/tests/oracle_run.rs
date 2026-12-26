@@ -10,10 +10,9 @@ use std::time::Duration;
 
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    BlessSummary, ComparedFile, Compilation, CompiledApi, DIFFERENCES_FILE, DifferenceLedger,
-    ExpectedFilesUse, Fixture, FixtureGlob, HalfInput, HalfOutput, MatchOutcome, Mismatch,
-    MismatchKind, OracleSubject, OutputFile, OutputKind, RecordedCall, RuleIdRegistry, Selection,
-    SubjectAnswer, read_differences, run_oracle, write_blessed_files,
+    BlessSummary, Compilation, CompiledApi, ExpectedFilesUse, Fixture, FixtureGlob, HalfInput,
+    HalfOutput, OracleSubject, RecordedCall, RuleIdRegistry, Selection, SubjectAnswer, run_oracle,
+    write_blessed_files,
 };
 use support::{
     ExpectedFilesSubject, SCRATCH_FIXTURE, repository_root, scratch_repository, unchanged,
@@ -56,38 +55,13 @@ impl OracleSubject for NothingPorted {
     }
 }
 
-/// The Rust port's exact integers in place of the rounded ones of the TS oracle.
-fn exact_big_integers(_name: &str, text: &str) -> String {
-    text.replace("9223372036854776000", "9223372036854775807")
-        .replace("9007199254740992", "9007199254740993")
-}
-
-/// The api of an origin copied from another api written first, as the Rust port writes it where
-/// the TS oracle appended it last.
-fn origin_api_first(_name: &str, text: &str) -> String {
-    [("internal", "svc"), ("app", "tasks")]
-        .iter()
-        .fold(text.to_owned(), |rewritten, (surface, api)| {
-            rewritten.replace(
-                &format!(
-                    "\"layer\": \"api\",\n                \"pointer\": \"/surfaces/{surface}/routes/getTask/relays\",\n                \"api\": \"{api}\"\n"
-                ),
-                &format!(
-                    "\"api\": \"{api}\",\n                \"layer\": \"api\",\n                \"pointer\": \"/surfaces/{surface}/routes/getTask/relays\"\n"
-                ),
-            )
-        })
-}
-
-/// The exact integers, and the IR written with tabs in place of two spaces.
-fn exact_integers_in_tab_indented_ir(name: &str, text: &str) -> String {
-    let exact = exact_big_integers(name, text);
-
+/// The IR written with tabs in place of two spaces.
+fn tab_indented_ir(name: &str, text: &str) -> String {
     if !name.starts_with("ir/") {
-        return exact;
+        return text.to_owned();
     }
 
-    let lines: Vec<String> = exact
+    let lines: Vec<String> = text
         .lines()
         .map(|line| {
             let content = line.trim_start_matches(' ');
@@ -121,7 +95,7 @@ fn a_subject_with_nothing_ported_passes_and_counts_every_fixture_not_ported() {
 }
 
 #[test]
-fn the_expected_files_themselves_all_match_and_leave_only_stale_differences() {
+fn the_expected_files_themselves_all_match() {
     let subject = ExpectedFilesSubject {
         repository_root: repository_root(),
         rewrite: unchanged,
@@ -129,18 +103,8 @@ fn the_expected_files_themselves_all_match_and_leave_only_stale_differences() {
 
     let verdict = run_oracle(&repository_root(), &Selection::default(), &subject).unwrap();
 
+    assert!(verdict.passed(), "{verdict}");
     assert_eq!(verdict.matching, verdict.fixtures);
-    assert_eq!(verdict.first_failure, None);
-    assert!(
-        verdict
-            .problems
-            .iter()
-            .all(|problem| problem.starts_with("difference ")
-                && problem.ends_with(
-                    " matched no mismatch: delete it from fixtures/expected/differences.yaml"
-                )),
-        "{verdict}"
-    );
 
     let service_calls = verdict.service_calls.unwrap();
 
@@ -149,46 +113,10 @@ fn the_expected_files_themselves_all_match_and_leave_only_stale_differences() {
 }
 
 #[test]
-fn the_exact_integers_of_the_rust_port_are_accepted_by_the_committed_differences() {
+fn a_layout_change_alone_fails_the_comparison() {
     let subject = ExpectedFilesSubject {
         repository_root: repository_root(),
-        rewrite: exact_big_integers,
-    };
-    let selection = Selection {
-        fixture_glob: Some(FixtureGlob::new("big-integers/**")),
-        half: None,
-        ..Selection::default()
-    };
-
-    let verdict = run_oracle(&repository_root(), &selection, &subject).unwrap();
-
-    assert!(verdict.passed(), "{verdict}");
-    assert_eq!(verdict.matching, verdict.fixtures);
-}
-
-#[test]
-fn an_origin_with_its_api_first_is_accepted_by_the_committed_differences() {
-    let subject = ExpectedFilesSubject {
-        repository_root: repository_root(),
-        rewrite: origin_api_first,
-    };
-    let selection = Selection {
-        fixture_glob: Some(FixtureGlob::new("rules/workspace-relay-cycle")),
-        half: None,
-        ..Selection::default()
-    };
-
-    let verdict = run_oracle(&repository_root(), &selection, &subject).unwrap();
-
-    assert!(verdict.passed(), "{verdict}");
-    assert_eq!(verdict.matching, verdict.fixtures);
-}
-
-#[test]
-fn an_accepted_value_does_not_excuse_other_bytes_of_the_file() {
-    let subject = ExpectedFilesSubject {
-        repository_root: repository_root(),
-        rewrite: exact_integers_in_tab_indented_ir,
+        rewrite: tab_indented_ir,
     };
     let selection = Selection {
         fixture_glob: Some(FixtureGlob::new("big-integers/**")),
@@ -249,7 +177,7 @@ fn one_changed_value_is_the_first_mismatch_at_its_pointer() {
 fn a_half_run_compares_that_half_only() {
     let subject = ExpectedFilesSubject {
         repository_root: repository_root(),
-        rewrite: exact_big_integers,
+        rewrite: unchanged,
     };
     let selection = Selection {
         fixture_glob: Some(FixtureGlob::new("big-integers/**")),
@@ -604,152 +532,6 @@ fn a_subject_within_the_time_limit_passes() {
     let verdict = run_oracle(&repository_root(), &selection, &subject).unwrap();
 
     assert!(verdict.passed(), "{verdict}");
-}
-
-/// The committed differences judging a changed text of a CLI case: the case's expected value at
-/// `pointer` of the output, against the Rust CLI's wording.
-fn committed_outcome_for_cli_text(
-    fixture: &str,
-    output: OutputKind,
-    pointer: &str,
-    expected: &str,
-    actual: &str,
-) -> MatchOutcome {
-    let root = repository_root();
-    let differences = read_differences(&root, &root.join(DIFFERENCES_FILE)).unwrap();
-    let file = OutputFile {
-        output,
-        api: None,
-        half: None,
-    };
-    let compared = ComparedFile {
-        fixture,
-        file: &file,
-    };
-    let mismatch = Mismatch {
-        pointer: Some(pointer.to_owned()),
-        kind: MismatchKind::Value,
-        expected: Some(serde_json::Value::String(expected.to_owned())),
-        actual: Some(serde_json::Value::String(actual.to_owned())),
-    };
-    let mut ledger = DifferenceLedger::new(differences.differences);
-
-    ledger.record_compared(compared);
-    ledger.take(compared, &mismatch)
-}
-
-#[test]
-fn the_config_yaml_syntax_wording_of_the_rust_cli_is_accepted_by_the_committed_differences() {
-    for fixture in ["cli/config-yaml-tab", "cli/config-yaml-flow"] {
-        assert_eq!(
-            committed_outcome_for_cli_text(
-                fixture,
-                OutputKind::CliStderr,
-                "/stderr/0",
-                "config.yaml.syntax: broken.config.txt:2:1: Flow map in block collection must be sufficiently indented and end with a }. Fix: Correct the YAML at that position.",
-                "config.yaml.syntax: broken.config.txt:2:1: invalid indentation in flow construct. Fix: Correct the YAML at that position.",
-            ),
-            MatchOutcome::Accepted,
-            "{fixture}"
-        );
-        assert_eq!(
-            committed_outcome_for_cli_text(
-                fixture,
-                OutputKind::CliConfig,
-                "/result/problems/0/message",
-                "Flow map in block collection must be sufficiently indented and end with a }.",
-                "invalid indentation in flow construct.",
-            ),
-            MatchOutcome::Accepted,
-            "{fixture}"
-        );
-    }
-}
-
-#[test]
-fn the_tab_indentation_column_of_the_rust_cli_is_accepted_by_the_committed_differences() {
-    assert_eq!(
-        committed_outcome_for_cli_text(
-            "cli/config-yaml-tab",
-            OutputKind::CliConfig,
-            "/result/problems/0/where",
-            "broken.config.txt:2:1",
-            "broken.config.txt:2:2",
-        ),
-        MatchOutcome::Accepted
-    );
-}
-
-#[test]
-fn the_baseline_parse_wording_of_the_rust_cli_is_accepted_by_the_committed_differences() {
-    assert_eq!(
-        committed_outcome_for_cli_text(
-            "cli/diff-against-not-json",
-            OutputKind::CliStderr,
-            "/stderr/0",
-            "diff.against.invalid: '<root>/baseline/notes.ir.json' is not JSON (Unexpected token 'o', \"not json\" is not valid JSON). Fix: Pass `--against` an IR file.",
-            "diff.against.invalid: '<root>/baseline/notes.ir.json' is not JSON (expected ident at line 1 column 2). Fix: Pass `--against` an IR file.",
-        ),
-        MatchOutcome::Accepted
-    );
-}
-
-#[test]
-fn the_baseline_schema_wording_of_the_rust_cli_is_accepted_by_the_committed_differences() {
-    assert_eq!(
-        committed_outcome_for_cli_text(
-            "cli/diff-against-invalid-ir",
-            OutputKind::CliStderr,
-            "/stderr/0",
-            "diff.against.invalid: '<root>/baseline/notes.ir.json' is not valid under the IR JSON Schema: at '' must have required property 'irVersion'.",
-            "diff.against.invalid: '<root>/baseline/notes.ir.json' is not valid under the IR JSON Schema: at '' \"irVersion\" is a required property.",
-        ),
-        MatchOutcome::Accepted
-    );
-}
-
-#[test]
-fn a_diagnostic_file_path_from_the_config_directory_is_accepted_by_the_committed_differences() {
-    assert_eq!(
-        committed_outcome_for_cli_text(
-            "cli/compile-error",
-            OutputKind::CliStderr,
-            "/stderr/1",
-            "api.yaml:7:3: error seampact/validate/invalid-value: 'kind' is 'nonsense', not one of its values. Fix: Write one of \"product\", \"service\".",
-            "contract/api.yaml:7:3: error seampact/validate/invalid-value: 'kind' is 'nonsense', not one of its values. Fix: Write one of \"product\", \"service\".",
-        ),
-        MatchOutcome::Accepted
-    );
-}
-
-#[test]
-fn the_source_directory_heading_from_the_config_directory_is_accepted_by_the_committed_differences()
-{
-    assert_eq!(
-        committed_outcome_for_cli_text(
-            "cli/compile-error",
-            OutputKind::CliStderr,
-            "/stderr/0",
-            "In source 'notes' (<root>/contract):",
-            "In source 'notes' (contract):",
-        ),
-        MatchOutcome::Accepted
-    );
-}
-
-#[test]
-fn a_refused_local_source_directory_from_the_config_directory_is_accepted_by_the_committed_differences()
- {
-    assert_eq!(
-        committed_outcome_for_cli_text(
-            "cli/compile-local-refused",
-            OutputKind::CliStderr,
-            "/stderr/0",
-            "config.source.local: source 'notes': The source 'notes' is a local path (<root>/contract), and local sources are refused here (SEAMPACT_ALLOW_LOCAL=false). Fix: Use a pinned bundle source instead.",
-            "config.source.local: source 'notes': The source 'notes' is a local path (contract), and local sources are refused here (SEAMPACT_ALLOW_LOCAL=false). Fix: Use a pinned bundle source instead.",
-        ),
-        MatchOutcome::Accepted
-    );
 }
 
 /// A subject whose compiler answers none of the expected files of the scratch fixture, and names
