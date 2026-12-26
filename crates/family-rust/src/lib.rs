@@ -1,0 +1,12 @@
+//! The Rust server library the axum and actix-web targets share: the names of an api's module, its
+//! types, and the layout of the source it writes.
+
+mod rust_names;
+mod rust_types;
+mod rust_writer;
+mod schemas_module;
+
+pub use rust_names::{RustNames, rust_names};
+pub use rust_types::RustTypes;
+pub use rust_writer::{RustWriter, string_literal};
+pub use schemas_module::schemas_module;

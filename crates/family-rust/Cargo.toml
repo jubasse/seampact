@@ -1,0 +1,24 @@
+[package]
+name = "seampact-family-rust"
+description = "The Rust server library the axum and actix-web targets share: the names of an api's module, its types, and the layout of the source it writes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+indexmap.workspace = true
+seampact-code-model.workspace = true
+seampact-diagnostics.workspace = true
+seampact-ir.workspace = true
+seampact-naming.workspace = true
+seampact-plan.workspace = true
+seampact-target.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+seampact-target-testing.workspace = true
+
+[lints]
+workspace = true
