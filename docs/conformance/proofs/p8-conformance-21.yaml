@@ -23,8 +23,8 @@ proofs:
       - 'express: crates/plan/src/paging/paging_entry.rs#the_refusals_come_in_the_typescript_walk_order'
       - 'adonis: crates/plan/src/paging/paging_entry.rs#the_refusals_come_in_the_typescript_walk_order'
       - 'hono: crates/plan/src/paging/paging_entry.rs#the_refusals_come_in_the_typescript_walk_order'
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#the conformance proofs of the generated client the pack-hal client is refused by name'
-      - 'axios: packages/targets/codegen-axios/src/reference-client-over-axios.test.ts#the pack-hal client is refused by name'
+      - 'fetch: crates/generators/tests/validator_and_client_refusals.rs#every_http_client_refuses_the_hal_member_templates_of_a_success_body'
+      - 'axios: crates/generators/tests/validator_and_client_refusals.rs#every_http_client_refuses_the_hal_member_templates_of_a_success_body'
   - id: CHK-129
     refusals:
       - 'nestjs: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'

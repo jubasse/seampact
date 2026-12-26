@@ -7,10 +7,10 @@ use seampact_ir::ContractIr;
 use seampact_target::{LinkKind, LinkSet};
 use seampact_target_testing::{
     TestResult, golden_ir, json_at_mut, json_items_at_mut, operation_index, reference_ir,
-    reference_ir_with, schema_exports, types_link, validators_link,
+    reference_ir_with, validators_link,
 };
 use serde_json::{Value, json};
-use support::{Answer, answer, answers_of, refusals_of_generating};
+use support::{Answer, answer, answers_of, refusals_of_generating, types_links};
 
 const NODE_SERVERS: [&str; 6] = ["nestjs", "fastify", "express", "adonis", "hono", "nextjs"];
 
@@ -32,13 +32,8 @@ fn keep_only(document: &mut Value, operation_id: &str) -> TestResult {
 /// The links a server entry gives: the types of every operation and schema of `ir`, and its
 /// standard-schema validators.
 fn server_links(ir: &ContractIr) -> TestResult<LinkSet> {
-    let mut types = serde_json::to_value(types_link(ir, None)?)?;
+    let mut links = types_links(ir)?;
 
-    *json_at_mut(&mut types, "/descriptor/schemas")? = schema_exports(ir);
-
-    let mut links = LinkSet::default();
-
-    links.insert(LinkKind::Types, serde_json::from_value(types)?);
     links.insert(
         LinkKind::Validators,
         validators_link(ir, "standard-schema")?,

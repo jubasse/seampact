@@ -3,8 +3,10 @@
 use seampact_generators::registry;
 use seampact_ir::{ContractIr, OperationId};
 use seampact_json::JsonValue;
-use seampact_target::{ArtefactSet, GenerateRequest, InstalledRuntimes, LinkSet, Refusal};
-use seampact_target_testing::{TestResult, refusals_of};
+use seampact_target::{
+    ArtefactSet, GenerateRequest, InstalledRuntimes, LinkKind, LinkSet, Refusal,
+};
+use seampact_target_testing::{TestResult, json_at_mut, refusals_of, schema_exports, types_link};
 
 /// What a test compares of a refusal: its code, its operation and where it points.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -38,6 +40,19 @@ pub fn answer(code: &str, operation: &str, member: &str) -> Answer {
         operation: present(operation),
         member: present(member),
     }
+}
+
+/// A types link for every operation and schema of `ir`.
+pub fn types_links(ir: &ContractIr) -> TestResult<LinkSet> {
+    let mut types = serde_json::to_value(types_link(ir, None)?)?;
+
+    *json_at_mut(&mut types, "/descriptor/schemas")? = schema_exports(ir);
+
+    let mut links = LinkSet::default();
+
+    links.insert(LinkKind::Types, serde_json::from_value(types)?);
+
+    Ok(links)
 }
 
 /// The refusals of `target` for `ir` with `links` and the `artefacts` on; none when it writes.
