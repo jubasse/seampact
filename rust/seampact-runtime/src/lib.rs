@@ -41,7 +41,7 @@ pub use digest::{
 };
 pub use error_contract::{DelayHeader, DelayUnit, ErrorContract, ErrorFormat};
 pub use failure::{BoxError, Failure, RefusalRole};
-pub use headers::Headers;
+pub use headers::{FieldValue, Headers, HeadersIter};
 pub use hook_result::{Authentication, Decision, ScopeResolution};
 pub use idempotency::{Caller, Claimed, IdempotencyContract};
 pub use idempotency_guard::IdempotencyGuard;

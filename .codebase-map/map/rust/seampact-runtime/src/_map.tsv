@@ -61,20 +61,34 @@ sym	rust/seampact-runtime/src/failure.rs	FailureCause	enum	pub(crate)	2
 sym	rust/seampact-runtime/src/failure.rs	RefusalRole	enum	pub		What the boundary refuses by itself.
 sym	rust/seampact-runtime/src/failure.rs	RefusalRole.as_str	method	pub		The role as the contract names it.
 file	rust/seampact-runtime/src/headers.rs	Header fields as bytes, whatever the framework.
+sym	rust/seampact-runtime/src/headers.rs	FieldValue	struct	pub		The value of a header field, from its bytes or from a text.
+sym	rust/seampact-runtime/src/headers.rs	FieldValue.fmt	method	public	3	
+sym	rust/seampact-runtime/src/headers.rs	FieldValue.from	method	public	2	
+sym	rust/seampact-runtime/src/headers.rs	FieldValue.from	method	public	3	
+sym	rust/seampact-runtime/src/headers.rs	FieldValue.from	method	public	5	
+sym	rust/seampact-runtime/src/headers.rs	FieldValue.from	method	public	6	
 sym	rust/seampact-runtime/src/headers.rs	Headers	struct	pub	2	Header fields in the order they were added, their names in lower case.
 sym	rust/seampact-runtime/src/headers.rs	Headers.IntoIter	typedef	public		
-sym	rust/seampact-runtime/src/headers.rs	Headers.Item	typedef	public	5	
+sym	rust/seampact-runtime/src/headers.rs	Headers.IntoIter	typedef	public	3	
+sym	rust/seampact-runtime/src/headers.rs	Headers.Item	typedef	public	4	
+sym	rust/seampact-runtime/src/headers.rs	Headers.Item	typedef	public	8	
 sym	rust/seampact-runtime/src/headers.rs	Headers.append	method	pub		Adds a field after the others, keeping those of the same name.
 sym	rust/seampact-runtime/src/headers.rs	Headers.extend	method	public		
-sym	rust/seampact-runtime/src/headers.rs	Headers.fmt	method	public	3	
+sym	rust/seampact-runtime/src/headers.rs	Headers.fmt	method	public	7	
 sym	rust/seampact-runtime/src/headers.rs	Headers.from_iter	method	public		
 sym	rust/seampact-runtime/src/headers.rs	Headers.into_iter	method	public		
+sym	rust/seampact-runtime/src/headers.rs	Headers.into_iter	method	public	3	
 sym	rust/seampact-runtime/src/headers.rs	Headers.iter	method	pub		Every field in the order it was added: its lower-case name, then its value.
 sym	rust/seampact-runtime/src/headers.rs	Headers.new	method	pub		No header field.
 sym	rust/seampact-runtime/src/headers.rs	Headers.remove	method	pub(crate)		Drops every field of that name, whatever its case.
-sym	rust/seampact-runtime/src/headers.rs	Headers.text	method	pub(crate)	2	The same values joined as one text; none without a field of that name.
+sym	rust/seampact-runtime/src/headers.rs	Headers.text	method	pub(crate)	9	The same values joined as one text; none without a field of that name.
 sym	rust/seampact-runtime/src/headers.rs	Headers.texts	method	pub(crate)		The value of each field of that name, whatever its case, each byte read as Latin-1.
 sym	rust/seampact-runtime/src/headers.rs	Headers.unsendable	method	pub(crate)		The name of the first field whose value no HTTP message can carry, such as one with a line break.
+sym	rust/seampact-runtime/src/headers.rs	HeadersIter	struct	pub	3	The fields of [`Headers`] in the order they were added.
+sym	rust/seampact-runtime/src/headers.rs	HeadersIter.Item	typedef	public	6	
+sym	rust/seampact-runtime/src/headers.rs	HeadersIter.fmt	method	public	5	
+sym	rust/seampact-runtime/src/headers.rs	HeadersIter.next	method	public		
+sym	rust/seampact-runtime/src/headers.rs	HeadersIter.size_hint	method	public		
 sym	rust/seampact-runtime/src/headers.rs	VALUE_SEPARATOR	constant	private		Between the values of a repeated header read as one, as the Web `Headers` joins them.
 sym	rust/seampact-runtime/src/headers.rs	is_field_byte	function	private	2	RFC 9110 section 5.5: a tab, a visible character or a byte above ASCII.
 file	rust/seampact-runtime/src/hook_result.rs	What the app's access hooks answer.

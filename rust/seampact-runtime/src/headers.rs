@@ -1,10 +1,50 @@
 //! Header fields as bytes, whatever the framework.
 
 use std::fmt;
-use std::vec;
+use std::{slice, vec};
 
 /// Between the values of a repeated header read as one, as the Web `Headers` joins them.
 const VALUE_SEPARATOR: &str = ", ";
+
+/// The value of a header field, from its bytes or from a text.
+///
+/// A text is written as Latin-1, one byte per character, as Node writes it and as every seampact server reads it. One
+/// with a character past U+00FF has no such form and is written as UTF-8.
+#[derive(Clone, PartialEq, Eq)]
+pub struct FieldValue(Vec<u8>);
+
+impl From<&str> for FieldValue {
+    fn from(text: &str) -> Self {
+        let latin_1: Result<Vec<u8>, _> = text.chars().map(u8::try_from).collect();
+
+        Self(latin_1.unwrap_or_else(|_| text.as_bytes().to_vec()))
+    }
+}
+
+impl From<String> for FieldValue {
+    fn from(text: String) -> Self {
+        Self::from(text.as_str())
+    }
+}
+
+impl From<&[u8]> for FieldValue {
+    fn from(bytes: &[u8]) -> Self {
+        Self(bytes.to_vec())
+    }
+}
+
+impl From<Vec<u8>> for FieldValue {
+    fn from(bytes: Vec<u8>) -> Self {
+        Self(bytes)
+    }
+}
+
+/// Shows no byte: the value may be a credential.
+impl fmt::Debug for FieldValue {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.debug_struct("FieldValue").finish_non_exhaustive()
+    }
+}
 
 /// Header fields in the order they were added, their names in lower case.
 ///
@@ -22,8 +62,10 @@ impl Headers {
     }
 
     /// Adds a field after the others, keeping those of the same name.
-    pub fn append(&mut self, name: &str, value: impl Into<Vec<u8>>) {
-        self.fields.push((name.to_ascii_lowercase(), value.into()));
+    pub fn append(&mut self, name: &str, value: impl Into<FieldValue>) {
+        let FieldValue(bytes) = value.into();
+
+        self.fields.push((name.to_ascii_lowercase(), bytes));
     }
 
     /// Drops every field of that name, whatever its case.
@@ -33,10 +75,11 @@ impl Headers {
     }
 
     /// Every field in the order it was added: its lower-case name, then its value.
-    pub fn iter(&self) -> impl Iterator<Item = (&str, &[u8])> {
-        self.fields
-            .iter()
-            .map(|(name, value)| (name.as_str(), value.as_slice()))
+    #[must_use]
+    pub fn iter(&self) -> HeadersIter<'_> {
+        HeadersIter {
+            fields: self.fields.iter(),
+        }
     }
 
     /// The name of the first field whose value no HTTP message can carry, such as one with a line break.
@@ -69,16 +112,16 @@ fn is_field_byte(byte: u8) -> bool {
     byte == b'\t' || (byte >= b' ' && byte != 0x7f)
 }
 
-impl<Name: AsRef<str>, FieldValue: Into<Vec<u8>>> Extend<(Name, FieldValue)> for Headers {
-    fn extend<Fields: IntoIterator<Item = (Name, FieldValue)>>(&mut self, fields: Fields) {
+impl<Name: AsRef<str>, Value: Into<FieldValue>> Extend<(Name, Value)> for Headers {
+    fn extend<Fields: IntoIterator<Item = (Name, Value)>>(&mut self, fields: Fields) {
         for (name, value) in fields {
             self.append(name.as_ref(), value);
         }
     }
 }
 
-impl<Name: AsRef<str>, FieldValue: Into<Vec<u8>>> FromIterator<(Name, FieldValue)> for Headers {
-    fn from_iter<Fields: IntoIterator<Item = (Name, FieldValue)>>(fields: Fields) -> Self {
+impl<Name: AsRef<str>, Value: Into<FieldValue>> FromIterator<(Name, Value)> for Headers {
+    fn from_iter<Fields: IntoIterator<Item = (Name, Value)>>(fields: Fields) -> Self {
         let mut headers = Self::new();
         headers.extend(fields);
 
@@ -92,6 +135,46 @@ impl IntoIterator for Headers {
 
     fn into_iter(self) -> Self::IntoIter {
         self.fields.into_iter()
+    }
+}
+
+/// The fields of [`Headers`] in the order they were added. `Debug` shows how many are left.
+#[derive(Clone)]
+pub struct HeadersIter<'headers> {
+    fields: slice::Iter<'headers, (String, Vec<u8>)>,
+}
+
+impl<'headers> Iterator for HeadersIter<'headers> {
+    type Item = (&'headers str, &'headers [u8]);
+
+    fn next(&mut self) -> Option<Self::Item> {
+        let (name, value) = self.fields.next()?;
+
+        Some((name, value))
+    }
+
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        self.fields.size_hint()
+    }
+}
+
+impl ExactSizeIterator for HeadersIter<'_> {}
+
+impl fmt::Debug for HeadersIter<'_> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("HeadersIter")
+            .field("left", &self.fields.len())
+            .finish()
+    }
+}
+
+impl<'headers> IntoIterator for &'headers Headers {
+    type Item = (&'headers str, &'headers [u8]);
+    type IntoIter = HeadersIter<'headers>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
     }
 }
 
@@ -124,6 +207,44 @@ mod tests {
     }
 
     #[test]
+    fn a_text_is_written_as_latin_1_unless_a_character_does_not_fit() {
+        let cases = [
+            ("caf\u{e9}", b"caf\xe9".as_slice()),
+            ("\u{ff}", b"\xff"),
+            ("\u{e9}\u{20ac}", "\u{e9}\u{20ac}".as_bytes()),
+        ];
+
+        for (text, expected) in cases {
+            let headers = Headers::from_iter([("x-name", text)]);
+            let owned = Headers::from_iter([("x-name", text.to_owned())]);
+
+            assert_eq!(headers.iter().next(), Some(("x-name", expected)), "{text}");
+            assert_eq!(headers, owned, "{text}");
+        }
+    }
+
+    #[test]
+    fn a_header_echoed_as_text_keeps_its_bytes() {
+        let every_byte: Vec<u8> = (0..=u8::MAX).collect();
+        let received = Headers::from_iter([("x-name", every_byte)]);
+        let echoed = Headers::from_iter([("x-name", received.text("x-name").unwrap())]);
+
+        assert_eq!(echoed, received);
+    }
+
+    #[test]
+    fn borrowed_fields_come_in_the_order_they_were_added() {
+        let headers = Headers::from_iter([("b", "1"), ("A", "2"), ("b", "3")]);
+        let mut seen = Vec::new();
+
+        for (name, value) in &headers {
+            seen.push((name, value));
+        }
+
+        assert_eq!(seen, [("b", b"1".as_slice()), ("a", b"2"), ("b", b"3")]);
+    }
+
+    #[test]
     fn a_value_with_a_control_character_is_unsendable() {
         for value in ["a\r\nset-cookie: b", "a\nb", "a\0", "a\u{7f}"] {
             let headers = Headers::from_iter([("etag", "fine"), ("Location", value)]);
@@ -141,5 +262,6 @@ mod tests {
         let headers = Headers::from_iter([("Authorization", "Bearer secret")]);
 
         assert_eq!(format!("{headers:?}"), r#"{"authorization"}"#);
+        assert!(!format!("{:?}", FieldValue::from("secret")).contains("secret"));
     }
 }
