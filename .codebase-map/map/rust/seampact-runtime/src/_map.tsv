@@ -65,6 +65,11 @@ sym	rust/seampact-runtime/src/failure.rs	Failure.unexpected	method	pub	4	An erro
 sym	rust/seampact-runtime/src/failure.rs	FailureCause	enum	pub(crate)	2	
 sym	rust/seampact-runtime/src/failure.rs	RefusalRole	enum	pub		What the boundary refuses by itself.
 sym	rust/seampact-runtime/src/failure.rs	RefusalRole.as_str	method	pub		The role as the contract names it.
+file	rust/seampact-runtime/src/field.rs	A member that a contract declares both optional and nullable.
+sym	rust/seampact-runtime/src/field.rs	Field	enum	pub	2	A member that may be absent, `null` or a value: three different things in a partial update.
+sym	rust/seampact-runtime/src/field.rs	Field.deserialize	method	public		
+sym	rust/seampact-runtime/src/field.rs	Field.is_absent	method	pub		Whether the object has no such member.
+sym	rust/seampact-runtime/src/field.rs	Field.serialize	method	public		An absent member has no JSON of its own: `skip_serializing_if = "Field::is_absent"` leaves it out.
 file	rust/seampact-runtime/src/headers.rs	Header fields as bytes, whatever the framework.
 sym	rust/seampact-runtime/src/headers.rs	FieldValue	struct	pub		The value of a header field, from its bytes or from a text.
 sym	rust/seampact-runtime/src/headers.rs	FieldValue.fmt	method	public	3	
@@ -204,6 +209,7 @@ sym	rust/seampact-runtime/src/lib.rs	content_coding	module	private
 sym	rust/seampact-runtime/src/lib.rs	digest	module	private		
 sym	rust/seampact-runtime/src/lib.rs	error_contract	module	private		
 sym	rust/seampact-runtime/src/lib.rs	failure	module	private		
+sym	rust/seampact-runtime/src/lib.rs	field	module	private		
 sym	rust/seampact-runtime/src/lib.rs	headers	module	private		
 sym	rust/seampact-runtime/src/lib.rs	hook_result	module	private		
 sym	rust/seampact-runtime/src/lib.rs	idempotency	module	private	2	
