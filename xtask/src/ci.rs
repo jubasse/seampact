@@ -1,5 +1,6 @@
 //! The fast CI tier, run as `cargo xtask ci <command>`: what a change needs checked, and the checks.
 
+mod app;
 mod binary;
 mod checks;
 mod command;

@@ -5,7 +5,7 @@ use std::process::ExitCode;
 use camino::Utf8Path;
 
 use super::plan::{self, PlanRequest};
-use super::{binary, checks, oracle_words, rust_tests};
+use super::{app, binary, checks, oracle_words, rust_tests};
 
 /// The revision a plan compares with the base unless `--head` names another.
 const DEFAULT_HEAD: &str = "HEAD";
@@ -34,6 +34,11 @@ pub fn run(workspace_root: &Utf8Path, arguments: &[String]) -> Option<anyhow::Re
             ),
             _ => None,
         },
+        Some((command, rest)) if command == "app" => {
+            let request = app::app_request(rest)?;
+
+            Some(app::run_app(workspace_root, &request))
+        }
         _ => None,
     }
 }
