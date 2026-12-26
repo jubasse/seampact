@@ -82,6 +82,16 @@ sym	go/seampact/digest.go	requestFingerprint	function	private	2	requestFingerpri
 sym	go/seampact/digest.go	strongETag	function	private	2	strongETag is the strong ETag of a reply's body, quotes included.
 sym	go/seampact/digest.go	throttleKey	function	private	2	throttleKey is the key, of fixed size, of a throttle bucket, from the values the contract keys it on.
 file	go/seampact/doc.go	Package seampact is the framework-free runtime of the seampact Go server targets.
+file	go/seampact/error_contract.go	
+sym	go/seampact/error_contract.go	DelayHeader	struct	export	2	DelayHeader is a header that repeats a delay an error carries, such as Retry-After.
+sym	go/seampact/error_contract.go	DelayUnit	type	export	2	DelayUnit is the unit a header writes a delay in.
+sym	go/seampact/error_contract.go	DelayUnit.text	method	private	2	
+sym	go/seampact/error_contract.go	ErrorContract	struct	export	2	ErrorContract is an error code of the contract.
+sym	go/seampact/error_contract.go	ErrorFormat	struct	export	2	ErrorFormat is how an api writes its errors.
+sym	go/seampact/error_contract.go	ErrorFormat.header	method	private	5	
+sym	go/seampact/error_contract.go	ErrorFormat.reply	method	private	3	
+sym	go/seampact/error_contract.go	errorData	struct	private	2	errorData is what one error adds to its code.
+sym	go/seampact/error_contract.go	errorData.delayMs	method	private	4	delayMs reads the parameter, which the contract may leave optional, then the delay the app gave beside it.
 file	go/seampact/errors.go	
 sym	go/seampact/errors.go	ContractError	interface	export	2	ContractError is an error the contract declares.
 sym	go/seampact/errors.go	ErrorDetail	struct	export	3	ErrorDetail is what the boundary renders of a contract error.
@@ -126,6 +136,7 @@ sym	go/seampact/json_value.go	Value	struct	export	2	Value is one decoded JSON va
 sym	go/seampact/json_value.go	Value.readChild	method	private	2	
 sym	go/seampact/json_value.go	decodeJSON	function	private	2	decodeJSON reads one JSON value: bytes after it, a name twice, a lone surrogate, a number past every double or a nesting past maxJSONDept...
 sym	go/seampact/json_value.go	findMember	function	private		
+sym	go/seampact/json_value.go	integerValue	function	private		
 sym	go/seampact/json_value.go	member	struct	private	3	member is one member of an object.
 sym	go/seampact/json_value.go	readContainer	function	private	2	
 sym	go/seampact/json_value.go	readValue	function	private	2	

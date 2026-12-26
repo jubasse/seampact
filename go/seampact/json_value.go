@@ -5,6 +5,7 @@ import (
 	"encoding/json/jsontext"
 	"errors"
 	"io"
+	"strconv"
 )
 
 // maxJSONDepth is the deepest nesting read, as on the other servers: every later step recurses over the value.
@@ -55,6 +56,8 @@ func findMember(members []member, name string) (Value, bool) {
 
 // textValue is a string. What is not UTF-8 in it is repaired.
 func textValue(text string) Value { return Value{kind: kindText, text: repairedUTF8(text)} }
+
+func integerValue(integer int) Value { return Value{kind: kindNumber, text: strconv.Itoa(integer)} }
 
 // decodeJSON reads one JSON value: bytes after it, a name twice, a lone surrogate, a number past every double or a
 // nesting past maxJSONDepth is an error.
