@@ -79,7 +79,7 @@ internal/generated/server/tasks/
 
 Schemas have their own package because a schema and an operation type may share a name: the reference contract has a schema `GetTasksBatchInput` beside the operation's.
 
-The package name is the api's segments joined in lowercase (`tasks`, `tasksservice`); the option `package` renames it. An app with its own `tasks` package imports this one under an alias.
+The package name is the api's segments joined in lowercase (`tasks`, `tasksservice`); the option `package` renames it. A name that is a Go keyword, `main` or starts with a digit is refused (`package.name.unsupported`). An app with its own `tasks` package imports this one under an alias.
 
 The `go` command skips directories whose name starts with `_` or `.` in `./...`, so `go vet ./...` and `go test ./...` would never see the default `__generated__` (ADR 0011). A Go entry whose output path holds such an element, or `testdata` or `vendor`, is refused (`out.package.unsupported`); `seampact init` writes `outDir: internal/generated`.
 
@@ -296,9 +296,10 @@ type IdempotencyStore interface {
 
 - `ClaimID` is the key and a random owner token. `IdempotencyClaim` holds it, with the request fingerprint, the operation and the contract's idempotency lifetime. `IdempotencyBegin` answers started, running, mismatch or the stored reply to replay.
 - `Complete` and `Abandon` change only a claim with that token, and `Abandon` may be called twice. `Complete` also stores the reply when the claim has expired and no other owner holds the key.
-- All three calls run under `context.WithoutCancel` with a timeout, so a disconnect neither leaves a claim nor loses a reply. An error from `Begin` abandons the claim by its owner token, since the backend may have recorded it, and a deferred release covers a panic, `http.ErrAbortHandler` included.
+- All three calls run under `context.WithoutCancel` with a timeout of 5 seconds, so a disconnect neither leaves a claim nor loses a reply. An error from `Begin` abandons the claim by its owner token, since the backend may have recorded it, and a deferred release covers a panic, `http.ErrAbortHandler` included.
 - What is kept and what is released is ADR 0012's: a handler's 4xx is kept for replay unless marked `no-store`; a rule refusal, a 5xx and a `no-store` error release the claim. A release for a refusal or an error reply ends before the reply goes out.
-- Every store expires its claims, since a kill or a crash runs no release. A running claim is kept for the contract's lifetime unless the app sets a shorter expiry, which must exceed its longest handler.
+- Every store expires its claims, since a kill or a crash runs no release. A running claim is kept for the contract's lifetime unless the store has a shorter expiry, a setting of its own, which must exceed the app's longest handler. When `Complete` fails, the reply is sent, the failure is reported, and a retry answers the in-progress 409 until the claim expires.
+- The core ships no store; the guide gives one for tests and one over SQL.
 - The idempotency key, the request fingerprint and the throttle bucket key have the same bytes as on the Node targets: the SHA-256 of the text `JSON.stringify` writes, with members sorted in UTF-16 order (array-index names first, in numeric order) and ECMAScript numbers. They are computed from the decoded JSON tree, never from the typed input. The strong ETag is the SHA-256, base64url, of the reply's body bytes, as on the Node targets. Shared vectors prove all four before the first release.
 
 ### Routes
@@ -319,9 +320,9 @@ To know that a hook wrote, the echo adapter puts its own recording writer in the
 
 The gin adapter does the same with a writer of its own type, since gin's `Written` misses a body held by `gin-contrib/gzip` under its minimum length or by `gin-contrib/timeout`. A status that a hook sets without writing stays pending on gin, and the reply's status replaces it. What a middleware wrote before the boundary is read once, at entry, from `Written` and `Size`, and not after the request's deadline: `gin-contrib/timeout` then writes both without a lock. Two cases stay unseen, for a middleware that answers and still calls `Next`: a body under `gzip`'s minimum length, and a status alone behind `timeout`. The client then gets both replies mixed, and the guide says, as on echo, that a middleware which answers must not call `Next`.
 
-The echo adapter sets `Content-Length`, and echo's `Gzip` removes it when it compresses. The gin adapter leaves it to `net/http`: `gin-contrib/gzip` sends a reply whose declared length is under its minimum as plain text labelled `gzip`. The gin guide puts `gzip` after `timeout`: the other order loses compressed replies, without any boundary too. The guide names echo's `ContextTimeout` for timeouts, and not `http.TimeoutHandler` through `echo.WrapMiddleware`: once that one expires, the handler still runs on a context that echo has given to another request, with or without a contract route.
+The echo adapter sets `Content-Length`, and echo's `Gzip` removes it when it compresses. The gin adapter leaves it to `net/http`: `gin-contrib/gzip` sends a reply whose declared length is under its minimum as plain text labelled `gzip`. So on gin a reply over `net/http`'s buffer, and a `HEAD`, may carry no `Content-Length`, unlike on the other servers. The gin guide puts `gzip` after `timeout`: the other order loses compressed replies, without any boundary too. The guide names echo's `ContextTimeout` for timeouts, and not `http.TimeoutHandler` through `echo.WrapMiddleware`: once that one expires, the handler still runs on a context that echo has given to another request, with or without a contract route.
 
-No outgoing check is installed. ADR 0016 needs one because app filters may answer on a contract route; here only the boundary writes once its handler has started. The targets thus have no `responses` nor `bodyValidation` option. A middleware that rewrites a reply afterwards is not checked, and the guide says so.
+No outgoing check is installed. ADR 0016 needs one because app filters may answer on a contract route; here, once the boundary's handler has started, only a hook can write besides it, which is reported ("The check order"). The targets thus have no `responses` nor `bodyValidation` option. A middleware that rewrites a reply afterwards is not checked, and the guide says so.
 
 Go compiles a literal that omits a required field. So the generated encoder refuses, as an unexpected error, an enum value the contract does not list and a nil union that is required. A forgotten string, number or date-time still leaves as its zero value: the guide says so and names the `exhaustruct` linter.
 
@@ -331,13 +332,13 @@ On echo a catch-all of the app, such as `e.GET("/*", page)`, would answer a cont
 
 The echo wrapper acts on a 404 or a 405 only when the router raised it, where `c.RouteInfo().Path` is empty, or when one of these routes did, known by its method and its `seampact.` name together, since an operation may be called `notFound`. The contract's 404 then replaces that 405 too, and the `OPTIONS` answer stays. An app route's own 404 goes to `next`. An api whose base path is `/` cannot stand beside a catch-all: `Check` refuses it as any app route under a base path. `middleware.Static` with `HTML5: true` still turns the 404 into the app's page, and the echo guide gives it a `Skipper` for the base path.
 
-Each adapter module keeps one process-wide registry of the apis checked on an engine, keyed by the engine given to `Check`, as ADR 0016 keys its base paths by app. The wrappers read it at request time. A route another seampact api registered is never an app route: echo tells it by the `seampact.` prefix of `RouteInfo.Name`, gin by the code pointer of the adapter's handler in `RouteInfo`, the same for every api since the handler is one method value and not a closure.
+Each adapter module keeps one process-wide registry of the apis checked on an engine, keyed by the engine given to `Check`, as ADR 0016 keys its base paths by app. Its keys are weak pointers, and `runtime.AddCleanup` removes an entry, so an engine a test drops is freed. The wrappers read it at request time. A route another seampact api registered is never an app route: echo tells it by the `seampact.` prefix of `RouteInfo.Name`, gin by the code pointer of the adapter's handler in `RouteInfo`, the same for every api since the handler is one method value and not a closure.
 
 echo's wrapper also renders a 401, 403 or 429 that app middleware returned as an error on a path that matches a contract template, in the api's format, as Hono does ([ADR 0012](0012-access-hooks.md) "Native security layers"). On gin the middleware writes its own body, so no wrapper can: the guide says so, and moves such a check into a hook.
 
 ### Body
 
-- The boundary reads the request body itself, under ADR 0016's limits on both the encoded and the decoded bytes. `gzip` and `deflate` are decoded; `br` and any other encoding answer 415, since the standard library has no decoder. A corrupt stream is a malformed body.
+- The boundary reads the request body itself, under ADR 0016's limits on both the encoded and the decoded bytes. `gzip` and `deflate` are decoded; any other encoding answers 415, `br` included, unlike on the Node targets, since the standard library has no decoder for it. A corrupt stream is a malformed body, and so is a read that fails because the client left, which is not reported.
 - A read error that says the body is too large, `*http.MaxBytesError` or an error whose framework status is 413, is the contract's 413: an app's body limit placed before the boundary keeps the contract's answer. A limit that refuses the declared length first, as echo's `BodyLimit` does, answers the framework's own 413. On gin, `gin-contrib/size` writes its own 413 while the body is read: the client gets that one and the boundary reports it, so the gin guide names `http.MaxBytesReader`.
 - The JSON is decoded once, in strict mode, then checked, then converted. Bytes after the value are malformed, and so is a lone surrogate escape (`"\ud800"`), which `encoding/json/v2` refuses; the Node, PHP and Python servers answer the same 400, and Spring alone accepts it, since Jackson does. The contract's openness decides on unknown members, never a decoder default.
 - An app decompression middleware leaves `Content-Encoding` on echo: a body declared `gzip` without the gzip header is the malformed-body 400, and the log names the decompression middleware. A compressed request to such a route thus gets that 400 before any hook, signed or not, and a stream the middleware cannot open gets echo's own 500. v5.5.0 decodes `x-gzip` too, v5.4.7 does not. On gin, the decompression of `gin-contrib/gzip` removes the header and nothing can be detected: the decoded limit still holds, and a signature is checked over the same decoded bytes. It answers some requests itself, without a body: 415 for `x-gzip` or any coding but `gzip`, 400 for a body without the gzip header, an empty one included. The guide keeps such middleware off contract routes.
@@ -363,19 +364,20 @@ type InputRules struct {
 - An unknown operation, a part without input and a duplicate do not compile, and a relay operation has no field: ADR 0028's boot refusals become compile errors.
 - An app that keeps validator inside its function ends it with `return seampactvalidator.Violations(body, validate.StructCtx(ctx, body))`. The generated types carry no `validate` tag: the app registers its rules on them, with `RegisterStructValidationMapRules` or `RegisterStructValidation`.
 - `Violations` takes the validated value because validator's namespace alone does not give a pointer: a map key may hold `.`, `[` or `]`, and an embedded struct is named although it is no wire member. It follows the namespace along the value and reads the wire names in the `json` tags, so the app registers no tag name function. A place without a wire name, or two map keys that read alike, point at the nearest parent (ADR 0028). Another struct than the validated one is an error that names the fix, and any error that is not validator's comes back as it is, a joined one included.
-- It stops at the 100 issues a reply renders (ADR 0016), since a client chooses how many keys a map has.
+- It stops at the 100 issues a reply renders (ADR 0016), since a client chooses how many keys a map has. The issues of one map come in no fixed order, as validator reads it, so which ones are kept varies too.
 - For these pointers, the fields of the generated path, query and header types carry a `json` tag with the wire name, a header's in lower case. `seampact.Optional` has a `ValidatorValue` method, which validator reads as a pointer, nil when absent or null; the core does not import validator for it.
 - The rule's name is validator's tag. One of alternatives, such as `hexcolor|rgb`, is no usable name and answers `app.invalid` (ADR 0028) until the app gives it an alias. The guide says so, and that validator ignores a rule registered on a misspelt field and refuses a nil pointer without `omitnil`.
 
 ### The boot check
 
-`New`, `Register` and `Check` each return one error listing every problem with its fix. Until `Check` has passed, a contract request answers the api's 500 and logs the missing call, as on Hono (ADR 0020).
+`New`, `Register` and `Check` each return one error listing every problem with its fix. Until `Check` has passed, every contract request answers the api's 500, before its body is read, and logs the missing call, as on Hono (ADR 0020).
 
 | Call | Refuses |
 |---|---|
 | `New` | another runtime version (ADR 0025 "Version guards"), checked first on the core and the adapter; nil handlers or hooks; a missing idempotency store |
 | `Register` | a group whose prefix does not start `mount`; a second call; a route the framework refuses |
 | `Check`, both | an app route under a base path that `frameworkRoutes` does not list; another seampact api's route is none |
+| `Check`, both | a contract route that is not on this engine, naming `Register`: it ran on another engine, or its error was ignored |
 | `Check`, echo | a contract route the app replaced: its `RouteInfo.Name` is no longer `seampact.<api>.<operationId>` |
 | `Check`, gin | `RedirectTrailingSlash` or `RedirectFixedPath` true, with the line to write, such as `e.RedirectTrailingSlash = false` |
 
@@ -434,6 +436,7 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | gin | a segment mixing a parameter and text (`{id}:cancel`), on which gin panics | `path.segment.mixed.unsupported` | `/{id}/cancel` |
 | echo | a mixed segment other than `{param}:text`, the one shape probed | `path.segment.mixed.unsupported` | a segment of its own |
 | both | a literal `*`, which neither router can escape | `path.segment.literal.unsupported` | rename the segment |
+| both | a package name that is a Go keyword, `main` or starts with a digit | `package.name.unsupported` | the option `package` |
 | both | an output path `./...` skips | `out.package.unsupported` | `outDir: internal/generated` |
 | both | two identifiers equal in one package, struct or interface ("Names and format") | `name.collision` | rename one |
 | both | `catchAll`: the wrappers take its place | `options.catchAll.unsupported` | install or leave out the wrapper |
@@ -464,7 +467,7 @@ Each lane is one PR and ends green.
 
 | Lane | Delivers | Proof |
 |---|---|---|
-| go-1 | the compile check: a hand-written boundary for `createTask`, `getTask` and `payments` on both frameworks, covering "What rests on reading alone" | tests at the floor and the latest versions |
+| go-1 | the compile check: a hand-written boundary for `createTask`, `getTask` and `payments` on both frameworks, covering the nine points checked in "Spike" | tests at the floor and the latest versions |
 | go-2 | `go/seampact`: decoding, path match, steps 1 to 10, idempotency, versions | unit tests; the shared vectors |
 | go-3 | the Go column of ADR 0007, the Go printer, the shared generator family: types, checks, errors, rules | naming vectors; goldens under `gofmt`, `go vet`, golangci-lint |
 | echo-1 | `go/seampactecho`, the `echo` generator, its compatibility row | golden compiled |
