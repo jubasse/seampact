@@ -4,6 +4,7 @@
 
 use anyhow::{Context, ensure};
 use camino::Utf8Path;
+use seampact_compiler::oracle::HALVES_IN_A_RUN;
 use seampact_oracle::{BlessSession, BlessSummary, OracleError, read_excluded};
 
 use crate::git::git_output;
@@ -12,8 +13,9 @@ use crate::oracle::OracleOutcome;
 /// The directory a bless writes to.
 const EXPECTED_DIRECTORY: &str = "fixtures/expected";
 
-/// The runs a bless may take, the last one changing nothing.
-const MOST_BLESS_RUNS: usize = 3;
+/// The runs a bless may take, the last one changing nothing: a change can move one half a run,
+/// then the tools read what the halves wrote.
+const MOST_BLESS_RUNS: usize = HALVES_IN_A_RUN + 3;
 
 /// The uncommitted paths a refusal names, so its message stays short.
 const NAMED_CHANGES: usize = 5;
@@ -56,12 +58,19 @@ pub enum BlessEnding {
     Settled { runs: usize, summary: BlessSummary },
     /// A run did not pass.
     NotPassing,
+    /// Run `run` left the files as they were after run `repeated_run`, 0 being the start.
+    Looped {
+        run: usize,
+        repeated_run: usize,
+        last_run: BlessSummary,
+    },
     /// The last run allowed still changed files.
     NotSettled { last_run: BlessSummary },
 }
 
-/// Writes what `run` blesses until a run changes nothing, in at most [`MOST_BLESS_RUNS`] runs; any
-/// other ending, an error included, puts every file back.
+/// Writes what `run` blesses until a run changes nothing, in at most [`MOST_BLESS_RUNS`] runs and
+/// only while each run leaves files never seen before; any other ending, an error included, puts
+/// every file back.
 ///
 /// One run is not enough: a tool reads expected files that the same bless writes, the compiler's
 /// IR among them.
@@ -96,6 +105,8 @@ fn run_until_settled(
     mut run: impl FnMut() -> Result<OracleOutcome, OracleError>,
 ) -> Result<BlessEnding, OracleError> {
     let mut runs = 1;
+    // What the files held after each run, the start first.
+    let mut seen_states = vec![session.state()?];
 
     loop {
         let Some(written) = run()?.write_blessed(session)? else {
@@ -108,6 +119,18 @@ fn run_until_settled(
                 summary: session.summary()?,
             });
         }
+
+        let state = session.state()?;
+
+        if let Some(repeated_run) = seen_states.iter().position(|seen| *seen == state) {
+            return Ok(BlessEnding::Looped {
+                run: runs,
+                repeated_run,
+                last_run: written,
+            });
+        }
+
+        seen_states.push(state);
 
         if runs == MOST_BLESS_RUNS {
             return Ok(BlessEnding::NotSettled { last_run: written });
@@ -131,6 +154,14 @@ pub fn ending_lines(workspace_root: &Utf8Path, ending: BlessEnding) -> anyhow::R
         BlessEnding::NotPassing => {
             "bless: every expected file left as it was, a run does not pass".to_owned()
         }
+        BlessEnding::Looped {
+            run,
+            repeated_run,
+            last_run,
+        } => format!(
+            "bless: every expected file put back as it was: a loop, run {run} left the files as they were after run {repeated_run} ({}), and a tool whose outputs loop is a defect",
+            counts(last_run)
+        ),
         BlessEnding::NotSettled { last_run } => format!(
             "bless: every expected file put back as it was: run {MOST_BLESS_RUNS} still changed files ({}), and a tool that never settles is a defect",
             counts(last_run)
@@ -277,8 +308,41 @@ mod tests {
     }
 
     #[test]
+    fn a_change_that_moves_one_level_a_run_settles_past_three_runs() {
+        let (ending, runs, held) =
+            bless_in_turn(&[Some("one"), Some("two"), Some("three"), Some("three")]);
+
+        assert_eq!(runs, 4);
+        assert_eq!(held, "three");
+        assert!(matches!(ending.unwrap(), BlessEnding::Settled { .. }));
+    }
+
+    #[test]
+    fn a_bless_that_comes_back_to_a_state_it_left_stops_there_and_puts_every_file_back() {
+        for (contents, repeated_run) in [
+            (["one", "two", "one"].as_slice(), 1),
+            (["one", "start"].as_slice(), 0),
+        ] {
+            let contents: Vec<Option<&str>> = contents.iter().copied().map(Some).collect();
+
+            let (ending, runs, held) = bless_in_turn(&contents);
+            let ending = ending.unwrap();
+
+            assert_eq!(runs, contents.len(), "{contents:?}");
+            assert_eq!(held, "start", "{contents:?}");
+            assert!(
+                matches!(ending, BlessEnding::Looped { repeated_run: found, .. } if found == repeated_run),
+                "{contents:?}: {ending:?}"
+            );
+        }
+    }
+
+    #[test]
     fn a_bless_that_never_settles_puts_every_file_back() {
-        let (ending, runs, held) = bless_in_turn(&[Some("one"), Some("two"), Some("three")]);
+        let texts: Vec<String> = (0..MOST_BLESS_RUNS).map(|run| run.to_string()).collect();
+        let contents: Vec<Option<&str>> = texts.iter().map(|text| Some(text.as_str())).collect();
+
+        let (ending, runs, held) = bless_in_turn(&contents);
 
         assert_eq!(runs, MOST_BLESS_RUNS);
         assert_eq!(held, "start");

@@ -24,6 +24,7 @@ sym	crates/compiler/src/oracle.rs	CompilerSubject.replay_schema_calls	method	pub
 sym	crates/compiler/src/oracle.rs	CompilerSubject.rule_id_registry	method	public		
 sym	crates/compiler/src/oracle.rs	CompilerSubject.run_half	method	public		
 sym	crates/compiler/src/oracle.rs	FINALIZE_STAGE	constant	private		
+sym	crates/compiler/src/oracle.rs	HALVES_IN_A_RUN	constant	pub		The halves of one run.
 sym	crates/compiler/src/oracle.rs	LINK_STAGE	constant	private		The stage name of the link rules.
 sym	crates/compiler/src/oracle.rs	LOAD_STAGE	constant	private		The stage name of the load rules: the second segment of their ids.
 sym	crates/compiler/src/oracle.rs	VALIDATE_STAGE	constant	private		The stage name of the validate rules.
