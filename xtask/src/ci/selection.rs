@@ -61,6 +61,8 @@ pub struct Selection {
     pub workspace_paths: Vec<String>,
     /// The touched sample app targets no app of the fast tier builds.
     pub night_targets: BTreeSet<String>,
+    /// Whether a path asked for every vitest test, which only the night run has the time for.
+    pub vitest_of_every_package_left_to_night: bool,
     pub runtimes: BTreeSet<Runtime>,
 }
 
@@ -85,6 +87,7 @@ struct Gathered {
     unknown_paths: Vec<String>,
     workspace_paths: Vec<String>,
     night_targets: BTreeSet<String>,
+    vitest_of_every_package_left_to_night: bool,
     runtimes: BTreeSet<Runtime>,
 }
 
@@ -175,9 +178,7 @@ impl Repository<'_> {
             VitestScope::Directory(directory) => {
                 gathered.vitest.insert(directory.to_owned());
             }
-            VitestScope::Everything => gathered
-                .vitest
-                .extend(["packages".to_owned(), "scripts".to_owned()]),
+            VitestScope::NightRun => gathered.vitest_of_every_package_left_to_night = true,
         }
 
         Ok(())
@@ -253,6 +254,7 @@ impl Repository<'_> {
             unknown_paths: gathered.unknown_paths,
             workspace_paths: gathered.workspace_paths,
             night_targets: gathered.night_targets,
+            vitest_of_every_package_left_to_night: gathered.vitest_of_every_package_left_to_night,
             runtimes: gathered.runtimes,
         }
     }

@@ -122,6 +122,10 @@ fn print_summary(selection: &Selection, outputs: &[(&str, String)]) {
         );
     }
 
+    if selection.vitest_of_every_package_left_to_night {
+        println!("ci plan: left to the night run: the vitest tests of every package");
+    }
+
     if outputs
         .iter()
         .all(|(_, value)| value.is_empty() || value == "[]")

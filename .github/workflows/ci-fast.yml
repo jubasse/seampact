@@ -3,7 +3,7 @@ name: CI fast
 # The fast tier of a feature branch: Linux, the touched parts only, one binary built once and handed to the sample
 # apps. Every step is a setup action or a `cargo xtask ci` command: `ci plan` decides what a change needs, from the
 # table of xtask/src/ci/selection_table.rs, and each job asks a developer's command for it. `ci fast` is the one
-# required check.
+# required check; no other job may take the name of a required check of another workflow.
 
 on:
   pull_request:
@@ -22,11 +22,14 @@ concurrency:
 env:
   CARGO_TERM_COLOR: never
   CARGO_INCREMENTAL: "0"
+  # No debug info: the test and oracle builds are minutes shorter without it.
+  CARGO_PROFILE_DEV_DEBUG: "0"
 
 # Only a push saves a Rust cache: a pull request restores the one of its base branch.
 
 jobs:
   plan:
+    name: fast plan
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -66,6 +69,7 @@ jobs:
 
   # The read-only steps of the gate, then the TypeScript type check and the planned vitest directories.
   checks:
+    name: fast checks
     needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -97,6 +101,7 @@ jobs:
         run: cargo xtask-light ci typescript $VITEST
 
   tests:
+    name: fast tests
     needs: plan
     if: needs.plan.outputs.crates != ''
     runs-on: ubuntu-24.04
@@ -120,6 +125,7 @@ jobs:
         run: cargo xtask-light ci test $CRATES
 
   oracle:
+    name: fast oracle
     needs: plan
     if: needs.plan.outputs.oracle != ''
     runs-on: ubuntu-24.04
@@ -146,6 +152,7 @@ jobs:
         run: cargo xtask ci oracle $ORACLE
 
   binary:
+    name: fast binary
     needs: plan
     if: needs.plan.outputs.apps != '[]'
     runs-on: ubuntu-24.04
@@ -170,7 +177,7 @@ jobs:
           if-no-files-found: error
 
   app:
-    name: app ${{ matrix.app }}
+    name: fast app ${{ matrix.app }}
     needs: [plan, binary]
     if: needs.plan.outputs.apps != '[]'
     runs-on: ubuntu-24.04
@@ -247,7 +254,7 @@ jobs:
 
   # The runtime libraries, each its own workspace.
   runtime:
-    name: ${{ matrix.runtime }}
+    name: fast ${{ matrix.runtime }}
     needs: plan
     if: needs.plan.outputs.runtimes != '[]'
     runs-on: ubuntu-24.04
