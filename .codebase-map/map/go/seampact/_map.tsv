@@ -108,9 +108,16 @@ file	go/seampact/header.go
 sym	go/seampact/header.go	decodeHeaders	function	private	2	decodeHeaders gives the declared headers by their lower-case name.
 sym	go/seampact/header.go	headerText	function	private	3	headerText joins the values of a header, each byte read as Latin-1, as Node reads them: the request fingerprints of the two servers have ...
 file	go/seampact/hook.go	
+sym	go/seampact/hook.go	Answered	function	export	2	Answered is the principal or the scope a hook returns, a pointer or an interface.
+sym	go/seampact/hook.go	Decide	function	export	2	Decide lets a caller go on when a deciding hook answers Allow alone.
 sym	go/seampact/hook.go	Decision	type	export	2	Decision is the answer of a hook that decides a right or a rule.
 sym	go/seampact/hook.go	ResolvedScope	struct	export	2	ResolvedScope is a scope the app resolved.
 sym	go/seampact/hook.go	ScopeValue	function	export	3	ScopeValue is the value the app attached to a scope; it is false for another type than T.
+sym	go/seampact/hook.go	denial	function	private	5	
+sym	go/seampact/hook.go	hookError	struct	private	2	hookError is a 500, whatever it wraps: a hook may only deny with the codes of its requirement.
+sym	go/seampact/hook.go	hookError.Error	method	export		
+sym	go/seampact/hook.go	hookError.Unwrap	method	export		
+sym	go/seampact/hook.go	isNil	function	private	3	isNil also finds the nil pointer an interface holds.
 file	go/seampact/idempotency_store.go	
 sym	go/seampact/idempotency_store.go	ClaimID	struct	export	4	ClaimID names one claim: the digest of the caller's key and a random token of the request that owns it.
 sym	go/seampact/idempotency_store.go	IdempotencyBegin	struct	export	3	IdempotencyBegin is the store's answer to a claim.
