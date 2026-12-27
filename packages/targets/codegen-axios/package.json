@@ -59,7 +59,7 @@
     "@seampact/codegen-core": "workspace:*",
     "@seampact/codegen-fetch": "workspace:*",
     "@seampact/spec": "workspace:*",
-    "axios": "1.21.0",
+    "axios": "1.22.0",
     "msw": "2.15.0"
   }
 }
