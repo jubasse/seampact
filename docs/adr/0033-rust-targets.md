@@ -262,7 +262,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 |---|---|---|
 | A path parameter that is not UTF-8 (`%FF`) | 400, on that parameter | the validation reads the text still encoded |
 | A body that is not UTF-8 | 400 | the invalid bytes become U+FFFD |
-| A lone surrogate escape in a body (`"\ud800"`) | 400, as on Go | accepted |
+| A lone surrogate escape in a body (`"\ud800"`) | 400, as on Go | a `type` issue of step 6, after authentication |
 | A member twice in one object of a body | 400 | the last one counts |
 | A body nested deeper than 64 levels | 400 | no limit |
 | A number past every double in a body (`1e400`) | 400, before authentication | an issue of step 6, after it |
@@ -273,6 +273,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | A text where a list with `minItems` goes | the rule `type` | `type`, then `minLength` when the text has fewer characters |
 
 - Two answers follow Node where PHP differs. A path parameter that holds `;`, or decodes to `.` or `..`, is served; PHP answers 404. A body both over the limit and of another media type is a 415; PHP and Python answer 413.
+- Rust checks values as the `seampact-consistent` rules of zod do: a Node server on the default native rules also accepts some values the contract refuses, such as a non-multiple that floating-point rounding hides, and refuses a lower-case `t` or `z` in a date-time and a UUID outside the RFC variants.
 - `Content-Encoding: x-gzip` is a 415; PHP decodes it.
 - A gzip body of more than 1024 members is a 400: each member costs a decoder before authentication, and the other servers have no such limit.
 - A reply header that holds a control character other than a tab is the api's 500, before the reply is stored for a replay. Node finds it only when it writes the reply.
@@ -281,6 +282,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 - A declared error without a parameter the contract requires is the api's 500, reported and never kept for a replay.
 - A cookie loses the spaces and tabs around it only, as RFC 6265 says; Node also drops a last byte 0xA0.
 - A decoded body of small objects takes about 83 times its bytes in memory. No server caps the number of values, so the Rust backend guide gives this factor beside `bodyLimit`.
+- The typed values come on top: a list holds one struct for each item, so a list of `{}` on a schema of 42 members takes over 300 times the body, and the guide advises `maxItems` on every list of objects.
 - A header is read as Latin-1, and a reply header given as text is written so, as on Node. A text with a character past U+00FF goes out as UTF-8, where Node refuses it.
 - `Options` takes a `client_address` function, defaulting to the connection's peer: `ConnectInfo` on axum, present only when the app serves with it, and `peer_addr()` on actix-web. The default reads no forwarded header. A throttle keyed on an absent address refuses the request.
 
