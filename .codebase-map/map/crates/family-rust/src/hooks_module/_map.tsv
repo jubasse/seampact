@@ -1,0 +1,32 @@
+dir	crates/family-rust/src/hooks_module		
+file	crates/family-rust/src/hooks_module/denials.rs	What a hook denies with: an enum of the codes its declaration lists.
+sym	crates/family-rust/src/hooks_module/denials.rs	CONSTANT_PATH	constant	private		The constants of the errors, as a module beside `operations` names them.
+sym	crates/family-rust/src/hooks_module/denials.rs	HooksModule.common_delay	method	private	2	The header that repeats the delay of `code`, with where it is declared: the same on each operation that calls the hook, since the enum do...
+sym	crates/family-rust/src/hooks_module/denials.rs	HooksModule.denial	method	pub(super)		Writes the enum of the denials of `hook`, and what the boundary makes of it.
+sym	crates/family-rust/src/hooks_module/denials.rs	failure_conversion	function	private	2	
+sym	crates/family-rust/src/hooks_module/denials.rs	is_same_header	function	private	2	
+file	crates/family-rust/src/hooks_module/requests.rs	What each hook is asked: a struct that borrows from the request.
+sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestText	struct	pub(super)		The struct a hook is asked with.
+sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestText.add	method	private		
+sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestText.add_scopes	method	private		
+sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestText.arguments_in_trait	method	pub(super)		The arguments of the type in the trait of the hooks.
+sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestText.write	method	pub(super)		
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_params	method	private	3	
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_principal	method	private	4	
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_resolved_scopes	method	private	3	
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.authenticate_request	method	pub(super)		
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.borrowed	method	private	6	The type of a value of `type_use` the request lends to a hook.
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.has_member	method	private	4	Whether every value of the schema `schema_id` has the member `name`.
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.has_subject	method	private	2	Whether each request that brings `ask` has the id of its subject.
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.refuse_other_scopes	method	private	2	Refuses each ask whose subject is not the resolved scope the request holds.
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.refuse_scope_sources	method	private	2	Refuses each id of the scope `id` that is not in the path.
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.request	method	private	5	
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.resolve_request	method	pub(super)		
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.right_asks	method	private	2	
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.right_request	method	pub(super)		
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.rule_request	method	pub(super)		
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.subject_id	method	private	3	
+sym	crates/family-rust/src/hooks_module/requests.rs	RequestField	struct	private	2	
+sym	crates/family-rust/src/hooks_module/requests.rs	RightAsk	struct	private		One ask of a right by an operation.
+sym	crates/family-rust/src/hooks_module/requests.rs	field_right_ask	function	private	2	
+sym	crates/family-rust/src/hooks_module/requests.rs	is_required_param	function	private	3	

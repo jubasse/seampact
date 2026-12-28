@@ -1,7 +1,7 @@
 //! The `operations` module: the input of each operation, a struct per part of the request its handler reads, and what
 //! the handler answers.
 
-mod errors;
+pub(crate) mod errors;
 mod replies;
 mod results;
 

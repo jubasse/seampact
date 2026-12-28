@@ -1,7 +1,8 @@
 //! The `schemas` and `operations` modules over the reference contract with every form it writes added: `rustfmt` leaves it as it is,
 //! clippy accepts it, and it reads and writes the contract's JSON (`compiled/wire_names.rs`). Its `validate` module
 //! answers whole requests (`compiled/requests.rs`), and that of the agreement contract its table (`compiled/readers.rs`),
-//! both as the Node validators do. Its `rules` module takes the rules of an app (`compiled/rules.rs`).
+//! both as the Node validators do. Its `rules` module takes the rules of an app (`compiled/rules.rs`),
+//! and the `hooks` module of the reference contract its access hooks (`compiled/hooks.rs`).
 
 mod agreement;
 
@@ -10,7 +11,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 use seampact_family_rust::{
-    MODULE_LINTS, operations_module, rules_module, rust_names, schemas_module, validate_module,
+    MODULE_LINTS, hooks_module, operations_module, rules_module, rust_names, schemas_module,
+    validate_module,
 };
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
@@ -25,6 +27,17 @@ const READERS_TEST: &str = include_str!("compiled/readers.rs");
 const REQUESTS_TEST: &str = include_str!("compiled/requests.rs");
 const OUTCOMES_TEST: &str = include_str!("compiled/outcomes.rs");
 const RULES_TEST: &str = include_str!("compiled/rules.rs");
+const HOOKS_TEST: &str = include_str!("compiled/hooks.rs");
+/// The view of a request a framework's crate gives the hooks, which a small crate stands for here.
+const REQUEST_VIEW: &str = "::framework_view::HookRequest";
+const FRAMEWORK_VIEW: &str = "\
+/// The view of a request.
+#[derive(Clone, Copy, Debug)]
+pub struct HookRequest<'request> {
+    /// The path of the request.
+    pub path: &'request str,
+}
+";
 /// Appended to the `operations` module of the contract with every form, whose conversions are not public.
 const OUTCOMES_MODULE: &str = "
 #[cfg(test)]
@@ -144,7 +157,15 @@ fn document_everything(document: &mut Value) -> TestResult {
         "description": "- a list\nthat goes on\n\n\tan indented line\n\n```\nnot rust\n```\n\nA \u{202e}turn.",
     });
 
-    for collection in ["/schemas", "/enums", "/errors"] {
+    for collection in [
+        "/schemas",
+        "/enums",
+        "/errors",
+        "/identities",
+        "/scopes",
+        "/rights",
+        "/rules",
+    ] {
         let declarations = json_at_mut(document, collection)?
             .as_object_mut()
             .ok_or("the declarations are no object")?;
@@ -339,6 +360,90 @@ fn add_every_operation_name(document: &mut Value) -> TestResult {
     }
 
     Ok(())
+}
+
+/// Adds a declaration `id` to `collection`, copied from `base` with `added`.
+fn add_declaration(
+    document: &mut Value,
+    collection: &str,
+    base: &str,
+    id: &str,
+    added: &Value,
+) -> TestResult {
+    let declarations = json_at_mut(document, collection)?;
+    let declaration = with_members(
+        with_members(declarations[base].clone(), added),
+        &json!({ "id": id }),
+    );
+
+    declarations[id] = declaration;
+
+    Ok(())
+}
+
+/// Gives each operation `add_every_operation_name` adds a scope, a right and a rule of the same name.
+fn add_every_access_name(document: &mut Value) -> TestResult {
+    let origin = json!({ "layer": "api", "pointer": "/surfaces" });
+
+    for length in 1..=LONGEST_OPERATION_NAME {
+        let name = "x".repeat(length);
+
+        add_declaration(document, "/scopes", "channel", &name, &json!({}))?;
+        add_declaration(document, "/rights", "tasks.update", &name, &json!({}))?;
+        add_declaration(document, "/rules", "recentAuth", &name, &json!({}))?;
+
+        let operation = operation_mut(document, &name)?;
+        let in_path = |parameter: &str| json!({ "in": "path", "name": parameter });
+        let scope = json!({ "scope": name, "source": in_path("channelId"), "origin": origin });
+        let subject = json!({ "source": in_path("taskId"), "defaulted": true });
+
+        // The right of these fields would hold the scope of every operation.
+        *json_at_mut(operation, "/fieldRights")? = json!([]);
+        push(operation, "/scopes", scope)?;
+        push(
+            operation,
+            "/requires",
+            json!({ "kind": "right", "right": name, "subject": subject }),
+        )?;
+        push(
+            operation,
+            "/requires",
+            json!({ "kind": "rule", "rule": name, "params": { "intent": "purge_task" } }),
+        )?;
+    }
+
+    Ok(())
+}
+
+fn push(document: &mut Value, list: &str, item: Value) -> TestResult {
+    json_at_mut(document, list)?
+        .as_array_mut()
+        .ok_or("the member is no list")?
+        .push(item);
+
+    Ok(())
+}
+
+/// The reference contract with a right that a public operation asks too.
+fn contract_with_a_guest() -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        reject_stripped_fields(document)?;
+        answer_every_written_form(document)?;
+        add_declaration(document, "/rights", "tasks.seeEffort", "visits", &json!({}))?;
+
+        let subject = json!({ "source": { "in": "path", "name": "taskId" }, "defaulted": true });
+
+        push(
+            operation_mut(document, "getTask")?,
+            "/requires",
+            json!({ "kind": "right", "right": "visits", "subject": subject }),
+        )?;
+        push(
+            operation_mut(document, "health")?,
+            "/requires",
+            json!({ "kind": "right", "right": "visits" }),
+        )
+    })
 }
 
 /// Adds an operation whose body holds objects and itself, one whose body holds every member name, and one whose method
@@ -657,6 +762,7 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
         answer_every_written_form(document)?;
         add_faulty_part_forms(document)?;
         add_every_operation_name(document)?;
+        add_every_access_name(document)?;
         add_operations_with_nested_bodies(document)?;
         add_every_error_form(document)?;
         document_everything(document)
@@ -675,6 +781,14 @@ fn printed_operations(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
     let mut refusals = Refusals::new(TargetId::new("axum"));
     let names = rust_names(ir, &mut refusals)?;
     let text = operations_module(ir, &names, &mut refusals);
+
+    Ok((text, refusals.into_refusals()))
+}
+
+fn printed_hooks(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+    let text = hooks_module(ir, &names, REQUEST_VIEW, &mut refusals);
 
     Ok((text, refusals.into_refusals()))
 }
@@ -723,6 +837,7 @@ struct Modules {
     operations: String,
     validation: String,
     rules: String,
+    hooks: String,
 }
 
 fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
@@ -738,6 +853,10 @@ fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
 
     assert_eq!(refusals, []);
 
+    let (hooks, refusals) = printed_hooks(ir)?;
+
+    assert_eq!(refusals, []);
+
     let mut refusals = Refusals::new(TargetId::new("axum"));
     let rules = rules_module(ir, &rust_names(ir, &mut refusals)?);
 
@@ -746,29 +865,44 @@ fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
         operations,
         validation,
         rules,
+        hooks,
     })
 }
 
 /// A crate that uses the runtime of this repository, under its lock file: the modules of the contract with every form
-/// at its root, those of the agreement contract in `agreement`, with the tests of its readers.
-fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestResult<PathBuf> {
+/// at its root, those of the agreement contract in `agreement`, with the tests of its readers, and those the hooks of the
+/// contract with a guest need in `access`.
+fn crate_with(
+    every_form: &Modules,
+    agreed: &Modules,
+    with_guest: &Modules,
+    table_rows: &str,
+) -> TestResult<PathBuf> {
     let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("schemas-crate");
     let manifest = format!(
         "[package]\nname = \"generated-schemas\"\nversion = \"0.0.0\"\nedition = \"2024\"\n\n\
          [dependencies]\nseampact-runtime = {{ path = {RUNTIME_CRATE:?} }}\n\
+         framework-view = {{ path = \"framework-view\" }}\n\
          serde = {{ version = \"1\", features = [\"derive\"] }}\nserde_json = \"1\"\n\n\
          [dev-dependencies]\nseampact-runtime = {{ path = {RUNTIME_CRATE:?}, features = [\"validator\"] }}\n\
          validator = {{ version = \"0.21\", features = [\"derive\"] }}\n\n[workspace]\n"
     );
 
     fs::create_dir_all(root.join("src/agreement"))?;
+    fs::create_dir_all(root.join("src/access"))?;
+    fs::create_dir_all(root.join("framework-view/src"))?;
     fs::create_dir_all(root.join("tests"))?;
+    fs::write(
+        root.join("framework-view/Cargo.toml"),
+        "[package]\nname = \"framework-view\"\nversion = \"0.0.0\"\nedition = \"2024\"\n",
+    )?;
+    fs::write(root.join("framework-view/src/lib.rs"), FRAMEWORK_VIEW)?;
     fs::write(root.join("Cargo.toml"), manifest)?;
     fs::copy(RUNTIME_LOCK_FILE, root.join("Cargo.lock"))?;
     fs::write(
         root.join("src/lib.rs"),
         format!(
-            "{MODULE_LINTS}\nmod agreement;\npub mod operations;\npub mod rules;\npub mod schemas;\nmod validate;\n"
+            "{MODULE_LINTS}\npub mod access;\nmod agreement;\npub mod hooks;\npub mod operations;\npub mod rules;\npub mod schemas;\nmod validate;\n"
         ),
     )?;
     fs::write(root.join("src/main.rs"), APP)?;
@@ -785,6 +919,18 @@ fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestR
     fs::write(root.join("src/requests.rs"), REQUESTS_TEST)?;
     fs::write(root.join("src/rules.rs"), &every_form.rules)?;
     fs::write(root.join("tests/rules.rs"), RULES_TEST)?;
+    fs::write(root.join("src/hooks.rs"), &every_form.hooks)?;
+    fs::write(
+        root.join("src/access/mod.rs"),
+        "pub mod hooks;\npub mod operations;\npub mod schemas;\n",
+    )?;
+    fs::write(root.join("src/access/hooks.rs"), &with_guest.hooks)?;
+    fs::write(
+        root.join("src/access/operations.rs"),
+        &with_guest.operations,
+    )?;
+    fs::write(root.join("src/access/schemas.rs"), &with_guest.schemas)?;
+    fs::write(root.join("tests/hooks.rs"), HOOKS_TEST)?;
     fs::write(
         root.join("src/agreement/mod.rs"),
         "pub mod operations;\npub mod rules;\npub mod schemas;\nmod validate;\n",
@@ -826,7 +972,9 @@ fn cargo(root: &Path, arguments: &[&str]) -> std::io::Result<Output> {
 fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
     let every_form = printed_modules(&contract_with_every_form()?)?;
     let agreed = printed_modules(&agreement::agreement_ir()?)?;
-    let root = crate_with(&every_form, &agreed, &agreement::table_rows()?.source)?;
+    let with_guest = printed_modules(&contract_with_a_guest()?)?;
+    let table_rows = agreement::table_rows()?.source;
+    let root = crate_with(&every_form, &agreed, &with_guest, &table_rows)?;
     let formatting = Command::new("rustfmt")
         .args([
             "--edition",
@@ -835,6 +983,8 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
             "src/schemas.rs",
             "src/operations.rs",
             "src/rules.rs",
+            "src/hooks.rs",
+            "src/access/hooks.rs",
             "src/validate.rs",
             "src/agreement/rules.rs",
             "src/agreement/schemas.rs",
@@ -1412,6 +1562,88 @@ fn a_right_and_a_rule_of_one_name_have_two_hooks() -> TestResult {
     assert_eq!(hooks.scope_values["channel"].type_name, "ChannelScope");
     // No operation of this contract calls it.
     assert!(!hooks.identities.contains_key("service"));
+
+    Ok(())
+}
+
+/// The code and the place of each refusal of the hooks of the reference contract, once `change` is made.
+fn refused_hooks(
+    change: impl FnOnce(&mut Value) -> TestResult,
+) -> TestResult<Vec<(String, String)>> {
+    let (_, refusals) = printed_hooks(&reference_ir_with("tasks", change)?)?;
+
+    Ok(refusals
+        .into_iter()
+        .map(|refusal| {
+            (
+                refusal.code.as_str().to_owned(),
+                refusal.member.unwrap_or_default(),
+            )
+        })
+        .collect())
+}
+
+fn refusal(code: &str, member: &str) -> Vec<(String, String)> {
+    vec![(code.to_owned(), member.to_owned())]
+}
+
+#[test]
+fn a_hook_no_module_writes_is_refused_by_name() -> TestResult {
+    let two_principals = refused_hooks(|document| {
+        push(
+            operation_mut(document, "payments")?,
+            "/requires",
+            json!({ "kind": "right", "right": "preferences.digest" }),
+        )
+    })?;
+    let variants = refused_hooks(|document| {
+        *json_at_mut(document, "/identities/stripe/principal")? =
+            json!({ "kind": "variants", "discriminator": "kind", "variants": {} });
+
+        Ok(())
+    })?;
+    let two_delays = refused_hooks(|document| {
+        let throttle = json_at_mut(operation_mut(document, "createTask")?, "/requires/0")?.clone();
+        let limited = json!({
+            "code": "api.rate_limited",
+            "origin": { "layer": "api", "pointer": "/errors" },
+        });
+        let archive = operation_mut(document, "archiveTask")?;
+
+        push(archive, "/requires", throttle)?;
+        push(archive, "/errors", limited)
+    })?;
+    let other_scope = refused_hooks(|document| {
+        let requirement = json_at_mut(operation_mut(document, "searchTasks")?, "/requires/0")?;
+
+        *json_at_mut(requirement, "/subject/source")? =
+            json!({ "in": "query", "name": "channelId" });
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        two_principals,
+        refusal("right.principals.unsupported", "/rights/preferences.digest")
+    );
+    assert_eq!(
+        variants,
+        refusal(
+            "principal.variants.unsupported",
+            "/identities/stripe/principal"
+        )
+    );
+    assert_eq!(
+        two_delays,
+        refusal("denial.retryHeader.unsupported", "/rules/throttle/errors")
+    );
+    assert_eq!(
+        other_scope,
+        refusal(
+            "right.subject.source.unsupported",
+            "/operations/14/requires/0/subject/source"
+        )
+    );
 
     Ok(())
 }

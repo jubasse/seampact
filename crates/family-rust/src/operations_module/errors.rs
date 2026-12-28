@@ -1,7 +1,8 @@
 //! The errors of an api and of its operations: a constant per code, then an enum per operation, which its handler
 //! answers with.
 
-use seampact_ir::{ErrorDecl, NatureBase, Operation, RetryHeader, RetryUnit, Schema};
+use indexmap::IndexMap;
+use seampact_ir::{ContractIr, ErrorDecl, NatureBase, Operation, RetryHeader, RetryUnit, Schema};
 use seampact_plan::refuse_undeclared_error_code;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::IrLocation;
@@ -9,9 +10,10 @@ use seampact_target::IrLocation;
 use super::OperationsModule;
 use crate::doc_comment::doc_comment;
 use crate::rust_names::{OperationOutcomeNames, RustNames};
+use crate::rust_types::RustTypes;
 use crate::rust_writer::{RustWriter, string_literal};
 
-const ERROR_DERIVE: &str = "#[derive(Debug)]";
+pub(crate) const ERROR_DERIVE: &str = "#[derive(Debug)]";
 const DISPLAY_SIGNATURE: &str =
     "fn fmt(&self, formatter: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result";
 const SOURCE_SIGNATURE: &str = "fn source(&self) -> Option<&(dyn ::std::error::Error + 'static)>";
@@ -55,6 +57,56 @@ impl DeclaredError<'_> {
             Some(_) => format!("Self::{variant}({params})"),
             None => format!("Self::{variant}"),
         }
+    }
+}
+
+/// Where the errors of one enum are described.
+pub(crate) struct DeclaredErrors<'run> {
+    pub(crate) ir: &'run ContractIr,
+    pub(crate) types: RustTypes<'run>,
+    /// The constant of each code of the api.
+    pub(crate) constants: &'run IndexMap<String, String>,
+    /// The variant of each code of the enum.
+    pub(crate) variants: &'run IndexMap<String, String>,
+    pub(crate) constant_path: &'static str,
+}
+
+impl<'run> DeclaredErrors<'run> {
+    /// The error `code`, which `at` names, with the header of its delay and the place of the header's unit.
+    ///
+    /// None for a code the api does not declare, refused at `at`.
+    pub(crate) fn error(
+        &self,
+        code: &'run str,
+        delay: Option<(&'run RetryHeader, IrLocation)>,
+        at: &IrLocation,
+        refusals: &mut Refusals,
+    ) -> Option<DeclaredError<'run>> {
+        let Some(declaration) = self.ir.errors.get(code) else {
+            refusals.add_at_free_places(vec![refuse_undeclared_error_code(code, at)]);
+
+            return None;
+        };
+
+        // A name that is missing was refused with the names.
+        let variant = self.variants.get(code)?;
+        let constant = self.constants.get(code)?;
+        let params_type = declaration.params.as_ref().map(|params| {
+            let params_at = IrLocation::error_location(code).below(&["params"]);
+
+            self.types
+                .schema_type(params.as_str(), &params_at, refusals)
+        });
+
+        Some(DeclaredError {
+            code,
+            declaration,
+            variant,
+            constant_path: self.constant_path,
+            constant,
+            params_type,
+            delay: delay.and_then(|(header, unit_at)| delay_text(header, &unit_at, refusals)),
+        })
     }
 }
 
@@ -187,50 +239,23 @@ impl OperationsModule<'_> {
     where
         Self: 'run,
     {
+        let declared = DeclaredErrors {
+            ir: self.ir,
+            types: self.types,
+            constants: &names.error_constants,
+            variants: &outcome.error_variants,
+            constant_path: "",
+        };
         let mut errors = Vec::with_capacity(operation.errors.len());
 
         for (index, error) in operation.errors.iter().enumerate() {
-            let code = error.code.as_str();
             let error_at = at.below_index("errors", index);
+            let delay = error
+                .retry_header
+                .as_ref()
+                .map(|header| (header, error_at.below(&["retryHeader", "unit"])));
 
-            let Some(declaration) = self.ir.errors.get(code) else {
-                self.refusals
-                    .add_at_free_places(vec![refuse_undeclared_error_code(code, &error_at)]);
-
-                continue;
-            };
-
-            // A name that is missing was refused with the names.
-            let (Some(variant), Some(constant)) = (
-                outcome.error_variants.get(code),
-                names.error_constants.get(code),
-            ) else {
-                continue;
-            };
-
-            let params_type = declaration.params.as_ref().map(|params| {
-                let params_at = IrLocation::error_location(code).below(&["params"]);
-
-                self.types
-                    .schema_type(params.as_str(), &params_at, self.refusals)
-            });
-            let delay = error.retry_header.as_ref().and_then(|header| {
-                delay_text(
-                    header,
-                    &error_at.below(&["retryHeader", "unit"]),
-                    self.refusals,
-                )
-            });
-
-            errors.push(DeclaredError {
-                code,
-                declaration,
-                variant,
-                constant_path: "",
-                constant,
-                params_type,
-                delay,
-            });
+            errors.extend(declared.error(error.code.as_str(), delay, &error_at, self.refusals));
         }
 
         errors
@@ -300,7 +325,7 @@ pub(crate) fn error_variants(body: &mut RustWriter, errors: &[DeclaredError<'_>]
 }
 
 /// The header `header` as the runtime describes it; none for a unit this library does not know, refused at `unit_at`.
-pub(crate) fn delay_text<'run>(
+fn delay_text<'run>(
     header: &'run RetryHeader,
     unit_at: &IrLocation,
     refusals: &mut Refusals,

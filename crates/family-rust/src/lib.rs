@@ -1,7 +1,9 @@
 //! The Rust server library the axum and actix-web targets share: the names of an api's module, its
 //! types, and the layout of the source it writes.
 
+mod access_types;
 mod doc_comment;
+mod hooks_module;
 mod module_lints;
 mod operations_module;
 mod portable_pattern;
@@ -15,6 +17,7 @@ mod rust_writer;
 mod schemas_module;
 mod validate_module;
 
+pub use hooks_module::hooks_module;
 pub use module_lints::MODULE_LINTS;
 pub use operations_module::operations_module;
 pub use rules_module::rules_module;

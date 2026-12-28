@@ -1,7 +1,19 @@
 dir	crates/family-rust/src		The Rust server library the axum and actix-web targets sh...
+sub	crates/family-rust/src/hooks_module	
 sub	crates/family-rust/src/operations_module	
 sub	crates/family-rust/src/rust_names	
 sub	crates/family-rust/src/validate_module	
+file	crates/family-rust/src/access_types.rs	The types of the caller and of the resolved scopes, as the hooks and the handlers of an api receive them.
+sym	crates/family-rust/src/access_types.rs	AccessTypes	struct	pub(crate)		
+sym	crates/family-rust/src/access_types.rs	AccessTypes.new	method	pub(crate)		
+sym	crates/family-rust/src/access_types.rs	AccessTypes.principal	method	pub(crate)		The caller of `operations`; none when they are all public.
+sym	crates/family-rust/src/access_types.rs	AccessTypes.scopes	method	pub(crate)	3	The scopes in `resolved`, a list per operation, in the order first met.
+sym	crates/family-rust/src/access_types.rs	Presence	enum	pub(crate)		Whether a value is there on each operation that reads it.
+sym	crates/family-rust/src/access_types.rs	Presence.always_if	method	pub(crate)		
+sym	crates/family-rust/src/access_types.rs	Presence.wrap	method	pub(crate)		`type_text`, an `Option` for a value that may be missing.
+sym	crates/family-rust/src/access_types.rs	PrincipalType	struct	pub(crate)		The caller of some operations.
+sym	crates/family-rust/src/access_types.rs	ScopeUse	struct	pub(crate)		A scope some operations resolve.
+sym	crates/family-rust/src/access_types.rs	scope_ids	function	pub(crate)		The scopes `operation` resolves, in its order.
 file	crates/family-rust/src/doc_comment.rs	The doc comment of a contract's docs, safe for `rustdoc`, clippy and the compiler.
 sym	crates/family-rust/src/doc_comment.rs	CodeBlock	struct	private		An open code block: its fence, and the indentation its lines share.
 sym	crates/family-rust/src/doc_comment.rs	DEPRECATED_LINE	constant	private		
@@ -22,8 +34,24 @@ sym	crates/family-rust/src/doc_comment.rs	is_list_item	function	private	2
 sym	crates/family-rust/src/doc_comment.rs	opening_fence	function	private	2	The fence `content` opens a code block with.
 sym	crates/family-rust/src/doc_comment.rs	url	function	private	4	The URL `text` starts with, without the punctuation that ends its sentence.
 sym	crates/family-rust/src/doc_comment.rs	visible	function	private	2	`line` with its tabs as spaces, and each character that does not show as its escape: the compiler refuses one that changes the direction ...
+file	crates/family-rust/src/hooks_module.rs	The `hooks` module: the trait of the app's access hooks, with what each hook is asked and what it denies with.
+sym	crates/family-rust/src/hooks_module.rs	Hook	struct	private		One hook of the api.
+sym	crates/family-rust/src/hooks_module.rs	HooksModule	struct	private	2	
+sym	crates/family-rust/src/hooks_module.rs	HooksModule.hooks	method	private	7	
+sym	crates/family-rust/src/hooks_module.rs	HooksModule.identity_hooks	method	private	2	
+sym	crates/family-rust/src/hooks_module.rs	HooksModule.requirement_hook	method	private	2	
+sym	crates/family-rust/src/hooks_module.rs	HooksModule.scope_hooks	method	private	2	
+sym	crates/family-rust/src/hooks_module.rs	IMPORTS	constant	private		`Future` is imported for an app whose edition has it in no prelude.
+sym	crates/family-rust/src/hooks_module.rs	UNEXPECTED_ERROR_HOOK	constant	private		
+sym	crates/family-rust/src/hooks_module.rs	denials	module	private		
+sym	crates/family-rust/src/hooks_module.rs	hook_method	function	private	2	
+sym	crates/family-rust/src/hooks_module.rs	hooks_module	function	pub		The text of the `hooks` module of `ir`: a method per identity, scope, right and rule its operations use.
+sym	crates/family-rust/src/hooks_module.rs	hooks_trait	function	private	3	
+sym	crates/family-rust/src/hooks_module.rs	requests	module	private		
 file	crates/family-rust/src/lib.rs	The Rust server library the axum and actix-web targets share: the names of an api's module, its types, and the layout of the source it wr...
+sym	crates/family-rust/src/lib.rs	access_types	module	private		
 sym	crates/family-rust/src/lib.rs	doc_comment	module	private		
+sym	crates/family-rust/src/lib.rs	hooks_module	module	private		
 sym	crates/family-rust/src/lib.rs	module_lints	module	private		
 sym	crates/family-rust/src/lib.rs	operations_module	module	private		
 sym	crates/family-rust/src/lib.rs	portable_pattern	module	private		
@@ -48,7 +76,7 @@ sym	crates/family-rust/src/operations_module.rs	OperationsModule.refuse_stripped
 sym	crates/family-rust/src/operations_module.rs	RUNTIME_IMPORT	constant	private		No type of an operation has one of these names, which end with none of their roles.
 sym	crates/family-rust/src/operations_module.rs	SCHEMAS_IMPORT	constant	private		
 sym	crates/family-rust/src/operations_module.rs	STRUCT_DERIVES	constant	private		
-sym	crates/family-rust/src/operations_module.rs	errors	module	private		
+sym	crates/family-rust/src/operations_module.rs	errors	module	pub(crate)		
 sym	crates/family-rust/src/operations_module.rs	operations_module	function	pub		The text of the `operations` module of `ir`, in the order of its operations.
 sym	crates/family-rust/src/operations_module.rs	plain_field	function	private	4	
 sym	crates/family-rust/src/operations_module.rs	replies	module	private		
@@ -181,15 +209,17 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.call_with_array	method	pub(
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.field	method	pub	2	Writes the public field `name` of a struct.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.filled_lines	method	private	2	Writes `items` with a comma after each, as many to a line as fit.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.finish	method	pub		The text of the file.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub(crate)	6	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub(crate)	7	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.generic_block	method	pub(crate)		Writes the block of an item with type parameters.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.head_and_content	method	private	3	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.indented	method	pub		Writes `body` one level deeper.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.line	method	pub	10	Writes one line.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.lines	method	pub	2	Writes each of `lines`.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.list	method	private	4	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.list	method	private	5	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.new	method	pub		An empty file.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.struct_field	method	private	3	Writes `name: content,`, the content on its own line when both do not fit on one.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.struct_value	method	pub(crate)		Writes a struct value of `fields`, between `opening` and `closing`.
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.type_arguments	method	pub(crate)		Writes a type and its arguments, whose `opening` ends with `<` and whose `closing` starts with `>`.
 sym	crates/family-rust/src/rust_writer.rs	SHORT_ITEM_WIDTH	constant	private		The widest items of an array that `rustfmt` writes several to a line (`short_array_element_width_threshold`).
 sym	crates/family-rust/src/rust_writer.rs	STRUCT_VALUE_WIDTH	constant	private		The widest fields of a struct value `rustfmt` keeps on one line (`struct_lit_width`).
 sym	crates/family-rust/src/rust_writer.rs	call_width	function	private	4	The widest `arguments` of a call on one line: a lone one stays beside its call as far as the line goes.
