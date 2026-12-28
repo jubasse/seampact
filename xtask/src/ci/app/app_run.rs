@@ -35,6 +35,21 @@ impl AppRun<'_> {
     pub fn script(&self, path: &str) -> Command {
         self.command(self.repository.join(path))
     }
+
+    /// The static checks `script` runs on what `app` generated, with its own `arguments` after the
+    /// app.
+    pub fn check_statically(
+        &self,
+        script: &str,
+        app: &Utf8Path,
+        arguments: &[&str],
+    ) -> anyhow::Result<()> {
+        let mut checks = self.script(script);
+
+        checks.arg(app).args(arguments);
+
+        run_step(&format!("static checks of {app}"), &mut checks)
+    }
 }
 
 /// Runs `command` with its output streamed and says how long it took; a failure names `title`.

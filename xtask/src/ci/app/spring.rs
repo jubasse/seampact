@@ -15,6 +15,9 @@ use super::app_run::{AppRun, run_step};
 
 pub const ASSEMBLE: &str = "scripts/consumers/targets/spring-boot/assemble.sh";
 
+/// javac with every lint, and the redaction test, over what the app generated.
+pub const SPRING_STATIC_CHECKS: &str = "scripts/consumers/targets/spring-boot/static-checks.sh";
+
 /// The control route `scripts/consumers/served-app.ts` waits on.
 const READY_PATH: &str = "/__seampact/hook-calls";
 
@@ -25,7 +28,8 @@ const ANSWER_TIMEOUT: Duration = Duration::from_secs(5);
 /// How much of the server's output a failed boot quotes; the cause is at its end.
 const QUOTED_LOG_LINES: usize = 60;
 
-/// Assembles the app, runs its own tests and builds its jar, then boots the jar.
+/// Assembles the app, runs its own tests and builds its jar, checks the generated code, then boots
+/// the jar.
 pub fn run_spring(run: &AppRun<'_>) -> anyhow::Result<()> {
     let version = binary_version(run)?;
     let app = run.work.join("app");
@@ -44,6 +48,7 @@ pub fn run_spring(run: &AppRun<'_>) -> anyhow::Result<()> {
         .arg(format!("-Pversion={version}"))
         .current_dir(&app);
     run_step("gradlew test bootJar", &mut build)?;
+    run.check_statically(SPRING_STATIC_CHECKS, &app, &["--no-daemon"])?;
 
     boot(run, &app.join("build/libs/consumer.jar"))
 }

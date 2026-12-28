@@ -113,11 +113,14 @@ fn build_app(family: Family, run: &AppRun<'_>) -> anyhow::Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::super::fastapi::{BUILD_WHEELS, FASTAPI, INSTALL, REQUIREMENTS};
+    use super::super::drf::DRF;
+    use super::super::fastapi::{
+        BUILD_WHEELS, FASTAPI, INSTALL, PYTHON_STATIC_CHECKS, REQUIREMENTS,
+    };
     use super::super::http_suite_app::BUNDLE_SCRIPT;
-    use super::super::laravel::{COMPOSER_WITH_RETRY, LARAVEL};
+    use super::super::laravel::{COMPOSER_WITH_RETRY, LARAVEL, PHP_STATIC_CHECKS};
     use super::super::packed_consumer::CONSUMER_CLI;
-    use super::super::spring::ASSEMBLE;
+    use super::super::spring::{ASSEMBLE, SPRING_STATIC_CHECKS};
     use super::*;
 
     fn arguments(text: &str) -> Vec<String> {
@@ -164,13 +167,16 @@ mod tests {
             CONSUMER_CLI.to_owned(),
             BUNDLE_SCRIPT.to_owned(),
             COMPOSER_WITH_RETRY.to_owned(),
+            PHP_STATIC_CHECKS.to_owned(),
+            PYTHON_STATIC_CHECKS.to_owned(),
+            SPRING_STATIC_CHECKS.to_owned(),
             BUILD_WHEELS.to_owned(),
             REQUIREMENTS.to_owned(),
             INSTALL.to_owned(),
             ASSEMBLE.to_owned(),
         ];
 
-        for app in [LARAVEL, FASTAPI] {
+        for app in [LARAVEL, FASTAPI, DRF] {
             files.push(app.assemble_script());
             files.push(app.suite_config());
         }

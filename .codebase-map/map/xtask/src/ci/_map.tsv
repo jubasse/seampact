@@ -4,6 +4,7 @@ file	xtask/src/ci/README.md	cargo xtask ci: the fast CI tier, its selection of a
 file	xtask/src/ci/app.rs	`ci app <name>`: one sample app built with the binary of the change, by the scripts a developer runs.
 sym	xtask/src/ci/app.rs	app_run	module	private		
 sym	xtask/src/ci/app.rs	command	module	private		
+sym	xtask/src/ci/app.rs	drf	module	private		
 sym	xtask/src/ci/app.rs	fastapi	module	private		
 sym	xtask/src/ci/app.rs	http_suite_app	module	private		
 sym	xtask/src/ci/app.rs	laravel	module	private		

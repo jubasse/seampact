@@ -12,6 +12,9 @@ use super::http_suite_app::{
 /// `composer`, run again once after a network error.
 pub const COMPOSER_WITH_RETRY: &str = ".github/actions/composer-cache/composer-with-retry.sh";
 
+/// `php -l` and `PHPStan` over what one app generated; its variants share the tools it installs.
+pub const PHP_STATIC_CHECKS: &str = "scripts/consumers/php/static-checks.sh";
+
 pub const LARAVEL: SuiteApp = SuiteApp {
     target: "laravel",
     bundles: &[
@@ -78,7 +81,7 @@ fn install_and_generate(run: &AppRun<'_>, app: &Utf8Path) -> anyhow::Result<()> 
     run_step(&format!("composer update in {app}"), &mut update)?;
     generate_and_check(run, &app.join("vendor/bin/seampact"), app)?;
 
-    // Hook point: `scripts/consumers/php/static-checks.sh` runs here, on the generated app.
+    run.check_statically(PHP_STATIC_CHECKS, app, &[])?;
 
     for cache in ["route:cache", "config:cache"] {
         let mut artisan = run.command("php");
