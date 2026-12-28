@@ -28,6 +28,7 @@ mod method;
 mod operation;
 mod parameter;
 mod path_template;
+mod pattern;
 mod query;
 mod reply;
 mod request;
@@ -66,8 +67,7 @@ pub use method::Method;
 pub use operation::{ApiContract, FailureReply, OperationContract, RefusalContract};
 pub use parameter::{ParameterRule, ScalarDecoding, WireDecoding};
 pub use path_template::{PathSegment, PathTemplate};
-/// The patterns of a contract are compiled with this version of the crate.
-pub use regex;
+pub use pattern::Pattern;
 pub use reply::Reply;
 pub use request::{DecodedRequest, RequestContract, RequestHead, RequestRefusal};
 pub use request_body::{BodyContract, RawBody};

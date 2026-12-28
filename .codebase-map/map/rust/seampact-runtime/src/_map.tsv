@@ -193,6 +193,7 @@ sym	rust/seampact-runtime/src/input_object.rs	InputObject.path	method	pub	2	The 
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.query	method	pub	2	The query parameters of a request, undeclared ones included.
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.refuse_unknown_members	method	pub		Reports each member the contract does not declare, `names` being those it does.
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.required	method	pub		The value `read` converts for a member, sent or not: the readers of [`InputValue`] refuse an absent value.
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.with_tag	method	pub(crate)		
 sym	rust/seampact-runtime/src/input_object.rs	UNKNOWN_KEYS_RULE	constant	private		
 file	rust/seampact-runtime/src/input_place.rs	Where a value of a request is, written as a pointer only when an issue needs one.
 sym	rust/seampact-runtime/src/input_place.rs	Place	enum	pub(crate)		The place of a value: a part of the request, or a step from the value that holds it.
@@ -212,11 +213,14 @@ sym	rust/seampact-runtime/src/input_value.rs	InputValue.json_or_null	method	pub	
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.list	method	pub	5	The items `read` converts, when the value is a list that holds as many as `count`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.nullable	method	pub		The value `read` converts; none when it is `null`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.number	method	pub	2	The value when it is a number.
-sym	rust/seampact-runtime/src/input_value.rs	InputValue.object	method	pub	3	The members of the value, when it is an object.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.object	method	pub	5	The members of the value, when it is an object.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.one_of	method	pub		The value of an enum that `read` finds for the text sent.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.refuse	method	pub		Reports that the value breaks a rule of the contract, and that it has no conversion.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.refuse_tag	method	pub	3	Reports that the member `name` tells no variant of the union.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.tag	method	pub	4	The text of the member `name`, which tells the variant of a union.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.tagged_by	method	pub		The same value for the readers of its variant, which do not declare the member `name`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.text	method	pub	2	The value when it is a text.
-sym	rust/seampact-runtime/src/input_value.rs	InputValue.typed	method	private	6	
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.typed	method	private	7	
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.with_known_members	method	pub		The same value, whose schema leaves these members to another check, such as the tag of a union.
 sym	rust/seampact-runtime/src/input_value.rs	Invalid	struct	pub		A value that has no conversion: its issue is in the list, unless the list is full.
 sym	rust/seampact-runtime/src/input_value.rs	Invalid.REPORTED	constant	pub(crate)		
@@ -225,6 +229,7 @@ sym	rust/seampact-runtime/src/input_value.rs	MAX_ITEMS_RULE	constant	private
 sym	rust/seampact-runtime/src/input_value.rs	MAX_SAFE_INTEGER	constant	private		2^53 - 1: past it a contract's plain integer has no exact value on every server.
 sym	rust/seampact-runtime/src/input_value.rs	MINIMUM_RULE	constant	private		
 sym	rust/seampact-runtime/src/input_value.rs	MIN_ITEMS_RULE	constant	private		
+sym	rust/seampact-runtime/src/input_value.rs	ONE_OF_RULE	constant	private		
 sym	rust/seampact-runtime/src/input_value.rs	REQUIRED_RULE	constant	pub(crate)		
 sym	rust/seampact-runtime/src/input_value.rs	TYPE_RULE	constant	private		
 file	rust/seampact-runtime/src/issue.rs	What a request got wrong, as the 400 of the contract reports it.
@@ -275,6 +280,7 @@ sym	rust/seampact-runtime/src/lib.rs	method	module	private
 sym	rust/seampact-runtime/src/lib.rs	operation	module	private		
 sym	rust/seampact-runtime/src/lib.rs	parameter	module	private		
 sym	rust/seampact-runtime/src/lib.rs	path_template	module	private		
+sym	rust/seampact-runtime/src/lib.rs	pattern	module	private		
 sym	rust/seampact-runtime/src/lib.rs	query	module	private		
 sym	rust/seampact-runtime/src/lib.rs	reply	module	private		
 sym	rust/seampact-runtime/src/lib.rs	request	module	private		
@@ -337,6 +343,10 @@ sym	rust/seampact-runtime/src/path_template.rs	decode_component	function	private
 sym	rust/seampact-runtime/src/path_template.rs	has_malformed_escape	function	private	2	
 sym	rust/seampact-runtime/src/path_template.rs	is_under_base_path	function	pub(crate)		Whether a path as received is one of the base paths or lies below one, so the api answers its 404.
 sym	rust/seampact-runtime/src/path_template.rs	not_utf8_issue	function	private	2	
+file	rust/seampact-runtime/src/pattern.rs	A pattern of the contract, compiled when a value is first checked against it.
+sym	rust/seampact-runtime/src/pattern.rs	Pattern	struct	pub		A pattern of the contract, in the syntax of the `regex` crate.
+sym	rust/seampact-runtime/src/pattern.rs	Pattern.is_match	method	pub		Whether the pattern is found in `text`.
+sym	rust/seampact-runtime/src/pattern.rs	Pattern.new	method	pub		The pattern `source`, not compiled yet.
 file	rust/seampact-runtime/src/query.rs	The query parameters, decoded from the raw query as a form.
 sym	rust/seampact-runtime/src/query.rs	decode	function	pub(crate)		The members of a raw query by name.
 sym	rust/seampact-runtime/src/query.rs	decode_component	function	private	4	One form component: `+` is a space, a malformed escape stays, bytes that are not UTF-8 become U+FFFD.

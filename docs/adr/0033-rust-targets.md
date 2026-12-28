@@ -253,7 +253,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 - In step 1, the raw path is an input the adapter gives to the runtime, never read back from the framework's routed URI, which may have been normalised.
 - The async orchestration is generated per operation in `router.rs`: 34 lines on axum and 38 on actix-web for one `PATCH`.
 - The value checks of step 6 (types, lengths, patterns, formats, unions) are generated into `validate.rs`; the runtime holds the list of issues they fill.
-- Patterns run on the `regex` crate, which `seampact-runtime` re-exports so that the app has one version of it and adds no dependency: [ADR 0003 section 9](0003-schema-language/09-portable-regular-expressions.md) keeps only patterns a linear engine reads.
+- Patterns run on the `regex` crate, behind the `Pattern` of `seampact-runtime`, so the app adds no dependency; the generator compiles each one with the same crate and refuses by name one it cannot: [ADR 0003 section 9](0003-schema-language/09-portable-regular-expressions.md) keeps only patterns a linear engine reads.
 - The decoder refuses a duplicate member as a malformed body, as the Go targets do; `serde_json::Value` alone keeps the last.
 - The decoder follows the PHP and Python servers where Node accepts more. A client sees these differences; "400" is the invalid-request error of step 1:
 
@@ -266,6 +266,9 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | A body nested deeper than 512 levels | 400 | no limit |
 | A number past every double in a body (`1e400`) | 400, before authentication | an issue of step 6, after it |
 | `Content-Encoding: br` | 415 | decoded, where the platform has a decoder |
+| A required enum member left out | the rule `required` | `enum`, zod's own wording |
+| Several unknown keys in one object | in alphabetical order | in the order sent |
+| A text where a list goes | the rule `type` | `type`, then `minItems` or `maxItems` when the text's length breaks it |
 
 - Two answers follow Node where PHP differs. A path parameter that holds `;`, or decodes to `.` or `..`, is served; PHP answers 404. A body both over the limit and of another media type is a 415; PHP and Python answer 413.
 - `Content-Encoding: x-gzip` is a 415; PHP decodes it.

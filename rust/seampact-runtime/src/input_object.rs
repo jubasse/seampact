@@ -19,6 +19,7 @@ pub struct InputObject<'walk> {
     members: &'walk Map<String, Value>,
     place: Place<'walk>,
     known_members: &'walk [&'walk str],
+    tag: Option<&'walk str>,
 }
 
 impl<'walk> InputObject<'walk> {
@@ -31,7 +32,14 @@ impl<'walk> InputObject<'walk> {
             members,
             place,
             known_members,
+            tag: None,
         }
+    }
+
+    pub(crate) const fn with_tag(mut self, tag: Option<&'walk str>) -> Self {
+        self.tag = tag;
+
+        self
     }
 
     /// The path parameters of a request.
@@ -119,8 +127,9 @@ impl<'walk> InputObject<'walk> {
                 return;
             }
 
-            let is_known =
-                names.contains(&name.as_str()) || self.known_members.contains(&name.as_str());
+            let is_known = names.contains(&name.as_str())
+                || self.known_members.contains(&name.as_str())
+                || self.tag == Some(name);
 
             self.member(name).check(is_known, UNKNOWN_KEYS_RULE, issues);
         }

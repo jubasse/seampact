@@ -15,6 +15,7 @@ const MAX_SAFE_INTEGER: i64 = 9_007_199_254_740_991;
 pub(crate) const REQUIRED_RULE: &str = "required";
 const TYPE_RULE: &str = "type";
 const ENUM_RULE: &str = "enum";
+const ONE_OF_RULE: &str = "oneOf";
 const MINIMUM_RULE: &str = "minimum";
 const MAXIMUM_RULE: &str = "maximum";
 const MIN_ITEMS_RULE: &str = "minItems";
@@ -37,6 +38,8 @@ pub struct InputValue<'walk> {
     place: Place<'walk>,
     /// The members of this object that its own schema does not declare and another check reads.
     known_members: &'walk [&'walk str],
+    /// The member that tells which variant of a union this object is.
+    tag: Option<&'walk str>,
 }
 
 impl<'walk> InputValue<'walk> {
@@ -51,6 +54,7 @@ impl<'walk> InputValue<'walk> {
             sent,
             place,
             known_members: &[],
+            tag: None,
         }
     }
 
@@ -166,16 +170,49 @@ impl<'walk> InputValue<'walk> {
     ///
     /// # Errors
     ///
-    /// [`Invalid`] when there is none, sent or not: the rule is then `enum`.
+    /// [`Invalid`] for an absent value, or when there is none for the one sent: the rule is then `enum`.
     pub fn one_of<T>(
         &self,
         issues: &mut Issues,
         read: impl FnOnce(&str) -> Option<T>,
     ) -> Result<T, Invalid> {
-        self.sent
-            .and_then(Value::as_str)
+        self.json_or_null(issues)?
+            .as_str()
             .and_then(read)
             .ok_or_else(|| self.refuse(ENUM_RULE, issues))
+    }
+
+    /// The text of the member `name`, which tells the variant of a union.
+    ///
+    /// # Errors
+    ///
+    /// [`Invalid`] when the value is no object, or as [`Self::refuse_tag`] when the member is no text.
+    pub fn tag(&self, name: &str, issues: &mut Issues) -> Result<&'walk str, Invalid> {
+        self.typed(Value::as_object, issues)?
+            .get(name)
+            .and_then(Value::as_str)
+            .ok_or_else(|| self.refuse_tag(name, issues))
+    }
+
+    /// Reports that the member `name` tells no variant of the union.
+    pub fn refuse_tag(&self, name: &str, issues: &mut Issues) -> Invalid {
+        issues.push(
+            Place::Member {
+                parent: &self.place,
+                name,
+            }
+            .issue(ONE_OF_RULE),
+        );
+
+        Invalid::REPORTED
+    }
+
+    /// The same value for the readers of its variant, which do not declare the member `name`.
+    #[must_use]
+    pub const fn tagged_by(mut self, name: &'walk str) -> Self {
+        self.tag = Some(name);
+
+        self
     }
 
     /// The value `read` converts; none when it is `null`.
@@ -254,7 +291,7 @@ impl<'walk> InputValue<'walk> {
     pub fn object(&self, issues: &mut Issues) -> Result<InputObject<'walk>, Invalid> {
         let members = self.typed(Value::as_object, issues)?;
 
-        Ok(InputObject::new(members, self.place, self.known_members))
+        Ok(InputObject::new(members, self.place, self.known_members).with_tag(self.tag))
     }
 
     pub(crate) const fn is_sent(&self) -> bool {

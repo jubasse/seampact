@@ -5,7 +5,7 @@ use std::error::Error;
 
 use seampact_runtime::{
     BodyContract, DecodedRequest, Field, Headers, InputObject, InputValue, Invalid, Issue, Issues,
-    ParameterRule, PathSegment, PathTemplate, RawBody, RequestContract, RequestPart,
+    ParameterRule, PathSegment, PathTemplate, Pattern, RawBody, RequestContract, RequestPart,
     ScalarDecoding, WireDecoding, is_uuid,
 };
 use serde_json::{Value, json};
@@ -227,7 +227,7 @@ fn an_enum_reads_the_texts_it_declares() -> Result<(), Box<dyn Error>> {
     };
 
     assert_eq!(read_body(br#""open""#, read)?, Ok(1));
-    assert_eq!(read_body(b"", read)?, Err(issues_of(&[("", "enum")])));
+    assert_eq!(read_body(b"", read)?, Err(issues_of(&[("", "required")])));
     assert_issues(&json!("closed"), read, &[("", "enum")]);
     assert_issues(&json!(1), read, &[("", "enum")]);
 
@@ -272,6 +272,41 @@ fn a_member_another_check_reads_is_known() -> Result<(), Box<dyn Error>> {
     );
 
     Ok(())
+}
+
+#[test]
+fn a_union_reads_the_variant_its_tag_tells() -> Result<(), Box<dyn Error>> {
+    let read = |value: &InputValue<'_>, issues: &mut Issues| match value.tag("kind", issues)? {
+        "task" => task(
+            &value.with_known_members(&["proof"]).tagged_by("kind"),
+            issues,
+        ),
+        _ => Err(value.refuse_tag("kind", issues)),
+    };
+    let body = br#"{"kind": "task", "proof": 1, "title": "Paint", "tags": ["ab"]}"#;
+
+    assert!(read_body(body, read)?.is_ok());
+    assert_issues(&json!({"kind": "other"}), read, &[("/kind", "oneOf")]);
+    assert_issues(&json!({"kind": 1}), read, &[("/kind", "oneOf")]);
+    assert_issues(&json!({}), read, &[("/kind", "oneOf")]);
+    assert_issues(&json!([]), read, &[("", "type")]);
+    assert_issues(
+        &json!({"kind": "task", "title": "Paint", "tags": ["ab"], "other": 1}),
+        read,
+        &[("/other", "unknownKeys")],
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_pattern_is_found_anywhere_in_a_text_unless_it_is_anchored() {
+    static ANCHORED: Pattern = Pattern::new("^a+$");
+    static BROKEN: Pattern = Pattern::new("(");
+
+    assert!(Pattern::new("a+").is_match("baab"));
+    assert!(ANCHORED.is_match("aa") && !ANCHORED.is_match("baab"));
+    assert!(!BROKEN.is_match("(") && !BROKEN.is_match(""));
 }
 
 #[test]
