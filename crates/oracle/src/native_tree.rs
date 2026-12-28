@@ -3,9 +3,12 @@
 
 use camino::{Utf8Path, Utf8PathBuf};
 use indexmap::IndexMap;
+use serde_json::Value;
 
 use crate::expected::files_below;
+use crate::fixtures::{FIXTURES_DIRECTORY, read_text};
 use crate::tool_compare::sha256_hex;
+use crate::yaml_to_json;
 use crate::{ExpectedWrittenFile, OracleError};
 
 /// The directory below the repository root that holds one directory per native target id, and
@@ -14,6 +17,9 @@ const NATIVE_TREE_DIRECTORY: &str = "fixtures/expected/native";
 
 /// The name prefix of a native case directory.
 const NATIVE_CASE_PREFIX: &str = "native-";
+
+/// The config of a native case, under its directory: its targets name the trees.
+const NATIVE_CASE_CONFIG: &str = "tree/seampact.config.yaml";
 
 /// The files the 1.x runtime wrote for the native case at `case_path`
 /// (`.../native-<id>-<variant>`), by path relative to the project root, with their hash and text.
@@ -77,19 +83,23 @@ pub(crate) fn native_tree_paths(tree_directory: &Utf8Path) -> Result<Vec<String>
         .collect())
 }
 
-/// `fixtures/expected/native/<id>/<variant>` of the case: the id is the longest recorded target id
-/// the case name continues, the variant the rest. The variant directory may not exist yet.
+/// `fixtures/expected/native/<id>/<variant>` of the case: the id is the target of the case's
+/// config that the case name continues, the variant the rest. Neither directory has to exist yet.
 ///
 /// # Errors
 ///
-/// [`OracleError::Shape`] when no recorded target id starts the case name.
+/// [`OracleError::Shape`] when the case's config names no target that starts the case name,
+/// [`OracleError::Read`] when the config cannot be read.
 pub(crate) fn native_tree_directory(
     repository_root: &Utf8Path,
     case_path: &str,
 ) -> Result<Utf8PathBuf, OracleError> {
-    let native_root = repository_root.join(NATIVE_TREE_DIRECTORY);
+    let config_path = repository_root
+        .join(FIXTURES_DIRECTORY)
+        .join(case_path)
+        .join(NATIVE_CASE_CONFIG);
     let shape = |problem: String| OracleError::Shape {
-        path: native_root.clone(),
+        path: config_path.clone(),
         problem,
     };
     let case_name = case_path.rsplit('/').next().unwrap_or(case_path);
@@ -97,14 +107,14 @@ pub(crate) fn native_tree_directory(
         .strip_prefix(NATIVE_CASE_PREFIX)
         .ok_or_else(|| shape(format!("{case_name} is no native case name")))?;
 
-    let entries = std::fs::read_dir(&native_root).map_err(|source| OracleError::Read {
-        path: native_root.clone(),
-        source,
-    })?;
-    let mut target_ids: Vec<String> = entries
-        .filter_map(Result::ok)
-        .filter(|entry| entry.path().is_dir())
-        .filter_map(|entry| entry.file_name().into_string().ok())
+    let text = read_text(&config_path)?;
+    let config = yaml_to_json(&text).map_err(shape)?;
+    let mut target_ids: Vec<&str> = config
+        .get("targets")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|target| target.get("use").and_then(Value::as_str))
         .collect();
 
     target_ids.sort_by_key(|id| std::cmp::Reverse(id.len()));
@@ -112,13 +122,21 @@ pub(crate) fn native_tree_directory(
     let (id, variant) = target_ids
         .iter()
         .find_map(|id| {
-            let variant = after_prefix.strip_prefix(id.as_str())?.strip_prefix('-')?;
+            let variant = after_prefix.strip_prefix(id)?.strip_prefix('-')?;
 
             Some((id, variant))
         })
-        .ok_or_else(|| shape(format!("no recorded target id starts {case_name}")))?;
+        .ok_or_else(|| {
+            shape(format!(
+                "no target used here starts {case_name}: name the case \
+                 {NATIVE_CASE_PREFIX}<use>-<variant>"
+            ))
+        })?;
 
-    Ok(native_root.join(id).join(variant))
+    Ok(repository_root
+        .join(NATIVE_TREE_DIRECTORY)
+        .join(id)
+        .join(variant))
 }
 
 #[cfg(test)]
@@ -136,6 +154,26 @@ mod tests {
             native.join("laravel/tasks/app/B.php"),
             "<?php\nfinal class B {}\n",
         )?;
+
+        for (case, target) in [
+            ("native-api-platform-tasks", "api-platform"),
+            ("native-laravel-tasks", "laravel"),
+            ("native-laravel-routes-file", "laravel"),
+            ("native-go-gin-tasks", "go-gin"),
+        ] {
+            let tree = temporary
+                .path()
+                .join(FIXTURES_DIRECTORY)
+                .join("cli")
+                .join(case)
+                .join("tree");
+
+            std::fs::create_dir_all(&tree)?;
+            std::fs::write(
+                tree.join("seampact.config.yaml"),
+                format!("targets:\n  - {{ id: api, use: {target} }}\n"),
+            )?;
+        }
 
         Ok(temporary)
     }
@@ -183,6 +221,23 @@ mod tests {
         };
 
         assert!(error.to_string().contains("native-laravel-routes-file"));
+
+        Ok(())
+    }
+
+    #[test]
+    fn a_target_with_no_tree_yet_takes_its_id_from_the_config()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let temporary = recorded_repository()?;
+        let root =
+            Utf8Path::from_path(temporary.path()).ok_or("the temporary directory is not UTF-8")?;
+
+        let directory = native_tree_directory(root, "cli/native-go-gin-tasks")?;
+
+        assert_eq!(
+            directory,
+            root.join(NATIVE_TREE_DIRECTORY).join("go-gin/tasks")
+        );
 
         Ok(())
     }

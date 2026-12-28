@@ -261,9 +261,10 @@ sym	crates/oracle/src/native_tokens.rs	python_tokens	function	private	2
 sym	crates/oracle/src/native_tokens.rs	triple_quoted_length	function	private	2	The length of a string quoted by `triple`, its closing `triple` included; an unterminated one ends with the text.
 sym	crates/oracle/src/native_tokens.rs	word_or_prefixed_string_length	function	private	2	The length of a word, or of a string literal when the word is its prefix (`rb"..."`).
 file	crates/oracle/src/native_tree.rs	The recorded trees of the native cases: what a 1.x native runtime wrote, which is the TypeScript side of a `native-*` case.
+sym	crates/oracle/src/native_tree.rs	NATIVE_CASE_CONFIG	constant	private		The config of a native case, under its directory: its targets name the trees.
 sym	crates/oracle/src/native_tree.rs	NATIVE_CASE_PREFIX	constant	private		The name prefix of a native case directory.
 sym	crates/oracle/src/native_tree.rs	NATIVE_TREE_DIRECTORY	constant	private		The directory below the repository root that holds one directory per native target id, and below it one tree per case variant.
-sym	crates/oracle/src/native_tree.rs	native_tree_directory	function	pub(crate)	2	`fixtures/expected/native/<id>/<variant>` of the case: the id is the longest recorded target id the case name continues, the variant the ...
+sym	crates/oracle/src/native_tree.rs	native_tree_directory	function	pub(crate)	2	`fixtures/expected/native/<id>/<variant>` of the case: the id is the target of the case's config that the case name continues, the varian...
 sym	crates/oracle/src/native_tree.rs	native_tree_paths	function	pub(crate)	2	The files of the tree in `tree_directory`, by path relative to it, in order; none when the directory is not there yet.
 sym	crates/oracle/src/native_tree.rs	read_native_tree	function	pub(crate)		The files the 1.x runtime wrote for the native case at `case_path` (`.../native-<id>-<variant>`), by path relative to the project root, w...
 file	crates/oracle/src/php_install.rs	The installed packages a PHP app of the harness holds, which `generate` and `check` read.

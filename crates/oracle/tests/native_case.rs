@@ -189,7 +189,7 @@ fn native_repository_of(name: &str, apis: &[&str]) -> Utf8PathBuf {
             ),
             (
                 format!("fixtures/cli/native-laravel-{api}/tree/seampact.config.yaml"),
-                "outDir: app/Generated\n".to_owned(),
+                "outDir: app/Generated\ntargets:\n  - { id: api, use: laravel }\n".to_owned(),
             ),
             (
                 format!("{recorded_directory}/{GENERATED_DIRECTORY}/{GENERATED_FILE}"),
