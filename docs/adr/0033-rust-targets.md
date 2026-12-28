@@ -241,7 +241,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | 1. malformed body, 400 | runtime | None: no `Json` extractor runs |
 | 2. authenticate | adapter awaits the hook | The hook's request view comes from the adapter crate and reads the extensions the app's own layers set. axum: `Body` is not `Sync`, so the request is split into parts and body before the first `.await` |
 | 3 to 5. requirements, scopes | runtime decides, adapter awaits the hooks | actix-web: the hook's view never hands out the `extensions()` borrow, since a later `extensions_mut()` would panic |
-| 6. version header | runtime, before the input is validated | None. A missing or empty header, or `If-Match: *`, is the operation's `preconditionRequired` code (428); an `If-Match` that is not one entity tag is its `preconditionFailed` code (412). The handler gets the version unquoted, a weak tag's too, and returns its own error on a stale one |
+| 6. version header | runtime, before the input is validated | None. A missing or empty header, or `If-Match: *`, is the operation's `preconditionRequired` code (428); an `If-Match` that is not one entity tag is its `preconditionFailed` code (412). The version replaces the tag, a weak one too, before the idempotency claim digests the headers; the handler gets it unquoted and returns its own error on a stale one |
 | 6. input | runtime, on `validate.rs` | None. A failed conversion after a clean validation is a 500 |
 | 7. restricted fields | adapter awaits the hook, runtime answers | None. A member of the body sent without its right is the denial's code (403), with the member's pointer in its parameters |
 | idempotency claim | runtime guard, adapter awaits | "Idempotency" |

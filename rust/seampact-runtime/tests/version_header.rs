@@ -1,8 +1,10 @@
 //! The version of a write in a request header: the 428 and the 412 the boundary answers before the handler.
 
 use seampact_runtime::{
-    AbsentMember, ApiContract, ErrorContract, ErrorFormat, Failure, Headers, ObjectTemplate,
-    OperationContract, RefusalContract, RefusalRole, Template,
+    AbsentMember, ApiContract, DecodedRequest, ErrorContract, ErrorFormat, Failure, Headers,
+    Method, ObjectTemplate, OperationContract, ParameterRule, PathSegment, PathTemplate,
+    RefusalContract, RefusalRole, RequestContract, RequestRefusal, ScalarDecoding, Template,
+    WireDecoding, request_fingerprint,
 };
 
 static FORMAT: ErrorFormat = ErrorFormat::new(
@@ -77,6 +79,52 @@ fn a_header_that_can_match_no_version_is_a_412() {
     ] {
         assert_eq!(sent_version(&UPDATE_NOTE, sent), Err(412), "{sent:?}");
     }
+}
+
+static VERSIONED: RequestContract =
+    RequestContract::new(PathTemplate::new(&[PathSegment::Literal("notes")])).with_headers(&[
+        ParameterRule::new("if-match", WireDecoding::One(ScalarDecoding::Text)),
+    ]);
+
+fn request(contract: &RequestContract, tag: &str) -> Result<DecodedRequest, RequestRefusal> {
+    contract
+        .open("/notes", "", &Headers::from_iter([("If-Match", tag)]))?
+        .decode_body(b"")
+}
+
+#[test]
+fn a_strong_and_a_weak_tag_of_one_version_have_one_fingerprint() {
+    let fingerprint = |request: &DecodedRequest| {
+        request_fingerprint(Method::Patch, "/notes", request, &["if-match"])
+    };
+    let unquoted = fingerprint(&request(&VERSIONED, "7").unwrap());
+
+    for tag in ["\"7\"", "W/\"7\""] {
+        let mut handed_over = request(&VERSIONED, tag).unwrap();
+        UPDATE_NOTE
+            .hand_over_version(&mut handed_over, "7")
+            .unwrap();
+
+        assert_eq!(handed_over.headers()["if-match"], "7");
+        assert_eq!(fingerprint(&handed_over), unquoted, "{tag}");
+    }
+}
+
+#[test]
+fn a_version_header_the_request_does_not_declare_is_the_api_s_500() {
+    let contract = RequestContract::new(PathTemplate::new(&[PathSegment::Literal("notes")]));
+    let mut undeclared = request(&contract, "\"7\"").unwrap();
+    let failure = UPDATE_NOTE
+        .hand_over_version(&mut undeclared, "7")
+        .unwrap_err();
+    let answer = UPDATE_NOTE.failure_reply(failure);
+
+    assert_eq!(answer.reply.status(), 500);
+    assert!(
+        answer
+            .unexpected
+            .is_some_and(|cause| cause.to_string().contains("'If-Match'"))
+    );
 }
 
 #[test]

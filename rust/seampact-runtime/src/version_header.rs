@@ -5,6 +5,7 @@ use serde_json::Map;
 use crate::failure::{Failure, RefusalRole};
 use crate::headers::Headers;
 use crate::operation::OperationContract;
+use crate::request::DecodedRequest;
 
 const IF_MATCH_HEADER: &str = "if-match";
 const ANY_ENTITY_TAG: &str = "*";
@@ -14,7 +15,9 @@ const QUOTE: char = '"';
 const FIELD_WHITESPACE: [char; 2] = [' ', '\t'];
 
 impl OperationContract {
-    /// The version an `If-Match` tag carries, unquoted, to hand over in place of the header's own text.
+    /// The version an `If-Match` tag carries, unquoted, for [`hand_over_version`](Self::hand_over_version).
+    ///
+    /// Read it before the input is validated: a write without its version is a 428 even when its input is wrong too.
     ///
     /// A weak tag counts as well: a server or a proxy that compresses a reply weakens its tag. None when the version
     /// is elsewhere: another header reaches the handler as it is.
@@ -45,6 +48,31 @@ impl OperationContract {
             Some(version) => Ok(Some(version.to_owned())),
             None => Err(refused(RefusalRole::PreconditionFailed)),
         }
+    }
+
+    /// Writes the version over the header's own text, once the input is validated and before the idempotency claim.
+    ///
+    /// The fingerprint of the request is then the same for `"7"` and `W/"7"`, as on every seampact server.
+    ///
+    /// # Errors
+    ///
+    /// The unexpected failure of a request contract that does not declare the version header as a text.
+    pub fn hand_over_version(
+        &self,
+        request: &mut DecodedRequest,
+        version: &str,
+    ) -> Result<(), Failure> {
+        let name = self.version_header.unwrap_or_default();
+
+        if request.replace_text_header(name, version) {
+            return Ok(());
+        }
+
+        Err(Failure::unexpected(format!(
+            "the request contract of the operation '{}' does not declare its version header '{name}' as a text. Run \
+             `seampact generate` again.",
+            self.id
+        )))
     }
 }
 

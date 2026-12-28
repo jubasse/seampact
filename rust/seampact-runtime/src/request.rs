@@ -192,6 +192,21 @@ impl DecodedRequest {
         })
     }
 
+    /// Replaces the value of a declared header, and says whether the contract declares it as one text.
+    pub(crate) fn replace_text_header(&mut self, name: &str, text: &str) -> bool {
+        if !self.declares_text_header(name) {
+            return false;
+        }
+
+        for (sent_name, value) in &mut self.headers {
+            if sent_name.eq_ignore_ascii_case(name) {
+                *value = Value::from(text);
+            }
+        }
+
+        true
+    }
+
     /// The body; none when none was sent, which differs from a `null` one.
     #[must_use]
     pub fn body(&self) -> Option<&Value> {

@@ -310,6 +310,7 @@ sym	rust/seampact-runtime/src/request.rs	DecodedRequest.headers	method	pub	17	Th
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest.path	method	pub	15	The path parameters by name.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest.query	method	pub	13	The query parameters by name, undeclared ones included.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest.raw_body	method	pub		The bytes a signature covers, when the contract keeps them and a body was sent.
+sym	rust/seampact-runtime/src/request.rs	DecodedRequest.replace_text_header	method	pub(crate)		Replaces the value of a declared header, and says whether the contract declares it as one text.
 sym	rust/seampact-runtime/src/request.rs	RequestContract	struct	pub		What the contract says of an operation's request.
 sym	rust/seampact-runtime/src/request.rs	RequestContract.new	method	pub		A request with that path and nothing else: a body sent all the same is never read.
 sym	rust/seampact-runtime/src/request.rs	RequestContract.open	method	pub		Decodes all that comes before the body.
@@ -448,7 +449,8 @@ file	rust/seampact-runtime/src/version_header.rs	The version a write sends in a 
 sym	rust/seampact-runtime/src/version_header.rs	ANY_ENTITY_TAG	constant	private		
 sym	rust/seampact-runtime/src/version_header.rs	FIELD_WHITESPACE	constant	private		Around the value of a header field (RFC 9110 section 5.5).
 sym	rust/seampact-runtime/src/version_header.rs	IF_MATCH_HEADER	constant	private		
-sym	rust/seampact-runtime/src/version_header.rs	OperationContract.sent_version	method	pub		The version an `If-Match` tag carries, unquoted, to hand over in place of the header's own text.
+sym	rust/seampact-runtime/src/version_header.rs	OperationContract.hand_over_version	method	pub	2	Writes the version over the header's own text, once the input is validated and before the idempotency claim.
+sym	rust/seampact-runtime/src/version_header.rs	OperationContract.sent_version	method	pub		The version an `If-Match` tag carries, unquoted, for [`hand_over_version`](Self::hand_over_version).
 sym	rust/seampact-runtime/src/version_header.rs	QUOTE	constant	private		
 sym	rust/seampact-runtime/src/version_header.rs	WEAK_PREFIX	constant	private		
 sym	rust/seampact-runtime/src/version_header.rs	entity_tag_value	function	private	2	What one entity tag holds between its quotes; none for a list or a text that is no tag.
