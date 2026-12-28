@@ -358,6 +358,7 @@ sym	crates/family-python/src/route_helpers_module.rs	STATIC_DECORATOR	constant	p
 sym	crates/family-python/src/route_helpers_module.rs	WIRE_VALUES_ALIAS	constant	private		
 sym	crates/family-python/src/route_helpers_module.rs	WIRE_VALUES_MODULE	constant	private		
 sym	crates/family-python/src/route_helpers_module.rs	annotation_of	function	private	2	The annotation of a path parameter; a kind the helpers do not write is refused and read `str`.
+sym	crates/family-python/src/route_helpers_module.rs	import_once	function	private	2	Imports `module` as `alias`, unless the helpers already do.
 sym	crates/family-python/src/route_helpers_module.rs	operation_at	function	private	2	
 sym	crates/family-python/src/route_helpers_module.rs	operation_index	function	private	2	
 sym	crates/family-python/src/route_helpers_module.rs	route_helpers_module	function	pub		The route helpers module of `ir`; `names_registered` is the docstring of the route names class, so a target that registers the names unde...

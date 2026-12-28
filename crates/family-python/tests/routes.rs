@@ -1,9 +1,10 @@
 //! The route table over the reference contracts, compared with the `routes=(...)` the 1.x
 //! `FastAPI` placement wrote for them.
 
+use std::error::Error;
 use std::fs;
 
-use seampact_family_python::route_table;
+use seampact_family_python::{route_helpers_module, route_table};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::TargetId;
 use seampact_target_testing::{TestResult, reference_ir};
@@ -63,6 +64,27 @@ fn assert_routes_match(api: &str, oracle_case: &str) -> TestResult {
         written,
         literals_of_each_route(&placement)?,
         "routes of {api}"
+    );
+
+    Ok(())
+}
+
+fn imports_wire_values(api: &str) -> Result<bool, Box<dyn Error>> {
+    let ir = reference_ir(api)?;
+    let mut refusals = Refusals::new(TargetId::new("fastapi"));
+    let table = route_table(&ir, "", &mut refusals)?;
+    let module = route_helpers_module(&ir, &table, "The route names.", &mut refusals)?;
+
+    Ok(format!("{:?}", module.import_groups).contains("wire_values"))
+}
+
+#[test]
+fn only_an_api_with_a_path_parameter_imports_the_wire_values_module() -> Result<(), Box<dyn Error>>
+{
+    assert!(imports_wire_values("tasks")?, "tasks has path parameters");
+    assert!(
+        !imports_wire_values("tasksDevices")?,
+        "tasksDevices has no path parameter"
     );
 
     Ok(())

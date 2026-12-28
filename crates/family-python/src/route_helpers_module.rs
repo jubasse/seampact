@@ -52,10 +52,7 @@ pub fn route_helpers_module(
     refusals: &mut Refusals,
 ) -> Result<SourceFile, TargetFailure> {
     let api_class = identifier_of(&PYTHON, &ir.api.name.segments, Role::Schema, None)?;
-    let mut imports = vec![
-        module_import("typing", TYPING_ALIAS),
-        module_import(WIRE_VALUES_MODULE, WIRE_VALUES_ALIAS),
-    ];
+    let mut imports = vec![module_import("typing", TYPING_ALIAS)];
     let mut constants: Vec<Member> = Vec::new();
     let mut url_methods: Vec<Member> = Vec::new();
     let mut ordered: Vec<(usize, &RouteEntry)> = routes
@@ -174,6 +171,8 @@ fn url_method(
     let returned = if parameters.is_empty() {
         path
     } else {
+        import_once(imports, WIRE_VALUES_MODULE, WIRE_VALUES_ALIAS);
+
         Expression::SplitCall {
             callee: Box::new(Expression::Name(format!(
                 "{WIRE_VALUES_ALIAS}.{CONTRACT_PATH_FUNCTION}"
@@ -229,6 +228,15 @@ fn annotation_of(
     }
 }
 
+// Imports `module` as `alias`, unless the helpers already do.
+fn import_once(imports: &mut Vec<Import>, module: &str, alias: &str) {
+    let import = module_import(module, alias);
+
+    if !imports.contains(&import) {
+        imports.push(import);
+    }
+}
+
 fn scalar_annotation(
     imports: &mut Vec<Import>,
     format: Option<&str>,
@@ -239,11 +247,7 @@ fn scalar_annotation(
         .find(|(written, ..)| Some(*written) == format);
 
     if let Some((_, module, alias, annotation)) = formatted {
-        let import = module_import(module, alias);
-
-        if !imports.contains(&import) {
-            imports.push(import);
-        }
+        import_once(imports, module, alias);
 
         return (*annotation).to_owned();
     }
