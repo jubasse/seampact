@@ -1,28 +1,7 @@
 import { expect, test } from "vitest";
-import { ruleCoverage } from "./commands.ts";
 import { expectedFilesOf, loadOracleContext } from "./expected.ts";
 import { discoverFixtures, readExcluded } from "./fixtures.ts";
-import { declaredRuleIds } from "./rule-ids.ts";
 import { discoverTargets } from "./targets.ts";
-
-test("the rule ids built from a template or a map are declared", () => {
-  expect(declaredRuleIds()).toEqual(
-    expect.arrayContaining([
-      "seampact/load/path-empty",
-      "seampact/load/path-escape",
-      "seampact/tree/default-value",
-      "seampact/tree/extension-value",
-    ]),
-  );
-});
-
-test("every rule id the expected diagnostics hold is declared, and coverage names one that is not", () => {
-  expect(ruleCoverage().undeclared).toEqual([]);
-
-  const withoutPathEscape = declaredRuleIds().filter((id) => id !== "seampact/load/path-escape");
-
-  expect(ruleCoverage(withoutPathEscape).undeclared).toEqual(["seampact/load/path-escape"]);
-});
 
 test("a half that reports gets a diagnostics file and an api with schema calls gets a call log", async () => {
   const context = await loadOracleContext();

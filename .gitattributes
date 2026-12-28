@@ -14,7 +14,7 @@ scripts/ir-models/mapping.generated.json text eol=lf
 fixtures/golden/** text eol=lf
 fixtures/scale/** text eol=lf
 
-# Written by scripts/oracle and compared byte for byte by its check; LF on every platform.
+# Written by `cargo xtask oracle --bless` and compared byte for byte by the oracle; LF on every platform.
 fixtures/expected/** text eol=lf
 
 # The code map, written by `codebase-map`; review the sources instead.

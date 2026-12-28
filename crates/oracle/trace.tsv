@@ -1,21 +1,3 @@
--	scripts/oracle/compare.ts#escapePointerSegment	skip: seampact_json::escape_pointer
--	scripts/oracle/compare.ts#isObject	skip: serde_json::Value variants
-src/compare.rs#collect_mismatches	scripts/oracle/compare.ts#firstDifferingPointer
-src/compare.rs#collect_object_mismatches	scripts/oracle/compare.ts#firstDifferingObjectPointer
-src/compare.rs#context_around	scripts/oracle/compare.ts#contextAround
-src/compare.rs#text_mismatches	scripts/oracle/compare.ts#textMismatch
-src/run.rs#compare_file	scripts/oracle/compare.ts#firstMismatch
-src/verdict.rs#fmt	scripts/oracle/compare.ts#printMismatch
--	scripts/oracle/differences.ts#isObject	skip: serde_json::Value variants
-src/yaml_value.rs#core_integer_digits	scripts/oracle/differences.ts#narrowedIntegers
--	scripts/oracle/differences.ts#validationCopy	skip: jsonschema validates exact number tokens
--	scripts/oracle/differences.ts#isDifferences	skip: the comparison is exact, no difference is accepted
--	scripts/oracle/differences.ts#schemaProblems	skip: the comparison is exact, no difference is accepted
--	scripts/oracle/differences.ts#headingAnchor	skip: the comparison is exact, no difference is accepted
--	scripts/oracle/differences.ts#hasAnchor	skip: the comparison is exact, no difference is accepted
--	scripts/oracle/differences.ts#anchorProblem	skip: the comparison is exact, no difference is accepted
--	scripts/oracle/differences.ts#differencesProblems	skip: the comparison is exact, no difference is accepted
--	scripts/oracle/differences.ts#readDifferences	skip: the comparison is exact, no difference is accepted
 -	scripts/oracle/expected-text.ts#jsonText	skip: seampact_json::indented_json
 -	scripts/oracle/expected.ts#diagnosticsText	skip: the subject gives the diagnostics value
 src/run.rs#compare_halves	scripts/oracle/expected.ts#halveFiles
@@ -36,17 +18,6 @@ src/fixtures.rs#refuse_colliding_names	scripts/oracle/fixtures.ts#refuseCollidin
 src/fixtures.rs#discover_fixtures	scripts/oracle/fixtures.ts#discoverFixtures
 -	scripts/oracle/fixtures.ts#escapeRegExp	skip: the glob is matched without a regular expression
 src/glob.rs#matches	scripts/oracle/fixtures.ts#fixtureMatcher
-src/run.rs#selected_fixtures	scripts/oracle/commands.ts#selectedTargets
--	scripts/oracle/commands.ts#discoveredTargets	skip: the tool cases are run by the tool subjects
--	scripts/oracle/commands.ts#selectsDiffTable	skip: the diff-table case is a tool case
--	scripts/oracle/commands.ts#selectsAnything	skip: the Rust harness reports a glob that selects nothing itself
--	scripts/oracle/commands.ts#diffTableMismatch	skip: the diff-table case is a tool case
--	scripts/oracle/commands.ts#writeCommand	skip: the TS oracle writes the expected files
-src/run.rs#tree_problems	scripts/oracle/commands.ts#treeProblems
-src/run.rs#run_oracle	scripts/oracle/commands.ts#checkFixtures
--	scripts/oracle/commands.ts#checkReport	merged: src/verdict.rs#fmt
--	scripts/oracle/commands.ts#ruleCoverage	skip: the TS oracle writes rule-coverage.json, which the rule-id check reads
--	scripts/oracle/commands.ts#coverageCommand	skip: the TS oracle writes rule-coverage.json, which the rule-id check reads
 src/run_root.rs#git	scripts/oracle/git-source.ts#git
 src/run_root.rs#empty_work_tree	scripts/oracle/git-source.ts#emptyWorkTree
 src/run_root.rs#build_git_source	scripts/oracle/git-source.ts#buildGitSource

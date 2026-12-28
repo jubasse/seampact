@@ -127,13 +127,9 @@ export const expectedDirectoryOf = (target: OracleTarget): string =>
 
 const OWN_ENTRIES = OWN_EXPECTED_NAMES;
 
-const GLOBAL_EXPECTED_FILES: readonly string[] = [
-  "differences.yaml",
-  "rule-coverage.json",
-  "diff-table.json",
-];
+const GLOBAL_EXPECTED_FILES: readonly string[] = ["rule-coverage.json", "diff-table.json"];
 
-// The trees the 1.x native runtimes wrote (`native-record.ts`), the TypeScript side of the native cases: no target owns them.
+// The expected trees of the native cases: no target owns them.
 const NATIVE_TREES_PREFIX = "native/";
 
 function expectedFilePaths(directory: string, prefix: string, found: string[]): void {

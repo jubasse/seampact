@@ -14,8 +14,8 @@ const INSTALLED_PACKAGES_DIRECTORY: &str = "node_modules";
 
 /// Rewrites every exact 1.x first-party string of the config files below `root` to its short id.
 ///
-/// The rewrite moves the columns after the value on a `use` line, so a diagnostic past it needs an
-/// entry of `differences.yaml`.
+/// The rewrite moves the columns after the value on a `use` line, so a diagnostic past it no longer
+/// matches its expected file.
 ///
 /// # Errors
 ///
