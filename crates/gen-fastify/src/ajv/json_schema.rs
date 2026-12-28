@@ -21,7 +21,7 @@ use super::support::{INTEGER_MULTIPLE_KEYWORD, MESSAGES_KEYWORD};
 /// [`TargetFailure::Internal`] for a refused plan or a schema the plan has no validator for.
 pub fn type_schema(plan: &TypePlan, schemas: &SchemasById<'_>) -> Result<JsonValue, TargetFailure> {
     match plan {
-        TypePlan::Refused => Err(InternalError::new(
+        TypePlan::Refused | TypePlan::Nullable(_) => Err(InternalError::new(
             "codegen-fastify: a refused plan reached the Ajv renderer; generate returns the plan's refusals instead.",
         )
         .into()),

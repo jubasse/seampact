@@ -167,6 +167,7 @@ mod tests {
             schema_modules: SchemaModules {
                 input: Vec::new(),
                 output: Vec::new(),
+                unions: Vec::new(),
             },
             operation_inputs: vec![
                 operation_with("getTask", "p[0]", "q[0]"),

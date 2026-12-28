@@ -51,6 +51,9 @@ pub enum TypePlan {
     },
     /// A scalar with its checks.
     Scalar(ScalarPlan),
+    /// A value that may be `null`, planned only for a target that writes
+    /// [`NotGeneratedForm::TypeNullable`]. An opaque value tells it itself.
+    Nullable(Box<TypePlan>),
 }
 
 /// The JSON type a scalar validator starts from.
@@ -239,6 +242,35 @@ pub(super) struct PlanContext<'run> {
     pub(super) layout: &'run ValidatorsLayout,
     pub(super) refusals: &'run mut Vec<Refusal>,
     pub(super) direction: SchemaDirection,
+    /// The forms the target writes although the slice of the shared plan does not use them.
+    pub(super) written_forms: WrittenForms,
+}
+
+/// The forms a target writes although most validators targets refuse them.
+pub(super) type WrittenForms = &'static [NotGeneratedForm];
+
+impl PlanContext<'_> {
+    /// Refuses `form`, unless the target writes it.
+    pub(super) fn refuse_unless_written(
+        &mut self,
+        form: NotGeneratedForm,
+        description: &str,
+        location: &IrLocation,
+    ) {
+        if !self.written_forms.contains(&form) {
+            self.refusals
+                .push(refuse_not_generated_yet(form, description, location));
+        }
+    }
+
+    /// The plan of a value that may be `null`: `plan` itself where the target does not write it.
+    pub(super) fn nullable_plan(&self, plan: TypePlan) -> TypePlan {
+        if self.written_forms.contains(&NotGeneratedForm::TypeNullable) {
+            return TypePlan::Nullable(Box::new(plan));
+        }
+
+        plan
+    }
 }
 
 /// The plan of a property, item, body or parameter. No value is coerced: query and header
@@ -257,17 +289,46 @@ pub(super) fn plan_type_use(
         return Ok(TypePlan::Refused);
     };
 
-    match known {
-        KnownTypeUseRef::Ref(ref_type) => {
-            refuse_nullable_type(ref_type.nullable, location, context);
+    if !holds_null_beside_its_type(&known) {
+        return plain_type_plan(&known, location, context);
+    }
 
-            ref_plan(ref_type, location, context)
-        }
+    context.refuse_unless_written(
+        NotGeneratedForm::TypeNullable,
+        "A nullable type",
+        &location.below(&["nullable"]),
+    );
+
+    let plain = plain_type_plan(&known, location, context)?;
+
+    Ok(context.nullable_plan(plain))
+}
+
+/// Whether the type use is `nullable: true`. An opaque value holds `null` already.
+pub(super) fn holds_null_beside_its_type(type_use: &KnownTypeUseRef<'_>) -> bool {
+    let nullable = match type_use {
+        KnownTypeUseRef::Ref(ref_type) => ref_type.nullable,
+        KnownTypeUseRef::File(file_type) => file_type.nullable,
+        KnownTypeUseRef::Enum(enum_type) => enum_type.nullable,
+        KnownTypeUseRef::Scalar(scalar_type) => scalar_type.nullable,
+        KnownTypeUseRef::Array(array_type) => array_type.nullable,
+        KnownTypeUseRef::Opaque(_) => None,
+    };
+
+    nullable == Some(true)
+}
+
+fn plain_type_plan(
+    type_use: &KnownTypeUseRef<'_>,
+    location: &IrLocation,
+    context: &mut PlanContext<'_>,
+) -> Result<TypePlan, TargetFailure> {
+    match type_use {
+        KnownTypeUseRef::Ref(ref_type) => ref_plan(ref_type, location, context),
         KnownTypeUseRef::Opaque(opaque_type) => Ok(TypePlan::Unknown {
             nullable: opaque_type.nullable == Some(true),
         }),
-        KnownTypeUseRef::File(file_type) => {
-            refuse_nullable_type(file_type.nullable, location, context);
+        KnownTypeUseRef::File(_) => {
             context.refusals.push(refuse_not_generated_yet(
                 NotGeneratedForm::TypeFile,
                 "A file type",
@@ -276,19 +337,9 @@ pub(super) fn plan_type_use(
 
             Ok(TypePlan::Refused)
         }
-        KnownTypeUseRef::Enum(enum_type) => {
-            refuse_nullable_type(enum_type.nullable, location, context);
-
-            Ok(enum_plan(enum_type, location, context))
-        }
-        KnownTypeUseRef::Scalar(scalar_type) => {
-            refuse_nullable_type(scalar_type.nullable, location, context);
-
-            scalar_plan(scalar_type, location, context)
-        }
+        KnownTypeUseRef::Enum(enum_type) => Ok(enum_plan(enum_type, location, context)),
+        KnownTypeUseRef::Scalar(scalar_type) => scalar_plan(scalar_type, location, context),
         KnownTypeUseRef::Array(array_type) => {
-            refuse_nullable_type(array_type.nullable, location, context);
-
             let items = plan_type_use(&array_type.items, &location.below(&["items"]), context)?;
 
             Ok(TypePlan::Array {
@@ -300,28 +351,12 @@ pub(super) fn plan_type_use(
     }
 }
 
-/// An opaque value holds `null` already, so only the other kinds refuse `nullable: true`.
-fn refuse_nullable_type(
-    nullable: Option<bool>,
-    location: &IrLocation,
-    context: &mut PlanContext<'_>,
-) {
-    if nullable != Some(true) {
-        return;
-    }
-
-    context.refusals.push(refuse_not_generated_yet(
-        NotGeneratedForm::TypeNullable,
-        "A nullable type",
-        &location.below(&["nullable"]),
-    ));
-}
-
 /// The schemas a plan refers to, in the order it meets them.
 pub(super) fn referenced_schemas(plan: &TypePlan) -> Vec<&SchemaId> {
     match plan {
         TypePlan::Schema { schema_id, .. } => vec![schema_id],
         TypePlan::Array { items, .. } => referenced_schemas(items),
+        TypePlan::Nullable(plan) => referenced_schemas(plan),
         _ => Vec::new(),
     }
 }

@@ -4,15 +4,16 @@ use std::collections::HashSet;
 
 use indexmap::{IndexMap, IndexSet};
 use seampact_ir::{
-    ContractIr, KnownSchemaRef, ObjectSchema, OpaqueTypeUse, Property, SchemaId, TypeUse,
+    ContractIr, KnownSchemaRef, KnownTypeUseRef, ObjectSchema, OpaqueTypeUse, Property, SchemaId,
+    TypeUse,
 };
-use seampact_target::{
-    IrLocation, NotGeneratedForm, Refusal, TargetFailure, refuse_not_generated_yet, require_name,
-};
+use seampact_target::{IrLocation, NotGeneratedForm, Refusal, TargetFailure, require_name};
 
 use crate::SchemaDirection;
 use crate::validators::prototype_wire_name::refuse_prototype_wire_name;
-use crate::validators::type_plan::{PlanContext, plan_type_use, referenced_schemas};
+use crate::validators::type_plan::{
+    PlanContext, WrittenForms, holds_null_beside_its_type, plan_type_use, referenced_schemas,
+};
 use crate::validators::{FieldPlan, ObjectPlan, UnknownKeys, ValidatorsLayout};
 
 /// The validator of one object schema in one direction. An input refuses unknown keys and
@@ -41,9 +42,17 @@ pub(super) fn plan_schema_module(
     direction: SchemaDirection,
     ir: &ContractIr,
     layout: &ValidatorsLayout,
+    written_forms: WrittenForms,
     refusals: &mut Vec<Refusal>,
 ) -> Result<Vec<SchemaPlan>, TargetFailure> {
     let mut planned: Vec<PlannedSchema> = Vec::new();
+    let mut context = PlanContext {
+        ir,
+        layout,
+        refusals,
+        direction,
+        written_forms,
+    };
 
     for (schema_id, schema) in &ir.schemas {
         if !require_name(&layout.schema_directions, schema_id)?.contains(&direction) {
@@ -57,29 +66,22 @@ pub(super) fn plan_schema_module(
 
         match known {
             KnownSchemaRef::Object(object) => {
-                let mut context = PlanContext {
-                    ir,
-                    layout,
-                    refusals: &mut *refusals,
-                    direction,
-                };
-
                 planned.push(object_schema_plan(schema_id, object, &mut context)?);
             }
-            KnownSchemaRef::Map(_) => refusals.push(refuse_not_generated_yet(
+            KnownSchemaRef::Map(_) => context.refuse_unless_written(
                 NotGeneratedForm::SchemaMap,
                 &format!("The map schema '{schema_id}'"),
                 &IrLocation::schema_location(schema_id.as_str()),
-            )),
-            KnownSchemaRef::Union(_) => refusals.push(refuse_not_generated_yet(
+            ),
+            KnownSchemaRef::Union(_) => context.refuse_unless_written(
                 NotGeneratedForm::SchemaUnion,
                 &format!("The union schema '{schema_id}'"),
                 &IrLocation::schema_location(schema_id.as_str()),
-            )),
+            ),
         }
     }
 
-    Ok(dependency_order(&planned, refusals))
+    Ok(dependency_order(&planned, &mut context))
 }
 
 fn object_schema_plan(
@@ -131,7 +133,7 @@ fn property_field(
     location: &IrLocation,
     context: &mut PlanContext<'_>,
 ) -> Result<FieldPlan, TargetFailure> {
-    refuse_property_forms(property, location, context.refusals);
+    refuse_property_forms(property, location, context);
     refuse_prototype_wire_name(&property.name, location, context.refusals);
 
     // A nullable opaque property moves its `nullable` back onto the type use it holds for
@@ -149,57 +151,74 @@ fn property_field(
         written => written,
     };
 
+    let mut plan = plan_type_use(type_use, &location.below(&["type"]), context)?;
+
+    if property.nullable && !holds_null(type_use) {
+        plan = context.nullable_plan(plan);
+    }
+
     Ok(FieldPlan {
         key: property.name.clone(),
-        r#type: plan_type_use(type_use, &location.below(&["type"]), context)?,
+        r#type: plan,
         optional: property.optional,
     })
 }
 
-fn refuse_property_forms(property: &Property, location: &IrLocation, refusals: &mut Vec<Refusal>) {
+/// Whether the plan of `type_use` says by itself that its value may be `null`.
+fn holds_null(type_use: &TypeUse) -> bool {
+    KnownTypeUseRef::try_from(type_use).is_ok_and(|known| {
+        matches!(known, KnownTypeUseRef::Opaque(_)) || holds_null_beside_its_type(&known)
+    })
+}
+
+fn refuse_property_forms(
+    property: &Property,
+    location: &IrLocation,
+    context: &mut PlanContext<'_>,
+) {
     if property.nullable && !matches!(property.r#type, TypeUse::Opaque(_)) {
-        refusals.push(refuse_not_generated_yet(
+        context.refuse_unless_written(
             NotGeneratedForm::TypeNullable,
             "A nullable property",
             &location.below(&["nullable"]),
-        ));
+        );
     }
 
     if property.default.is_some() {
-        refusals.push(refuse_not_generated_yet(
+        context.refuse_unless_written(
             NotGeneratedForm::PropertyDefault,
             "A property default",
             &location.below(&["default"]),
-        ));
+        );
     }
 
     if property.code_name.is_some() {
-        refusals.push(refuse_not_generated_yet(
+        context.refuse_unless_written(
             NotGeneratedForm::PropertyCodeName,
             "A property's code name",
             &location.below(&["codeName"]),
-        ));
+        );
     }
 
     if property.restricted_to.is_some() && !property.optional {
-        refusals.push(refuse_not_generated_yet(
+        context.refuse_unless_written(
             NotGeneratedForm::PropertyRestrictedToRequired,
             "A restricted property that is not optional",
             &location.below(&["restrictedTo"]),
-        ));
+        );
     }
 }
 
 /// The depth-first walk of `dependency_order`: what is placed, and what is being visited.
-struct DependencyWalk<'planned, 'refusals> {
+struct DependencyWalk<'planned, 'context, 'run> {
     by_id: IndexMap<&'planned SchemaId, &'planned PlannedSchema>,
     ordered: Vec<SchemaPlan>,
     done: HashSet<&'planned SchemaId>,
     in_progress: HashSet<&'planned SchemaId>,
-    refusals: &'refusals mut Vec<Refusal>,
+    context: &'context mut PlanContext<'run>,
 }
 
-impl<'planned> DependencyWalk<'planned, '_> {
+impl<'planned> DependencyWalk<'planned, '_, '_> {
     fn visit(&mut self, schema: &'planned PlannedSchema) {
         let schema_id = &schema.plan.schema_id;
 
@@ -208,13 +227,13 @@ impl<'planned> DependencyWalk<'planned, '_> {
         }
 
         if self.in_progress.contains(schema_id) {
-            self.refusals.push(refuse_not_generated_yet(
+            self.context.refuse_unless_written(
                 NotGeneratedForm::SchemaRecursive,
                 &format!(
                     "The schema '{schema_id}', which references itself through its properties,"
                 ),
                 &IrLocation::schema_location(schema_id.as_str()),
-            ));
+            );
 
             return;
         }
@@ -233,7 +252,7 @@ impl<'planned> DependencyWalk<'planned, '_> {
     }
 }
 
-fn dependency_order(planned: &[PlannedSchema], refusals: &mut Vec<Refusal>) -> Vec<SchemaPlan> {
+fn dependency_order(planned: &[PlannedSchema], context: &mut PlanContext<'_>) -> Vec<SchemaPlan> {
     let mut walk = DependencyWalk {
         by_id: planned
             .iter()
@@ -242,7 +261,7 @@ fn dependency_order(planned: &[PlannedSchema], refusals: &mut Vec<Refusal>) -> V
         ordered: Vec::new(),
         done: HashSet::new(),
         in_progress: HashSet::new(),
-        refusals,
+        context,
     };
 
     for schema in planned {
@@ -254,7 +273,30 @@ fn dependency_order(planned: &[PlannedSchema], refusals: &mut Vec<Refusal>) -> V
 
 #[cfg(test)]
 mod tests {
+    use seampact_target_testing::reference_ir;
+
     use super::*;
+    use crate::validators::validators_plan::tests::empty_layout;
+    use crate::validators::{ScalarBase, ScalarPlan, TypePlan};
+
+    /// Runs `plan` in the input direction, for a target that writes `written_forms`, and gives the refusals too.
+    fn in_context<Plan>(
+        written_forms: WrittenForms,
+        plan: impl FnOnce(&mut PlanContext<'_>) -> Plan,
+    ) -> (Plan, Vec<Refusal>) {
+        let ir = reference_ir("tasks").unwrap();
+        let layout = empty_layout();
+        let mut refusals = Vec::new();
+        let planned = plan(&mut PlanContext {
+            ir: &ir,
+            layout: &layout,
+            refusals: &mut refusals,
+            direction: SchemaDirection::Input,
+            written_forms,
+        });
+
+        (planned, refusals)
+    }
 
     fn planned(schema_id: &str, dependencies: &[&str]) -> PlannedSchema {
         PlannedSchema {
@@ -295,13 +337,10 @@ mod tests {
             "origin": { "layer": "api", "pointer": "/schemas/Task" },
         }))
         .unwrap();
-        let mut refusals = Vec::new();
-
-        refuse_property_forms(
-            &property,
-            &IrLocation::schema_location("Task"),
-            &mut refusals,
-        );
+        let location = IrLocation::schema_location("Task");
+        let ((), refusals) = in_context(&[], |context| {
+            refuse_property_forms(&property, &location, context);
+        });
 
         assert_eq!(refusals.len(), 1, "{refusals:?}");
         assert_eq!(refusals[0].code, "property.codeName.unsupported");
@@ -312,15 +351,66 @@ mod tests {
     }
 
     #[test]
+    fn a_nullable_property_is_planned_for_a_target_that_writes_it() {
+        let property: Property = serde_json::from_value(serde_json::json!({
+            "name": "tags",
+            "type": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                    "kind": "scalar", "type": "boolean", "nullable": true, "refinements": {}
+                },
+            },
+            "optional": false,
+            "nullable": true,
+            "sensitive": false,
+            "deprecated": false,
+            "docs": {},
+            "extensions": {},
+            "origin": { "layer": "api", "pointer": "/schemas/Task" },
+        }))
+        .unwrap();
+        let location = IrLocation::schema_location("Task");
+        let (field, refusals) = in_context(&[NotGeneratedForm::TypeNullable], |context| {
+            property_field(&property, &location, context)
+        });
+        let nullable = |plan| TypePlan::Nullable(Box::new(plan));
+        let item = TypePlan::Scalar(ScalarPlan {
+            base: ScalarBase::Boolean,
+            checks: Vec::new(),
+        });
+
+        assert_eq!(refusals, []);
+        assert_eq!(
+            field.unwrap().r#type,
+            nullable(TypePlan::Array {
+                items: Box::new(nullable(item)),
+                min_items: None,
+                max_items: None,
+            })
+        );
+    }
+
+    #[test]
+    fn a_recursive_schema_is_planned_for_a_target_that_writes_it() {
+        let schemas = [planned("A", &["B"]), planned("B", &["A"])];
+        let (ordered, refusals) = in_context(&[NotGeneratedForm::SchemaRecursive], |context| {
+            dependency_order(&schemas, context)
+        });
+
+        assert_eq!(ordered_ids(&ordered), ["B", "A"]);
+        assert_eq!(refusals, []);
+    }
+
+    #[test]
     fn places_each_schema_after_the_schemas_it_references() {
         let schemas = [
             planned("Page", &["Task", "Label"]),
             planned("Task", &["Label"]),
             planned("Label", &[]),
         ];
-        let mut refusals = Vec::new();
 
-        let ordered = dependency_order(&schemas, &mut refusals);
+        let (ordered, refusals) = in_context(&[], |context| dependency_order(&schemas, context));
 
         assert_eq!(ordered_ids(&ordered), ["Label", "Task", "Page"]);
         assert_eq!(refusals, []);
@@ -333,9 +423,8 @@ mod tests {
             planned("A", &[]),
             planned("C", &["Missing"]),
         ];
-        let mut refusals = Vec::new();
 
-        let ordered = dependency_order(&schemas, &mut refusals);
+        let (ordered, _) = in_context(&[], |context| dependency_order(&schemas, context));
 
         assert_eq!(ordered_ids(&ordered), ["B", "A", "C"]);
     }
@@ -343,9 +432,8 @@ mod tests {
     #[test]
     fn a_schema_that_references_itself_is_refused_once_and_still_placed() {
         let schemas = [planned("A", &["B"]), planned("B", &["A"])];
-        let mut refusals = Vec::new();
 
-        let ordered = dependency_order(&schemas, &mut refusals);
+        let (ordered, refusals) = in_context(&[], |context| dependency_order(&schemas, context));
 
         assert_eq!(ordered_ids(&ordered), ["B", "A"]);
         assert_eq!(refusals.len(), 1);

@@ -9,7 +9,7 @@ use seampact_target::{
 };
 
 use crate::validators::prototype_wire_name::refuse_prototype_wire_name;
-use crate::validators::type_plan::{PlanContext, plan_type_use};
+use crate::validators::type_plan::{PlanContext, WrittenForms, plan_type_use};
 use crate::validators::{FieldPlan, ObjectPlan, TypePlan, UnknownKeys, ValidatorsLayout};
 use crate::{SchemaDirection, refuse_duplicate_headers};
 
@@ -67,6 +67,7 @@ impl ParamKey {
 pub(super) fn plan_operation_inputs(
     ir: &ContractIr,
     layout: &ValidatorsLayout,
+    written_forms: WrittenForms,
     refusals: &mut Vec<Refusal>,
 ) -> Result<Vec<OperationInputPlan>, TargetFailure> {
     let mut context = PlanContext {
@@ -74,6 +75,7 @@ pub(super) fn plan_operation_inputs(
         layout,
         refusals,
         direction: SchemaDirection::Input,
+        written_forms,
     };
 
     ir.operations

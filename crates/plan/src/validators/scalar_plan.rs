@@ -386,6 +386,7 @@ mod tests {
             layout: &layout,
             refusals: &mut refusals,
             direction: SchemaDirection::Input,
+            written_forms: &[],
         };
         let plan = scalar_plan(
             &type_use,

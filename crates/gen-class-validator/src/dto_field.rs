@@ -162,7 +162,7 @@ fn type_decorators(
     context: &mut DtoRenderContext,
 ) -> Result<Vec<String>, TargetFailure> {
     match plan {
-        TypePlan::Refused => Err(refused_plan_reached()),
+        TypePlan::Refused | TypePlan::Nullable(_) => Err(refused_plan_reached()),
         TypePlan::Unknown { nullable } => {
             let mut decorators = vec![format!("@{}()", context.validator("Allow"))];
 
@@ -227,7 +227,7 @@ fn item_decorators(
     context: &mut DtoRenderContext,
 ) -> Result<Vec<String>, TargetFailure> {
     match items {
-        TypePlan::Refused => Err(refused_plan_reached()),
+        TypePlan::Refused | TypePlan::Nullable(_) => Err(refused_plan_reached()),
         TypePlan::Unknown { nullable } => {
             if *nullable {
                 return Ok(Vec::new());
@@ -463,7 +463,7 @@ fn item_check(check: &ScalarCheck) -> String {
 
 fn type_text(plan: &TypePlan, context: &mut DtoRenderContext) -> Result<String, TargetFailure> {
     match plan {
-        TypePlan::Refused => Err(refused_plan_reached()),
+        TypePlan::Refused | TypePlan::Nullable(_) => Err(refused_plan_reached()),
         TypePlan::Unknown { .. } => Ok("unknown".to_owned()),
         TypePlan::Schema { export_name, .. } => context.refer_to_dto(export_name),
         TypePlan::Enum { values, .. } => Ok(literal_union(values)),

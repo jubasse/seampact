@@ -152,7 +152,7 @@ pub fn validator_expression(
     context: &mut ZodRenderContext,
 ) -> Result<String, TargetFailure> {
     match plan {
-        TypePlan::Refused => Err(InternalError::new(
+        TypePlan::Refused | TypePlan::Nullable(_) => Err(InternalError::new(
             "codegen-zod: a refused plan reached the renderer; generate returns the plan's refusals instead.",
         )
         .into()),

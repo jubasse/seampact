@@ -31,7 +31,7 @@ pub fn type_shape(
     rules: RulesMode,
 ) -> Result<JsonValue, TargetFailure> {
     match plan {
-        TypePlan::Refused => Err(InternalError::new(
+        TypePlan::Refused | TypePlan::Nullable(_) => Err(InternalError::new(
             "codegen-adonis: a refused plan reached the VineJS renderer; generate returns the plan's refusals instead.",
         )
         .into()),
