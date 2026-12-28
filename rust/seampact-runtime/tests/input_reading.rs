@@ -4,9 +4,9 @@
 use std::error::Error;
 
 use seampact_runtime::{
-    BodyContract, DecodedRequest, Field, Headers, InputObject, InputValue, Invalid, Issue, Issues,
-    ParameterRule, PathSegment, PathTemplate, Pattern, RawBody, RequestContract, RequestPart,
-    ScalarDecoding, WireDecoding, is_uuid,
+    BodyContract, BodyProofs, DecodedRequest, Field, Headers, InputObject, InputValue, Invalid,
+    Issue, Issues, ParameterRule, PathSegment, PathTemplate, Pattern, RawBody, RequestContract,
+    RequestPart, ScalarDecoding, WireDecoding, is_uuid,
 };
 use serde_json::{Value, json};
 
@@ -291,20 +291,37 @@ fn a_value_of_any_type_refuses_null_unless_it_may_be() -> Result<(), Box<dyn Err
     Ok(())
 }
 
+fn check_proof(object: &InputObject<'_>, issues: &mut Issues) {
+    let _ = object.required("proof", issues, title);
+}
+
 #[test]
-fn a_member_another_check_reads_is_known() -> Result<(), Box<dyn Error>> {
+fn a_proof_is_checked_after_the_members_of_the_schema_and_before_the_unknown_ones()
+-> Result<(), Box<dyn Error>> {
     let read = |value: &InputValue<'_>, issues: &mut Issues| {
-        task(&value.with_known_members(&["kind"]), issues)
+        let proofs = BodyProofs::new(&["proof"], check_proof);
+
+        value.with_proofs(&proofs).read(issues, task)
     };
 
-    let body = br#"{"kind": "task", "title": "Paint", "tags": ["ab"]}"#;
+    let body = br#"{"proof": "ab", "title": "Paint", "tags": ["ab"]}"#;
 
     assert!(read_body(body, read)?.is_ok());
     assert_issues(
-        &json!({"kind": "task", "title": "Paint", "tags": ["ab"], "other": 1}),
+        &json!({"other": 1, "proof": "a", "title": "P", "tags": ["ab"]}),
         read,
-        &[("/other", "unknownKeys")],
+        &[
+            ("/title", "minLength"),
+            ("/proof", "minLength"),
+            ("/other", "unknownKeys"),
+        ],
     );
+    assert_issues(
+        &json!({"title": "Paint", "tags": ["ab"]}),
+        read,
+        &[("/proof", "required")],
+    );
+    assert_issues(&json!([]), read, &[("", "type")]);
 
     Ok(())
 }
@@ -312,13 +329,14 @@ fn a_member_another_check_reads_is_known() -> Result<(), Box<dyn Error>> {
 #[test]
 fn a_union_reads_the_variant_its_tag_tells() -> Result<(), Box<dyn Error>> {
     let read = |value: &InputValue<'_>, issues: &mut Issues| match value.tag("kind", issues)? {
-        "task" => task(
-            &value.with_known_members(&["proof"]).tagged_by("kind"),
-            issues,
-        ),
+        "task" => {
+            let proofs = BodyProofs::new(&["proof"], check_proof);
+
+            task(&value.with_proofs(&proofs).tagged_by("kind"), issues)
+        }
         _ => Err(value.refuse_tag("kind", issues)),
     };
-    let body = br#"{"kind": "task", "proof": 1, "title": "Paint", "tags": ["ab"]}"#;
+    let body = br#"{"kind": "task", "proof": "ab", "title": "Paint", "tags": ["ab"]}"#;
 
     assert!(read_body(body, read)?.is_ok());
     assert_issues(&json!({"kind": "other"}), read, &[("/kind", "oneOf")]);
@@ -326,7 +344,7 @@ fn a_union_reads_the_variant_its_tag_tells() -> Result<(), Box<dyn Error>> {
     assert_issues(&json!({}), read, &[("/kind", "oneOf")]);
     assert_issues(&json!([]), read, &[("", "type")]);
     assert_issues(
-        &json!({"kind": "task", "title": "Paint", "tags": ["ab"], "other": 1}),
+        &json!({"kind": "task", "proof": "ab", "title": "Paint", "tags": ["ab"], "other": 1}),
         read,
         &[("/other", "unknownKeys")],
     );
@@ -379,6 +397,24 @@ fn an_issue_names_its_part_of_the_request() -> Result<(), Box<dyn Error>> {
     assert_eq!(task_id.as_deref(), Ok("1"));
     assert!(limit.is_err() && attempt.is_err());
     assert_eq!(issues.into_result(task_id), Err(expected));
+
+    Ok(())
+}
+
+#[test]
+fn two_cursors_sent_together_are_refused_at_the_second() -> Result<(), Box<dyn Error>> {
+    let refused = |query: &str| -> Result<Issues, Box<dyn Error>> {
+        let request = request(("/tasks/1", query), &[], b"")?;
+        let mut issues = Issues::new();
+
+        InputObject::query(&request).refuse_both_cursors("after", "before", &mut issues);
+
+        Ok(issues)
+    };
+    let expected = Issue::new(RequestPart::Query, "/before", "exclusiveCursors");
+
+    assert_eq!(refused("after=a&before=b")?, Issues::from(expected));
+    assert!(refused("after=a")?.is_empty() && refused("before=b")?.is_empty());
 
     Ok(())
 }

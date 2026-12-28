@@ -277,7 +277,7 @@ impl RustWriter {
         self.line(closing);
     }
 
-    fn fits(&self, line: &str) -> bool {
+    pub(crate) fn fits(&self, line: &str) -> bool {
         self.depth * INDENT.len() + line.chars().count() <= LINE_WIDTH
     }
 }

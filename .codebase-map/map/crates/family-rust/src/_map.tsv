@@ -1,4 +1,5 @@
 dir	crates/family-rust/src		The Rust server library the axum and actix-web targets sh...
+sub	crates/family-rust/src/validate_module	
 file	crates/family-rust/src/doc_comment.rs	The doc comment of a contract's docs, safe for `rustdoc`, clippy and the compiler.
 sym	crates/family-rust/src/doc_comment.rs	CodeBlock	struct	private		An open code block: its fence, and the indentation its lines share.
 sym	crates/family-rust/src/doc_comment.rs	DEPRECATED_LINE	constant	private		
@@ -126,7 +127,7 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.call_with_array	method	pub(
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.field	method	pub	2	Writes the public field `name` of a struct.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.filled_lines	method	private	2	Writes `items` with a comma after each, as many to a line as fit.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.finish	method	pub		The text of the file.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	private	4	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub(crate)	4	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.head_and_content	method	private	3	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.indented	method	pub		Writes `body` one level deeper.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.line	method	pub	10	Writes one line.
@@ -151,18 +152,18 @@ sym	crates/family-rust/src/schemas_module.rs	TYPE_DERIVES	constant	private
 sym	crates/family-rust/src/schemas_module.rs	rename	function	private	4	The serde argument that gives `written` its name on the wire; none when it is the same.
 sym	crates/family-rust/src/schemas_module.rs	schemas_module	function	pub		The text of the `schemas` module of `ir`: its enums, then its schemas, each kind in the order of its ids.
 sym	crates/family-rust/src/schemas_module.rs	skip_when	function	private	3	
-file	crates/family-rust/src/validate_module.rs	The `validate` module: for each schema and enum of a request, the function that checks a value and converts it.
+file	crates/family-rust/src/validate_module.rs	The `validate` module: for each schema and enum of a request, the function that checks a value and converts it, and for each operation th...
 sym	crates/family-rust/src/validate_module.rs	CONVERSION_OPENING	constant	private		The runtime function that converts an object, up to the body of the closure it takes.
-sym	crates/family-rust/src/validate_module.rs	Member	struct	private	3	A member of an object: its field, and the call that reads it.
-sym	crates/family-rust/src/validate_module.rs	Member.local	method	private	4	The variable that holds the member; no planned name ends with an underscore.
+sym	crates/family-rust/src/validate_module.rs	Member	struct	private	5	A member of an object: the field that keeps it, none for one that is only checked, and the call that reads it.
+sym	crates/family-rust/src/validate_module.rs	Member.binding	method	private	3	The start of the statement that reads the member.
 sym	crates/family-rust/src/validate_module.rs	Member.value	method	private	26	The field and its value, once every member was read.
 sym	crates/family-rust/src/validate_module.rs	PAST_EVERY_INTEGER	constant	private		2^53, just past the integers the runtime reads.
 sym	crates/family-rust/src/validate_module.rs	PATTERN_REFUSED_CODE	constant	private		
-sym	crates/family-rust/src/validate_module.rs	READER_NAMES	constant	private		The names a reader gives to its own values, and those of the runtime functions it calls.
+sym	crates/family-rust/src/validate_module.rs	READER_NAMES	constant	private		The names a reader gives to its own values.
 sym	crates/family-rust/src/validate_module.rs	READER_SIGNATURE	constant	private		
 sym	crates/family-rust/src/validate_module.rs	RUNTIME_IMPORT	constant	private		
-sym	crates/family-rust/src/validate_module.rs	SCHEMAS_IMPORT	constant	private		
 sym	crates/family-rust/src/validate_module.rs	STATEMENT_INDENT	constant	private		The columns a statement of a reader starts at.
+sym	crates/family-rust/src/validate_module.rs	TYPES_IMPORT	constant	private		
 sym	crates/family-rust/src/validate_module.rs	ValidateModule	struct	private	2	
 sym	crates/family-rust/src/validate_module.rs	ValidateModule.condition	method	private	4	What holds for a value that keeps `check`; none when every value does, or for a pattern refused here.
 sym	crates/family-rust/src/validate_module.rs	ValidateModule.enumeration	method	private	4	
@@ -178,8 +179,14 @@ sym	crates/family-rust/src/validate_module.rs	WRITTEN_FORMS	constant	private		Th
 sym	crates/family-rust/src/validate_module.rs	bound	function	private	6	A bound of the contract as a literal of the type of the value.
 sym	crates/family-rust/src/validate_module.rs	input_directions	function	private	3	
 sym	crates/family-rust/src/validate_module.rs	item_range	function	private	2	
+sym	crates/family-rust/src/validate_module.rs	keys_of	function	private		The names on the wire of the members `fields`, as literals.
 sym	crates/family-rust/src/validate_module.rs	known_name	function	private	10	
 sym	crates/family-rust/src/validate_module.rs	layout	function	private	2	The planned names, in the input direction alone: serde writes the replies.
+sym	crates/family-rust/src/validate_module.rs	local	function	private	5	The variable that holds the field `name`; no planned name ends with an underscore.
+sym	crates/family-rust/src/validate_module.rs	operation_readers	module	private		
 sym	crates/family-rust/src/validate_module.rs	unlike_its_type	function	private	3	
-sym	crates/family-rust/src/validate_module.rs	validate_module	function	pub		The text of the `validate` module of `ir`: its enums, its objects, then its unions.
+sym	crates/family-rust/src/validate_module.rs	validate_module	function	pub		The text of the `validate` module of `ir`: its enums, its objects, its unions, then its operations.
+sym	crates/family-rust/src/validate_module.rs	values_of	function	private	2	The fields of the struct value the reader of `members` converts to.
+sym	crates/family-rust/src/validate_module.rs	write_checks	function	private	2	Writes the call that reads each of `members`.
 sym	crates/family-rust/src/validate_module.rs	write_conversion	function	private	2	Writes the struct value of a reader.
+sym	crates/family-rust/src/validate_module.rs	write_unknown_refusal	function	private	2	Writes the call that refuses the members of `object` beside `fields`.

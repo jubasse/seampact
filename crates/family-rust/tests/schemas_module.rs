@@ -30,6 +30,8 @@ mod readers_test {
 }
 ";
 /// The generated module in a private module of an app, where clippy also reads the names and sizes of its enums.
+/// Past the length at which each statement of a reader breaks.
+const LONGEST_OPERATION_NAME: usize = 60;
 const APP: &str = "#[path = \"lib.rs\"]\nmod generated;\n\nfn main() {}\n";
 
 fn text() -> Value {
@@ -247,6 +249,78 @@ fn add_every_name_length(document: &mut Value) -> TestResult {
     Ok(())
 }
 
+fn operation_mut<'document>(
+    document: &'document mut Value,
+    id: &str,
+) -> TestResult<&'document mut Value> {
+    json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or("the operations are no list")?
+        .iter_mut()
+        .find(|operation| operation.get("id").and_then(Value::as_str) == Some(id))
+        .ok_or_else(|| format!("no operation '{id}'").into())
+}
+
+/// Gives a proof a body that has members, and a search with a body the two cursors of a list.
+fn add_faulty_part_forms(document: &mut Value) -> TestResult {
+    *json_at_mut(operation_mut(document, "purgeTask")?, "/input/schema")? = reference("CreateTask");
+
+    let list = operation_mut(document, "listChannels")?;
+    let paging = with_members(
+        json_at_mut(list, "/paging")?.clone(),
+        &json!({ "style": "bothWays" }),
+    );
+    let cursor = json_at_mut(list, "/params/query/0")?.clone();
+    let limit = json_at_mut(list, "/params/query/1")?.clone();
+    let named = |name: &str| with_members(cursor.clone(), &json!({ "name": name }));
+    let query = json!([named("starting_after"), named("ending_before"), limit]);
+
+    let search = operation_mut(document, "searchTasks")?;
+
+    *search = with_members(search.clone(), &json!({ "paging": paging }));
+    *json_at_mut(search, "/params/query")? = query;
+
+    let request = json!([
+        { "in": "query", "name": "starting_after", "role": "after" },
+        { "in": "query", "name": "ending_before", "role": "before" },
+        { "in": "query", "name": "limit", "role": "limit" },
+    ]);
+    let style = with_members(
+        json_at_mut(document, "/pagings/cursor")?.clone(),
+        &json!({ "id": "bothWays", "request": request }),
+    );
+    let pagings = json_at_mut(document, "/pagings")?;
+
+    *pagings = with_members(pagings.clone(), &json!({ "bothWays": style }));
+
+    Ok(())
+}
+
+/// Names an operation like a runtime function its readers call, and adds one of each length a name may have.
+fn add_every_operation_name(document: &mut Value) -> TestResult {
+    for (id, segments) in [
+        ("getChannel", ["build", "value"]),
+        ("getDraft", ["is", "uuid"]),
+    ] {
+        *json_at_mut(operation_mut(document, id)?, "/name/segments")? = json!(segments);
+    }
+
+    let archive = operation_mut(document, "archiveTask")?.clone();
+    let operations = json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or("the operations are no list")?;
+
+    for length in 1..=LONGEST_OPERATION_NAME {
+        let name = "x".repeat(length);
+        let mut operation = with_members(archive.clone(), &json!({ "id": name }));
+
+        *json_at_mut(&mut operation, "/name/segments")? = json!([name]);
+        operations.push(operation);
+    }
+
+    Ok(())
+}
+
 /// Sets the one input member removed when its right is denied to a refused one.
 fn reject_stripped_fields(document: &mut Value) -> TestResult {
     let operations = json_at_mut(document, "/operations")?
@@ -336,6 +410,8 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
         )?;
 
         reject_stripped_fields(document)?;
+        add_faulty_part_forms(document)?;
+        add_every_operation_name(document)?;
         document_everything(document)
     })
 }
@@ -447,8 +523,9 @@ fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestR
     fs::write(root.join("src/validate.rs"), &every_form.validation)?;
     fs::write(
         root.join("src/agreement/mod.rs"),
-        "pub mod schemas;\nmod validate;\n",
+        "pub mod operations;\npub mod schemas;\nmod validate;\n",
     )?;
+    fs::write(root.join("src/agreement/operations.rs"), &agreed.operations)?;
     fs::write(root.join("src/agreement/schemas.rs"), &agreed.schemas)?;
     fs::write(
         root.join("src/agreement/validate.rs"),
