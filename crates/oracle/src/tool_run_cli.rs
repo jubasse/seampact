@@ -126,21 +126,36 @@ impl ToolRun<'_> {
         position: usize,
         root: &Utf8Path,
     ) -> Result<CaseOutcome, OracleError> {
-        if cli_case.is_native() {
-            return self.native_command_case(cli_case, command, position, root);
-        }
-
         let transcript_file = cli_case.transcript_file(position);
         let transcript_path = self
             .expected_directory(&cli_case.path)
             .join(&transcript_file);
 
         if self.expected_files == ExpectedFilesUse::Bless {
-            return Ok(self.blessed_command_case(cli_case, command, transcript_path, root));
+            return if cli_case.is_native() {
+                self.blessed_native_command_case(cli_case, command, transcript_path, root)
+            } else {
+                Ok(self.blessed_command_case(cli_case, command, transcript_path, root))
+            };
         }
 
         let expected_text = read_text(&transcript_path)?;
-        let expected = read_expected_transcript(&transcript_path, &expected_text)?;
+        let mut expected = read_expected_transcript(&transcript_path, &expected_text)?;
+
+        if cli_case.is_native() {
+            if !expected.written.is_empty() {
+                return Err(OracleError::Shape {
+                    path: transcript_path,
+                    problem: "the transcript of a native case holds no written file: they are its \
+                              recorded tree"
+                        .to_owned(),
+                });
+            }
+
+            if is_generate(command) {
+                expected.written = read_native_tree(self.repository_root, &cli_case.path)?;
+            }
+        }
 
         let transcript = match self.cli_transcript(cli_case, command, root) {
             Ok(transcript) => transcript,
@@ -237,67 +252,17 @@ impl ToolRun<'_> {
         }
     }
 
-    /// A command of a native case. The TypeScript CLI refuses a native target, so there is no
-    /// transcript to compare: the exit code must be 0, and the files a `generate` writes are the
-    /// recorded tree of the 1.x runtime, compared as generated output; no other command writes.
-    fn native_command_case(
-        &self,
-        cli_case: &CliCase,
-        command: &CliCommand,
-        position: usize,
-        root: &Utf8Path,
-    ) -> Result<CaseOutcome, OracleError> {
-        if self.expected_files == ExpectedFilesUse::Bless {
-            return self.blessed_native_command_case(cli_case, command, root);
-        }
-
-        let transcript = match self.cli_transcript(cli_case, command, root) {
-            Ok(transcript) => transcript,
-            Err(outcome) => return Ok(outcome),
-        };
-        let recorded_tree = if is_generate(command) {
-            read_native_tree(self.repository_root, &cli_case.path)?
-        } else {
-            IndexMap::new()
-        };
-        let short_id_of = |package_name: &str| self.subject.target_short_id(package_name);
-        let written = stabilized_files(&transcript.written, Some(root));
-        let split = split_generated(&recorded_tree, &written, root, &short_id_of)?;
-        let fields = [
-            (
-                OutputKind::CliExit,
-                exit_mismatches(NATIVE_EXIT, &transcript),
-            ),
-            (
-                OutputKind::CliFiles,
-                [
-                    below(
-                        "/written",
-                        written_mismatches(&split.expected_rest, &split.actual_rest),
-                    ),
-                    below("/written", split.manifest_mismatches),
-                ]
-                .concat(),
-            ),
-            (OutputKind::Generated, split.generated_mismatches),
-        ];
-
-        Ok(CaseOutcome::Compared(compared_fields(
-            &cli_case.transcript_file(position),
-            fields,
-            None,
-        )))
-    }
-
-    /// The tree of a native case is blessed from its `generate`; its other commands hold nothing,
-    /// so each must still exit 0 and write no file.
+    /// A command of a native case is blessed as its transcript without the written files, which
+    /// are the recorded tree its `generate` blesses; every command must exit 0, and only
+    /// `generate` writes.
     fn blessed_native_command_case(
         &self,
         cli_case: &CliCase,
         command: &CliCommand,
+        transcript_path: Utf8PathBuf,
         root: &Utf8Path,
     ) -> Result<CaseOutcome, OracleError> {
-        let transcript = match self.cli_transcript(cli_case, command, root) {
+        let mut transcript = match self.cli_transcript(cli_case, command, root) {
             Ok(transcript) => transcript,
             Err(outcome) => return Ok(outcome),
         };
@@ -306,18 +271,26 @@ impl ToolRun<'_> {
             return Ok(CaseOutcome::InternalError(problem));
         }
 
+        let written = std::mem::take(&mut transcript.written);
+        let transcript_file = match transcript_text(&transcript, root) {
+            Ok(text) => BlessedFile::written(transcript_path, text),
+            Err(problem) => return Ok(CaseOutcome::InternalError(problem)),
+        };
+
         if !is_generate(command) {
-            return Ok(CaseOutcome::Blessed(Vec::new()));
+            return Ok(CaseOutcome::Blessed(vec![transcript_file]));
         }
 
         let tree_directory = native_tree_directory(self.repository_root, &cli_case.path)?;
 
-        Ok(
-            match native_tree_files(&tree_directory, &transcript.written, root) {
-                Ok(files) => CaseOutcome::Blessed(files),
-                Err(problem) => CaseOutcome::InternalError(problem),
-            },
-        )
+        Ok(match native_tree_files(&tree_directory, &written, root) {
+            Ok(mut files) => {
+                files.push(transcript_file);
+
+                CaseOutcome::Blessed(files)
+            }
+            Err(problem) => CaseOutcome::InternalError(problem),
+        })
     }
 
     /// Fails a bless on a command case never blessed and holding no recorded call: the subject

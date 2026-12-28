@@ -562,11 +562,10 @@ sym	crates/oracle/src/tool_run_cli.rs	STDERR_STREAM	constant	pub(crate)
 sym	crates/oracle/src/tool_run_cli.rs	STDOUT_STREAM	constant	pub(crate)		The names a command's streams are stabilised under: they hold no source.
 sym	crates/oracle/src/tool_run_cli.rs	TRANSCRIPT_DIRECTORY	constant	private		The directory of a command case's transcripts, under its expected directory.
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.blessed_command_case	method	private	2	
-sym	crates/oracle/src/tool_run_cli.rs	ToolRun.blessed_native_command_case	method	private	2	The tree of a native case is blessed from its `generate`; its other commands hold nothing, so each must still exit 0 and write no file.
+sym	crates/oracle/src/tool_run_cli.rs	ToolRun.blessed_native_command_case	method	private	2	A command of a native case is blessed as its transcript without the written files, which are the recorded tree its `generate` blesses; ev...
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.cli_case	method	pub(crate)		Runs the steps of a CLI case on one root, comparing each command with its transcript or blessing it; the first command not ported, or fai...
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.cli_transcript	method	private	3	What the subject answered for `command`: its transcript, or the outcome that ends the case (not ported, not built, or an internal error).
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.command_case	method	private	2	
-sym	crates/oracle/src/tool_run_cli.rs	ToolRun.native_command_case	method	private	2	A command of a native case.
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.plan_recorded	method	pub(crate)		One job per recorded call of the unit of `tool` under each selected CLI case.
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.recorded_case	method	private	2	
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.recorded_case_named	method	pub(crate)		Replays the recorded call `name` of the CLI case at `case_path`.
@@ -575,8 +574,8 @@ sym	crates/oracle/src/tool_run_cli.rs	ToolRun.run_steps_before	method	private		R
 sym	crates/oracle/src/tool_run_cli.rs	answers_not_built	function	private	3	Whether the Rust build answered a family or native case with the refusal of a target it has not built: the case is not ported yet, never ...
 sym	crates/oracle/src/tool_run_cli.rs	apply_file_step	function	private	3	Applies a `write` or `remove` step under `root`; a path to remove that is absent, or a file that cannot be written, is a case error.
 sym	crates/oracle/src/tool_run_cli.rs	blessed_file_outcome	function	private	3	The blessed file at `path`, or the reason it cannot be written as an internal error.
-sym	crates/oracle/src/tool_run_cli.rs	compared_fields	function	private	3	One compared output per field, all named after the transcript file of the step.
-sym	crates/oracle/src/tool_run_cli.rs	exit_mismatches	function	private	3	
+sym	crates/oracle/src/tool_run_cli.rs	compared_fields	function	private	2	One compared output per field, all named after the transcript file of the step.
+sym	crates/oracle/src/tool_run_cli.rs	exit_mismatches	function	private	2	
 sym	crates/oracle/src/tool_run_cli.rs	expected_bytes_below	function	private	2	
 sym	crates/oracle/src/tool_run_cli.rs	file_only_on_one_side	function	private	3	
 sym	crates/oracle/src/tool_run_cli.rs	generated_mismatch	function	private	2	The one mismatch of a generated file: present on one side only, not text, or its tokens.
@@ -590,7 +589,7 @@ sym	crates/oracle/src/tool_run_cli.rs	path_below	function	private	3
 sym	crates/oracle/src/tool_run_cli.rs	read_text	function	private	3	
 sym	crates/oracle/src/tool_run_cli.rs	run_root_of	function	private	3	
 sym	crates/oracle/src/tool_run_cli.rs	short_ids_of_family_case	function	private	5	`text` with the first-party package names as short ids when `cli_case` runs a family, whose 1.x package the TypeScript side names; any ot...
-sym	crates/oracle/src/tool_run_cli.rs	split_generated	function	private	3	
+sym	crates/oracle/src/tool_run_cli.rs	split_generated	function	private	2	
 sym	crates/oracle/src/tool_run_cli.rs	string_list	function	private	2	
 sym	crates/oracle/src/tool_run_cli.rs	unit_output	function	private	2	
 sym	crates/oracle/src/tool_run_cli.rs	without_manifest_compiler	function	private	3	The fetch result with `/manifest/compiler` set to `null`, as a bundle manifest is compared: the TypeScript and the Rust builds name diffe...
