@@ -1,5 +1,7 @@
 //! The tool subject the oracle runs beside the compiler.
 
+use std::collections::BTreeMap;
+
 use camino::Utf8Path;
 use seampact_json::JsonValue;
 use seampact_oracle::{
@@ -27,6 +29,10 @@ impl ToolSubject for CliToolSubject {
 
     fn lint(&self, fixture: &Fixture, api: &str) -> SubjectAnswer<JsonValue> {
         lint::lint_answer(fixture, api)
+    }
+
+    fn compiled_irs(&self, fixture: &Fixture) -> SubjectAnswer<BTreeMap<String, String>> {
+        lint::compiled_irs_answer(fixture)
     }
 
     fn diff_table(&self) -> SubjectAnswer<JsonValue> {

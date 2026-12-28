@@ -648,8 +648,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/health",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -683,11 +683,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -712,8 +712,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/notes",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -758,11 +758,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "envelope",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "envelope",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -788,8 +788,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/notes/{noteId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -837,11 +837,11 @@
           }
         }
       ],
-      "format": "envelope",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "envelope",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

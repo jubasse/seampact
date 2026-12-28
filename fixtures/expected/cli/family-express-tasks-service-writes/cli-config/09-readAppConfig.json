@@ -20,7 +20,7 @@
         {
           "entry": {
             "id": "types",
-            "use": "@seampact/codegen-ts",
+            "use": "ts",
             "apis": [
               "tasksServiceWrites"
             ]
@@ -30,7 +30,7 @@
         {
           "entry": {
             "id": "validators",
-            "use": "@seampact/codegen-zod",
+            "use": "zod",
             "apis": [
               "tasksServiceWrites"
             ]
@@ -40,7 +40,7 @@
         {
           "entry": {
             "id": "server",
-            "use": "@seampact/codegen-express",
+            "use": "express",
             "apis": [
               "tasksServiceWrites"
             ],

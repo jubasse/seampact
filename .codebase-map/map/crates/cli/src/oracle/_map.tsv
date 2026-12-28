@@ -68,7 +68,10 @@ sym	crates/cli/src/oracle/json.rs	array_of	function	pub(crate)		The items as a J
 sym	crates/cli/src/oracle/json.rs	coded_problem_json	function	pub(crate)		A coded problem (a refusal, a failure, a config problem): `code`, `message` and `fix`, then each optional text member that is present, in...
 sym	crates/cli/src/oracle/json.rs	integer	function	pub(crate)	2	An integer as a JSON number.
 sym	crates/cli/src/oracle/json.rs	push_present_texts	function	pub(crate)		Appends each optional text member that is present, in the order given.
-file	crates/cli/src/oracle/lint.rs	The lint cases: the diagnostics of one compiled api.
+file	crates/cli/src/oracle/lint.rs	The lint cases: the diagnostics of one compiled api, and the IR a bless plans them from.
+sym	crates/cli/src/oracle/lint.rs	compiled_fixture	function	private	2	
+sym	crates/cli/src/oracle/lint.rs	compiled_irs	function	private	2	
+sym	crates/cli/src/oracle/lint.rs	compiled_irs_answer	function	pub(crate)		The text of the IR of each api of `fixture` that compiles to one.
 sym	crates/cli/src/oracle/lint.rs	lint_answer	function	pub(crate)		Compiles `fixture` and lints its api `api`.
 sym	crates/cli/src/oracle/lint.rs	lint_diagnostics	function	private	2	
 file	crates/cli/src/oracle/openapi.rs	The OpenAPI cases: the documents of one IR, and the merge of several.
@@ -89,6 +92,7 @@ file	crates/cli/src/oracle/tool_subject.rs	The tool subject the oracle runs besi
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject	struct	pub		The tools of layer 3.2, each case run through the entry functions of the port.
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.bundle	method	public	2	
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.cli	method	public		
+sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.compiled_irs	method	public		
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.diff	method	public	3	
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.diff_table	method	public		
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.first_party_packages	method	public		

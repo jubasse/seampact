@@ -880,6 +880,14 @@
         "role": "operation"
       },
       "surface": "internal",
+      "resource": {
+        "type": "tasks",
+        "idParam": "taskId",
+        "idProperty": "taskId"
+      },
+      "method": "get",
+      "path": "/internal/v1/channels/{channelId}/tasks/{taskId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -936,6 +944,9 @@
         "query": [],
         "header": []
       },
+      "unknownQuery": {
+        "policy": "refuse"
+      },
       "responses": [
         {
           "status": 200,
@@ -963,29 +974,18 @@
           }
         }
       ],
-      "method": "get",
-      "safe": true,
-      "path": "/internal/v1/channels/{channelId}/tasks/{taskId}",
-      "format": "laravel",
-      "resource": {
-        "type": "tasks",
-        "idParam": "taskId",
-        "idProperty": "taskId"
-      },
       "relays": {
         "kind": "httpOperation",
         "api": "tasks",
         "id": "getTask"
       },
-      "unknownQuery": {
-        "policy": "refuse"
-      },
       "upstream": [],
       "internal": false,
+      "format": "laravel",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
-      "examples": {},
       "origin": {
         "layer": "api",
         "pointer": "/surfaces/internal/routes/getTask"

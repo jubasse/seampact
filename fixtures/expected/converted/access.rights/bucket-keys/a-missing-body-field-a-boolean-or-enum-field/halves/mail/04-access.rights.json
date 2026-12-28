@@ -174,29 +174,29 @@
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perUrgency",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/send/requires/0"
-          },
-          "bucket": "perUrgency"
+          }
         },
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perSubject",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/send/requires/1"
-          },
-          "bucket": "perSubject"
+          }
         },
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perKind",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/send/requires/2"
-          },
-          "bucket": "perKind"
+          }
         }
       ],
       "fieldRights": []
@@ -207,11 +207,11 @@
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perUser",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/status/requires/0"
-          },
-          "bucket": "perUser"
+          }
         }
       ],
       "fieldRights": []
@@ -222,11 +222,11 @@
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perUser",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/inbox/requires/0"
-          },
-          "bucket": "perUser"
+          }
         }
       ],
       "fieldRights": []
@@ -237,11 +237,11 @@
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perRecipient",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/ping/requires/0"
-          },
-          "bucket": "perRecipient"
+          }
         }
       ],
       "fieldRights": []

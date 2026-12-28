@@ -327,6 +327,14 @@
         "role": "operation"
       },
       "surface": "internal",
+      "resource": {
+        "type": "tasks",
+        "idParam": "taskId",
+        "idProperty": "taskId"
+      },
+      "method": "get",
+      "path": "/internal/v1/channels/{channelId}/tasks/{taskId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -382,6 +390,9 @@
         ],
         "query": [],
         "header": []
+      },
+      "unknownQuery": {
+        "policy": "refuse"
       },
       "responses": [
         {
@@ -410,29 +421,18 @@
           }
         }
       ],
-      "method": "get",
-      "safe": true,
-      "path": "/internal/v1/channels/{channelId}/tasks/{taskId}",
-      "format": "bare",
-      "resource": {
-        "type": "tasks",
-        "idParam": "taskId",
-        "idProperty": "taskId"
-      },
       "relays": {
         "kind": "httpOperation",
         "api": "tasks",
         "id": "getTask"
       },
-      "unknownQuery": {
-        "policy": "refuse"
-      },
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
-      "examples": {},
       "origin": {
         "layer": "api",
         "pointer": "/surfaces/internal/routes/getTask"
@@ -449,6 +449,14 @@
         "role": "operation"
       },
       "surface": "internal",
+      "resource": {
+        "type": "tasks",
+        "idParam": "taskId",
+        "idProperty": "taskId"
+      },
+      "method": "patch",
+      "path": "/internal/v1/channels/{channelId}/tasks/{taskId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -505,6 +513,21 @@
         "query": [],
         "header": []
       },
+      "unknownQuery": {
+        "policy": "refuse"
+      },
+      "input": {
+        "media": "application/json",
+        "schema": {
+          "kind": "ref",
+          "schema": "UpdateTask"
+        },
+        "origin": {
+          "api": "tasks",
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/channels/member/routes/tasks/ops/update/input"
+        }
+      },
       "responses": [
         {
           "status": 200,
@@ -532,21 +555,6 @@
           }
         }
       ],
-      "method": "patch",
-      "safe": false,
-      "path": "/internal/v1/channels/{channelId}/tasks/{taskId}",
-      "input": {
-        "media": "application/json",
-        "schema": {
-          "kind": "ref",
-          "schema": "UpdateTask"
-        },
-        "origin": {
-          "api": "tasks",
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/channels/member/routes/tasks/ops/update/input"
-        }
-      },
       "concurrency": {
         "version": {
           "in": "header",
@@ -554,26 +562,18 @@
         },
         "field": "version"
       },
-      "format": "bare",
-      "resource": {
-        "type": "tasks",
-        "idParam": "taskId",
-        "idProperty": "taskId"
-      },
       "relays": {
         "kind": "httpOperation",
         "api": "tasks",
         "id": "updateTask"
       },
-      "unknownQuery": {
-        "policy": "refuse"
-      },
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
-      "examples": {},
       "origin": {
         "layer": "api",
         "pointer": "/surfaces/internal/routes/updateTask"

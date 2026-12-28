@@ -161,8 +161,8 @@
         "idProperty": "commentId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/tasks/{taskId}/comments",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -218,11 +218,11 @@
           "pointer": "/surfaces/app/routes/tasks/member/routes/comments/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

@@ -101,7 +101,7 @@ fn decoded_argument<Value: serde::de::DeserializeOwned>(
 }
 
 /// The issues of a check as the TypeScript records them: `[{ "pointer", "message" }]`.
-fn issues_json(issues: &[TreeSchemaExampleIssue]) -> JsonValue {
+pub(super) fn issues_json(issues: &[TreeSchemaExampleIssue]) -> JsonValue {
     let entries = issues.iter().map(|issue| {
         let mut entry = JsonObject::new();
 

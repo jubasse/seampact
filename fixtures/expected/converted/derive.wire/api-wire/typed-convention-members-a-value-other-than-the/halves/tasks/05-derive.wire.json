@@ -1,4 +1,11 @@
 {
+  "api": {
+    "wire": {
+      "int64": "number",
+      "outputEnums": "open",
+      "urls": "absolute"
+    }
+  },
   "operations": {
     "health": {
       "maturity": {
@@ -1049,6 +1056,9 @@
           }
         ]
       },
+      "input": {
+        "bodyLimitBytes": 1048576
+      },
       "responses": {
         "0": {
           "headers": [
@@ -1072,9 +1082,6 @@
             }
           ]
         }
-      },
-      "input": {
-        "bodyLimitBytes": 1048576
       },
       "idempotency": {
         "kind": "derived",
@@ -1563,13 +1570,6 @@
           "pointer": "/api/maturity"
         }
       }
-    }
-  },
-  "api": {
-    "wire": {
-      "int64": "number",
-      "outputEnums": "open",
-      "urls": "absolute"
     }
   }
 }

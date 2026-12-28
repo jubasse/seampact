@@ -1,5 +1,7 @@
 //! The tool side of the oracle: what a subject answers for each tool case of layer 3.2.
 
+use std::collections::BTreeMap;
+
 use camino::Utf8Path;
 use indexmap::IndexMap;
 use seampact_json::JsonValue;
@@ -155,6 +157,10 @@ pub trait ToolSubject: Sync {
     /// Lints `api` of `fixture`, compiled by the subject; the diagnostics as a JSON array in the
     /// shape and order of `diagnostics.json` entries.
     fn lint(&self, fixture: &Fixture, api: &str) -> SubjectAnswer<JsonValue>;
+
+    /// The text of the IR of each api of `fixture` that compiles to one, by api name. A bless
+    /// plans lint and openapi from it: the expected IR may be about to change.
+    fn compiled_irs(&self, fixture: &Fixture) -> SubjectAnswer<BTreeMap<String, String>>;
 
     /// The diff codes and table, `{ "codes", "table" }`.
     fn diff_table(&self) -> SubjectAnswer<JsonValue>;

@@ -4,12 +4,12 @@
   "stderr": "",
   "written": {
     "__generated__/server/.seampact-manifest.json": {
-      "sha256": "8d88a8f01274289591720e593cf9f5de59aa4668c93f8f37d88b516c2b857404",
-      "text": "{\n  \"owner\": \"server\",\n  \"files\": [\n    {\n      \"path\": \"request.json\",\n      \"sha256\": \"9296aa7b5466f789c656364ac00d9d79a3b98caf414bfb3b08f07f9114dd60a1\"\n    }\n  ]\n}\n"
+      "sha256": "412ed09ffca0080d82e21eb133c561dd5870fac1a2aba163441f6693a8ae4a0e",
+      "text": "{\n  \"version\": 2,\n  \"owner\": \"server\",\n  \"files\": [\n    {\n      \"path\": \"request.json\",\n      \"source\": \"bca8af74b02135661fa1e0cee9f81986cbd19364cbc31ce6401d72a0a7e8f0be\",\n      \"sha256\": \"bca8af74b02135661fa1e0cee9f81986cbd19364cbc31ce6401d72a0a7e8f0be\"\n    }\n  ]\n}\n"
     },
     "__generated__/server/request.json": {
-      "sha256": "9296aa7b5466f789c656364ac00d9d79a3b98caf414bfb3b08f07f9114dd60a1",
-      "text": "{\n  \"api\": \"tasks\",\n  \"operations\": [\"health\"],\n  \"links\": {},\n  \"artefacts\": [\"routes\"],\n  \"frameworkRoutes\": {\n    \"status\": \"on\",\n    \"allowed\": [],\n    \"scope\": \"contract\"\n  },\n  \"hookCheck\": \"error\",\n  \"mount\": \"\",\n  \"importSpecifiers\": \"js\",\n  \"installedRuntimes\": {\n    \"probe-runtime\": 1\n  }\n}\n"
+      "sha256": "bca8af74b02135661fa1e0cee9f81986cbd19364cbc31ce6401d72a0a7e8f0be",
+      "text": "{\n  \"api\": \"tasks\",\n  \"operations\": [\n    \"health\"\n  ],\n  \"links\": {},\n  \"artefacts\": [\n    \"routes\"\n  ],\n  \"frameworkRoutes\": {\n    \"status\": \"on\",\n    \"allowed\": [],\n    \"scope\": \"contract\"\n  },\n  \"hookCheck\": \"error\",\n  \"mount\": \"\",\n  \"importSpecifiers\": \"js\",\n  \"installedRuntimes\": {\n    \"probe-runtime\": 1\n  }\n}\n"
     }
   },
   "removed": []

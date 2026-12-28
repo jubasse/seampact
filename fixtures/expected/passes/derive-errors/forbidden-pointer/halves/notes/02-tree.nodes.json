@@ -172,8 +172,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/notes",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -215,11 +215,11 @@
           "pointer": "/surfaces/app/routes/notes/ops/list/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -244,8 +244,8 @@
         "idProperty": "noteId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/notes",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -290,11 +290,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

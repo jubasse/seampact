@@ -1927,6 +1927,7 @@ dependencies = [
  "seampact-validate",
  "serde",
  "serde_json",
+ "tempfile",
  "thiserror",
 ]
 

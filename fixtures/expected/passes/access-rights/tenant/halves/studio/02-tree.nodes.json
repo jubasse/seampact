@@ -160,8 +160,8 @@
         "idProperty": "docId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/projects/{projectId}/docs/copy",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -225,11 +225,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -254,8 +254,8 @@
         "idProperty": "docId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/projects/{projectId}/docs/copy-home",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -304,11 +304,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -334,8 +334,8 @@
         "idProperty": "docId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/projects/{projectId}/docs/{docId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -398,11 +398,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -428,8 +428,8 @@
         "idProperty": "docId"
       },
       "method": "patch",
-      "safe": false,
       "path": "/v1/projects/{projectId}/docs/{docId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -503,11 +503,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

@@ -182,11 +182,11 @@
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perToken",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/peek/requires/1"
-          },
-          "bucket": "perToken"
+          }
         }
       ],
       "fieldRights": []

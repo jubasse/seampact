@@ -54,7 +54,7 @@ paths:
             type: array
             items:
               type: string
-              pattern: ^(?:postedAt|amount),(?:asc|desc)$
+              pattern: "^(?:postedAt|amount),(?:asc|desc)$"
       responses:
         "200":
           description: Success.
@@ -312,7 +312,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /entries/{entryId}:
+  "/entries/{entryId}":
     get:
       operationId: entry_get
       parameters:
@@ -330,9 +330,9 @@ paths:
               schema:
                 type: string
                 enum:
-                  - private, max-age=30, stale-while-revalidate=15, must-revalidate
+                  - "private, max-age=30, stale-while-revalidate=15, must-revalidate"
               x-seampact-cache-control:
-                identified: private, max-age=30, stale-while-revalidate=15, must-revalidate
+                identified: "private, max-age=30, stale-while-revalidate=15, must-revalidate"
           content:
             application/json:
               schema:
@@ -554,7 +554,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /entries/{entryId}/closing_balance:
+  "/entries/{entryId}/closing_balance":
     get:
       operationId: entry_closing_balance
       deprecated: true
@@ -580,7 +580,7 @@ paths:
                 type: string
               x-seampact-semantic: sunset
             Link:
-              description: The successor operation, with rel "latest-version".
+              description: "The successor operation, with rel \"latest-version\"."
               required: true
               schema:
                 type: string
@@ -589,9 +589,9 @@ paths:
               schema:
                 type: string
                 enum:
-                  - private, max-age=3600, immutable
+                  - "private, max-age=3600, immutable"
               x-seampact-cache-control:
-                identified: private, max-age=3600, immutable
+                identified: "private, max-age=3600, immutable"
           content:
             application/json:
               schema:

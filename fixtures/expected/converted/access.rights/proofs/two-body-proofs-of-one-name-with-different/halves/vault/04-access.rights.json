@@ -142,16 +142,11 @@
           }
         }
       ],
-      "fieldRights": [],
       "input": {
         "media": "application/json",
         "schema": {
           "kind": "ref",
           "schema": "ApiEmptyBody"
-        },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/ping/requires/0"
         },
         "rawBody": false,
         "proofs": [
@@ -176,8 +171,13 @@
               ]
             }
           }
-        ]
-      }
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/ping/requires/0"
+        }
+      },
+      "fieldRights": []
     }
   }
 }

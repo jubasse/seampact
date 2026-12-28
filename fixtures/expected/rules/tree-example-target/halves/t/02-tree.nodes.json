@@ -241,8 +241,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/ex",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -276,15 +276,15 @@
           }
         }
       ],
+      "upstream": [],
+      "internal": false,
       "format": "bare",
+      "tags": [],
       "examples": {
         "bare": {
           "value": {}
         }
       },
-      "upstream": [],
-      "internal": false,
-      "tags": [],
       "docs": {},
       "extensions": {},
       "origin": {

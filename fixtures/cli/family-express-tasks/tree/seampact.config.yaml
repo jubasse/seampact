@@ -2,6 +2,6 @@ outDir: src/__generated__
 sources:
   contract: { path: ./contract }
 targets:
-  - {"id":"types","use":"@seampact/codegen-ts","apis":["tasks"]}
-  - {"id":"validators","use":"@seampact/codegen-zod","apis":["tasks"]}
-  - {"id":"server","use":"@seampact/codegen-express","apis":["tasks"],"link":{"types":"types","validators":"validators"}}
+  - {"id":"types","use":"ts","apis":["tasks"]}
+  - {"id":"validators","use":"zod","apis":["tasks"]}
+  - {"id":"server","use":"express","apis":["tasks"],"link":{"types":"types","validators":"validators"}}

@@ -37,7 +37,7 @@ paths:
             type: array
             items:
               type: string
-              pattern: ^(?:name|-name)$
+              pattern: "^(?:name|-name)$"
       responses:
         "200":
           description: Success.
@@ -109,7 +109,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/items/{itemId}/remarks:
+  "/v1/items/{itemId}/remarks":
     get:
       operationId: listRemarks
       parameters:
@@ -146,7 +146,7 @@ paths:
             type: array
             items:
               type: string
-              pattern: ^(?:name|-name)$
+              pattern: "^(?:name|-name)$"
       responses:
         "200":
           description: Success.
@@ -229,7 +229,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:

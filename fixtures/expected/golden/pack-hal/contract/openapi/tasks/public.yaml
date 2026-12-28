@@ -173,7 +173,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}:
+  "/v1/channels/{channelId}":
     get:
       operationId: getChannel
       parameters:
@@ -255,7 +255,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks:
+  "/v1/channels/{channelId}/tasks":
     get:
       operationId: listTasks
       parameters:
@@ -301,7 +301,7 @@ paths:
             type: array
             items:
               type: string
-              pattern: ^(?:createdAt),(?:asc|desc)$
+              pattern: "^(?:createdAt),(?:asc|desc)$"
       responses:
         "200":
           description: Success.
@@ -534,7 +534,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/problem+json:
               schema:
@@ -660,7 +660,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks/batch:
+  "/v1/channels/{channelId}/tasks/batch":
     post:
       operationId: getTasksBatch
       parameters:
@@ -756,9 +756,9 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks/search:
+  "/v1/channels/{channelId}/tasks/search":
     post:
-      summary: Search the channel's tasks with a structured query.
+      summary: "Search the channel's tasks with a structured query."
       operationId: searchTasks
       parameters:
         - name: channelId
@@ -817,7 +817,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/problem+json:
               schema:
@@ -891,7 +891,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks/{taskId}:
+  "/v1/channels/{channelId}/tasks/{taskId}":
     get:
       operationId: getTask
       parameters:
@@ -1059,7 +1059,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/problem+json:
               schema:
@@ -1083,7 +1083,7 @@ paths:
             - code: api.not_found
               derivedFrom: member.notFound
         "409":
-          description: api.idempotency_in_progress, state.conflict
+          description: "api.idempotency_in_progress, state.conflict"
           content:
             application/problem+json:
               schema:
@@ -1169,7 +1169,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks/{taskId}/assign:
+  "/v1/channels/{channelId}/tasks/{taskId}/assign":
     post:
       operationId: assignTask
       parameters:
@@ -1244,7 +1244,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/problem+json:
               schema:
@@ -1344,7 +1344,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/channels/{channelId}/tasks/{taskId}/purge:
+  "/v1/channels/{channelId}/tasks/{taskId}/purge":
     post:
       operationId: purgeTask
       parameters:
@@ -1380,8 +1380,8 @@ paths:
                   x-seampact-derived-from:
                     derivation: rule.proof
                     from:
-                      - api#/surfaces/app/routes/channels/member/routes/tasks/member/routes/purge/requires/0
-                      - shared#/rules/recentAuth/proof
+                      - "api#/surfaces/app/routes/channels/member/routes/tasks/member/routes/purge/requires/0"
+                      - "shared#/rules/recentAuth/proof"
               required:
                 - reauthToken
       responses:
@@ -1401,7 +1401,7 @@ paths:
             - code: api.schema_invalid
               derivedFrom: input.invalid
         "401":
-          description: api.reauthentication_required, api.unauthenticated
+          description: "api.reauthentication_required, api.unauthenticated"
           content:
             application/problem+json:
               schema:
@@ -1552,7 +1552,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /v1/me/drafts/{draftId}:
+  "/v1/me/drafts/{draftId}":
     get:
       operationId: getDraft
       parameters:
@@ -1775,9 +1775,9 @@ paths:
               schema:
                 type: string
                 enum:
-                  - private, max-age=60
+                  - "private, max-age=60"
               x-seampact-cache-control:
-                identified: private, max-age=60
+                identified: "private, max-age=60"
           content:
             application/hal+json:
               schema:
@@ -1811,9 +1811,9 @@ paths:
               schema:
                 type: string
                 enum:
-                  - private, max-age=60
+                  - "private, max-age=60"
               x-seampact-cache-control:
-                identified: private, max-age=60
+                identified: "private, max-age=60"
         "400":
           description: api.schema_invalid
           content:

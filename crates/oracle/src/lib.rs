@@ -6,6 +6,7 @@
 //! states; the [`Verdict`] gives the counts and the first failing mismatch. A subject answers
 //! [`SubjectAnswer::NotPorted`] for what its stages cannot produce yet, which never fails.
 
+mod bless;
 mod compare;
 mod differences;
 mod error;
@@ -24,8 +25,10 @@ mod raw_text;
 mod rule_ids;
 mod run;
 mod run_root;
+mod stabilized;
 mod subject;
 mod time_limit;
+mod tool_bless;
 mod tool_cases;
 mod tool_compare;
 mod tool_discovery;
@@ -40,6 +43,7 @@ mod ustar_listing;
 mod verdict;
 mod yaml_value;
 
+pub use bless::{BlessSession, BlessSummary, BlessedFile, ExpectedFilesUse};
 pub use compare::{Mismatch, MismatchKind, text_mismatches, value_mismatches};
 pub use differences::{
     Applies, DIFFERENCES_FILE, Difference, DifferenceChange, Differences, differences_problems,
@@ -70,8 +74,8 @@ pub use rule_ids::{
 pub use run::{Selection, run_oracle};
 pub use run_root::{GIT_SOURCE_REPOSITORY, ROOT_TOKEN, RunRoot, prepared_run_root};
 pub use subject::{
-    ApiDeltas, Compilation, CompiledApi, ExpectedDelta, HalfInput, HalfOutput, OracleSubject,
-    SubjectAnswer,
+    ApiDeltas, ApiRecord, Compilation, CompiledApi, ExpectedDelta, HalfInput, HalfOutput,
+    HalfRecord, OracleSubject, SubjectAnswer,
 };
 pub use time_limit::TimeLimitAction;
 pub use tool_cases::{

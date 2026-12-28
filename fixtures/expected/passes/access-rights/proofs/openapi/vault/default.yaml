@@ -26,8 +26,8 @@ paths:
                       x-seampact-derived-from:
                         derivation: rule.proof
                         from:
-                          - api#/surfaces/hooks/routes/events/requires/0
-                          - api#/rules/recentAuth/proof
+                          - "api#/surfaces/hooks/routes/events/requires/0"
+                          - "api#/rules/recentAuth/proof"
                   required:
                     - reauthToken
         x-seampact-unknown-keys:
@@ -108,8 +108,8 @@ paths:
                   x-seampact-derived-from:
                     derivation: rule.proof
                     from:
-                      - api#/surfaces/hooks/routes/ping/requires/0
-                      - api#/rules/recentAuth/proof
+                      - "api#/surfaces/hooks/routes/ping/requires/0"
+                      - "api#/rules/recentAuth/proof"
               required:
                 - reauthToken
         x-seampact-unknown-keys:
@@ -172,7 +172,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/secrets/{secretId}:
+  "/v1/secrets/{secretId}":
     patch:
       operationId: updateSecret
       parameters:
@@ -199,8 +199,8 @@ paths:
                       x-seampact-derived-from:
                         derivation: rule.proof
                         from:
-                          - api#/surfaces/app/routes/secrets/ops/update/requires/0
-                          - api#/rules/recentAuth/proof
+                          - "api#/surfaces/app/routes/secrets/ops/update/requires/0"
+                          - "api#/rules/recentAuth/proof"
                   required:
                     - reauthToken
       responses:
@@ -273,7 +273,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/secrets/{secretId}/reveal:
+  "/v1/secrets/{secretId}/reveal":
     post:
       operationId: revealSecret
       parameters:
@@ -288,7 +288,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: ^[0-9]{6}$
+            pattern: "^[0-9]{6}$"
       requestBody:
         required: true
         content:
@@ -304,10 +304,10 @@ paths:
                   x-seampact-derived-from:
                     derivation: rule.proof
                     from:
-                      - api#/surfaces/app/routes/secrets/member/routes/reveal/requires/1
-                      - api#/rules/recentAuth/proof
-                      - api#/surfaces/app/routes/secrets/member/routes/reveal/requires/2
-                      - api#/rules/sameSession/proof
+                      - "api#/surfaces/app/routes/secrets/member/routes/reveal/requires/1"
+                      - "api#/rules/recentAuth/proof"
+                      - "api#/surfaces/app/routes/secrets/member/routes/reveal/requires/2"
+                      - "api#/rules/sameSession/proof"
               required:
                 - reauthToken
       responses:
@@ -378,7 +378,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/secrets/{secretId}/share:
+  "/v1/secrets/{secretId}/share":
     post:
       operationId: shareSecret
       parameters:
@@ -405,8 +405,8 @@ paths:
                       x-seampact-derived-from:
                         derivation: rule.proof
                         from:
-                          - api#/surfaces/app/routes/secrets/member/routes/share/requires/0
-                          - api#/rules/recentAuth/proof
+                          - "api#/surfaces/app/routes/secrets/member/routes/share/requires/0"
+                          - "api#/rules/recentAuth/proof"
                   required:
                     - reauthToken
       responses:
@@ -508,7 +508,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:
@@ -763,7 +763,7 @@ components:
       name: Hook-Signature
       x-seampact-signature:
         verify: template
-        format: t={ts},v1={sig}
+        format: "t={ts},v1={sig}"
         algorithm: hmac-sha256
         payload: "{ts}.{rawBody}"
         encoding: hex

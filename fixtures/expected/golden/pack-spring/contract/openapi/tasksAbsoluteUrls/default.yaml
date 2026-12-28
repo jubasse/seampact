@@ -106,7 +106,7 @@ paths:
       x-seampact-maturity:
         level: provisional
         source: api
-  /absolute-urls/v1/notes/{noteId}:
+  "/absolute-urls/v1/notes/{noteId}":
     get:
       operationId: getNote
       parameters:

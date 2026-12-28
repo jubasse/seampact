@@ -172,8 +172,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/form-file",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -188,10 +188,6 @@
           "kind": "ref",
           "schema": "FormFileInput"
         },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/formFile/input"
-        },
         "fields": [
           {
             "name": "file",
@@ -199,7 +195,11 @@
               "kind": "file"
             }
           }
-        ]
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/formFile/input"
+        }
       },
       "responses": [
         {
@@ -221,11 +221,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -245,8 +245,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/too-large",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -261,10 +261,6 @@
           "kind": "ref",
           "schema": "TooLargeInput"
         },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/tooLarge/input"
-        },
         "fields": [
           {
             "name": "file",
@@ -272,7 +268,11 @@
               "kind": "file"
             }
           }
-        ]
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/tooLarge/input"
+        }
       },
       "responses": [
         {
@@ -294,11 +294,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -318,8 +318,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/json-file",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -359,11 +359,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -383,8 +383,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/form-scalar",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -425,11 +425,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -449,8 +449,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/form-opaque",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -465,11 +465,11 @@
           "kind": "ref",
           "schema": "FormOpaqueInput"
         },
+        "fields": [],
         "origin": {
           "layer": "api",
           "pointer": "/surfaces/app/routes/formOpaque/input"
-        },
-        "fields": []
+        }
       },
       "responses": [
         {
@@ -491,11 +491,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -516,8 +516,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/form-json-text",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -532,11 +532,11 @@
           "kind": "ref",
           "schema": "FormJsonTextInput"
         },
+        "fields": [],
         "origin": {
           "layer": "api",
           "pointer": "/surfaces/app/routes/formJsonText/input"
-        },
-        "fields": []
+        }
       },
       "responses": [
         {
@@ -558,11 +558,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -582,8 +582,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/multipart-object",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -598,11 +598,11 @@
           "kind": "ref",
           "schema": "MultipartObjectInput"
         },
+        "fields": [],
         "origin": {
           "layer": "api",
           "pointer": "/surfaces/app/routes/multipartObject/input"
-        },
-        "fields": []
+        }
       },
       "responses": [
         {
@@ -624,11 +624,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -648,8 +648,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/multipart-pages",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -664,11 +664,11 @@
           "kind": "ref",
           "schema": "MultipartPagesInput"
         },
+        "fields": [],
         "origin": {
           "layer": "api",
           "pointer": "/surfaces/app/routes/multipartPages/input"
-        },
-        "fields": []
+        }
       },
       "responses": [
         {
@@ -690,11 +690,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -720,8 +720,8 @@
         "idProperty": "reportId"
       },
       "method": "post",
-      "safe": true,
       "path": "/v1/reports/batch",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -736,10 +736,6 @@
           "kind": "ref",
           "schema": "GetReportsBatchInput"
         },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/reports/ops/batch/input"
-        },
         "fields": [
           {
             "name": "file",
@@ -747,7 +743,11 @@
               "kind": "file"
             }
           }
-        ]
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/reports/ops/batch/input"
+        }
       },
       "responses": [
         {
@@ -770,11 +770,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

@@ -248,8 +248,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/drafts/{noteId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -304,11 +304,11 @@
           "pointer": "/surfaces/app/routes/drafts/owner"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

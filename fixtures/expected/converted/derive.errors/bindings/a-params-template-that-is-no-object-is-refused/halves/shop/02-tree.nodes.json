@@ -169,8 +169,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/ping",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -199,11 +199,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

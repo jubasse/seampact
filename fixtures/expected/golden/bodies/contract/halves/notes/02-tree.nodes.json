@@ -282,8 +282,8 @@
         "idProperty": "spaceId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/spaces/{spaceId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -332,11 +332,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -361,8 +361,8 @@
         "idProperty": "noteId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/spaces/{spaceId}/notes",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -388,15 +388,15 @@
               "enum": "NoteState"
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/spaces/member/routes/notes/ops/list/query/state?"
-            },
             "wire": {
               "kind": "text",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/spaces/member/routes/notes/ops/list/query/state?"
             }
           },
           {
@@ -413,15 +413,15 @@
               "maxItems": 4
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/spaces/member/routes/notes/ops/list/query/labels?"
-            },
             "wire": {
               "kind": "list",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/spaces/member/routes/notes/ops/list/query/labels?"
             }
           },
           {
@@ -431,15 +431,15 @@
               "schema": "NoteFilter"
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/spaces/member/routes/notes/ops/list/query/range?"
-            },
             "wire": {
               "kind": "object",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/spaces/member/routes/notes/ops/list/query/range?"
             }
           },
           {
@@ -450,15 +450,15 @@
               "refinements": {}
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/spaces/member/routes/notes/ops/list/query/archived?"
-            },
             "wire": {
               "kind": "boolean",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/spaces/member/routes/notes/ops/list/query/archived?"
             }
           },
           {
@@ -471,15 +471,15 @@
               }
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/spaces/member/routes/notes/ops/list/query/minWords?"
-            },
             "wire": {
               "kind": "number",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/spaces/member/routes/notes/ops/list/query/minWords?"
             }
           }
         ],
@@ -539,11 +539,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -567,8 +567,8 @@
         "idProperty": "noteId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/spaces/{spaceId}/notes/feedback",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -597,10 +597,6 @@
         "schema": {
           "kind": "ref",
           "schema": "Feedback"
-        },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/spaces/member/routes/notes/collection/routes/feedback/input"
         },
         "fields": [
           {
@@ -639,7 +635,11 @@
               "brackets": false
             }
           }
-        ]
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/spaces/member/routes/notes/collection/routes/feedback/input"
+        }
       },
       "responses": [
         {
@@ -652,11 +652,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -680,8 +680,8 @@
         "idProperty": "noteId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/spaces/{spaceId}/notes/attach",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -711,10 +711,6 @@
           "kind": "ref",
           "schema": "AttachNotesInput"
         },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/spaces/member/routes/notes/collection/routes/attach/input"
-        },
         "fields": [
           {
             "name": "file",
@@ -737,7 +733,11 @@
               "kind": "json"
             }
           }
-        ]
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/spaces/member/routes/notes/collection/routes/attach/input"
+        }
       },
       "responses": [
         {
@@ -764,11 +764,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

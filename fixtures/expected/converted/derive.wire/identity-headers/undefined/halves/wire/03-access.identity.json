@@ -327,6 +327,8 @@
         "anonymous",
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -343,9 +345,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "bigNotes": {
       "input": {
@@ -365,6 +365,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -381,9 +383,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "archive": {
       "access": {
@@ -400,6 +400,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -416,9 +418,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "board": {
       "access": {
@@ -457,6 +457,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "derived",
         "header": "X-Csrf-Token",
@@ -473,9 +475,7 @@
             }
           ]
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "comment": {
       "access": {
@@ -493,6 +493,8 @@
       "callerKinds": [
         "identified"
       ],
+      "principalRequires": [],
+      "bindings": [],
       "csrf": {
         "kind": "exempt",
         "reason": "Deleting a comment twice is harmless and the token page is cached.",
@@ -500,9 +502,7 @@
           "layer": "api",
           "pointer": "/surfaces/mixed/routes/comment/csrf"
         }
-      },
-      "principalRequires": [],
-      "bindings": []
+      }
     },
     "jobs": {
       "input": {

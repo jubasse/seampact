@@ -1,7 +1,7 @@
 //! The CLI cases of a tool run: the command's transcript, and each call it recorded replayed on a
 //! fresh run root.
 
-use camino::Utf8Path;
+use camino::{Utf8Path, Utf8PathBuf};
 use indexmap::IndexMap;
 use seampact_js::cmp_utf16;
 use seampact_json::indented_json;
@@ -13,9 +13,10 @@ use crate::generated_compare::{
     DOCUMENT_OWNER, GENERATED_MANIFEST_FILE, generated_file_mismatch, generated_file_pointer,
     holding_directory, is_token_compared, manifest_directory, manifest_v2_mismatches,
 };
-use crate::generator_version::RUST_VERSION;
-use crate::native_tree::read_native_tree;
-use crate::run_root::{ROOT_TOKEN, RunRoot, prepared_run_root};
+use crate::native_tree::{native_tree_directory, read_native_tree};
+use crate::run_root::{RunRoot, prepared_run_root};
+use crate::stabilized::{stabilized_files, stabilized_text, stabilized_written_files};
+use crate::tool_bless::{native_tree_files, recorded_call_text, transcript_text};
 use crate::tool_compare::{line_mismatches, unparsable, written_mismatches};
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath};
 use crate::tool_job::{ToolJob, ToolWork};
@@ -23,9 +24,9 @@ use crate::tool_outputs::{CaseOutcome, ComparedOutput, below, output_file};
 use crate::tool_run::{ToolRun, read_json};
 use crate::tool_subject::{with_short_ids, with_short_ids_in_value};
 use crate::{
-    CliCase, CliCommand, CliStep, ExpectedWrittenFile, OracleError, OutputKind, RecordedUnit,
-    SubjectAnswer, Tool, Transcript, read_cli_case, read_expected_transcript,
-    read_recorded_tool_file,
+    BlessedFile, CliCase, CliCommand, CliStep, ExpectedFilesUse, ExpectedWrittenFile, OracleError,
+    OutputKind, RecordedUnit, SubjectAnswer, Tool, Transcript, read_cli_case,
+    read_expected_transcript, read_recorded_tool_file,
 };
 
 /// The recorded function whose result holds a bundle manifest.
@@ -38,19 +39,24 @@ const NOT_BUILT_CODE: &str = "config.target.not-built";
 /// `generate` and `check`.
 const NATIVE_EXIT: i32 = 0;
 
+/// The directory of a command case's transcripts, under its expected directory.
+const TRANSCRIPT_DIRECTORY: &str = "cli";
+
 /// The command whose written files a native case compares with the recorded tree.
 const GENERATE_COMMAND: &str = "generate";
 
-/// What the Rust version is written as before a comparison.
-const VERSION_TOKEN: &str = "<version>";
+/// The names a command's streams are stabilised under: they hold no source.
+pub(crate) const STDOUT_STREAM: &str = "cli/stdout";
+pub(crate) const STDERR_STREAM: &str = "cli/stderr";
 
 impl ToolRun<'_> {
-    /// Runs the steps of a CLI case on one root, comparing each command with its transcript; the
-    /// first command not ported, or failing, ends the case with that outcome.
+    /// Runs the steps of a CLI case on one root, comparing each command with its transcript or
+    /// blessing it; the first command not ported, or failing, ends the case with that outcome.
     pub(crate) fn cli_case(&self, case: &str) -> Result<CaseOutcome, OracleError> {
         let cli_case = read_cli_case(self.repository_root, case)?;
         let root = run_root_of(&cli_case)?;
         let mut compared = Vec::new();
+        let mut blessed = Vec::new();
         let mut position = 0;
 
         for step in &cli_case.steps {
@@ -64,11 +70,15 @@ impl ToolRun<'_> {
 
             match self.command_case(&cli_case, command, position, root.path())? {
                 CaseOutcome::Compared(outputs) => compared.extend(outputs),
+                CaseOutcome::Blessed(files) => blessed.extend(files),
                 other => return Ok(other),
             }
         }
 
-        Ok(CaseOutcome::Compared(compared))
+        Ok(match self.expected_files {
+            ExpectedFilesUse::Compare => CaseOutcome::Compared(compared),
+            ExpectedFilesUse::Bless => CaseOutcome::Blessed(blessed),
+        })
     }
 
     /// Runs the steps before the command at `position` on `root`; `Some` outcome when one of
@@ -124,6 +134,11 @@ impl ToolRun<'_> {
         let transcript_path = self
             .expected_directory(&cli_case.path)
             .join(&transcript_file);
+
+        if self.expected_files == ExpectedFilesUse::Bless {
+            return Ok(self.blessed_command_case(cli_case, command, transcript_path, root));
+        }
+
         let expected_text = read_text(&transcript_path)?;
         let expected = read_expected_transcript(&transcript_path, &expected_text)?;
 
@@ -133,15 +148,14 @@ impl ToolRun<'_> {
         };
 
         let packages = self.subject.first_party_packages();
-        let root_text = root.as_str();
         let stdout = short_ids_of_family_case(
             cli_case,
-            &without_rust_version(&transcript.stdout.replace(root_text, ROOT_TOKEN)),
+            &stabilized_text(STDOUT_STREAM, &transcript.stdout, Some(root)),
             &packages,
         );
         let stderr = short_ids_of_family_case(
             cli_case,
-            &without_rust_version(&transcript.stderr.replace(root_text, ROOT_TOKEN)),
+            &stabilized_text(STDERR_STREAM, &transcript.stderr, Some(root)),
             &packages,
         );
         let expected_stdout = short_ids_of_family_case(cli_case, &expected.stdout, &packages);
@@ -149,7 +163,8 @@ impl ToolRun<'_> {
         let removed = in_utf16_order(&transcript.removed);
 
         let short_id_of = |package_name: &str| self.subject.target_short_id(package_name);
-        let split = split_generated(&expected.written, &transcript.written, root, &short_id_of)?;
+        let written = stabilized_files(&transcript.written, Some(root));
+        let split = split_generated(&expected.written, &written, root, &short_id_of)?;
 
         let fields = [
             (
@@ -189,6 +204,21 @@ impl ToolRun<'_> {
         )))
     }
 
+    fn blessed_command_case(
+        &self,
+        cli_case: &CliCase,
+        command: &CliCommand,
+        transcript_path: Utf8PathBuf,
+        root: &Utf8Path,
+    ) -> CaseOutcome {
+        let transcript = match self.cli_transcript(cli_case, command, root) {
+            Ok(transcript) => transcript,
+            Err(outcome) => return outcome,
+        };
+
+        blessed_file_outcome(transcript_path, transcript_text(&transcript, root))
+    }
+
     /// What the subject answered for `command`: its transcript, or the outcome that ends the case
     /// (not ported, not built, or an internal error).
     fn cli_transcript(
@@ -217,17 +247,22 @@ impl ToolRun<'_> {
         position: usize,
         root: &Utf8Path,
     ) -> Result<CaseOutcome, OracleError> {
+        if self.expected_files == ExpectedFilesUse::Bless {
+            return self.blessed_native_command_case(cli_case, command, root);
+        }
+
         let transcript = match self.cli_transcript(cli_case, command, root) {
             Ok(transcript) => transcript,
             Err(outcome) => return Ok(outcome),
         };
-        let recorded_tree = if command.argv.first().map(String::as_str) == Some(GENERATE_COMMAND) {
+        let recorded_tree = if is_generate(command) {
             read_native_tree(self.repository_root, &cli_case.path)?
         } else {
             IndexMap::new()
         };
         let short_id_of = |package_name: &str| self.subject.target_short_id(package_name);
-        let split = split_generated(&recorded_tree, &transcript.written, root, &short_id_of)?;
+        let written = stabilized_files(&transcript.written, Some(root));
+        let split = split_generated(&recorded_tree, &written, root, &short_id_of)?;
         let fields = [
             (
                 OutputKind::CliExit,
@@ -252,6 +287,80 @@ impl ToolRun<'_> {
             fields,
             None,
         )))
+    }
+
+    /// The tree of a native case is blessed from its `generate`; its other commands hold nothing,
+    /// so each must still exit 0 and write no file.
+    fn blessed_native_command_case(
+        &self,
+        cli_case: &CliCase,
+        command: &CliCommand,
+        root: &Utf8Path,
+    ) -> Result<CaseOutcome, OracleError> {
+        let transcript = match self.cli_transcript(cli_case, command, root) {
+            Ok(transcript) => transcript,
+            Err(outcome) => return Ok(outcome),
+        };
+
+        if let Some(problem) = native_bless_problem(command, &transcript) {
+            return Ok(CaseOutcome::InternalError(problem));
+        }
+
+        if !is_generate(command) {
+            return Ok(CaseOutcome::Blessed(Vec::new()));
+        }
+
+        let tree_directory = native_tree_directory(self.repository_root, &cli_case.path)?;
+
+        Ok(
+            match native_tree_files(&tree_directory, &transcript.written, root) {
+                Ok(files) => CaseOutcome::Blessed(files),
+                Err(problem) => CaseOutcome::InternalError(problem),
+            },
+        )
+    }
+
+    /// Fails a bless on a command case never blessed and holding no recorded call: the subject
+    /// records none, so the case would be blessed without them in silence.
+    pub(crate) fn refuse_unplanned_recorded_calls(
+        &self,
+        cases: &[ToolCasePath],
+    ) -> Result<(), OracleError> {
+        if self.expected_files != ExpectedFilesUse::Bless {
+            return Ok(());
+        }
+
+        for case in cases {
+            if case.kind != ToolCaseKind::Cli || !self.selects(&case.path) {
+                continue;
+            }
+
+            let directory = self.expected_directory(&case.path);
+            let holds_expected_files = [
+                TRANSCRIPT_DIRECTORY,
+                RecordedUnit::CliConfig.as_str(),
+                RecordedUnit::EditorSchemas.as_str(),
+                RecordedUnit::BundleFetch.as_str(),
+            ]
+            .iter()
+            .any(|entry| directory.join(entry).exists());
+
+            if holds_expected_files || read_cli_case(self.repository_root, &case.path)?.is_native()
+            {
+                continue;
+            }
+
+            return Err(OracleError::Shape {
+                path: directory,
+                problem: "a new command case: its recorded calls cannot be planned, the CLI \
+                          records none. Commit the calls it records as \
+                          <unit>/<NN>-<function>.json, or `{}` as its transcript under cli/ when \
+                          it records none, then bless again"
+                    .to_owned(),
+            });
+        }
+
+        Ok(())
     }
 
     /// One job per recorded call of the unit of `tool` under each selected CLI case.
@@ -342,7 +451,7 @@ impl ToolRun<'_> {
             }
         };
 
-        let actual_text = indented_json(&answer.result).replace(root.path().as_str(), ROOT_TOKEN);
+        let actual_text = stabilized_text(name, &indented_json(&answer.result), Some(root.path()));
         let Ok(actual_result) = serde_json::from_str::<Value>(&actual_text) else {
             return Ok(CaseOutcome::InternalError(format!(
                 "the result of {} is no JSON once the run root is replaced",
@@ -350,6 +459,13 @@ impl ToolRun<'_> {
             )));
         };
 
+        if self.expected_files == ExpectedFilesUse::Bless {
+            let text = recorded_call_text(&recorded, actual_result, &answer.written, root.path());
+
+            return Ok(blessed_file_outcome(path, text));
+        }
+
+        let written = stabilized_written_files(&answer.written, root.path());
         let is_fetch = recorded.call.function == FETCH_BUNDLE_FUNCTION;
         let Some(expected_result) = expected_file.get("result").cloned() else {
             return Err(OracleError::Shape {
@@ -357,27 +473,20 @@ impl ToolRun<'_> {
                 problem: "a recorded call holds its result".to_owned(),
             });
         };
-        let (expected_result, actual_result) = if cli_case.is_family() {
-            let packages = self.subject.first_party_packages();
-
-            (
-                with_short_ids_in_value(&expected_result, &packages),
-                with_short_ids_in_value(&actual_result, &packages),
-            )
-        } else {
-            (expected_result, actual_result)
-        };
-        let expected_result = without_manifest_compiler(expected_result, is_fetch);
-        let actual_result = without_manifest_compiler(actual_result, is_fetch);
+        // The fixtures' configs name the short ids, the recorded results may name the 1.x packages.
+        let packages = self.subject.first_party_packages();
+        let expected_result = without_manifest_compiler(
+            with_short_ids_in_value(&expected_result, &packages),
+            is_fetch,
+        );
+        let actual_result =
+            without_manifest_compiler(with_short_ids_in_value(&actual_result, &packages), is_fetch);
         let mismatches = [
             below(
                 "/result",
                 value_mismatches(&expected_result, &actual_result),
             ),
-            below(
-                "/written",
-                written_mismatches(&recorded.written, &answer.written),
-            ),
+            below("/written", written_mismatches(&recorded.written, &written)),
         ]
         .concat();
 
@@ -407,6 +516,41 @@ fn compared_fields<const FIELDS: usize>(
             actual_text: None,
         })
         .collect()
+}
+
+/// The blessed file at `path`, or the reason it cannot be written as an internal error.
+fn blessed_file_outcome(path: Utf8PathBuf, text: Result<String, String>) -> CaseOutcome {
+    match text {
+        Ok(text) => CaseOutcome::Blessed(vec![BlessedFile::written(path, text)]),
+        Err(problem) => CaseOutcome::InternalError(problem),
+    }
+}
+
+fn is_generate(command: &CliCommand) -> bool {
+    command.argv.first().map(String::as_str) == Some(GENERATE_COMMAND)
+}
+
+/// Why the answer to a command of a native case cannot be blessed.
+fn native_bless_problem(command: &CliCommand, transcript: &Transcript) -> Option<String> {
+    let command_line = command.argv.join(" ");
+
+    if transcript.exit != NATIVE_EXIT {
+        return Some(format!(
+            "`{command_line}` exited {}, expected {NATIVE_EXIT}: {}",
+            transcript.exit,
+            transcript.stderr.trim_end()
+        ));
+    }
+
+    let wrote = !transcript.written.is_empty();
+    let problem = match (is_generate(command), wrote, transcript.removed.is_empty()) {
+        (true, false, _) => "wrote no file",
+        (true, true, false) => "removed files from a fresh tree",
+        (false, true, _) | (false, false, false) => "changed files, only `generate` may",
+        (true, true, true) | (false, false, true) => return None,
+    };
+
+    Some(format!("`{command_line}` {problem}"))
 }
 
 const fn unit_output(unit: RecordedUnit) -> OutputKind {
@@ -685,14 +829,6 @@ fn path_below(directory: &str, relative: &str) -> String {
     }
 }
 
-/// The Rust version in a stream written as `<version>`, as the run root is written `<root>`.
-fn without_rust_version(text: &str) -> String {
-    text.replace(
-        &format!("seampact {RUST_VERSION}"),
-        &format!("seampact {VERSION_TOKEN}"),
-    )
-}
-
 fn run_root_of(case: &CliCase) -> Result<RunRoot, OracleError> {
     prepared_run_root(case).map_err(|problem| OracleError::RunRoot {
         case: case.path.clone(),
@@ -749,7 +885,7 @@ fn read_text(path: &Utf8Path) -> Result<String, OracleError> {
 }
 
 /// `paths` in UTF-16 code unit order, as the TypeScript harness sorts the removed files.
-fn in_utf16_order(paths: &[String]) -> Vec<String> {
+pub(crate) fn in_utf16_order(paths: &[String]) -> Vec<String> {
     let mut sorted = paths.to_vec();
 
     sorted.sort_by(|left, right| cmp_utf16(left, right));
@@ -773,8 +909,6 @@ fn short_ids_of_family_case(
 
 #[cfg(test)]
 mod tests {
-    use camino::Utf8PathBuf;
-
     use super::*;
 
     #[test]

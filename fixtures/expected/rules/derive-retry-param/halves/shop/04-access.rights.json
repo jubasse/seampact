@@ -35,11 +35,11 @@
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perCaller",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/ping/requires/0"
-          },
-          "bucket": "perCaller"
+          }
         }
       ],
       "fieldRights": []

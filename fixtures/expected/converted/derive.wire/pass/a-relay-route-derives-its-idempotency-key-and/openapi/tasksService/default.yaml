@@ -9,7 +9,7 @@ x-seampact-api:
     right: callerService
 x-seampact-format: bare
 paths:
-  /internal/v1/channels/{channelId}/tasks/{taskId}:
+  "/internal/v1/channels/{channelId}/tasks/{taskId}":
     get:
       operationId: getTask
       parameters:
@@ -113,7 +113,7 @@ paths:
       x-seampact-relays:
         api: tasks
         operationId: getTask
-  /internal/v1/channels/{channelId}/tasks/{taskId}/assign:
+  "/internal/v1/channels/{channelId}/tasks/{taskId}/assign":
     post:
       operationId: assignTask
       parameters:

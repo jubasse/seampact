@@ -161,8 +161,8 @@
         "idProperty": "projectId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/projects/{projectId}/touch",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -206,11 +206,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

@@ -172,8 +172,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v3/v2/audit_log",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -202,11 +202,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -226,8 +226,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v3/v2/days/{day}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -270,11 +270,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

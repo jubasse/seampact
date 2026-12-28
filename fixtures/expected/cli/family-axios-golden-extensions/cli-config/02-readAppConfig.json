@@ -20,7 +20,7 @@
         {
           "entry": {
             "id": "types",
-            "use": "@seampact/codegen-ts",
+            "use": "ts",
             "apis": [
               "studio"
             ]
@@ -30,7 +30,7 @@
         {
           "entry": {
             "id": "client",
-            "use": "@seampact/codegen-axios",
+            "use": "axios",
             "apis": [
               "studio"
             ],

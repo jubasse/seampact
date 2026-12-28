@@ -3,5 +3,5 @@ sources:
   notes: { package: '@seampact-fixtures/notes', version: 1.0.0, integrity: 'sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=' }
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: "ts"
     apis: [notes]

@@ -34,7 +34,7 @@ paths:
           x-seampact-errors:
             - code: TASK_NOT_FOUND
               derivedFrom: node.errors
-              origin: api#/surfaces/app
+              origin: "api#/surfaces/app"
         "429":
           description: api.rate_limited
           content:
@@ -44,9 +44,9 @@ paths:
           x-seampact-errors:
             - code: api.rate_limited
               derivedFrom: node.errors
-              origin: api#/surfaces/app/routes/me
+              origin: "api#/surfaces/app/routes/me"
         "500":
-          description: api.internal, shop.failed
+          description: "api.internal, shop.failed"
           content:
             application/problem+json:
               schema:
@@ -69,7 +69,7 @@ paths:
           x-seampact-errors:
             - code: shop.maintenance
               derivedFrom: node.errors
-              origin: api#/surfaces/app
+              origin: "api#/surfaces/app"
       security: []
       x-seampact-access:
         public: The fixture checks error declarations only.
@@ -106,7 +106,7 @@ paths:
           x-seampact-errors:
             - code: TASK_NOT_FOUND
               derivedFrom: node.errors
-              origin: api#/surfaces/app
+              origin: "api#/surfaces/app"
         "409":
           description: members.full
           content:
@@ -116,9 +116,9 @@ paths:
           x-seampact-errors:
             - code: members.full
               derivedFrom: node.errors
-              origin: api#/surfaces/app/routes/members/collection
+              origin: "api#/surfaces/app/routes/members/collection"
         "500":
-          description: api.internal, shop.failed
+          description: "api.internal, shop.failed"
           content:
             application/problem+json:
               schema:
@@ -141,7 +141,7 @@ paths:
           x-seampact-errors:
             - code: shop.maintenance
               derivedFrom: node.errors
-              origin: api#/surfaces/app
+              origin: "api#/surfaces/app"
       security: []
       x-seampact-access:
         public: The fixture checks error declarations only.
@@ -150,7 +150,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/members/{userId}:
+  "/v1/members/{userId}":
     get:
       operationId: getUser
       parameters:
@@ -184,7 +184,7 @@ paths:
           x-seampact-errors:
             - code: TASK_NOT_FOUND
               derivedFrom: member.notFound
-              origin: api#/surfaces/app
+              origin: "api#/surfaces/app"
         "409":
           description: members.full
           content:
@@ -194,7 +194,7 @@ paths:
           x-seampact-errors:
             - code: members.full
               derivedFrom: node.errors
-              origin: api#/surfaces/app/routes/members/member
+              origin: "api#/surfaces/app/routes/members/member"
         "410":
           description: 404-gone
           content:
@@ -204,9 +204,9 @@ paths:
           x-seampact-errors:
             - code: 404-gone
               derivedFrom: node.errors
-              origin: api#/surfaces/app/routes/members/member
+              origin: "api#/surfaces/app/routes/members/member"
         "500":
-          description: api.internal, shop.failed
+          description: "api.internal, shop.failed"
           content:
             application/problem+json:
               schema:
@@ -229,7 +229,7 @@ paths:
           x-seampact-errors:
             - code: shop.maintenance
               derivedFrom: node.errors
-              origin: api#/surfaces/app
+              origin: "api#/surfaces/app"
       security: []
       x-seampact-access:
         public: The fixture checks error declarations only.
@@ -260,9 +260,9 @@ paths:
           x-seampact-errors:
             - code: TASK_NOT_FOUND
               derivedFrom: node.errors
-              origin: api#/surfaces/app
+              origin: "api#/surfaces/app"
         "500":
-          description: api.internal, shop.failed
+          description: "api.internal, shop.failed"
           content:
             application/problem+json:
               schema:
@@ -277,7 +277,7 @@ paths:
             - code: shop.failed
               derivedFrom: conventions.every
         "503":
-          description: E1042, shop.maintenance
+          description: "E1042, shop.maintenance"
           content:
             application/problem+json:
               schema:
@@ -289,10 +289,10 @@ paths:
           x-seampact-errors:
             - code: E1042
               derivedFrom: node.errors
-              origin: api#/surfaces/app/routes/ping
+              origin: "api#/surfaces/app/routes/ping"
             - code: shop.maintenance
               derivedFrom: node.errors
-              origin: api#/surfaces/app/routes/ping
+              origin: "api#/surfaces/app/routes/ping"
         "504":
           description: ping.slow
           content:
@@ -302,7 +302,7 @@ paths:
           x-seampact-errors:
             - code: ping.slow
               derivedFrom: node.errors
-              origin: api#/surfaces/app/routes/ping
+              origin: "api#/surfaces/app/routes/ping"
       security: []
       x-seampact-access:
         public: The fixture checks error declarations only.
@@ -354,7 +354,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:

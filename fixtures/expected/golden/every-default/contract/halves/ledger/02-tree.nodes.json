@@ -169,6 +169,27 @@
         "pointer": "/conventions/deprecation/successorRel"
       }
     },
+    "ops.create.status": {
+      "value": 200,
+      "origin": {
+        "layer": "api",
+        "pointer": "/conventions/ops/create/status"
+      }
+    },
+    "ops.update.method": {
+      "value": "put",
+      "origin": {
+        "layer": "api",
+        "pointer": "/conventions/ops/update/method"
+      }
+    },
+    "ops.batch.path": {
+      "value": "lookup",
+      "origin": {
+        "layer": "api",
+        "pointer": "/conventions/ops/batch/path"
+      }
+    },
     "operationIds.order": {
       "value": "nounVerb",
       "origin": {
@@ -241,27 +262,6 @@
       "origin": {
         "layer": "api",
         "pointer": "/conventions/errors/derived"
-      }
-    },
-    "ops.create.status": {
-      "value": 200,
-      "origin": {
-        "layer": "api",
-        "pointer": "/conventions/ops/create/status"
-      }
-    },
-    "ops.update.method": {
-      "value": "put",
-      "origin": {
-        "layer": "api",
-        "pointer": "/conventions/ops/update/method"
-      }
-    },
-    "ops.batch.path": {
-      "value": "lookup",
-      "origin": {
-        "layer": "api",
-        "pointer": "/conventions/ops/batch/path"
       }
     }
   },
@@ -693,8 +693,8 @@
         "idProperty": "entryId"
       },
       "method": "get",
-      "safe": true,
       "path": "/entries",
+      "safe": true,
       "params": {
         "path": [],
         "query": [
@@ -705,15 +705,15 @@
               "schema": "EntryFilter"
             },
             "required": true,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/entries/ops/list/query/filter"
-            },
             "wire": {
               "kind": "object",
               "style": "deepObject",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/entries/ops/list/query/filter"
             }
           },
           {
@@ -727,15 +727,15 @@
               "maxItems": 2
             },
             "required": true,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/entries/ops/list/query/kinds"
-            },
             "wire": {
               "kind": "list",
               "style": "form",
               "explode": false,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/entries/ops/list/query/kinds"
             }
           }
         ],
@@ -800,11 +800,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "house",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "house",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -829,8 +829,8 @@
         "idProperty": "entryId"
       },
       "method": "post",
-      "safe": false,
       "path": "/entries",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -880,11 +880,11 @@
           }
         }
       ],
-      "format": "house",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "house",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -910,8 +910,8 @@
         "idProperty": "entryId"
       },
       "method": "post",
-      "safe": true,
       "path": "/entries/lookup",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -957,11 +957,11 @@
           }
         }
       ],
-      "format": "house",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "house",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -987,8 +987,8 @@
         "idProperty": "entryId"
       },
       "method": "get",
-      "safe": true,
       "path": "/entries/{entryId}",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1042,11 +1042,11 @@
           }
         }
       ],
-      "format": "house",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "house",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1072,8 +1072,8 @@
         "idProperty": "entryId"
       },
       "method": "put",
-      "safe": false,
       "path": "/entries/{entryId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1138,11 +1138,11 @@
           }
         }
       ],
-      "format": "house",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "house",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1168,8 +1168,8 @@
         "idProperty": "entryId"
       },
       "method": "delete",
-      "safe": false,
       "path": "/entries/{entryId}",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -1218,11 +1218,11 @@
           }
         }
       ],
-      "format": "house",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "house",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -1248,8 +1248,8 @@
         "idProperty": "entryId"
       },
       "method": "get",
-      "safe": true,
       "path": "/entries/{entryId}/closing_balance",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -1303,8 +1303,6 @@
           }
         }
       ],
-      "format": "house",
-      "examples": {},
       "deprecated": {
         "since": "2026-01-01",
         "sunset": "2027-01-01",
@@ -1321,7 +1319,9 @@
       },
       "upstream": [],
       "internal": false,
+      "format": "house",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

@@ -1,5 +1,15 @@
 dir	xtask/src		Workspace tasks of the Rust port, run as `cargo xtask <ta...
 sub	xtask/src/ci	cargo xtask ci: the fast CI tier, its selection of a chan...
+file	xtask/src/bless.rs	What `cargo xtask oracle --bless` adds to a run: it starts from committed expected files, writes what passing runs produce until one chan...
+sym	xtask/src/bless.rs	BlessEnding	enum	pub		How a bless ended: the expected files hold what it wrote only when it settled.
+sym	xtask/src/bless.rs	EXPECTED_DIRECTORY	constant	private		The directory a bless writes to.
+sym	xtask/src/bless.rs	MOST_BLESS_RUNS	constant	private		The runs a bless may take, the last one changing nothing: a change can move one half a run, then the tools read what the halves wrote.
+sym	xtask/src/bless.rs	NAMED_CHANGES	constant	private		The uncommitted paths a refusal names, so its message stays short.
+sym	xtask/src/bless.rs	bless_until_settled	function	pub		Writes what `run` blesses until a run changes nothing, in at most [`MOST_BLESS_RUNS`] runs and only while each run leaves files never see...
+sym	xtask/src/bless.rs	counts	function	private	5	
+sym	xtask/src/bless.rs	ending_lines	function	pub		The lines that say how a bless ended, with the counts of `scripts/oracle/excluded.json`.
+sym	xtask/src/bless.rs	refuse_uncommitted_expected_files	function	pub		Refuses to bless over uncommitted changes of the expected files, which the bless would mix with its own and `git restore` could no longer...
+sym	xtask/src/bless.rs	run_until_settled	function	private	2	
 file	xtask/src/ci.rs	The fast CI tier, run as `cargo xtask ci <command>`: what a change needs checked, and the checks.
 sym	xtask/src/ci.rs	app	module	private		
 sym	xtask/src/ci.rs	binary	module	private		
@@ -17,17 +27,20 @@ sym	xtask/src/ci.rs	touched_paths	module	private
 sym	xtask/src/ci.rs	typescript	module	private		
 file	xtask/src/compiler_tasks.rs	The command lines of `gate` and `oracle`, the tasks that link the compiler.
 sym	xtask/src/compiler_tasks.rs	ALL_MISMATCHES_FLAG	constant	private		The flag that lists every failing file of a failing fixture, not the first mismatch only.
+sym	xtask/src/compiler_tasks.rs	BLESS_FLAG	constant	private		The flag that makes the outputs of the run the expected files.
 sym	xtask/src/compiler_tasks.rs	FAIL_FAST_FLAG	constant	private		The flag that leaves out the build and test steps once a read-only step fails.
 sym	xtask/src/compiler_tasks.rs	HALF_FLAG	constant	private		The flag that compares one pass half alone.
 sym	xtask/src/compiler_tasks.rs	OracleEnding	enum	private		How one oracle run ended.
 sym	xtask/src/compiler_tasks.rs	OracleEnding.exit_code	method	private		
 sym	xtask/src/compiler_tasks.rs	TIME_LIMIT_FLAG	constant	private		The flag that sets the seconds one fixture may take.
 sym	xtask/src/compiler_tasks.rs	TOOL_FLAG	constant	private		The flag that runs one tool alone.
+sym	xtask/src/compiler_tasks.rs	bless_run	function	private	2	An oracle run that blesses, run again until it changes nothing.
 sym	xtask/src/compiler_tasks.rs	gate_mode	function	private	2	The mode of `gate [--fail-fast]`, or `None` when the arguments are not that.
 sym	xtask/src/compiler_tasks.rs	gate_task	function	private	2	
-sym	xtask/src/compiler_tasks.rs	oracle_request	function	private	3	The request of `oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>] [--all-mismatches]`, or `None` when the argument...
+sym	xtask/src/compiler_tasks.rs	oracle_request	function	private	3	The request of `oracle [<glob>] [--half <name> | --tool <name>] [--time-limit <seconds>] [--all-mismatches]`, or of `oracle --bless [<glo...
 sym	xtask/src/compiler_tasks.rs	oracle_run	function	private	2	
 sym	xtask/src/compiler_tasks.rs	oracle_task	function	private	2	
+sym	xtask/src/compiler_tasks.rs	refused	function	private	3	
 sym	xtask/src/compiler_tasks.rs	run_gate_command	function	pub		Runs `gate <arguments>`.
 sym	xtask/src/compiler_tasks.rs	run_oracle_command	function	pub		Runs `oracle <arguments>`.
 sym	xtask/src/compiler_tasks.rs	run_oracle_runs	function	pub		Runs `oracle` once per argument list of `runs`, every one whatever the others answer; an argument list `oracle` does not take refuses all...
@@ -58,7 +71,6 @@ sym	xtask/src/gate.rs	run_gate	function	pub		Runs the gate steps and returns the
 file	xtask/src/gate_stamp.rs	The record of a gate that passed on a clean tree: `wave.sh land` skips its own gate when the stamp names the commit it is about to push.
 sym	xtask/src/gate_stamp.rs	GATE_STAMP_FILE	constant	private		The stamp file, relative to the workspace root.
 sym	xtask/src/gate_stamp.rs	clear_gate_stamp	function	pub		Removes the stamp before a gate runs, so a failed run never leaves an earlier pass behind.
-sym	xtask/src/gate_stamp.rs	git_output	function	private	3	
 sym	xtask/src/gate_stamp.rs	stamp_text	function	private	2	The stamp for a clean tree (an empty `git status --porcelain`), `None` for a tree with changes.
 sym	xtask/src/gate_stamp.rs	write_gate_stamp	function	pub		Writes the HEAD commit into the stamp after a passing gate, when the tree has no change.
 file	xtask/src/gate_steps.rs	The steps of the gate that do not link the compiler, and how a batch of steps runs.
@@ -75,15 +87,19 @@ sym	xtask/src/gate_steps.rs	command_and_deps_steps	function	pub		The command ste
 sym	xtask/src/gate_steps.rs	print_reports	function	pub		Prints what each step wrote, in step order, then one line a step.
 sym	xtask/src/gate_steps.rs	run_batch	function	pub		Runs `steps` at the same time and gives their reports in the order of `steps`.
 sym	xtask/src/gate_steps.rs	run_command_step	function	private	2	
+file	xtask/src/git.rs	The answers of `git` about the workspace.
+sym	xtask/src/git.rs	git_output	function	pub		What `git <arguments>` prints at `workspace_root`, `None` when git cannot run or fails.
 file	xtask/src/main.rs	Workspace tasks of the Rust port, run as `cargo xtask <task>` from anywhere in the workspace.
 sym	xtask/src/main.rs	EXIT_USAGE	constant	private		The exit code of a command line that names no known task or selects nothing.
 sym	xtask/src/main.rs	USAGE	constant	private		
+sym	xtask/src/main.rs	bless	module	private		
 sym	xtask/src/main.rs	ci	module	private		
 sym	xtask/src/main.rs	compiler_tasks	module	private		
 sym	xtask/src/main.rs	deps	module	private		
 sym	xtask/src/main.rs	gate	module	private	2	
 sym	xtask/src/main.rs	gate_stamp	module	private		
 sym	xtask/src/main.rs	gate_steps	module	private		
+sym	xtask/src/main.rs	git	module	private		
 sym	xtask/src/main.rs	main	function	private		
 sym	xtask/src/main.rs	oracle	module	private		
 sym	xtask/src/main.rs	outcome	module	private		
@@ -109,7 +125,9 @@ sym	xtask/src/oracle.rs	ORACLE_STEP	constant	private
 sym	xtask/src/oracle.rs	OracleOutcome	struct	pub		The verdicts of one oracle task: the compiler's when it ran, the tools' when they ran.
 sym	xtask/src/oracle.rs	OracleOutcome.failing_files_listing	method	pub		Every failing file of every failing fixture, the compiler's then the tools', capped per fixture and per file; empty when nothing fails.
 sym	xtask/src/oracle.rs	OracleOutcome.fmt	method	public	3	
+sym	xtask/src/oracle.rs	OracleOutcome.of_tool_bless	method	pub(crate)		What a tool run of a bless gives: the files to write and the problems that fail it.
 sym	xtask/src/oracle.rs	OracleOutcome.passed	method	pub	2	Whether every verdict passes.
+sym	xtask/src/oracle.rs	OracleOutcome.write_blessed	method	pub		Writes through `session` the expected files the compiler and tool runs of a bless produced, none at all unless every verdict passes; `Non...
 sym	xtask/src/oracle.rs	OracleRequest	struct	pub		What one oracle task compares: the compiler's selection, and the one tool when `--tool` names it (the compiler is then left out).
 sym	xtask/src/oracle.rs	ToolsRun	typedef	private		What the tool runs gave.
 sym	xtask/src/oracle.rs	compiler_subject	function	private		
@@ -120,6 +138,7 @@ sym	xtask/src/oracle.rs	run_compiler	function	private	2
 sym	xtask/src/oracle.rs	run_compiler_beside_tools	function	private	2	The compiler run and the tool runs at the same time, within `thread_cap` threads: the compiler runs on the caller's thread and counts as ...
 sym	xtask/src/oracle.rs	run_oracle_task	function	pub		Runs the oracle on `request` and gives its verdicts: the compiler, then every tool; one tool alone with `--tool`; the compiler alone with...
 sym	xtask/src/oracle.rs	stop_on_time_limit	function	private		
+sym	xtask/src/oracle.rs	time_limit_message	function	private	2	What the watcher says before it ends the process, a bless with nothing put back.
 sym	xtask/src/oracle.rs	unplugged_compiler_problem	function	private		Why the oracle cannot vouch for the workspace: a compiler crate exists and no subject is plugged into [`compiler_subject`], so every fixt...
 file	xtask/src/outcome.rs	The result of one gate step and its one-line report.
 sym	xtask/src/outcome.rs	StepOutcome	enum	pub		How one gate step ended.

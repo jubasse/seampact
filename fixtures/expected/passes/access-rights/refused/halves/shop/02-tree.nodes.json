@@ -211,8 +211,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/health",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -241,11 +241,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -269,8 +269,8 @@
         "type": "brands"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/brands",
+      "safe": true,
       "params": {
         "path": [],
         "query": [],
@@ -315,11 +315,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -344,8 +344,8 @@
         "idProperty": "itemId"
       },
       "method": "get",
-      "safe": true,
       "path": "/v1/shops/{shopId}/items",
+      "safe": true,
       "params": {
         "path": [
           {
@@ -405,11 +405,11 @@
           "pointer": "/conventions/paging/default"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -434,8 +434,8 @@
         "idProperty": "itemId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/shops/{shopId}/items/{itemId}/restock",
+      "safe": false,
       "params": {
         "path": [
           {
@@ -493,11 +493,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

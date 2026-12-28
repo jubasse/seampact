@@ -241,8 +241,8 @@
       },
       "surface": "app",
       "method": "get",
-      "safe": true,
       "path": "/v1/queried",
+      "safe": true,
       "params": {
         "path": [],
         "query": [
@@ -254,15 +254,15 @@
               "refinements": {}
             },
             "required": false,
-            "origin": {
-              "layer": "api",
-              "pointer": "/surfaces/app/routes/queried/query/cursor?"
-            },
             "wire": {
               "kind": "text",
               "style": "form",
               "explode": true,
               "brackets": false
+            },
+            "origin": {
+              "layer": "api",
+              "pointer": "/surfaces/app/routes/queried/query/cursor?"
             }
           }
         ],
@@ -307,11 +307,11 @@
           "pointer": "/surfaces/app/routes/queried/paging"
         }
       },
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

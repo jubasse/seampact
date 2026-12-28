@@ -1,4 +1,11 @@
 {
+  "api": {
+    "wire": {
+      "int64": "string",
+      "outputEnums": "enum",
+      "urls": "relative"
+    }
+  },
   "operations": {
     "getTask": {
       "params": {
@@ -220,6 +227,9 @@
           }
         ]
       },
+      "input": {
+        "bodyLimitBytes": 1048576
+      },
       "responses": {
         "0": {
           "headers": [
@@ -243,9 +253,6 @@
             }
           ]
         }
-      },
-      "input": {
-        "bodyLimitBytes": 1048576
       },
       "concurrency": {
         "derivedFrom": {
@@ -285,13 +292,6 @@
           "pointer": "/api/maturity"
         }
       }
-    }
-  },
-  "api": {
-    "wire": {
-      "int64": "string",
-      "outputEnums": "enum",
-      "urls": "relative"
     }
   }
 }

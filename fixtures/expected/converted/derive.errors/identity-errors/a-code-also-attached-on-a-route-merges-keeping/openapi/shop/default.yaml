@@ -39,7 +39,7 @@ paths:
           x-seampact-errors:
             - code: shop.suspended
               derivedFrom: identity.authenticate
-              origin: api#/identities/viewer/errors/0
+              origin: "api#/identities/viewer/errors/0"
         "500":
           description: api.internal
           content:
@@ -119,7 +119,7 @@ paths:
           x-seampact-errors:
             - code: shop.suspended
               derivedFrom: node.errors
-              origin: api#/surfaces/app/routes/poke
+              origin: "api#/surfaces/app/routes/poke"
         "500":
           description: api.internal
           content:
@@ -143,7 +143,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:

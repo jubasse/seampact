@@ -1,14 +1,22 @@
 //! One tool case planned to run on any thread: its tool, the case it settles as and what to run.
 
+use camino::Utf8PathBuf;
+
 use crate::tool_outputs::CaseOutcome;
 use crate::tool_run::ToolRun;
-use crate::{Fixture, OracleError, RecordedUnit, Tool};
+use crate::{BlessedFile, Fixture, OracleError, RecordedUnit, Tool};
 
 /// What a job runs.
 #[derive(Debug, Clone)]
 pub(crate) enum ToolWork {
-    /// One api of a fixture, converted from its expected IR.
-    OpenapiFixture { fixture: Fixture, api: String },
+    /// One api of a fixture, converted from the IR this run compiled, else from its expected one.
+    OpenapiFixture {
+        fixture: Fixture,
+        api: String,
+        compiled_ir: Option<String>,
+    },
+    /// The expected files of an api that no longer compiles, which a bless removes.
+    Removed { files: Vec<Utf8PathBuf> },
     /// A converted OpenAPI case.
     OpenapiConverted,
     /// A merge case.
@@ -48,7 +56,14 @@ impl ToolJob {
     /// Runs the case and compares its outputs; nothing is settled yet.
     pub(crate) fn run(&self, context: &ToolRun<'_>) -> Result<CaseOutcome, OracleError> {
         match &self.work {
-            ToolWork::OpenapiFixture { fixture, api } => context.fixture_openapi_case(fixture, api),
+            ToolWork::OpenapiFixture {
+                fixture,
+                api,
+                compiled_ir,
+            } => context.fixture_openapi_case(fixture, api, compiled_ir.as_deref()),
+            ToolWork::Removed { files } => Ok(CaseOutcome::Blessed(
+                files.iter().cloned().map(BlessedFile::removed).collect(),
+            )),
             ToolWork::OpenapiConverted => context.converted_openapi_case(&self.case),
             ToolWork::Merge => context.merge_case(&self.case),
             ToolWork::Lint { fixture, api } => context.lint_case(fixture, api),

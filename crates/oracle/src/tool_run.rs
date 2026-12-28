@@ -13,14 +13,14 @@ use crate::matcher::DifferenceLedger;
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath, discover_tool_cases};
 use crate::tool_job::{ToolJob, ToolWork};
 use crate::tool_outputs::{
-    CaseOutcome, NamedOutput, OutputFormat, api_output_file, compare_outputs, expected_output,
-    json_output, output_file,
+    CaseOutcome, NamedOutput, OutputFormat, api_output_file, blessed_outputs, compare_outputs,
+    expected_output, json_output, output_file,
 };
 use crate::tool_settlement::ToolSettlement;
 use crate::{
-    BundleAnswer, EXPECTED_DIRECTORY, FIXTURES_DIRECTORY, Fixture, FixtureGlob, OpenApiAnswer,
-    OracleError, OutputKind, SubjectAnswer, Tool, ToolSubject, ToolTally, ToolVerdict,
-    discover_fixtures, read_bundle_case, read_diff_case, read_merge_case,
+    BundleAnswer, EXPECTED_DIRECTORY, ExpectedFilesUse, FIXTURES_DIRECTORY, Fixture, FixtureGlob,
+    OpenApiAnswer, OracleError, OutputKind, SubjectAnswer, Tool, ToolSubject, ToolTally,
+    ToolVerdict, discover_fixtures, read_bundle_case, read_diff_case, read_merge_case,
 };
 
 /// What a tool run compares.
@@ -30,6 +30,8 @@ pub struct ToolSelection {
     pub tool: Option<Tool>,
     /// The cases, every one when absent; the global `diff-table` case runs only without a glob.
     pub case_glob: Option<FixtureGlob>,
+    /// Whether the outputs are compared with the expected files or blessed as them.
+    pub expected_files: ExpectedFilesUse,
 }
 
 /// The options file of a fixture or converted OpenAPI case.
@@ -51,7 +53,8 @@ const DIFF_TABLE_CASE: &str = "diff-table";
 ///
 /// Every case of every selected tool is a job: the jobs of all tools share the `thread_cap`
 /// threads, and their outcomes are settled afterwards in tool and case order, so the verdict is
-/// the one a run case after case gives.
+/// the one a run case after case gives. A bless run compares nothing: its verdict holds the files
+/// to write, and a case that gives none is a problem.
 ///
 /// # Errors
 ///
@@ -73,6 +76,7 @@ pub fn run_tools(
         repository_root,
         case_glob: selection.case_glob.as_ref(),
         subject,
+        expected_files: selection.expected_files,
     };
 
     let mut jobs = Vec::new();
@@ -88,7 +92,8 @@ pub fn run_tools(
         |job| job.run(&context),
     )?;
 
-    let mut settlement = ToolSettlement::new(DifferenceLedger::new(differences.differences));
+    let ledger = DifferenceLedger::new(differences.differences);
+    let mut settlement = ToolSettlement::new(ledger, selection.expected_files);
     let mut tallies = Vec::with_capacity(tools.len());
     let mut outcomes = jobs.iter().zip(outcomes).peekable();
 
@@ -118,11 +123,20 @@ fn start_rank(tool: Tool) -> usize {
         .unwrap_or(SLOWEST_FIRST.len())
 }
 
+/// The apis of one fixture that lint and openapi run for.
+struct PlannedApis {
+    /// Each api, with the IR this run compiled when blessing; without one the expected IR is read.
+    apis: Vec<(String, Option<String>)>,
+    /// The apis with expected files that no longer compile to an IR, none but when blessing.
+    gone: Vec<String>,
+}
+
 /// What the cases of one tool run share: the repository, the case selection and the subject.
 pub(crate) struct ToolRun<'run> {
     pub(crate) repository_root: &'run Utf8Path,
     pub(crate) case_glob: Option<&'run FixtureGlob>,
     pub(crate) subject: &'run dyn ToolSubject,
+    pub(crate) expected_files: ExpectedFilesUse,
 }
 
 impl ToolRun<'_> {
@@ -142,7 +156,11 @@ impl ToolRun<'_> {
             Tool::CliConfig | Tool::EditorSchemas | Tool::BundleFetch => {
                 self.plan_recorded(tool, cases)
             }
-            Tool::Cli => Ok(self.plan_cases(tool, cases, ToolCaseKind::Cli, &ToolWork::Cli)),
+            Tool::Cli => {
+                self.refuse_unplanned_recorded_calls(cases)?;
+
+                Ok(self.plan_cases(tool, cases, ToolCaseKind::Cli, &ToolWork::Cli))
+            }
         }
     }
 
@@ -154,6 +172,33 @@ impl ToolRun<'_> {
     /// The expected directory of the case at `path`.
     pub(crate) fn expected_directory(&self, path: &str) -> Utf8PathBuf {
         self.repository_root.join(EXPECTED_DIRECTORY).join(path)
+    }
+
+    /// The outcome of an answer: not ported, an internal error, or its files compared with
+    /// `expected` or blessed in their place.
+    fn outcome<Output>(
+        &self,
+        expected_directory: &Utf8Path,
+        answer: SubjectAnswer<Output>,
+        expected: Vec<NamedOutput>,
+        actual_of: impl FnOnce(Output) -> Vec<NamedOutput>,
+    ) -> Result<CaseOutcome, OracleError> {
+        let actual = match answer {
+            SubjectAnswer::NotPorted => return Ok(CaseOutcome::NotPorted),
+            SubjectAnswer::InternalError { message } => {
+                return Ok(CaseOutcome::InternalError(message));
+            }
+            SubjectAnswer::Ported(output) => actual_of(output),
+        };
+
+        Ok(match self.expected_files {
+            ExpectedFilesUse::Compare => {
+                CaseOutcome::Compared(compare_outputs(expected_directory, expected, actual)?)
+            }
+            ExpectedFilesUse::Bless => {
+                CaseOutcome::Blessed(blessed_outputs(expected_directory, expected, actual))
+            }
+        })
     }
 
     /// One job of `work` per selected case of `kind`, in case order.
@@ -179,14 +224,25 @@ impl ToolRun<'_> {
                 continue;
             }
 
-            for api in self.expected_api_names(&fixture)? {
+            let planned = self.planned_apis(&fixture)?;
+
+            for (api, compiled_ir) in planned.apis {
                 let case = fixture.path.clone();
                 let work = ToolWork::OpenapiFixture {
                     fixture: fixture.clone(),
                     api,
+                    compiled_ir,
                 };
 
                 jobs.push(ToolJob::new(Tool::Openapi, case, work));
+            }
+
+            for api in planned.gone {
+                let work = ToolWork::Removed {
+                    files: self.openapi_files(&fixture.path, &api)?,
+                };
+
+                jobs.push(ToolJob::new(Tool::Openapi, fixture.path.clone(), work));
             }
         }
 
@@ -200,18 +256,75 @@ impl ToolRun<'_> {
         Ok(jobs)
     }
 
-    /// The api of `fixture` the job names, converted from its expected IR.
+    /// The apis of `fixture` lint and openapi run for: those with an expected IR, or when blessing
+    /// those this run compiles.
+    fn planned_apis(&self, fixture: &Fixture) -> Result<PlannedApis, OracleError> {
+        let expected = self.expected_api_names(fixture)?;
+
+        if self.expected_files == ExpectedFilesUse::Compare {
+            return Ok(PlannedApis {
+                apis: expected.into_iter().map(|api| (api, None)).collect(),
+                gone: Vec::new(),
+            });
+        }
+
+        let unplanned = |problem: String| OracleError::Shape {
+            path: fixture.directory.clone(),
+            problem,
+        };
+        let compiled = match self.subject.compiled_irs(fixture) {
+            SubjectAnswer::Ported(compiled) => compiled,
+            SubjectAnswer::NotPorted => {
+                return Err(unplanned("no subject compiles this fixture".to_owned()));
+            }
+            SubjectAnswer::InternalError { message } => return Err(unplanned(message)),
+        };
+        let gone = expected
+            .into_iter()
+            .filter(|api| !compiled.contains_key(api))
+            .collect();
+
+        Ok(PlannedApis {
+            apis: compiled
+                .into_iter()
+                .map(|(api, ir)| (api, Some(ir)))
+                .collect(),
+            gone,
+        })
+    }
+
+    /// The expected OpenAPI files of `api`.
+    fn openapi_files(&self, case: &str, api: &str) -> Result<Vec<Utf8PathBuf>, OracleError> {
+        let directory = self.expected_directory(case);
+        let mut names = vec![format!("openapi/{api}.refusals.json")];
+
+        files_below(
+            &directory.join("openapi").join(api),
+            &format!("openapi/{api}"),
+            &mut names,
+        )?;
+
+        Ok(names.iter().map(|name| directory.join(name)).collect())
+    }
+
+    /// The api of `fixture` the job names, converted from `compiled_ir`, else from its expected IR.
     pub(crate) fn fixture_openapi_case(
         &self,
         fixture: &Fixture,
         api: &str,
+        compiled_ir: Option<&str>,
     ) -> Result<CaseOutcome, OracleError> {
         let options = read_optional_json(&fixture.directory.join(OPENAPI_OPTIONS_FILE))?;
-        let ir = read_json(
-            &self
-                .expected_directory(&fixture.path)
-                .join(format!("ir/{api}.json")),
-        )?;
+        let ir_path = self
+            .expected_directory(&fixture.path)
+            .join(format!("ir/{api}.json"));
+        let ir = match compiled_ir {
+            Some(text) => serde_json::from_str(text).map_err(|source| OracleError::Json {
+                path: ir_path,
+                source,
+            })?,
+            None => read_json(&ir_path)?,
+        };
 
         self.openapi_case(&fixture.path, api, &ir, options.as_ref())
     }
@@ -348,7 +461,7 @@ impl ToolRun<'_> {
             )],
         };
 
-        compared_outcome(
+        self.outcome(
             &directory,
             self.subject.openapi(ir, options),
             expected,
@@ -393,7 +506,7 @@ impl ToolRun<'_> {
             )],
         };
 
-        compared_outcome(
+        self.outcome(
             &directory,
             self.subject.openapi_merge(&merge_case),
             expected,
@@ -409,7 +522,9 @@ impl ToolRun<'_> {
                 continue;
             }
 
-            for api in self.expected_api_names(&fixture)? {
+            let planned = self.planned_apis(&fixture)?;
+
+            for (api, _) in planned.apis {
                 let case = fixture.path.clone();
                 let work = ToolWork::Lint {
                     fixture: fixture.clone(),
@@ -417,6 +532,15 @@ impl ToolRun<'_> {
                 };
 
                 jobs.push(ToolJob::new(Tool::Lint, case, work));
+            }
+
+            for api in planned.gone {
+                let file = self
+                    .expected_directory(&fixture.path)
+                    .join(format!("lint/{api}.json"));
+                let work = ToolWork::Removed { files: vec![file] };
+
+                jobs.push(ToolJob::new(Tool::Lint, fixture.path.clone(), work));
             }
         }
 
@@ -447,7 +571,7 @@ impl ToolRun<'_> {
             vec![json_output(name.clone(), file.clone(), &diagnostics)]
         };
 
-        compared_outcome(
+        self.outcome(
             &directory,
             self.subject.lint(fixture, api),
             expected,
@@ -487,7 +611,7 @@ impl ToolRun<'_> {
             )]
         };
 
-        compared_outcome(&directory, self.subject.diff_table(), expected, actual_of)
+        self.outcome(&directory, self.subject.diff_table(), expected, actual_of)
     }
 
     pub(crate) fn diff_case(&self, case: &str) -> Result<CaseOutcome, OracleError> {
@@ -526,7 +650,7 @@ impl ToolRun<'_> {
             ]
         };
 
-        compared_outcome(
+        self.outcome(
             &directory,
             self.subject.diff(&diff_case),
             expected,
@@ -585,7 +709,7 @@ impl ToolRun<'_> {
             )],
         };
 
-        compared_outcome(
+        self.outcome(
             &directory,
             self.subject.bundle(&bundle_case),
             expected,
@@ -622,25 +746,6 @@ const BUNDLE_OUTPUTS: [(&str, OutputKind, OutputFormat); 5] = [
         OutputFormat::Json,
     ),
 ];
-
-/// The outcome of an answer: not ported, an internal error, or its files compared with
-/// `expected`.
-pub(crate) fn compared_outcome<Output>(
-    expected_directory: &Utf8Path,
-    answer: SubjectAnswer<Output>,
-    expected: Vec<NamedOutput>,
-    actual_of: impl FnOnce(Output) -> Vec<NamedOutput>,
-) -> Result<CaseOutcome, OracleError> {
-    match answer {
-        SubjectAnswer::NotPorted => Ok(CaseOutcome::NotPorted),
-        SubjectAnswer::InternalError { message } => Ok(CaseOutcome::InternalError(message)),
-        SubjectAnswer::Ported(output) => Ok(CaseOutcome::Compared(compare_outputs(
-            expected_directory,
-            expected,
-            actual_of(output),
-        )?)),
-    }
-}
 
 /// The JSON file at `path`, `None` when absent.
 fn read_optional_json(path: &Utf8Path) -> Result<Option<JsonValue>, OracleError> {

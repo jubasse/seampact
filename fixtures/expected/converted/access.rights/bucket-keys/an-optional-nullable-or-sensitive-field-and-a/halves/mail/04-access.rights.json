@@ -207,38 +207,38 @@
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perCc",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/send/requires/1"
-          },
-          "bucket": "perCc"
+          }
         },
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perReplyTo",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/send/requires/2"
-          },
-          "bucket": "perReplyTo"
+          }
         },
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perSecret",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/send/requires/3"
-          },
-          "bucket": "perSecret"
+          }
         },
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perToken",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/send/requires/4"
-          },
-          "bucket": "perToken"
+          }
         }
       ],
       "fieldRights": []
@@ -257,23 +257,18 @@
         {
           "kind": "rule",
           "rule": "throttle",
+          "bucket": "perToken",
           "origin": {
             "layer": "api",
             "pointer": "/surfaces/app/routes/ping/requires/1"
-          },
-          "bucket": "perToken"
+          }
         }
       ],
-      "fieldRights": [],
       "input": {
         "media": "application/json",
         "schema": {
           "kind": "ref",
           "schema": "ApiEmptyBody"
-        },
-        "origin": {
-          "layer": "api",
-          "pointer": "/surfaces/app/routes/ping/requires/0"
         },
         "rawBody": false,
         "proofs": [
@@ -298,8 +293,13 @@
               ]
             }
           }
-        ]
-      }
+        ],
+        "origin": {
+          "layer": "api",
+          "pointer": "/surfaces/app/routes/ping/requires/0"
+        }
+      },
+      "fieldRights": []
     }
   }
 }

@@ -160,8 +160,8 @@
         "idProperty": "itemId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/items/restock",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -198,11 +198,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {

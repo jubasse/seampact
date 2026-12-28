@@ -20,7 +20,7 @@
         {
           "entry": {
             "id": "types",
-            "use": "@seampact/codegen-ts",
+            "use": "ts",
             "apis": [
               "tasksDevices"
             ]
@@ -30,7 +30,7 @@
         {
           "entry": {
             "id": "mocks",
-            "use": "@seampact/codegen-msw",
+            "use": "msw",
             "apis": [
               "tasksDevices"
             ],

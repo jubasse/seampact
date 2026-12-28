@@ -159,16 +159,11 @@
           }
         }
       ],
-      "fieldRights": [],
       "input": {
         "media": "application/json",
         "schema": {
           "kind": "ref",
           "schema": "ApiEmptyBody"
-        },
-        "origin": {
-          "layer": "pack:step-up",
-          "pointer": "/derive/0/require"
         },
         "rawBody": false,
         "proofs": [
@@ -193,8 +188,13 @@
               ]
             }
           }
-        ]
-      }
+        ],
+        "origin": {
+          "layer": "pack:step-up",
+          "pointer": "/derive/0/require"
+        }
+      },
+      "fieldRights": []
     }
   }
 }

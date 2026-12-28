@@ -9,7 +9,7 @@ x-seampact-apis:
     summary: Tasks shared inside channels.
 x-seampact-format: bare
 paths:
-  /v1/channels/{channelId}/tasks:
+  "/v1/channels/{channelId}/tasks":
     post:
       operationId: Tasks.createTask
       parameters:
@@ -60,7 +60,7 @@ paths:
             - code: api.unauthenticated
               derivedFrom: identity.authenticate
         "403":
-          description: api.csrf_invalid, api.forbidden
+          description: "api.csrf_invalid, api.forbidden"
           content:
             application/problem+json:
               schema:
@@ -190,7 +190,7 @@ paths:
         level: provisional
         source: api
       x-seampact-source-api: tasks
-  /v1/channels/{channelId}/tasks/{taskId}/archive:
+  "/v1/channels/{channelId}/tasks/{taskId}/archive":
     post:
       operationId: Tasks.archiveTask
       parameters:
@@ -265,7 +265,7 @@ paths:
             - code: api.not_found
               derivedFrom: member.notFound
         "409":
-          description: api.idempotency_in_progress, state.conflict
+          description: "api.idempotency_in_progress, state.conflict"
           content:
             application/problem+json:
               schema:

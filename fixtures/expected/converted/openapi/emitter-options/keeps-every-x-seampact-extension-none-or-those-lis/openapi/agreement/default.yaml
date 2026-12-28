@@ -1048,7 +1048,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:
@@ -1111,7 +1111,7 @@ components:
       type: object
       propertyNames:
         type: string
-        pattern: ^[a-z]+$
+        pattern: "^[a-z]+$"
       additionalProperties:
         type: integer
         minimum: 0
@@ -1150,11 +1150,11 @@ components:
         big:
           type: string
           format: int64
-          pattern: ^-?(0|[1-9][0-9]*)$
+          pattern: "^-?(0|[1-9][0-9]*)$"
         amount:
           type: string
           format: decimal
-          pattern: ^-?(0|[1-9][0-9]*)(\.[0-9]+)?$
+          pattern: "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
     IgnoreChild:
       type: object
       properties:
@@ -1305,19 +1305,19 @@ components:
       properties:
         dot:
           type: string
-          pattern: ^a[^\u000A\u000D\u0085\u2028-\u2029]b$
+          pattern: "^a[^\\u000A\\u000D\\u0085\\u2028-\\u2029]b$"
         space:
           type: string
-          pattern: ^a[\u0009-\u000D ]b$
+          pattern: "^a[\\u0009-\\u000D ]b$"
         end:
           type: string
           pattern: ^abc$
         dash:
           type: string
-          pattern: ^[\-az]+$
+          pattern: "^[\\-az]+$"
         brace:
           type: string
-          pattern: ^a\{2\}$
+          pattern: "^a\\{2\\}$"
     Percent:
       type: object
       properties:

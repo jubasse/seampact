@@ -6,7 +6,7 @@ x-seampact-api:
   kind: product
 x-seampact-format: bare
 paths:
-  /v1/channels/{channelId}:
+  "/v1/channels/{channelId}":
     get:
       operationId: getChannel
       parameters:
@@ -83,7 +83,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/channels/{channelId}/tasks:
+  "/v1/channels/{channelId}/tasks":
     get:
       operationId: listTasks
       parameters:
@@ -275,7 +275,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/channels/{channelId}/tasks/batch:
+  "/v1/channels/{channelId}/tasks/batch":
     post:
       operationId: getTasksBatch
       parameters:
@@ -378,7 +378,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/channels/{channelId}/tasks/{taskId}:
+  "/v1/channels/{channelId}/tasks/{taskId}":
     patch:
       operationId: updateTask
       parameters:
@@ -496,7 +496,7 @@ paths:
       x-seampact-maturity:
         level: experimental
         source: api
-  /v1/channels/{channelId}/tasks/{taskId}/archive:
+  "/v1/channels/{channelId}/tasks/{taskId}/archive":
     post:
       operationId: archiveTask
       parameters:
@@ -613,7 +613,7 @@ components:
       properties:
         in:
           type: string
-          pattern: ^(?:path|query|header|body)$
+          pattern: "^(?:path|query|header|body)$"
         pointer:
           type: string
         rule:

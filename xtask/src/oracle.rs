@@ -11,9 +11,9 @@ use seampact_cli::oracle::CliToolSubject;
 use seampact_compiler::oracle::CompilerSubject;
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    Compilation, Fixture, HalfInput, HalfOutput, OracleError, OracleSubject, RecordedCall,
-    RuleIdRegistry, Selection, SubjectAnswer, Tool, ToolSelection, ToolVerdict, Verdict,
-    WORKER_STACK_BYTES, run_oracle, run_tools, thread_cap_from_environment,
+    BlessSession, BlessSummary, Compilation, Fixture, HalfInput, HalfOutput, OracleError,
+    OracleSubject, RecordedCall, RuleIdRegistry, Selection, SubjectAnswer, Tool, ToolSelection,
+    ToolVerdict, Verdict, WORKER_STACK_BYTES, run_oracle, run_tools, thread_cap_from_environment,
 };
 
 use crate::outcome::{StepOutcome, StepReport};
@@ -92,12 +92,17 @@ const DEFAULT_FIXTURE_TIME_LIMIT: Duration = Duration::from_secs(120);
     reason = "a subject that hangs never returns: the watcher thread can only end the process"
 )]
 fn stop_on_time_limit(fixture: &str, limit: Duration) {
-    eprintln!(
-        "{ORACLE_STEP}: fixture {fixture} ran past the {} s limit of one fixture: stopping",
-        limit.as_secs()
-    );
+    eprintln!("{}", time_limit_message(fixture, limit));
 
     std::process::exit(1);
+}
+
+/// What the watcher says before it ends the process, a bless with nothing put back.
+fn time_limit_message(fixture: &str, limit: Duration) -> String {
+    format!(
+        "{ORACLE_STEP}: fixture {fixture} ran past the {} s limit of one fixture: stopping\n{ORACLE_STEP}: after a --bless, run `git restore fixtures/expected` and remove its untracked files",
+        limit.as_secs()
+    )
 }
 
 /// Every fixture, every output, the default time limit.
@@ -148,6 +153,32 @@ impl OracleOutcome {
 }
 
 impl OracleOutcome {
+    /// Writes through `session` the expected files the compiler and tool runs of a bless produced,
+    /// none at all unless every verdict passes; `None` when nothing was written for that reason.
+    ///
+    /// # Errors
+    ///
+    /// As [`BlessSession::write`].
+    pub fn write_blessed(
+        &mut self,
+        session: &mut BlessSession,
+    ) -> Result<Option<BlessSummary>, OracleError> {
+        if !self.passed() {
+            return Ok(None);
+        }
+
+        let compiler = self
+            .compiler
+            .iter_mut()
+            .flat_map(|verdict| verdict.blessed.drain(..));
+        let tools = self
+            .tools
+            .iter_mut()
+            .flat_map(|verdict| verdict.blessed.drain(..));
+
+        session.write(compiler.chain(tools).collect()).map(Some)
+    }
+
     /// Every failing file of every failing fixture, the compiler's then the tools', capped per
     /// fixture and per file; empty when nothing fails.
     pub fn failing_files_listing(&self) -> String {
@@ -159,6 +190,24 @@ impl OracleOutcome {
             .flatten()
             .map(ToString::to_string)
             .collect()
+    }
+}
+
+#[cfg(test)]
+impl OracleOutcome {
+    /// What a tool run of a bless gives: the files to write and the problems that fail it.
+    pub(crate) fn of_tool_bless(
+        blessed: Vec<seampact_oracle::BlessedFile>,
+        problems: Vec<String>,
+    ) -> Self {
+        Self {
+            compiler: None,
+            tools: Some(ToolVerdict {
+                blessed,
+                problems,
+                ..ToolVerdict::default()
+            }),
+        }
     }
 }
 
@@ -191,6 +240,7 @@ pub fn run_oracle_task(
     let tool_selection = ToolSelection {
         tool: request.tool,
         case_glob: request.selection.fixture_glob.clone(),
+        expected_files: request.selection.expected_files,
     };
 
     if request.tool.is_some() {
@@ -327,6 +377,7 @@ mod tests {
     use std::fs;
 
     use camino::Utf8PathBuf;
+    use seampact_oracle::BlessedFile;
 
     use super::*;
 
@@ -345,6 +396,17 @@ mod tests {
         fs::create_dir_all(&directory).unwrap();
 
         directory
+    }
+
+    #[test]
+    fn a_run_cut_by_the_time_limit_says_how_to_restore_the_expected_files() {
+        let message = time_limit_message("golden/one", Duration::from_secs(5));
+
+        assert!(message.contains("golden/one"), "{message}");
+        assert!(
+            message.contains("git restore fixtures/expected"),
+            "{message}"
+        );
     }
 
     #[test]
@@ -368,6 +430,59 @@ mod tests {
             problem.is_some_and(|problem| problem.contains("no subject plugged in")),
             "{problem:?}"
         );
+    }
+
+    fn blessing_outcome(directory: &Utf8Path, tool_problems: &[&str]) -> OracleOutcome {
+        let compiler = Verdict {
+            blessed: vec![blessed_file(directory, "compiler.json")],
+            ..Verdict::default()
+        };
+        let tools = ToolVerdict {
+            blessed: vec![blessed_file(directory, "tool.json")],
+            problems: tool_problems.iter().copied().map(str::to_owned).collect(),
+            ..ToolVerdict::default()
+        };
+
+        OracleOutcome {
+            compiler: Some(compiler),
+            tools: Some(tools),
+        }
+    }
+
+    fn blessed_file(directory: &Utf8Path, name: &str) -> BlessedFile {
+        BlessedFile {
+            path: directory.join(name),
+            content: Some(b"{}\n".to_vec()),
+        }
+    }
+
+    #[test]
+    fn one_case_without_output_leaves_every_expected_file_unwritten() {
+        let temporary = tempfile::tempdir().unwrap();
+        let directory = Utf8Path::from_path(temporary.path()).unwrap();
+        let mut outcome = blessing_outcome(directory, &["cannot bless lint case a: not ported"]);
+
+        let written = outcome.write_blessed(&mut BlessSession::default()).unwrap();
+
+        assert_eq!(written, None);
+        assert!(!directory.join("compiler.json").exists());
+        assert!(!directory.join("tool.json").exists());
+    }
+
+    #[test]
+    fn a_passing_bless_writes_the_files_of_both_runs() {
+        let temporary = tempfile::tempdir().unwrap();
+        let directory = Utf8Path::from_path(temporary.path()).unwrap();
+        let mut outcome = blessing_outcome(directory, &[]);
+
+        let summary = outcome
+            .write_blessed(&mut BlessSession::default())
+            .unwrap()
+            .unwrap();
+
+        assert_eq!(summary.added, 2);
+        assert!(directory.join("compiler.json").exists());
+        assert!(directory.join("tool.json").exists());
     }
 
     #[test]

@@ -20,7 +20,7 @@
         {
           "entry": {
             "id": "validators",
-            "use": "@seampact/codegen-class-validator",
+            "use": "class-validator",
             "apis": [
               "studio"
             ]

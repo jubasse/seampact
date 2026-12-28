@@ -3,7 +3,7 @@
 use std::fmt;
 
 use crate::failing_files::FailingFiles;
-use crate::{FirstFailure, Tool};
+use crate::{BlessedFile, FirstFailure, Tool};
 
 /// The counts of one tool.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -12,7 +12,7 @@ pub struct ToolTally {
     pub tool: Tool,
     /// The cases selected; a recorded unit counts each recorded call.
     pub cases: usize,
-    /// The cases whose every compared file matches.
+    /// The cases whose every compared file matches or, on a bless run, that gave their files.
     pub matching: usize,
     /// The cases with a mismatch no difference accepts, or an internal error.
     pub differing: usize,
@@ -59,6 +59,8 @@ pub struct ToolVerdict {
     pub failing_files: FailingFiles,
     /// The problems that fail the run besides mismatches: internal errors, stale differences.
     pub problems: Vec<String>,
+    /// The expected files a bless run produced, to be written once the whole run has passed.
+    pub blessed: Vec<BlessedFile>,
 }
 
 impl ToolVerdict {

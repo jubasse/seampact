@@ -161,8 +161,8 @@
         "idProperty": "itemId"
       },
       "method": "post",
-      "safe": false,
       "path": "/v1/items",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -207,11 +207,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
@@ -230,8 +230,8 @@
       },
       "surface": "app",
       "method": "post",
-      "safe": false,
       "path": "/v1/inline",
+      "safe": false,
       "params": {
         "path": [],
         "query": [],
@@ -293,11 +293,11 @@
           }
         }
       ],
-      "format": "bare",
-      "examples": {},
       "upstream": [],
       "internal": false,
+      "format": "bare",
       "tags": [],
+      "examples": {},
       "docs": {},
       "extensions": {},
       "origin": {
