@@ -19,6 +19,9 @@ mod idempotency_guard;
 mod idempotency_store;
 mod identity;
 mod input_names;
+mod input_object;
+mod input_place;
+mod input_value;
 mod issue;
 mod json_number;
 mod method;
@@ -34,6 +37,7 @@ mod restricted_field;
 mod strict_json;
 mod task_spawner;
 mod template;
+mod text_format;
 mod unexpected_error;
 #[cfg(feature = "validator")]
 mod validator_errors;
@@ -55,11 +59,15 @@ pub use idempotency_store::{
 };
 pub use identity::{CredentialLocation, CredentialSource, Credentials, IdentityContract};
 pub use input_names::{InputNames, WireFields, WireMember, WireShape};
+pub use input_object::InputObject;
+pub use input_value::{InputValue, Invalid};
 pub use issue::{Issue, Issues, RequestPart};
 pub use method::Method;
 pub use operation::{ApiContract, FailureReply, OperationContract, RefusalContract};
 pub use parameter::{ParameterRule, ScalarDecoding, WireDecoding};
 pub use path_template::{PathSegment, PathTemplate};
+/// The patterns of a contract are compiled with this version of the crate.
+pub use regex;
 pub use reply::Reply;
 pub use request::{DecodedRequest, RequestContract, RequestHead, RequestRefusal};
 pub use request_body::{BodyContract, RawBody};
@@ -69,6 +77,7 @@ pub use template::{
     AbsentMember, EachTemplate, GroupTemplate, Literal, MemberName, ObjectTemplate, SlotPath,
     Template, TemplateMember, TextPart,
 };
+pub use text_format::{is_date_time, is_uuid};
 pub use unexpected_error::{UnexpectedError, log_unexpected_error};
 #[cfg(feature = "validator")]
 pub use validator_errors::violations_from;

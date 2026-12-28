@@ -182,13 +182,60 @@ sym	rust/seampact-runtime/src/input_names.rs	WireFields.new	method	pub	2	The fie
 sym	rust/seampact-runtime/src/input_names.rs	WireMember	struct	pub	3	
 sym	rust/seampact-runtime/src/input_names.rs	WireMember.new	method	pub	3	A field by its Rust name, then its name on the wire and what it holds.
 sym	rust/seampact-runtime/src/input_names.rs	WireShape	enum	pub	3	What a value holds that a pointer can enter.
+file	rust/seampact-runtime/src/input_object.rs	The members of an object of a request, read by name.
+sym	rust/seampact-runtime/src/input_object.rs	InputObject	struct	pub		An object of a request: a part of it that has names, or a value of its body.
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.headers	method	pub	2	The declared headers of a request, by lower-case name.
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.member	method	private	11	
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.new	method	pub(crate)		
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.optional	method	pub		The value `read` converts for a member; none when it was not sent.
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.optional_nullable	method	pub		The value `read` converts for a member that may be absent, `null` or a value.
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.path	method	pub	2	The path parameters of a request.
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.query	method	pub	2	The query parameters of a request, undeclared ones included.
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.refuse_unknown_members	method	pub		Reports each member the contract does not declare, `names` being those it does.
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.required	method	pub		The value `read` converts for a member, sent or not: the readers of [`InputValue`] refuse an absent value.
+sym	rust/seampact-runtime/src/input_object.rs	UNKNOWN_KEYS_RULE	constant	private		
+file	rust/seampact-runtime/src/input_place.rs	Where a value of a request is, written as a pointer only when an issue needs one.
+sym	rust/seampact-runtime/src/input_place.rs	Place	enum	pub(crate)		The place of a value: a part of the request, or a step from the value that holds it.
+sym	rust/seampact-runtime/src/input_place.rs	Place.issue	method	pub(crate)	3	
+file	rust/seampact-runtime/src/input_value.rs	The readers a generated validation calls: each checks a value and converts it in one step.
+sym	rust/seampact-runtime/src/input_value.rs	ENUM_RULE	constant	private		
+sym	rust/seampact-runtime/src/input_value.rs	InputValue	struct	pub		A value of a request, sent or not, and its place in it.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.at	method	pub(crate)	2	
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.body	method	pub	2	The body of a request.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.boolean	method	pub		The value when it is `true` or `false`.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.check	method	pub	3	Reports that the value breaks a rule of the contract, unless it `holds`.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.integer	method	pub	2	The value when it is a whole number, however it is written: `1.0` is 1.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.is_null	method	pub(crate)	3	
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.is_sent	method	pub(crate)		
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.json	method	pub		The value as the client wrote it, whatever its type but `null`.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.json_or_null	method	pub	2	The value as the client wrote it, whatever its type.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.list	method	pub	5	The items `read` converts, when the value is a list that holds as many as `count`.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.nullable	method	pub		The value `read` converts; none when it is `null`.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.number	method	pub	2	The value when it is a number.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.object	method	pub	3	The members of the value, when it is an object.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.one_of	method	pub		The value of an enum that `read` finds for the text sent.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.refuse	method	pub		Reports that the value breaks a rule of the contract, and that it has no conversion.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.text	method	pub	2	The value when it is a text.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.typed	method	private	6	
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.with_known_members	method	pub		The same value, whose schema leaves these members to another check, such as the tag of a union.
+sym	rust/seampact-runtime/src/input_value.rs	Invalid	struct	pub		A value that has no conversion: its issue is in the list, unless the list is full.
+sym	rust/seampact-runtime/src/input_value.rs	Invalid.REPORTED	constant	pub(crate)		
+sym	rust/seampact-runtime/src/input_value.rs	MAXIMUM_RULE	constant	private		
+sym	rust/seampact-runtime/src/input_value.rs	MAX_ITEMS_RULE	constant	private		
+sym	rust/seampact-runtime/src/input_value.rs	MAX_SAFE_INTEGER	constant	private		2^53 - 1: past it a contract's plain integer has no exact value on every server.
+sym	rust/seampact-runtime/src/input_value.rs	MINIMUM_RULE	constant	private		
+sym	rust/seampact-runtime/src/input_value.rs	MIN_ITEMS_RULE	constant	private		
+sym	rust/seampact-runtime/src/input_value.rs	REQUIRED_RULE	constant	pub(crate)		
+sym	rust/seampact-runtime/src/input_value.rs	TYPE_RULE	constant	private		
 file	rust/seampact-runtime/src/issue.rs	What a request got wrong, as the 400 of the contract reports it.
 sym	rust/seampact-runtime/src/issue.rs	Issue	struct	pub		One rule of the contract a request breaks.
 sym	rust/seampact-runtime/src/issue.rs	Issue.new	method	pub		An issue about the value at a JSON Pointer.
 sym	rust/seampact-runtime/src/issue.rs	Issues	struct	pub		The rules of the contract a request breaks, in the order they were found.
 sym	rust/seampact-runtime/src/issue.rs	Issues.from	method	public		
 sym	rust/seampact-runtime/src/issue.rs	Issues.has_room_for	method	private	2	
+sym	rust/seampact-runtime/src/issue.rs	Issues.into_result	method	pub		The converted request when it breaks no rule, else what it breaks.
 sym	rust/seampact-runtime/src/issue.rs	Issues.is_empty	method	pub	2	Whether the request breaks no rule.
+sym	rust/seampact-runtime/src/issue.rs	Issues.is_full	method	pub	5	Whether nothing more is kept, so the rest of the request needs no check.
 sym	rust/seampact-runtime/src/issue.rs	Issues.iter	method	pub(crate)	2	
 sym	rust/seampact-runtime/src/issue.rs	Issues.new	method	pub	2	No issue.
 sym	rust/seampact-runtime/src/issue.rs	Issues.push	method	pub		Adds an issue after the others.
@@ -219,6 +266,9 @@ sym	rust/seampact-runtime/src/lib.rs	idempotency_guard	module	private
 sym	rust/seampact-runtime/src/lib.rs	idempotency_store	module	private		
 sym	rust/seampact-runtime/src/lib.rs	identity	module	private		
 sym	rust/seampact-runtime/src/lib.rs	input_names	module	private		
+sym	rust/seampact-runtime/src/lib.rs	input_object	module	private		
+sym	rust/seampact-runtime/src/lib.rs	input_place	module	private		
+sym	rust/seampact-runtime/src/lib.rs	input_value	module	private		
 sym	rust/seampact-runtime/src/lib.rs	issue	module	private		
 sym	rust/seampact-runtime/src/lib.rs	json_number	module	private		
 sym	rust/seampact-runtime/src/lib.rs	method	module	private		
@@ -234,6 +284,7 @@ sym	rust/seampact-runtime/src/lib.rs	restricted_field	module	private
 sym	rust/seampact-runtime/src/lib.rs	strict_json	module	private		
 sym	rust/seampact-runtime/src/lib.rs	task_spawner	module	private		
 sym	rust/seampact-runtime/src/lib.rs	template	module	private		
+sym	rust/seampact-runtime/src/lib.rs	text_format	module	private		
 sym	rust/seampact-runtime/src/lib.rs	unexpected_error	module	private		
 sym	rust/seampact-runtime/src/lib.rs	validator_errors	module	private		
 sym	rust/seampact-runtime/src/lib.rs	version_header	module	private		
@@ -425,6 +476,19 @@ sym	rust/seampact-runtime/src/template.rs	member_name	function	private	2
 sym	rust/seampact-runtime/src/template.rs	object	function	private	9	
 sym	rust/seampact-runtime/src/template.rs	scalar_text	function	private	3	A string as it is, a number or a boolean as JavaScript writes it; nothing else reads as text.
 sym	rust/seampact-runtime/src/template.rs	text	function	private	6	
+file	rust/seampact-runtime/src/text_format.rs	The formats of a contract's texts.
+sym	rust/seampact-runtime/src/text_format.rs	CLOCK_LENGTH	constant	private		
+sym	rust/seampact-runtime/src/text_format.rs	DATE_LENGTH	constant	private		
+sym	rust/seampact-runtime/src/text_format.rs	MOST_FRACTION_DIGITS	constant	private		
+sym	rust/seampact-runtime/src/text_format.rs	UUID_GROUP_LENGTHS	constant	private		The length of each group of a UUID.
+sym	rust/seampact-runtime/src/text_format.rs	digits	function	private	9	The value of a text of exactly `count` digits.
+sym	rust/seampact-runtime/src/text_format.rs	is_calendar_date	function	private	2	
+sym	rust/seampact-runtime/src/text_format.rs	is_date_time	function	pub		Whether a text is an RFC 3339 `date-time`: an offset is required, a fraction has one to nine digits, and a leap second is refused.
+sym	rust/seampact-runtime/src/text_format.rs	is_offset	function	private	2	
+sym	rust/seampact-runtime/src/text_format.rs	is_time_of_day	function	private	2	
+sym	rust/seampact-runtime/src/text_format.rs	is_uuid	function	pub		Whether a text is a UUID: `8-4-4-4-12` hexadecimal digits, in either case.
+sym	rust/seampact-runtime/src/text_format.rs	parse_date_time	function	private	2	
+sym	rust/seampact-runtime/src/text_format.rs	strip_fraction	function	private	2	What follows an optional fraction; none when the fraction has no digit, or too many.
 file	rust/seampact-runtime/src/unexpected_error.rs	A failure the contract does not declare, as the app's hook hears it.
 sym	rust/seampact-runtime/src/unexpected_error.rs	OperationContract.unexpected_error	method	pub		The cause of a [`FailureReply`](crate::FailureReply), with the request it ended.
 sym	rust/seampact-runtime/src/unexpected_error.rs	UnexpectedError	struct	pub		What the hook `on_unexpected_error` receives once a request answers the api's 500.

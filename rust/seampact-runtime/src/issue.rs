@@ -4,6 +4,8 @@ use std::borrow::Cow;
 
 use serde_json::{Value, json};
 
+use crate::input_value::Invalid;
+
 /// The most issues a reply reports, as on every seampact server.
 pub(crate) const MAX_REPORTED_ISSUES: usize = 100;
 /// The most text their pointers hold. A pointer repeats the keys the client sent, once per wrong value under them.
@@ -113,6 +115,24 @@ impl Issues {
     #[must_use]
     pub fn is_empty(&self) -> bool {
         self.issues.is_empty()
+    }
+
+    /// Whether nothing more is kept, so the rest of the request needs no check.
+    #[must_use]
+    pub fn is_full(&self) -> bool {
+        self.is_full || self.issues.len() >= MAX_REPORTED_ISSUES
+    }
+
+    /// The converted request when it breaks no rule, else what it breaks.
+    ///
+    /// # Errors
+    ///
+    /// These issues, when there is one.
+    pub fn into_result<T>(self, converted: Result<T, Invalid>) -> Result<T, Self> {
+        match converted {
+            Ok(value) if self.is_empty() => Ok(value),
+            Ok(_) | Err(Invalid { .. }) => Err(self),
+        }
     }
 
     pub(crate) fn iter(&self) -> impl Iterator<Item = &Issue> {
