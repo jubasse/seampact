@@ -64,7 +64,7 @@ sym	go/seampact/content_coding.go	readAtMost	function	private	4	readAtMost reads
 file	go/seampact/credentials.go	
 sym	go/seampact/credentials.go	CredentialPlace	type	export	2	CredentialPlace is where a request carries a credential.
 sym	go/seampact/credentials.go	CredentialSource	struct	export	2	CredentialSource is a security scheme of the contract and where its credential is.
-sym	go/seampact/credentials.go	CredentialSource.read	method	private	2	read counts an empty header as none: it would otherwise stand for a second credential beside a cookie, which then needs no CSRF header.
+sym	go/seampact/credentials.go	CredentialSource.read	method	private	2	read counts an empty credential as none: an empty header would otherwise stand for a second credential beside a cookie, which then needs ...
 sym	go/seampact/credentials.go	Credentials	struct	export	2	Credentials are those of a request, by the security scheme of each, for the hook to check.
 sym	go/seampact/credentials.go	Credentials.CSRFToken	method	export	2	CSRFToken is the CSRF header of a write that carries a cookie.
 sym	go/seampact/credentials.go	Credentials.Get	method	export	2	Get is the credential of a scheme, each of its bytes read as Latin-1; it is false when the request has none.

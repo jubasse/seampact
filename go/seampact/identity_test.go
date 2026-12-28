@@ -64,6 +64,8 @@ func TestIdentityContract_CredentialsOfNoOne(t *testing.T) {
 		{"Authorization": {"Bearer"}},
 		{"Authorization": {"Basic dTpw"}},
 		{"Cookie": {"SID=1; sid2=1; sid"}},
+		{"Cookie": {"sid="}},
+		{"Cookie": {"sid= \t; sid=2"}},
 		{"X-Api-Key": {""}},
 		{"X-Api-Key": {"", ""}},
 		{"Authorization": {"Bearer "}},
@@ -88,6 +90,21 @@ func TestIdentityContract_CSRFToken(t *testing.T) {
 		_, err := staffIdentity.requiredCredentials(header)
 		assertRefusedAs(t, err, RefusalCSRFInvalid)
 	}
+
+	twoCookies := staffIdentity
+	twoCookies.Sources = append([]CredentialSource{{Scheme: "admin", Place: CredentialInCookie, Name: "admin"}}, staffIdentity.Sources...)
+
+	_, err := twoCookies.requiredCredentials(http.Header{"Cookie": {"admin=; sid=1"}})
+	assertRefusedAs(t, err, RefusalCSRFInvalid)
+
+	// An empty cookie asks for no CSRF header.
+	_, err = staffIdentity.requiredCredentials(http.Header{"Cookie": {"sid="}, "X-Api-Key": {"k1"}})
+	if err != nil {
+		t.Errorf("got %v beside an API key, want none", err)
+	}
+
+	_, err = staffIdentity.requiredCredentials(http.Header{"Cookie": {"sid="}, "X-Csrf-Token": {"x1"}})
+	assertRefusedAs(t, err, RefusalUnauthenticated)
 
 	header := http.Header{"Cookie": {"sid=1"}, "X-Csrf-Token": {"x1"}}
 

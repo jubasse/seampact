@@ -258,7 +258,7 @@ type Hooks interface {
 ```
 
 - Hooks receive the framework's context, since app middleware leaves its session or token there.
-- The request of an identity, such as `AuthenticateUserRequest`, holds `Credentials`, read by scheme with the value of the CSRF header, and `RawBody`, the decompressed bytes a signature covers, for an operation that keeps them. An empty credential header counts as absent, so it never lifts the CSRF check of a cookie.
+- The request of an identity, such as `AuthenticateUserRequest`, holds `Credentials`, read by scheme with the value of the CSRF header, and `RawBody`, the decompressed bytes a signature covers, for an operation that keeps them. An empty credential, a header, a bearer token or a cookie, counts as absent: an empty header never lifts the CSRF check of a cookie, and an empty cookie never asks for it.
 - A right's method is `DecideRight<Name>` and a rule's `DecideRule<Name>`, so a right and a rule of one name do not clash.
 - A missing hook does not compile, and two deciders cannot claim one name. A generic decider is an app function the methods call, so ADR 0012's overrides need no mechanism here.
 - A denial is a declared error of the requirement. The zero `Decision` is `Undecided`, a nil principal or scope is no answer, and each without an error is a 500, as is any other error: nothing falls back to allow. A value and an error together, such as `Allow` with a denial, is a 500 too ([Failures inside hooks](0012-access-hooks/14-failures-inside-hooks.md)).

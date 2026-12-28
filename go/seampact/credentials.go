@@ -34,8 +34,8 @@ type CredentialSource struct {
 	Name string
 }
 
-// read counts an empty header as none: it would otherwise stand for a second credential beside a cookie, which then
-// needs no CSRF header.
+// read counts an empty credential as none: an empty header would otherwise stand for a second credential beside a
+// cookie, which then needs no CSRF header.
 func (s CredentialSource) read(header http.Header) (string, bool) {
 	switch s.Place {
 	case CredentialInCookie:
@@ -98,7 +98,9 @@ func cookie(header http.Header, name string) (string, bool) {
 			sentName, value, isPair := strings.Cut(pair, "=")
 
 			if isPair && strings.Trim(sentName, cookieWhitespace) == name {
-				return latin1Text(strings.Trim(value, cookieWhitespace)), true
+				text := latin1Text(strings.Trim(value, cookieWhitespace))
+
+				return text, text != ""
 			}
 		}
 	}
