@@ -56,6 +56,7 @@ pub(super) struct KeptFormsReader<'run> {
     operations: Vec<KeptOperation>,
     objects: IndexSet<SchemaId>,
     maps: IndexSet<SchemaId>,
+    unions: IndexSet<SchemaId>,
     in_object_property: bool,
     enums: IndexSet<EnumId>,
     errors: IndexSet<ErrorCode>,
@@ -77,6 +78,7 @@ impl<'run> KeptFormsReader<'run> {
             operations: Vec::new(),
             objects: IndexSet::new(),
             maps: IndexSet::new(),
+            unions: IndexSet::new(),
             in_object_property: false,
             enums: IndexSet::new(),
             errors: IndexSet::new(),
@@ -133,11 +135,13 @@ impl<'run> KeptFormsReader<'run> {
     fn into_collected(self) -> Collected<KeptForms> {
         let mut objects: Vec<SchemaId> = self.objects.into_iter().collect();
         let mut maps: Vec<SchemaId> = self.maps.into_iter().collect();
+        let mut unions: Vec<SchemaId> = self.unions.into_iter().collect();
         let mut enums: Vec<EnumId> = self.enums.into_iter().collect();
         let mut errors: Vec<ErrorCode> = self.errors.into_iter().collect();
 
         objects.sort_by(|left, right| left.as_str().cmp(right.as_str()));
         maps.sort_by(|left, right| left.as_str().cmp(right.as_str()));
+        unions.sort_by(|left, right| left.as_str().cmp(right.as_str()));
         enums.sort_by(|left, right| left.as_str().cmp(right.as_str()));
         errors.sort_by(|left, right| left.as_str().cmp(right.as_str()));
 
@@ -146,6 +150,7 @@ impl<'run> KeptFormsReader<'run> {
                 operations: self.operations,
                 objects,
                 maps,
+                unions,
                 enums,
                 errors,
                 response_headers: self.response_headers,
