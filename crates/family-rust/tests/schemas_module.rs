@@ -5,7 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-use seampact_family_rust::{rust_names, schemas_module};
+use seampact_family_rust::{MODULE_LINTS, rust_names, schemas_module};
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
@@ -15,8 +15,8 @@ use serde_json::{Value, json};
 const RUNTIME_CRATE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/seampact-runtime");
 const RUNTIME_LOCK_FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/Cargo.lock");
 const WIRE_NAMES_TEST: &str = include_str!("compiled/wire_names.rs");
-/// The header the targets write in `mod.rs`.
-const MODULE_LINTS: &str = "#![allow(dead_code, unused_imports)]\n\npub mod schemas;\n";
+/// The generated module in a private module of an app, where clippy also reads the names and sizes of its enums.
+const APP: &str = "#[path = \"lib.rs\"]\nmod generated;\n\nfn main() {}\n";
 
 fn text() -> Value {
     json!({ "kind": "scalar", "type": "string", "refinements": {} })
@@ -80,6 +80,25 @@ fn add_object(
     let form = json!({ "kind": "object", "properties": properties });
 
     add_schema(document, id, segments, &form)
+}
+
+/// Adds the enum `id`, whose name is made of `segments`.
+fn add_enum(document: &mut Value, id: &str, segments: &[&str], values: &[&str]) -> TestResult {
+    let enumeration = json!({
+        "id": id,
+        "name": { "role": "schema", "segments": segments },
+        "values": values,
+        "directions": ["input", "output"],
+        "docs": {},
+        "origin": { "layer": "api", "pointer": "/enums" },
+    });
+
+    json_at_mut(document, "/enums")?
+        .as_object_mut()
+        .ok_or("the enums are no object")?
+        .insert(id.to_owned(), enumeration);
+
+    Ok(())
 }
 
 /// The reference contract, with the forms it does not hold.
@@ -154,8 +173,22 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
                 "variants": [
                     { "tag": "empty", "schema": "NoticeEmpty" },
                     { "tag": "folder.moved", "schema": "NoticeMoved" },
+                    { "tag": "large", "schema": "NoticeLarge" },
                 ],
             }),
+        )?;
+        add_object(
+            document,
+            "NoticeLarge",
+            &["notice", "large"],
+            &["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]
+                .map(|name| property(name, &text(), &required)),
+        )?;
+        add_enum(
+            document,
+            "DueState",
+            &["due", "state"],
+            &["due_today", "due_soon", "due_never"],
         )?;
 
         add_object(
@@ -206,7 +239,11 @@ fn crate_with(schemas: &str) -> TestResult<PathBuf> {
     fs::create_dir_all(root.join("tests"))?;
     fs::write(root.join("Cargo.toml"), manifest)?;
     fs::copy(RUNTIME_LOCK_FILE, root.join("Cargo.lock"))?;
-    fs::write(root.join("src/lib.rs"), MODULE_LINTS)?;
+    fs::write(
+        root.join("src/lib.rs"),
+        format!("{MODULE_LINTS}\npub mod schemas;\n"),
+    )?;
+    fs::write(root.join("src/main.rs"), APP)?;
     fs::write(root.join("src/schemas.rs"), schemas)?;
     fs::write(root.join("tests/wire_names.rs"), WIRE_NAMES_TEST)?;
 

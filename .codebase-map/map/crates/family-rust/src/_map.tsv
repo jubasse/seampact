@@ -1,9 +1,12 @@
 dir	crates/family-rust/src		The Rust server library the axum and actix-web targets sh...
 file	crates/family-rust/src/lib.rs	The Rust server library the axum and actix-web targets share: the names of an api's module, its types, and the layout of the source it wr...
+sym	crates/family-rust/src/lib.rs	module_lints	module	private		
 sym	crates/family-rust/src/lib.rs	rust_names	module	private		
 sym	crates/family-rust/src/lib.rs	rust_types	module	private		
 sym	crates/family-rust/src/lib.rs	rust_writer	module	private		
 sym	crates/family-rust/src/lib.rs	schemas_module	module	private		
+file	crates/family-rust/src/module_lints.rs	The lints a generated module allows, whatever its framework.
+sym	crates/family-rust/src/module_lints.rs	MODULE_LINTS	constant	pub		The first lines of the `mod.rs` of an api.
 file	crates/family-rust/src/rust_names.rs	The Rust names of one api: a type per schema and per enum, a field per member of an object, and a variant per value of an enum and per va...
 sym	crates/family-rust/src/rust_names.rs	COLLISION_CODE	constant	private		The refusal code of two items of one scope that give one Rust name.
 sym	crates/family-rust/src/rust_names.rs	INVALID_CODE	constant	private		The refusal code of a name ADR 0007 builds no identifier from.
