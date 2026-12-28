@@ -1,6 +1,7 @@
 //! The Rust names of one api: a type per schema and per enum, a field per member of an object, and
 //! a variant per value of an enum and per variant of a union.
 
+mod hook_names;
 mod outcome_names;
 
 use std::collections::HashMap;
@@ -16,6 +17,7 @@ use seampact_naming::{IdentifierOptions, Language, Name, NamingError, Role, iden
 use seampact_plan::server_forms::{Refusals, handler_headers};
 use seampact_target::{IrLocation, TargetFailure};
 
+pub use hook_names::{HookMethodNames, HookNames, ScopeValueNames};
 pub(crate) use outcome_names::BODY_FIELD;
 pub use outcome_names::{OperationOutcomeNames, ResponseNames};
 
@@ -51,6 +53,8 @@ pub struct RustNames {
     pub input_rules_trait: Option<String>,
     /// The table of the fields of each object schema, by schema id.
     pub schema_tables: IndexMap<String, String>,
+    /// The names of the `hooks` module.
+    pub hooks: HookNames,
 }
 
 /// The types of the input of one operation. A part without a member has none.
@@ -177,6 +181,7 @@ pub fn rust_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<RustNames,
         IrLocation::root().below(&["api", "name"]),
         refusals,
     );
+    names.hooks = hook_names::hook_names(ir, refusals)?;
 
     Ok(names)
 }

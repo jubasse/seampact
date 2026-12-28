@@ -1379,3 +1379,39 @@ fn the_forms_no_app_needs_yet_are_refused_by_name() -> TestResult {
 
     Ok(())
 }
+
+#[test]
+fn a_right_and_a_rule_of_one_name_have_two_hooks() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let mut rule = document["rules"]["throttle"].clone();
+
+        rule["id"] = json!("roles");
+        document["rules"]["roles"] = rule;
+        operation_mut(document, "assignTask")?["requires"]
+            .as_array_mut()
+            .ok_or("no requires")?
+            .push(json!({ "kind": "rule", "rule": "roles", "bucket": "write" }));
+
+        Ok(())
+    })?;
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let hooks = rust_names(&ir, &mut refusals)?.hooks;
+
+    assert_eq!(refusals.into_refusals(), []);
+    assert_eq!(hooks.hooks_trait.as_deref(), Some("TasksHooks"));
+    assert_eq!(hooks.rights["roles"].method, "decide_right_roles");
+    assert_eq!(hooks.rights["roles"].denial, "RightRolesDenial");
+    assert_eq!(hooks.rules["roles"].method, "decide_rule_roles");
+    assert_eq!(hooks.rules["roles"].denial, "RuleRolesDenial");
+    assert_eq!(hooks.identities["user"].request, "AuthenticateUser");
+    // The identity names no code: its operations' own denies.
+    assert_eq!(
+        hooks.identities["user"].denial_variants["api.unauthenticated"],
+        "ApiUnauthenticated"
+    );
+    assert_eq!(hooks.scope_values["channel"].type_name, "ChannelScope");
+    // No operation of this contract calls it.
+    assert!(!hooks.identities.contains_key("service"));
+
+    Ok(())
+}

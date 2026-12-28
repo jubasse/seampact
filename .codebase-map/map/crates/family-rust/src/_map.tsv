@@ -125,6 +125,7 @@ sym	crates/family-rust/src/rust_names.rs	Scope.role_name	method	private	3
 sym	crates/family-rust/src/rust_names.rs	Scope.take	method	private	3	
 sym	crates/family-rust/src/rust_names.rs	Scope.type_name	method	private	11	The name of a type of the operation whose name has these `segments`.
 sym	crates/family-rust/src/rust_names.rs	enum_variants	function	private	4	
+sym	crates/family-rust/src/rust_names.rs	hook_names	module	private		
 sym	crates/family-rust/src/rust_names.rs	object_fields	function	private	2	
 sym	crates/family-rust/src/rust_names.rs	operation_input_names	function	private	2	
 sym	crates/family-rust/src/rust_names.rs	outcome_names	module	private		

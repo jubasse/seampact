@@ -9,6 +9,7 @@
 mod body_proofs;
 mod canonical_json;
 mod content_coding;
+mod decision_request;
 mod digest;
 mod error_contract;
 mod failure;
@@ -47,6 +48,7 @@ mod version_header;
 mod violation;
 
 pub use body_proofs::BodyProofs;
+pub use decision_request::{FieldDirection, Purpose, ThrottleBucket};
 pub use digest::{
     IdempotencyKeyParts, idempotency_key, request_fingerprint, strong_etag, throttle_key,
 };

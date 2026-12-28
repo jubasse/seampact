@@ -19,8 +19,8 @@ pub use module_lints::MODULE_LINTS;
 pub use operations_module::operations_module;
 pub use rules_module::rules_module;
 pub use rust_names::{
-    InputPartNames, OperationInputNames, OperationOutcomeNames, ResponseNames, RustNames,
-    rust_names,
+    HookMethodNames, HookNames, InputPartNames, OperationInputNames, OperationOutcomeNames,
+    ResponseNames, RustNames, ScopeValueNames, rust_names,
 };
 pub use rust_types::RustTypes;
 pub use rust_writer::{RustWriter, string_literal};
