@@ -39,6 +39,9 @@ const NOT_BUILT_CODE: &str = "config.target.not-built";
 /// `generate` and `check`.
 const NATIVE_EXIT: i32 = 0;
 
+/// The directory of a command case's transcripts, under its expected directory.
+const TRANSCRIPT_DIRECTORY: &str = "cli";
+
 /// The command whose written files a native case compares with the recorded tree.
 const GENERATE_COMMAND: &str = "generate";
 
@@ -315,6 +318,49 @@ impl ToolRun<'_> {
                 Err(problem) => CaseOutcome::InternalError(problem),
             },
         )
+    }
+
+    /// Fails a bless on a command case never blessed and holding no recorded call: the subject
+    /// records none, so the case would be blessed without them in silence.
+    pub(crate) fn refuse_unplanned_recorded_calls(
+        &self,
+        cases: &[ToolCasePath],
+    ) -> Result<(), OracleError> {
+        if self.expected_files != ExpectedFilesUse::Bless {
+            return Ok(());
+        }
+
+        for case in cases {
+            if case.kind != ToolCaseKind::Cli || !self.selects(&case.path) {
+                continue;
+            }
+
+            let directory = self.expected_directory(&case.path);
+            let holds_expected_files = [
+                TRANSCRIPT_DIRECTORY,
+                RecordedUnit::CliConfig.as_str(),
+                RecordedUnit::EditorSchemas.as_str(),
+                RecordedUnit::BundleFetch.as_str(),
+            ]
+            .iter()
+            .any(|entry| directory.join(entry).exists());
+
+            if holds_expected_files || read_cli_case(self.repository_root, &case.path)?.is_native()
+            {
+                continue;
+            }
+
+            return Err(OracleError::Shape {
+                path: directory,
+                problem: "a new command case: its recorded calls cannot be planned, the CLI \
+                          records none. Commit the calls it records as \
+                          <unit>/<NN>-<function>.json, or `{}` as its transcript under cli/ when \
+                          it records none, then bless again"
+                    .to_owned(),
+            });
+        }
+
+        Ok(())
     }
 
     /// One job per recorded call of the unit of `tool` under each selected CLI case.

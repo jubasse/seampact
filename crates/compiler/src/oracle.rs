@@ -9,15 +9,18 @@ use seampact_ir::{ContractIr, IrError, SourceMap};
 use seampact_json::JsonValue;
 use seampact_load::{FsReader, FsReaderError, LoadOptions, LoadRule};
 use seampact_oracle::{
-    Compilation, CompiledApi, Fixture, HalfInput, HalfOutput, OracleSubject, RecordedCall,
-    RuleIdRegistry, StagePorting, StageRuleIds, SubjectAnswer,
+    ApiRecord, Compilation, CompiledApi, Fixture, HalfInput, HalfOutput, OracleSubject,
+    RecordedCall, RuleIdRegistry, StagePorting, StageRuleIds, SubjectAnswer,
 };
 use seampact_pipeline::Half;
 use thiserror::Error;
 
-use crate::{PipelineApiResult, PipelineOptions, PipelineResult, compile_workspace, relay};
+use crate::half_watch::{HalfWatch, Unwatched};
+use crate::orchestrator::compile_workspace_watched;
+use crate::{PipelineApiResult, PipelineOptions, PipelineResult, relay};
 
 mod half;
+mod record;
 mod recorded_service;
 mod replay;
 
@@ -101,6 +104,15 @@ impl OracleSubject for CompilerSubject {
         }
     }
 
+    fn record_halves(&self, fixture: &Fixture) -> SubjectAnswer<Vec<ApiRecord>> {
+        match record::record_fixture_halves(fixture) {
+            Ok(records) => SubjectAnswer::Ported(records),
+            Err(failure) => SubjectAnswer::InternalError {
+                message: failure.to_string(),
+            },
+        }
+    }
+
     fn rule_id_registry(&self) -> RuleIdRegistry {
         RuleIdRegistry {
             stages: rule_id_stages(),
@@ -149,9 +161,18 @@ fn rule_id_stages() -> Vec<StageRuleIds> {
     ]
 }
 
+fn compile_fixture(fixture: &Fixture) -> Result<SubjectAnswer<Compilation>, CompileFailure> {
+    let result = compile_fixture_watched(fixture, &mut Unwatched)?;
+
+    Ok(SubjectAnswer::Ported(compilation_of(&result)?))
+}
+
 /// Compiles the fixture, without the `imports` option: a fixture whose workspace declares
 /// `imports` is excluded by the oracle.
-fn compile_fixture(fixture: &Fixture) -> Result<SubjectAnswer<Compilation>, CompileFailure> {
+fn compile_fixture_watched(
+    fixture: &Fixture,
+    watch: &mut dyn HalfWatch,
+) -> Result<PipelineResult, CompileFailure> {
     let reader = FsReader::new(&fixture.directory)?;
     let no_imports = IndexMap::new();
     let options = PipelineOptions {
@@ -162,9 +183,7 @@ fn compile_fixture(fixture: &Fixture) -> Result<SubjectAnswer<Compilation>, Comp
         imports: &no_imports,
     };
 
-    let result = compile_workspace(&options)?;
-
-    Ok(SubjectAnswer::Ported(compilation_of(&result)?))
+    Ok(compile_workspace_watched(&options, watch)?)
 }
 
 fn compilation_of(result: &PipelineResult) -> Result<Compilation, IrError> {

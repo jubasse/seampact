@@ -277,6 +277,27 @@ fn a_blessed_recorded_call_keeps_the_call_and_takes_the_answer() {
 }
 
 #[test]
+fn a_new_command_case_with_no_recorded_call_is_not_blessed_in_silence() {
+    let root = cli_repository("tool-bless-new-case");
+    let subject = GeneratingSubject::writing(1);
+
+    fs::remove_dir_all(root.join("fixtures/expected").join(CASE)).unwrap();
+
+    let selection = ToolSelection {
+        tool: Some(Tool::Cli),
+        case_glob: None,
+        expected_files: ExpectedFilesUse::Bless,
+    };
+    let refused = run_tools(&root, &selection, &subject, NonZeroUsize::MIN).unwrap_err();
+
+    assert!(refused.to_string().contains(CASE), "{refused}");
+    assert!(
+        refused.to_string().contains("cannot be planned"),
+        "{refused}"
+    );
+}
+
+#[test]
 fn a_bless_with_a_case_not_ported_or_a_wrong_manifest_hash_has_a_problem() {
     let cases = [
         (

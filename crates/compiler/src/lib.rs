@@ -7,6 +7,7 @@
 
 mod context;
 mod half_run;
+mod half_watch;
 mod orchestrator;
 mod relay;
 mod result;

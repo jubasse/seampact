@@ -122,7 +122,7 @@ impl TreeSchemaService for RecordedSchemaService {
 }
 
 /// The lookup key of a call: the canonical JSON of `[method, args]`.
-fn call_key(method: &str, args: Vec<JsonValue>) -> String {
+pub(super) fn call_key(method: &str, args: Vec<JsonValue>) -> String {
     canonical_json(&JsonValue::Array(vec![
         JsonValue::String(method.to_owned()),
         JsonValue::Array(args),

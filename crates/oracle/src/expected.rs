@@ -161,6 +161,13 @@ pub struct RecordedCall {
     pub answer: Option<JsonValue>,
 }
 
+/// The delta file of the half at `position` (from 1, in run order), relative to the fixture's
+/// expected directory.
+#[must_use]
+pub(crate) fn half_delta_file(api: &str, position: usize, half: &str) -> String {
+    format!("halves/{api}/{position:02}-{half}.json")
+}
+
 /// The schema-calls file of `api`, relative to the fixture's expected directory.
 #[must_use]
 pub fn schema_calls_file(api: &str) -> String {

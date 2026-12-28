@@ -85,6 +85,27 @@ pub struct HalfOutput {
     pub diagnostics: JsonValue,
 }
 
+/// What one pass half did in a run of the whole compiler.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HalfRecord {
+    /// The half, the `<half>` of its delta file name.
+    pub half: String,
+    /// The delta it wrote and the diagnostics it reported.
+    pub output: HalfOutput,
+}
+
+/// What the halves of one api did in a run of the whole compiler.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ApiRecord {
+    /// The api name.
+    pub api: String,
+    /// The halves that ran, in run order; a stopped api ran the first ones only.
+    pub halves: Vec<HalfRecord>,
+    /// The distinct calls the later halves made to the schema service, with their answers, in
+    /// the order of their first call.
+    pub schema_calls: Vec<RecordedCall>,
+}
+
 /// The compiler the oracle checks.
 ///
 /// `cargo xtask oracle` plugs one in; every answer may be [`SubjectAnswer::NotPorted`] while its
@@ -126,6 +147,14 @@ pub trait OracleSubject {
         input: &HalfInput<'_>,
         calls: &[RecordedCall],
     ) -> SubjectAnswer<Vec<Option<JsonValue>>>;
+
+    /// Compiles `fixture` and records what each half of each api did: a bless writes the halves
+    /// and the schema calls from this, never from the expected files that are there.
+    ///
+    /// A subject that cannot record answers [`SubjectAnswer::NotPorted`], which fails a bless.
+    fn record_halves(&self, _fixture: &Fixture) -> SubjectAnswer<Vec<ApiRecord>> {
+        SubjectAnswer::NotPorted
+    }
 
     /// The rule ids each ported stage declares, and whether every stage is ported.
     fn rule_id_registry(&self) -> RuleIdRegistry;

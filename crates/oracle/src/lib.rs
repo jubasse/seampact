@@ -74,8 +74,8 @@ pub use rule_ids::{
 pub use run::{Selection, run_oracle};
 pub use run_root::{GIT_SOURCE_REPOSITORY, ROOT_TOKEN, RunRoot, prepared_run_root};
 pub use subject::{
-    ApiDeltas, Compilation, CompiledApi, ExpectedDelta, HalfInput, HalfOutput, OracleSubject,
-    SubjectAnswer,
+    ApiDeltas, ApiRecord, Compilation, CompiledApi, ExpectedDelta, HalfInput, HalfOutput,
+    HalfRecord, OracleSubject, SubjectAnswer,
 };
 pub use time_limit::TimeLimitAction;
 pub use tool_cases::{

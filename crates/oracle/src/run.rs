@@ -13,7 +13,7 @@ use crate::compare::{Mismatch, MismatchKind, only_in_one, text_beyond_accepted, 
 use crate::differences::{DIFFERENCES_FILE, read_differences};
 use crate::expected::{
     DIAGNOSTICS_FILE, ExpectedFiles, RecordedCall, expected_directory_of, expected_fixture_paths,
-    read_expected_files, read_schema_calls, schema_calls_file,
+    half_delta_file, read_expected_files, read_schema_calls, schema_calls_file,
 };
 use crate::fixtures::{discover_fixtures, read_excluded};
 use crate::matcher::{ComparedFile, DifferenceLedger, MatchOutcome};
@@ -465,6 +465,10 @@ impl Run<'_> {
         expected_files: &ExpectedFiles,
         tally: &mut FixtureTally,
     ) -> Result<(), OracleError> {
+        if self.selection.blesses() {
+            return self.bless_halves(fixture, expected_files, tally);
+        }
+
         let deltas_by_api = self.expected_deltas_by_api(fixture, expected_files)?;
 
         for (api, deltas) in &deltas_by_api {
@@ -505,6 +509,92 @@ impl Run<'_> {
         }
 
         Ok(())
+    }
+
+    /// Blesses the halves and the schema calls the subject records for `fixture`; an expected one
+    /// it no longer records, of an api renamed or gone for instance, goes.
+    fn bless_halves(
+        &mut self,
+        fixture: &Fixture,
+        expected_files: &ExpectedFiles,
+        tally: &mut FixtureTally,
+    ) -> Result<(), OracleError> {
+        let records = match self.subject.record_halves(fixture) {
+            SubjectAnswer::Ported(records) => records,
+            SubjectAnswer::NotPorted => {
+                self.refuse_to_bless_not_ported(&format!("{} (halves)", fixture.path));
+
+                return Ok(());
+            }
+            SubjectAnswer::InternalError { message } => {
+                let at = format!("{} (halves)", fixture.path);
+
+                self.note_internal_error(&at, &message, tally);
+
+                return Ok(());
+            }
+        };
+
+        let mut recorded_names = HashSet::new();
+
+        for record in &records {
+            for (position, half) in (1..).zip(&record.halves) {
+                if !self.selection.includes_half(&half.half) {
+                    continue;
+                }
+
+                let name = half_delta_file(&record.api, position, &half.half);
+                let delta = indented_json(&half.output.delta);
+                let diagnostics_name = self.half_diagnostics_name_of(fixture, &name)?;
+                let diagnostics = indented_json(&half.output.diagnostics);
+
+                self.compare_file(fixture, &name, None, Some(&delta), tally)?;
+                self.compare_file(fixture, &diagnostics_name, None, Some(&diagnostics), tally)?;
+                recorded_names.extend([name, diagnostics_name]);
+            }
+
+            let calls = &record.schema_calls;
+
+            if calls.is_empty() || !self.selection.includes_half(TREE_SCHEMAS_HALF) {
+                continue;
+            }
+
+            let answers = calls.iter().map(|call| call.answer.clone()).collect();
+            let text = indented_json(&replayed_calls_value(calls, answers));
+            let name = schema_calls_file(&record.api);
+
+            self.count_service_calls(|counts| {
+                counts.matched += calls.len();
+                counts.total += calls.len();
+            });
+            self.compare_file(fixture, &name, None, Some(&text), tally)?;
+            recorded_names.insert(name);
+        }
+
+        // A run of one half records nothing about the others: it removes none of their files.
+        if self.selection.half.is_none() {
+            let gone_names = expected_files.keys().filter(|name| {
+                (name.starts_with(HALVES_PREFIX) || name.starts_with(SCHEMA_CALLS_PREFIX))
+                    && !recorded_names.contains(*name)
+            });
+
+            for name in gone_names {
+                self.compare_file(fixture, name, None, None, tally)?;
+            }
+        }
+
+        Ok(())
+    }
+
+    fn half_diagnostics_name_of(
+        &self,
+        fixture: &Fixture,
+        delta_name: &str,
+    ) -> Result<String, OracleError> {
+        half_diagnostics_name(delta_name).ok_or_else(|| OracleError::Shape {
+            path: self.expected_path(fixture, delta_name),
+            problem: format!("a delta file name ends with {DELTA_EXTENSION}"),
+        })
     }
 
     /// The recorded schema service calls of `api`, none when the fixture has no file for it.
@@ -568,11 +658,7 @@ impl Run<'_> {
             tally,
         )?;
 
-        let diagnostics_name =
-            half_diagnostics_name(step.name).ok_or_else(|| OracleError::Shape {
-                path: self.expected_path(fixture, step.name),
-                problem: format!("a delta file name ends with {DELTA_EXTENSION}"),
-            })?;
+        let diagnostics_name = self.half_diagnostics_name_of(fixture, step.name)?;
         let expected_diagnostics = expected_files
             .get(&diagnostics_name)
             .map_or(NO_HALF_DIAGNOSTICS, String::as_str);

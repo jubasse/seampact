@@ -16,6 +16,21 @@ sym	crates/compiler/src/oracle/half.rs	LoadedFixtureCache.with_loaded	method	pri
 sym	crates/compiler/src/oracle/half.rs	draft_json_after	function	private	2	The draft JSON after the expected deltas, applied in order to a new draft.
 sym	crates/compiler/src/oracle/half.rs	run_fixture_half	function	pub(super)		Runs `half` of `api` from the expected deltas before it and answers the delta it wrote and the diagnostics it reported.
 sym	crates/compiler/src/oracle/half.rs	tree_schemas_service	function	pub(super)		The schema service `tree.schemas` builds for `api` from the expected deltas of its relay targets, or [`SubjectAnswer::NotPorted`] when th...
+file	crates/compiler/src/oracle/record.rs	One run of the compiler over a fixture, recorded half by half.
+sym	crates/compiler/src/oracle/record.rs	ApiWatch	struct	private	2	What one api has done so far.
+sym	crates/compiler/src/oracle/record.rs	CallLog	typedef	private		The distinct schema service calls of one api, by their lookup key, in first call order.
+sym	crates/compiler/src/oracle/record.rs	Recorder	struct	private	2	
+sym	crates/compiler/src/oracle/record.rs	Recorder.half_ran	method	public		
+sym	crates/compiler/src/oracle/record.rs	Recorder.into_records	method	private	2	The records, the diagnostics of each half in the order users see them.
+sym	crates/compiler/src/oracle/record.rs	Recorder.watch_service	method	public		
+sym	crates/compiler/src/oracle/record.rs	RecordingService	struct	private	2	A schema service that answers as `inner` does and logs each distinct call.
+sym	crates/compiler/src/oracle/record.rs	RecordingService.check_example	method	public		
+sym	crates/compiler/src/oracle/record.rs	RecordingService.check_text_example	method	public		
+sym	crates/compiler/src/oracle/record.rs	RecordingService.log	method	private	2	
+sym	crates/compiler/src/oracle/record.rs	RecordingService.query_wire	method	public		
+sym	crates/compiler/src/oracle/record.rs	RecordingService.type_use	method	public		
+sym	crates/compiler/src/oracle/record.rs	locked	function	private	2	
+sym	crates/compiler/src/oracle/record.rs	record_fixture_halves	function	pub(super)		What the halves and the schema service of each api of `fixture` did in one compile.
 file	crates/compiler/src/oracle/recorded_service.rs	The schema service of the TypeScript run, answered from the calls it recorded.
 sym	crates/compiler/src/oracle/recorded_service.rs	CHECK_EXAMPLE	constant	pub(super)		The TypeScript name of [`TreeSchemaService::check_example`].
 sym	crates/compiler/src/oracle/recorded_service.rs	CHECK_TEXT_EXAMPLE	constant	pub(super)		The TypeScript name of [`TreeSchemaService::check_text_example`].
@@ -29,7 +44,7 @@ sym	crates/compiler/src/oracle/recorded_service.rs	RecordedSchemaService.new	met
 sym	crates/compiler/src/oracle/recorded_service.rs	RecordedSchemaService.query_wire	method	public	2	
 sym	crates/compiler/src/oracle/recorded_service.rs	RecordedSchemaService.type_use	method	public	2	
 sym	crates/compiler/src/oracle/recorded_service.rs	TYPE_USE	constant	pub(super)		The TypeScript name of [`TreeSchemaService::type_use`].
-sym	crates/compiler/src/oracle/recorded_service.rs	call_key	function	private	4	The lookup key of a call: the canonical JSON of `[method, args]`.
+sym	crates/compiler/src/oracle/recorded_service.rs	call_key	function	pub(super)	4	The lookup key of a call: the canonical JSON of `[method, args]`.
 sym	crates/compiler/src/oracle/recorded_service.rs	decode_json	function	pub(super)	2	A recorded argument or answer read through its serde form.
 sym	crates/compiler/src/oracle/recorded_service.rs	decoded	function	private	3	A recorded answer read through its serde form.
 sym	crates/compiler/src/oracle/recorded_service.rs	issues_of	function	private	2	The issues of a recorded check answer: `[{ "pointer", "message" }]`.
@@ -39,6 +54,6 @@ file	crates/compiler/src/oracle/replay.rs	The Rust schema service answering the 
 sym	crates/compiler/src/oracle/replay.rs	answer_call	function	private	2	The answer of `service` to one recorded call, encoded as the recorded answer is.
 sym	crates/compiler/src/oracle/replay.rs	argument	function	private	2	
 sym	crates/compiler/src/oracle/replay.rs	decoded_argument	function	private	4	
-sym	crates/compiler/src/oracle/replay.rs	issues_json	function	private	3	The issues of a check as the TypeScript records them: `[{ "pointer", "message" }]`.
+sym	crates/compiler/src/oracle/replay.rs	issues_json	function	pub(super)	3	The issues of a check as the TypeScript records them: `[{ "pointer", "message" }]`.
 sym	crates/compiler/src/oracle/replay.rs	replay_fixture_calls	function	pub(super)		Answers every call of `calls` with the service `tree.schemas` builds for `api`, in order.
 sym	crates/compiler/src/oracle/replay.rs	string_argument	function	private	4	

@@ -15,11 +15,12 @@ use seampact_diagnostics::{Diagnostic, DiagnosticSink, InternalError, Severity, 
 use seampact_finalize::Finalized;
 use seampact_ir::ImportedIr;
 use seampact_load::{LoadOptions, LoadOutput, load_workspace};
-use seampact_pipeline::{DraftIr, LaterHalf, pipeline_declared};
+use seampact_pipeline::{DraftIr, Half, LaterHalf, pipeline_declared};
 use seampact_span::SourceFiles;
 
 use crate::context::HalfReaders;
 use crate::half_run::{run_half, run_tree_schemas};
+use crate::half_watch::{HalfWatch, Unwatched};
 use crate::relay::{check_relay_order, relays_to_stopped};
 use crate::result::{PipelineApiResult, PipelineResult};
 use crate::stages::{
@@ -42,6 +43,14 @@ pub struct PipelineOptions<'run> {
 /// An [`InternalError`] from a stage, a half or a merge, or when a stage breaks its contract (a
 /// relay order that misses an api, an api with no draft): a bug, never a contract fault.
 pub fn compile_workspace(options: &PipelineOptions<'_>) -> Result<PipelineResult, InternalError> {
+    compile_workspace_watched(options, &mut Unwatched)
+}
+
+/// [`compile_workspace`], with `watch` seeing each half as it runs.
+pub(crate) fn compile_workspace_watched(
+    options: &PipelineOptions<'_>,
+    watch: &mut dyn HalfWatch,
+) -> Result<PipelineResult, InternalError> {
     let loaded = load_workspace(&options.load)?;
     let mut run = Run::new(loaded);
 
@@ -59,7 +68,7 @@ pub fn compile_workspace(options: &PipelineOptions<'_>) -> Result<PipelineResult
 
     let relay = workspace_relay_order(&run.workspace)?;
 
-    run.complete(&relay, options.imports)
+    run.complete(&relay, options.imports, watch)
 }
 
 fn has_error(diagnostics: &[Diagnostic]) -> bool {
@@ -166,6 +175,7 @@ impl Run {
         mut self,
         relay: &RelayOrder,
         imports: &IndexMap<String, ImportedIr>,
+        watch: &mut dyn HalfWatch,
     ) -> Result<PipelineResult, InternalError> {
         let workspace_apis: Vec<&str> = self.runs.keys().map(String::as_str).collect();
 
@@ -177,7 +187,7 @@ impl Run {
                 .extend(diagnostics.iter().cloned());
         }
 
-        self.run_apis(relay, imports)?;
+        self.run_apis(relay, imports, watch)?;
 
         if self.clean() {
             self.link(imports)?;
@@ -200,6 +210,7 @@ impl Run {
         &mut self,
         relay: &RelayOrder,
         imports: &IndexMap<String, ImportedIr>,
+        watch: &mut dyn HalfWatch,
     ) -> Result<(), InternalError> {
         let mut stopped: HashSet<String> = HashSet::new();
 
@@ -216,7 +227,7 @@ impl Run {
             let halves = {
                 let raw = self.raw_of(api)?;
 
-                run_halves(raw, &self.workspace, &self.drafts, imports)?
+                run_halves(raw, &self.workspace, &self.drafts, imports, watch)?
             };
 
             self.run_of(api)?.diagnostics.extend(halves.diagnostics);
@@ -351,6 +362,7 @@ fn run_halves(
     workspace: &RawWorkspace,
     relayed: &IndexMap<String, DraftIr>,
     imports: &IndexMap<String, ImportedIr>,
+    watch: &mut dyn HalfWatch,
 ) -> Result<HalvesRun, InternalError> {
     let readers = HalfReaders::new(raw)?;
     let mut draft = DraftIr::new();
@@ -362,6 +374,10 @@ fn run_halves(
 
         run_tree_schemas(&mut draft, &mut context)?
     };
+
+    watch.half_ran(&raw.name, Half::TreeSchemas, &draft, sink.diagnostics())?;
+
+    let service = watch.watch_service(&raw.name, service);
 
     if keep_or_stop(sink, &mut diagnostics) == HalfStep::Stop {
         return Ok(HalvesRun {
@@ -377,6 +393,8 @@ fn run_halves(
 
             run_half(half, &mut draft, &mut context, &*service)?;
         }
+
+        watch.half_ran(&raw.name, half.into(), &draft, sink.diagnostics())?;
 
         if keep_or_stop(sink, &mut diagnostics) == HalfStep::Stop {
             return Ok(HalvesRun {
@@ -514,7 +532,7 @@ mod tests {
                 .push(error_of(name));
         }
 
-        run.run_apis(&relay, &IndexMap::new())
+        run.run_apis(&relay, &IndexMap::new(), &mut Unwatched)
             .expect("no internal error");
 
         assert!(run.drafts.is_empty());
@@ -524,7 +542,7 @@ mod tests {
             .diagnostics
             .clear();
 
-        run.run_apis(&relay, &IndexMap::new())
+        run.run_apis(&relay, &IndexMap::new(), &mut Unwatched)
             .expect("no internal error");
 
         let has_draft = run.drafts.contains_key(&names[1]);
@@ -545,7 +563,7 @@ mod tests {
         relay.order.pop();
 
         let failure = run
-            .complete(&relay, &IndexMap::new())
+            .complete(&relay, &IndexMap::new(), &mut Unwatched)
             .expect_err("the relay misses an api");
 
         assert!(failure.what().starts_with("the relay order must list"));
@@ -594,7 +612,7 @@ mod tests {
         }
 
         let result = run
-            .complete(&relay, &IndexMap::new())
+            .complete(&relay, &IndexMap::new(), &mut Unwatched)
             .expect("no internal error");
 
         assert!(result.apis.iter().all(|api| api.ir.is_some()));

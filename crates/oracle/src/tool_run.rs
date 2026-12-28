@@ -156,7 +156,11 @@ impl ToolRun<'_> {
             Tool::CliConfig | Tool::EditorSchemas | Tool::BundleFetch => {
                 self.plan_recorded(tool, cases)
             }
-            Tool::Cli => Ok(self.plan_cases(tool, cases, ToolCaseKind::Cli, &ToolWork::Cli)),
+            Tool::Cli => {
+                self.refuse_unplanned_recorded_calls(cases)?;
+
+                Ok(self.plan_cases(tool, cases, ToolCaseKind::Cli, &ToolWork::Cli))
+            }
         }
     }
 
@@ -281,7 +285,10 @@ impl ToolRun<'_> {
             .collect();
 
         Ok(PlannedApis {
-            apis: compiled.into_iter().map(|(api, ir)| (api, Some(ir))).collect(),
+            apis: compiled
+                .into_iter()
+                .map(|(api, ir)| (api, Some(ir)))
+                .collect(),
             gone,
         })
     }

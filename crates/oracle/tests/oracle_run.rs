@@ -10,9 +10,9 @@ use std::time::Duration;
 
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    BlessSession, BlessSummary, Compilation, CompiledApi, ExpectedFilesUse, Fixture, FixtureGlob,
-    HalfInput, HalfOutput, OracleSubject, RecordedCall, RuleIdRegistry, Selection, SubjectAnswer,
-    run_oracle,
+    ApiRecord, BlessSession, BlessSummary, Compilation, CompiledApi, ExpectedFilesUse, Fixture,
+    FixtureGlob, HalfInput, HalfOutput, OracleSubject, RecordedCall, RuleIdRegistry, Selection,
+    SubjectAnswer, run_oracle,
 };
 use support::{
     ExpectedFilesSubject, SCRATCH_FIXTURE, repository_root, scratch_repository, unchanged,
@@ -573,6 +573,10 @@ impl OracleSubject for NewOutputs {
         SubjectAnswer::NotPorted
     }
 
+    fn record_halves(&self, _fixture: &Fixture) -> SubjectAnswer<Vec<ApiRecord>> {
+        SubjectAnswer::Ported(Vec::new())
+    }
+
     fn rule_id_registry(&self) -> RuleIdRegistry {
         RuleIdRegistry::empty()
     }
@@ -626,5 +630,11 @@ fn a_blessed_run_fails_on_a_fixture_that_is_not_ported() {
     let verdict = run_oracle(&root, &blessing_selection(), &NothingPorted).unwrap();
 
     assert!(!verdict.passed(), "{verdict}");
-    assert_eq!(verdict.problems, ["cannot bless one: it is not ported"]);
+    assert_eq!(
+        verdict.problems,
+        [
+            "cannot bless one: it is not ported",
+            "cannot bless one (halves): it is not ported"
+        ]
+    );
 }
