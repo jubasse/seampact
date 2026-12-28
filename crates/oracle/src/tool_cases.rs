@@ -1,5 +1,5 @@
-//! The tool cases of layer 3.2 and their expected files, read as `scripts/oracle/README.md` ("Tool
-//! outputs") writes them.
+//! The tool cases of layer 3.2 and their expected files, read as the crate's `README.md`
+//! ("Tool outputs") writes them.
 
 use camino::{Utf8Path, Utf8PathBuf};
 use indexmap::IndexMap;

@@ -7,7 +7,6 @@ use camino::Utf8Path;
 
 use crate::deps::{DEPS_STEP, deps_gate_step};
 use crate::outcome::{StepOutcome, StepReport};
-use crate::prerequisite::missing_node_modules_problem;
 
 /// Whether a step only reads the workspace or builds and runs it: fail-fast runs the first kind
 /// before starting the second.
@@ -23,7 +22,6 @@ pub struct CommandStep {
     phase: StepPhase,
     program: &'static str,
     pub arguments: &'static [&'static str],
-    needs_node_modules: bool,
 }
 
 /// The test step, which `ci test` runs on the selected crates.
@@ -32,17 +30,15 @@ pub const NEXTEST_STEP: CommandStep = CommandStep {
     phase: StepPhase::Tests,
     program: "cargo",
     arguments: &["nextest", "run", "--workspace", "--run-ignored", "all"],
-    needs_node_modules: false,
 };
 
-/// The commands of PORTING.md section 8, then the trace check, in report order.
+/// The commands of PORTING.md section 8, in report order.
 const COMMAND_STEPS: &[CommandStep] = &[
     CommandStep {
         name: "fmt",
         phase: StepPhase::Checks,
         program: "cargo",
         arguments: &["fmt", "--all", "--check"],
-        needs_node_modules: false,
     },
     CommandStep {
         name: "clippy",
@@ -57,7 +53,6 @@ const COMMAND_STEPS: &[CommandStep] = &[
             "-D",
             "warnings",
         ],
-        needs_node_modules: false,
     },
     NEXTEST_STEP,
     CommandStep {
@@ -65,7 +60,6 @@ const COMMAND_STEPS: &[CommandStep] = &[
         phase: StepPhase::Checks,
         program: "cargo",
         arguments: &["deny", "check"],
-        needs_node_modules: false,
     },
     CommandStep {
         name: "machete",
@@ -73,14 +67,6 @@ const COMMAND_STEPS: &[CommandStep] = &[
         // Started as `cargo machete` under `cargo run`, it reads `machete` as a path to scan.
         program: "cargo-machete",
         arguments: &[],
-        needs_node_modules: false,
-    },
-    CommandStep {
-        name: "trace",
-        phase: StepPhase::Checks,
-        program: "node",
-        arguments: &["scripts/rust/trace-check.ts"],
-        needs_node_modules: true,
     },
 ];
 
@@ -181,12 +167,6 @@ pub fn run_batch(steps: &[Step], workspace_root: &Utf8Path) -> Vec<StepReport> {
 }
 
 fn run_command_step(step: &CommandStep, workspace_root: &Utf8Path) -> StepReport {
-    if step.needs_node_modules
-        && let Some(problem) = missing_node_modules_problem(workspace_root)
-    {
-        return StepReport::failed_with(step.name, &format!("{}: {problem}", step.name));
-    }
-
     let output = Command::new(step.program)
         .args(step.arguments)
         .current_dir(workspace_root)

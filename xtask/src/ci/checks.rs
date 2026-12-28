@@ -60,7 +60,7 @@ mod tests {
     fn no_name_runs_every_check_step_and_no_test_step() {
         assert_eq!(
             names_of(&[]).unwrap(),
-            ["fmt", "clippy", "deny", "machete", "trace", "deps"]
+            ["fmt", "clippy", "deny", "machete", "deps"]
         );
         assert_eq!(names_of(&["deps", "fmt"]).unwrap(), ["fmt", "deps"]);
     }

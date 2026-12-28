@@ -140,7 +140,7 @@ fn run_until_settled(
     }
 }
 
-/// The lines that say how a bless ended, with the counts of `scripts/oracle/excluded.json`.
+/// The lines that say how a bless ended, with the counts of `crates/oracle/excluded.json`.
 ///
 /// # Errors
 ///

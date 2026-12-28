@@ -1,13 +1,4 @@
-dir	scripts/oracle		Case formats of the oracle's fixtures and expected files,...
-file	scripts/oracle/README.md	Case formats of the oracle's fixtures and expected files, and the TypeScript modules that still read them (scripts/oracle).
-doc	scripts/oracle/README.md	##	Fixtures and expected files		@seampact/compiler
-doc	scripts/oracle/README.md	##	Tool outputs		bundle bundle-fetch cli-config diff-table editor-schemas generate
-doc	scripts/oracle/README.md	###	Cases		bundle bundle-fetch cli-config diff-table editor-schemas
-doc	scripts/oracle/README.md	###	Expected files		bundle-fetch cli-config editor-schemas generate
-doc	scripts/oracle/README.md	##	Generate and check cases		codegen-ts format gen-probe generate
-doc	scripts/oracle/README.md	##	Family cases		generate
-doc	scripts/oracle/README.md	##	Native cases		generate
-doc	scripts/oracle/README.md	##	Rules without a fixture		
+dir	scripts/oracle		
 file	scripts/oracle/call-recording.ts	
 sym	scripts/oracle/call-recording.ts	FileState	interface	export		
 sym	scripts/oracle/call-recording.ts	ORIGINAL_SUFFIX	constant	private		

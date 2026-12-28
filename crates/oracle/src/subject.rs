@@ -45,8 +45,8 @@ pub struct Compilation {
 pub struct ExpectedDelta {
     /// The half, the `<half>` of the file name.
     pub half: String,
-    /// The members the half wrote, in the convention of
-    /// `packages/core/compiler/src/pipeline/draft-fixture.ts`.
+    /// The members the half wrote, `operations` keyed by
+    /// operation id, every other list by index.
     pub delta: JsonValue,
 }
 
@@ -77,8 +77,8 @@ pub struct HalfInput<'input> {
 /// What one pass half gave: the delta it wrote and the diagnostics it reported.
 #[derive(Debug, Clone, PartialEq)]
 pub struct HalfOutput {
-    /// The members the half wrote, in the convention of
-    /// `packages/core/compiler/src/pipeline/draft-fixture.ts`.
+    /// The members the half wrote, `operations` keyed by
+    /// operation id, every other list by index.
     pub delta: JsonValue,
     /// The diagnostics the half reported, a JSON array of entries in the shape and the order of
     /// `diagnostics.json`; empty when it reported none.
@@ -113,7 +113,7 @@ pub struct ApiRecord {
 pub trait OracleSubject {
     /// Compiles `fixture` from its entry file.
     ///
-    /// The subject resolves no workspace imports: like `scripts/oracle/compiler.ts`, the oracle
+    /// The subject resolves no workspace imports: the oracle
     /// names every fixture with `workspace.imports` in `excluded.json`.
     fn compile(&self, fixture: &Fixture) -> SubjectAnswer<Compilation>;
 

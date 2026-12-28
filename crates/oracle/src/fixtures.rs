@@ -1,5 +1,5 @@
 //! The fixtures the oracle compares: every directory under `fixtures/` holding a `workspace.yaml`
-//! or an `api.yaml`, and the exclusions of `scripts/oracle/excluded.json`.
+//! or an `api.yaml`, and the exclusions of `crates/oracle/excluded.json`.
 
 use std::fs;
 
@@ -16,7 +16,7 @@ pub const FIXTURES_DIRECTORY: &str = "fixtures";
 pub const EXPECTED_DIRECTORY: &str = "fixtures/expected";
 
 /// The exclusions file, relative to the repository root.
-const EXCLUDED_FILE: &str = "scripts/oracle/excluded.json";
+const EXCLUDED_FILE: &str = "crates/oracle/excluded.json";
 
 /// The entry files of a fixture, the first present one wins.
 const CONVERTED_PREFIX: &str = "converted/";
@@ -73,7 +73,7 @@ pub struct ExcludedFixtures {
     pub halves: IndexMap<String, String>,
 }
 
-/// Reads `scripts/oracle/excluded.json`.
+/// Reads `crates/oracle/excluded.json`.
 ///
 /// # Errors
 ///

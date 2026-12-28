@@ -7,7 +7,7 @@ sym	xtask/src/bless.rs	MOST_BLESS_RUNS	constant	private		The runs a bless may ta
 sym	xtask/src/bless.rs	NAMED_CHANGES	constant	private		The uncommitted paths a refusal names, so its message stays short.
 sym	xtask/src/bless.rs	bless_until_settled	function	pub		Writes what `run` blesses until a run changes nothing, in at most [`MOST_BLESS_RUNS`] runs and only while each run leaves files never see...
 sym	xtask/src/bless.rs	counts	function	private	5	
-sym	xtask/src/bless.rs	ending_lines	function	pub		The lines that say how a bless ended, with the counts of `scripts/oracle/excluded.json`.
+sym	xtask/src/bless.rs	ending_lines	function	pub		The lines that say how a bless ended, with the counts of `crates/oracle/excluded.json`.
 sym	xtask/src/bless.rs	refuse_uncommitted_expected_files	function	pub		Refuses to bless over uncommitted changes of the expected files, which the bless would mix with its own and `git restore` could no longer...
 sym	xtask/src/bless.rs	run_until_settled	function	private	2	
 file	xtask/src/ci.rs	The fast CI tier, run as `cargo xtask ci <command>`: what a change needs checked, and the checks.
@@ -74,13 +74,13 @@ sym	xtask/src/gate_stamp.rs	clear_gate_stamp	function	pub		Removes the stamp bef
 sym	xtask/src/gate_stamp.rs	stamp_text	function	private	2	The stamp for a clean tree (an empty `git status --porcelain`), `None` for a tree with changes.
 sym	xtask/src/gate_stamp.rs	write_gate_stamp	function	pub		Writes the HEAD commit into the stamp after a passing gate, when the tree has no change.
 file	xtask/src/gate_steps.rs	The steps of the gate that do not link the compiler, and how a batch of steps runs.
-sym	xtask/src/gate_steps.rs	COMMAND_STEPS	constant	private		The commands of PORTING.md section 8, then the trace check, in report order.
+sym	xtask/src/gate_steps.rs	COMMAND_STEPS	constant	private		The commands of PORTING.md section 8, in report order.
 sym	xtask/src/gate_steps.rs	CommandStep	struct	pub		One gate step that runs a command from the workspace root.
 sym	xtask/src/gate_steps.rs	NEXTEST_STEP	constant	pub		The test step, which `ci test` runs on the selected crates.
 sym	xtask/src/gate_steps.rs	STEP_STACK_BYTES	constant	private		The stack of a step thread: the oracle recurses deeper in a debug build than the default 2 MiB of a spawned thread allows (the main threa...
 sym	xtask/src/gate_steps.rs	Step	enum	pub		One step of the gate.
-sym	xtask/src/gate_steps.rs	Step.name	method	pub	9	
-sym	xtask/src/gate_steps.rs	Step.phase	method	pub	9	
+sym	xtask/src/gate_steps.rs	Step.name	method	pub	8	
+sym	xtask/src/gate_steps.rs	Step.phase	method	pub	8	
 sym	xtask/src/gate_steps.rs	Step.run	method	private	4	
 sym	xtask/src/gate_steps.rs	StepPhase	enum	pub		Whether a step only reads the workspace or builds and runs it: fail-fast runs the first kind before starting the second.
 sym	xtask/src/gate_steps.rs	command_and_deps_steps	function	pub		The command steps, then the deps step, in report order.
@@ -149,7 +149,7 @@ sym	xtask/src/outcome.rs	StepReport	struct	pub		A step's outcome with the output
 sym	xtask/src/outcome.rs	StepReport.failed_with	method	pub		A step that failed with `message` as its only output.
 sym	xtask/src/outcome.rs	StepReport.not_run	method	pub		A step left out because an earlier one failed.
 file	xtask/src/prerequisite.rs	What the TypeScript side of the gate needs installed before its steps can mean anything.
-sym	xtask/src/prerequisite.rs	NODE_MODULES	constant	private		The directory `pnpm install` fills; the trace check and the oracle run TypeScript from it.
+sym	xtask/src/prerequisite.rs	NODE_MODULES	constant	private		The directory `pnpm install` fills; the oracle runs TypeScript from it.
 sym	xtask/src/prerequisite.rs	missing_node_modules_problem	function	pub		What to tell the user when `pnpm install` has not run, `None` when it has.
 file	xtask/src/release_binary.rs	The release build of the `seampact` binary.
 sym	xtask/src/release_binary.rs	build_release_binary	function	pub		Builds `seampact` in release mode with the default features and answers its path.

@@ -2,7 +2,7 @@
 
 use camino::Utf8Path;
 
-/// The directory `pnpm install` fills; the trace check and the oracle run TypeScript from it.
+/// The directory `pnpm install` fills; the oracle runs TypeScript from it.
 const NODE_MODULES: &str = "node_modules";
 
 /// What to tell the user when `pnpm install` has not run, `None` when it has.

@@ -1,6 +1,6 @@
 //! The run root of a CLI case: a fresh copy of its `tree/` in a temporary directory, with the
-//! bare repository of its `git-source/` beside the tree's content, as `scripts/oracle/tool-cli.ts`
-//! and `git-source.ts` build it.
+//! bare repository of its `git-source/` beside the tree's content, as the crate's
+//! `README.md` ("Tool outputs") writes it.
 
 use std::fs;
 use std::process::Command;

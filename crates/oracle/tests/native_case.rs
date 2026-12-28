@@ -168,7 +168,7 @@ fn native_repository(name: &str) -> Utf8PathBuf {
 fn native_repository_of(name: &str, apis: &[&str]) -> Utf8PathBuf {
     let root = scratch_directory(name);
     let mut files = vec![(
-        "scripts/oracle/excluded.json".to_owned(),
+        "crates/oracle/excluded.json".to_owned(),
         r#"{ "fixtures": {}, "halves": {} }"#.to_owned(),
     )];
 

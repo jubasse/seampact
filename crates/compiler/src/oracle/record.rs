@@ -260,7 +260,7 @@ mod tests {
 
         write(&root.join(rule_coverage), &coverage_text);
         write(
-            &root.join("scripts/oracle/excluded.json"),
+            &root.join("crates/oracle/excluded.json"),
             r#"{ "fixtures": {}, "halves": {} }"#,
         );
 
