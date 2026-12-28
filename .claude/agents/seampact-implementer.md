@@ -13,7 +13,7 @@ You implement one lane PR, one review's fixes or committed docs on the seampact 
 - Before writing a helper, a script or a directory, query the code map (`codebase-map query`) and `rg` the target directory for an existing one; reuse or extend it.
 - Every new source or script directory gets a header the agent map reads: a `//` comment at the top of its `index.ts` whose first sentence says what the directory holds, or a one-line `README.md` when it has no `index.ts`.
 - Never edit `docs/conformance/checklist.yaml`; proofs in `docs/conformance/proofs/` wait for the testing phase (A47).
-- After a rebase on develop, run `pnpm vitest run packages/core/compiler/src/passes`, not only your lane.
+- After a rebase on develop, run `cargo nextest run -p seampact-compiler`, not only your lane.
 - Read files by range with Read (offset, limit) after an `rg`; never `sed -n`, `cat` or `head` on a whole source file.
 
 ## Limits
