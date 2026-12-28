@@ -285,6 +285,11 @@ pub const ROWS: &[Row] = &[
         &["fixtures/golden/pack-laravel/"],
         &[Family::Laravel, Family::Fastapi, Family::Spring],
     ),
+    // The runtimes are tested on the shared vectors.
+    Row {
+        runtimes: &[Runtime::Rust, Runtime::Go],
+        ..fixtures(&["fixtures/vectors/"], &[])
+    },
     fixtures(&["fixtures/"], &[]),
     // Embedded in the binary.
     Row {

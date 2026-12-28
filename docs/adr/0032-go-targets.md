@@ -136,7 +136,14 @@ func Null[T any]() Optional[T]
 func (o Optional[T]) Get() (T, bool) // false when absent or null
 func (o Optional[T]) IsNull() bool
 func (o Optional[T]) IsZero() bool // absent
+
+func NewCredentials(valueByScheme map[string]string) Credentials // for the test of a hook
+func (c Credentials) WithCSRFToken(token string) Credentials
+func (c Credentials) Get(scheme string) (string, bool)
+func (c Credentials) CSRFToken() (string, bool)
 ```
+
+`Optional` reads and writes JSON in its three states, with `encoding/json` and `encoding/json/v2`.
 
 The generated package, on echo:
 
@@ -168,7 +175,9 @@ func (a *API) NoRoute(next gin.HandlerFunc) gin.HandlerFunc
 func (a *API) NoMethod(next gin.HandlerFunc) gin.HandlerFunc
 ```
 
-A nil `next` is the framework's own answer. A struct may gain a field in a minor, so apps write keyed literals. An interface the app implements, `IdempotencyStore` first, gains no method inside a major: a new store ability is an optional interface the core looks for. `Handlers` and `Hooks` change with the contract alone. Everything else the core and the adapters export for generated code says so in its comment and follows the generator's version, not the app's.
+A nil `next` is the framework's own answer. A struct may gain a field in a minor, so apps write keyed literals. An interface the app implements, `IdempotencyStore` first, gains no method inside a major: a new store ability is an optional interface the core looks for. `Handlers` and `Hooks` change with the contract alone.
+
+What the core exports for adapters, and either of them for generated code, stands in the same package as the rest, and its comment says "For generated code" or "For adapters". These names may change in a minor: the version check of `New` keeps the generated code at its runtime's minor, so an upgrade regenerates it. A test holds the list of the names for apps and refuses any other name without one of these labels. No name is exported without a use.
 
 ### Handlers and types
 
@@ -210,7 +219,7 @@ func (r CreateTaskResponse201) createTaskResult() seampact.Reply {
 - The principal and the scopes are fields, not context values: the compiler checks them. The principal is a pointer on an optional-auth route (the interface itself when it has `variants`), nil for an anonymous caller.
 - The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). Its unexported method returns the reply, so a pointer works; a nil pointer is a nil result. A nil result without an error is a 500.
 - Record loaders ([ADR 0012](0012-access-hooks/01-one-neutral-typed-hook-per.md)) wait, as on the other servers: a handler loads its own record. `generate` cannot see what an app registers at run time, so a later release adds them through an entry key that names the resource types; an app without that key sees no change in its generated code.
-- `ctx` is the context of the framework's request, never the gin context. It is read again before each rule, the handler and each store call: a value that app middleware or a hook puts there, with `c.SetRequest(...)` on echo or `c.Request = ...` on gin, reaches them.
+- `ctx` is the context of the framework's request, never the gin context. It is read again before each rule, the handler and the claim, whose context the later store calls keep: a value that app middleware or a hook puts there, with `c.SetRequest(...)` on echo or `c.Request = ...` on gin, reaches them.
 
 `schemas/schemas.go`:
 
@@ -258,6 +267,7 @@ type Hooks interface {
 ```
 
 - Hooks receive the framework's context, since app middleware leaves its session or token there.
+- The request of an identity, such as `AuthenticateUserRequest`, holds `Credentials`, read by scheme with the value of the CSRF header, and `RawBody`, the decompressed bytes a signature covers, for an operation that keeps them. An empty credential, a header, a bearer token or a cookie, counts as absent: an empty header never lifts the CSRF check of a cookie, and an empty cookie never asks for it.
 - A right's method is `DecideRight<Name>` and a rule's `DecideRule<Name>`, so a right and a rule of one name do not clash.
 - A missing hook does not compile, and two deciders cannot claim one name. A generic decider is an app function the methods call, so ADR 0012's overrides need no mechanism here.
 - A denial is a declared error of the requirement. The zero `Decision` is `Undecided`, a nil principal or scope is no answer, and each without an error is a 500, as is any other error: nothing falls back to allow. A value and an error together, such as `Allow` with a denial, is a 500 too ([Failures inside hooks](0012-access-hooks/14-failures-inside-hooks.md)).
@@ -275,12 +285,17 @@ The steps are ADR 0012's. What each framework does to them:
 | 1. Transport | raw path match, exact media type, bounded read, decoding | the router answers first: 404 and 405, gin's path redirects. App middleware runs before the boundary |
 | 2. Authenticate | `Hooks.Authenticate<Identity>`, over the raw body when signed | none: a signature covers the decoded bytes ([ADR 0013](0013-signed-webhooks.md)), so who decoded them changes nothing |
 | 3 to 5. Principal, scopes, requirements | the generated id checks, then `Resolve<Scope>`, `DecideRight<Name>` and `DecideRule<Name>` | none |
-| 6. Input | every issue of the four parts at once, then the typed input | none: `Bind`, `ShouldBind`, `Validate` and `c.Param` are never called |
-| 7, 8. Restricted fields, bindings | generated | none |
+| 6. Input | the version header, then every issue of the four parts at once, then the typed input | none: `Bind`, `ShouldBind`, `Validate` and `c.Param` are never called |
+| 7, 8. Restricted fields, bindings | generated; the core answers the 403 of a member sent without its right | none |
 | Idempotency | replay or claim | none; every store call outlives the request's context ("Idempotency") |
 | 8b. App rules | `InputRules`, "App input rules" below | none |
 | 9. Handler | the interface method | `c.Request().Context()` on echo, `c.Request.Context()` on gin, read after the hooks; `*gin.Context` has a nil `Done` |
 | 10. Response | projection, encoding, headers, one write | app middleware or a hook, which holds the context, may already have written: the boundary then writes nothing and reports it ("Replies and errors") |
+
+The core answers these refusals, never the handler:
+
+- A write that reads its version from a header gets the `preconditionRequired` role (428) when the header is missing or empty, before any issue of its input is reported. `*` in `If-Match` counts as missing. An `If-Match` that is not one entity tag can match no version: that is the `preconditionFailed` role (412). A weak tag is accepted. The handler gets the version without its quotes, as does the request fingerprint, compares it with the stored one, and returns the contract's error for a stale one.
+- A restricted member of the body sent without its right gets the denial of `DecideRight<Name>`. When the operation's `forbidden` role has the same code, the core adds the parameters the contract writes for it, such as the member's pointer; they win over the denial's own.
 
 ### Idempotency
 
@@ -307,20 +322,22 @@ type IdempotencyStore interface {
 - Full mounted paths are registered. `Register` takes the `AddRoute` interface on echo and `Handle` with `BasePath` on gin. The boundary creates no group.
 - Middleware for one operation, such as a timeout or a rate limit, is `Options.Middleware`. `Register` asks it once per operation and places what it returns just outside the boundary of that route, inside the app's and the group's middleware, on the `HEAD` of a `GET` too. It takes a generated `OperationID`, with one constant per operation, so a misspelt constant does not compile. The guide also shows two entries with `operations`.
 - A prefixed group is accepted when its prefix is the start of `mount`, cut at a segment: `e.Group("/api")` serves a contract mounted on `/api`. The rest of each path is registered under it, so the final routes, `Check`, the wrappers, the OpenAPI document and the clients stay the same. gin gives the prefix through `BasePath`. echo's `Group` does not expose it, so the app states it at `RegisterGroup`, which compares it with the path echo returns. Any other prefix, one with a parameter or known only at run time included, is refused, and the message names the `mount` to set: `mount` stays the only source of the path (ADR 0011). `Group.Use` called after `RegisterGroup`, on a group whose prefix is the base path, replaces the api's 404 routes: `Check` refuses that and says to call `Use` first. The guide says that on echo a group with middleware replaces the app's 404 and turns 405 into 404 under its prefix, outside the api's base paths.
-- The raw path is an input the adapter gives to the core, since a framework may normalise the URL first: `URL.EscapedPath()` on echo and gin. The boundary matches it against the contract template and decodes each value itself. When that match and the route the framework ran differ, or a parameter is empty or holds a raw `/`, it answers the `notFound` 404 of ADR 0016. Engine flags such as gin's `UseRawPath` therefore change nothing it accepts.
+- The raw path is an input the adapter gives to the core, since a framework may normalise the URL first. Every adapter reads it with the core's `ReceivedPath`, never with `URL.EscapedPath()`: beside a byte Go would have encoded, such as `|`, that method encodes the decoded path again, and an encoded slash comes out as a separator. gin matches that decoded path too, so the route it chose proves nothing. The boundary matches it against the contract template and decodes each value itself. When that match and the route the framework ran differ, or a parameter is empty or holds a raw `/`, it answers the `notFound` 404 of ADR 0016. Engine flags such as gin's `UseRawPath` therefore change nothing it accepts.
 - `HEAD` is registered beside each `GET` and runs it, as ADR 0016 says. On echo the explicit route wins over `AutoHandleHEAD`, which changes nothing on a contract route.
 - gin parameters take the contract's names. When two operations differ at a position, the first name serves both. `Register` recovers gin's panic and returns an error with its message, which names the new route and the existing one or its prefix. The app must stop on it, since operations are missing.
 - A static `:` is escaped (`\:`) on both. gin rewrites it at the first request, so a route added after that answers 404. `Check` compares paths without the escape, since `Routes()` loses it at that request.
 
 ### Replies and errors
 
-The boundary encodes with `encoding/json/v2` and its own options and writes the status, headers and body once: no app serializer, gin build tag or error handler changes the wire. It recovers a panic on its own routes as an unknown error, except `http.ErrAbortHandler`: the core releases the claim and returns an abort outcome, and the adapter decides what the client sees. The echo adapter raises the panic again. On gin, `gin.Recovery` would turn it into an empty 200, so the gin adapter answers the api's internal error while nothing of the reply is written, and raises the panic again once a hook or a middleware has written: a cut connection is then the only honest signal. An adapter whose framework runs handlers in a goroutine of its own must never raise it: nothing recovers it there, and the process exits. Once the client is gone, a handler's `context.Canceled` is not reported and the idempotency claim is released. The context the request came in with tells it, not the current one: a hook that cancels the context it leaves hides no error.
+The boundary encodes with `encoding/json/v2` and its own options and writes the status, headers and body once: no app serializer, gin build tag or error handler changes the wire. It recovers a panic on its own routes as an unknown error, except `http.ErrAbortHandler`: the core releases the claim and returns an abort outcome, and the adapter decides what the client sees. The echo adapter raises the panic again. On gin, `gin.Recovery` would turn it into an empty 200, so the gin adapter answers the api's internal error while nothing of the reply is written, and raises the panic again once a hook or a middleware has written: a cut connection is then the only honest signal. An adapter whose framework runs handlers in a goroutine of its own must never raise it: nothing recovers it there, and the process exits. Once the client is gone, an error that holds nothing but `context.Canceled` is not reported and the idempotency claim is released; a failure joined to it, a hook that answers twice and an error of the store are reported all the same. A declared error without one of its required parameters, and a reply without a final status, are the api's 500, reported, and release the claim. The context the request came in with tells it, not the current one: a hook that cancels the context it leaves hides no error.
 
 To know that a hook wrote, the echo adapter puts its own recording writer in the context while the steps run, and also reads `Committed` before and after them: `Committed` alone misses a short reply that waits in `Gzip`'s buffer. One case stays unseen: a middleware placed after `Gzip` that writes such a reply and then still calls `next`; the client gets an empty, cut response. The guide says that a middleware which answers must not call `next`.
 
 The gin adapter does the same with a writer of its own type, since gin's `Written` misses a body held by `gin-contrib/gzip` or `gin-contrib/timeout`. A status that a hook sets without writing stays pending on gin, and the reply's status replaces it. What a middleware wrote before the boundary is read once, at entry, from `Written` and `Size`, and not after the request's deadline: `gin-contrib/timeout` then writes both without a lock. Two cases stay unseen, for a middleware that answers and still calls `Next`: a body under `gzip`'s minimum length, and a status alone behind `timeout`. The client then gets both replies mixed, and the guide says, as on echo, that a middleware which answers must not call `Next`.
 
 The echo adapter sets `Content-Length`, and echo's `Gzip` removes it when it compresses. The gin adapter leaves it to `net/http`, since `gin-contrib/gzip` sends a reply whose declared length is under its minimum as plain text labelled `gzip`. So on gin a reply over `net/http`'s buffer, and a `HEAD`, may carry no `Content-Length`, unlike on the other servers. The guides give the order of these middlewares and the timeout to use ("Spike").
+
+The reply to an invalid request stops at 100 issues, or once their pointers hold 64 KiB, and always keeps the first one: a pointer repeats the names the client sent, so one long map key over many wrong values would otherwise make a reply many times the size of the request.
 
 No outgoing check is installed. ADR 0016 needs one because app filters may answer on a contract route; here, once the boundary's handler has started, only a hook can write besides it, which is reported ("The check order"). The targets thus have no `responses` nor `bodyValidation` option. A middleware that rewrites a reply afterwards is not checked, and the guide says so.
 
@@ -366,7 +383,7 @@ type InputRules struct {
 - `Violations` takes the validated value because validator's namespace alone does not give a pointer: a map key may hold `.`, `[` or `]`. It follows the namespace along the value and reads the wire names in the `json` tags, so the app registers no tag name function. A place without a wire name points at the nearest parent (ADR 0028). Another struct than the validated one is an error that names the fix, and any error that is not validator's comes back as it is, a joined one included.
 - It stops at the 100 issues a reply renders (ADR 0016), since a client chooses how many keys a map has. The issues of one map come in no fixed order, as validator reads it, so which ones are kept varies too.
 - For these pointers, the fields of the generated path, query and header types carry a `json` tag with the wire name, a header's in lower case. `seampact.Optional` has a `ValidatorValue` method, which validator reads as a pointer, nil when absent or null; the core does not import validator for it.
-- The rule's name is validator's tag. One of alternatives, such as `hexcolor|rgb`, is no usable name and answers `app.invalid` (ADR 0028) until the app gives it an alias. The guide says so, and that validator ignores a rule registered on a misspelt field and refuses a nil pointer without `omitnil`.
+- The rule's name is validator's tag. One of alternatives, such as `hexcolor|rgb`, is no usable name and answers `app.invalid` (ADR 0028) until the app gives it an alias. A pointer that is no JSON Pointer (RFC 6901) is logged once per rule, and the issue goes out without it. The guide says so, and that validator ignores a rule registered on a misspelt field and refuses a nil pointer without `omitnil`.
 
 ### The boot check
 
@@ -376,7 +393,7 @@ type InputRules struct {
 |---|---|
 | `New` | another runtime version (ADR 0025 "Version guards"), checked first on the core and the adapter; nil handlers or hooks; a missing idempotency store |
 | `Register` | a group whose prefix does not start `mount`; a second call; a route the framework refuses |
-| `Check`, both | an app route under a base path that `frameworkRoutes` does not list; another seampact api's route is none |
+| `Check`, both | an app route under a base path that `frameworkRoutes` does not list; another seampact api's route is none. `artefacts.bootCheck.frameworkRoutes` as `strict` reads every app route, and off reads none |
 | `Check`, both | a contract route that is not on this engine, naming `Register`: it ran on another engine, or its error was ignored |
 | `Check`, echo | a contract route the app replaced: its `RouteInfo.Name` is no longer `seampact.<api>.<operationId>` |
 | `Check`, gin | `RedirectTrailingSlash` or `RedirectFixedPath` true, with the line to write, such as `e.RedirectTrailingSlash = false` |
