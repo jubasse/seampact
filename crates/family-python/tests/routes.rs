@@ -13,8 +13,9 @@ const ORACLE: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../fixtures/expected/native/fastapi"
 );
-const ROUTES_OPENING: &str = "    routes=(\n";
-const ROUTES_CLOSING: &str = "\n    ),\n    error_base";
+const ROUTES_OPENING: &str = "    routes=(";
+// The argument after `routes`: the tuple before it is on one line or one item per line.
+const NEXT_ARGUMENT: &str = "\n    error_base";
 const ROUTE_CALL: &str = "_runtime.OperationRoute(";
 
 // The string literals of each `OperationRoute(...)` call: operation id, name, path, methods.
@@ -23,8 +24,8 @@ fn literals_of_each_route(placement: &str) -> Result<Vec<Vec<String>>, String> {
         .split_once(ROUTES_OPENING)
         .ok_or("no routes tuple")?;
     let (routes, _) = after_opening
-        .split_once(ROUTES_CLOSING)
-        .ok_or("the routes tuple is not closed")?;
+        .split_once(NEXT_ARGUMENT)
+        .ok_or("no argument follows the routes tuple")?;
 
     Ok(routes
         .split(ROUTE_CALL)
