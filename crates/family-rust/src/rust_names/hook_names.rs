@@ -5,7 +5,7 @@ use seampact_code_model::{
     RequirementMember, identity_of, requirement_declarations, split_wire_name,
     unauthenticated_codes,
 };
-use seampact_ir::{ContractIr, ErrorCode, Identity};
+use seampact_ir::{ContractIr, ErrorCode, Identity, Name};
 use seampact_naming::Role;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
@@ -113,6 +113,7 @@ pub(super) fn hook_names(
                 &mut names.identities,
                 "identities",
                 id.as_str(),
+                None,
                 &IDENTITY_WORDS,
                 &codes,
             )?;
@@ -120,15 +121,22 @@ pub(super) fn hook_names(
     }
 
     for asked in requirement_declarations(ir) {
-        let (hooks, words) = match asked.member {
-            RequirementMember::Rights => (&mut names.rights, &RIGHT_WORDS),
-            RequirementMember::Rules => (&mut names.rules, &RULE_WORDS),
+        let (hooks, words, code_name) = match asked.member {
+            RequirementMember::Rights => {
+                let right = ir.rights.get(asked.name.as_str());
+                let code_name = right.and_then(|right| right.code_name.as_ref());
+
+                (&mut names.rights, &RIGHT_WORDS, code_name)
+            }
+            // Only a right has a code name.
+            RequirementMember::Rules => (&mut names.rules, &RULE_WORDS, None),
         };
 
         scopes.add(
             hooks,
             asked.member.as_str(),
             &asked.name,
+            code_name,
             words,
             &asked.codes,
         )?;
@@ -151,6 +159,7 @@ pub(super) fn hook_names(
             &mut names.scopes,
             "scopes",
             id.as_str(),
+            None,
             &SCOPE_WORDS,
             &texts(&scope.errors),
         )?;
@@ -201,11 +210,15 @@ impl HookScopes<'_> {
         hooks: &mut IndexMap<String, HookMethodNames>,
         member: &str,
         id: &str,
+        code_name: Option<&Name>,
         words: &HookWords,
         codes: &[String],
     ) -> Result<(), TargetFailure> {
         let at = IrLocation::root().below(&[member, id]);
-        let id_segments = split_wire_name(id)?;
+        let id_segments = match code_name {
+            Some(code_name) => code_name.segments.clone(),
+            None => split_wire_name(id)?,
+        };
         let request_segments = with_words(&owned(words.request), &borrowed(&id_segments));
         let denial_segments = with_words(
             &with_words(&owned(words.denial), &borrowed(&id_segments)),

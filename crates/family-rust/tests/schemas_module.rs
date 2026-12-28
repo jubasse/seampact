@@ -1642,6 +1642,68 @@ fn a_right_and_a_rule_of_one_name_have_two_hooks() -> TestResult {
     Ok(())
 }
 
+#[test]
+fn a_right_s_hook_takes_the_words_of_its_code_name() -> TestResult {
+    // A right whose name yields no word, one whose code name replaces it, and two names of one
+    // spelling that a code name keeps apart.
+    let rights = [
+        ("*", Some(["everything"].as_slice())),
+        ("weird.right", Some(["nice", "right"].as_slice())),
+        ("tasks.change", None),
+        ("tasks_change", Some(["change", "any", "task"].as_slice())),
+    ];
+    let ir = reference_ir_with("tasks", |document| {
+        for (id, code_name) in rights {
+            let added = code_name.map_or_else(
+                || json!({}),
+                |segments| json!({ "codeName": { "role": "member", "segments": segments } }),
+            );
+
+            add_declaration(document, "/rights", "tasks.update", id, &added)?;
+            push(
+                operation_mut(document, "getTask")?,
+                "/requires",
+                json!({ "kind": "right", "right": id }),
+            )?;
+        }
+
+        Ok(())
+    })?;
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let hooks = rust_names(&ir, &mut refusals)?.hooks;
+    let names_of = |id: &str| {
+        let right = &hooks.rights[id];
+
+        (
+            right.method.as_str(),
+            right.request.as_str(),
+            right.denial.as_str(),
+        )
+    };
+
+    assert_eq!(refusals.into_refusals(), []);
+    assert_eq!(
+        names_of("*"),
+        (
+            "decide_right_everything",
+            "DecideRightEverything",
+            "RightEverythingDenial"
+        )
+    );
+    assert_eq!(
+        names_of("weird.right"),
+        (
+            "decide_right_nice_right",
+            "DecideRightNiceRight",
+            "RightNiceRightDenial"
+        )
+    );
+    assert_eq!(names_of("tasks.change").0, "decide_right_tasks_change");
+    assert_eq!(names_of("tasks_change").0, "decide_right_change_any_task");
+
+    Ok(())
+}
+
 /// The code and the place of each refusal of the hooks of the reference contract, once `change` is made.
 fn refused_hooks(
     change: impl FnOnce(&mut Value) -> TestResult,
