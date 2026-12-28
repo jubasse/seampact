@@ -134,7 +134,7 @@ func TestTemplate_LeavesTheSlotsAsTheyAre(t *testing.T) {
 		}
 	}
 
-	if got := string(appendJSON(nil, Value{kind: kindObject, members: scope.slots})); got != slots {
+	if got := string(appendJSON(nil, jsonValue{kind: kindObject, members: scope.slots})); got != slots {
 		t.Errorf("the slots became %s", got)
 	}
 }

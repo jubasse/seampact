@@ -187,7 +187,7 @@ func TestObjectCursor_Issues(t *testing.T) {
 		entry.Text()
 	}
 
-	want := []Issue{
+	want := []issue{
 		{InBody, "/x~1y~0z", "unknownKeys"},
 		{InBody, "/title", "required"},
 		{InBody, "/tags/1", "type"},

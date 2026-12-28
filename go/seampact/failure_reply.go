@@ -83,7 +83,7 @@ func (a *API) contractError(operation *Operation, detail ErrorDetail, cause erro
 	data := errorData{retryAfterMs: detail.RetryAfterMs}
 
 	if detail.Params != nil {
-		params, err := ValueOf(detail.Params)
+		params, err := jsonValueOf(detail.Params)
 		if err != nil {
 			return nil, errorData{}, fmt.Errorf("the parameters of the code %q: %w", detail.Code, err)
 		}

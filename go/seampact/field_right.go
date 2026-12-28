@@ -26,7 +26,7 @@ func DecideField(pointer string, decision Decision, err error, codes ...string) 
 }
 
 // deniedParams adds to the parameters of a denial those its code has as the operation's forbidden role.
-func (o *Operation) deniedParams(denied *fieldDenialError, code string, params *Value) *Value {
+func (o *Operation) deniedParams(denied *fieldDenialError, code string, params *jsonValue) *jsonValue {
 	position := slices.IndexFunc(o.Refusals, func(each RefusalContract) bool {
 		return each.Role == RefusalForbidden && each.Error.Code == code && each.Params != nil
 	})
@@ -46,5 +46,5 @@ func (o *Operation) deniedParams(denied *fieldDenialError, code string, params *
 		return isRendered
 	})
 
-	return &Value{kind: kindObject, members: append(kept, rendered.members...)}
+	return &jsonValue{kind: kindObject, members: append(kept, rendered.members...)}
 }

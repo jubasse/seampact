@@ -30,7 +30,7 @@ func FuzzRequestContract_Decode(f *testing.F) {
 		}
 
 		// Whatever was read is valid JSON once written, and reads back as itself: every digest rests on it.
-		input := Value{kind: kindArray, items: []Value{decoded.path, decoded.query, decoded.headers}}
+		input := jsonValue{kind: kindArray, items: []jsonValue{decoded.path, decoded.query, decoded.headers}}
 		if decoded.body != nil {
 			input.items = append(input.items, *decoded.body)
 		}
@@ -85,7 +85,7 @@ func FuzzServe(f *testing.F) {
 		for _, read := range []func(at Cursor){readAsSent, readChecked} {
 			request.Body = strings.NewReader(body)
 
-			var sent *Value
+			var sent *jsonValue
 
 			steps := wholeInputSteps(read)
 			outcome := Serve(t.Context, api, operation, request, func(x *Exchange) (StoredResponse, error) {
@@ -103,7 +103,7 @@ func FuzzServe(f *testing.F) {
 	})
 }
 
-func assertWholeReply(t *testing.T, outcome Outcome, sent *Value) {
+func assertWholeReply(t *testing.T, outcome Outcome, sent *jsonValue) {
 	t.Helper()
 
 	reply := outcome.Response

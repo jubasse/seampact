@@ -2,7 +2,7 @@ package seampact
 
 import "strings"
 
-// RequestPart is the part of a request an issue is about, as a reply names it.
+// RequestPart is the part of a request an issue is about, as a reply names it. For generated code.
 type RequestPart string
 
 // The parts of a request.
@@ -16,8 +16,8 @@ const (
 // ruleType is the rule a value breaks when it is not of the contract's type, or cannot be read at all.
 const ruleType = "type"
 
-// Issue is one rule of the contract a request breaks. It never holds the value sent.
-type Issue struct {
+// issue is one rule of the contract a request breaks. It never holds the value sent.
+type issue struct {
 	In RequestPart
 	// Pointer is the JSON Pointer of the value inside that part, empty for the whole of it.
 	Pointer string
@@ -41,7 +41,7 @@ const maxPointerBytes = 64 << 10
 // pointers hold maxPointerBytes, so that the reply never grows much past the request. For generated code; its zero
 // value is ready to use.
 type Issues struct {
-	list         []Issue
+	list         []issue
 	pointerBytes int
 }
 
@@ -52,7 +52,7 @@ func (i *Issues) isFull() bool {
 	return len(i.list) >= maxReportedIssues || i.pointerBytes >= maxPointerBytes
 }
 
-func (i *Issues) add(issue Issue) {
+func (i *Issues) add(issue issue) {
 	if i.isFull() {
 		return
 	}
@@ -62,11 +62,11 @@ func (i *Issues) add(issue Issue) {
 }
 
 // value is the `issues` datum of an invalid request.
-func (i *Issues) value() Value {
-	issues := Value{kind: kindArray, items: make([]Value, 0, len(i.list))}
+func (i *Issues) value() jsonValue {
+	issues := jsonValue{kind: kindArray, items: make([]jsonValue, 0, len(i.list))}
 
 	for _, issue := range i.list {
-		issues.items = append(issues.items, Value{kind: kindObject, members: []member{
+		issues.items = append(issues.items, jsonValue{kind: kindObject, members: []member{
 			{name: "in", value: textValue(string(issue.In))},
 			{name: "pointer", value: textValue(issue.Pointer)},
 			{name: "rule", value: textValue(issue.Rule)},

@@ -5,16 +5,16 @@ import (
 	"fmt"
 )
 
-// ValueOf is a Go value as the JSON a reply writes. For generated code.
-func ValueOf(value any) (Value, error) {
+// jsonValueOf is a Go value as the JSON a reply writes.
+func jsonValueOf(value any) (jsonValue, error) {
 	encoded, err := encodeJSON(value)
 	if err != nil {
-		return Value{}, err
+		return jsonValue{}, err
 	}
 
 	decoded, err := decodeJSON(encoded)
 	if err != nil {
-		return Value{}, fmt.Errorf("read back the JSON of a %T: %w", value, err)
+		return jsonValue{}, fmt.Errorf("read back the JSON of a %T: %w", value, err)
 	}
 
 	return decoded, nil
@@ -31,7 +31,7 @@ func encodeJSON(value any) ([]byte, error) {
 }
 
 // appendJSON writes a value with its members and its numbers as they are.
-func appendJSON(out []byte, value Value) []byte {
+func appendJSON(out []byte, value jsonValue) []byte {
 	switch value.kind {
 	case kindNumber:
 		return append(out, value.text...)

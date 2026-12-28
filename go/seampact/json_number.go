@@ -10,25 +10,25 @@ import (
 const maxInt64Digits = 19
 
 // numberValue keeps the text of a number in JSON's grammar. One past every double is refused, as Node cannot hold it.
-func numberValue(text string) (Value, error) {
+func numberValue(text string) (jsonValue, error) {
 	if _, err := strconv.ParseFloat(text, 64); err != nil {
-		return Value{}, errNotStrictJSON
+		return jsonValue{}, errNotStrictJSON
 	}
 
-	return Value{kind: kindNumber, text: text}, nil
+	return jsonValue{kind: kindNumber, text: text}, nil
 }
 
 // parseNumber reads a parameter's text; it is false for what JSON does not write as a number, such as +1 or 0x10.
-func parseNumber(text string) (Value, bool) {
+func parseNumber(text string) (jsonValue, bool) {
 	if text == "" {
-		return Value{}, false
+		return jsonValue{}, false
 	}
 
 	first, last := text[0], text[len(text)-1]
 	startsAsNumber := first == '-' || isDigit(first)
 
 	if !startsAsNumber || !isDigit(last) || !jsontext.Value(text).IsValid() {
-		return Value{}, false
+		return jsonValue{}, false
 	}
 
 	number, err := numberValue(text)
@@ -39,7 +39,7 @@ func parseNumber(text string) (Value, bool) {
 func isDigit(character byte) bool { return character >= '0' && character <= '9' }
 
 // Float64 is the double nearest to a number; it is false for another value.
-func (v Value) Float64() (float64, bool) {
+func (v jsonValue) Float64() (float64, bool) {
 	if v.kind != kindNumber {
 		return 0, false
 	}
@@ -51,7 +51,7 @@ func (v Value) Float64() (float64, bool) {
 
 // Int64 is the exact value of a whole number; it is false for another value, and past an int64. JSON Schema holds 1.0
 // and 1e2 to be whole too. The digits are never read through a float64, which rounds them past 2^53.
-func (v Value) Int64() (int64, bool) {
+func (v jsonValue) Int64() (int64, bool) {
 	if v.kind != kindNumber {
 		return 0, false
 	}

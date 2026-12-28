@@ -68,6 +68,8 @@ sym	go/seampact/credentials.go	CredentialSource.read	method	private	2	read count
 sym	go/seampact/credentials.go	Credentials	struct	export	2	Credentials are those of a request, by the security scheme of each, for the hook to check.
 sym	go/seampact/credentials.go	Credentials.CSRFToken	method	export	2	CSRFToken is the CSRF header of a write that carries a cookie.
 sym	go/seampact/credentials.go	Credentials.Get	method	export	2	Get is the credential of a scheme, each of its bytes read as Latin-1; it is false when the request has none.
+sym	go/seampact/credentials.go	Credentials.WithCSRFToken	method	export	2	WithCSRFToken are the same credentials with a CSRF header, for the test of an app's hook.
+sym	go/seampact/credentials.go	NewCredentials	function	export	2	NewCredentials are those a test gives an app's hook, by scheme.
 sym	go/seampact/credentials.go	bearerToken	function	private	2	
 sym	go/seampact/credentials.go	carriedCredential	struct	private	2	
 sym	go/seampact/credentials.go	cookie	function	private	8	cookie is the first of that name.
@@ -219,37 +221,37 @@ sym	go/seampact/identity.go	IdentityContract.CheckPrincipal	method	export	2	Chec
 sym	go/seampact/identity.go	IdentityContract.credentials	method	private	3	credentials are those of the request, false when it carries none.
 sym	go/seampact/identity.go	IdentityContract.requiredCredentials	method	private	2	requiredCredentials are those of an operation without anonymous callers.
 file	go/seampact/input_rule.go	
-sym	go/seampact/input_rule.go	ApplyRule	function	export	2	ApplyRule gives a part of a valid input to the app's rule, nil for none, and adds what it refuses to the issues.
+sym	go/seampact/input_rule.go	Exchange.ApplyRule	method	export	2	ApplyRule gives a part of a valid input to the app's rule, nil for none, and adds what it refuses to the issues.
 sym	go/seampact/input_rule.go	Exchange.pointerOnTheWire	method	private	3	pointerOnTheWire is empty for a text that is no JSON Pointer.
 sym	go/seampact/input_rule.go	Exchange.ruleOnTheWire	method	private	2	
 sym	go/seampact/input_rule.go	Violation	struct	export	2	Violation is what an app's own input rule refuses in the part of the request it reads.
 sym	go/seampact/input_rule.go	shownRule	function	private	3	
 file	go/seampact/issue.go	
-sym	go/seampact/issue.go	Issue	struct	export	2	Issue is one rule of the contract a request breaks.
 sym	go/seampact/issue.go	Issues	struct	export	2	Issues collects what a request gets wrong, in the order it is found.
 sym	go/seampact/issue.go	Issues.Any	method	export	2	Any tells whether the request breaks a rule.
 sym	go/seampact/issue.go	Issues.add	method	private		
 sym	go/seampact/issue.go	Issues.isFull	method	private		
 sym	go/seampact/issue.go	Issues.value	method	private	6	value is the `issues` datum of an invalid request.
 sym	go/seampact/issue.go	RequestPart	type	export	2	RequestPart is the part of a request an issue is about, as a reply names it.
+sym	go/seampact/issue.go	issue	struct	private	3	issue is one rule of the contract a request breaks.
 sym	go/seampact/issue.go	pointerStep	function	private	2	pointerStep is a name as one step of a JSON Pointer.
 file	go/seampact/json_encoding.go	
-sym	go/seampact/json_encoding.go	ValueOf	function	export	2	ValueOf is a Go value as the JSON a reply writes.
 sym	go/seampact/json_encoding.go	appendJSON	function	private	2	appendJSON writes a value with its members and its numbers as they are.
 sym	go/seampact/json_encoding.go	encodeJSON	function	private	3	encodeJSON sorts the names of a map, so that equal replies have equal bytes, and one strong ETag.
+sym	go/seampact/json_encoding.go	jsonValueOf	function	private	2	jsonValueOf is a Go value as the JSON a reply writes.
 file	go/seampact/json_number.go	
-sym	go/seampact/json_number.go	Value.Float64	method	export	2	Float64 is the double nearest to a number; it is false for another value.
-sym	go/seampact/json_number.go	Value.Int64	method	export	2	Int64 is the exact value of a whole number; it is false for another value, and past an int64.
 sym	go/seampact/json_number.go	isDigit	function	private	3	
+sym	go/seampact/json_number.go	jsonValue.Float64	method	export	2	Float64 is the double nearest to a number; it is false for another value.
+sym	go/seampact/json_number.go	jsonValue.Int64	method	export	2	Int64 is the exact value of a whole number; it is false for another value, and past an int64.
 sym	go/seampact/json_number.go	numberValue	function	private	2	numberValue keeps the text of a number in JSON's grammar.
 sym	go/seampact/json_number.go	parseNumber	function	private	2	parseNumber reads a parameter's text; it is false for what JSON does not write as a number, such as +1 or 0x10.
 sym	go/seampact/json_number.go	wholeDigits	function	private	3	wholeDigits writes a number without fraction nor exponent; it is false for one that is not whole or has more digits than an int64.
 file	go/seampact/json_value.go	
-sym	go/seampact/json_value.go	Value	struct	export	2	Value is one decoded JSON value of a request, which the generated checks read.
-sym	go/seampact/json_value.go	Value.readChild	method	private	2	
 sym	go/seampact/json_value.go	decodeJSON	function	private	2	decodeJSON reads one JSON value: bytes after it, a name twice, a lone surrogate, a number past every double or a nesting past maxJSONDept...
 sym	go/seampact/json_value.go	findMember	function	private		
 sym	go/seampact/json_value.go	integerValue	function	private		
+sym	go/seampact/json_value.go	jsonValue	struct	private	2	jsonValue is one decoded JSON value of a request, which the generated checks read.
+sym	go/seampact/json_value.go	jsonValue.readChild	method	private	2	
 sym	go/seampact/json_value.go	member	struct	private	3	member is one member of an object.
 sym	go/seampact/json_value.go	readContainer	function	private	2	
 sym	go/seampact/json_value.go	readValue	function	private	2	
@@ -287,6 +289,7 @@ sym	go/seampact/optional.go	T.IsNull	method	export	2	IsNull reports a present nu
 sym	go/seampact/optional.go	T.IsZero	method	export	2	IsZero reports an absent member, which the omitzero tag then leaves out.
 sym	go/seampact/optional.go	T.LogValue	method	export	2	LogValue is the value as its own type logs it.
 sym	go/seampact/optional.go	T.MarshalJSONTo	method	export	2	MarshalJSONTo writes the value, or null without one.
+sym	go/seampact/optional.go	T.UnmarshalJSONFrom	method	export	2	UnmarshalJSONFrom reads null as a present null.
 sym	go/seampact/optional.go	T.ValidatorValue	method	export	2	ValidatorValue is what the validator library reads in place of the member: a pointer to a copy of the value, nil when the member is absen...
 sym	go/seampact/optional.go	optionalState	type	private	2	
 file	go/seampact/parameter.go	
@@ -358,7 +361,7 @@ sym	go/seampact/serve.go	isFinalStatus	function	private	3	isFinalStatus is false
 sym	go/seampact/serve.go	isLeavingClient	function	private	3	isLeavingClient is true for an error that only says the client left.
 sym	go/seampact/serve.go	panicError	function	private	2	
 file	go/seampact/template.go	
-sym	go/seampact/template.go	Template	interface	export	3	Template is the JSON a wire format of the contract writes, filled with the slots of one reply.
+sym	go/seampact/template.go	Template	interface	export	2	Template is the JSON a wire format of the contract writes, filled with the slots of one reply.
 sym	go/seampact/template.go	TemplateBool	type	export	2	TemplateBool is a fixed boolean.
 sym	go/seampact/template.go	TemplateBool.render	method	private	8	
 sym	go/seampact/template.go	TemplateEach	struct	export	3	TemplateEach is a list of what Item writes for each element of the slot Of, read as the slot "item".

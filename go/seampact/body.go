@@ -22,7 +22,7 @@ type decodedBody struct {
 	redacted
 
 	// value is nil without a body, which differs from a null one.
-	value *Value
+	value *jsonValue
 	raw   []byte
 }
 
@@ -137,7 +137,7 @@ func (c BodyContract) parse(content []byte) (decodedBody, error) {
 func (c BodyContract) tooLarge() error { return payloadTooLargeError{limitBytes: c.LimitBytes} }
 
 func malformedBody(cause error) error {
-	return &malformedError{issue: Issue{In: InBody, Rule: ruleType}, cause: cause}
+	return &malformedError{issue: issue{In: InBody, Rule: ruleType}, cause: cause}
 }
 
 // isOverAppLimit recognises the limit an app middleware put on the body before the boundary.

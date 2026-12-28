@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -75,6 +76,72 @@ func TestOptional_JSON(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestOptional_ReadsJSON(t *testing.T) {
+	type task struct {
+		Patch patch                       `json:"patch"`
+		Meta  Optional[struct{ N int64 }] `json:"meta,omitzero"`
+	}
+
+	tests := []struct {
+		name string
+		text string
+		want task
+	}{
+		{name: "absent", text: `{"patch":{}}`},
+		{
+			name: "null",
+			text: `{"patch":{"title":null,"tags":null},"meta":null}`,
+			want: task{Patch: patch{Title: Null[string](), Tags: Null[[]string]()}, Meta: Null[struct{ N int64 }]()},
+		},
+		{
+			name: "values",
+			text: `{"patch":{"title":"","tags":["b"]},"meta":{"N":9007199254740993}}`,
+			want: task{Patch: patch{Title: Some(""), Tags: Some([]string{"b"})}, Meta: Some(struct{ N int64 }{9007199254740993})},
+		},
+	}
+
+	for _, test := range tests {
+		for reader, unmarshal := range jsonReaders {
+			t.Run(test.name+" by "+reader, func(t *testing.T) {
+				var read task
+				if err := unmarshal([]byte(test.text), &read); err != nil || !reflect.DeepEqual(read, test.want) {
+					t.Errorf("got %+v, %v; want %+v", read, err, test.want)
+				}
+			})
+		}
+	}
+}
+
+func TestOptional_ReadsJSONOverAnOlderValue(t *testing.T) {
+	for reader, unmarshal := range jsonReaders {
+		read := patch{Title: Some("old"), Tags: Some([]string{"old"})}
+
+		if err := unmarshal([]byte(`{"title":null,"tags":["new"]}`), &read); err != nil {
+			t.Errorf("%s: %v", reader, err)
+		}
+
+		if want := (patch{Title: Null[string](), Tags: Some([]string{"new"})}); !reflect.DeepEqual(read, want) {
+			t.Errorf("%s: got %+v, want %+v", reader, read, want)
+		}
+	}
+}
+
+func TestOptional_RefusesJSONOfAnotherType(t *testing.T) {
+	for reader, unmarshal := range jsonReaders {
+		for _, text := range []string{`{"title":1}`, `{"title":nul}`, `{"title":`} {
+			var read patch
+			if err := unmarshal([]byte(text), &read); err == nil || !read.Title.IsZero() {
+				t.Errorf("%s: %s gives %+v, %v; want an error", reader, text, read, err)
+			}
+		}
+	}
+}
+
+var jsonReaders = map[string]func(text []byte, into any) error{
+	"encoding/json":    json.Unmarshal,
+	"encoding/json/v2": func(text []byte, into any) error { return jsonv2.Unmarshal(text, into) },
 }
 
 type hidden string

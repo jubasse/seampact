@@ -136,7 +136,14 @@ func Null[T any]() Optional[T]
 func (o Optional[T]) Get() (T, bool) // false when absent or null
 func (o Optional[T]) IsNull() bool
 func (o Optional[T]) IsZero() bool // absent
+
+func NewCredentials(valueByScheme map[string]string) Credentials // for the test of a hook
+func (c Credentials) WithCSRFToken(token string) Credentials
+func (c Credentials) Get(scheme string) (string, bool)
+func (c Credentials) CSRFToken() (string, bool)
 ```
+
+`Optional` reads and writes JSON in its three states, with `encoding/json` and `encoding/json/v2`.
 
 The generated package, on echo:
 
@@ -168,7 +175,9 @@ func (a *API) NoRoute(next gin.HandlerFunc) gin.HandlerFunc
 func (a *API) NoMethod(next gin.HandlerFunc) gin.HandlerFunc
 ```
 
-A nil `next` is the framework's own answer. A struct may gain a field in a minor, so apps write keyed literals. An interface the app implements, `IdempotencyStore` first, gains no method inside a major: a new store ability is an optional interface the core looks for. `Handlers` and `Hooks` change with the contract alone. Everything else the core and the adapters export for generated code says so in its comment and follows the generator's version, not the app's.
+A nil `next` is the framework's own answer. A struct may gain a field in a minor, so apps write keyed literals. An interface the app implements, `IdempotencyStore` first, gains no method inside a major: a new store ability is an optional interface the core looks for. `Handlers` and `Hooks` change with the contract alone.
+
+What the core exports for adapters, and either of them for generated code, stands in the same package as the rest, and its comment says "For generated code" or "For adapters". These names may change in a minor: the version check of `New` keeps the generated code at its runtime's minor, so an upgrade regenerates it. A test holds the list of the names for apps and refuses any other name without one of these labels. No name is exported without a use.
 
 ### Handlers and types
 

@@ -43,7 +43,7 @@ func TestCheckVersion_NamesTheFix(t *testing.T) {
 	}
 
 	for _, part := range []string{
-		GeneratedForOtherVersion, `"tasks"`, "with the generator at 2.0.1", "`go get example.com/runtime@v2.1.0`",
+		generatedForOtherVersion, `"tasks"`, "with the generator at 2.0.1", "`go get example.com/runtime@v2.1.0`",
 	} {
 		if !strings.Contains(err.Error(), part) {
 			t.Errorf("%q does not say %q", err, part)

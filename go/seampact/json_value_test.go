@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func canonical(value Value) string { return string(appendCanonical(nil, value)) }
+func canonical(value jsonValue) string { return string(appendCanonical(nil, value)) }
 
 func nestedLists(depth int) string { return strings.Repeat("[", depth) + strings.Repeat("]", depth) }
 

@@ -63,7 +63,7 @@ func (c IdentityContract) requiredCredentials(header http.Header) (Credentials, 
 // CheckPrincipal runs the generated check of its schema on the principal a hook returned. Its error is an unexpected
 // one, the hook's bug: it names the places, never a value.
 func (c IdentityContract) CheckPrincipal(principal any, check func(principal Cursor)) error {
-	value, err := ValueOf(principal)
+	value, err := jsonValueOf(principal)
 	if err != nil {
 		return &hookError{cause: fmt.Errorf("the principal of the identity %q is not JSON: %w", c.ID, err)}
 	}

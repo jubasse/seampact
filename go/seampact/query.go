@@ -6,8 +6,8 @@ import "strings"
 //
 // A member the contract does not declare is kept as text, for the input checks to refuse it. So is a repeated one, as
 // the list of its values: a proxy that reads the first and a server that reads the last would disagree.
-func decodeQuery(declared []Parameter, rawQuery string) Value {
-	query := Value{kind: kindObject}
+func decodeQuery(declared []Parameter, rawQuery string) jsonValue {
+	query := jsonValue{kind: kindObject}
 	positions := map[string]int{}
 
 	for rawMember := range strings.SplitSeq(rawQuery, "&") {
@@ -23,7 +23,7 @@ func decodeQuery(declared []Parameter, rawQuery string) Value {
 		if !isKnown {
 			position = len(query.members)
 			positions[name] = position
-			query.members = append(query.members, member{name: name, value: Value{kind: kindArray}})
+			query.members = append(query.members, member{name: name, value: jsonValue{kind: kindArray}})
 		}
 
 		occurrences := &query.members[position].value

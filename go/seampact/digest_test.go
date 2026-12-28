@@ -43,7 +43,7 @@ func readSharedVectors(t *testing.T) sharedVectors {
 	return vectors
 }
 
-func mustDecode(t *testing.T, text string) Value {
+func mustDecode(t *testing.T, text string) jsonValue {
 	t.Helper()
 
 	value, err := decodeJSON([]byte(text))
@@ -128,7 +128,7 @@ func TestRequestFingerprint(t *testing.T) {
 		t.Error("a request without a body is not digested as the other servers do")
 	}
 
-	request.body = &Value{kind: kindNull}
+	request.body = &jsonValue{kind: kindNull}
 
 	digest = requestFingerprint(http.MethodPost, "/tasks/{taskId}", request, counted)
 	if digest != listDigest(mustDecode(t, withNull).items...) {

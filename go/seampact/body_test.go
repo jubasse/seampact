@@ -155,7 +155,7 @@ func TestBodyContract_RefusesOnceRead(t *testing.T) {
 			header := jsonHeader("Content-Encoding", test.coding)
 
 			_, err := jsonBody.decode(Request{Header: header, ContentLength: -1, Body: strings.NewReader(test.body)})
-			assertMalformed(t, err, Issue{In: InBody, Rule: "type"})
+			assertMalformed(t, err, issue{In: InBody, Rule: "type"})
 		})
 	}
 
@@ -232,7 +232,7 @@ func TestBodyContract_ReadErrors(t *testing.T) {
 	}
 
 	err := read(io.MultiReader(strings.NewReader("{"), iotest.ErrReader(errClientLeft)))
-	assertMalformed(t, err, Issue{In: InBody, Rule: "type"})
+	assertMalformed(t, err, issue{In: InBody, Rule: "type"})
 
 	if !errors.Is(err, errClientLeft) {
 		t.Errorf("the cause is lost: %v", err)

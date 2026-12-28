@@ -36,7 +36,7 @@ func tasksAPI() (*API, *Operation) {
 		ErrorFormat: problemFormat,
 		Errors:      []*ErrorContract{taskNotFound, {Code: "tasks.locked", Status: 409, Nature: "refused"}},
 		Refusals: []RefusalContract{
-			{Role: RefusalNotFound, Error: taskNotFound},
+			{Role: RefusalForbidden, Error: taskNotFound},
 			{Role: RefusalSchemaInvalid, Error: invalid, Params: TemplateObject{Members: []TemplateMember{slotMember("issues")}}},
 			{Role: RefusalPayloadTooLarge, Error: tooLarge, Params: TemplateObject{Members: []TemplateMember{
 				{Name: TemplateText("limit"), Value: TemplateSlot{Slot: "limitBytes"}},
@@ -65,8 +65,8 @@ func TestAPI_FailureOfTheContract(t *testing.T) {
 
 	var issues Issues
 
-	issues.add(Issue{In: InHeader, Pointer: "/x-trace", Rule: "minLength"})
-	issues.add(Issue{In: InQuery, Pointer: "/sort/0", Rule: "enum"})
+	issues.add(issue{In: InHeader, Pointer: "/x-trace", Rule: "minLength"})
+	issues.add(issue{In: InQuery, Pointer: "/sort/0", Rule: "enum"})
 
 	for _, test := range []struct {
 		name   string
@@ -78,14 +78,14 @@ func TestAPI_FailureOfTheContract(t *testing.T) {
 		{"a declared code", locked, 409, lockedHeader, lockedBody},
 		{"a pointer to it, inside another", errors.Join(errDatabase, &locked), 409, lockedHeader, lockedBody},
 		{"a code without parameters", lockedError{api: "tasks", code: "tasks.notFound"}, 404, lockedHeader, `{"status":404,"code":"tasks.notFound","nature":"refused"}`},
-		{"a refusal without parameters", &refusedError{role: RefusalNotFound}, 404, problemHeader, `{"status":404,"code":"tasks.notFound","nature":"refused"}`},
+		{"a refusal without parameters", &refusedError{role: RefusalForbidden}, 404, problemHeader, `{"status":404,"code":"tasks.notFound","nature":"refused"}`},
 		{"a body too large", payloadTooLargeError{limitBytes: 1 << 40}, 413, problemHeader, `{"status":413,"code":"api.tooLarge","nature":"refused","limit":1099511627776}`},
 		{
 			"issues", issues.refusal(), 400, problemHeader,
 			`{"status":400,"code":"api.invalid","nature":"refused","issues":[{"in":"header","pointer":"/x-trace","rule":"minLength"},{"in":"query","pointer":"/sort/0","rule":"enum"}]}`,
 		},
 		{
-			"a malformed body", &malformedError{issue: Issue{In: InBody, Rule: ruleType}, cause: errNotStrictJSON}, 400, problemHeader,
+			"a malformed body", &malformedError{issue: issue{In: InBody, Rule: ruleType}, cause: errNotStrictJSON}, 400, problemHeader,
 			`{"status":400,"code":"api.invalid","nature":"refused","issues":[{"in":"body","pointer":"","rule":"type"}]}`,
 		},
 		{"an unknown route", errUnknownRoute, 404, http.Header{"Content-Type": {"application/json"}}, `{"error":{"code":"api.notFound","title":null,"params":null}}`},

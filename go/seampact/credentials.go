@@ -14,7 +14,7 @@ const emptyList = ", "
 // cookie (RFC 6265 section 5.2).
 const headerWhitespace = " \t"
 
-// CredentialPlace is where a request carries a credential.
+// CredentialPlace is where a request carries a credential. For generated code.
 type CredentialPlace int
 
 // The places of a credential.
@@ -63,6 +63,26 @@ type Credentials struct {
 type carriedCredential struct {
 	source CredentialSource
 	value  string
+}
+
+// NewCredentials are those a test gives an app's hook, by scheme. An empty one counts as none, as in a request.
+func NewCredentials(valueByScheme map[string]string) Credentials {
+	var built Credentials
+
+	for scheme, value := range valueByScheme {
+		if value != "" {
+			built.carried = append(built.carried, carriedCredential{source: CredentialSource{Scheme: scheme}, value: value})
+		}
+	}
+
+	return built
+}
+
+// WithCSRFToken are the same credentials with a CSRF header, for the test of an app's hook.
+func (c Credentials) WithCSRFToken(token string) Credentials {
+	c.csrfToken, c.hasCSRF = token, true
+
+	return c
 }
 
 // Get is the credential of a scheme, each of its bytes read as Latin-1; it is false when the request has none.

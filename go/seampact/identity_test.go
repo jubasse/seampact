@@ -122,6 +122,24 @@ func TestIdentityContract_CSRFToken(t *testing.T) {
 	}
 }
 
+func TestNewCredentials(t *testing.T) {
+	credentials := NewCredentials(map[string]string{"session": "s1", "token": "t1", "apiKey": ""})
+
+	for scheme, want := range map[string]string{"session": "s1", "token": "t1", "apiKey": "", "other": ""} {
+		if value, isSent := credentials.Get(scheme); value != want || isSent != (want != "") {
+			t.Errorf("%s: got %q, %t; want %q", scheme, value, isSent, want)
+		}
+	}
+
+	if token, isSent := credentials.CSRFToken(); isSent {
+		t.Errorf("got the CSRF token %q, want none", token)
+	}
+
+	if token, isSent := credentials.WithCSRFToken("x1").CSRFToken(); token != "x1" || !isSent {
+		t.Errorf("got the CSRF token %q, %t", token, isSent)
+	}
+}
+
 func TestCredentials_PrintNoValue(t *testing.T) {
 	credentials, err := staffIdentity.requiredCredentials(http.Header{"Authorization": {"Bearer hunter2"}})
 	if err != nil {

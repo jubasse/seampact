@@ -58,7 +58,7 @@ func (c ResponseContract) body(payload any, rawPath string) ([]byte, error) {
 		return encodeJSON(payload)
 	}
 
-	value, err := ValueOf(payload)
+	value, err := jsonValueOf(payload)
 	if err != nil {
 		return nil, err
 	}

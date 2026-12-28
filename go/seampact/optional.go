@@ -57,6 +57,28 @@ func (o Optional[T]) MarshalJSONTo(encoder *jsontext.Encoder) error {
 	return json.MarshalEncode(encoder, o.value)
 }
 
+// UnmarshalJSONFrom reads null as a present null. A member the JSON leaves out stays as it was, absent in a new struct.
+func (o *Optional[T]) UnmarshalJSONFrom(decoder *jsontext.Decoder) error {
+	if decoder.PeekKind() == jsontext.KindNull {
+		if err := decoder.SkipValue(); err != nil {
+			return err
+		}
+
+		*o = Null[T]()
+
+		return nil
+	}
+
+	var value T
+	if err := json.UnmarshalDecode(decoder, &value); err != nil {
+		return err
+	}
+
+	*o = Some(value)
+
+	return nil
+}
+
 // Format prints the value as its own type does, so that a type which hides its content stays hidden.
 func (o Optional[T]) Format(state fmt.State, verb rune) {
 	switch o.state {

@@ -9,8 +9,6 @@ import (
 type RefusalRole string
 
 const (
-	// RefusalNotFound is a record that does not exist.
-	RefusalNotFound RefusalRole = "notFound"
 	// RefusalPayloadTooLarge is a body over the contract's limit. Its parameters may read limitBytes.
 	RefusalPayloadTooLarge RefusalRole = "payloadTooLarge"
 	// RefusalUnsupportedMediaType is a media type, a charset or a content coding the operation does not read.

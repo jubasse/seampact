@@ -26,7 +26,7 @@ type Cursor struct {
 	redacted
 
 	// value is shared: a list of a million items copies none.
-	value  *Value
+	value  *jsonValue
 	in     RequestPart
 	parent *Cursor
 	// name is the member's in an object, position the item's in a list.
@@ -36,7 +36,7 @@ type Cursor struct {
 }
 
 // member and item share their parent, which outlives the call.
-func (c *Cursor) member(name string, value *Value) Cursor {
+func (c *Cursor) member(name string, value *jsonValue) Cursor {
 	return Cursor{value: value, in: c.in, parent: c, name: name, issues: c.issues}
 }
 
@@ -75,7 +75,7 @@ func (c Cursor) Refuse(rule string) {
 		return
 	}
 
-	c.issues.add(Issue{In: c.in, Pointer: c.pointer(), Rule: rule})
+	c.issues.add(issue{In: c.in, Pointer: c.pointer(), Rule: rule})
 }
 
 // IsNull tells a JSON null.
@@ -237,7 +237,7 @@ func (o ObjectCursor) Optional(name string) (Cursor, bool) {
 func (o ObjectCursor) Required(name string) (Cursor, bool) {
 	found, isPresent := o.Optional(name)
 	if !isPresent {
-		o.at.member(name, &Value{}).Refuse(ruleRequired)
+		o.at.member(name, &jsonValue{}).Refuse(ruleRequired)
 	}
 
 	return found, isPresent

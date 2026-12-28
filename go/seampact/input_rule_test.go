@@ -16,7 +16,7 @@ func applyTo(served *boundary, rule func(ctx context.Context, path taskPath) ([]
 	return served.serve(func(x *Exchange) (StoredResponse, error) {
 		var issues Issues
 
-		if err := ApplyRule(x, &issues, InPath, rule, taskPath{taskID: "7"}); err != nil {
+		if err := x.ApplyRule(&issues, InPath, rule, taskPath{taskID: "7"}); err != nil {
 			return StoredResponse{}, err
 		}
 
@@ -28,7 +28,7 @@ func applyTo(served *boundary, rule func(ctx context.Context, path taskPath) ([]
 	})
 }
 
-func TestApplyRule(t *testing.T) {
+func TestExchange_ApplyRule(t *testing.T) {
 	served := newBoundary(t, `{}`)
 
 	if outcome := applyTo(served, nil); outcome.Response.Status != 204 {
@@ -53,7 +53,7 @@ func TestApplyRule(t *testing.T) {
 	}
 }
 
-func TestApplyRule_LeavesOutAPointerThatIsNone(t *testing.T) {
+func TestExchange_ApplyRule_LeavesOutAPointerThatIsNone(t *testing.T) {
 	log := logged(t)
 	loggedPointers = onceLog{}
 
@@ -84,7 +84,7 @@ func TestApplyRule_LeavesOutAPointerThatIsNone(t *testing.T) {
 	}
 }
 
-func TestApplyRule_AnErrorIsUnexpected(t *testing.T) {
+func TestExchange_ApplyRule_AnErrorIsUnexpected(t *testing.T) {
 	declared := &nilableError{code: "tasks.locked"}
 	served := newBoundary(t, `{}`)
 
@@ -99,7 +99,7 @@ func TestApplyRule_AnErrorIsUnexpected(t *testing.T) {
 	}
 }
 
-func TestApplyRule_StopsAtTheIssuesOfAReply(t *testing.T) {
+func TestExchange_ApplyRule_StopsAtTheIssuesOfAReply(t *testing.T) {
 	served := newBoundary(t, `{}`)
 
 	outcome := applyTo(served, func(context.Context, taskPath) ([]Violation, error) {

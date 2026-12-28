@@ -243,7 +243,7 @@ func TestClaim_EndsWithTheReply(t *testing.T) {
 		{"an unknown error", false, fail(errors.New("unknown")), 500, "abandon"},
 		{"an input rule", false, func(x *Exchange) (StoredResponse, error) {
 			issues := Issues{}
-			issues.add(Issue{In: InBody, Rule: "app.closed"})
+			issues.add(issue{In: InBody, Rule: "app.closed"})
 
 			return StoredResponse{}, x.Invalid(&issues)
 		}, 400, "abandon"},

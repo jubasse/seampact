@@ -8,7 +8,8 @@ import (
 	"net/url"
 )
 
-// Request is what an adapter gives the core of a request: no framework type and no writer. It prints as [redacted].
+// Request is what an adapter gives the core of a request: no framework type and no writer. It prints as [redacted]. For
+// adapters.
 type Request struct {
 	redacted
 
@@ -75,7 +76,7 @@ func (e payloadTooLargeError) Error() string {
 
 // malformedError is the 400 of a path parameter or a body that cannot be read at all.
 type malformedError struct {
-	issue Issue
+	issue issue
 	cause error
 }
 
@@ -90,9 +91,9 @@ type decodedRequest struct {
 	redacted
 
 	// path, query and headers are objects by parameter name. The query keeps undeclared members, the headers do not.
-	path, query, headers Value
+	path, query, headers jsonValue
 	// body is nil without a body, which differs from a null one.
-	body *Value
+	body *jsonValue
 	// rawBody is what a signature covers, when the contract keeps it.
 	rawBody []byte
 }

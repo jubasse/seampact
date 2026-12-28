@@ -7,7 +7,7 @@ import (
 
 const millisecondsPerSecond = 1000
 
-// DelayUnit is the unit a header writes a delay in.
+// DelayUnit is the unit a header writes a delay in. For generated code.
 type DelayUnit int
 
 const (
@@ -58,7 +58,7 @@ type errorData struct {
 	redacted
 
 	// params is nil for an error without parameters.
-	params *Value
+	params *jsonValue
 	// retryAfterMs is none at zero.
 	retryAfterMs int64
 }

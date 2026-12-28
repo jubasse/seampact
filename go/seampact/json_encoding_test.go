@@ -5,8 +5,8 @@ import (
 	"testing"
 )
 
-func TestValueOf_KeepsWhatAReplyWrites(t *testing.T) {
-	value, err := ValueOf(struct {
+func TestJSONValueOf_KeepsWhatAReplyWrites(t *testing.T) {
+	value, err := jsonValueOf(struct {
 		ID    int64           `json:"id"`
 		Tags  []string        `json:"tags"`
 		Extra map[string]bool `json:"extra"`
@@ -22,9 +22,9 @@ func TestValueOf_KeepsWhatAReplyWrites(t *testing.T) {
 	}
 }
 
-func TestValueOf_RefusesWhatIsNotJSON(t *testing.T) {
+func TestJSONValueOf_RefusesWhatIsNotJSON(t *testing.T) {
 	for _, value := range []any{math.NaN(), "\xff", func() {}} {
-		if _, err := ValueOf(value); err == nil {
+		if _, err := jsonValueOf(value); err == nil {
 			t.Errorf("a %T is JSON, want an error", value)
 		}
 	}

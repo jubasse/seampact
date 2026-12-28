@@ -2,7 +2,7 @@ package seampact
 
 import "strings"
 
-// ScalarForm is how a parameter writes one value.
+// ScalarForm is how a parameter writes one value. For generated code.
 type ScalarForm int
 
 // The forms of one value. A text that does not decode stays text, for the input checks to report it.
@@ -12,7 +12,7 @@ const (
 	ScalarBoolean
 )
 
-// ListForm is how a parameter writes a list.
+// ListForm is how a parameter writes a list. For generated code.
 type ListForm int
 
 // The forms of a list.
@@ -48,18 +48,18 @@ func findParameter(parameters []Parameter, name string) Parameter {
 
 // decode reads one occurrence of the parameter; of a repeated list, one item. A comma list is split while still
 // encoded, so that an encoded comma belongs to its item.
-func (p Parameter) decode(encoded string, decodeText func(string) string) Value {
+func (p Parameter) decode(encoded string, decodeText func(string) string) jsonValue {
 	if p.List != CommaList {
 		return p.Scalar.decode(decodeText(encoded))
 	}
 
-	list := Value{kind: kindArray}
+	list := jsonValue{kind: kindArray}
 
 	if encoded == "" {
 		return list
 	}
 
-	list.items = make([]Value, 0, strings.Count(encoded, listSeparator)+1)
+	list.items = make([]jsonValue, 0, strings.Count(encoded, listSeparator)+1)
 
 	for item := range strings.SplitSeq(encoded, listSeparator) {
 		list.items = append(list.items, p.Scalar.decode(decodeText(item)))
@@ -68,16 +68,16 @@ func (p Parameter) decode(encoded string, decodeText func(string) string) Value 
 	return list
 }
 
-func (f ScalarForm) decode(text string) Value {
+func (f ScalarForm) decode(text string) jsonValue {
 	switch {
 	case f == ScalarNumber:
 		if number, isNumber := parseNumber(text); isNumber {
 			return number
 		}
 	case f == ScalarBoolean && text == "true":
-		return Value{kind: kindTrue}
+		return jsonValue{kind: kindTrue}
 	case f == ScalarBoolean && text == "false":
-		return Value{kind: kindFalse}
+		return jsonValue{kind: kindFalse}
 	}
 
 	return textValue(text)

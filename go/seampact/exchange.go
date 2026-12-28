@@ -41,10 +41,10 @@ func (x *Exchange) RawBody() []byte { return x.decoded.rawBody }
 
 // ThrottleKey is the key, of fixed size, of a throttle bucket for the values the contract keys it on.
 func (x *Exchange) ThrottleKey(bucket string, values ...any) (string, error) {
-	keyedOn := make([]Value, 0, len(values))
+	keyedOn := make([]jsonValue, 0, len(values))
 
 	for _, value := range values {
-		read, err := ValueOf(value)
+		read, err := jsonValueOf(value)
 		if err != nil {
 			return "", fmt.Errorf("the key of the throttle bucket %q: %w", bucket, err)
 		}
@@ -83,7 +83,7 @@ func (x *Exchange) OptionalBody(issues *Issues) (Cursor, bool) {
 func (x *Exchange) RequiredBody(issues *Issues) (Cursor, bool) {
 	body, isSent := x.OptionalBody(issues)
 	if !isSent {
-		issues.add(Issue{In: InBody, Rule: ruleRequired})
+		issues.add(issue{In: InBody, Rule: ruleRequired})
 	}
 
 	return body, isSent

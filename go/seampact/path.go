@@ -56,14 +56,14 @@ func between(text, before, after string) (string, bool) {
 }
 
 // decodePath gives the parameters of a matched path as an object. The error is the issue of the first that is not UTF-8.
-func decodePath(declared []Parameter, sent []rawParameter) (Value, error) {
-	path := Value{kind: kindObject}
+func decodePath(declared []Parameter, sent []rawParameter) (jsonValue, error) {
+	path := jsonValue{kind: kindObject}
 
 	for _, raw := range sent {
 		text, isUTF8 := decodePathText(raw.encoded)
 		if !isUTF8 {
-			return Value{}, &malformedError{
-				issue: Issue{In: InPath, Pointer: pointerStep(raw.name), Rule: ruleType},
+			return jsonValue{}, &malformedError{
+				issue: issue{In: InPath, Pointer: pointerStep(raw.name), Rule: ruleType},
 				cause: errNotUTF8,
 			}
 		}

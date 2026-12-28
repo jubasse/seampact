@@ -30,9 +30,9 @@ var (
 )
 
 // ApplyRule gives a part of a valid input to the app's rule, nil for none, and adds what it refuses to the issues. Its
-// error is an unexpected one. For generated code, which passes a copy: a rule only refuses.
-func ApplyRule[Input any](
-	x *Exchange, issues *Issues, in RequestPart, rule func(ctx context.Context, input Input) ([]Violation, error), input Input,
+// error is an unexpected one. The caller passes a copy: a rule only refuses.
+func (x *Exchange) ApplyRule[Input any](
+	issues *Issues, in RequestPart, rule func(ctx context.Context, input Input) ([]Violation, error), input Input,
 ) error {
 	if rule == nil {
 		return nil
@@ -49,7 +49,7 @@ func ApplyRule[Input any](
 			return nil
 		}
 
-		issues.add(Issue{In: in, Pointer: x.pointerOnTheWire(violation), Rule: x.ruleOnTheWire(violation.Rule)})
+		issues.add(issue{In: in, Pointer: x.pointerOnTheWire(violation), Rule: x.ruleOnTheWire(violation.Rule)})
 	}
 
 	return nil

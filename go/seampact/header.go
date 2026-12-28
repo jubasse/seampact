@@ -7,8 +7,8 @@ import (
 
 // decodeHeaders gives the declared headers by their lower-case name. The others are ignored: clients and proxies add
 // their own.
-func decodeHeaders(declared []Parameter, header http.Header) Value {
-	headers := Value{kind: kindObject}
+func decodeHeaders(declared []Parameter, header http.Header) jsonValue {
+	headers := jsonValue{kind: kindObject}
 
 	for _, parameter := range declared {
 		text, isSent := headerText(header, parameter.Name)

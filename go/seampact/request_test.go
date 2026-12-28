@@ -38,7 +38,7 @@ func jsonHeader(more ...string) http.Header {
 	return header
 }
 
-func assertMalformed(t *testing.T, err error, want Issue) {
+func assertMalformed(t *testing.T, err error, want issue) {
 	t.Helper()
 
 	if malformed, ok := errors.AsType[*malformedError](err); !ok || malformed.issue != want {
@@ -66,7 +66,7 @@ func TestRequestContract_Decode(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	for want, got := range map[string]Value{
+	for want, got := range map[string]jsonValue{
 		`{"taskId":"a b"}`:                   request.path,
 		`{"dryRun":true,"extra":"1"}`:        request.query,
 		`{"x-attempt":2,"x-tags":["a","b"]}`: request.headers,
@@ -92,7 +92,7 @@ func TestRequestContract_Decode_RefusesThePathBeforeTheBody(t *testing.T) {
 
 	request.ReceivedPath = "/tasks/%FF"
 	_, err := updateTask.decode(request)
-	assertMalformed(t, err, Issue{In: InPath, Pointer: "/taskId", Rule: "type"})
+	assertMalformed(t, err, issue{In: InPath, Pointer: "/taskId", Rule: "type"})
 
 	if body.reads > 0 {
 		t.Error("the body was read")
@@ -189,7 +189,7 @@ func TestDecodePath(t *testing.T) {
 func TestDecodePath_NotUTF8(t *testing.T) {
 	for _, encoded := range []string{"%FF", "%C3", "%ED%A0%80", "%C0%AF", "%zz\xff"} {
 		_, err := decodePath(nil, []rawParameter{{name: "a/b", encoded: encoded}})
-		assertMalformed(t, err, Issue{In: InPath, Pointer: "/a~1b", Rule: "type"})
+		assertMalformed(t, err, issue{In: InPath, Pointer: "/a~1b", Rule: "type"})
 	}
 }
 

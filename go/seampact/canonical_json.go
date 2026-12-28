@@ -13,7 +13,7 @@ import (
 const firstSurrogate = 0xD800
 
 // appendCanonical writes a value as JSON.stringify writes it once its members are sorted: the text every digest reads.
-func appendCanonical(out []byte, value Value) []byte {
+func appendCanonical(out []byte, value jsonValue) []byte {
 	switch value.kind {
 	case kindText:
 		return appendCanonicalText(out, value.text)
@@ -51,7 +51,7 @@ func appendNumber(out []byte, number float64) []byte {
 	return jsontext.AppendFloat(out, number, 64)
 }
 
-func appendCanonicalList(out []byte, items []Value) []byte {
+func appendCanonicalList(out []byte, items []jsonValue) []byte {
 	out = append(out, '[')
 
 	for position, item := range items {

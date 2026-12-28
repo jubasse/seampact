@@ -131,7 +131,7 @@ func (x *Exchange) newClaim(contract *IdempotencyContract, clientKey string, cal
 	parts := idempotencyKeyParts{api: x.api.ID, operation: x.operation.ID, identity: caller.Identity, clientKey: clientKey}
 
 	if caller.Identity != "" {
-		principal, err := ValueOf(caller.Principal)
+		principal, err := jsonValueOf(caller.Principal)
 		if err != nil {
 			return IdempotencyClaim{}, &hookError{cause: fmt.Errorf("the principal of the identity %q is not JSON: %w", caller.Identity, err)}
 		}

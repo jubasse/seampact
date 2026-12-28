@@ -15,7 +15,7 @@ const maxStatus = 599
 // loggedGzip are the operations already logged for a body that is not the gzip it announces.
 var loggedGzip onceLog
 
-// Outcome is what an adapter does with a request.
+// Outcome is what an adapter does with a request. For adapters.
 type Outcome struct {
 	// Response is the reply to write, once. With Abort it is the api's 500, for a framework that cannot cut a
 	// connection.

@@ -8,7 +8,7 @@ import (
 )
 
 // FrameworkRoute is a route of the app outside the contract, or an entry of the config's frameworkRoutes that allows
-// some.
+// some. For generated code and adapters.
 type FrameworkRoute struct {
 	// Method is in upper case, empty for every method. An entry for GET takes the HEAD beside it.
 	Method string
