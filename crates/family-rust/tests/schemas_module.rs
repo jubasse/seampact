@@ -970,6 +970,39 @@ fn an_error_no_module_can_describe_is_refused_by_name() -> TestResult {
 }
 
 #[test]
+fn a_nullable_body_with_proofs_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        reject_stripped_fields(document)?;
+
+        // A `null` body would be accepted before its proofs are looked for.
+        *json_at_mut(operation_mut(document, "purgeTask")?, "/input/schema")? =
+            with_members(reference("CreateTask"), &json!({ "nullable": true }));
+
+        Ok(())
+    })?;
+    let operation = ir
+        .operations
+        .iter()
+        .position(|operation| operation.id.as_str() == "purgeTask")
+        .ok_or("no purgeTask")?;
+    let (_, refusals) = printed_validation(&ir)?;
+    let refused: Vec<(String, Option<String>)> = refusals
+        .into_iter()
+        .map(|refusal| (refusal.code.as_str().to_owned(), refusal.member))
+        .collect();
+
+    assert_eq!(
+        refused,
+        [(
+            "input.proofs.unsupported".to_owned(),
+            Some(format!("/operations/{operation}/input/proofs"))
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
 fn a_signed_body_is_never_printed() -> TestResult {
     let ir = reference_ir_with("tasks", reject_stripped_fields)?;
     let (operations, _) = printed_operations(&ir)?;

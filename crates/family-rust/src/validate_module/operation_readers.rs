@@ -1,10 +1,11 @@
 //! The readers of the `operations` types, and the function that validates the whole request of an operation.
 
+use seampact_code_model::is_nullable;
 use seampact_diagnostics::InternalError;
 use seampact_ir::{Operation, OperationInput, Param};
 use seampact_plan::paging::{PagingEntry, paging_entry};
 use seampact_plan::validators::{BodyPlan, ObjectPlan, OperationInputPlan, UnknownKeys};
-use seampact_target::IrLocation;
+use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
 
 use super::{
     Member, STATEMENT_INDENT, ValidateModule, keys_of, known_name, values_of, write_checks,
@@ -172,6 +173,9 @@ impl<'run> ValidateModule<'run> {
         at: &IrLocation,
     ) -> Result<BodyRead<'run>, InternalError> {
         let proofs = declared.proofs.as_deref().unwrap_or_default();
+
+        self.refuse_nullable_body_with_proofs(declared, at);
+
         let mut proof_checks = Vec::with_capacity(proofs.len());
 
         for (index, (field, proof)) in plan.proof_fields.iter().zip(proofs).enumerate() {
@@ -195,6 +199,23 @@ impl<'run> ValidateModule<'run> {
             proof_keys: keys_of(&plan.proof_fields),
             proof_checks,
         })
+    }
+
+    /// The proofs are read from the members of the body: a `null` body would be accepted without them.
+    fn refuse_nullable_body_with_proofs(&mut self, declared: &OperationInput, at: &IrLocation) {
+        let has_proofs = declared
+            .proofs
+            .as_ref()
+            .is_some_and(|proofs| !proofs.is_empty());
+
+        if has_proofs && is_nullable(&declared.schema) {
+            self.refusals
+                .add_at_free_places(vec![refuse_not_generated_yet(
+                    NotGeneratedForm::InputProofs,
+                    "Proof fields beside a nullable body",
+                    &at.below(&["proofs"]),
+                )]);
+        }
     }
 
     /// The paging of a list, whose refusals the route table gives too.
