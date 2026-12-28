@@ -6,6 +6,7 @@ sym	scripts/consumers/targets/server-types/src/contract-types.mts	RecentAuthPara
 sym	scripts/consumers/targets/server-types/src/contract-types.mts	RightParams	alias	private		
 sym	scripts/consumers/targets/server-types/src/contract-types.mts	RolesParams	alias	private		
 sym	scripts/consumers/targets/server-types/src/contract-types.mts	RuleParams	alias	private		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	SameType	alias	private		Both directions: a params type that is `never` would pass one of them.
 sym	scripts/consumers/targets/server-types/src/contract-types.mts	UndeclaredCode	class	export		
 sym	scripts/consumers/targets/server-types/src/contract-types.mts	UndeclaredCode.getTask	method	public	5	
 sym	scripts/consumers/targets/server-types/src/contract-types.mts	UndeclaredStatus	class	export		

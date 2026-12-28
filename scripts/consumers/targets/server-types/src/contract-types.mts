@@ -42,11 +42,15 @@ type RecentAuthParams = NonNullable<Server.DeciderRequests["recentAuth"]["params
 type RightParams = NonNullable<Server.DeciderRequests["tasks.read"]["params"]>;
 type RuleParams = NonNullable<Server.DeciderRequests["throttle"]["params"]>;
 
-export const paramsAreTheRights: [RolesParams] extends [Tasks.schemas.RolesParams] ? true : false =
-  true;
-export const paramsAreTheRules: [RecentAuthParams] extends [Tasks.schemas.RecentAuthParams]
-  ? true
-  : false = true;
+// Both directions: a params type that is `never` would pass one of them.
+type SameType<Left, Right> = [Left] extends [Right]
+  ? [Right] extends [Left]
+    ? true
+    : false
+  : false;
+
+export const paramsAreTheRights: SameType<RolesParams, Tasks.schemas.RolesParams> = true;
+export const paramsAreTheRules: SameType<RecentAuthParams, Tasks.schemas.RecentAuthParams> = true;
 export const noRightParams: [RightParams] extends [never] ? true : false = true;
 export const noRuleParams: [RuleParams] extends [never] ? true : false = true;
 
