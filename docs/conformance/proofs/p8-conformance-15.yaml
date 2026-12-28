@@ -62,7 +62,7 @@ proofs:
   - id: CHK-047
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'fetch: packages/targets/codegen-fetch/src/reference-client.test.ts#a request whose enum member is outside the enum fails to type-check'
+      - 'fetch: scripts/consumers/targets/server-types/src/contract-types.mts#searchByAStateOutsideTheEnum'
       - 'fetch: crates/test-client/cases/item-read.json#item-read'
       - 'zod: fixtures/expected/cli/family-zod-tasks/cli/01-transcript.json#state: z.string()'
       - 'axios: crates/test-client/cases/item-read.json#item-read'

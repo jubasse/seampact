@@ -17,12 +17,21 @@ proofs:
   - id: CHK-061
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#a handler whose status, error code or body the operation does not declare fails to type-check'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#a handler whose status, error code or body the operation does not declare fails to type-check'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#a handler whose status, error code or body the operation does not declare fails to type-check'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#a handler whose status, error code or body the operation does not declare fails to type-check'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#a handler whose status, error code or body the operation does not declare fails to type-check'
-      - 'nestjs: packages/targets/codegen-nestjs/src/status-constants.test.ts#a status of the api that the operation does not declare fails to type-check'
+      - 'nestjs: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredCode'
+      - 'nestjs: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredStatus'
+      - 'nestjs: scripts/consumers/targets/server-types/src/contract-types.mts#WrongBody'
+      - 'fastify: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredCode'
+      - 'fastify: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredStatus'
+      - 'fastify: scripts/consumers/targets/server-types/src/contract-types.mts#WrongBody'
+      - 'express: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredCode'
+      - 'express: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredStatus'
+      - 'express: scripts/consumers/targets/server-types/src/contract-types.mts#WrongBody'
+      - 'adonis: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredCode'
+      - 'adonis: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredStatus'
+      - 'adonis: scripts/consumers/targets/server-types/src/contract-types.mts#WrongBody'
+      - 'hono: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredCode'
+      - 'hono: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredStatus'
+      - 'hono: scripts/consumers/targets/server-types/src/contract-types.mts#WrongBody'
   - id: CHK-066
     fixtures: [fixtures/golden/reference]
     tests:
@@ -60,26 +69,26 @@ proofs:
   - id: CHK-086
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#the decide request is typed per right and rule of the contract'
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#the decide request of a right carries the right''s declared params type'
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#the decide request of a rule carries the rule''s declared params type'
-      - 'nestjs: packages/targets/codegen-nestjs/src/generation-proofs.test.ts#the decide request of a right or rule without params admits no params'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#the decide request is typed per right and rule of the contract'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#the decide request of a right carries the right''s declared params type'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#the decide request of a rule carries the rule''s declared params type'
-      - 'fastify: packages/targets/codegen-fastify/src/generation-proofs.test.ts#the decide request of a right or rule without params admits no params'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#the decide request is typed per right and rule of the contract'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#the decide request of a right carries the right''s declared params type'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#the decide request of a rule carries the rule''s declared params type'
-      - 'express: packages/targets/codegen-express/src/generation-proofs.test.ts#the decide request of a right or rule without params admits no params'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#the decide request is typed per right and rule of the contract'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#the decide request of a right carries the right''s declared params type'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#the decide request of a rule carries the rule''s declared params type'
-      - 'adonis: packages/targets/codegen-adonis/src/generation-proofs.test.ts#the decide request of a right or rule without params admits no params'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#the decide request is typed per right and rule of the contract'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#the decide request of a right carries the right''s declared params type'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#the decide request of a rule carries the rule''s declared params type'
-      - 'hono: packages/targets/codegen-hono/src/generation-proofs.test.ts#the decide request of a right or rule without params admits no params'
+      - 'nestjs: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRights'
+      - 'nestjs: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRules'
+      - 'nestjs: scripts/consumers/targets/server-types/src/contract-types.mts#noRightParams'
+      - 'nestjs: scripts/consumers/targets/server-types/src/contract-types.mts#noRuleParams'
+      - 'fastify: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRights'
+      - 'fastify: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRules'
+      - 'fastify: scripts/consumers/targets/server-types/src/contract-types.mts#noRightParams'
+      - 'fastify: scripts/consumers/targets/server-types/src/contract-types.mts#noRuleParams'
+      - 'express: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRights'
+      - 'express: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRules'
+      - 'express: scripts/consumers/targets/server-types/src/contract-types.mts#noRightParams'
+      - 'express: scripts/consumers/targets/server-types/src/contract-types.mts#noRuleParams'
+      - 'adonis: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRights'
+      - 'adonis: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRules'
+      - 'adonis: scripts/consumers/targets/server-types/src/contract-types.mts#noRightParams'
+      - 'adonis: scripts/consumers/targets/server-types/src/contract-types.mts#noRuleParams'
+      - 'hono: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRights'
+      - 'hono: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRules'
+      - 'hono: scripts/consumers/targets/server-types/src/contract-types.mts#noRightParams'
+      - 'hono: scripts/consumers/targets/server-types/src/contract-types.mts#noRuleParams'
   - id: CHK-090
     refusals:
       - 'nestjs: fixtures/expected/cli/family-nestjs-golden-extensions/cli/01-transcript.json#right.extensions.unsupported'
@@ -133,10 +142,10 @@ proofs:
   - id: CHK-164
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/live-boundary.test.ts#a boundary reply gets no Express ETag and no 304'
-      - 'express: packages/targets/codegen-express/src/live-boundary.test.ts#a boundary reply gets no Express ETag and no 304'
+      - 'nestjs: scripts/consumers/targets/express-platform/test/framework-etag.test.mts#a contract reply gets no framework ETag and no 304'
+      - 'express: scripts/consumers/targets/express-platform/test/framework-etag.test.mts#a contract reply gets no framework ETag and no 304'
   - id: CHK-174
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'adonis: packages/targets/codegen-adonis/src/live-boundary.test.ts#steps 6 to 8 run in the route middleware before the controller: a refusal at any of them never reaches it'
-      - 'fastify: packages/targets/codegen-fastify/src/own-validators-proof.test.ts#without a validators link one Ajv validator checks the whole request and reports every issue'
+      - 'adonis: scripts/consumers/targets/adonis/test/contract-routes.test.mts#steps 6 to 8 run in the route middleware: a refusal at any of them never reaches the controller'
+      - 'fastify: scripts/consumers/targets/fastify/test/own-validators.test.mts#one Ajv validator checks the whole request and reports every issue'

@@ -49,3 +49,11 @@
       bootCheck: { hooks: "off" }
     frameworkRoutes:
       - { path: "/__seampact/**", reason: "The http suite's control routes (ADR 0015); not part of the api." }
+  # The `tasks` api's server without a validators link, whose own Ajv validators `test/own-validators.test.mts` runs.
+  - id: server-own-validators
+    use: fastify
+    apis: [tasks]
+    options:
+      bodyValidation: true
+    link:
+      types: types

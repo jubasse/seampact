@@ -152,7 +152,6 @@ export function indexItemsDeferred(
 
 export const ITEMS_DEFERRED: ReadonlyMap<string, ItemDeferred> = indexItemsDeferred([
   ["CHK-001", { targets: ["fetch", "axios", "nestjs"], reason: SCALE_CAPACITY }],
-  ["CHK-002", { targets: ["fetch", "axios", "nestjs"], reason: SCALE_CAPACITY }],
   ["CHK-003", { targets: ["fetch", "axios"], reason: SCALE_CAPACITY }],
   ["CHK-004", refusedOnEveryServer(VARIANTS_FORM)],
   ["CHK-006", refusedOnEveryServer(VARIANTS_FORM)],

@@ -1,0 +1,4 @@
+# One api and nothing shared.
+workspace:
+  apis:
+    tasks: ./tasks.yaml

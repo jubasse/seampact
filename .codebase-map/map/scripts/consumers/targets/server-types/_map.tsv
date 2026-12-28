@@ -1,0 +1,3 @@
+dir	scripts/consumers/targets/server-types		The overlay every Node server consumer builds on: compile...
+sub	scripts/consumers/targets/server-types/src	
+file	scripts/consumers/targets/server-types/README.md	The overlay every Node server consumer builds on: compile-time checks of the generated types, which the consumer's typecheck step runs.

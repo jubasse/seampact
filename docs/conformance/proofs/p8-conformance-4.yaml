@@ -107,9 +107,9 @@ proofs:
       - 'core: crates/lint/src/resolve.rs#a_rule_reports_at_its_default_severity_unless_the_contract_sets_it'
       - 'core: crates/cli/tests/command_lines.rs#lint_says_nothing_about_a_rule_the_contract_disables'
       - 'core: crates/lint/src/resolve.rs#an_allow_covers_its_own_place_and_a_subtree_allow_the_places_below'
-      - 'core: packages/core/lint/src/engine.test.ts#allows an allow on a catalogue entry silences the finding on it (CHK-137)'
-      - 'core: packages/core/lint/src/core-rules.e2e.test.ts#the core rules over the slice workspace an allow with a reason, a disabled rule and a pack''s severity leave one error'
-      - 'core: packages/core/lint/src/core-table.test.ts#the core rules are the grammar''s table, less the reserved ids'
+      - 'core: crates/lint/tests/core_rules.rs#an_allow_on_a_catalogue_entry_silences_the_finding_on_it'
+      - 'core: crates/lint/tests/core_rules.rs#an_allow_a_disabled_rule_and_a_pack_severity_leave_one_error'
+      - 'core: crates/lint/tests/core_rules.rs#the_core_rules_are_the_grammar_table_less_the_reserved_ids'
   - id: CHK-141
     fixtures: [packages/core/spec/compatibility/matrix.json]
     tests:

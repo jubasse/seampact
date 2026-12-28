@@ -232,7 +232,10 @@ pub const ROWS: &[Row] = &[
     ),
     // The overlays of an app are its target and the bases its `overlay.base` files name.
     consumers(
-        &["scripts/consumers/targets/hono/"],
+        &[
+            "scripts/consumers/targets/hono/",
+            "scripts/consumers/targets/server-types/",
+        ],
         &[Family::Node, Family::React],
     ),
     consumers(

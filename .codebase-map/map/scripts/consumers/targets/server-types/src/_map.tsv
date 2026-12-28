@@ -1,0 +1,24 @@
+dir	scripts/consumers/targets/server-types/src		
+file	scripts/consumers/targets/server-types/src/contract-types.mts	Compile-time checks of the generated types every Node server consumer shares: the consumer's typecheck fails when a
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	DeclaredReturns	class	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	DeclaredReturns.getTask	method	public	2	
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	RecentAuthParams	alias	private		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	RightParams	alias	private		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	RolesParams	alias	private		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	RuleParams	alias	private		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	SameType	alias	private		Both directions: a params type that is `never` would pass one of them.
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	UndeclaredCode	class	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	UndeclaredCode.getTask	method	public	5	
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	UndeclaredStatus	class	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	UndeclaredStatus.getTask	method	public	8	
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	WrongBody	class	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	WrongBody.getTask	method	public	11	
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	noRightParams	constant	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	noRuleParams	constant	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	paramsAreTheRights	constant	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	paramsAreTheRules	constant	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	recentAuthParamsAreNotAnything	constant	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	rolesParamsAreNotAnything	constant	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	searchByAStateOutsideTheEnum	function	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	searchByState	function	export		
+sym	scripts/consumers/targets/server-types/src/contract-types.mts	task	constant	private		

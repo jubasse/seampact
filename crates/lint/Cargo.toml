@@ -19,5 +19,10 @@ seampact-span.workspace = true
 seampact-validate.workspace = true
 thiserror.workspace = true
 
+[dev-dependencies]
+camino.workspace = true
+seampact-compiler.workspace = true
+seampact-load.workspace = true
+
 [lints]
 workspace = true
