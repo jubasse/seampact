@@ -10,6 +10,7 @@ import {
 
 const REPOSITORY_ROOT = join(import.meta.dirname, "../../../../..");
 const DOCS_ROOT = join(REPOSITORY_ROOT, "docs");
+const TRANSCRIPT = "fixtures/expected/cli/family-ts-tasks/cli/01-transcript.json";
 
 const GOLDEN = [
   "export const A = z.object({",
@@ -55,6 +56,26 @@ describe("excerpt check", () => {
   it("refuses a marker with no code fence after it", () => {
     expect(() => listPageExcerpts("<!-- excerpt: golden.ts -->\n\nText.\n", "page.md")).toThrow(
       /not followed by a code fence/,
+    );
+  });
+
+  it("reads a file a recorded run wrote, named after the transcript and a #", () => {
+    const page = [
+      `<!-- excerpt: ${TRANSCRIPT}#src/__generated__/types/tasks/schemas.ts -->`,
+      "```ts",
+      "export interface CreateTask {",
+      "```",
+      "",
+    ].join("\n");
+
+    expect(checkPageExcerpts(page, "page.md", REPOSITORY_ROOT)).toEqual([]);
+  });
+
+  it("refuses a written file the transcript does not record", () => {
+    const page = `<!-- excerpt: ${TRANSCRIPT}#src/absent.ts -->\n\`\`\`ts\nx\n\`\`\`\n`;
+
+    expect(() => checkPageExcerpts(page, "page.md", REPOSITORY_ROOT)).toThrow(
+      /records no written file src\/absent\.ts/,
     );
   });
 });

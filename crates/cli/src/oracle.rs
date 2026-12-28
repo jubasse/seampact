@@ -5,7 +5,6 @@ mod bundle;
 mod cli_case;
 mod diff;
 mod failed_answer;
-mod family_use;
 mod generator_registry;
 mod json;
 mod lint;

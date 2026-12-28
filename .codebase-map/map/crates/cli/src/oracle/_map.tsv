@@ -51,15 +51,6 @@ sym	crates/cli/src/oracle/diff.rs	result_value	function	private	3
 sym	crates/cli/src/oracle/diff.rs	side_irs	function	private	2	The IR of each api a side compiles to, by api id.
 file	crates/cli/src/oracle/failed_answer.rs	The answer of an entry function that failed: a bug or the system, never a stub.
 sym	crates/cli/src/oracle/failed_answer.rs	failed_answer	function	pub(crate)		`error` as an internal error answer.
-file	crates/cli/src/oracle/family_use.rs	The `use` rewrite of a family case: its config names the 1.x package the TypeScript CLI links, and the Rust CLI knows a first-party targe...
-sym	crates/cli/src/oracle/family_use.rs	CONFIG_FILE_NAME	constant	private		The name of the config file the rewrite reads, at the root and in each app below it.
-sym	crates/cli/src/oracle/family_use.rs	INSTALLED_PACKAGES_DIRECTORY	constant	private		The directory no config file of the case is read in.
-sym	crates/cli/src/oracle/family_use.rs	ends_scalar	function	private	2	
-sym	crates/cli/src/oracle/family_use.rs	is_config_file	function	private	2	
-sym	crates/cli/src/oracle/family_use.rs	replaced_scalar	function	private	2	
-sym	crates/cli/src/oracle/family_use.rs	rewrite_first_party_uses	function	pub(crate)		Rewrites every exact 1.x first-party string of the config files below `root` to its short id.
-sym	crates/cli/src/oracle/family_use.rs	starts_scalar	function	private	2	
-sym	crates/cli/src/oracle/family_use.rs	with_short_ids	function	private	2	`text` with each 1.x first-party string that stands alone as a YAML scalar written as its short id.
 file	crates/cli/src/oracle/generator_registry.rs	The registry of the oracle's runs: the build's generators and the three probes.
 sym	crates/cli/src/oracle/generator_registry.rs	oracle_registry	function	pub(crate)		The build's registry extended with the probes, so `use: probe-server` resolves.
 sym	crates/cli/src/oracle/generator_registry.rs	short_id_of_package	function	pub(crate)		The short id a 1.x package name stands for, built or not; `None` for any other name, such as a probe's, whose package name is its id.

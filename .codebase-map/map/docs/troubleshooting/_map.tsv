@@ -1,8 +1,8 @@
 dir	docs/troubleshooting		Find your error by its code, then open the page for that ...
 file	docs/troubleshooting/README.md	Find your error by its code, then open the page for that code.
-doc	docs/troubleshooting/README.md	#	Troubleshooting		generate
+doc	docs/troubleshooting/README.md	#	Troubleshooting		generate openapi
 doc	docs/troubleshooting/README.md	##	Read an error		generate
-doc	docs/troubleshooting/README.md	##	Find the page		generate
+doc	docs/troubleshooting/README.md	##	Find the page		generate openapi
 doc	docs/troubleshooting/README.md	##	Generate errors by family		
 doc	docs/troubleshooting/README.md	##	Errors with no code		
 file	docs/troubleshooting/access-and-errors.md	Codes that start with seampact/access/ and seampact/derive/.
@@ -28,16 +28,16 @@ doc	docs/troubleshooting/bundle.md	##	Publishing it (`seampact bundle`)
 file	docs/troubleshooting/check.md	seampact check and seampact generate fail with these codes.
 doc	docs/troubleshooting/check.md	#	Check errors		generate
 file	docs/troubleshooting/cli.md	The command line, the Gradle and Maven plugins and the Python and PHP commands print these.
-doc	docs/troubleshooting/cli.md	#	CLI errors		binary bundle format generate ir seampact-compiler
-doc	docs/troubleshooting/cli.md	##	Commands		
-doc	docs/troubleshooting/cli.md	##	Compiler binary		binary format generate ir seampact-compiler
+doc	docs/troubleshooting/cli.md	#	CLI errors		bundle compiler format generate ir lint
+doc	docs/troubleshooting/cli.md	##	Commands		lint
+doc	docs/troubleshooting/cli.md	##	Compiler binary		compiler format generate ir
 doc	docs/troubleshooting/cli.md	##	IR		
 doc	docs/troubleshooting/cli.md	##	Bundle command		bundle
 doc	docs/troubleshooting/cli.md	##	Next		generate
 file	docs/troubleshooting/config-root.md	Codes for the root config and for the openapi key.
-doc	docs/troubleshooting/config-root.md	#	Monorepo and OpenAPI errors		
+doc	docs/troubleshooting/config-root.md	#	Monorepo and OpenAPI errors		openapi
 doc	docs/troubleshooting/config-root.md	##	Monorepo		
-doc	docs/troubleshooting/config-root.md	##	OpenAPI documents		
+doc	docs/troubleshooting/config-root.md	##	OpenAPI documents		openapi
 file	docs/troubleshooting/config.md	Codes that start with config.
 doc	docs/troubleshooting/config.md	#	Config errors		ir
 doc	docs/troubleshooting/config.md	##	The file		
@@ -46,7 +46,7 @@ doc	docs/troubleshooting/config.md	##	Targets and apis
 doc	docs/troubleshooting/config.md	##	Output and artefacts		
 doc	docs/troubleshooting/config.md	##	Framework versions		ir
 file	docs/troubleshooting/generate.md	seampact generate refuses a target option it does not know, or a form of your contract that a target does not generate yet.
-doc	docs/troubleshooting/generate.md	#	Generate errors		generate hooks ir server-runtime
+doc	docs/troubleshooting/generate.md	#	Generate errors		generate hooks ir openapi server-runtime
 doc	docs/troubleshooting/generate.md	##	Clients		
 doc	docs/troubleshooting/generate.md	##	Node servers		
 doc	docs/troubleshooting/generate.md	##	Every Node target		
@@ -55,7 +55,7 @@ doc	docs/troubleshooting/generate.md	##	PHP
 doc	docs/troubleshooting/generate.md	##	Python		hooks ir
 doc	docs/troubleshooting/generate.md	##	Spring Boot, PHP and Python		
 doc	docs/troubleshooting/generate.md	##	Every server		server-runtime
-doc	docs/troubleshooting/generate.md	##	OpenAPI documents		generate
+doc	docs/troubleshooting/generate.md	##	OpenAPI documents		generate openapi
 doc	docs/troubleshooting/generate.md	##	Warnings		
 doc	docs/troubleshooting/generate.md	##	Next		
 file	docs/troubleshooting/link.md	A link tells a target which other entry it builds on.

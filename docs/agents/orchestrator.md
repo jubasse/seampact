@@ -44,7 +44,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 
 - Only `seampact-writer` lacks the Skill tool; a prompt still names the `SKILL.md` paths so lanes read them in one call. Lanes read `seampact-rust` and `seampact-rust-port-ts`; `rust-best-practices` and `rust-review` (`~/.claude/skills/`) are for design notes and layer reviews only.
 - This machine (16 cores, 30 GB) runs at most two cargo lanes at once, whatever a note's wave plan says; `wave.sh land` also runs under the cargo-heavy lock.
-- For lane PRs merged into the port branch `feat/rust-core`: one review per layer, not per PR; every PR to develop keeps its fresh-agent review. The mechanical checks (`clippy::indexing_slicing`, the trace check, cargo deny and machete) carry the rest.
+- For lane PRs merged into the port branch `feat/rust-core`: one review per layer, not per PR; every PR to develop keeps its fresh-agent review. The mechanical checks (`clippy::indexing_slicing`, cargo deny and machete) carry the rest.
 
 ### Port lessons
 
@@ -97,7 +97,7 @@ A docs prompt also states the audience (AI agents and mid-to-advanced developers
 ## Merge loop
 
 - Rebase on develop, push (force with lease after a rebase, saying why), open the PR (as the lead rules say), review, post the "## Comment", wait for CI in the background (`.work/tools/wait-ci.sh <n>`, then no pending check-run on either page), squash-merge.
-- After each merge, the next branch rebases and runs `pnpm vitest run packages/core/compiler/src/passes`: a stricter pass breaks other lanes' test contracts.
+- After each merge, the next branch rebases and runs `cargo nextest run -p seampact-compiler`: a stricter pass breaks other lanes' test contracts.
 - After each merge, message the agents still working on other branches to rebase before their hand-back.
 - `gh` often hits TLS timeouts: check the state before retrying.
 - develop requires a branch up to date with it (strict required checks; GitHub offers no merge queue on a user-owned repository): a lone PR merges with `.work/tools/merge-seq.sh <pr>...` (update the branch, wait for the fast tier, check no check-run is pending, squash-merge, stop at the first failure). Ready PRs land together as an integration batch: one integration branch from develop, one commit per PR ("<title> (#n)"), CI once, a merge commit, the batched PRs closed with a pointer; run at least one consumer per family before the push. The full tier runs on each push to develop; a failure there is fixed forward (`ci-watch` opens an issue). Chain cleanup (worktree remove, branch delete, required checks) after it with `&&` only, never `;`.

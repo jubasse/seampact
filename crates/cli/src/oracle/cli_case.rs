@@ -11,7 +11,6 @@ use seampact_oracle::{
 };
 
 use crate::oracle::failed_answer::failed_answer;
-use crate::oracle::family_use::rewrite_first_party_uses;
 use crate::oracle::generator_registry::oracle_registry;
 use crate::run_cli::run_command_with;
 
@@ -63,12 +62,6 @@ pub(crate) fn cli_answer(
     command: &CliCommand,
     root: &Utf8Path,
 ) -> SubjectAnswer<Transcript> {
-    if case.names_first_party_target()
-        && let Err(message) = rewrite_first_party_uses(root)
-    {
-        return SubjectAnswer::InternalError { message };
-    }
-
     let before = match files_under(root) {
         Ok(files) => files,
         Err(message) => return SubjectAnswer::InternalError { message },

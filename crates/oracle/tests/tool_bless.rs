@@ -174,7 +174,7 @@ fn cli_repository(name: &str) -> Utf8PathBuf {
     let root = scratch_directory(name);
     let files = [
         (
-            "scripts/oracle/excluded.json",
+            "crates/oracle/excluded.json",
             r#"{ "fixtures": {}, "halves": {} }"#,
         ),
         ("fixtures/cli/one/cli.json", r#"{ "argv": ["generate"] }"#),

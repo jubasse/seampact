@@ -1,6 +1,6 @@
 dir	docs/adr/0026-python-fastapi-target		
 file	docs/adr/0026-python-fastapi-target/01-python-core.md	Every package is a PEP 420 seampact.
-doc	docs/adr/0026-python-fastapi-target/01-python-core.md	###	Python core		generate hooks ir seampact-compiler
+doc	docs/adr/0026-python-fastapi-target/01-python-core.md	###	Python core		compiler generate hooks ir
 file	docs/adr/0026-python-fastapi-target/02-placement.md	The developer writes a class per resource that implements the api's generated protocol (ADR 0007 handlers: perResource, TasksEndpoints), ...
 doc	docs/adr/0026-python-fastapi-target/02-placement.md	###	Placement		target
 file	docs/adr/0026-python-fastapi-target/03-routes.md	Each operation is one addapiroute call with Starlette's path syntax, each placeholder named after its input attribute (/v1/tasks/{taskid}...
@@ -30,7 +30,7 @@ doc	docs/adr/0026-python-fastapi-target/14-native-access-instead-of-hooks.md	###
 file	docs/adr/0026-python-fastapi-target/15-what-the-shape-imposing-features.md	The target imposes no wire shape ([A36](../../decisions.md#a36)):
 doc	docs/adr/0026-python-fastapi-target/15-what-the-shape-imposing-features.md	###	What the shape-imposing features turn off with		
 file	docs/adr/0026-python-fastapi-target/16-native-docs.md	nativeDocs is off by default, as on every target (ADR 0009).
-doc	docs/adr/0026-python-fastapi-target/16-native-docs.md	###	Native docs		generate
+doc	docs/adr/0026-python-fastapi-target/16-native-docs.md	###	Native docs		generate openapi
 file	docs/adr/0026-python-fastapi-target/17-links-and-the-client.md	The target consumes no link (ADR 0009 "The provider seam"): it generates its own Pydantic models.
 doc	docs/adr/0026-python-fastapi-target/17-links-and-the-client.md	###	Links and the client		generate
 file	docs/adr/0026-python-fastapi-target/18-what-the-generated-code-depends.md	At run time:

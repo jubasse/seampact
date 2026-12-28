@@ -476,17 +476,6 @@ pub const ROWS: &[Row] = &[
     apps_only(&["php/", "python/"], &[Family::Laravel, Family::Fastapi]),
     package(&["packages/packs/pack-spring/"], &[Family::Spring]),
     package(&["packages/packs/"], &[Family::Node, Family::Laravel]),
-    package(
-        &[
-            "packages/targets/codegen-angular/",
-            "packages/targets/codegen-axios/",
-            "packages/targets/codegen-fetch/",
-            "packages/targets/codegen-msw/",
-            "packages/targets/codegen-react/",
-            "packages/targets/codegen-vue/",
-        ],
-        &[Family::React],
-    ),
     package(&["packages/"], &[Family::Node]),
 ];
 

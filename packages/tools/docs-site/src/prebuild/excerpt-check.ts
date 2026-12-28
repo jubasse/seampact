@@ -76,6 +76,24 @@ export function checkPageExcerpts(
   return problems;
 }
 
+/** A recorded CLI run, as far as an excerpt reads it: the files it wrote. */
+interface RecordedRun {
+  written?: Record<string, { text?: string }>;
+}
+
+/** A golden is a file, or `<transcript>#<path>` for a file a recorded CLI run wrote. */
 function readGolden(repositoryRoot: string, goldenPath: string): string {
-  return readFileSync(join(repositoryRoot, goldenPath), "utf8");
+  const [filePath = "", writtenPath] = goldenPath.split("#");
+  const content = readFileSync(join(repositoryRoot, filePath), "utf8");
+
+  if (writtenPath === undefined) return content;
+
+  const run: RecordedRun = JSON.parse(content);
+  const writtenContent = run.written?.[writtenPath]?.text;
+
+  if (writtenContent === undefined) {
+    throw new Error(`${filePath} records no written file ${writtenPath}.`);
+  }
+
+  return writtenContent;
 }

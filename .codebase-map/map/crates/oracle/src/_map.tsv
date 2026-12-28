@@ -76,7 +76,7 @@ sym	crates/oracle/src/failing_files.rs	MAX_FILES_PER_CASE	constant	pub		The most
 sym	crates/oracle/src/failing_files.rs	write_file	function	private	2	
 sym	crates/oracle/src/failing_files.rs	write_hidden	function	private	3	
 sym	crates/oracle/src/failing_files.rs	write_side	function	private	3	
-file	crates/oracle/src/fixtures.rs	The fixtures the oracle compares: every directory under `fixtures/` holding a `workspace.yaml` or an `api.yaml`, and the exclusions of `s...
+file	crates/oracle/src/fixtures.rs	The fixtures the oracle compares: every directory under `fixtures/` holding a `workspace.yaml` or an `api.yaml`, and the exclusions of `c...
 sym	crates/oracle/src/fixtures.rs	CLI_CASE_FILE	constant	private		A directory holding this file is a CLI case: its tree is compiled through the CLI only, so the walk stops below it.
 sym	crates/oracle/src/fixtures.rs	CONVERTED_PREFIX	constant	private		The entry files of a fixture, the first present one wins.
 sym	crates/oracle/src/fixtures.rs	ENTRY_FILES	constant	private		
@@ -94,7 +94,7 @@ sym	crates/oracle/src/fixtures.rs	discover_fixtures	function	pub		Every fixture 
 sym	crates/oracle/src/fixtures.rs	entry_of	function	private		
 sym	crates/oracle/src/fixtures.rs	excluded_reasons	function	private	3	
 sym	crates/oracle/src/fixtures.rs	file_name_of	function	pub(crate)		The last component of a path read from a directory.
-sym	crates/oracle/src/fixtures.rs	read_excluded	function	pub		Reads `scripts/oracle/excluded.json`.
+sym	crates/oracle/src/fixtures.rs	read_excluded	function	pub		Reads `crates/oracle/excluded.json`.
 sym	crates/oracle/src/fixtures.rs	read_text	function	pub(crate)	2	The text of a file.
 sym	crates/oracle/src/fixtures.rs	refuse_colliding_names	function	private	2	
 sym	crates/oracle/src/fixtures.rs	relative_path	function	pub(crate)	2	The `/`-separated path of `path` below `root`.
@@ -299,7 +299,7 @@ sym	crates/oracle/src/run_root.rs	build_git_source	function	private	2	Builds `<r
 sym	crates/oracle/src/run_root.rs	commit_tags	function	private	2	
 sym	crates/oracle/src/run_root.rs	copy_tree	function	private	2	Copies every file and directory below `source` into `target`; a symbolic link is refused, since no case holds one and a copy would follow...
 sym	crates/oracle/src/run_root.rs	empty_work_tree	function	private	2	
-sym	crates/oracle/src/run_root.rs	git	function	private	21	
+sym	crates/oracle/src/run_root.rs	git	function	private	20	
 sym	crates/oracle/src/run_root.rs	install_packages_of_php_project	function	private	2	A PHP case writes its `composer.json` alone: what Composer would install goes beside it.
 sym	crates/oracle/src/run_root.rs	prepared_run_root	function	pub		A fresh run root for `case`: its tree copied, its git source built when it has one.
 sym	crates/oracle/src/run_root.rs	restamp_stub_package_versions	function	private	2	Gives the Rust version to each stub `@seampact/*` package of the tree whose `version` is the recorded TypeScript one, as the Rust build c...
@@ -369,7 +369,7 @@ sym	crates/oracle/src/tool_bless.rs	recorded_call_text	function	pub(crate)		The 
 sym	crates/oracle/src/tool_bless.rs	stable_files_in_order	function	pub(crate)	3	The files written under `root` as the expected side holds them, in path order, once every written manifest has been checked to hash the f...
 sym	crates/oracle/src/tool_bless.rs	transcript_text	function	pub(crate)		The `cli/transcript.json` of a command that ran in `root`.
 sym	crates/oracle/src/tool_bless.rs	written_state	function	private	2	One written file: its hash, its text when UTF-8 and the entries of an archive.
-file	crates/oracle/src/tool_cases.rs	The tool cases of layer 3.2 and their expected files, read as `scripts/oracle/README.md` ("Tool outputs") writes them.
+file	crates/oracle/src/tool_cases.rs	The tool cases of layer 3.2 and their expected files, read as the crate's `README.md` ("Tool outputs") writes them.
 sym	crates/oracle/src/tool_cases.rs	BundleCase	struct	pub		A bundle case: a workspace and `bundle.json`.
 sym	crates/oracle/src/tool_cases.rs	BundleFile	struct	private		
 sym	crates/oracle/src/tool_cases.rs	CASE_TODAY	constant	pub		The `today` of a diff case without `diff.options.json`, and of every CLI case.
@@ -416,7 +416,7 @@ sym	crates/oracle/src/tool_compare.rs	only_in_one	function	private	3
 sym	crates/oracle/src/tool_compare.rs	sha256_hex	function	pub		The lowercase hexadecimal SHA-256 of `bytes`, as the expected files write it; a deliberate copy of the writer's, so the oracle stays inde...
 sym	crates/oracle/src/tool_compare.rs	unparsable	function	pub(crate)	2	
 sym	crates/oracle/src/tool_compare.rs	written_mismatches	function	pub		Every difference between the files expected written and those written, each at the pointer `/<path>`: a path in one side only, then per p...
-file	crates/oracle/src/tool_discovery.rs	The tool cases that have a case file of their own, found below `fixtures/` as `scripts/oracle/tool-cases.ts` finds them.
+file	crates/oracle/src/tool_discovery.rs	The tool cases that have a case file of their own, found below `fixtures/` as the crate's `README.md` ("Tool outputs") lists them.
 sym	crates/oracle/src/tool_discovery.rs	NODE_MODULES	constant	private		
 sym	crates/oracle/src/tool_discovery.rs	ToolCaseKind	enum	pub		The kind of a case directory, read from the files it holds.
 sym	crates/oracle/src/tool_discovery.rs	ToolCasePath	struct	pub		One case directory and its kind.

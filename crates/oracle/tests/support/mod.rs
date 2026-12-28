@@ -148,7 +148,7 @@ pub fn scratch_repository(name: &str, expected_files: &[(&str, &str)]) -> Utf8Pa
 
     let mut files = vec![
         (
-            "scripts/oracle/excluded.json".to_owned(),
+            "crates/oracle/excluded.json".to_owned(),
             r#"{ "fixtures": {}, "halves": {} }"#.to_owned(),
         ),
         ("fixtures/one/api.yaml".to_owned(), "api: one\n".to_owned()),

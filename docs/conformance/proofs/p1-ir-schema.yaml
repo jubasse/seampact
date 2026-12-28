@@ -18,5 +18,5 @@ proofs:
       - 'core: packages/core/spec/src/ir/schema.test.ts#no closed enum'
       - 'core: packages/core/spec/src/ir/schema.test.ts#extension slots'
       - 'core: packages/core/spec/src/ir/schema.test.ts#must-act marks the security-boundary unions and enums'
-      - 'core: packages/core/spec/src/ir/support.test.ts#checkIrSupport names the mismatch'
-      - 'core: packages/core/spec/src/ir/support.test.ts#names an unknown operation kind with the operation (SCN-092)'
+      - 'core: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'core: fixtures/expected/converted/cli/import-specifier-styles/client-refused-by-ir-support/cli/transcript.json#ir.kind.unsupported'

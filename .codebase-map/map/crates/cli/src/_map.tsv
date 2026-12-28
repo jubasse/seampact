@@ -283,7 +283,6 @@ sym	crates/cli/src/oracle.rs	bundle	module	private
 sym	crates/cli/src/oracle.rs	cli_case	module	private		
 sym	crates/cli/src/oracle.rs	diff	module	private		
 sym	crates/cli/src/oracle.rs	failed_answer	module	private		
-sym	crates/cli/src/oracle.rs	family_use	module	private		
 sym	crates/cli/src/oracle.rs	generator_registry	module	private		
 sym	crates/cli/src/oracle.rs	json	module	private		
 sym	crates/cli/src/oracle.rs	lint	module	private		

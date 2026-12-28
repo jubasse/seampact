@@ -61,8 +61,7 @@ export interface ItemDeferred {
   readonly refusedOn?: readonly string[];
 }
 
-const SCALE_CAPACITY =
-  "generated code at scale: no behaviour a fix would change; scripts/golden/scale.test.ts proves the core pair";
+const SCALE_CAPACITY = "generated code at scale: no behaviour a fix would change";
 
 const ADAPTERS: readonly string[] = ["nestjs-casl", "laravel-spatie"];
 const ADAPTERS_IN_1_1 = "the CASL and spatie adapters ship in 1.1 (A24 amended)";

@@ -44,7 +44,7 @@ jobs:
             ^packages/tools/docs-site/
             ^pnpm-lock\.yaml$
             ^\.github/workflows/docs-site\.yml$
-            ^packages/targets/[^/]+/(rules-snapshots|types-snapshots|own-validators-snapshots)/
+            ^fixtures/expected/cli/
             ^jvm/seampact-spring-boot/src/test/golden/
             ^php/(laravel|symfony)/tests/golden/
             ^python/[^/]+/[^/]+/golden/

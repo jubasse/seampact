@@ -1,5 +1,5 @@
 //! The tool cases that have a case file of their own, found below `fixtures/` as
-//! `scripts/oracle/tool-cases.ts` finds them.
+//! the crate's `README.md` ("Tool outputs") lists them.
 
 use camino::Utf8Path;
 use seampact_js::cmp_utf16;

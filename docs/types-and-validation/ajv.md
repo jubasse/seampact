@@ -18,7 +18,6 @@ To use [zod](zod.md) or [yup](yup.md) instead, add a `validators` entry and link
 
 The files have the same layout as the [zod](zod.md) ones. Each schema is a JSON Schema handed to Ajv through an adapter. For the `CreateTask` schema of the [overview](README.md), trimmed from `validators/schemas/input.ts`:
 
-<!-- excerpt: packages/targets/codegen-fastify/own-validators-snapshots/validators/schemas/input.ts.snap -->
 ```ts
 export const CreateTaskSchema = ajvStandardSchema({
   type: "object",

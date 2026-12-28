@@ -1,8 +1,8 @@
 //! Three probe generators that answer what their options say, the stand-in of every family for
 //! the oracle's generate and check cases.
 //!
-//! Each is the twin of a `CommonJS` target under `fixtures/generators/<id>/`; with `echo: true` it
-//! writes `request.json`, the request it received. The release binary never links this crate.
+//! With `echo: true` a probe writes `request.json`, the request it received. The release binary
+//! never links this crate.
 
 mod probe;
 mod probe_options;

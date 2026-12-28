@@ -1,7 +1,7 @@
 dir	docs/backend		
 file	docs/backend/adonisjs.md	
-doc	docs/backend/adonisjs.md	#	AdonisJS		@seampact/cli codegen-adonis codegen-ts generate hooks server-runtime
-doc	docs/backend/adonisjs.md	##	Set up		@seampact/cli codegen-adonis codegen-ts hooks server-runtime
+doc	docs/backend/adonisjs.md	#	AdonisJS		generate hooks server-runtime
+doc	docs/backend/adonisjs.md	##	Set up		hooks server-runtime
 doc	docs/backend/adonisjs.md	###	What changes for AdonisJS 6		
 doc	docs/backend/adonisjs.md	##	Write a handler		
 doc	docs/backend/adonisjs.md	###	Who is calling		
@@ -28,8 +28,8 @@ doc	docs/backend/api-platform.md	##	Security
 doc	docs/backend/api-platform.md	##	The API Platform pack		generate pack-api-platform
 doc	docs/backend/api-platform.md	##	Refusals		generate validate
 file	docs/backend/drf.md	seampact-drf generates the contract's Python code for Django REST Framework.
-doc	docs/backend/drf.md	#	Django REST Framework		generate hooks ir seampact-compiler
-doc	docs/backend/drf.md	##	Set up		ir seampact-compiler
+doc	docs/backend/drf.md	#	Django REST Framework		compiler generate hooks ir
+doc	docs/backend/drf.md	##	Set up		compiler ir
 doc	docs/backend/drf.md	##	Write a handler		
 doc	docs/backend/drf.md	###	Who is calling		
 doc	docs/backend/drf.md	##	Wire it in		
@@ -46,8 +46,8 @@ doc	docs/backend/drf.md	##	Versions
 doc	docs/backend/drf.md	##	Limits		generate
 doc	docs/backend/drf.md	##	Next		
 file	docs/backend/express.md	
-doc	docs/backend/express.md	#	Express		@seampact/cli codegen-express codegen-ts codegen-zod generate hooks server-runtime
-doc	docs/backend/express.md	##	Set up		@seampact/cli codegen-express codegen-ts codegen-zod hooks server-runtime
+doc	docs/backend/express.md	#	Express		generate hooks server-runtime
+doc	docs/backend/express.md	##	Set up		hooks server-runtime
 doc	docs/backend/express.md	##	Write a handler		
 doc	docs/backend/express.md	###	Who is calling		
 doc	docs/backend/express.md	##	Wire it in		hooks
@@ -63,8 +63,8 @@ doc	docs/backend/express.md	##	Deploy
 doc	docs/backend/express.md	##	Limits		generate
 doc	docs/backend/express.md	##	Next		
 file	docs/backend/fastapi.md	seampact-fastapi generates the contract's Python code for FastAPI.
-doc	docs/backend/fastapi.md	#	FastAPI		generate hooks ir seampact-compiler
-doc	docs/backend/fastapi.md	##	Set up		ir seampact-compiler
+doc	docs/backend/fastapi.md	#	FastAPI		compiler generate hooks ir
+doc	docs/backend/fastapi.md	##	Set up		compiler ir
 doc	docs/backend/fastapi.md	##	Write a handler		
 doc	docs/backend/fastapi.md	###	Who is calling		
 doc	docs/backend/fastapi.md	##	Wire it in		
@@ -83,8 +83,8 @@ doc	docs/backend/fastapi.md	###	Starlette
 doc	docs/backend/fastapi.md	##	Limits		generate
 doc	docs/backend/fastapi.md	##	Next		
 file	docs/backend/fastify.md	
-doc	docs/backend/fastify.md	#	Fastify		@seampact/cli codegen-fastify codegen-ts generate hooks server-runtime
-doc	docs/backend/fastify.md	##	Set up		@seampact/cli codegen-fastify codegen-ts hooks server-runtime
+doc	docs/backend/fastify.md	#	Fastify		generate hooks server-runtime
+doc	docs/backend/fastify.md	##	Set up		hooks server-runtime
 doc	docs/backend/fastify.md	##	Write a handler		
 doc	docs/backend/fastify.md	###	Who is calling		
 doc	docs/backend/fastify.md	##	Wire it in		hooks
@@ -101,8 +101,8 @@ doc	docs/backend/fastify.md	##	Deploy
 doc	docs/backend/fastify.md	##	Limits		generate
 doc	docs/backend/fastify.md	##	Next		
 file	docs/backend/hono.md	
-doc	docs/backend/hono.md	#	Hono		@seampact/cli codegen-hono codegen-ts codegen-zod generate hooks server-runtime
-doc	docs/backend/hono.md	##	Set up		@seampact/cli codegen-hono codegen-ts codegen-zod hooks server-runtime
+doc	docs/backend/hono.md	#	Hono		generate hooks server-runtime
+doc	docs/backend/hono.md	##	Set up		hooks server-runtime
 doc	docs/backend/hono.md	##	Write a handler		
 doc	docs/backend/hono.md	###	Who is calling		
 doc	docs/backend/hono.md	##	Wire it in		hooks
@@ -140,8 +140,8 @@ doc	docs/backend/laravel.md	##	Other Laravel packages
 doc	docs/backend/laravel.md	##	Limits		generate
 doc	docs/backend/laravel.md	##	Next		
 file	docs/backend/nestjs.md	
-doc	docs/backend/nestjs.md	#	NestJS		@seampact/cli codegen-nestjs codegen-ts codegen-zod generate hooks nestjs-casl server-runtime
-doc	docs/backend/nestjs.md	##	Set up		@seampact/cli codegen-nestjs codegen-ts codegen-zod hooks server-runtime
+doc	docs/backend/nestjs.md	#	NestJS		generate hooks nestjs-casl server-runtime
+doc	docs/backend/nestjs.md	##	Set up		hooks server-runtime
 doc	docs/backend/nestjs.md	##	Write a handler		
 doc	docs/backend/nestjs.md	###	Who is calling		
 doc	docs/backend/nestjs.md	###	Read one part of the input		
@@ -162,8 +162,8 @@ doc	docs/backend/nestjs.md	##	Deploy
 doc	docs/backend/nestjs.md	##	Limits		generate
 doc	docs/backend/nestjs.md	##	Next		
 file	docs/backend/nextjs.md	
-doc	docs/backend/nextjs.md	#	Next.js		@seampact/cli codegen-nextjs codegen-ts codegen-yup codegen-zod generate hooks server-runtime
-doc	docs/backend/nextjs.md	##	Set up		@seampact/cli codegen-nextjs codegen-ts codegen-yup codegen-zod hooks server-runtime
+doc	docs/backend/nextjs.md	#	Next.js		generate hooks server-runtime
+doc	docs/backend/nextjs.md	##	Set up		hooks server-runtime
 doc	docs/backend/nextjs.md	##	Write a handler		
 doc	docs/backend/nextjs.md	##	Wire it in		hooks
 doc	docs/backend/nextjs.md	##	Write the hooks		
@@ -174,8 +174,8 @@ doc	docs/backend/nextjs.md	##	Deploy
 doc	docs/backend/nextjs.md	##	Limits		generate
 doc	docs/backend/nextjs.md	##	Next		
 file	docs/backend/ninja.md	seampact-ninja generates the contract's Python code for Django Ninja.
-doc	docs/backend/ninja.md	#	Django Ninja		generate hooks ir seampact-compiler
-doc	docs/backend/ninja.md	##	Set up		ir seampact-compiler
+doc	docs/backend/ninja.md	#	Django Ninja		compiler generate hooks ir
+doc	docs/backend/ninja.md	##	Set up		compiler ir
 doc	docs/backend/ninja.md	##	Write a handler		
 doc	docs/backend/ninja.md	###	Who is calling		
 doc	docs/backend/ninja.md	##	Wire it in		

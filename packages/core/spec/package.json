@@ -36,11 +36,8 @@
     ".": "./src/index.ts",
     "./ir": "./src/ir/index.ts",
     "./authoring": "./src/authoring/index.ts",
-    "./naming": "./src/naming/index.ts",
     "./config": "./src/config/index.ts",
-    "./bundle": "./src/bundle/index.ts",
     "./compatibility": "./src/compatibility/index.ts",
-    "./json": "./src/json/index.ts",
     "./schemas/*.json": "./schemas/*.json",
     "./naming/vectors.json": "./vectors/naming/vectors.json",
     "./naming/vectors.schema.json": "./vectors/naming/vectors.schema.json",
@@ -64,25 +61,13 @@
         "types": "./dist/authoring/index.d.ts",
         "default": "./dist/authoring/index.js"
       },
-      "./naming": {
-        "types": "./dist/naming/index.d.ts",
-        "default": "./dist/naming/index.js"
-      },
       "./config": {
         "types": "./dist/config/index.d.ts",
         "default": "./dist/config/index.js"
       },
-      "./bundle": {
-        "types": "./dist/bundle/index.d.ts",
-        "default": "./dist/bundle/index.js"
-      },
       "./compatibility": {
         "types": "./dist/compatibility/index.d.ts",
         "default": "./dist/compatibility/index.js"
-      },
-      "./json": {
-        "types": "./dist/json/index.d.ts",
-        "default": "./dist/json/index.js"
       },
       "./schemas/*.json": "./schemas/*.json",
       "./naming/vectors.json": "./vectors/naming/vectors.json",

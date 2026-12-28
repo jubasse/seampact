@@ -29,7 +29,7 @@ Run `npx seampact generate`. The classes land in `dtos/` under the `validators/<
 
 For the `CreateTask` schema of the [overview](README.md), trimmed from `dtos/input.ts`:
 
-<!-- excerpt: packages/targets/codegen-class-validator/rules-snapshots/native/dtos/input.ts.snap -->
+<!-- excerpt: fixtures/expected/cli/family-class-validator-tasks/cli/01-transcript.json#src/__generated__/validators/tasks/dtos/input.ts -->
 ```ts
 export class CreateTaskDto {
   @IsString()
@@ -47,7 +47,7 @@ export class CreateTaskDto {
 
 Each DTO is wrapped in a `schemas/` value your server reads, so every validator library looks the same to the server:
 
-<!-- excerpt: packages/targets/codegen-class-validator/rules-snapshots/native/schemas/input.ts.snap -->
+<!-- excerpt: fixtures/expected/cli/family-class-validator-tasks/cli/01-transcript.json#src/__generated__/validators/tasks/schemas/input.ts -->
 ```ts
 export const CreateTaskSchema = adapter.dtoSchema(
   inputDtos.CreateTaskDto,

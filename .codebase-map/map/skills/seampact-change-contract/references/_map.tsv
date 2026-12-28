@@ -39,10 +39,10 @@ doc	skills/seampact-change-contract/references/routes.md	##	Unsupported schema f
 doc	skills/seampact-change-contract/references/routes.md	##	Split a contract into files		
 doc	skills/seampact-change-contract/references/routes.md	##	Next	2	
 file	skills/seampact-change-contract/references/versioning.md	Page: https://jubasse.github.io/seampact/contract/06-versioning/
-doc	skills/seampact-change-contract/references/versioning.md	#	Versioning and change		generate
+doc	skills/seampact-change-contract/references/versioning.md	#	Versioning and change		diff generate
 doc	skills/seampact-change-contract/references/versioning.md	##	The path version		
-doc	skills/seampact-change-contract/references/versioning.md	##	How stable is it		
-doc	skills/seampact-change-contract/references/versioning.md	##	Refuse breaking changes		
+doc	skills/seampact-change-contract/references/versioning.md	##	How stable is it		diff
+doc	skills/seampact-change-contract/references/versioning.md	##	Refuse breaking changes		diff
 doc	skills/seampact-change-contract/references/versioning.md	##	Retire a route		generate
 doc	skills/seampact-change-contract/references/versioning.md	##	Next		
 doc	skills/seampact-change-contract/references/versioning.md	#	Advanced		

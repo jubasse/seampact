@@ -77,7 +77,7 @@ The IR is change-controlled (ADR 0005, section "1. Two steps"; AGENTS.md says an
 2. Edit the IR JSON Schema under `packages/core/spec/schemas/ir/`. Classify the change as additive, tightening or breaking (ADR 0005, section "4. What is additive and what is breaking"). A new member that an older reader would silently ignore, and so generate a weaker check, is guarded by the exact `irRevision` match before 1.0, and by a feature or kind name from 1.0.
 3. Raise `IR_REVISION` by one in `packages/core/spec/src/ir/version.ts`.
 4. Regenerate the TypeScript types: `UPDATE_IR_TYPES=1 pnpm vitest run packages/core/spec/src/ir/types.test.ts`.
-5. Regenerate the Kotlin models: `node --import ./scripts/ir-models/register.ts scripts/ir-models/cli.ts --write`. CI regenerates the native models and fails on any difference (ADR 0005, section "5. Readers and the seam"). The PHP models are regenerated in the same PR (ADR 0005, section "1. Two steps"); the command is not written in the template, so it is not decided yet in these documents.
+5. Leave the Kotlin, PHP and Python models: their generator was removed, and they are frozen until the native generators that read them go.
 6. Regenerate the golden IR files. The golden IR of the reference contract changes in an IR change PR (ADR 0005, section "5. Readers and the seam"), or in a compiler change that writes other values in the same format; a format change still takes this path.
 7. Add the changeset: copy `packages/core/spec/schemas/ir/CHANGE-TEMPLATE.md` to `.changeset/<branch>.md` and fill the "IR change" section (irRevision old to new, classification, one row per field or kind, and what a target must do).
 8. Update the IR section under `docs/ir/` that describes the member.

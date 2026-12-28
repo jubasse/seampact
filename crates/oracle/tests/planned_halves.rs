@@ -200,7 +200,7 @@ fn the_halves_of_a_fixture_excluded_from_halves_fail() {
     let root = scratch_repository("planned-excluded", &[(SCHEMAS_DELTA, "{}\n")]);
 
     std::fs::write(
-        root.join("scripts/oracle/excluded.json"),
+        root.join("crates/oracle/excluded.json"),
         r#"{ "fixtures": {}, "halves": { "one": "no half runs" } }"#,
     )
     .unwrap();

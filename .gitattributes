@@ -6,11 +6,7 @@ packages/core/spec/src/authoring/grammar.snapshot.json linguist-generated
 fixtures/golden/** linguist-generated
 fixtures/expected/** linguist-generated
 
-# Written by scripts/ir-models and compared byte for byte by its --check; LF on every platform.
-jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/** text eol=lf
-scripts/ir-models/mapping.generated.json text eol=lf
-
-# Compared byte for byte by `node scripts/golden/cli.ts --check`; LF on every platform.
+# Frozen generated fixtures, kept as written; LF on every platform.
 fixtures/golden/** text eol=lf
 fixtures/scale/** text eol=lf
 
