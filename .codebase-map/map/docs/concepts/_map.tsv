@@ -2,12 +2,12 @@ dir	docs/concepts		What seampact is and the words these docs use.
 file	docs/concepts/README.md	What seampact is and the words these docs use.
 doc	docs/concepts/README.md	#	Concepts		
 file	docs/concepts/glossary.md	One meaning for each word.
-doc	docs/concepts/glossary.md	#	Glossary		codegen-nestjs generate
+doc	docs/concepts/glossary.md	#	Glossary		generate lint
 file	docs/concepts/packages.md	You install the core, then only the generators your project uses.
-doc	docs/concepts/packages.md	#	Package map		@seampact/cli @seampact/compiler @seampact/diff @seampact/lint @seampact/openapi bundle codegen-adonis codegen-angular codegen-axios codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-msw codegen-nestjs codegen-nextjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate hooks pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
-doc	docs/concepts/packages.md	##	Core (npm)		@seampact/cli @seampact/compiler @seampact/diff @seampact/lint @seampact/openapi bundle codegen-core generate spec
-doc	docs/concepts/packages.md	##	Code generators for TypeScript (npm)		codegen-adonis codegen-angular codegen-axios codegen-class-validator codegen-express codegen-fastify codegen-fetch codegen-hono codegen-msw codegen-nestjs codegen-nextjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod hooks server-runtime
-doc	docs/concepts/packages.md	##	Java and PHP		bundle generate
+doc	docs/concepts/packages.md	#	Package map		bundle diff generate hooks lint pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
+doc	docs/concepts/packages.md	##	Core (npm)		bundle diff generate lint spec
+doc	docs/concepts/packages.md	##	Code generators for TypeScript (npm)		hooks server-runtime
+doc	docs/concepts/packages.md	##	Java and PHP		bundle diff generate lint
 doc	docs/concepts/packages.md	##	Python		generate
 doc	docs/concepts/packages.md	##	Optional packages		pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring signed-webhooks
 file	docs/concepts/what-is-seampact.md	seampact turns one YAML contract into the server code, the typed clients and the OpenAPI document of your HTTP API.

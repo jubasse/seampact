@@ -11,7 +11,6 @@ export const PUBLISHED_PACKAGES: readonly string[] = [...PACKED_PACKAGES, ...PAC
 
 // The binary is a release asset (ADR 0009), and the docs site is deployed, not installed.
 export const UNPUBLISHED_PACKAGES: readonly string[] = [
-  "packages/tools/binary",
   "packages/tools/docs-site",
   "packages/tools/generated-runtimes",
 ];

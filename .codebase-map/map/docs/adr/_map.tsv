@@ -56,15 +56,15 @@ doc	docs/adr/0005-ir-evolution.md	###	5. Readers and the seam
 doc	docs/adr/0005-ir-evolution.md	##	Consequences		
 doc	docs/adr/0005-ir-evolution.md	##	Traceability		
 file	docs/adr/0006-compiler-pass-pipeline.md	Status: accepted.
-doc	docs/adr/0006-compiler-pass-pipeline.md	#	ADR 0006: Compiler pass pipeline and derivation table		@seampact/compiler binary format spec
+doc	docs/adr/0006-compiler-pass-pipeline.md	#	ADR 0006: Compiler pass pipeline and derivation table		format lint spec
 doc	docs/adr/0006-compiler-pass-pipeline.md	##	Context		
 doc	docs/adr/0006-compiler-pass-pipeline.md	##	Options		
-doc	docs/adr/0006-compiler-pass-pipeline.md	##	Decision		@seampact/compiler binary format spec
+doc	docs/adr/0006-compiler-pass-pipeline.md	##	Decision		format lint spec
 doc	docs/adr/0006-compiler-pass-pipeline.md	###	1. Stages and passes		
 doc	docs/adr/0006-compiler-pass-pipeline.md	###	2. The pass interface		spec
-doc	docs/adr/0006-compiler-pass-pipeline.md	###	3. Field ownership		format
+doc	docs/adr/0006-compiler-pass-pipeline.md	###	3. Field ownership		format lint
 doc	docs/adr/0006-compiler-pass-pipeline.md	###	4. Diagnostics		
-doc	docs/adr/0006-compiler-pass-pipeline.md	###	5. The derivation table		@seampact/compiler binary
+doc	docs/adr/0006-compiler-pass-pipeline.md	###	5. The derivation table		
 doc	docs/adr/0006-compiler-pass-pipeline.md	###	6. Roles and their default codes		
 doc	docs/adr/0006-compiler-pass-pipeline.md	###	7. The `bare` format		
 doc	docs/adr/0006-compiler-pass-pipeline.md	##	Consequences		
@@ -84,11 +84,11 @@ doc	docs/adr/0007-cross-language-naming.md	###	7. Generated modules
 doc	docs/adr/0007-cross-language-naming.md	##	Consequences		
 doc	docs/adr/0007-cross-language-naming.md	##	Traceability		
 file	docs/adr/0008-convention-packs-and-extensions.md	Status: accepted.
-doc	docs/adr/0008-convention-packs-and-extensions.md	#	ADR 0008: Convention packs and user extensions		generate hooks pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring spec
+doc	docs/adr/0008-convention-packs-and-extensions.md	#	ADR 0008: Convention packs and user extensions		generate hooks lint pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring spec
 doc	docs/adr/0008-convention-packs-and-extensions.md	##	Context		
-doc	docs/adr/0008-convention-packs-and-extensions.md	##	Decisions		generate hooks pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring spec
+doc	docs/adr/0008-convention-packs-and-extensions.md	##	Decisions		generate hooks lint pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring spec
 doc	docs/adr/0008-convention-packs-and-extensions.md	###	A pack is data only		hooks
-doc	docs/adr/0008-convention-packs-and-extensions.md	###	What a pack may set		spec
+doc	docs/adr/0008-convention-packs-and-extensions.md	###	What a pack may set		lint spec
 doc	docs/adr/0008-convention-packs-and-extensions.md	###	What stays core		
 doc	docs/adr/0008-convention-packs-and-extensions.md	###	The core default wire format		generate
 doc	docs/adr/0008-convention-packs-and-extensions.md	###	Applying packs: order and overrides		
@@ -97,35 +97,35 @@ doc	docs/adr/0008-convention-packs-and-extensions.md	###	First-party packs in 1.
 doc	docs/adr/0008-convention-packs-and-extensions.md	##	Consequences		
 doc	docs/adr/0008-convention-packs-and-extensions.md	##	Traceability		
 file	docs/adr/0009-modular-packaging-and-target-composition.md	Status: accepted.
-doc	docs/adr/0009-modular-packaging-and-target-composition.md	#	ADR 0009: Modular packaging and target composition		@seampact/cli bundle codegen-adonis codegen-angular codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-nestjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate hooks idempotency-memory nestjs-casl pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
-doc	docs/adr/0009-modular-packaging-and-target-composition.md	##	Context		codegen-nestjs
+doc	docs/adr/0009-modular-packaging-and-target-composition.md	#	ADR 0009: Modular packaging and target composition		bundle cli compiler diff generate hooks idempotency-memory lint nestjs-casl openapi pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
+doc	docs/adr/0009-modular-packaging-and-target-composition.md	##	Context		
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	##	Options		
-doc	docs/adr/0009-modular-packaging-and-target-composition.md	##	Decisions		@seampact/cli bundle codegen-adonis codegen-angular codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-nestjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate hooks idempotency-memory nestjs-casl pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
+doc	docs/adr/0009-modular-packaging-and-target-composition.md	##	Decisions		bundle cli compiler diff generate hooks idempotency-memory lint nestjs-casl openapi pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Package roles		
-doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Package list for 1.0		bundle codegen-adonis codegen-angular codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-nestjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate hooks idempotency-memory nestjs-casl pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
-doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Dependency rules		@seampact/cli codegen-core codegen-nestjs hooks spec
+doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Package list for 1.0		bundle cli compiler diff generate hooks idempotency-memory lint nestjs-casl openapi pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
+doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Dependency rules		hooks spec
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Target resolution from the app config		generate hooks server-runtime
-doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	The provider seam		codegen-adonis codegen-angular codegen-class-validator codegen-core codegen-express codegen-fastify codegen-fetch codegen-hono codegen-nestjs codegen-react codegen-ts codegen-vue codegen-yup codegen-zod generate
-doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Artefacts and the compatibility matrix		codegen-class-validator codegen-fastify codegen-yup codegen-zod generate spec
+doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	The provider seam		generate
+doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Artefacts and the compatibility matrix		generate openapi spec
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	What generated code depends on at run time		generate hooks
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	###	Repository layout		
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	##	Consequences		hooks
 doc	docs/adr/0009-modular-packaging-and-target-composition.md	##	Traceability		
 file	docs/adr/0010-native-generators.md	Status: accepted.
-doc	docs/adr/0010-native-generators.md	#	ADR 0010: Native generators and the standalone compiler		
+doc	docs/adr/0010-native-generators.md	#	ADR 0010: Native generators and the standalone compiler		diff
 doc	docs/adr/0010-native-generators.md	##	Context		
 doc	docs/adr/0010-native-generators.md	##	Decisions		
 doc	docs/adr/0010-native-generators.md	##	Consequences		
-doc	docs/adr/0010-native-generators.md	##	Traceability		
+doc	docs/adr/0010-native-generators.md	##	Traceability		diff
 file	docs/adr/0011-distribution.md	Status: accepted.
-doc	docs/adr/0011-distribution.md	#	ADR 0011: Distribution, app config and unpublished installs		codegen-fetch codegen-nestjs codegen-react codegen-zod generate hooks spec
+doc	docs/adr/0011-distribution.md	#	ADR 0011: Distribution, app config and unpublished installs		generate hooks openapi spec
 doc	docs/adr/0011-distribution.md	##	Context		
 doc	docs/adr/0011-distribution.md	##	Options		
-doc	docs/adr/0011-distribution.md	##	Decisions		codegen-fetch codegen-nestjs codegen-react codegen-zod generate hooks spec
+doc	docs/adr/0011-distribution.md	##	Decisions		generate hooks openapi spec
 doc	docs/adr/0011-distribution.md	###	The bundle		spec
 doc	docs/adr/0011-distribution.md	###	Channels		
-doc	docs/adr/0011-distribution.md	###	The app config		codegen-fetch codegen-nestjs codegen-react codegen-zod hooks spec
-doc	docs/adr/0011-distribution.md	###	Which OpenAPI documents exist		generate
+doc	docs/adr/0011-distribution.md	###	The app config		hooks openapi spec
+doc	docs/adr/0011-distribution.md	###	Which OpenAPI documents exist		generate openapi
 doc	docs/adr/0011-distribution.md	###	The pinned-bundle check		
 doc	docs/adr/0011-distribution.md	###	Refusing local sources on shared branches		generate
 doc	docs/adr/0011-distribution.md	###	Unpublished installs for test consumers		
@@ -162,13 +162,13 @@ doc	docs/adr/0014-room-for-real-time-and-rpc.md	###	What is not reserved
 doc	docs/adr/0014-room-for-real-time-and-rpc.md	##	Consequences		
 doc	docs/adr/0014-room-for-real-time-and-rpc.md	##	Traceability		
 file	docs/adr/0015-codegen-determinism-and-conformance.md	Status: accepted.
-doc	docs/adr/0015-codegen-determinism-and-conformance.md	#	ADR 0015: Codegen determinism and the conformance suite		codegen-core codegen-nestjs generate nestjs-casl spec
+doc	docs/adr/0015-codegen-determinism-and-conformance.md	#	ADR 0015: Codegen determinism and the conformance suite		generate nestjs-casl spec
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	##	Context		
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	##	Options		
-doc	docs/adr/0015-codegen-determinism-and-conformance.md	##	Decisions		codegen-core codegen-nestjs nestjs-casl spec
+doc	docs/adr/0015-codegen-determinism-and-conformance.md	##	Decisions		nestjs-casl spec
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	Generate is pure		
-doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	Writing files		codegen-core spec
-doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	The generated header		codegen-nestjs
+doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	Writing files		spec
+doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	The generated header		
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	Formatter pinning		
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	Golden tests		
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	The determinism matrix		
@@ -179,15 +179,15 @@ doc	docs/adr/0015-codegen-determinism-and-conformance.md	###	The validator agree
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	##	Consequences		generate
 doc	docs/adr/0015-codegen-determinism-and-conformance.md	##	Traceability		
 file	docs/adr/0016-nestjs-target.md	Status: accepted
-doc	docs/adr/0016-nestjs-target.md	#	ADR 0016: The NestJS server target		codegen-class-validator codegen-nestjs codegen-yup codegen-zod server-runtime
-doc	docs/adr/0016-nestjs-target.md	##	Context		codegen-class-validator codegen-nestjs codegen-yup codegen-zod server-runtime
+doc	docs/adr/0016-nestjs-target.md	#	ADR 0016: The NestJS server target		server-runtime
+doc	docs/adr/0016-nestjs-target.md	##	Context		server-runtime
 doc	docs/adr/0016-nestjs-target.md	##	Options		
 doc	docs/adr/0016-nestjs-target.md	##	Decisions		
 doc	docs/adr/0016-nestjs-target.md	##	Consequences		
 doc	docs/adr/0016-nestjs-target.md	##	Traceability		
 file	docs/adr/0017-fastify-target.md	Status: accepted
-doc	docs/adr/0017-fastify-target.md	#	ADR 0017: The Fastify server target		codegen-fastify generate hooks server-runtime
-doc	docs/adr/0017-fastify-target.md	##	Context		codegen-fastify server-runtime
+doc	docs/adr/0017-fastify-target.md	#	ADR 0017: The Fastify server target		generate hooks server-runtime
+doc	docs/adr/0017-fastify-target.md	##	Context		server-runtime
 doc	docs/adr/0017-fastify-target.md	##	Options		
 doc	docs/adr/0017-fastify-target.md	##	Decisions		generate hooks server-runtime
 doc	docs/adr/0017-fastify-target.md	###	Placement		generate server-runtime
@@ -205,8 +205,8 @@ doc	docs/adr/0017-fastify-target.md	##	Spike
 doc	docs/adr/0017-fastify-target.md	##	Consequences		
 doc	docs/adr/0017-fastify-target.md	##	Traceability		
 file	docs/adr/0018-express-target.md	Status: accepted
-doc	docs/adr/0018-express-target.md	#	ADR 0018: The Express server target		codegen-express generate hooks server-runtime
-doc	docs/adr/0018-express-target.md	##	Context		codegen-express server-runtime
+doc	docs/adr/0018-express-target.md	#	ADR 0018: The Express server target		generate hooks server-runtime
+doc	docs/adr/0018-express-target.md	##	Context		server-runtime
 doc	docs/adr/0018-express-target.md	##	Options		
 doc	docs/adr/0018-express-target.md	##	Decisions		generate hooks server-runtime
 doc	docs/adr/0018-express-target.md	###	Placement		server-runtime
@@ -224,8 +224,8 @@ doc	docs/adr/0018-express-target.md	##	Spike
 doc	docs/adr/0018-express-target.md	##	Consequences		
 doc	docs/adr/0018-express-target.md	##	Traceability		
 file	docs/adr/0019-adonis-target.md	Status: accepted
-doc	docs/adr/0019-adonis-target.md	#	ADR 0019: The AdonisJS server target		codegen-adonis generate hooks server-runtime signed-webhooks
-doc	docs/adr/0019-adonis-target.md	##	Context		codegen-adonis server-runtime
+doc	docs/adr/0019-adonis-target.md	#	ADR 0019: The AdonisJS server target		generate hooks server-runtime signed-webhooks
+doc	docs/adr/0019-adonis-target.md	##	Context		server-runtime
 doc	docs/adr/0019-adonis-target.md	##	Options		
 doc	docs/adr/0019-adonis-target.md	##	Decisions		generate hooks server-runtime signed-webhooks
 doc	docs/adr/0019-adonis-target.md	###	Placement		server-runtime
@@ -246,10 +246,10 @@ doc	docs/adr/0019-adonis-target.md	###	The spike
 doc	docs/adr/0019-adonis-target.md	##	Consequences		
 doc	docs/adr/0019-adonis-target.md	##	Traceability		
 file	docs/adr/0020-hono-target.md	Status: accepted
-doc	docs/adr/0020-hono-target.md	#	ADR 0020: The Hono server target and the Web-standard adapter		codegen-fetch codegen-hono codegen-zod generate hooks json server-runtime
-doc	docs/adr/0020-hono-target.md	##	Context		codegen-hono server-runtime
-doc	docs/adr/0020-hono-target.md	##	Options		codegen-fetch json
-doc	docs/adr/0020-hono-target.md	##	Decisions		codegen-fetch codegen-zod generate hooks server-runtime
+doc	docs/adr/0020-hono-target.md	#	ADR 0020: The Hono server target and the Web-standard adapter		generate hooks json server-runtime
+doc	docs/adr/0020-hono-target.md	##	Context		server-runtime
+doc	docs/adr/0020-hono-target.md	##	Options		json
+doc	docs/adr/0020-hono-target.md	##	Decisions		generate hooks server-runtime
 doc	docs/adr/0020-hono-target.md	###	The Web-standard adapter		server-runtime
 doc	docs/adr/0020-hono-target.md	###	Placement		
 doc	docs/adr/0020-hono-target.md	###	Routes		generate
@@ -260,7 +260,7 @@ doc	docs/adr/0020-hono-target.md	###	Errors raised before the boundary
 doc	docs/adr/0020-hono-target.md	###	Query and bounded values		
 doc	docs/adr/0020-hono-target.md	###	Options and registration		hooks
 doc	docs/adr/0020-hono-target.md	###	The boot check		generate
-doc	docs/adr/0020-hono-target.md	###	Links and the client		codegen-fetch codegen-zod
+doc	docs/adr/0020-hono-target.md	###	Links and the client		
 doc	docs/adr/0020-hono-target.md	###	What the generated code depends on		hooks server-runtime
 doc	docs/adr/0020-hono-target.md	###	The consumer		
 doc	docs/adr/0020-hono-target.md	###	Refused by name or waiting		generate
@@ -268,9 +268,9 @@ doc	docs/adr/0020-hono-target.md	##	Spike
 doc	docs/adr/0020-hono-target.md	##	Consequences		
 doc	docs/adr/0020-hono-target.md	##	Traceability		
 file	docs/adr/0021-front-query-targets.md	Status: accepted
-doc	docs/adr/0021-front-query-targets.md	#	ADR 0021: Front query targets and the React target		codegen-angular codegen-fetch codegen-react codegen-ts codegen-vue
-doc	docs/adr/0021-front-query-targets.md	##	Context		codegen-angular codegen-fetch codegen-react codegen-vue
-doc	docs/adr/0021-front-query-targets.md	##	Options		codegen-ts
+doc	docs/adr/0021-front-query-targets.md	#	ADR 0021: Front query targets and the React target		
+doc	docs/adr/0021-front-query-targets.md	##	Context		
+doc	docs/adr/0021-front-query-targets.md	##	Options		
 doc	docs/adr/0021-front-query-targets.md	##	Decisions		
 doc	docs/adr/0021-front-query-targets.md	##	Spike		
 doc	docs/adr/0021-front-query-targets.md	##	Consequences		
@@ -300,8 +300,8 @@ doc	docs/adr/0024-symfony-target.md	##	Spike
 doc	docs/adr/0024-symfony-target.md	##	Consequences		
 doc	docs/adr/0024-symfony-target.md	##	Traceability		
 file	docs/adr/0025-runtime-packaging.md	Status: accepted.
-doc	docs/adr/0025-runtime-packaging.md	#	ADR 0025: Runtime packaging		codegen-core gen-adonis generate hooks server-runtime
-doc	docs/adr/0025-runtime-packaging.md	##	Context		codegen-core gen-adonis
+doc	docs/adr/0025-runtime-packaging.md	#	ADR 0025: Runtime packaging		gen-adonis generate hooks server-runtime
+doc	docs/adr/0025-runtime-packaging.md	##	Context		gen-adonis
 doc	docs/adr/0025-runtime-packaging.md	##	Options		server-runtime
 doc	docs/adr/0025-runtime-packaging.md	##	Decisions		generate hooks server-runtime
 doc	docs/adr/0025-runtime-packaging.md	###	The runtime packages		server-runtime
@@ -310,8 +310,8 @@ doc	docs/adr/0025-runtime-packaging.md	###	No copy mode at 1.0
 doc	docs/adr/0025-runtime-packaging.md	###	Laravel namespaces (N1)		
 doc	docs/adr/0025-runtime-packaging.md	##	Consequences		hooks server-runtime
 doc	docs/adr/0025-runtime-packaging.md	##	Options rejected		
-doc	docs/adr/0025-runtime-packaging.md	##	Delivery		codegen-core hooks server-runtime
-doc	docs/adr/0025-runtime-packaging.md	###	What each ADR states when its PR lands		codegen-core hooks server-runtime
+doc	docs/adr/0025-runtime-packaging.md	##	Delivery		hooks server-runtime
+doc	docs/adr/0025-runtime-packaging.md	###	What each ADR states when its PR lands		hooks server-runtime
 doc	docs/adr/0025-runtime-packaging.md	##	Later		
 doc	docs/adr/0025-runtime-packaging.md	##	Traceability		
 file	docs/adr/0026-python-fastapi-target.md	Status: accepted
@@ -331,16 +331,16 @@ doc	docs/adr/0027-django-targets.md	##	Spike
 doc	docs/adr/0027-django-targets.md	##	Consequences		
 doc	docs/adr/0027-django-targets.md	##	Traceability		
 file	docs/adr/0028-app-input-rules.md	Status: accepted, delivered on the Node and PHP servers by #425, #428, #433, #435; Spring Boot, FastAPI and Ninja in 2.0.0 (transitional ...
-doc	docs/adr/0028-app-input-rules.md	#	ADR 0028: App input rules		codegen-core generate hooks
-doc	docs/adr/0028-app-input-rules.md	##	Context		codegen-core
-doc	docs/adr/0028-app-input-rules.md	##	Decision		hooks
+doc	docs/adr/0028-app-input-rules.md	#	ADR 0028: App input rules		diff generate hooks
+doc	docs/adr/0028-app-input-rules.md	##	Context		
+doc	docs/adr/0028-app-input-rules.md	##	Decision		diff hooks
 doc	docs/adr/0028-app-input-rules.md	###	1. Placement: step 8b		
 doc	docs/adr/0028-app-input-rules.md	###	2. Written in the configured library only		
 doc	docs/adr/0028-app-input-rules.md	###	3. The answer		
 doc	docs/adr/0028-app-input-rules.md	###	4. Per family		hooks
 doc	docs/adr/0028-app-input-rules.md	###	5. Easy to extend		
 doc	docs/adr/0028-app-input-rules.md	###	6. The boot check		
-doc	docs/adr/0028-app-input-rules.md	###	7. What others see		
+doc	docs/adr/0028-app-input-rules.md	###	7. What others see		diff
 doc	docs/adr/0028-app-input-rules.md	###	8. Tests		
 doc	docs/adr/0028-app-input-rules.md	###	9. Delivery		
 doc	docs/adr/0028-app-input-rules.md	##	Consequences		
@@ -373,10 +373,10 @@ doc	docs/adr/0029-api-platform-target.md	##	Spike
 doc	docs/adr/0029-api-platform-target.md	##	Consequences		
 doc	docs/adr/0029-api-platform-target.md	##	Traceability		
 file	docs/adr/0030-nextjs-target.md	Status: accepted, delivered by #438, #444, #447, #452
-doc	docs/adr/0030-nextjs-target.md	#	ADR 0030: The Next.js server target		codegen-nextjs generate hooks server-runtime
+doc	docs/adr/0030-nextjs-target.md	#	ADR 0030: The Next.js server target		generate hooks server-runtime
 doc	docs/adr/0030-nextjs-target.md	##	Context		
 doc	docs/adr/0030-nextjs-target.md	##	Options		
-doc	docs/adr/0030-nextjs-target.md	##	Decisions		codegen-nextjs generate hooks server-runtime
+doc	docs/adr/0030-nextjs-target.md	##	Decisions		generate hooks server-runtime
 doc	docs/adr/0030-nextjs-target.md	###	Placement		server-runtime
 doc	docs/adr/0030-nextjs-target.md	###	Routes		
 doc	docs/adr/0030-nextjs-target.md	###	The Node runtime		
@@ -386,26 +386,26 @@ doc	docs/adr/0030-nextjs-target.md	###	Generated imports
 doc	docs/adr/0030-nextjs-target.md	###	The boot check		generate
 doc	docs/adr/0030-nextjs-target.md	###	What the generated code depends on		generate hooks server-runtime
 doc	docs/adr/0030-nextjs-target.md	###	Refused by name or waiting		generate
-doc	docs/adr/0030-nextjs-target.md	###	Delivery		codegen-nextjs
+doc	docs/adr/0030-nextjs-target.md	###	Delivery		
 doc	docs/adr/0030-nextjs-target.md	##	Spike		server-runtime
 doc	docs/adr/0030-nextjs-target.md	##	Consequences		
 doc	docs/adr/0030-nextjs-target.md	##	Traceability		
 file	docs/adr/0031-rust-core.md	Status: accepted, delivered by the 2.0.0 port
-doc	docs/adr/0031-rust-core.md	#	ADR 0031: The 2.0.0 Rust core		@seampact/cli codegen-core codegen-zod format generate hooks ir seampact-compiler server-runtime spec
+doc	docs/adr/0031-rust-core.md	#	ADR 0031: The 2.0.0 Rust core		cli compiler diff format generate hooks ir lint openapi server-runtime spec
 doc	docs/adr/0031-rust-core.md	##	Context		
-doc	docs/adr/0031-rust-core.md	##	Decision		@seampact/cli codegen-core codegen-zod format generate hooks ir seampact-compiler server-runtime spec
+doc	docs/adr/0031-rust-core.md	##	Decision		cli compiler diff format generate hooks ir lint openapi server-runtime spec
 doc	docs/adr/0031-rust-core.md	###	What stays		hooks server-runtime
 doc	docs/adr/0031-rust-core.md	###	One binary, first-party generators inside		
-doc	docs/adr/0031-rust-core.md	###	Target ids		codegen-zod
+doc	docs/adr/0031-rust-core.md	###	Target ids		
 doc	docs/adr/0031-rust-core.md	###	External generators		
 doc	docs/adr/0031-rust-core.md	###	`seampact test`		
-doc	docs/adr/0031-rust-core.md	###	Packages per registry		@seampact/cli codegen-core ir seampact-compiler spec
+doc	docs/adr/0031-rust-core.md	###	Packages per registry		cli compiler diff ir lint openapi spec
 doc	docs/adr/0031-rust-core.md	###	Launchers		
 doc	docs/adr/0031-rust-core.md	###	Platforms		
-doc	docs/adr/0031-rust-core.md	###	Bytes that change once		
+doc	docs/adr/0031-rust-core.md	###	Bytes that change once		compiler
 doc	docs/adr/0031-rust-core.md	###	Formatting		format generate
 doc	docs/adr/0031-rust-core.md	###	Building the port		
-doc	docs/adr/0031-rust-core.md	##	Earlier decisions amended		seampact-compiler
+doc	docs/adr/0031-rust-core.md	##	Earlier decisions amended		compiler
 doc	docs/adr/0031-rust-core.md	##	Consequences		
 file	docs/adr/0032-go-targets.md	Status: accepted
 doc	docs/adr/0032-go-targets.md	#	ADR 0032: The Go server targets, echo and gin		generate json validate

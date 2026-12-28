@@ -40,10 +40,10 @@ doc	docs/contract/05-lists.md	##	Read the page in a handler
 doc	docs/contract/05-lists.md	##	Ready-made styles		
 doc	docs/contract/05-lists.md	##	Next		
 file	docs/contract/06-versioning.md	Use this page to version an api, say how stable a route is, and retire a route.
-doc	docs/contract/06-versioning.md	#	Versioning and change		generate
+doc	docs/contract/06-versioning.md	#	Versioning and change		diff generate
 doc	docs/contract/06-versioning.md	##	The path version		
-doc	docs/contract/06-versioning.md	##	How stable is it		
-doc	docs/contract/06-versioning.md	##	Refuse breaking changes		
+doc	docs/contract/06-versioning.md	##	How stable is it		diff
+doc	docs/contract/06-versioning.md	##	Refuse breaking changes		diff
 doc	docs/contract/06-versioning.md	##	Retire a route		generate
 doc	docs/contract/06-versioning.md	##	Next		
 file	docs/contract/07-advanced.md	Use this page for uploads, downloads, lost updates, cache and shared bases.

@@ -2,7 +2,7 @@ dir	docs/adr/0003-schema-language
 file	docs/adr/0003-schema-language/01-keywords-of-json-schema-2020.md	Every keyword of the 2020-12 vocabularies, kept or refused.
 doc	docs/adr/0003-schema-language/01-keywords-of-json-schema-2020.md	###	1. Keywords of JSON Schema 2020-12		format
 file	docs/adr/0003-schema-language/02-shapes.md	A schema is one of:
-doc	docs/adr/0003-schema-language/02-shapes.md	###	2. Shapes		format
+doc	docs/adr/0003-schema-language/02-shapes.md	###	2. Shapes		format lint
 file	docs/adr/0003-schema-language/03-tagged-unions.md	oneOf is a mapping from tag value to variant, and discriminator names the tag property.
 doc	docs/adr/0003-schema-language/03-tagged-unions.md	###	3. Tagged unions		
 file	docs/adr/0003-schema-language/04-direction.md	Every use of a schema is input or output, known from where it appears: input (JSON, form or multipart), query, pathParams, request header...

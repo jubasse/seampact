@@ -1,6 +1,6 @@
 dir	docs/grammar		
 file	docs/grammar/01-files-and-the-workspace.md	A contract workspace is a directory of YAML files with one entry file, workspace.yaml; the workspace root is that file's directory.
-doc	docs/grammar/01-files-and-the-workspace.md	###	1. Files and the workspace		
+doc	docs/grammar/01-files-and-the-workspace.md	###	1. Files and the workspace		lint
 file	docs/grammar/02-composition-extends-packs-include.md	- extends: ./base.yaml.
 doc	docs/grammar/02-composition-extends-packs-include.md	###	2. Composition: `extends`, `packs`, `$include`, `$ref`, `$file`		pack-crud-rights
 file	docs/grammar/03-yaml-subset-and-refused.md	Files are parsed as YAML 1.2 with the core schema, then checked against the authoring JSON Schema (FR-9).

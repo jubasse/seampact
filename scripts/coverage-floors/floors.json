@@ -20,30 +20,6 @@
       "lines": 73,
       "branches": 63
     },
-    "packages/core/cli": {
-      "lines": 91,
-      "branches": 78
-    },
-    "packages/core/codegen-core": {
-      "lines": 88,
-      "branches": 77
-    },
-    "packages/core/compiler": {
-      "lines": 93,
-      "branches": 85
-    },
-    "packages/core/diff": {
-      "lines": 90,
-      "branches": 79
-    },
-    "packages/core/lint": {
-      "lines": 95,
-      "branches": 88
-    },
-    "packages/core/openapi": {
-      "lines": 89,
-      "branches": 78
-    },
     "packages/core/spec": {
       "lines": 97,
       "branches": 91
@@ -59,74 +35,6 @@
     "packages/runtime/signed-webhooks": {
       "lines": 99,
       "branches": 85
-    },
-    "packages/targets/codegen-adonis": {
-      "lines": 92,
-      "branches": 82
-    },
-    "packages/targets/codegen-angular": {
-      "lines": 97,
-      "branches": 67
-    },
-    "packages/targets/codegen-axios": {
-      "lines": 95,
-      "branches": 70
-    },
-    "packages/targets/codegen-class-validator": {
-      "lines": 89,
-      "branches": 78
-    },
-    "packages/targets/codegen-express": {
-      "lines": 99,
-      "branches": 99
-    },
-    "packages/targets/codegen-fastify": {
-      "lines": 93,
-      "branches": 88
-    },
-    "packages/targets/codegen-fetch": {
-      "lines": 90,
-      "branches": 78
-    },
-    "packages/targets/codegen-hono": {
-      "lines": 99,
-      "branches": 99
-    },
-    "packages/targets/codegen-msw": {
-      "lines": 94,
-      "branches": 85
-    },
-    "packages/targets/codegen-nestjs": {
-      "lines": 93,
-      "branches": 79
-    },
-    "packages/targets/codegen-nextjs": {
-      "lines": 99,
-      "branches": 99
-    },
-    "packages/targets/codegen-react": {
-      "lines": 98,
-      "branches": 64
-    },
-    "packages/targets/codegen-ts": {
-      "lines": 88,
-      "branches": 73
-    },
-    "packages/targets/codegen-vue": {
-      "lines": 98,
-      "branches": 61
-    },
-    "packages/targets/codegen-yup": {
-      "lines": 95,
-      "branches": 87
-    },
-    "packages/targets/codegen-zod": {
-      "lines": 96,
-      "branches": 88
-    },
-    "packages/tools/binary": {
-      "lines": 84,
-      "branches": 84
     },
     "php/api-platform": {
       "lines": 70

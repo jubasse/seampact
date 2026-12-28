@@ -3,9 +3,9 @@ sub	crates/oracle/src	The oracle harness of the Rust port: the acceptance test .
 file	crates/oracle/README.md	The oracle harness of the Rust port: reads fixtures/expected/, compares a compiler subject's outputs with it exactly, and gives the verdi...
 doc	crates/oracle/README.md	##	Writing the expected files		oracle xtask
 doc	crates/oracle/README.md	##	Reading a run		xtask
-doc	crates/oracle/README.md	##	Case formats		bundle bundle-fetch cli-config diff-table editor-schemas gen-probe generate oracle
+doc	crates/oracle/README.md	##	Case formats		bundle bundle-fetch cli cli-config diff diff-table editor-schemas gen-probe generate lint openapi oracle
 doc	crates/oracle/README.md	###	Fixtures and expected files		oracle
-doc	crates/oracle/README.md	###	Tool outputs		bundle bundle-fetch cli-config diff-table editor-schemas generate
+doc	crates/oracle/README.md	###	Tool outputs		bundle bundle-fetch cli cli-config diff diff-table editor-schemas generate lint openapi
 doc	crates/oracle/README.md	###	Generate and check cases		gen-probe generate
 doc	crates/oracle/README.md	###	Family cases		generate
 doc	crates/oracle/README.md	###	Native cases		generate

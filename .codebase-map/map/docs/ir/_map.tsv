@@ -22,6 +22,6 @@ doc	docs/ir/10-byte-stable-serialisation.md	###	10. Byte-stable serialisation
 file	docs/ir/11-source-location-side-table.md	Source locations live in a separate document, written next to the IR when asked (compile --source-map) and never inside it:
 doc	docs/ir/11-source-location-side-table.md	###	11. The source-location side table		
 file	docs/ir/12-the-openapi-mapping.md	The OpenAPI 3.1 document is emitted from the IR only (FR-11), and it is the interop surface every other tool reads, so what each IR membe...
-doc	docs/ir/12-the-openapi-mapping.md	###	12. The OpenAPI mapping		@seampact/openapi format generate
+doc	docs/ir/12-the-openapi-mapping.md	###	12. The OpenAPI mapping		format generate openapi
 file	docs/ir/13-schema-forms.md	From M1, the merge of the IR JSON Schema (p1-ir-schema), the schema files in packages/core/spec/schemas/ir are normative for member shape...
-doc	docs/ir/13-schema-forms.md	###	13. Schema forms (from M1)		@seampact/compiler format json spec
+doc	docs/ir/13-schema-forms.md	###	13. Schema forms (from M1)		format json spec

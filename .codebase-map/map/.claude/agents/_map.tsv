@@ -1,6 +1,6 @@
 dir	.claude/agents		
 file	.claude/agents/seampact-implementer.md	Implements one seampact lane PR, one review's fixes, or committed docs, on its own branch and worktree, from the lead's task prompt.
-doc	.claude/agents/seampact-implementer.md	##	Work		@seampact/compiler
+doc	.claude/agents/seampact-implementer.md	##	Work		
 doc	.claude/agents/seampact-implementer.md	##	Limits		
 doc	.claude/agents/seampact-implementer.md	##	Report		
 doc	.claude/agents/seampact-implementer.md	##	Before hand-back		
