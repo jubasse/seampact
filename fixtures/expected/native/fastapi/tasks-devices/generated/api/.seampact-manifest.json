@@ -14,8 +14,8 @@
     },
     {
       "path": "fastapi.py",
-      "source": "64d52cc1d22fcf8ba20e5093d5823ed3a8e9d4a9a73021f779781da27d147f4c",
-      "sha256": "64d52cc1d22fcf8ba20e5093d5823ed3a8e9d4a9a73021f779781da27d147f4c"
+      "source": "1290ff830a4a0c3c265083ae5892ae5d100ef551d7b234e8f8b0160cd3d22afc",
+      "sha256": "1290ff830a4a0c3c265083ae5892ae5d100ef551d7b234e8f8b0160cd3d22afc"
     },
     {
       "path": "operations.py",
