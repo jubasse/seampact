@@ -404,6 +404,8 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | the generated route, on the request | a nest or a scope around the contract routes | set the entry's `mount` |
 | waits for an app that needs it | form, multipart, download and redirect bodies; native access (`artefacts.accessHooks: false`); native OpenAPI annotations; `time` and `chrono` types; every IR form absent from the reference contract | |
 
+A principal is held to the formats a request is: a format no reader checks in a request (`email`, `uri`, `date`) is refused in a principal too, by the same code (`scalar.format.unsupported`).
+
 ### The consumer and the proof
 
 One sample app per framework, `scripts/consumers/targets/axum/` and `scripts/consumers/targets/actix-web/`. Each implements the traits of the tasks and tasksService apis, reads `PORT`, serves the suite's control routes and stops on SIGTERM. The proof is `seampact test server` green on each, on the floor Rust and on the latest stable, with:
