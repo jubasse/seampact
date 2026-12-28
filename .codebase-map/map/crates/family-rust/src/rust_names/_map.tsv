@@ -12,7 +12,7 @@ sym	crates/family-rust/src/rust_names/hook_names.rs	SCOPE_WORDS	constant	private
 sym	crates/family-rust/src/rust_names/hook_names.rs	ScopeValueNames	struct	pub	2	The names of the app's value of a scope.
 sym	crates/family-rust/src/rust_names/hook_names.rs	borrowed	function	private	3	
 sym	crates/family-rust/src/rust_names/hook_names.rs	hook_names	function	pub(super)		
-sym	crates/family-rust/src/rust_names/hook_names.rs	identity_codes	function	private	2	The codes an authenticate hook denies with: those of the identity, or else its operations' own.
+sym	crates/family-rust/src/rust_names/hook_names.rs	identity_codes	function	private	2	The codes an authenticate hook denies with: those of the identity, or else the api's own, asked by an operation of the identity or not, s...
 sym	crates/family-rust/src/rust_names/hook_names.rs	owned	function	private	3	
 sym	crates/family-rust/src/rust_names/hook_names.rs	texts	function	private	4	
 file	crates/family-rust/src/rust_names/outcome_names.rs	The Rust names of what the handler of an operation receives and answers: its context, successes and errors.

@@ -208,6 +208,8 @@ On actix-web the traits drop `Send`, `Sync` and `+ Send`, while the boxed errors
 
 `TasksHooks` has one method per identity, right (`decide_right_<name>`), rule (`decide_rule_<name>`) and scope the api uses, so a right and a rule of one name do not clash. The three hook results (authenticate, decide, resolve scope) also have an `Internal` variant for an unexpected failure, never read as allow. `on_unexpected_error` is its only method with a default body. It logs through `tracing`, by way of the runtime, and so do the boundary's own messages.
 
+An identity without `errors` always has the api's error of the role `unauthenticated` in its denial enum, asked by an operation or not, so an operation added later renames nothing; on a route with `onRefused: anonymous` the router reads any `Denied` as a guest.
+
 Each hook takes one request struct, generated beside the trait (`AuthenticateUser`). The framework's view of the request in it is the `HookRequest` type of the adapter's crate, whose path the generator receives.
 
 The idempotency store is an argument of `router(..)` and `TasksRoutes::new(..)`, an `Arc<S>` the app builds once in `main`, never a member of the hooks. The argument exists only when an operation needs it.

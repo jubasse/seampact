@@ -34,8 +34,9 @@ pub use api_declarations::{
 pub use api_interface::api_interface_declaration;
 pub use api_layout::{ApiLayout, IdentityClasses, OperationNames};
 pub use asked_requirements::{
-    AskedRequirement, RequirementMember, RequirementName, RequirementParams, asked_requirements,
-    requirement_declarations, requirement_names, unauthenticated_codes,
+    AskedRequirement, RequirementMember, RequirementName, RequirementParams,
+    api_unauthenticated_codes, asked_requirements, requirement_declarations, requirement_names,
+    unauthenticated_codes,
 };
 pub use class_file::{PhpClassFile, short_name_of};
 pub use contract_class::{BoundaryNames, ContractClassInput, contract_class_declaration};

@@ -1630,7 +1630,7 @@ fn a_right_and_a_rule_of_one_name_have_two_hooks() -> TestResult {
     assert_eq!(hooks.rules["roles"].method, "decide_rule_roles");
     assert_eq!(hooks.rules["roles"].denial, "RuleRolesDenial");
     assert_eq!(hooks.identities["user"].request, "AuthenticateUser");
-    // The identity names no code: its operations' own denies.
+    // The identity names no code: the api's own denies.
     assert_eq!(
         hooks.identities["user"].denial_variants["api.unauthenticated"],
         "ApiUnauthenticated"
@@ -1700,6 +1700,81 @@ fn a_right_s_hook_takes_the_words_of_its_code_name() -> TestResult {
     );
     assert_eq!(names_of("tasks.change").0, "decide_right_tasks_change");
     assert_eq!(names_of("tasks_change").0, "decide_right_change_any_task");
+
+    Ok(())
+}
+
+/// Removes the unauthenticated error of every operation, as when each takes a guest.
+fn drop_unauthenticated_errors(document: &mut Value) -> TestResult {
+    let operations = json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or("no operations")?;
+
+    for operation in operations {
+        operation["errors"]
+            .as_array_mut()
+            .ok_or("no errors")?
+            .retain(|error| error["code"] != "api.unauthenticated");
+    }
+
+    Ok(())
+}
+
+#[test]
+fn an_identity_without_errors_denies_with_the_api_s_unauthenticated_error() -> TestResult {
+    let by_default = reference_ir_with("tasks", drop_unauthenticated_errors)?;
+    // The api answers another code: an operation of another identity is the only one that says which.
+    let bound_by_the_api = reference_ir_with("tasks", |document| {
+        drop_unauthenticated_errors(document)?;
+        push(
+            operation_mut(document, "payments")?,
+            "/errors",
+            json!({
+                "code": "state.conflict",
+                "origin": { "layer": "api", "pointer": "/errors" },
+                "roles": [{ "role": "unauthenticated" }],
+            }),
+        )
+    })?;
+
+    for (ir, code, variant) in [
+        (by_default, "api.unauthenticated", "ApiUnauthenticated"),
+        (bound_by_the_api, "state.conflict", "StateConflict"),
+    ] {
+        let mut refusals = Refusals::new(TargetId::new("axum"));
+        let hooks = rust_names(&ir, &mut refusals)?.hooks;
+        let (module, module_refusals) = printed_hooks(&ir)?;
+        let variants: Vec<(&str, &str)> = hooks.identities["user"]
+            .denial_variants
+            .iter()
+            .map(|(code, variant)| (code.as_str(), variant.as_str()))
+            .collect();
+
+        assert_eq!(refusals.into_refusals(), [], "{code}");
+        assert_eq!(module_refusals, [], "{code}");
+        assert_eq!(variants, [(code, variant)]);
+        assert!(module.contains(&format!("    {variant},\n")), "{module}");
+    }
+
+    let undeclared = refused_hooks(|document| {
+        drop_unauthenticated_errors(document)?;
+        json_at_mut(document, "/errors")?
+            .as_object_mut()
+            .ok_or("no errors")?
+            .remove("api.unauthenticated");
+
+        Ok(())
+    })?;
+
+    // Neither identity the api uses lists an error of its own.
+    assert_eq!(
+        undeclared,
+        [
+            refusal("error.code.undeclared", "/identities/stripe/errors"),
+            refusal("error.code.undeclared", "/identities/user/errors"),
+        ]
+        .concat()
+    );
 
     Ok(())
 }

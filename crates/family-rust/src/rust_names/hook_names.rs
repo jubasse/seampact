@@ -2,8 +2,8 @@
 
 use indexmap::{IndexMap, IndexSet};
 use seampact_code_model::{
-    RequirementMember, identity_of, requirement_declarations, split_wire_name,
-    unauthenticated_codes,
+    RequirementMember, api_unauthenticated_codes, identity_of, requirement_declarations,
+    split_wire_name,
 };
 use seampact_ir::{ContractIr, ErrorCode, Identity, Name};
 use seampact_naming::Role;
@@ -107,7 +107,7 @@ pub(super) fn hook_names(
             .any(|operation| identity_of(operation) == Some(id));
 
         if is_used {
-            let codes = identity_codes(ir, id.as_str(), identity);
+            let codes = identity_codes(ir, identity);
 
             scopes.add(
                 &mut names.identities,
@@ -185,8 +185,9 @@ pub(super) fn hook_names(
     Ok(names)
 }
 
-/// The codes an authenticate hook denies with: those of the identity, or else its operations' own.
-fn identity_codes(ir: &ContractIr, id: &str, identity: &Identity) -> Vec<String> {
+/// The codes an authenticate hook denies with: those of the identity, or else the api's own, asked by an
+/// operation of the identity or not, so that adding an operation renames nothing.
+fn identity_codes(ir: &ContractIr, identity: &Identity) -> Vec<String> {
     let declared = match identity {
         Identity::Credential(credential) => texts(&credential.errors),
         Identity::Signed(signed) => texts(&signed.errors),
@@ -194,7 +195,7 @@ fn identity_codes(ir: &ContractIr, id: &str, identity: &Identity) -> Vec<String>
     };
 
     if declared.is_empty() {
-        return unauthenticated_codes(ir, id);
+        return api_unauthenticated_codes(ir);
     }
 
     declared

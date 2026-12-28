@@ -152,13 +152,38 @@ fn grouped_requirements<Key: Eq + Hash>(
     by_key.into_values().collect()
 }
 
+/// The default code of the role `unauthenticated` (ADR 0006), which every registry declares.
+const DEFAULT_UNAUTHENTICATED_CODE: &str = "api.unauthenticated";
+
 /// The denial codes the operations of `identity_id` declare for a missing or refused credential.
 #[must_use]
 pub fn unauthenticated_codes(ir: &ContractIr, identity_id: &str) -> Vec<String> {
-    let codes: IndexSet<&str> = ir
+    let operations = ir
         .operations
         .iter()
-        .filter(|operation| identity_of(operation).is_some_and(|id| id.as_str() == identity_id))
+        .filter(|operation| identity_of(operation).is_some_and(|id| id.as_str() == identity_id));
+
+    bound_unauthenticated_codes(operations)
+}
+
+/// The codes of the api's error for a refused credential, whichever identity asks it: those its
+/// operations bind to the role `unauthenticated`, else the role's default code.
+#[must_use]
+pub fn api_unauthenticated_codes(ir: &ContractIr) -> Vec<String> {
+    let codes = bound_unauthenticated_codes(&ir.operations);
+
+    if codes.is_empty() {
+        return vec![DEFAULT_UNAUTHENTICATED_CODE.to_owned()];
+    }
+
+    codes
+}
+
+fn bound_unauthenticated_codes<'operation>(
+    operations: impl IntoIterator<Item = &'operation Operation>,
+) -> Vec<String> {
+    let codes: IndexSet<&str> = operations
+        .into_iter()
         .flat_map(|operation| &operation.errors)
         .filter(|error| {
             error.roles.as_ref().is_some_and(|roles| {
