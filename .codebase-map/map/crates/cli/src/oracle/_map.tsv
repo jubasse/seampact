@@ -95,10 +95,8 @@ sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.cli	method	public
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.compiled_irs	method	public		
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.diff	method	public	3	
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.diff_table	method	public		
-sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.first_party_packages	method	public		
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.lint	method	public	2	
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.openapi	method	public	2	
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.openapi_merge	method	public		
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.recorded_call	method	public		
 sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.rule_id_registry	method	public		
-sym	crates/cli/src/oracle/tool_subject.rs	CliToolSubject.target_short_id	method	public		

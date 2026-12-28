@@ -147,14 +147,6 @@ impl ToolSubject for GeneratingSubject {
         })
     }
 
-    fn target_short_id(&self, _: &str) -> Option<String> {
-        None
-    }
-
-    fn first_party_packages(&self) -> Vec<(String, String)> {
-        Vec::new()
-    }
-
     fn rule_id_registry(&self) -> RuleIdRegistry {
         RuleIdRegistry::empty()
     }

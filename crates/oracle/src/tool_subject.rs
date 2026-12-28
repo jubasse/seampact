@@ -189,14 +189,6 @@ pub trait ToolSubject: Sync {
         root: &Utf8Path,
     ) -> SubjectAnswer<Transcript>;
 
-    /// The short id of the target a 1.x package name names (listed in `FIRST_PARTY_TARGETS`),
-    /// `None` for any other name.
-    fn target_short_id(&self, package_name: &str) -> Option<String>;
-
-    /// Every 1.x first-party package name with the short id that stands for it, as
-    /// `FIRST_PARTY_TARGETS` lists them.
-    fn first_party_packages(&self) -> Vec<(String, String)>;
-
     /// The rule ids each tool crate declares.
     fn rule_id_registry(&self) -> RuleIdRegistry;
 }

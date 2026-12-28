@@ -515,13 +515,11 @@ sym	crates/oracle/src/tool_subject.rs	ToolSubject.cli	method	public	2	Runs `comm
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.compiled_irs	method	public		The text of the IR of each api of `fixture` that compiles to one, by api name.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.diff	method	public	6	Compiles both sides of a diff case and diffs them.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.diff_table	method	public		The diff codes and table, `{ "codes", "table" }`.
-sym	crates/oracle/src/tool_subject.rs	ToolSubject.first_party_packages	method	public		Every 1.x first-party package name with the short id that stands for it, as `FIRST_PARTY_TARGETS` lists them.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.lint	method	public		Lints `api` of `fixture`, compiled by the subject; the diagnostics as a JSON array in the shape and order of `diagnostics.json` entries.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.openapi	method	public		Emits the documents of the IR `ir` under the raw emitter options `options` (the defaults when absent).
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.openapi_merge	method	public		Merges the documents of a merge case; the answer holds one document named `merged`.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.recorded_call	method	public		Replays one recorded call on `root`, a fresh copy of the case's tree as it was before the command.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.rule_id_registry	method	public		The rule ids each tool crate declares.
-sym	crates/oracle/src/tool_subject.rs	ToolSubject.target_short_id	method	public		The short id of the target a 1.x package name names (listed in `FIRST_PARTY_TARGETS`), `None` for any other name.
 sym	crates/oracle/src/tool_subject.rs	Transcript	struct	pub		What running a CLI case gave, paths relative to the run root; the harness writes the run root `<root>` in both streams before it compares...
 file	crates/oracle/src/tool_verdict.rs	The verdict of a tool run: one count line per tool, the problems and the first failing mismatch.
 sym	crates/oracle/src/tool_verdict.rs	ToolTally	struct	pub		The counts of one tool.

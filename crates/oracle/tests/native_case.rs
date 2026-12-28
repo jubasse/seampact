@@ -152,14 +152,6 @@ impl ToolSubject for NativeSubject {
         })
     }
 
-    fn target_short_id(&self, package_name: &str) -> Option<String> {
-        (package_name == "seampact/laravel").then(|| "laravel".to_owned())
-    }
-
-    fn first_party_packages(&self) -> Vec<(String, String)> {
-        vec![("seampact/laravel".to_owned(), "laravel".to_owned())]
-    }
-
     fn rule_id_registry(&self) -> RuleIdRegistry {
         RuleIdRegistry::empty()
     }
