@@ -153,19 +153,23 @@ pub(crate) fn write_redacted_methods(
     writer.blank_line();
     writer.line("// GoString is the text of String.");
     writer.block(&format!("func (v {type_name}) GoString() string"), |body| {
-        body.line("return v.String()")
+        body.line("return v.String()");
     });
     writer.blank_line();
     writer.line("// Format writes the text of String, whatever the verb.");
     writer.block(
         &format!("func (v {type_name}) Format(state fmt.State, _ rune)"),
-        |body| body.line("_, _ = io.WriteString(state, v.String())"),
+        |body| {
+            body.line("_, _ = io.WriteString(state, v.String())");
+        },
     );
     writer.blank_line();
     writer.line("// LogValue is the value for a log, without what is sensitive in it.");
     writer.block(
         &format!("func ({receiver}) LogValue() slog.Value"),
-        |body| body.line(&format!("return {logged}")),
+        |body| {
+            body.line(&format!("return {logged}"));
+        },
     );
 }
 

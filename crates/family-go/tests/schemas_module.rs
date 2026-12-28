@@ -197,8 +197,8 @@ fn contract_with_every_presence() -> TestResult<ContractIr> {
     })
 }
 
-/// A contract whose types reach a sensitive value in each way a type can, and one type that reaches none.
-fn contract_with_secrets() -> TestResult<ContractIr> {
+/// Adds the objects that hold a sensitive value themselves, whatever its type.
+fn add_secrets(document: &mut Value) -> TestResult {
     let required = json!({});
     let sensitive = json!({ "sensitive": true });
     let sensitive_text = with_members(text(), &sensitive);
@@ -219,6 +219,22 @@ fn contract_with_secrets() -> TestResult<ContractIr> {
     .flat_map(|(kind, type_use)| every_presence(kind, type_use))
     .map(|member| with_members(member, &sensitive))
     .collect();
+
+    add_object(document, "Hidden", &["hidden"], &hidden)?;
+    add_object(
+        document,
+        "Codes",
+        &["codes"],
+        &[
+            property("codes", &list(&sensitive_text), &required),
+            property("rows", &list(&list(&sensitive_text)), &required),
+        ],
+    )
+}
+
+/// A contract whose types reach a sensitive value in each way a type can, and one type that reaches none.
+fn contract_with_secrets() -> TestResult<ContractIr> {
+    let required = json!({});
     let key = reference("Key");
 
     reference_ir_with("tasks", |document| {
@@ -241,19 +257,10 @@ fn contract_with_secrets() -> TestResult<ContractIr> {
             &["key"],
             &[
                 property("name", &text(), &required),
-                property("secret_text", &text(), &sensitive),
+                property("secret_text", &text(), &json!({ "sensitive": true })),
             ],
         )?;
-        add_object(document, "Hidden", &["hidden"], &hidden)?;
-        add_object(
-            document,
-            "Codes",
-            &["codes"],
-            &[
-                property("codes", &list(&sensitive_text), &required),
-                property("rows", &list(&list(&sensitive_text)), &required),
-            ],
-        )?;
+        add_secrets(document)?;
         add_object(
             document,
             "Ring",
