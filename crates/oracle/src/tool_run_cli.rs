@@ -375,11 +375,6 @@ impl ToolRun<'_> {
                 continue;
             }
 
-            // The TypeScript calls of a native case are its refusal of the target, not behaviour to match.
-            if read_cli_case(self.repository_root, &case.path)?.is_native() {
-                continue;
-            }
-
             let mut names = Vec::new();
 
             files_below(

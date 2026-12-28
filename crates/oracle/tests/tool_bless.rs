@@ -588,3 +588,22 @@ fn a_transcript_past_the_last_command_fails_and_a_bless_removes_it() {
     assert_eq!(summary.removed, 1);
     assert!(!extra.exists());
 }
+
+#[test]
+fn a_call_recorded_under_a_native_case_is_compared_as_any_other() {
+    let root = cli_repository("tool-bless-native-call");
+    let subject = GeneratingSubject::writing(1);
+
+    for directory in ["fixtures/cli", "fixtures/expected/cli"] {
+        let directory = root.join(directory);
+
+        fs::rename(directory.join("one"), directory.join("native-one")).unwrap();
+    }
+
+    let compared = run(&root, Tool::CliConfig, ExpectedFilesUse::Compare, &subject);
+
+    assert_eq!(
+        compared.first_failure.unwrap().file,
+        "cli-config/01-readAppConfig.json"
+    );
+}
