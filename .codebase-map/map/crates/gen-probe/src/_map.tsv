@@ -16,7 +16,7 @@ sym	crates/gen-probe/src/lib.rs	PROBE_VERSION	constant	private		The package vers
 sym	crates/gen-probe/src/lib.rs	QUERIES	constant	private		
 sym	crates/gen-probe/src/lib.rs	ROUTES	constant	private		
 sym	crates/gen-probe/src/lib.rs	client_metadata	function	private		
-sym	crates/gen-probe/src/lib.rs	probe	module	private	2	
+sym	crates/gen-probe/src/lib.rs	probe	module	private	3	
 sym	crates/gen-probe/src/lib.rs	probe_options	module	private		
 sym	crates/gen-probe/src/lib.rs	request_echo	module	private		
 sym	crates/gen-probe/src/lib.rs	unsupported_kind_switch	module	private		

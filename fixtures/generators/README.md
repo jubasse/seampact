@@ -1,1 +1,0 @@
-The TypeScript twins of the three probe generators of the Rust port (`probe-server`, `probe-provider`, `probe-client`), linked into every CLI oracle case; see `crates/oracle/README.md`, "Generate and check cases".
