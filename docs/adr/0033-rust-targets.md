@@ -268,7 +268,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | `Content-Encoding: br` | 415 | decoded, where the platform has a decoder |
 | A required enum member left out | the rule `required` | `enum`, zod's own wording |
 | Several unknown keys in one object | in alphabetical order | in the order sent |
-| A text where a list goes | the rule `type` | `type`, then `minItems` or `maxItems` when the text's length breaks it |
+| A text where a list with `minItems` goes | the rule `type` | `type`, then `minLength` when the text has fewer characters |
 
 - Two answers follow Node where PHP differs. A path parameter that holds `;`, or decodes to `.` or `..`, is served; PHP answers 404. A body both over the limit and of another media type is a 415; PHP and Python answer 413.
 - `Content-Encoding: x-gzip` is a 415; PHP decodes it.
