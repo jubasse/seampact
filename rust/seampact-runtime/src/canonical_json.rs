@@ -162,7 +162,7 @@ fn push_string(text: &mut String, string: &str) {
 /// A finite number as ECMAScript's `Number::toString` writes it.
 ///
 /// Not from `std`, which takes the upper one of two shortest texts equally close to the number.
-fn number_text(number: f64) -> String {
+pub(crate) fn number_text(number: f64) -> String {
     ryu_js::Buffer::new().format_finite(number).to_owned()
 }
 
