@@ -31,6 +31,7 @@ const RELATED_METHOD: &str = "seampactRelated";
 const REQUEST_PARAMETER: &str = "request";
 const STD_CLASS: &str = "\\stdClass";
 const ATTRIBUTES_DOC: &str = "@var list<string>";
+const RESOLVED_DOC: &str = "@var array{id: string, attributes?: object} $resolved";
 
 /// A collection whose records the pack renders, with what its resource class is written from.
 #[derive(Debug, Clone)]
@@ -326,7 +327,7 @@ pub(crate) fn json_api_resource_declaration(
         "and its relationships"
     };
     let doc = format!(
-        "The JSON:API resource of the '{}' collection: its attributes, type and id, {relationships_doc}.\nAn app resource extends it with its own model and may override any method.\n\n@template TResource",
+        "The JSON:API resource of the '{}' collection: its attributes, type and id, {relationships_doc}.\nAn app resource extends it with its own model and may override any method.\n\n@template TResource of object\n\n@property TResource $resource",
         collection.resource_type
     );
     let mut declaration =
@@ -508,25 +509,27 @@ fn record_method(collection: &JsonApiCollection) -> seampact_code_model::Method 
         ))))
     }));
 
-    let (layout, record_doc) = if collection.relationships.is_empty() {
-        (
-            ArrayLayout::Inline,
-            "The record the boundary writes: the resolved attributes and the id, by wire name.",
-        )
+    let (layout, held_parts) = if collection.relationships.is_empty() {
+        (ArrayLayout::Inline, "the resolved attributes and the id")
     } else {
         (
             ArrayLayout::OnePerLine,
-            "The record the boundary writes: the resolved attributes, the id and the related records the resource holds, by wire name.",
+            "the resolved attributes, the id and the related records the resource holds",
         )
     };
+    let record_doc = format!(
+        "The record the boundary writes: {held_parts}, by wire name.\n\n@return array<array-key, mixed>"
+    );
 
     method(
         RECORD_METHOD,
         Visibility::Public,
-        doc_lines(record_doc),
+        doc_lines(&record_doc),
         Vec::new(),
         Some(TypeUse::named("array")),
         Some(vec![
+            // What Laravel's `JsonApiResource` puts under `data`, which it types `array` alone.
+            Statement::DocComment(RESOLVED_DOC.to_owned()),
             Statement::Assign {
                 target: variable("resolved"),
                 value: data,
@@ -554,19 +557,11 @@ fn related_method(file: &mut PhpClassFile) -> seampact_code_model::Method {
         then: Box::new(call_on(resource.clone(), "getRelations", Vec::new())),
         otherwise: Box::new(function_call("get_object_vars", vec![resource])),
     };
-    let listed = Expression::Conditional {
-        condition: Box::new(Expression::Logical {
-            operator: LogicalOperator::And,
-            operands: vec![
-                variable("many"),
-                Expression::IsNotNull(Box::new(related.clone())),
-            ],
-        }),
-        then: Box::new(function_call(
-            "iterator_to_array",
-            vec![related.clone(), Expression::Boolean(false)],
-        )),
-        otherwise: Box::new(related.clone()),
+    let under_field = |value: Expression| {
+        Statement::Return(Some(Expression::Array {
+            layout: ArrayLayout::Inline,
+            entries: vec![ArrayEntry::keyed(variable("field"), value)],
+        }))
     };
 
     method(
@@ -600,17 +595,31 @@ fn related_method(file: &mut PhpClassFile) -> seampact_code_model::Method {
             },
             Statement::BlankLine,
             Statement::Assign {
-                target: related,
+                target: related.clone(),
                 value: Expression::Index {
                     target: Box::new(held),
                     index: Box::new(name),
                 },
             },
             Statement::BlankLine,
-            Statement::Return(Some(Expression::Array {
-                layout: ArrayLayout::Inline,
-                entries: vec![ArrayEntry::keyed(variable("field"), listed)],
-            })),
+            Statement::If {
+                condition: Expression::Logical {
+                    operator: LogicalOperator::Or,
+                    operands: vec![
+                        Expression::Not(Box::new(variable("many"))),
+                        Expression::IsNull(Box::new(related.clone())),
+                    ],
+                },
+                then: vec![under_field(related.clone())],
+                otherwise: Vec::new(),
+            },
+            Statement::BlankLine,
+            // A to-many holds its records, which the contract makes objects.
+            Statement::DocComment("@var iterable<object> $related".to_owned()),
+            under_field(function_call(
+                "iterator_to_array",
+                vec![related, Expression::Boolean(false)],
+            )),
         ]),
     )
 }

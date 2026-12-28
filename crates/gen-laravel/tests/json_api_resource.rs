@@ -55,7 +55,10 @@ fn a_collection_rendered_by_the_jsonapi_pack_gets_an_abstract_resource_of_its_at
 
     for expected in [
         "abstract class NotesJsonApiResource extends JsonApiResource",
-        "@template TResource",
+        "@template TResource of object",
+        "@property TResource $resource",
+        "@return array<array-key, mixed>",
+        "/** @var array{id: string, attributes?: object} $resolved */",
         "/** @var list<string> */\n    public $attributes = ['title'];",
         "/** @var array<string, class-string<JsonApiResource>> */\n    public $relationships = [",
         "protected bool $usesRequestQueryString = false;",
@@ -83,6 +86,8 @@ fn the_relationship_fields_leave_the_attributes_and_the_resource_maps_each_relat
         "...$this->seampactRelated('mainTag', 'mainTag', false)",
         "...$this->seampactRelated('tags', 'tags', true)",
         "protected function seampactRelated(string $name, string $field, bool $many): array",
+        "if (!$many || $related === null) {\n            return [$field => $related];\n        }",
+        "/** @var iterable<object> $related */\n        return [$field => iterator_to_array($related, false)];",
         "its attributes, type and id, and its relationships.",
     ] {
         assert!(notes.contains(expected), "{expected}\n{notes}");

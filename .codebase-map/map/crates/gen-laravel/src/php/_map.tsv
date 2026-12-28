@@ -48,6 +48,7 @@ sym	crates/gen-laravel/src/php/json_api_resource.rs	RECORD_METHOD	constant	priva
 sym	crates/gen-laravel/src/php/json_api_resource.rs	RELATED_METHOD	constant	private		
 sym	crates/gen-laravel/src/php/json_api_resource.rs	REQUEST	constant	private		
 sym	crates/gen-laravel/src/php/json_api_resource.rs	REQUEST_PARAMETER	constant	private		
+sym	crates/gen-laravel/src/php/json_api_resource.rs	RESOLVED_DOC	constant	private		
 sym	crates/gen-laravel/src/php/json_api_resource.rs	STD_CLASS	constant	private		
 sym	crates/gen-laravel/src/php/json_api_resource.rs	accept_resources	function	pub(crate)		Makes the record types the collection's operations answer take the collection's resource too: a response's `body`, and the `items` of a p...
 sym	crates/gen-laravel/src/php/json_api_resource.rs	add_relationship_targets	function	private	2	A collection no kept operation of the pack names still gets its class, for the `$relationships` of the collections that point to it, and ...
