@@ -10,6 +10,9 @@ proofs:
     fixtures: [fixtures/scale]
     tests:
       - 'core: crates/compiler/tests/scale_volumes.rs#the_scale_contract_holds_241_named_schemas_and_119_named_examples'
+      - 'fetch: scripts/consumers/targets/nestjs/test/scale-contract.test.mts#the fetch, axios and nestjs code of the scale contract type-checks under strict'
+      - 'axios: scripts/consumers/targets/nestjs/test/scale-contract.test.mts#the fetch, axios and nestjs code of the scale contract type-checks under strict'
+      - 'nestjs: scripts/consumers/targets/nestjs/test/scale-contract.test.mts#the fetch, axios and nestjs code of the scale contract type-checks under strict'
   - id: CHK-003
     fixtures: [fixtures/scale]
     tests:

@@ -1,0 +1,31 @@
+# The scale contract: three apis, hundreds of named schemas, compiled under the consumer's strict settings.
+outDir: generated-scale
+openapi: none
+sources:
+  scale:
+    path: ./scale-contract
+targets:
+  - id: types
+    use: ts
+    apis: [inventory, billing, notify]
+  - id: validators
+    use: zod
+    apis: [inventory, billing, notify]
+  - id: client
+    use: fetch
+    apis: [inventory, billing, notify]
+    link:
+      types: types
+  - id: server
+    use: nestjs
+    apis: [inventory, billing, notify]
+    options:
+      bodyValidation: true
+    link:
+      types: types
+      validators: validators
+  - id: axios-client
+    use: axios
+    apis: [inventory, billing, notify]
+    link:
+      types: types
