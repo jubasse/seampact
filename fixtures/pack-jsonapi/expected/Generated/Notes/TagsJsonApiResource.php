@@ -13,12 +13,16 @@ use Illuminate\Http\Resources\JsonApi\JsonApiResource;
  * The JSON:API resource of the 'tags' collection: its attributes, type and id, and no relationship.
  * An app resource extends it with its own model and may override any method.
  *
- * @template TResource
+ * @template TResource of object
+ *
+ * @property TResource $resource
  */
 abstract class TagsJsonApiResource extends JsonApiResource
 {
+    /** @var list<string> */
     public $attributes = ['label'];
 
+    /** @var array<string, class-string<JsonApiResource>> */
     public $relationships = [];
 
     protected bool $usesRequestQueryString = false;
@@ -30,14 +34,20 @@ abstract class TagsJsonApiResource extends JsonApiResource
 
     public function toId(Request $request)
     {
-        return $this->resource->tagId;
+        /** @var object{tagId: string} $held */
+        $held = $this->resource;
+
+        return $held->tagId;
     }
 
     /**
      * The record the boundary writes: the resolved attributes and the id, by wire name.
+     *
+     * @return array<array-key, mixed>
      */
     public function seampactRecord(): array
     {
+        /** @var array{id: string, attributes?: object} $resolved */
         $resolved = $this->ignoreFieldsAndIncludesInQueryString()->resolve()['data'];
 
         return [...get_object_vars($resolved['attributes'] ?? new \stdClass), 'tagId' => $resolved['id']];

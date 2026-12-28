@@ -327,7 +327,7 @@ pub(crate) fn json_api_resource_declaration(
         "and its relationships"
     };
     let doc = format!(
-        "The JSON:API resource of the '{}' collection: its attributes, type and id, {relationships_doc}.\nAn app resource extends it with its own model and may override any method.\n\n@template TResource of object\n\n@property TResource $resource",
+        "The JSON:API resource of the '{}' collection: its attributes, type and id, {relationships_doc}.\nAn app resource extends it with its own model and may override any method.\n\n@template TResource of object\n@property TResource $resource",
         collection.resource_type
     );
     let mut declaration =
