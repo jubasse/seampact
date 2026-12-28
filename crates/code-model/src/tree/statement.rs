@@ -31,6 +31,9 @@ pub enum Statement {
     BlankLine,
     /// A line comment.
     Comment(String),
+    /// A one-line doc comment before a statement, such as PHP's `/** @var T $x */`; a line
+    /// comment in a language whose docs are docstrings.
+    DocComment(String),
     /// A loop over the values of a collection (PHP's `foreach`).
     ForEach {
         /// The collection.

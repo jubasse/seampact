@@ -6,13 +6,15 @@
 use indexmap::IndexMap;
 use seampact_code_model::{
     ApiDeclaration, ArrayEntry, ArrayLayout, Declaration, DeclarationRole, Expression, Field,
-    LogicalOperator, Member, Modifier, OperationPart, PHP, PHP_LARAVEL, PhpClassFile, Statement,
-    TypeUse, Visibility, call_on, class_constant, class_declaration, doc_lines, dumped,
+    LogicalOperator, Member, Modifier, OperationPart, PHP, PHP_LARAVEL, PHP_TYPES, PhpClassFile,
+    Statement, TypeUse, Visibility, call_on, class_constant, class_declaration, doc_lines, dumped,
     function_call, identifier_of, member_of, method, parameter, short_name_of, split_wire_name,
     this_member, variable,
 };
 use seampact_diagnostics::InternalError;
-use seampact_ir::{ContractIr, Operation, RelationshipTarget, Schema, TypeUse as IrTypeUse};
+use seampact_ir::{
+    ContractIr, Operation, RelationshipTarget, ScalarType, Schema, TypeUse as IrTypeUse,
+};
 use seampact_naming::Role;
 use seampact_plan::server_forms::KeptForms;
 use seampact_target::TargetFailure;
@@ -28,6 +30,8 @@ const RECORD_METHOD: &str = "seampactRecord";
 const RELATED_METHOD: &str = "seampactRelated";
 const REQUEST_PARAMETER: &str = "request";
 const STD_CLASS: &str = "\\stdClass";
+const ATTRIBUTES_DOC: &str = "@var list<string>";
+const RESOLVED_DOC: &str = "@var array{id: string, attributes?: object} $resolved";
 
 /// A collection whose records the pack renders, with what its resource class is written from.
 #[derive(Debug, Clone)]
@@ -38,6 +42,8 @@ pub(crate) struct JsonApiCollection {
     pub schema_id: String,
     /// The record's id property, a wire name.
     pub id_property: String,
+    /// What the contract says the resource holds under that property.
+    pub held_id: HeldId,
     /// The wire names of the record's other properties, the relationship fields left out.
     pub attributes: Vec<String>,
     /// The relationships of the collection, in name order.
@@ -47,6 +53,16 @@ pub(crate) struct JsonApiCollection {
     pub operations: Vec<String>,
     /// The identifier the resource class is named by, before its suffix.
     pub identifier: String,
+}
+
+/// The id a resource holds, as `toId` reads it, with its `PHPDoc` type.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum HeldId {
+    /// A string id, which `toId` answers as held.
+    Text(String),
+    /// Any other id, which `toId` writes as a string; a null stays null, so Laravel falls back to
+    /// the model's key.
+    Converted(String),
 }
 
 /// One relationship of a collection, as its resource class lists it.
@@ -201,11 +217,35 @@ fn collection_of(
         resource_type: resource_type.to_owned(),
         schema_id: schema_id.to_owned(),
         id_property: id_property.to_owned(),
+        held_id: held_id_of(ir, schema_id, id_property),
         attributes,
         relationships,
         operations,
         identifier: identifier_of(&PHP, &split_wire_name(resource_type)?, Role::Schema, None)?,
     }))
+}
+
+// An id the record schema does not declare as a string or an integer scalar may be either.
+fn held_id_of(ir: &ContractIr, schema_id: &str, id_property: &str) -> HeldId {
+    let property = match ir.schemas.get(schema_id) {
+        Some(Schema::Object(object)) => object
+            .properties
+            .iter()
+            .find(|property| property.name == id_property),
+        _ => None,
+    };
+    let scalar = property.and_then(|property| match &property.r#type {
+        IrTypeUse::Scalar(scalar) => Some((&scalar.r#type, property.nullable)),
+        _ => None,
+    });
+    let (string, integer) = (PHP_TYPES.string, PHP_TYPES.integer);
+
+    match scalar {
+        Some((ScalarType::String, false)) => HeldId::Text(string.to_owned()),
+        Some((ScalarType::String, true)) => HeldId::Text(format!("{string}|null")),
+        Some((ScalarType::Integer, _)) => HeldId::Converted(format!("{integer}|null")),
+        _ => HeldId::Converted(format!("{integer}|{string}|null")),
+    }
 }
 
 // The relationships every operation of the collection carries, read from the first that has any.
@@ -278,16 +318,16 @@ pub(crate) fn json_api_resource_declaration(
     names: &LaravelNames,
 ) -> Result<(PhpClassFile, Declaration), TargetFailure> {
     let mut file = PhpClassFile::new(&PHP_LARAVEL, class_name);
-    let base = TypeUse::named(&file.type_name(JSON_API_RESOURCE));
+    let base_name = file.type_name(JSON_API_RESOURCE);
+    let base = TypeUse::named(&base_name);
     let request = TypeUse::named(&file.type_name(REQUEST));
-    let id_property = this_resource_member(&collection.id_property);
     let relationships_doc = if collection.relationships.is_empty() {
         "and no relationship"
     } else {
         "and its relationships"
     };
     let doc = format!(
-        "The JSON:API resource of the '{}' collection: its attributes, type and id, {relationships_doc}.\nAn app resource extends it with its own model and may override any method.\n\n@template TResource",
+        "The JSON:API resource of the '{}' collection: its attributes, type and id, {relationships_doc}.\nAn app resource extends it with its own model and may override any method.\n\n@template TResource of object\n@property TResource $resource",
         collection.resource_type
     );
     let mut declaration =
@@ -296,14 +336,18 @@ pub(crate) fn json_api_resource_declaration(
     declaration.extends.push(base);
     declaration.members.push(Member::Field(public_array(
         "attributes",
+        ATTRIBUTES_DOC.to_owned(),
         collection
             .attributes
             .iter()
             .map(|attribute| ArrayEntry::listed(dumped(attribute)))
             .collect(),
     )));
+    let relationships_type = format!("@var array<string, class-string<{base_name}>>");
+
     declaration.members.push(Member::Field(public_array(
         "relationships",
+        relationships_type,
         relationship_classes(collection, names, &mut file)?,
     )));
     declaration.members.push(Member::Field(Field {
@@ -331,7 +375,7 @@ pub(crate) fn json_api_resource_declaration(
         Vec::new(),
         vec![parameter(REQUEST_PARAMETER, Some(request))],
         None,
-        Some(vec![Statement::Return(Some(id_property))]),
+        Some(id_statements(collection)),
     )));
     declaration
         .members
@@ -368,15 +412,40 @@ fn relationship_classes(
         .collect()
 }
 
-// `$this->resource->name`.
-fn this_resource_member(name: &str) -> Expression {
-    member_of(this_member("resource"), name)
+// `$held = $this->resource;` typed by the contract, since Laravel types the resource `mixed`.
+fn id_statements(collection: &JsonApiCollection) -> Vec<Statement> {
+    let held = variable("held");
+    let id = member_of(held.clone(), &collection.id_property);
+    let (doc_type, answer) = match &collection.held_id {
+        HeldId::Text(doc_type) => (doc_type, id),
+        HeldId::Converted(doc_type) => (
+            doc_type,
+            Expression::Conditional {
+                condition: Box::new(Expression::IsNull(Box::new(id.clone()))),
+                then: Box::new(Expression::Null),
+                otherwise: Box::new(function_call("strval", vec![id])),
+            },
+        ),
+    };
+
+    vec![
+        Statement::DocComment(format!(
+            "@var object{{{}: {doc_type}}} $held",
+            collection.id_property
+        )),
+        Statement::Assign {
+            target: held,
+            value: this_member("resource"),
+        },
+        Statement::BlankLine,
+        Statement::Return(Some(answer)),
+    ]
 }
 
-fn public_array(name: &str, entries: Vec<ArrayEntry>) -> Field {
+fn public_array(name: &str, type_doc: String, entries: Vec<ArrayEntry>) -> Field {
     Field {
         name: name.to_owned(),
-        doc: Vec::new(),
+        doc: vec![type_doc],
         attributes: Vec::new(),
         visibility: Some(Visibility::Public),
         modifiers: Vec::new(),
@@ -440,25 +509,27 @@ fn record_method(collection: &JsonApiCollection) -> seampact_code_model::Method 
         ))))
     }));
 
-    let (layout, record_doc) = if collection.relationships.is_empty() {
-        (
-            ArrayLayout::Inline,
-            "The record the boundary writes: the resolved attributes and the id, by wire name.",
-        )
+    let (layout, held_parts) = if collection.relationships.is_empty() {
+        (ArrayLayout::Inline, "the resolved attributes and the id")
     } else {
         (
             ArrayLayout::OnePerLine,
-            "The record the boundary writes: the resolved attributes, the id and the related records the resource holds, by wire name.",
+            "the resolved attributes, the id and the related records the resource holds",
         )
     };
+    let record_doc = format!(
+        "The record the boundary writes: {held_parts}, by wire name.\n\n@return array<array-key, mixed>"
+    );
 
     method(
         RECORD_METHOD,
         Visibility::Public,
-        doc_lines(record_doc),
+        doc_lines(&record_doc),
         Vec::new(),
         Some(TypeUse::named("array")),
         Some(vec![
+            // What Laravel's `JsonApiResource` puts under `data`, which it types `array` alone.
+            Statement::DocComment(RESOLVED_DOC.to_owned()),
             Statement::Assign {
                 target: variable("resolved"),
                 value: data,
@@ -486,19 +557,11 @@ fn related_method(file: &mut PhpClassFile) -> seampact_code_model::Method {
         then: Box::new(call_on(resource.clone(), "getRelations", Vec::new())),
         otherwise: Box::new(function_call("get_object_vars", vec![resource])),
     };
-    let listed = Expression::Conditional {
-        condition: Box::new(Expression::Logical {
-            operator: LogicalOperator::And,
-            operands: vec![
-                variable("many"),
-                Expression::IsNotNull(Box::new(related.clone())),
-            ],
-        }),
-        then: Box::new(function_call(
-            "iterator_to_array",
-            vec![related.clone(), Expression::Boolean(false)],
-        )),
-        otherwise: Box::new(related.clone()),
+    let under_field = |value: Expression| {
+        Statement::Return(Some(Expression::Array {
+            layout: ArrayLayout::Inline,
+            entries: vec![ArrayEntry::keyed(variable("field"), value)],
+        }))
     };
 
     method(
@@ -532,17 +595,31 @@ fn related_method(file: &mut PhpClassFile) -> seampact_code_model::Method {
             },
             Statement::BlankLine,
             Statement::Assign {
-                target: related,
+                target: related.clone(),
                 value: Expression::Index {
                     target: Box::new(held),
                     index: Box::new(name),
                 },
             },
             Statement::BlankLine,
-            Statement::Return(Some(Expression::Array {
-                layout: ArrayLayout::Inline,
-                entries: vec![ArrayEntry::keyed(variable("field"), listed)],
-            })),
+            Statement::If {
+                condition: Expression::Logical {
+                    operator: LogicalOperator::Or,
+                    operands: vec![
+                        Expression::Not(Box::new(variable("many"))),
+                        Expression::IsNull(Box::new(related.clone())),
+                    ],
+                },
+                then: vec![under_field(related.clone())],
+                otherwise: Vec::new(),
+            },
+            Statement::BlankLine,
+            // A to-many holds its records, which the contract makes objects.
+            Statement::DocComment("@var iterable<object> $related".to_owned()),
+            under_field(function_call(
+                "iterator_to_array",
+                vec![related, Expression::Boolean(false)],
+            )),
         ]),
     )
 }
@@ -597,9 +674,10 @@ pub(crate) fn accept_resources(
 }
 
 // `Note` becomes `Note|NotesJsonApiResource` in the constructor's parameter types and `list<Note>`
-// in its doc.
+// in its doc, where the resource takes any model (`<*>`).
 fn widen_members(declaration: &mut Declaration, record: &str, resource: &str) {
     let widened = format!("{record}|{resource}");
+    let documented = format!("{widened}<*>");
 
     for member in &mut declaration.members {
         let Member::Method(constructor) = member else {
@@ -607,12 +685,15 @@ fn widen_members(declaration: &mut Declaration, record: &str, resource: &str) {
         };
 
         for line in &mut constructor.doc {
-            *line = line.replace(&format!("list<{record}>"), &format!("list<{widened}>"));
+            *line = line.replace(&format!("list<{record}>"), &format!("list<{documented}>"));
         }
 
         for parameter in &mut constructor.parameters {
             if parameter.type_use == Some(TypeUse::named(record)) {
                 parameter.type_use = Some(TypeUse::named(&widened));
+                constructor
+                    .doc
+                    .push(format!("@param {documented} ${}", parameter.name));
             }
         }
     }

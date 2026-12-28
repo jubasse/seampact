@@ -14,12 +14,16 @@ use Illuminate\Http\Resources\JsonApi\JsonApiResource;
  * The JSON:API resource of the 'notes' collection: its attributes, type and id, and its relationships.
  * An app resource extends it with its own model and may override any method.
  *
- * @template TResource
+ * @template TResource of object
+ *
+ * @property TResource $resource
  */
 abstract class NotesJsonApiResource extends JsonApiResource
 {
+    /** @var list<string> */
     public $attributes = ['title'];
 
+    /** @var array<string, class-string<JsonApiResource>> */
     public $relationships = ['mainTag' => TagsJsonApiResource::class, 'tags' => TagsJsonApiResource::class];
 
     protected bool $usesRequestQueryString = false;
@@ -31,14 +35,20 @@ abstract class NotesJsonApiResource extends JsonApiResource
 
     public function toId(Request $request)
     {
-        return $this->resource->noteId;
+        /** @var object{noteId: string} $held */
+        $held = $this->resource;
+
+        return $held->noteId;
     }
 
     /**
      * The record the boundary writes: the resolved attributes, the id and the related records the resource holds, by wire name.
+     *
+     * @return array<array-key, mixed>
      */
     public function seampactRecord(): array
     {
+        /** @var array{id: string, attributes?: object} $resolved */
         $resolved = $this->ignoreFieldsAndIncludesInQueryString()->resolve()['data'];
 
         return [
@@ -64,6 +74,11 @@ abstract class NotesJsonApiResource extends JsonApiResource
 
         $related = $held[$name];
 
-        return [$field => $many && $related !== null ? iterator_to_array($related, false) : $related];
+        if (!$many || $related === null) {
+            return [$field => $related];
+        }
+
+        /** @var iterable<object> $related */
+        return [$field => iterator_to_array($related, false)];
     }
 }

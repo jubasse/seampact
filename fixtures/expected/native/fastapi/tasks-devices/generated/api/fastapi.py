@@ -26,9 +26,7 @@ PLACEMENT: _typing.Final = _runtime.ApiPlacement(
     api="tasksDevices",
     generated_by=GENERATED_BY,
     mount="",
-    routes=(
-        _runtime.OperationRoute("status", "seampact.tasksDevices.status", "/devices/v1/status", ("GET", "HEAD")),
-    ),
+    routes=(_runtime.OperationRoute("status", "seampact.tasksDevices.status", "/devices/v1/status", ("GET", "HEAD")),),
     error_base=TasksDevicesContractError,
     defaults=_runtime.TargetDefaults(
         responses=_runtime.ResponsesMode.STRICT,

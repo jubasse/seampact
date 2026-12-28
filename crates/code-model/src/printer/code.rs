@@ -9,7 +9,7 @@ use crate::languages::python_data_text;
 use crate::printer::lines::Lines;
 use crate::printer::php_forms::print_array;
 use crate::printer::split_lines::push_split;
-use crate::printer::{attribute_text, print_parameter};
+use crate::printer::{attribute_text, print_parameter, push_statement_doc};
 use crate::string_literal::{php_exported_string, string_literal};
 use crate::tree::{
     Argument, Attribute, BinaryOperator, Closure, ClosureBody, Expression, InterpolatedPart,
@@ -91,6 +91,7 @@ fn push_statement(lines: &mut Lines<'_>, statement: &Statement, depth: usize) {
 
             lines.push(depth, &format!("{marker} {text}"));
         }
+        Statement::DocComment(text) => push_statement_doc(lines, text, depth),
         Statement::ForEach {
             collection,
             value,

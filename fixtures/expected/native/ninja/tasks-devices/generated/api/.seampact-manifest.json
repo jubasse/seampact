@@ -19,8 +19,8 @@
     },
     {
       "path": "ninja.py",
-      "source": "13414e37aba5385dc906e67f51646411677081cecec4f858f08691dc647c27f8",
-      "sha256": "13414e37aba5385dc906e67f51646411677081cecec4f858f08691dc647c27f8"
+      "source": "41e061aee58eb1e299d56ca58ab5108dd001f095da6ba21b655ea0639a55113d",
+      "sha256": "41e061aee58eb1e299d56ca58ab5108dd001f095da6ba21b655ea0639a55113d"
     },
     {
       "path": "operations.py",
@@ -29,8 +29,8 @@
     },
     {
       "path": "routes.py",
-      "source": "5f24cfe43fea8196d443eb2a4a7d3f8bb68e8e56f4aa652c451c9004267c4086",
-      "sha256": "5f24cfe43fea8196d443eb2a4a7d3f8bb68e8e56f4aa652c451c9004267c4086"
+      "source": "f699f0efacf1849b061b2cad09f9757c6e55f741886e34f5d2ee1e35b23ca2ff",
+      "sha256": "f699f0efacf1849b061b2cad09f9757c6e55f741886e34f5d2ee1e35b23ca2ff"
     },
     {
       "path": "schemas.py",

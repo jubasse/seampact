@@ -17,6 +17,9 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final readonly class GetTagResponse200 implements GetTagResult, Responsable
 {
+    /**
+     * @param  Tag|TagsJsonApiResource<*>  $body
+     */
     public function __construct(
         public Tag|TagsJsonApiResource $body,
     ) {}

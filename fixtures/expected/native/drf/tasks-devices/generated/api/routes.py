@@ -3,8 +3,6 @@
 
 import typing as _typing
 
-import seampact.codegen.runtime.wire_values as _wire_values
-
 
 class TasksDevicesRouteNames:
     """The route name of each operation, as the target registers it."""

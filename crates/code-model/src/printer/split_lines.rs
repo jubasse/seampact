@@ -57,7 +57,10 @@ pub(crate) fn split_lines(
             dictionary_lines(entries, rules, indent, head, tail)
         }
         Expression::TupleOnePerLine(items) if !items.is_empty() => {
-            items_lines(items, ('(', ')'), rules, indent, head, tail)
+            joined_single_item_tuple(items, rules, indent, head, tail).map_or_else(
+                || items_lines(items, ('(', ')'), rules, indent, head, tail),
+                |line| vec![line],
+            )
         }
         Expression::ListOnePerLine(items) if !items.is_empty() => {
             items_lines(items, ('[', ']'), rules, indent, head, tail)
@@ -129,6 +132,27 @@ fn call_lines(
     lines.push(closing);
 
     lines
+}
+
+// `head(item,)tail` on one line: ruff does not read the comma of a one-item tuple as magic, so it
+// joins it when it fits and the item holds no magic comma of its own.
+fn joined_single_item_tuple(
+    items: &[Expression],
+    rules: &LanguageRules,
+    indent: usize,
+    head: &str,
+    tail: &str,
+) -> Option<String> {
+    let [only] = items else {
+        return None;
+    };
+    let item_lines = split_lines(only, rules, indent + rules.indent_width, "", "");
+    let [item] = item_lines.as_slice() else {
+        return None;
+    };
+    let line = format!("{}{head}({},){tail}", " ".repeat(indent), item.trim_start());
+
+    fits(rules, &line).then_some(line)
 }
 
 fn items_lines(

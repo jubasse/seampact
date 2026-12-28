@@ -17,6 +17,9 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final readonly class CreateNoteResponse201 implements CreateNoteResult, Responsable
 {
+    /**
+     * @param  Note|NotesJsonApiResource<*>  $body
+     */
     public function __construct(
         public Note|NotesJsonApiResource $body,
     ) {}

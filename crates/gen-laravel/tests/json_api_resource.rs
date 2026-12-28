@@ -5,7 +5,7 @@ use seampact_gen_laravel::LARAVEL;
 use seampact_ir::ContractIr;
 use seampact_target::{ArtefactSet, GenerateRequest, Generator, TargetFailure};
 use seampact_target_testing::{TestResult, file_text};
-use serde_json::Value;
+use serde_json::{Value, json};
 
 const NOTES_IR: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -55,11 +55,16 @@ fn a_collection_rendered_by_the_jsonapi_pack_gets_an_abstract_resource_of_its_at
 
     for expected in [
         "abstract class NotesJsonApiResource extends JsonApiResource",
-        "@template TResource",
-        "public $attributes = ['title'];",
+        "@template TResource of object",
+        "@property TResource $resource",
+        "@return array<array-key, mixed>",
+        "/** @var array{id: string, attributes?: object} $resolved */",
+        "/** @var list<string> */\n    public $attributes = ['title'];",
+        "/** @var array<string, class-string<JsonApiResource>> */\n    public $relationships = [",
         "protected bool $usesRequestQueryString = false;",
         "return 'notes';",
-        "return $this->resource->noteId;",
+        "/** @var object{noteId: string} $held */\n        $held = $this->resource;",
+        "return $held->noteId;",
         "'noteId' => $resolved['id']",
     ] {
         assert!(resource.contains(expected), "{expected}\n{resource}");
@@ -81,6 +86,8 @@ fn the_relationship_fields_leave_the_attributes_and_the_resource_maps_each_relat
         "...$this->seampactRelated('mainTag', 'mainTag', false)",
         "...$this->seampactRelated('tags', 'tags', true)",
         "protected function seampactRelated(string $name, string $field, bool $many): array",
+        "if (!$many || $related === null) {\n            return [$field => $related];\n        }",
+        "/** @var iterable<object> $related */\n        return [$field => iterator_to_array($related, false)];",
         "its attributes, type and id, and its relationships.",
     ] {
         assert!(notes.contains(expected), "{expected}\n{notes}");
@@ -123,7 +130,11 @@ fn the_record_response_and_the_page_items_accept_the_resource_beside_the_record(
         "{response}"
     );
     assert!(
-        page.contains("list<Note|NotesJsonApiResource>  $items"),
+        response.contains("@param  Note|NotesJsonApiResource<*>  $body"),
+        "{response}"
+    );
+    assert!(
+        page.contains("list<Note|NotesJsonApiResource<*>>  $items"),
         "{page}"
     );
 
@@ -161,6 +172,34 @@ fn an_include_role_that_repeats_its_key_is_refused_by_name() -> TestResult {
             .any(|refusal| refusal.message.contains("include style 'repeat'")),
         "{refused:?}"
     );
+
+    Ok(())
+}
+
+#[test]
+fn an_integer_id_is_written_as_a_string_and_a_null_is_left_to_laravel() -> TestResult {
+    let files = notes_files_after(|document| {
+        if let Some(properties) = document
+            .pointer_mut("/schemas/Note/properties")
+            .and_then(Value::as_array_mut)
+        {
+            for property in properties {
+                if property.get("name") == Some(&Value::from("noteId"))
+                    && let Some(written) = property.pointer_mut("/type")
+                {
+                    *written = json!({"kind": "scalar", "type": "integer", "refinements": {}});
+                }
+            }
+        }
+    })?;
+    let resource = text_of(&files, RESOURCE_FILE).ok_or("no NotesJsonApiResource.php")?;
+
+    for expected in [
+        "/** @var object{noteId: int|null} $held */",
+        "return $held->noteId === null ? null : strval($held->noteId);",
+    ] {
+        assert!(resource.contains(expected), "{expected}\n{resource}");
+    }
 
     Ok(())
 }
