@@ -6,8 +6,11 @@ use std::io::Read as _;
 use flate2::read::GzDecoder;
 use serde_json::{Map, Value};
 
+use crate::sha256_hex;
 use crate::stabilized::stabilized_bytes;
-use crate::{BUNDLE_MANIFEST_FILE, sha256_hex};
+
+/// The bundle manifest of an archive, listed by its stable bytes.
+const BUNDLE_MANIFEST_FILE: &str = "seampact-bundle.json";
 
 /// The size of a ustar header and of the blocks the content is padded to.
 const BLOCK: usize = 512;

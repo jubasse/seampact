@@ -1,7 +1,7 @@
 //! The token streams the native generators' files compare as: PHP, Java and Kotlin whitespace
 //! aside, Python with its `NEWLINE`, `INDENT` and `DEDENT` tokens.
 
-use crate::generated_compare::{is_word_character, quoted_length, token_length};
+use crate::source_tokens::{is_word_character, quoted_length, token_length};
 
 /// The language of a generated file the oracle compares as tokens.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

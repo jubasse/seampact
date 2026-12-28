@@ -9,13 +9,13 @@ src/verdict.rs#fmt	scripts/oracle/compare.ts#printMismatch
 -	scripts/oracle/differences.ts#isObject	skip: serde_json::Value variants
 src/yaml_value.rs#core_integer_digits	scripts/oracle/differences.ts#narrowedIntegers
 -	scripts/oracle/differences.ts#validationCopy	skip: jsonschema validates exact number tokens
--	scripts/oracle/differences.ts#isDifferences	merged: src/differences.rs#read_differences
-src/differences.rs#schema_problems	scripts/oracle/differences.ts#schemaProblems
-src/differences.rs#heading_anchor	scripts/oracle/differences.ts#headingAnchor
-src/differences.rs#has_anchor	scripts/oracle/differences.ts#hasAnchor
-src/differences.rs#anchor_problem	scripts/oracle/differences.ts#anchorProblem
-src/differences.rs#differences_problems	scripts/oracle/differences.ts#differencesProblems
-src/differences.rs#read_differences	scripts/oracle/differences.ts#readDifferences
+-	scripts/oracle/differences.ts#isDifferences	skip: the comparison is exact, no difference is accepted
+-	scripts/oracle/differences.ts#schemaProblems	skip: the comparison is exact, no difference is accepted
+-	scripts/oracle/differences.ts#headingAnchor	skip: the comparison is exact, no difference is accepted
+-	scripts/oracle/differences.ts#hasAnchor	skip: the comparison is exact, no difference is accepted
+-	scripts/oracle/differences.ts#anchorProblem	skip: the comparison is exact, no difference is accepted
+-	scripts/oracle/differences.ts#differencesProblems	skip: the comparison is exact, no difference is accepted
+-	scripts/oracle/differences.ts#readDifferences	skip: the comparison is exact, no difference is accepted
 -	scripts/oracle/expected-text.ts#jsonText	skip: seampact_json::indented_json
 -	scripts/oracle/expected.ts#diagnosticsText	skip: the subject gives the diagnostics value
 src/run.rs#compare_halves	scripts/oracle/expected.ts#halveFiles

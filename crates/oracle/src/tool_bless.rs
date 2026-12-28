@@ -1,5 +1,5 @@
 //! The expected files of a bless run for the CLI cases, a transcript, a recorded call or a native
-//! tree, in the shape the comparison reads.
+//! tree: what the comparison holds the files to.
 
 use camino::Utf8Path;
 use indexmap::IndexMap;
@@ -7,7 +7,7 @@ use seampact_js::cmp_utf16;
 use seampact_json::{JsonNumber, JsonObject, JsonValue, indented_json};
 use serde_json::Value;
 
-use crate::generated_compare::{manifest_directory, unhashed_manifest_paths};
+use crate::generated_manifest::{manifest_directory, unhashed_manifest_paths};
 use crate::native_tree::native_tree_paths;
 use crate::stabilized::{stabilized_text, stabilized_written_files};
 use crate::tool_run_cli::{STDERR_STREAM, STDOUT_STREAM, in_utf16_order};
@@ -114,7 +114,7 @@ fn blessed_written_files(
 
 /// The files written under `root` as the expected side holds them, in path order, once every
 /// written manifest has been checked to hash the files on disk.
-fn stable_files_in_order(
+pub(crate) fn stable_files_in_order(
     written: &IndexMap<String, Vec<u8>>,
     root: &Utf8Path,
 ) -> Result<Vec<(String, Vec<u8>)>, String> {

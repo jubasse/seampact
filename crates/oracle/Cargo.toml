@@ -10,7 +10,6 @@ publish.workspace = true
 [dependencies]
 camino.workspace = true
 indexmap.workspace = true
-jsonschema.workspace = true
 saphyr-parser.workspace = true
 seampact-diagnostics.workspace = true
 seampact-js.workspace = true

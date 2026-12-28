@@ -37,27 +37,9 @@ sym	crates/oracle/src/compare.rs	mismatch_context	function	pub		The expected and
 sym	crates/oracle/src/compare.rs	only_in_one	function	pub	5	A value only in one output: the whole of a file present on one side is one at the root.
 sym	crates/oracle/src/compare.rs	parsed	function	private	3	
 sym	crates/oracle/src/compare.rs	pointer_segments	function	pub(crate)		The unescaped segments of a JSON Pointer.
-sym	crates/oracle/src/compare.rs	text_beyond_accepted	function	pub(crate)		The mismatch of a file whose values are all accepted but whose text differs elsewhere.
 sym	crates/oracle/src/compare.rs	text_mismatches	function	pub	2	Every difference between an expected text and a compiled one, in document order; a text that differs with equal values is one `Text` mism...
+sym	crates/oracle/src/compare.rs	text_only	function	pub(crate)		The mismatch of two texts that differ where no value does.
 sym	crates/oracle/src/compare.rs	value_mismatches	function	pub		Every difference between two parsed values, in document order; empty when they are equal.
-file	crates/oracle/src/differences.rs	The reader and validator of `fixtures/expected/differences.yaml`, the intended differences between the TS oracle and the Rust port (seman...
-sym	crates/oracle/src/differences.rs	Applies	struct	pub		Which mismatches an entry matches.
-sym	crates/oracle/src/differences.rs	DIFFERENCES_FILE	constant	pub		The differences file, relative to the repository root.
-sym	crates/oracle/src/differences.rs	Difference	struct	pub		One intended difference.
-sym	crates/oracle/src/differences.rs	DifferenceChange	enum	pub		The kind of an intended difference.
-sym	crates/oracle/src/differences.rs	Differences	struct	pub		The differences file.
-sym	crates/oracle/src/differences.rs	OUTPUTS_WITHOUT_API	constant	private		The outputs whose files carry no api: an entry for them names none.
-sym	crates/oracle/src/differences.rs	OUTPUTS_WITHOUT_HALF	constant	private		The outputs whose files carry no half: an entry for them names none.
-sym	crates/oracle/src/differences.rs	SCHEMA_FILE	constant	private		The schema of the differences file, relative to the repository root.
-sym	crates/oracle/src/differences.rs	anchor_problem	function	private	2	
-sym	crates/oracle/src/differences.rs	differences_problems	function	pub	3	The problems of a parsed differences document: schema, duplicate ids, decision docs; empty when it is valid.
-sym	crates/oracle/src/differences.rs	has_anchor	function	private	2	
-sym	crates/oracle/src/differences.rs	heading_anchor	function	private	2	The anchor a Markdown heading gets: lower case, punctuation dropped, spaces to hyphens.
-sym	crates/oracle/src/differences.rs	present_value	function	private	3	
-sym	crates/oracle/src/differences.rs	read_differences	function	pub		Reads and validates the differences file at `path`.
-sym	crates/oracle/src/differences.rs	schema_problems	function	private	2	
-sym	crates/oracle/src/differences.rs	scope_problems	function	private	2	An entry names an api or a half on an output whose files have none, so it could never match.
-sym	crates/oracle/src/differences.rs	string_member	function	private	2	
 file	crates/oracle/src/error.rs	The failures that stop the oracle before a verdict: a file it cannot read or a tree it refuses.
 sym	crates/oracle/src/error.rs	OracleError	enum	pub		Why the oracle could not reach a verdict.
 sym	crates/oracle/src/error.rs	OracleError.is_usage	method	pub		Whether the failure is a usage error of the command line, rather than of the repository.
@@ -67,9 +49,9 @@ sym	crates/oracle/src/expected.rs	ExpectedFiles	typedef	pub		File path to text, 
 sym	crates/oracle/src/expected.rs	HALF_DIAGNOSTICS_SUFFIX	constant	private		The suffix, before the extension, of the diagnostics a half reported.
 sym	crates/oracle/src/expected.rs	JSON_EXTENSION	constant	private		The extension of every expected file.
 sym	crates/oracle/src/expected.rs	OutputFile	struct	pub		What one expected file is: its output and, when it has them, its api and half.
-sym	crates/oracle/src/expected.rs	OutputFile.of	method	pub	13	What the file at `name` (relative to the fixture's expected directory) is, or `None` when the name is none of the expected layouts.
+sym	crates/oracle/src/expected.rs	OutputFile.of	method	pub	9	What the file at `name` (relative to the fixture's expected directory) is, or `None` when the name is none of the expected layouts.
 sym	crates/oracle/src/expected.rs	OutputFile.of_api_file	method	private	4	
-sym	crates/oracle/src/expected.rs	OutputKind	enum	pub		The output an expected file belongs to, as `applies.output` names it.
+sym	crates/oracle/src/expected.rs	OutputKind	enum	pub		The output a fixture's expected file belongs to.
 sym	crates/oracle/src/expected.rs	RecordedCall	struct	pub		One call a half after `tree.schemas` made to the schema service, read from `schema-calls/<api>.json`.
 sym	crates/oracle/src/expected.rs	collect_expected_fixture_paths	function	private	2	
 sym	crates/oracle/src/expected.rs	expected_directory_of	function	pub		The expected directory of a fixture.
@@ -116,58 +98,21 @@ sym	crates/oracle/src/fixtures.rs	read_text	function	pub(crate)	2	The text of a 
 sym	crates/oracle/src/fixtures.rs	refuse_colliding_names	function	private	2	
 sym	crates/oracle/src/fixtures.rs	relative_path	function	pub(crate)	2	The `/`-separated path of `path` below `root`.
 sym	crates/oracle/src/fixtures.rs	walk	function	private	4	
-file	crates/oracle/src/generated_compare.rs	The comparison of generated output: files as token streams with the header normalised, and the Rust manifest checked against the bytes it...
-sym	crates/oracle/src/generated_compare.rs	DOCUMENT_OWNER	constant	pub		The owner of the manifest of a directory of OpenAPI documents; a deliberate copy, as above.
-sym	crates/oracle/src/generated_compare.rs	GENERATED_MANIFEST_FILE	constant	pub		The manifest every output directory of a generated write holds.
-sym	crates/oracle/src/generated_compare.rs	GENERATOR_VERSION_TOKEN	constant	private		What the generator's own version is written as, in a `generatorVersion` property, before a comparison.
-sym	crates/oracle/src/generated_compare.rs	HEADER_API_MARK	constant	private		
-sym	crates/oracle/src/generated_compare.rs	HEADER_PREFIXES	constant	private		The comments that open a generated header, in the web and PHP, Java and Kotlin style and in the Python style; a deliberate copy of the wr...
-sym	crates/oracle/src/generated_compare.rs	HEADER_SEARCH_LINES	constant	private		How many lines a header is looked for in: PHP opens its files with `<?php`.
-sym	crates/oracle/src/generated_compare.rs	HEADER_SUFFIX	constant	private		
-sym	crates/oracle/src/generated_compare.rs	PYPI_PREFIX	constant	private		What a Python generator's `use` string starts with; its header names the distribution without it.
-sym	crates/oracle/src/generated_compare.rs	RUST_MANIFEST_VERSION	constant	private		The manifest version the Rust writer writes.
-sym	crates/oracle/src/generated_compare.rs	TOKEN_COMPARED_EXTENSIONS	constant	private		The extensions of the web languages compared as token streams; the native languages are [`NativeLanguage`]'s.
-sym	crates/oracle/src/generated_compare.rs	TYPESCRIPT_EXTENSIONS	constant	private		The extensions where the two formatter rewrites are normalised.
-sym	crates/oracle/src/generated_compare.rs	UNION_START_PREDECESSORS	constant	private		The tokens a union's leading `|` follows: it starts a type, so it is no operator.
-sym	crates/oracle/src/generated_compare.rs	comparable_tokens	function	private	3	The tokens of a file, with the two TypeScript formatter rewrites undone in `.ts` and `.tsx`: a `,` right before a closing `>`, and the le...
-sym	crates/oracle/src/generated_compare.rs	ends_where_a_union_starts	function	private	2	Whether a `|` after `tokens` starts a union: it follows one of `UNION_START_PREDECESSORS`, or an arrow, which the tokenizer splits as `=`...
-sym	crates/oracle/src/generated_compare.rs	equal_bytes_hash_mismatch	function	private	2	The TypeScript hash of a file whose bytes are equal on both sides must equal the Rust one.
-sym	crates/oracle/src/generated_compare.rs	file_hash_mismatches	function	private	3	The `source` and `sha256` of one Rust manifest entry against the bytes on disk.
-sym	crates/oracle/src/generated_compare.rs	file_tokens	function	pub(crate)		The tokens of a generated file as its language reads them, each a slice of `text`.
-sym	crates/oracle/src/generated_compare.rs	generated_file_mismatch	function	pub		The one mismatch of a generated file whose token streams differ: its pointer is `/<path>`, `expected` and `actual` the differing token text.
-sym	crates/oracle/src/generated_compare.rs	generated_file_pointer	function	pub	2	The pointer of the mismatch of a generated file.
-sym	crates/oracle/src/generated_compare.rs	holding_directory	function	pub		The manifest directory, among `directories`, that holds `path`, the deepest first.
-sym	crates/oracle/src/generated_compare.rs	is_token_compared	function	pub		Whether `path` is compared as a token stream once it is generated output.
-sym	crates/oracle/src/generated_compare.rs	is_word_character	function	pub(crate)	3	A word character: ASCII letters and digits, `_`, `$` and every non-ASCII character.
-sym	crates/oracle/src/generated_compare.rs	manifest_directory	function	pub		The directory of a manifest path, `None` when `path` is no manifest.
-sym	crates/oracle/src/generated_compare.rs	manifest_files	function	private	3	
-sym	crates/oracle/src/generated_compare.rs	manifest_v2_mismatches	function	pub		The mismatches of a Rust manifest at `manifest_path` against the TypeScript one: version 2, each `source` and `sha256` the SHA-256 of the...
-sym	crates/oracle/src/generated_compare.rs	normalized_header	function	private	3	The text with its generated header, when one of its first lines is, written as `<comment mark> Generated by <generator> (<short id>) from...
-sym	crates/oracle/src/generated_compare.rs	normalized_header_line	function	private	2	`line` as a normalised header, `None` when it is no generated header.
-sym	crates/oracle/src/generated_compare.rs	path_list	function	private	3	
-sym	crates/oracle/src/generated_compare.rs	quoted_length	function	pub(crate)	2	The length of a quoted string, its closing quote included; an unterminated one ends at its line.
-sym	crates/oracle/src/generated_compare.rs	rust_short_id	function	private	2	The short id of a Rust header's `seampact <version> (<short id>)`.
-sym	crates/oracle/src/generated_compare.rs	source_tokens	function	private	2	The tokens of a JavaScript, TypeScript or JSON text, whitespace aside: a comment, a string or a template literal is one token, a word one...
-sym	crates/oracle/src/generated_compare.rs	template_length	function	private	2	The length of a template literal, its `${...}` substitutions included.
-sym	crates/oracle/src/generated_compare.rs	text_member	function	private	3	
-sym	crates/oracle/src/generated_compare.rs	token_length	function	pub(crate)	2	The length in bytes of the token `rest` starts with, `first` its first character; always on a character boundary and at least that charac...
-sym	crates/oracle/src/generated_compare.rs	typescript_short_id	function	private	2	The short id of a TypeScript header's `<package> <version>`; a package the registry does not name keeps its name, as a probe's package na...
-sym	crates/oracle/src/generated_compare.rs	unhashed_manifest_paths	function	pub(crate)		The listed paths whose `source` or `sha256` is not the hash of the file now in `directory`.
-sym	crates/oracle/src/generated_compare.rs	value_mismatch	function	private	7	
-sym	crates/oracle/src/generated_compare.rs	with_generator_version_token	function	private	3	The tokens with each version literal that holds one of `versions` replaced by one fixed token.
-file	crates/oracle/src/generator_version.rs	The two generator versions the oracle sets side by side: the one the frozen fixtures were recorded with and the one of the Rust build.
-sym	crates/oracle/src/generator_version.rs	RECORDED_TYPESCRIPT_VERSION	constant	pub(crate)		The version of the TypeScript generators the frozen fixtures were recorded with; the stub runtime packages of every case tree and the gen...
+file	crates/oracle/src/generated_manifest.rs	The manifest of a generated directory: the hashes it holds against the bytes on disk.
+sym	crates/oracle/src/generated_manifest.rs	GENERATED_MANIFEST_FILE	constant	pub		The manifest every output directory of a generated write holds.
+sym	crates/oracle/src/generated_manifest.rs	holds_hash_on_disk	function	private	2	Whether the `source` and `sha256` of one manifest entry are the hash of its file on disk.
+sym	crates/oracle/src/generated_manifest.rs	manifest_directory	function	pub(crate)		The directory of a manifest path, `None` when `path` is no manifest.
+sym	crates/oracle/src/generated_manifest.rs	text_member	function	private	4	
+sym	crates/oracle/src/generated_manifest.rs	unhashed_manifest_paths	function	pub(crate)		The listed paths whose `source` or `sha256` is not the hash of the file now in `directory`.
+file	crates/oracle/src/generator_version.rs	The two generator versions the oracle knows: the one the stub runtime packages of the case trees were recorded with and the one of the Ru...
+sym	crates/oracle/src/generator_version.rs	RECORDED_TYPESCRIPT_VERSION	constant	pub(crate)		The version of the TypeScript generators the frozen fixtures were recorded with, which the stub runtime packages of every case tree carry.
 sym	crates/oracle/src/generator_version.rs	RUST_VERSION	constant	pub(crate)		The version of the Rust build, which its outputs may name.
-file	crates/oracle/src/glob.rs	The two fixture globs: the command line's, which also matches below a path, and an entry's of `differences.yaml`, which matches whole pat...
-sym	crates/oracle/src/glob.rs	ANY_SEGMENTS	constant	private		The segment of an entry glob that matches any number of segments.
+file	crates/oracle/src/glob.rs	The fixture glob of the command line, which also matches below a path.
 sym	crates/oracle/src/glob.rs	FixtureGlob	struct	pub		The glob of `cargo xtask oracle [<glob>]`: `**` any path, `*` one segment, `?` one character; a glob also matches every path below what i...
-sym	crates/oracle/src/glob.rs	FixtureGlob.matches	method	pub	5	Whether `path` matches the glob, or lies below a path that does.
+sym	crates/oracle/src/glob.rs	FixtureGlob.matches	method	pub	4	Whether `path` matches the glob, or lies below a path that does.
 sym	crates/oracle/src/glob.rs	FixtureGlob.new	method	pub		The glob of a command-line pattern.
 sym	crates/oracle/src/glob.rs	GlobToken	enum	private		One element of a command-line glob, matched against characters.
 sym	crates/oracle/src/glob.rs	SEGMENT_SEPARATOR	constant	private		The separator of path segments.
-sym	crates/oracle/src/glob.rs	entry_glob_matches	function	pub		Whether `path` matches an entry glob of `applies.fixtures` or `applies.path`: `*` within one segment, `**` any number of segments (so `di...
-sym	crates/oracle/src/glob.rs	segment_matches	function	private	2	Whether one path segment matches one glob segment, `*` matching any characters.
-sym	crates/oracle/src/glob.rs	segments_match	function	private	2	
 sym	crates/oracle/src/glob.rs	tokens_match	function	private	2	
 file	crates/oracle/src/job_threads.rs	Independent jobs run on a few threads, their results given in job order so a run's output never depends on thread timing.
 sym	crates/oracle/src/job_threads.rs	DEFAULT_THREADS	constant	private		The threads a run uses without [`THREADS_VARIABLE`]: the machine is shared with other builds.
@@ -178,25 +123,23 @@ sym	crates/oracle/src/job_threads.rs	run_in_job_order	function	pub(crate)		Runs 
 sym	crates/oracle/src/job_threads.rs	thread_cap	function	pub(crate)		The thread cap `setting` (the value of [`THREADS_VARIABLE`]) names, the default when absent.
 sym	crates/oracle/src/job_threads.rs	thread_cap_from_environment	function	pub		The thread cap of the process environment: [`THREADS_VARIABLE`], 4 when it is not set.
 file	crates/oracle/src/lib.rs	The oracle harness of the Rust port: the acceptance test of every port lane.
-sym	crates/oracle/src/lib.rs	bless	module	private		
+sym	crates/oracle/src/lib.rs	bless	module	private	2	
 sym	crates/oracle/src/lib.rs	compare	module	private		
-sym	crates/oracle/src/lib.rs	differences	module	private	2	
 sym	crates/oracle/src/lib.rs	error	module	private		
 sym	crates/oracle/src/lib.rs	expected	module	private	2	
 sym	crates/oracle/src/lib.rs	failing_files	module	private		
 sym	crates/oracle/src/lib.rs	fixtures	module	private	2	
-sym	crates/oracle/src/lib.rs	generated_compare	module	private		
+sym	crates/oracle/src/lib.rs	generated_manifest	module	private		
 sym	crates/oracle/src/lib.rs	generator_version	module	private		
 sym	crates/oracle/src/lib.rs	glob	module	private		
 sym	crates/oracle/src/lib.rs	job_threads	module	private		
-sym	crates/oracle/src/lib.rs	matcher	module	private		
 sym	crates/oracle/src/lib.rs	native_tokens	module	private		
 sym	crates/oracle/src/lib.rs	native_tree	module	private		
 sym	crates/oracle/src/lib.rs	php_install	module	private		
-sym	crates/oracle/src/lib.rs	raw_text	module	private		
 sym	crates/oracle/src/lib.rs	rule_ids	module	private		
 sym	crates/oracle/src/lib.rs	run	module	private		
 sym	crates/oracle/src/lib.rs	run_root	module	private		
+sym	crates/oracle/src/lib.rs	source_tokens	module	private		
 sym	crates/oracle/src/lib.rs	stabilized	module	private		
 sym	crates/oracle/src/lib.rs	subject	module	private	2	
 sym	crates/oracle/src/lib.rs	time_limit	module	private		
@@ -214,23 +157,6 @@ sym	crates/oracle/src/lib.rs	tool_verdict	module	private
 sym	crates/oracle/src/lib.rs	ustar_listing	module	private		
 sym	crates/oracle/src/lib.rs	verdict	module	private		
 sym	crates/oracle/src/lib.rs	yaml_value	module	private		
-file	crates/oracle/src/matcher.rs	Matching mismatches against the entries of `differences.yaml`, and the entries left stale.
-sym	crates/oracle/src/matcher.rs	ANY_SEGMENT	constant	private		The pointer segment of an entry that matches any one segment.
-sym	crates/oracle/src/matcher.rs	CODE_SEGMENTS	constant	private		The last pointer segments a `code-renamed` change accepts.
-sym	crates/oracle/src/matcher.rs	ComparedFile	struct	pub		Where a compared file sits: its fixture and what the file is.
-sym	crates/oracle/src/matcher.rs	DifferenceLedger	struct	pub		The entries of a run, with what each has matched so far.
-sym	crates/oracle/src/matcher.rs	DifferenceLedger.new	method	pub		A ledger of `differences`, none matched yet.
-sym	crates/oracle/src/matcher.rs	DifferenceLedger.record_compared	method	pub		Records that `compared` was compared, so the entries in its scope can go stale.
-sym	crates/oracle/src/matcher.rs	DifferenceLedger.stale_ids	method	pub		The ids of the entries whose scope held a compared file and that matched no mismatch.
-sym	crates/oracle/src/matcher.rs	DifferenceLedger.take	method	pub	3	How the entries take `mismatch` in `compared`; each entry that accepts it counts it.
-sym	crates/oracle/src/matcher.rs	LedgerEntry	struct	private	2	
-sym	crates/oracle/src/matcher.rs	MESSAGE_SEGMENTS	constant	private		The last pointer segments a `message` change accepts.
-sym	crates/oracle/src/matcher.rs	MatchOutcome	enum	pub		How the entries take one mismatch.
-sym	crates/oracle/src/matcher.rs	change_matches	function	private	2	
-sym	crates/oracle/src/matcher.rs	entry_matches	function	pub	2	Whether an entry accepts a mismatch, as `scripts/oracle/README.md` states.
-sym	crates/oracle/src/matcher.rs	is_in_scope	function	private	2	Whether a compared file is in an entry's scope: fixture glob, output, api and half.
-sym	crates/oracle/src/matcher.rs	is_whole_file_only_on_one_side	function	private	2	A missing or extra whole file is a mismatch at the root: no entry accepts it, whatever pointer the schema lets it name.
-sym	crates/oracle/src/matcher.rs	pointer_matches	function	private	2	Whether a pointer matches an entry's pointer segment by segment, `*` matching any one segment.
 file	crates/oracle/src/native_tokens.rs	The token streams the native generators' files compare as: PHP, Java and Kotlin whitespace aside, Python with its `NEWLINE`, `INDENT` and...
 sym	crates/oracle/src/native_tokens.rs	DEDENT_TOKEN	constant	private		Written once per level a logical line is indented less than the one before.
 sym	crates/oracle/src/native_tokens.rs	INDENT_TOKEN	constant	private		Written where a logical line is indented one level deeper than the one before.
@@ -275,26 +201,6 @@ sym	crates/oracle/src/php_install.rs	RUNTIMES	constant	private		The seampact run
 sym	crates/oracle/src/php_install.rs	RUNTIME_VERSION_FILE	constant	private		
 sym	crates/oracle/src/php_install.rs	install_php_packages	function	pub		Writes into `root` what Composer installs for a PHP app, its runtime at this build's version, and a `composer.json` when `root` holds none.
 sym	crates/oracle/src/php_install.rs	write	function	private	4	
-file	crates/oracle/src/raw_text.rs	The text of a JSON file with the accepted differences taken out, so what is left can be held to byte identity: layout, string escapes, nu...
-sym	crates/oracle/src/raw_text.rs	ACCEPTED_VALUE_MARK	constant	private		What stands in the text for a value that an intended difference accepts.
-sym	crates/oracle/src/raw_text.rs	AcceptedPointers	struct	pub(crate)		The pointers of the accepted mismatches of one file, by what they accept.
-sym	crates/oracle/src/raw_text.rs	AcceptedPointers.is_empty	method	pub(crate)		Whether no mismatch was accepted.
-sym	crates/oracle/src/raw_text.rs	AcceptedPointers.note	method	pub(crate)		Notes the pointer of a mismatch an entry accepted.
-sym	crates/oracle/src/raw_text.rs	MemberOrder	enum	pub(crate)	3	Whether the members of an object are held to the order they are written in.
-sym	crates/oracle/src/raw_text.rs	RawChild	struct	private	2	
-sym	crates/oracle/src/raw_text.rs	RawContainer	struct	private	2	
-sym	crates/oracle/src/raw_text.rs	RawNode	enum	private		A scanned JSON text, scalars as written and every container with its layout.
-sym	crates/oracle/src/raw_text.rs	Scanner	struct	private	2	
-sym	crates/oracle/src/raw_text.rs	Scanner.bare_token	method	private	2	A number, `true`, `false` or `null` as written.
-sym	crates/oracle/src/raw_text.rs	Scanner.child	method	private	5	
-sym	crates/oracle/src/raw_text.rs	Scanner.container	method	private	5	
-sym	crates/oracle/src/raw_text.rs	Scanner.node	method	private	3	
-sym	crates/oracle/src/raw_text.rs	Scanner.skip_whitespace	method	private	2	
-sym	crates/oracle/src/raw_text.rs	Scanner.string_token	method	private	3	A string token as written, quotes included.
-sym	crates/oracle/src/raw_text.rs	identical_outside_accepted	function	pub(crate)		Whether `expected_text` and `actual_text` are byte identical once the accepted values are marked and the accepted members dropped on both...
-sym	crates/oracle/src/raw_text.rs	render	function	private	2	
-sym	crates/oracle/src/raw_text.rs	render_container	function	private	2	
-sym	crates/oracle/src/raw_text.rs	scan	function	private	2	
 file	crates/oracle/src/rule_ids.rs	The rule ids the stages declare, held against the keys of `fixtures/expected/rule-coverage.json`.
 sym	crates/oracle/src/rule_ids.rs	BlessedRuleCoverage	struct	pub(crate)		`rule-coverage.json` as a bless run writes it.
 sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds	struct	pub(crate)		The rule ids the fixtures' diagnostics reported, each with those fixtures in run order.
@@ -334,7 +240,7 @@ sym	crates/oracle/src/run.rs	Run.expected_deltas_by_api	method	private	2	The exp
 sym	crates/oracle/src/run.rs	Run.expected_path	method	private	4	
 sym	crates/oracle/src/run.rs	Run.file_mismatches	method	private	2	
 sym	crates/oracle/src/run.rs	Run.half_diagnostics_name_of	method	private	2	
-sym	crates/oracle/src/run.rs	Run.note_failure	method	private	3	Keeps the first failure of the run, and every failing file with its first mismatch.
+sym	crates/oracle/src/run.rs	Run.note_failure	method	private	2	Keeps the first failure of the run, and every failing file with its first mismatch.
 sym	crates/oracle/src/run.rs	Run.note_internal_error	method	private	6	Fails the run on a subject's internal error, as a problem naming where it happened.
 sym	crates/oracle/src/run.rs	Run.recorded_calls	method	private	2	The recorded schema service calls of `api`, none when the fixture has no file for it.
 sym	crates/oracle/src/run.rs	Run.refuse_to_bless_not_ported	method	private	5	Fails a bless run on an output the subject cannot produce yet, so nothing is written.
@@ -349,12 +255,10 @@ sym	crates/oracle/src/run.rs	compiled_only	function	private	2	The mismatch of a 
 sym	crates/oracle/src/run.rs	delta_name_of	function	private	2	The delta file beside the half diagnostics file `name`, `None` for any other file.
 sym	crates/oracle/src/run.rs	expected_files_of	function	private	2	The expected files of each fixture, every one checked to be JSON: a file no reader can parse fails the run whatever the subject has ported.
 sym	crates/oracle/src/run.rs	half_diagnostics_name	function	private	2	The diagnostics file beside the delta file `delta_name`, `None` for a name with no `.json`.
-sym	crates/oracle/src/run.rs	is_unobservable_member_order	function	private	2	A member order mismatch in a half delta.
 sym	crates/oracle/src/run.rs	refuse_unknown_half	function	private	2	
 sym	crates/oracle/src/run.rs	replayed_calls_value	function	private	3	The schema-calls file the subject's answers give: the recorded calls with their answers replaced, an absent answer omitted.
 sym	crates/oracle/src/run.rs	run_oracle	function	pub		Runs the oracle on the repository at `repository_root` with `subject` as the compiler.
 sym	crates/oracle/src/run.rs	selected_fixtures	function	private	4	
-sym	crates/oracle/src/run.rs	text_member_order	function	private	2	Half deltas compare without member order, as `is_unobservable_member_order` holds them.
 sym	crates/oracle/src/run.rs	tree_problems	function	private	2	The whole-tree problems: expected outputs of no compiled fixture, `excluded.json` keys naming no fixture.
 file	crates/oracle/src/run_root.rs	The run root of a CLI case: a fresh copy of its `tree/` in a temporary directory, with the bare repository of its `git-source/` beside th...
 sym	crates/oracle/src/run_root.rs	COMPOSER_FILE	constant	private		
@@ -379,6 +283,15 @@ sym	crates/oracle/src/run_root.rs	install_packages_of_php_project	function	priva
 sym	crates/oracle/src/run_root.rs	prepared_run_root	function	pub		A fresh run root for `case`: its tree copied, its git source built when it has one.
 sym	crates/oracle/src/run_root.rs	restamp_stub_package_versions	function	private	2	Gives the Rust version to each stub `@seampact/*` package of the tree whose `version` is the recorded TypeScript one, as the Rust build c...
 sym	crates/oracle/src/run_root.rs	restamped_manifest	function	private	2	The text of a `package.json` whose `version` is the recorded TypeScript version, written with the Rust version; `None` for any other mani...
+file	crates/oracle/src/source_tokens.rs	The tokens of a generated file as its language reads them: where a version literal is found.
+sym	crates/oracle/src/source_tokens.rs	WEB_EXTENSIONS	constant	private		The extensions of the web languages read as tokens; the native languages are [`NativeLanguage`]'s.
+sym	crates/oracle/src/source_tokens.rs	file_tokens	function	pub(crate)		The tokens of a generated file as its language reads them, each a slice of `text`.
+sym	crates/oracle/src/source_tokens.rs	has_tokens	function	pub(crate)		Whether the file at `path` is in a language read as tokens.
+sym	crates/oracle/src/source_tokens.rs	is_word_character	function	pub(crate)	3	A word character: ASCII letters and digits, `_`, `$` and every non-ASCII character.
+sym	crates/oracle/src/source_tokens.rs	quoted_length	function	pub(crate)	2	The length of a quoted string, its closing quote included; an unterminated one ends at its line.
+sym	crates/oracle/src/source_tokens.rs	source_tokens	function	private	2	The tokens of a JavaScript, TypeScript or JSON text, whitespace aside: a comment, a string or a template literal is one token, a word one...
+sym	crates/oracle/src/source_tokens.rs	template_length	function	private	2	The length of a template literal, its `${...}` substitutions included.
+sym	crates/oracle/src/source_tokens.rs	token_length	function	pub(crate)	2	The length in bytes of the token `rest` starts with, `first` its first character; always on a character boundary and at least that charac...
 file	crates/oracle/src/stabilized.rs	What a blessed expected file holds in place of what changes between runs and releases: the run root and the version of this workspace.
 sym	crates/oracle/src/stabilized.rs	COMPILER_NAME_PREFIX	constant	private		The tokens of the `compiler` member of a bundle manifest around the name, which the manifest writes before the version.
 sym	crates/oracle/src/stabilized.rs	COMPILER_VERSION_PREFIX	constant	private		
@@ -426,13 +339,13 @@ sym	crates/oracle/src/time_limit.rs	State	struct	private
 sym	crates/oracle/src/time_limit.rs	TimeLimitAction	typedef	pub		What runs on the watching thread when a fixture passes the limit while the subject is still working on it, given the fixture path and the...
 sym	crates/oracle/src/time_limit.rs	Watched	struct	private		The fixture being compared and when it stops being on time.
 sym	crates/oracle/src/time_limit.rs	watch	function	private	2	
-file	crates/oracle/src/tool_bless.rs	The expected files of a bless run for the CLI cases, a transcript, a recorded call or a native tree, in the shape the comparison reads.
+file	crates/oracle/src/tool_bless.rs	The expected files of a bless run for the CLI cases, a transcript, a recorded call or a native tree: what the comparison holds the files to.
 sym	crates/oracle/src/tool_bless.rs	TARBALL_EXTENSION	constant	private		The extension of a written archive, whose entries the expected files list.
 sym	crates/oracle/src/tool_bless.rs	blessed_written_files	function	private	3	The `written` member of a blessed file: each file written under `root`, in path order.
 sym	crates/oracle/src/tool_bless.rs	native_tree_files	function	pub(crate)		The tree of a native case in `tree_directory`: each file written under `root` in its stable form, and the deletion of each file of the tr...
 sym	crates/oracle/src/tool_bless.rs	number	function	private	4	
 sym	crates/oracle/src/tool_bless.rs	recorded_call_text	function	pub(crate)		The file of a recorded call with what the replay in `root` gave: the call is kept, `result` (already stable) and the written files are re...
-sym	crates/oracle/src/tool_bless.rs	stable_files_in_order	function	private	3	The files written under `root` as the expected side holds them, in path order, once every written manifest has been checked to hash the f...
+sym	crates/oracle/src/tool_bless.rs	stable_files_in_order	function	pub(crate)	3	The files written under `root` as the expected side holds them, in path order, once every written manifest has been checked to hash the f...
 sym	crates/oracle/src/tool_bless.rs	transcript_text	function	pub(crate)		The `cli/transcript.json` of a command that ran in `root`.
 sym	crates/oracle/src/tool_bless.rs	written_state	function	private	2	One written file: its hash, its text when UTF-8 and the entries of an archive.
 file	crates/oracle/src/tool_cases.rs	The tool cases of layer 3.2 and their expected files, read as `scripts/oracle/README.md` ("Tool outputs") writes them.
@@ -473,22 +386,15 @@ sym	crates/oracle/src/tool_cases.rs	read_diff_case	function	pub		Reads the diff 
 sym	crates/oracle/src/tool_cases.rs	read_expected_transcript	function	pub		Reads one `cli/transcript.json`.
 sym	crates/oracle/src/tool_cases.rs	read_merge_case	function	pub		Reads `merge.json` of the case at `case_path` and the expected IR of each input.
 sym	crates/oracle/src/tool_cases.rs	read_recorded_tool_file	function	pub		Reads one `<unit>/<NN>-<function>.json`.
-file	crates/oracle/src/tool_compare.rs	The comparisons of tool outputs: OpenAPI YAML parsed, texts line by line, the bundle manifest normalised, written files by hash and text.
-sym	crates/oracle/src/tool_compare.rs	BUNDLE_MANIFEST_FILE	constant	pub		The file name of a bundle manifest, compared once normalised wherever it is written.
-sym	crates/oracle/src/tool_compare.rs	OPENAPI_DOCUMENT_START	constant	private		The first line of an OpenAPI document the emitters write.
+file	crates/oracle/src/tool_compare.rs	The comparisons of tool outputs: texts line by line, written files by hash, text and archive listing.
 sym	crates/oracle/src/tool_compare.rs	file_mismatches	function	private	2	
-sym	crates/oracle/src/tool_compare.rs	is_openapi_document	function	private	2	Whether the written file is an OpenAPI YAML document, which compares parsed.
 sym	crates/oracle/src/tool_compare.rs	line_mismatches	function	pub		Every line that differs between two texts, each at the pointer `/<line index>`; a line only in one text is `Added` or `Removed`.
 sym	crates/oracle/src/tool_compare.rs	line_mismatches_below	function	private	2	
 sym	crates/oracle/src/tool_compare.rs	listing_mismatches	function	private	2	The archive's listing against the expected one, each mismatch below `<pointer>/ustar`.
-sym	crates/oracle/src/tool_compare.rs	manifest_mismatches	function	pub		Every difference between two manifests once normalised, as a byte comparison of the texts.
-sym	crates/oracle/src/tool_compare.rs	normalized_manifest	function	pub		The manifest text with `/compiler` set to `null`, rewritten by the canonical writer: the TypeScript and the Rust builds name different co...
 sym	crates/oracle/src/tool_compare.rs	only_in_one	function	private	3	
 sym	crates/oracle/src/tool_compare.rs	sha256_hex	function	pub		The lowercase hexadecimal SHA-256 of `bytes`, as the expected files write it; a deliberate copy of the writer's, so the oracle stays inde...
-sym	crates/oracle/src/tool_compare.rs	unparsable	function	pub(crate)	4	
+sym	crates/oracle/src/tool_compare.rs	unparsable	function	pub(crate)	2	
 sym	crates/oracle/src/tool_compare.rs	written_mismatches	function	pub		Every difference between the files expected written and those written, each at the pointer `/<path>`: a path in one side only, then per p...
-sym	crates/oracle/src/tool_compare.rs	yaml_document_mismatches	function	private	2	The mismatches of two OpenAPI documents, parsed, each below `pointer`.
-sym	crates/oracle/src/tool_compare.rs	yaml_mismatches	function	pub		Every difference between two OpenAPI YAML texts, both parsed: values and member order count, quoting and wrapping do not.
 file	crates/oracle/src/tool_discovery.rs	The tool cases that have a case file of their own, found below `fixtures/` as `scripts/oracle/tool-cases.ts` finds them.
 sym	crates/oracle/src/tool_discovery.rs	NODE_MODULES	constant	private		
 sym	crates/oracle/src/tool_discovery.rs	ToolCaseKind	enum	pub		The kind of a case directory, read from the files it holds.
@@ -505,21 +411,19 @@ file	crates/oracle/src/tool_outputs.rs	The files of one tool case on both sides,
 sym	crates/oracle/src/tool_outputs.rs	CaseOutcome	enum	pub(crate)		What one tool case gave.
 sym	crates/oracle/src/tool_outputs.rs	ComparedOutput	struct	pub(crate)		One compared file and its mismatches, with both texts for the failure's context.
 sym	crates/oracle/src/tool_outputs.rs	NamedOutput	struct	pub(crate)		One tool output file: its name under the case's expected directory and its text.
-sym	crates/oracle/src/tool_outputs.rs	OutputFormat	enum	pub(crate)		How a tool output file is compared.
-sym	crates/oracle/src/tool_outputs.rs	api_output_file	function	pub(crate)		The [`OutputFile`] of an output of `api`.
+sym	crates/oracle/src/tool_outputs.rs	OutputFormat	enum	pub(crate)		How the mismatches of a tool output file are named; every format compares exactly.
 sym	crates/oracle/src/tool_outputs.rs	below	function	pub(crate)	4	The mismatches below `prefix`: each pointer is prefixed, a text-only mismatch kept as it is.
 sym	crates/oracle/src/tool_outputs.rs	blessed_outputs	function	pub(crate)		What a bless run writes below `case_directory`: every actual output, and the deletion of each expected one the run no longer produces.
 sym	crates/oracle/src/tool_outputs.rs	compare_outputs	function	pub(crate)		Every file of both sides compared by name: a file on one side only is a mismatch at the root.
 sym	crates/oracle/src/tool_outputs.rs	expected_output	function	pub(crate)		The file `name` below `case_directory`, when it exists.
 sym	crates/oracle/src/tool_outputs.rs	file_mismatches	function	private	2	
 sym	crates/oracle/src/tool_outputs.rs	json_output	function	pub(crate)		A JSON output the subject gave, written as the oracle writes JSON files.
-sym	crates/oracle/src/tool_outputs.rs	output_file	function	pub(crate)		The [`OutputFile`] of an output with no api.
 sym	crates/oracle/src/tool_outputs.rs	stabilized_by_name	function	private	3	
 sym	crates/oracle/src/tool_outputs.rs	whole_value	function	private	3	
-file	crates/oracle/src/tool_run.rs	One tool run: every selected tool case run by a [`ToolSubject`] and compared with its expected files under the intended differences, one ...
-sym	crates/oracle/src/tool_run.rs	BUNDLE_OUTPUTS	constant	private	2	The expected files of a bundle case, each with its output and format.
+file	crates/oracle/src/tool_run.rs	One tool run: every selected tool case run by a [`ToolSubject`] and compared with its expected files, one tally per tool.
+sym	crates/oracle/src/tool_run.rs	BUNDLE_OUTPUTS	constant	private	2	The expected files of a bundle case, each with its format.
 sym	crates/oracle/src/tool_run.rs	CONVERTED_IR_FILE	constant	private		The IR of a converted OpenAPI case.
-sym	crates/oracle/src/tool_run.rs	DIFF_TABLE_CASE	constant	private		How the verdict and `differences.yaml` name the global diff table case, which has no path.
+sym	crates/oracle/src/tool_run.rs	DIFF_TABLE_CASE	constant	private		How the verdict names the global diff table case, which has no path.
 sym	crates/oracle/src/tool_run.rs	DIFF_TABLE_FILE	constant	private		The expected file of the global diff table case, under `fixtures/expected/`.
 sym	crates/oracle/src/tool_run.rs	OPENAPI_OPTIONS_FILE	constant	private		The options file of a fixture or converted OpenAPI case.
 sym	crates/oracle/src/tool_run.rs	PlannedApis	struct	private		The apis of one fixture that lint and openapi run for.
@@ -553,9 +457,7 @@ sym	crates/oracle/src/tool_run.rs	read_optional_json	function	private	4	The JSON
 sym	crates/oracle/src/tool_run.rs	run_tools	function	pub		Runs every selected tool case of the repository at `repository_root` with `subject`.
 sym	crates/oracle/src/tool_run.rs	start_rank	function	private	2	Where the jobs of `tool` start: the slowest tools first, the others after them in [`Tool::ALL`] order.
 file	crates/oracle/src/tool_run_cli.rs	The CLI cases of a tool run: the command's transcript, and each call it recorded replayed on a fresh run root.
-sym	crates/oracle/src/tool_run_cli.rs	FETCH_BUNDLE_FUNCTION	constant	private		The recorded function whose result holds a bundle manifest.
 sym	crates/oracle/src/tool_run_cli.rs	GENERATE_COMMAND	constant	private		The command whose written files a native case compares with the recorded tree.
-sym	crates/oracle/src/tool_run_cli.rs	GeneratedSplit	struct	private		The written files of one command split by how they compare: generated files as token streams, manifests by their hashes, and the rest (do...
 sym	crates/oracle/src/tool_run_cli.rs	NATIVE_EXIT	constant	private		The exit code a native case expects of each of its commands: the 1.x runtimes pass their own `generate` and `check`.
 sym	crates/oracle/src/tool_run_cli.rs	NOT_BUILT_CODE	constant	private		The code of the answer a build gives for a first-party target whose family is not ported yet.
 sym	crates/oracle/src/tool_run_cli.rs	STDERR_STREAM	constant	pub(crate)		
@@ -566,6 +468,7 @@ sym	crates/oracle/src/tool_run_cli.rs	ToolRun.blessed_native_command_case	method
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.cli_case	method	pub(crate)		Runs the steps of a CLI case on one root, comparing each command with its transcript or blessing it; the first command not ported, or fai...
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.cli_transcript	method	private	3	What the subject answered for `command`: its transcript, or the outcome that ends the case (not ported, not built, or an internal error).
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.command_case	method	private	2	
+sym	crates/oracle/src/tool_run_cli.rs	ToolRun.native_tree_mismatches	method	private	2	The files a command of a native case wrote against its recorded tree, which only `generate` writes; the problem when a written manifest d...
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.plan_recorded	method	pub(crate)		One job per recorded call of the unit of `tool` under each selected CLI case.
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.recorded_case	method	private	2	
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.recorded_case_named	method	pub(crate)		Replays the recorded call `name` of the CLI case at `case_path`.
@@ -574,30 +477,20 @@ sym	crates/oracle/src/tool_run_cli.rs	ToolRun.run_steps_before	method	private		R
 sym	crates/oracle/src/tool_run_cli.rs	answers_not_built	function	private	3	Whether the Rust build answered a family or native case with the refusal of a target it has not built: the case is not ported yet, never ...
 sym	crates/oracle/src/tool_run_cli.rs	apply_file_step	function	private	3	Applies a `write` or `remove` step under `root`; a path to remove that is absent, or a file that cannot be written, is a case error.
 sym	crates/oracle/src/tool_run_cli.rs	blessed_file_outcome	function	private	3	The blessed file at `path`, or the reason it cannot be written as an internal error.
-sym	crates/oracle/src/tool_run_cli.rs	compared_fields	function	private	2	One compared output per field, all named after the transcript file of the step.
 sym	crates/oracle/src/tool_run_cli.rs	exit_mismatches	function	private	2	
-sym	crates/oracle/src/tool_run_cli.rs	expected_bytes_below	function	private	2	
-sym	crates/oracle/src/tool_run_cli.rs	file_only_on_one_side	function	private	3	
-sym	crates/oracle/src/tool_run_cli.rs	generated_mismatch	function	private	2	The one mismatch of a generated file: present on one side only, not text, or its tokens.
 sym	crates/oracle/src/tool_run_cli.rs	in_utf16_order	function	pub(crate)	2	`paths` in UTF-16 code unit order, as the TypeScript harness sorts the removed files.
 sym	crates/oracle/src/tool_run_cli.rs	is_generate	function	private	3	
-sym	crates/oracle/src/tool_run_cli.rs	manifest_directories_on_disk	function	private	2	The directories of the manifests under `root` once the step ran, so a file rewritten without its manifest still belongs to its generated ...
-sym	crates/oracle/src/tool_run_cli.rs	manifest_file_mismatches	function	private	2	The mismatches of a manifest written by one side or both.
-sym	crates/oracle/src/tool_run_cli.rs	manifest_owner	function	private	2	The owner a written manifest of `directory` names, the TypeScript one first.
+sym	crates/oracle/src/tool_run_cli.rs	naming_the_text	function	private	3	The mismatches of two texts that differ: those of their fields, else one of the text itself.
 sym	crates/oracle/src/tool_run_cli.rs	native_bless_problem	function	private	2	Why the answer to a command of a native case cannot be blessed.
-sym	crates/oracle/src/tool_run_cli.rs	path_below	function	private	3	
 sym	crates/oracle/src/tool_run_cli.rs	read_text	function	private	3	
 sym	crates/oracle/src/tool_run_cli.rs	run_root_of	function	private	3	
-sym	crates/oracle/src/tool_run_cli.rs	short_ids_of_family_case	function	private	5	`text` with the first-party package names as short ids when `cli_case` runs a family, whose 1.x package the TypeScript side names; any ot...
-sym	crates/oracle/src/tool_run_cli.rs	split_generated	function	private	2	
 sym	crates/oracle/src/tool_run_cli.rs	string_list	function	private	2	
-sym	crates/oracle/src/tool_run_cli.rs	unit_output	function	private	2	
-sym	crates/oracle/src/tool_run_cli.rs	without_manifest_compiler	function	private	3	The fetch result with `/manifest/compiler` set to `null`, as a bundle manifest is compared: the TypeScript and the Rust builds name diffe...
-file	crates/oracle/src/tool_settlement.rs	The settlement of tool case outcomes, one after the other in case order: counts, the ledger of intended differences and the verdict's fai...
-sym	crates/oracle/src/tool_settlement.rs	ToolSettlement	struct	pub(crate)		The ledger and the verdict that settled outcomes go into.
-sym	crates/oracle/src/tool_settlement.rs	ToolSettlement.into_verdict	method	pub(crate)		The verdict with `tallies`, and a problem for each difference that matched no mismatch; a bless run compares nothing, so no difference is...
+sym	crates/oracle/src/tool_run_cli.rs	transcript_mismatches	function	private	2	The mismatches of each field of a transcript that is not the recorded one.
+file	crates/oracle/src/tool_settlement.rs	The settlement of tool case outcomes, one after the other in case order: counts and the verdict's failures.
+sym	crates/oracle/src/tool_settlement.rs	ToolSettlement	struct	pub(crate)		The verdict that settled outcomes go into.
+sym	crates/oracle/src/tool_settlement.rs	ToolSettlement.into_verdict	method	pub(crate)		The verdict with `tallies`.
 sym	crates/oracle/src/tool_settlement.rs	ToolSettlement.new	method	pub(crate)		
-sym	crates/oracle/src/tool_settlement.rs	ToolSettlement.settle	method	pub(crate)		Counts one case and takes its mismatches into the ledger; the first failing one is named.
+sym	crates/oracle/src/tool_settlement.rs	ToolSettlement.settle	method	pub(crate)		Counts one case and its mismatches; the first failing one is named.
 file	crates/oracle/src/tool_subject.rs	The tool side of the oracle: what a subject answers for each tool case of layer 3.2.
 sym	crates/oracle/src/tool_subject.rs	BundleAnswer	enum	pub		What a bundle case gave: the bundle's files, or the failures.
 sym	crates/oracle/src/tool_subject.rs	CliCase.is_family	method	pub		Whether this case runs a generator family (`family-<id>-<variant>`), whose config names the 1.x package the TypeScript side links.
@@ -626,9 +519,6 @@ sym	crates/oracle/src/tool_subject.rs	ToolSubject.recorded_call	method	public		R
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.rule_id_registry	method	public		The rule ids each tool crate declares.
 sym	crates/oracle/src/tool_subject.rs	ToolSubject.target_short_id	method	public		The short id of the target a 1.x package name names (listed in `FIRST_PARTY_TARGETS`), `None` for any other name.
 sym	crates/oracle/src/tool_subject.rs	Transcript	struct	pub		What running a CLI case gave, paths relative to the run root; the harness writes the run root `<root>` in both streams before it compares...
-sym	crates/oracle/src/tool_subject.rs	is_standalone	function	private	2	Whether a name between `before` and `after` stands alone rather than inside a longer name.
-sym	crates/oracle/src/tool_subject.rs	with_short_ids	function	pub(crate)		`text` with each 1.x first-party package name written as its short id, as the generated header is: the TypeScript names the package in it...
-sym	crates/oracle/src/tool_subject.rs	with_short_ids_in_value	function	pub(crate)		`value` with each string that is exactly a 1.x first-party package name written as its short id, as the Rust harness writes a family case...
 file	crates/oracle/src/tool_verdict.rs	The verdict of a tool run: one count line per tool, the problems and the first failing mismatch.
 sym	crates/oracle/src/tool_verdict.rs	ToolTally	struct	pub		The counts of one tool.
 sym	crates/oracle/src/tool_verdict.rs	ToolTally.fmt	method	public	3	
@@ -639,6 +529,7 @@ sym	crates/oracle/src/tool_verdict.rs	ToolVerdict.fmt	method	public	5
 sym	crates/oracle/src/tool_verdict.rs	ToolVerdict.passed	method	pub	2	Whether the run passes: no failing mismatch and no problem.
 file	crates/oracle/src/ustar_listing.rs	The listing of a ustar archive the bundle cases and the CLI transcripts compare: one entry per header, as the TypeScript oracle's `ustarE...
 sym	crates/oracle/src/ustar_listing.rs	BLOCK	constant	private		The size of a ustar header and of the blocks the content is padded to.
+sym	crates/oracle/src/ustar_listing.rs	BUNDLE_MANIFEST_FILE	constant	private		The bundle manifest of an archive, listed by its stable bytes.
 sym	crates/oracle/src/ustar_listing.rs	GID_FIELD	constant	private		
 sym	crates/oracle/src/ustar_listing.rs	GNAME_FIELD	constant	private		
 sym	crates/oracle/src/ustar_listing.rs	MODE_FIELD	constant	private		
@@ -654,7 +545,7 @@ sym	crates/oracle/src/ustar_listing.rs	octal_field	function	private	6	The field'
 sym	crates/oracle/src/ustar_listing.rs	text_field	function	private	6	The field's text up to its first NUL, decoded as UTF-8 with replacement as Node's `Buffer` does.
 sym	crates/oracle/src/ustar_listing.rs	ustar_entries	function	pub	3	The entries of the uncompressed ustar archive `archive`, in archive order: `{ "path", "size", "mode", "uid", "gid", "mtime", "type", "una...
 file	crates/oracle/src/verdict.rs	The verdict of a run: its counts, the problems that fail it and the first failing mismatch.
-sym	crates/oracle/src/verdict.rs	FirstFailure	struct	pub		The first mismatch no difference accepts, with the lines around it.
+sym	crates/oracle/src/verdict.rs	FirstFailure	struct	pub		The first mismatch of a run, with the lines around it.
 sym	crates/oracle/src/verdict.rs	FirstFailure.fmt	method	public	5	
 sym	crates/oracle/src/verdict.rs	FirstFailure.new	method	pub(crate)		The failure of `mismatch` in `file` of `fixture`, with the lines of both texts around it.
 sym	crates/oracle/src/verdict.rs	ServiceCalls	struct	pub		The schema service calls replayed against the subject's service.

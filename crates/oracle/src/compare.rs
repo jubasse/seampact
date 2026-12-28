@@ -25,12 +25,11 @@ pub enum MismatchKind {
     Added,
     /// A member or an array item is only in the expected output (the whole file at the root).
     Removed,
-    /// An object has the same members in another order; no entry can accept it.
+    /// An object has the same members in another order.
     MemberOrder,
-    /// The texts differ where the values do not: layout, string escapes or number notation, outside
-    /// any accepted difference; no entry can accept it.
+    /// The texts differ where the values do not: layout, string escapes or number notation.
     Text,
-    /// The compiled file is no JSON; no entry can accept it.
+    /// The compiled file is no JSON.
     Unparsable,
 }
 
@@ -140,8 +139,8 @@ pub fn text_mismatches(
     Ok(mismatches)
 }
 
-/// The mismatch of a file whose values are all accepted but whose text differs elsewhere.
-pub(crate) fn text_beyond_accepted() -> Mismatch {
+/// The mismatch of two texts that differ where no value does.
+pub(crate) fn text_only() -> Mismatch {
     Mismatch {
         pointer: None,
         kind: MismatchKind::Text,

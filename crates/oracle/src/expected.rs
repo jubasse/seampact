@@ -24,9 +24,8 @@ const JSON_EXTENSION: &str = ".json";
 /// The suffix, before the extension, of the diagnostics a half reported.
 const HALF_DIAGNOSTICS_SUFFIX: &str = ".diagnostics.json";
 
-/// The output an expected file belongs to, as `applies.output` names it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize)]
-#[serde(rename_all = "kebab-case")]
+/// The output a fixture's expected file belongs to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum OutputKind {
     /// `ir/<api>.json`.
     Ir,
@@ -40,47 +39,6 @@ pub enum OutputKind {
     HalfDiagnostics,
     /// `schema-calls/<api>.json`.
     SchemaCalls,
-    /// `openapi/<api>/<document>.yaml` and `openapi-merge/merged.yaml`, compared once parsed.
-    Openapi,
-    /// `openapi/<api>.refusals.json` and `openapi-merge/refusals.json`.
-    OpenapiRefusals,
-    /// Listed by the schema, which describes `openapi-merge/merged.yaml` under
-    /// [`OutputKind::Openapi`]: the harness names no file with it.
-    OpenapiMerge,
-    /// `lint/<api>.json`.
-    Lint,
-    /// `diff-table.json`.
-    DiffTable,
-    /// `diff/result.json`.
-    DiffResult,
-    /// `diff/report.txt`, line by line.
-    DiffReport,
-    /// `bundle/files.json`.
-    BundleFiles,
-    /// `bundle/manifest.json`, line by line once normalised.
-    BundleManifest,
-    /// `bundle/integrity.txt`, line by line.
-    BundleIntegrity,
-    /// `bundle/ustar.json`.
-    BundleUstar,
-    /// `bundle/refusals.json`.
-    BundleRefusals,
-    /// `cli-config/<NN>-<function>.json`.
-    CliConfig,
-    /// `editor-schemas/<NN>-<function>.json`.
-    EditorSchemas,
-    /// `bundle-fetch/<NN>-<function>.json`.
-    BundleFetch,
-    /// The `exit` of `cli/transcript.json`.
-    CliExit,
-    /// The `stdout` of `cli/transcript.json`, line by line.
-    CliStdout,
-    /// The `stderr` of `cli/transcript.json`, line by line.
-    CliStderr,
-    /// The `written` and `removed` files of `cli/transcript.json`.
-    CliFiles,
-    /// Generated files, compared as token streams with the header normalised.
-    Generated,
 }
 
 /// What one expected file is: its output and, when it has them, its api and half.

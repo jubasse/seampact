@@ -1,5 +1,4 @@
-//! The two fixture globs: the command line's, which also matches below a path, and an entry's of
-//! `differences.yaml`, which matches whole paths only.
+//! The fixture glob of the command line, which also matches below a path.
 
 /// One element of a command-line glob, matched against characters.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -95,52 +94,6 @@ fn tokens_match(tokens: &[GlobToken], characters: &[char]) -> bool {
     }
 }
 
-/// The segment of an entry glob that matches any number of segments.
-const ANY_SEGMENTS: &str = "**";
-
-/// Whether `path` matches an entry glob of `applies.fixtures` or `applies.path`: `*` within one
-/// segment, `**` any number of segments (so `dir/**` matches `dir`), any other text that path only.
-#[must_use]
-pub fn entry_glob_matches(glob: &str, path: &str) -> bool {
-    let glob_segments: Vec<&str> = glob.split(SEGMENT_SEPARATOR).collect();
-    let path_segments: Vec<&str> = path.split(SEGMENT_SEPARATOR).collect();
-
-    segments_match(&glob_segments, &path_segments)
-}
-
-fn segments_match(glob_segments: &[&str], path_segments: &[&str]) -> bool {
-    let Some((first_glob, other_globs)) = glob_segments.split_first() else {
-        return path_segments.is_empty();
-    };
-
-    if *first_glob == ANY_SEGMENTS {
-        return (0..=path_segments.len())
-            .filter_map(|skipped| path_segments.get(skipped..))
-            .any(|rest| segments_match(other_globs, rest));
-    }
-
-    match path_segments.split_first() {
-        Some((first_path, other_paths)) => {
-            segment_matches(first_glob, first_path) && segments_match(other_globs, other_paths)
-        }
-        None => false,
-    }
-}
-
-/// Whether one path segment matches one glob segment, `*` matching any characters.
-fn segment_matches(glob_segment: &str, path_segment: &str) -> bool {
-    let tokens: Vec<GlobToken> = glob_segment
-        .chars()
-        .map(|character| match character {
-            '*' => GlobToken::AnyInSegment,
-            literal => GlobToken::Literal(literal),
-        })
-        .collect();
-    let characters: Vec<char> = path_segment.chars().collect();
-
-    tokens_match(&tokens, &characters)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -158,19 +111,5 @@ mod tests {
         assert!(FixtureGlob::new("**/tasks").matches("a/b/tasks"));
         assert!(FixtureGlob::new("t?sks").matches("tasks"));
         assert!(!FixtureGlob::new("a?b").matches("a/b"));
-    }
-
-    #[test]
-    fn an_entry_glob_matches_whole_paths_and_a_trailing_double_star_matches_the_directory() {
-        assert!(entry_glob_matches("big-integers/**", "big-integers"));
-        assert!(entry_glob_matches(
-            "big-integers/**",
-            "big-integers/above/deep"
-        ));
-        assert!(!entry_glob_matches("big-integers", "big-integers/above"));
-        assert!(entry_glob_matches("a/**/b", "a/b"));
-        assert!(entry_glob_matches("a/**/b", "a/x/y/b"));
-        assert!(entry_glob_matches("a/*-x", "a/b-x"));
-        assert!(!entry_glob_matches("a/*", "a/b/c"));
     }
 }

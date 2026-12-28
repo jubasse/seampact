@@ -72,14 +72,6 @@ pub enum OracleError {
         "a tool worker thread panicked: rerun with --tool to find the tool, then report the bug"
     )]
     WorkerPanicked,
-    /// The differences file is invalid.
-    #[error("{path} is invalid:\n{}", problems.iter().map(|problem| format!("  {problem}")).collect::<Vec<_>>().join("\n"))]
-    InvalidDifferences {
-        /// The differences file.
-        path: Utf8PathBuf,
-        /// Every problem, one line each.
-        problems: Vec<String>,
-    },
     /// The run root of a CLI case could not be prepared: the tree copy or the git source.
     #[error("cannot prepare the run root of the cli case {case}: {problem}")]
     RunRoot {

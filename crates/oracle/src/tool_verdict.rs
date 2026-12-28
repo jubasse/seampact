@@ -57,7 +57,7 @@ pub struct ToolVerdict {
     pub first_failure: Option<FirstFailure>,
     /// Every file with a mismatch no difference accepts, each with its first mismatch.
     pub failing_files: FailingFiles,
-    /// The problems that fail the run besides mismatches: internal errors, stale differences.
+    /// The problems that fail the run besides mismatches: internal errors.
     pub problems: Vec<String>,
     /// The expected files a bless run produced, to be written once the whole run has passed.
     pub blessed: Vec<BlessedFile>,

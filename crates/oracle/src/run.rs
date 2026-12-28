@@ -9,15 +9,12 @@ use indexmap::IndexMap;
 use seampact_json::{JsonObject, JsonValue, indented_json};
 use serde_json::Value;
 
-use crate::compare::{Mismatch, MismatchKind, only_in_one, text_beyond_accepted, text_mismatches};
-use crate::differences::{DIFFERENCES_FILE, read_differences};
+use crate::compare::{Mismatch, MismatchKind, only_in_one, text_mismatches};
 use crate::expected::{
     DIAGNOSTICS_FILE, ExpectedFiles, RecordedCall, expected_directory_of, expected_fixture_paths,
     half_delta_file, read_expected_files, read_schema_calls, schema_calls_file,
 };
 use crate::fixtures::{discover_fixtures, read_excluded};
-use crate::matcher::{ComparedFile, DifferenceLedger, MatchOutcome};
-use crate::raw_text::{AcceptedPointers, MemberOrder, identical_outside_accepted};
 use crate::rule_ids::{ObservedRuleIds, check_rule_ids};
 use crate::stabilized::stabilized_text;
 use crate::time_limit::FixtureTimer;
@@ -91,14 +88,12 @@ pub fn run_oracle(
     let excluded = read_excluded(repository_root)?;
     let all_fixtures = discover_fixtures(repository_root)?;
     let selected_fixtures = selected_fixtures(&all_fixtures, &excluded, selection)?;
-    let differences = read_differences(repository_root, &repository_root.join(DIFFERENCES_FILE))?;
 
     let mut run = Run {
         repository_root,
         selection,
         subject,
         excluded: &excluded,
-        ledger: DifferenceLedger::new(differences.differences),
         verdict: Verdict {
             service_calls: selection
                 .includes_half(TREE_SCHEMAS_HALF)
@@ -131,15 +126,6 @@ pub fn run_oracle(
     }
 
     drop(timer);
-
-    // A bless run compares nothing, so every difference would look stale.
-    if !selection.blesses() {
-        run.verdict
-            .problems
-            .extend(run.ledger.stale_ids().into_iter().map(|id| {
-                format!("difference {id} matched no mismatch: delete it from {DIFFERENCES_FILE}")
-            }));
-    }
 
     if selection.is_whole_run() {
         run.verdict
@@ -322,7 +308,6 @@ struct Run<'run> {
     selection: &'run Selection,
     subject: &'run dyn OracleSubject,
     excluded: &'run ExcludedFixtures,
-    ledger: DifferenceLedger,
     verdict: Verdict,
     observed_rule_ids: ObservedRuleIds,
 }
@@ -791,7 +776,6 @@ impl Run<'_> {
         actual_text: Option<&str>,
         tally: &mut FixtureTally,
     ) -> Result<(), OracleError> {
-        let output_file = OutputFile::of(name);
         let stable_actual_text = actual_text.map(|text| stabilized_text(name, text, None));
         let actual_text = stable_actual_text.as_deref();
 
@@ -801,74 +785,16 @@ impl Run<'_> {
             return Ok(());
         }
 
-        let mismatches: Vec<Mismatch> = self
-            .file_mismatches(fixture, name, expected_text, actual_text)?
-            .into_iter()
-            .filter(|mismatch| !is_unobservable_member_order(output_file.as_ref(), mismatch))
-            .collect();
+        let mismatches = self.file_mismatches(fixture, name, expected_text, actual_text)?;
 
         tally.compared_files += 1;
 
-        if let Some(file) = &output_file {
-            self.ledger.record_compared(ComparedFile {
-                fixture: &fixture.path,
-                file,
-            });
+        if !mismatches.is_empty() {
+            tally.failing_files += 1;
         }
-
-        let mut file_fails = false;
-        let mut accepted = AcceptedPointers::default();
 
         for mismatch in mismatches {
-            let outcome = match &output_file {
-                Some(file) => self.ledger.take(
-                    ComparedFile {
-                        fixture: &fixture.path,
-                        file,
-                    },
-                    &mismatch,
-                ),
-                None => MatchOutcome::Unmatched,
-            };
-
-            if outcome == MatchOutcome::Accepted {
-                accepted.note(&mismatch);
-
-                continue;
-            }
-
-            file_fails = true;
-            self.note_failure(
-                fixture,
-                name,
-                &mismatch,
-                &outcome,
-                (expected_text, actual_text),
-            );
-        }
-
-        if !file_fails
-            && let (Some(expected_text), Some(actual_text)) = (expected_text, actual_text)
-            && !accepted.is_empty()
-            && !identical_outside_accepted(
-                expected_text,
-                actual_text,
-                &accepted,
-                text_member_order(output_file.as_ref()),
-            )
-        {
-            file_fails = true;
-            self.note_failure(
-                fixture,
-                name,
-                &text_beyond_accepted(),
-                &MatchOutcome::Unmatched,
-                (Some(expected_text), Some(actual_text)),
-            );
-        }
-
-        if file_fails {
-            tally.failing_files += 1;
+            self.note_failure(fixture, name, &mismatch, (expected_text, actual_text));
         }
 
         Ok(())
@@ -920,10 +846,9 @@ impl Run<'_> {
         fixture: &Fixture,
         name: &str,
         mismatch: &Mismatch,
-        outcome: &MatchOutcome,
         texts: (Option<&str>, Option<&str>),
     ) {
-        let failure = || FirstFailure::new(&fixture.path, name, mismatch, outcome, texts);
+        let failure = || FirstFailure::new(&fixture.path, name, mismatch, texts);
 
         self.verdict
             .failing_files
@@ -963,25 +888,6 @@ impl Run<'_> {
             (None, None) => Ok(Vec::new()),
         }
     }
-}
-
-/// A member order mismatch in a half delta. The IR serialiser sorts the members of every object
-/// (RFC 8785 order), so no draft member order reaches the IR: it follows each half's write path in
-/// TypeScript and the struct in Rust. An order that decides an array (a map a later half walks)
-/// shows as an array mismatch, which stays compared, as do the IR and the diagnostics.
-fn is_unobservable_member_order(output_file: Option<&OutputFile>, mismatch: &Mismatch) -> bool {
-    let is_half_delta = output_file.is_some_and(|file| file.output == OutputKind::Halves);
-
-    is_half_delta && mismatch.kind == MismatchKind::MemberOrder
-}
-
-/// Half deltas compare without member order, as `is_unobservable_member_order` holds them.
-fn text_member_order(output_file: Option<&OutputFile>) -> MemberOrder {
-    if output_file.is_some_and(|file| file.output == OutputKind::Halves) {
-        return MemberOrder::Ignored;
-    }
-
-    MemberOrder::Written
 }
 
 /// The diagnostics file beside the delta file `delta_name`, `None` for a name with no `.json`.
@@ -1038,63 +944,5 @@ fn compiled_only(actual_text: &str) -> Mismatch {
             expected: None,
             actual: None,
         },
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn member_order_at(pointer: &str) -> Mismatch {
-        Mismatch {
-            pointer: Some(pointer.to_owned()),
-            kind: MismatchKind::MemberOrder,
-            expected: None,
-            actual: None,
-        }
-    }
-
-    fn file(output: OutputKind) -> OutputFile {
-        OutputFile {
-            output,
-            api: Some("a".to_owned()),
-            half: Some("access.identity".to_owned()),
-        }
-    }
-
-    #[test]
-    fn no_member_order_of_a_half_delta_is_compared() {
-        let halves = file(OutputKind::Halves);
-
-        for pointer in [
-            "/operations/browser",
-            "/schemas/Task",
-            "/schemes/bearer",
-            "",
-        ] {
-            assert!(
-                is_unobservable_member_order(Some(&halves), &member_order_at(pointer)),
-                "{pointer}"
-            );
-        }
-    }
-
-    #[test]
-    fn member_order_stays_compared_in_other_outputs() {
-        for output in [
-            OutputKind::Ir,
-            OutputKind::Diagnostics,
-            OutputKind::HalfDiagnostics,
-        ] {
-            assert!(!is_unobservable_member_order(
-                Some(&file(output)),
-                &member_order_at("/operations/browser")
-            ));
-        }
-
-        assert!(!is_unobservable_member_order(
-            None,
-            &member_order_at("/operations/browser")
-        ));
     }
 }
