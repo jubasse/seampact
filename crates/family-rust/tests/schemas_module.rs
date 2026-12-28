@@ -400,11 +400,10 @@ fn add_operations_with_nested_bodies(document: &mut Value) -> TestResult {
         ("arrangeNames", ["arrange", "names"], "EveryName"),
         ("fromTemplate", ["from", "template"], "NothingAtAll"),
     ] {
-        let mut operation = with_members(update.clone(), &json!({ "id": id }));
+        let mut operation = with_members(update.clone(), &json!({ "id": id, "fieldRights": [] }));
 
-        operation["name"]["segments"] = json!(segments);
-        operation["input"]["schema"] = reference(body);
-        operation["fieldRights"] = json!([]);
+        *json_at_mut(&mut operation, "/name/segments")? = json!(segments);
+        *json_at_mut(&mut operation, "/input/schema")? = reference(body);
         operations.push(operation);
     }
 
@@ -945,6 +944,29 @@ fn an_input_holds_the_parts_its_handler_reads() -> TestResult {
         operations.contains("pub struct HealthInput {}\n"),
         "{operations}"
     );
+
+    Ok(())
+}
+
+#[test]
+fn an_operation_takes_rules_when_its_handler_reads_an_input_the_app_owns() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let relayed = json!({ "kind": "operation", "api": "upstream", "id": "getDraft" });
+
+        let draft = operation_mut(document, "getDraft")?;
+
+        *draft = with_members(draft.clone(), &json!({ "relays": relayed }));
+
+        Ok(())
+    })?;
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let rules = rules_module(&ir, &rust_names(&ir, &mut refusals)?);
+
+    assert!(rules.contains("fn update_task("), "{rules}");
+
+    for left_out in ["health", "HEALTH", "get_draft", "GET_DRAFT"] {
+        assert!(!rules.contains(left_out), "{left_out}: {rules}");
+    }
 
     Ok(())
 }

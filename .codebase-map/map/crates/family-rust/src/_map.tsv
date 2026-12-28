@@ -89,6 +89,7 @@ sym	crates/family-rust/src/rules_module.rs	RulesModule.schema_shape	method	priva
 sym	crates/family-rust/src/rules_module.rs	RulesModule.shape	method	private	7	What a pointer can enter in a value of `type_use`.
 sym	crates/family-rust/src/rules_module.rs	TRAIT_DOC	constant	private		
 sym	crates/family-rust/src/rules_module.rs	VALUE_SHAPE	constant	private		The whole of a value no pointer enters: a scalar, or a union, whose members depend on its variant.
+sym	crates/family-rust/src/rules_module.rs	WireName	typedef	private		The name a parameter of the contract has in the pointer of an issue.
 sym	crates/family-rust/src/rules_module.rs	object_shape	function	private	3	
 sym	crates/family-rust/src/rules_module.rs	part_entry	function	private	3	
 sym	crates/family-rust/src/rules_module.rs	rule_method	function	private	2	Writes the method that holds the app's rules on one operation.

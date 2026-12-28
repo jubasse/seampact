@@ -176,6 +176,8 @@ struct ShelfRules {
     #[validate(nested)]
     path: PathRules,
     #[validate(nested)]
+    headers: HeaderRules,
+    #[validate(nested)]
     body: BodyRules,
 }
 
@@ -183,6 +185,12 @@ struct ShelfRules {
 struct PathRules {
     #[validate(length(min = 10, code = "openChannel"))]
     channel_id: String,
+}
+
+#[derive(Validate)]
+struct HeaderRules {
+    #[validate(length(min = 10, code = "longKey"))]
+    idempotency_key: String,
 }
 
 #[derive(Validate)]
@@ -236,6 +244,9 @@ impl TasksInputRules for WithValidator {
             path: PathRules {
                 channel_id: input.path.channel_id.clone(),
             },
+            headers: HeaderRules {
+                idempotency_key: input.headers.idempotency_key.clone(),
+            },
             body: BodyRules::from(&input.body),
         };
         let errors = rules.validate().err().unwrap_or_default();
@@ -263,6 +274,7 @@ fn a_rule_of_the_validator_crate_points_at_the_names_on_the_wire() -> Result<(),
         issues(refused.map_err(|error| error.to_string())?)?,
         json!([
             issue("path", "/channelId", "app.openChannel"),
+            issue("header", "/idempotency-key", "app.longKey"),
             issue("body", "/shelfName", "app.longName"),
             issue("body", "/owner/displayName", "app.longName"),
             issue("body", "/subShelves/0/subShelves/0", "app.unknownField"),

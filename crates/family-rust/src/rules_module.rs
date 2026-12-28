@@ -26,6 +26,9 @@ pub struct NoRules;";
 const VALUE_SHAPE: &str = "WireShape::Value";
 const MAP_SHAPE: &str = "WireShape::Map";
 
+/// The name a parameter of the contract has in the pointer of an issue.
+type WireName = fn(&str) -> String;
+
 /// The text of the `rules` module of `ir`: a method and a table of names per operation that takes an input.
 ///
 /// A relayed operation has none, so a rule on it does not compile: its public operation has its own rules.
@@ -115,13 +118,24 @@ impl RulesModule<'_> {
         let headers = handler_headers(operation);
         let mut parts = Vec::new();
 
-        for (variant, names, params) in [
-            ("Path", &input.path, params.path.iter().collect()),
-            ("Query", &input.query, params.query.iter().collect()),
-            ("Headers", &input.headers, headers),
+        for (variant, names, params, wire_name) in [
+            (
+                "Path",
+                &input.path,
+                params.path.iter().collect(),
+                str::to_owned as WireName,
+            ),
+            (
+                "Query",
+                &input.query,
+                params.query.iter().collect(),
+                str::to_owned,
+            ),
+            // The case the boundary gives a header in its own issues.
+            ("Headers", &input.headers, headers, str::to_ascii_lowercase),
         ] {
             if let Some(names) = names {
-                self.part_names(names, params);
+                self.part_names(names, params, wire_name);
                 parts.push(part_entry(variant, object_shape(&names.table)));
             }
         }
@@ -144,14 +158,14 @@ impl RulesModule<'_> {
         );
     }
 
-    fn part_names(&mut self, names: &InputPartNames, params: Vec<&Param>) {
+    fn part_names(&mut self, names: &InputPartNames, params: Vec<&Param>, wire_name: WireName) {
         let mut members = Vec::with_capacity(params.len());
 
         for param in params {
             if let Some(field) = names.fields.get(&param.name) {
                 let shape = self.shape(&param.r#type);
 
-                members.push(wire_member(field, &param.name, shape));
+                members.push(wire_member(field, &wire_name(&param.name), shape));
             }
         }
 
