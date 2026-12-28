@@ -47,6 +47,10 @@ pub struct RustNames {
     pub operation_outcomes: IndexMap<String, OperationOutcomeNames>,
     /// The constant that describes each error code of the api, by code.
     pub error_constants: IndexMap<String, String>,
+    /// The trait of the app's own input rules; none when its name was refused.
+    pub input_rules_trait: Option<String>,
+    /// The table of the fields of each object schema, by schema id.
+    pub schema_tables: IndexMap<String, String>,
 }
 
 /// The types of the input of one operation. A part without a member has none.
@@ -54,6 +58,8 @@ pub struct RustNames {
 pub struct OperationInputNames {
     /// The type of the whole input.
     pub input: String,
+    /// The table of the parts of the input.
+    pub table: String,
     /// The path parameters.
     pub path: Option<InputPartNames>,
     /// The query parameters.
@@ -67,6 +73,8 @@ pub struct OperationInputNames {
 pub struct InputPartNames {
     /// The type.
     pub type_name: String,
+    /// The table of its fields.
+    pub table: String,
     /// The field of each parameter, by wire name.
     pub fields: IndexMap<String, String>,
 }
@@ -103,6 +111,13 @@ pub fn rust_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<RustNames,
                 let fields = object_fields(object, &at, refusals)?;
 
                 names.fields.insert(schema_id.to_string(), fields);
+
+                // A type whose name was refused has no table either.
+                if names.schema_types.contains_key(schema_id.as_str()) {
+                    let table = table_name(&name.segments, "schema")?;
+
+                    names.schema_tables.insert(schema_id.to_string(), table);
+                }
             }
             KnownSchemaRef::Union(union) => {
                 let variants = union_variants(union, &at, refusals)?;
@@ -156,6 +171,12 @@ pub fn rust_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<RustNames,
     }
 
     names.error_constants = outcome_names::error_constants(ir, refusals)?;
+    names.input_rules_trait = Scope::new("api").type_name(
+        &with_words(&ir.api.name.segments, &["input", "rules"]),
+        Role::Schema,
+        IrLocation::root().below(&["api", "name"]),
+        refusals,
+    );
 
     Ok(names)
 }
@@ -177,8 +198,15 @@ fn operation_input_names(
 
         let type_name = types.type_name(segments, role, name_at.clone(), refusals);
         let fields = param_fields(declared, &params, &at.below(&["params", member]), refusals)?;
+        let Some(type_name) = type_name else {
+            return Ok(None);
+        };
 
-        Ok::<_, TargetFailure>(type_name.map(|type_name| InputPartNames { type_name, fields }))
+        Ok::<_, TargetFailure>(Some(InputPartNames {
+            type_name,
+            table: table_name(&with_words(segments, &[member]), "fields")?,
+            fields,
+        }))
     };
     let path = part(
         Role::Path,
@@ -199,12 +227,33 @@ fn operation_input_names(
         handler_headers(operation),
     )?;
 
-    Ok(input.map(|input| OperationInputNames {
+    let Some(input) = input else {
+        return Ok(None);
+    };
+
+    Ok(Some(OperationInputNames {
         input,
+        table: table_name(segments, "names")?,
         path,
         query,
         headers,
     }))
+}
+
+fn with_words(segments: &[String], words: &[&str]) -> Vec<String> {
+    let words = words.iter().map(|word| (*word).to_owned());
+
+    segments.iter().cloned().chain(words).collect()
+}
+
+/// The `static` that describes what has these `segments`, a name whose type was planned. Its last word, `kind`, keeps
+/// apart a schema, an operation and a part with the same words.
+fn table_name(segments: &[String], kind: &str) -> Result<String, TargetFailure> {
+    let name = rust_identifier(with_words(segments, &[kind]), Role::Member, None)
+        .map_err(|error| InternalError::new(error.to_string()))?
+        .ok_or_else(|| InternalError::new(format!("the {kind} table has no Rust name")))?;
+
+    Ok(name.to_ascii_uppercase())
 }
 
 /// The place of `param`, one of the parameters `declared` at `at`.

@@ -6,6 +6,8 @@ mod module_lints;
 mod operations_module;
 mod portable_pattern;
 mod reader_text;
+mod rules_module;
+mod rust_expression;
 mod rust_names;
 mod rust_struct;
 mod rust_types;
@@ -15,6 +17,7 @@ mod validate_module;
 
 pub use module_lints::MODULE_LINTS;
 pub use operations_module::operations_module;
+pub use rules_module::rules_module;
 pub use rust_names::{
     InputPartNames, OperationInputNames, OperationOutcomeNames, ResponseNames, RustNames,
     rust_names,

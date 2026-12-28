@@ -75,6 +75,7 @@ The samples come from `updateTask` of the reference contract (`PATCH /v1/channel
 
 ```rust
 #![allow(clippy::enum_variant_names, clippy::large_enum_variant, clippy::upper_case_acronyms)]
+#![allow(clippy::wrong_self_convention)]
 #![allow(dead_code, unused_imports)]
 
 pub mod handlers;
@@ -83,7 +84,7 @@ pub mod schemas;
 mod validate;
 ```
 
-The two rustc lints fired in an app that uses part of the module. The three clippy lints fire on enums whose names and sizes come from the contract. It is `allow`, not `expect`, since nothing fires in the crate layout. An app that sets one of them to `forbid` needs that layout.
+The two rustc lints fired in an app that uses part of the module. Three clippy lints fire on enums whose names and sizes come from the contract, and the fourth on the method of an operation named `fromTemplate`. It is `allow`, not `expect`, since nothing fires in the crate layout. An app that sets one of them to `forbid` needs that layout.
 
 `schemas.rs` and `operations.rs` are never re-exported flat, since a schema and an operation type may share a name (`GetTasksBatchInput`).
 
@@ -160,11 +161,20 @@ pub trait TasksHooks: Send + Sync + 'static {
 pub trait TasksInputRules: Send + Sync + 'static {
     fn update_task(
         &self,
-        input: &UpdateTaskInput,
-    ) -> impl Future<Output = Result<Vec<Violation>, Box<dyn ::std::error::Error + Send + Sync>>> + Send {
+        input: &operations::UpdateTaskInput,
+    ) -> impl ::std::future::Future<Output = InputRuleResult> + Send {
+        let _ = input;
+
         async { Ok(Vec::new()) }
     }
 }
+
+pub type InputRuleResult = Result<Vec<Violation>, Box<dyn ::std::error::Error + Send + Sync>>;
+
+pub static UPDATE_TASK_NAMES: InputNames = InputNames::new(&[
+    (RequestPart::Path, WireShape::Object(&UPDATE_TASK_PATH_FIELDS)),
+    (RequestPart::Body, WireShape::Object(&UPDATE_TASK_SCHEMA)),
+]);
 ```
 
 `router.rs`, the part the app calls:
@@ -329,7 +339,7 @@ ADR 0028 writes a rule in the configured validator library. Rust has none here, 
 - `NoRules` is the empty implementation;
 - a misspelt operation, a missing part and a rule on a relay do not compile, which replaces ADR 0028's boot refusals.
 
-The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationErrors, table)`, for an app that keeps that crate inside its method. `validator` names Rust fields, even with serde renames, so `rules.rs` carries a table of wire names, looked up by path: a field name alone would mix two nested types. The app derives `Validate` on its own struct, with the generated field names; a path the table lacks points at its nearest known parent, and so does a map's entry, since `validator` numbers entries without giving their keys. The table is a graph of `static` values, so a type that contains itself has one. A rule on the whole input points at the body, or at the first part when there is none. Rejected: `ValidationErrors` as the return type, which imposes the crate and its minimum Rust on every app. The version of `validator` is part of the crate's public API: a later incompatible one gets a second feature beside this one.
+The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationErrors, table)`, for an app that keeps that crate inside its method. `validator` names Rust fields, even with serde renames, so `rules.rs` carries a table of wire names, looked up by path: a field name alone would mix two nested types. The app derives `Validate` on its own struct, with the generated field names; a path the table lacks points at its nearest known parent, and so do a map's entry, since `validator` numbers entries without giving their keys, and a union's member, which depends on the variant. The table is a graph of `static` values, so a type that contains itself has one. A rule on the whole input points at the body, or at the first part when there is none. Rejected: `ValidationErrors` as the return type, which imposes the crate and its minimum Rust on every app. The version of `validator` is part of the crate's public API: a later incompatible one gets a second feature beside this one.
 
 ### The boot check
 

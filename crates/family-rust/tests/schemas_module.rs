@@ -1,7 +1,7 @@
 //! The `schemas` and `operations` modules over the reference contract with every form it writes added: `rustfmt` leaves it as it is,
 //! clippy accepts it, and it reads and writes the contract's JSON (`compiled/wire_names.rs`). Its `validate` module
 //! answers whole requests (`compiled/requests.rs`), and that of the agreement contract its table (`compiled/readers.rs`),
-//! both as the Node validators do.
+//! both as the Node validators do. Its `rules` module takes the rules of an app (`compiled/rules.rs`).
 
 mod agreement;
 
@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 use seampact_family_rust::{
-    MODULE_LINTS, operations_module, rust_names, schemas_module, validate_module,
+    MODULE_LINTS, operations_module, rules_module, rust_names, schemas_module, validate_module,
 };
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
@@ -24,6 +24,7 @@ const WIRE_NAMES_TEST: &str = include_str!("compiled/wire_names.rs");
 const READERS_TEST: &str = include_str!("compiled/readers.rs");
 const REQUESTS_TEST: &str = include_str!("compiled/requests.rs");
 const OUTCOMES_TEST: &str = include_str!("compiled/outcomes.rs");
+const RULES_TEST: &str = include_str!("compiled/rules.rs");
 /// Appended to the `operations` module of the contract with every form, whose conversions are not public.
 const OUTCOMES_MODULE: &str = "
 #[cfg(test)]
@@ -340,6 +341,76 @@ fn add_every_operation_name(document: &mut Value) -> TestResult {
     Ok(())
 }
 
+/// Adds an operation whose body holds objects and itself, one whose body holds every member name, and one whose method
+/// reads as a constructor.
+fn add_operations_with_nested_bodies(document: &mut Value) -> TestResult {
+    let required = json!({});
+    let optional = json!({ "optional": true });
+    let list = |items: Value| json!({ "kind": "array", "items": items });
+
+    add_object(
+        document,
+        "ShelfOwner",
+        &["shelf", "owner"],
+        &[property("displayName", &text(), &required)],
+    )?;
+    add_object(
+        document,
+        "Shelf",
+        &["shelf"],
+        &[
+            property("shelfName", &text(), &required),
+            property("a/b~c", &text(), &optional),
+            property("owner", &reference("ShelfOwner"), &required),
+            property("subShelves", &list(reference("Shelf")), &required),
+            property("ownerRows", &list(list(reference("ShelfOwner"))), &optional),
+            property("lastNotice", &reference("Notice"), &optional),
+        ],
+    )?;
+
+    let named = ["PlainNames", "CheckedNames", "NestedNames", "ReferredNames"];
+    let every_name: Vec<Value> = named
+        .into_iter()
+        .map(|id| property(id, &reference(id), &required))
+        .chain(SHORT_NAME_SEGMENTS.map(|segment| {
+            let id = format!("Only{segment}");
+
+            property(&id, &reference(&id), &required)
+        }))
+        .collect();
+
+    add_object(document, "EveryName", &["every", "name"], &every_name)?;
+    add_object(
+        document,
+        "NothingAtAll",
+        &["nothing", "at", "all"],
+        &[
+            property("long", &reference("NoticeLong"), &required),
+            property("longs", &list(reference("NoticeLong")), &required),
+        ],
+    )?;
+
+    let update = operation_mut(document, "updateTask")?.clone();
+    let operations = json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or("the operations are no list")?;
+
+    for (id, segments, body) in [
+        ("arrangeShelf", ["arrange", "shelf"], "Shelf"),
+        ("arrangeNames", ["arrange", "names"], "EveryName"),
+        ("fromTemplate", ["from", "template"], "NothingAtAll"),
+    ] {
+        let mut operation = with_members(update.clone(), &json!({ "id": id }));
+
+        operation["name"]["segments"] = json!(segments);
+        operation["input"]["schema"] = reference(body);
+        operation["fieldRights"] = json!([]);
+        operations.push(operation);
+    }
+
+    Ok(())
+}
+
 /// Sets the one input member removed when its right is denied to a refused one.
 fn reject_stripped_fields(document: &mut Value) -> TestResult {
     let operations = json_at_mut(document, "/operations")?
@@ -587,6 +658,7 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
         answer_every_written_form(document)?;
         add_faulty_part_forms(document)?;
         add_every_operation_name(document)?;
+        add_operations_with_nested_bodies(document)?;
         add_every_error_form(document)?;
         document_everything(document)
     })
@@ -651,6 +723,7 @@ struct Modules {
     schemas: String,
     operations: String,
     validation: String,
+    rules: String,
 }
 
 fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
@@ -666,10 +739,14 @@ fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
 
     assert_eq!(refusals, []);
 
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let rules = rules_module(ir, &rust_names(ir, &mut refusals)?);
+
     Ok(Modules {
         schemas,
         operations,
         validation,
+        rules,
     })
 }
 
@@ -680,7 +757,9 @@ fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestR
     let manifest = format!(
         "[package]\nname = \"generated-schemas\"\nversion = \"0.0.0\"\nedition = \"2024\"\n\n\
          [dependencies]\nseampact-runtime = {{ path = {RUNTIME_CRATE:?} }}\n\
-         serde = {{ version = \"1\", features = [\"derive\"] }}\nserde_json = \"1\"\n\n[workspace]\n"
+         serde = {{ version = \"1\", features = [\"derive\"] }}\nserde_json = \"1\"\n\n\
+         [dev-dependencies]\nseampact-runtime = {{ path = {RUNTIME_CRATE:?}, features = [\"validator\"] }}\n\
+         validator = {{ version = \"0.21\", features = [\"derive\"] }}\n\n[workspace]\n"
     );
 
     fs::create_dir_all(root.join("src/agreement"))?;
@@ -690,7 +769,7 @@ fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestR
     fs::write(
         root.join("src/lib.rs"),
         format!(
-            "{MODULE_LINTS}\nmod agreement;\npub mod operations;\npub mod schemas;\nmod validate;\n"
+            "{MODULE_LINTS}\nmod agreement;\npub mod operations;\npub mod rules;\npub mod schemas;\nmod validate;\n"
         ),
     )?;
     fs::write(root.join("src/main.rs"), APP)?;
@@ -705,10 +784,13 @@ fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestR
         format!("{}{REQUESTS_MODULE}", every_form.validation),
     )?;
     fs::write(root.join("src/requests.rs"), REQUESTS_TEST)?;
+    fs::write(root.join("src/rules.rs"), &every_form.rules)?;
+    fs::write(root.join("tests/rules.rs"), RULES_TEST)?;
     fs::write(
         root.join("src/agreement/mod.rs"),
-        "pub mod operations;\npub mod schemas;\nmod validate;\n",
+        "pub mod operations;\npub mod rules;\npub mod schemas;\nmod validate;\n",
     )?;
+    fs::write(root.join("src/agreement/rules.rs"), &agreed.rules)?;
     fs::write(root.join("src/agreement/operations.rs"), &agreed.operations)?;
     fs::write(root.join("src/agreement/schemas.rs"), &agreed.schemas)?;
     fs::write(
@@ -753,7 +835,9 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
             "--check",
             "src/schemas.rs",
             "src/operations.rs",
+            "src/rules.rs",
             "src/validate.rs",
+            "src/agreement/rules.rs",
             "src/agreement/schemas.rs",
             "src/agreement/validate.rs",
         ])
