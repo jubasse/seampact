@@ -1,6 +1,6 @@
 # NestJS
 
-`@seampact/codegen-nestjs` generates decorators, a module and a filter around your NestJS controllers, and checks access, input and replies for every route of the contract. You write the controller methods and the [hooks](node-hooks.md). NestJS 12 on the Express platform is supported; see [Supported versions](../supported-versions.md). The step-by-step first project is in [Your first API](../getting-started/your-first-api.md).
+The `nestjs` target generates decorators, a module and a filter around your NestJS controllers, and checks access, input and replies for every route of the contract. You write the controller methods and the [hooks](node-hooks.md). NestJS 12 on the Express platform is supported; see [Supported versions](../supported-versions.md). The step-by-step first project is in [Your first API](../getting-started/your-first-api.md).
 
 ## Set up
 
@@ -15,7 +15,7 @@ Install NestJS and seampact. The Fastify platform is refused at boot.
 
 ```sh
 npm install @nestjs/common @nestjs/core @nestjs/platform-express reflect-metadata rxjs zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-nestjs
+npm install --save-dev @seampact/cli
 ```
 
 In `seampact.config.yaml`, add the targets. To use yup or class-validator instead of zod, see [Switch the validator](../configuration/validators.md).
@@ -27,13 +27,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-nestjs"
+    use: nestjs
     apis: [notes]
     options:
       bodyValidation: true
@@ -244,7 +244,7 @@ Set these in `options:` of the `server` entry.
 | `catchAll` | `true` | Answer the api's 404 for a path under its base path that no route serves, or a method it does not serve. `false` leaves those requests to your app. |
 | `reply` | `handler` | `handler`: seampact writes the reply when your handler returns. `interceptor`: your global interceptors (`app.useGlobalInterceptors(...)`, `APP_INTERCEPTOR`) map the result first, and seampact checks the mapped value against the contract. |
 
-Every option of this target is in the [config reference](../configuration/reference.md#codegen-nestjs). Entry keys shared by the Node servers: [`mount`](../configuration/reference.md#mount), [`frameworkRoutes`](../configuration/reference.md#framework-routes) and the [boot check](../configuration/reference.md#boot-check).
+Every option of this target is in the [config reference](../configuration/reference.md#nestjs). Entry keys shared by the Node servers: [`mount`](../configuration/reference.md#mount), [`frameworkRoutes`](../configuration/reference.md#framework-routes) and the [boot check](../configuration/reference.md#boot-check).
 
 `forRoot(hooks, { logger, responses, bodyValidation, unboundOperations, inputRules, loaders })` changes some of these at startup, for example `forRoot(notesHooks(), { bodyValidation: process.env.NODE_ENV !== "production" })`. A `responses()` decorator on a controller or a method still wins. A wrong value stops the app at boot.
 

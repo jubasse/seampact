@@ -25,7 +25,7 @@ outDir: app/Generated
 targets:
   - id: notes
     out: Notes
-    use: seampact/laravel
+    use: laravel
     api: notes
     options: { rules: seampact-consistent }
 ```

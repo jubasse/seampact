@@ -9,11 +9,11 @@ The server target reads its validators from the entry its `validators` link name
 ```yaml
 # seampact.config.yaml, under targets
   - id: validators
-    use: "@seampact/codegen-yup"
+    use: yup
     apis: [notes]
 ```
 
-`@seampact/codegen-zod` and `@seampact/codegen-yup` work on every Node server. `@seampact/codegen-class-validator` works on NestJS only. Install the library you pick in your app (`yup`, or `class-validator` and `class-transformer`), then run `seampact generate` ([commands per stack](../features/commands-per-stack.md)).
+`zod` and `yup` work on every Node server. `class-validator` works on NestJS only. Install the library you pick in your app (`yup`, or `class-validator` and `class-transformer`), then run `seampact generate` ([commands per stack](../features/commands-per-stack.md)).
 
 You see the `validators` folder rewritten. On NestJS, Express, Hono and Next.js, a server without a `validators` link stops `generate` with `link.missing`, which names the packages to link.
 
@@ -27,13 +27,13 @@ Set `rules: seampact-consistent` to get the contract's exact checks instead. Eve
 
 ```yaml
   - id: validators
-    use: "@seampact/codegen-yup"
+    use: yup
     apis: [notes]
     options:
       rules: seampact-consistent
 ```
 
-The error body names the same rule in both modes: `minLength`, `format`, `pattern`, and so on ([the 400 body](../types-and-validation/README.md#when-a-check-fails)). The option is in [Per-target options](reference.md#codegen-zod).
+The error body names the same rule in both modes: `minLength`, `format`, `pattern`, and so on ([the 400 body](../types-and-validation/README.md#when-a-check-fails)). The option is in [Per-target options](reference.md#zod).
 
 Where the native rules differ from the contract, the page of the library lists it: [zod](../types-and-validation/zod.md#native-or-consistent-rules), [yup](../types-and-validation/yup.md#native-or-consistent-rules), [class-validator](../types-and-validation/class-validator.md#native-or-consistent-rules) and [VineJS](../types-and-validation/vinejs.md#native-or-consistent-rules).
 

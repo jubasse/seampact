@@ -7,14 +7,14 @@ seampact writes an Angular service per api over the [fetch client](fetch-client.
 ```yaml
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: client
-    use: "@seampact/codegen-fetch"
+    use: fetch
     apis: [notes]
     link: { types: types }
   - id: queries
-    use: "@seampact/codegen-angular"
+    use: angular
     apis: [notes]
     options: { query: fetch }
     link: { client: client }

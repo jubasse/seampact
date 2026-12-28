@@ -7,15 +7,15 @@ The axios client is the [fetch client](fetch-client.md) sent through your own ax
 ```yaml
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: client
-    use: "@seampact/codegen-axios"
+    use: axios
     apis: [notes]
     link: { types: types }
 ```
 
-Install `axios` (1.7 or later, below 2) and `@seampact/codegen-fetch` in your project, then run `npx seampact generate`. The options are the fetch client's: `errorStyle: result` or `throw`.
+Install `axios` (1.7 or later, below 2) in your project, then run `npx seampact generate`. The options are the fetch client's: `errorStyle: result` or `throw`.
 
 ## Create and call it
 

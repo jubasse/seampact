@@ -1,6 +1,6 @@
 # Laravel
 
-`seampact/laravel` generates the contract's PHP code for Laravel 13. You write the controllers and the hooks; the generated boundary checks each request and each reply.
+The `laravel` target generates the contract's PHP code for Laravel 13. You write the controllers and the hooks; the generated boundary checks each request and each reply.
 
 Laravel 13 on PHP 8.3, 8.4 or 8.5. See [Supported versions](../supported-versions.md).
 
@@ -25,7 +25,7 @@ outDir: app/Generated
 targets:
   - id: notes
     out: Notes
-    use: seampact/laravel
+    use: laravel
     api: notes
     options: { rules: seampact-consistent }
 ```

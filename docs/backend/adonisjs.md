@@ -1,6 +1,6 @@
 # AdonisJS
 
-`@seampact/codegen-adonis` generates the routes of the contract on the AdonisJS router and checks access, input and replies around your controllers. You write the controllers and the [hooks](node-hooks.md). AdonisJS 7 is supported, and 6 still works; see [Supported versions](../supported-versions.md).
+The `adonis` target generates the routes of the contract on the AdonisJS router and checks access, input and replies around your controllers. You write the controllers and the [hooks](node-hooks.md). AdonisJS 7 is supported, and 6 still works; see [Supported versions](../supported-versions.md).
 
 ## Set up
 
@@ -21,7 +21,7 @@ Install seampact.
 
 ```sh
 npm install @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-adonis
+npm install --save-dev @seampact/cli
 ```
 
 The generated code does not compile with the starter's `lib` and unused-variable checks. Replace `tsconfig.json`.
@@ -49,10 +49,10 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-adonis"
+    use: adonis
     apis: [notes]
     options:
       bodyValidation: true
@@ -192,7 +192,7 @@ Set these in `options:` of the `server` entry.
 | `catchAll` | `true` | Answer the api's 404 for a path under its base path that no route serves, or a method it does not serve. `false` leaves those requests to your app. |
 | `rules` | `native` | The checks of the generated VineJS validators. `native` uses VineJS's own rules. `seampact-consistent` gives the contract's exact checks; see [VineJS](../types-and-validation/vinejs.md#native-or-consistent-rules). |
 
-Every option of this target is in the [config reference](../configuration/reference.md#codegen-adonis). Entry keys shared by the Node servers: [`mount`](../configuration/reference.md#mount), [`frameworkRoutes`](../configuration/reference.md#framework-routes) and the [boot check](../configuration/reference.md#boot-check).
+Every option of this target is in the [config reference](../configuration/reference.md#adonis). Entry keys shared by the Node servers: [`mount`](../configuration/reference.md#mount), [`frameworkRoutes`](../configuration/reference.md#framework-routes) and the [boot check](../configuration/reference.md#boot-check).
 
 `registerRoutes(router, { controllers, hooks, logger })` takes `logger: { warn, error }`. seampact then writes its messages there instead of `console`. The logger is shared by the whole generated api, so the last registration wins.
 

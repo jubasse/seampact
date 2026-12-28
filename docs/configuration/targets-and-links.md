@@ -7,7 +7,7 @@ Use this page to add targets and to link them (see the [glossary](../concepts/gl
 ```yaml
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
 ```
 
@@ -23,28 +23,28 @@ Every generator handles every format and paging style your contract declares. Wh
 
 | Generator | Produces | Links to |
 |---|---|---|
-| `codegen-ts` | types | nothing |
-| `codegen-zod`, `codegen-yup` | validators (Standard Schema) | provides `validators` |
-| `codegen-class-validator` | DTO classes with decorators | provides `validators` |
-| `codegen-fetch` | typed client | provides `client` |
-| `codegen-nestjs` | per-operation decorators, guard, handler wrapper and input decorators around your controllers | `validators`: zod, yup or class-validator |
-| `codegen-fastify` | server boundary | `validators`: zod or yup, or Ajv without a link |
-| `codegen-express` | server boundary for Express 4 and 5 | `validators`: zod or yup |
-| `codegen-adonis` | server boundary for AdonisJS 6 and 7 | `validators`: zod or yup, or VineJS without a link |
-| `codegen-hono` | server boundary for Hono 4 on Web-standard `Request` and `Response` | `validators`: zod or yup |
-| `codegen-nextjs` | a route handler for a Next.js 16 catch-all route file | `validators`: zod or yup |
-| `codegen-axios` | the fetch client sent through your axios instance | `types`; needs `@seampact/codegen-fetch` installed |
-| `codegen-react` | React hooks: TanStack Query (`query: tanstack`), SWR (`query: swr`) or RTK Query (`query: rtk`), or no library (`query: fetch`) | `client`: fetch |
-| `codegen-vue` | plain composables, or with `query: tanstack` or `query: pinia-colada` | `client`: fetch |
-| `codegen-angular` | injectable services over `HttpClient`, and with `state: ngrx` or `state: ngrx-signals` typed actions and effects, or a Signal Store feature | nothing |
-| `codegen-msw` | mock handlers for Mock Service Worker | `types` |
+| `ts` | types | nothing |
+| `zod`, `yup` | validators (Standard Schema) | provides `validators` |
+| `class-validator` | DTO classes with decorators | provides `validators` |
+| `fetch` | typed client | provides `client` |
+| `nestjs` | per-operation decorators, guard, handler wrapper and input decorators around your controllers | `validators`: zod, yup or class-validator |
+| `fastify` | server boundary | `validators`: zod or yup, or Ajv without a link |
+| `express` | server boundary for Express 4 and 5 | `validators`: zod or yup |
+| `adonis` | server boundary for AdonisJS 6 and 7 | `validators`: zod or yup, or VineJS without a link |
+| `hono` | server boundary for Hono 4 on Web-standard `Request` and `Response` | `validators`: zod or yup |
+| `nextjs` | a route handler for a Next.js 16 catch-all route file | `validators`: zod or yup |
+| `axios` | the fetch client sent through your axios instance | `types` |
+| `react` | React hooks: TanStack Query (`query: tanstack`), SWR (`query: swr`) or RTK Query (`query: rtk`), or no library (`query: fetch`) | `client`: fetch |
+| `vue` | plain composables, or with `query: tanstack` or `query: pinia-colada` | `client`: fetch |
+| `angular` | injectable services over `HttpClient`, and with `state: ngrx` or `state: ngrx-signals` typed actions and effects, or a Signal Store feature | nothing |
+| `msw` | mock handlers for Mock Service Worker | `types` |
 | Spring Boot plugin | composed annotations, interceptor and argument resolver around your controllers, with Bean Validation | nothing |
-| `seampact/laravel` | routes, middleware and Form Requests around your controllers | nothing |
-| `seampact/symfony` | route loader, attributes, a listener, a value resolver and Validator constraints around your controllers | nothing |
-| `seampact/api-platform` | what Symfony generates, plus API Platform resources, processors and security glue, around your controllers | nothing |
-| `pypi:seampact-fastapi` | routes, a boundary middleware and dependencies around your handlers, with Pydantic models | nothing |
-| `pypi:seampact-drf` | views, serializers, a boundary middleware and an exception handler around your handlers | nothing |
-| `pypi:seampact-ninja` | a bind function that adds a Ninja router, with a boundary middleware and Pydantic models, around your handlers | nothing |
+| `laravel` | routes, middleware and Form Requests around your controllers | nothing |
+| `symfony` | route loader, attributes, a listener, a value resolver and Validator constraints around your controllers | nothing |
+| `api-platform` | what Symfony generates, plus API Platform resources, processors and security glue, around your controllers | nothing |
+| `fastapi` | routes, a boundary middleware and dependencies around your handlers, with Pydantic models | nothing |
+| `drf` | views, serializers, a boundary middleware and an exception handler around your handlers | nothing |
+| `ninja` | a bind function that adds a Ninja router, with a boundary middleware and Pydantic models, around your handlers | nothing |
 
 Guides: [React](../frontend/react.md), [Vue](../frontend/vue.md), [Angular](../frontend/angular.md), [NestJS](../backend/nestjs.md), [Next.js](../backend/nextjs.md), [Spring Boot](../backend/spring-boot.md), [Laravel](../backend/laravel.md), [Symfony](../backend/symfony.md), [API Platform](../backend/api-platform.md), [Axios client](../frontend/axios-client.md), [FastAPI](../backend/fastapi.md), [Django REST Framework](../backend/drf.md), [Django Ninja](../backend/ninja.md). Their options are in [Per-target options](reference.md#per-target-options).
 
@@ -57,7 +57,7 @@ A Node entry writes `apis: [notes]`. Every other entry writes `api: notes`, once
 
 ```yaml
   - id: server
-    use: "@seampact/codegen-nestjs"
+    use: nestjs
     apis: [notes]
     link: { types: types, validators: validators }
 ```
@@ -69,7 +69,7 @@ A Node entry writes `apis: [notes]`. Every other entry writes `api: notes`, once
 
 ```yaml
   - id: notes
-    use: io.github.jubasse:seampact-spring-boot
+    use: spring-boot
     api: notes
 ```
 
@@ -81,7 +81,7 @@ A Node entry writes `apis: [notes]`. Every other entry writes `api: notes`, once
 ```yaml
   - id: notes
     out: Notes
-    use: seampact/laravel   # or seampact/symfony, seampact/api-platform
+    use: laravel   # or symfony, api-platform
     api: notes
 ```
 
@@ -96,18 +96,18 @@ See the next section.
 
 ## Python targets
 
-`use: pypi:<distribution>` names a Python target. The distribution must be installed in the environment that runs `seampact generate`, with its `generate` extra.
+`use: fastapi`, `drf` or `ninja` names a Python target. Its `seampact-<id>` distribution must be installed in the environment that runs `seampact generate`, with its `generate` extra.
 
 ```yaml
 targets:
   - id: notes
     out: notes
-    use: pypi:seampact-fastapi
+    use: fastapi
     api: notes
     options: { rules: seampact-consistent }
 ```
 
-The Python targets take `rules`, `responses`, `frameworkEtag`, `catchAll`, and `bodyValidation` (FastAPI) or `views` (Ninja). Every option is in [Per-target options](reference.md#seampact-fastapi).
+The Python targets take `rules`, `responses`, `frameworkEtag`, `catchAll`, and `bodyValidation` (FastAPI) or `views` (Ninja). Every option is in [Per-target options](reference.md#fastapi).
 
 Versions: FastAPI 0.162 or later is named by minor (`allowUntested: [fastapi@0.163]`). Django, DRF and Ninja are named by major (`allowUntested: [django@7]`, `allowUntested: [django-ninja@2]`). The guides list what is tested: [FastAPI](../backend/fastapi.md#versions), [Django REST Framework](../backend/drf.md#versions), [Django Ninja](../backend/ninja.md#versions).
 

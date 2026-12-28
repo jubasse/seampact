@@ -1,6 +1,6 @@
 # Hono
 
-`@seampact/codegen-hono` generates the routes of the contract on a Hono app and checks access, input and replies around your handlers. You write the handlers and the [hooks](node-hooks.md). Hono 4 on Node.js is supported; see [Supported versions](../supported-versions.md).
+The `hono` target generates the routes of the contract on a Hono app and checks access, input and replies around your handlers. You write the handlers and the [hooks](node-hooks.md). Hono 4 on Node.js is supported; see [Supported versions](../supported-versions.md).
 
 ## Set up
 
@@ -14,7 +14,7 @@ Install Hono and seampact. You do not need `experimentalDecorators`.
 
 ```sh
 npm install hono @hono/node-server zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-hono
+npm install --save-dev @seampact/cli
 ```
 
 In `seampact.config.yaml`, add the targets.
@@ -26,13 +26,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-hono"
+    use: hono
     apis: [notes]
     options:
       bodyValidation: true
@@ -171,7 +171,7 @@ Set these in `options:` of the `server` entry.
 | `frameworkEtag` | `strip` | `strip` removes an ETag Hono adds to a reply written outside the contract. `keep` leaves it. |
 | `catchAll` | `true` | Answer the api's 404 for a path under its base path that no route serves, or a method it does not serve. `false` leaves those requests to your app. |
 
-Every option of this target is in the [config reference](../configuration/reference.md#codegen-hono). Entry keys shared by the Node servers: [`mount`](../configuration/reference.md#mount), [`frameworkRoutes`](../configuration/reference.md#framework-routes) and the [boot check](../configuration/reference.md#boot-check).
+Every option of this target is in the [config reference](../configuration/reference.md#hono). Entry keys shared by the Node servers: [`mount`](../configuration/reference.md#mount), [`frameworkRoutes`](../configuration/reference.md#framework-routes) and the [boot check](../configuration/reference.md#boot-check).
 
 `registerRoutes(app, { handlers, hooks, clientAddress, logger })` takes `logger: { warn, error }`. seampact then writes its messages there instead of `console`. The logger is shared by the whole generated api, so the last registration wins.
 

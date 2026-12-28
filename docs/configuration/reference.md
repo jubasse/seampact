@@ -34,7 +34,7 @@ One entry per name. Write the keys of one form.
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `id` | string | required | Names the entry. It is the folder under `outDir`. |
-| `use` | string | required | The target package, such as `@seampact/codegen-ts`. A Python target is `pypi:` then the distribution: `pypi:seampact-fastapi`, `pypi:seampact-drf`, `pypi:seampact-ninja`. |
+| `use` | string | required | The target id, such as `ts`, `laravel` or `fastapi`. |
 | `api` | string | one of `api`, `apis` | The api to generate. `<source>/<api>` when two sources hold the name. |
 | `apis` | list of strings | one of `api`, `apis` | Several apis, each under its own folder. |
 | `document` | string | all operations | Generate only the operations of this document of the api. |
@@ -136,7 +136,7 @@ Set them under `options:` of a target entry. A key a target does not know is ref
 
 ### Node servers
 
-Every Node server target takes the four shared options below. [codegen-nestjs](#codegen-nestjs), [codegen-fastify](#codegen-fastify), [codegen-express](#codegen-express), [codegen-hono](#codegen-hono), [codegen-nextjs](#codegen-nextjs) and [codegen-adonis](#codegen-adonis) link here.
+Every Node server target takes the four shared options below. [nestjs](#nestjs), [fastify](#fastify), [express](#express), [hono](#hono), [nextjs](#nextjs) and [adonis](#adonis) link here.
 
 | Option | Default | What it does |
 |---|---|---|
@@ -145,7 +145,7 @@ Every Node server target takes the four shared options below. [codegen-nestjs](#
 | `frameworkEtag` | `strip` | `strip` drops an ETag the framework adds to a reply you wrote outside the contract. `keep` leaves it. |
 | `catchAll` | `true` | `true` answers unknown paths under the api's base path with the contract's 404. `false` leaves them to the app. |
 
-### codegen-nestjs
+### nestjs
 
 The shared Node server options, and:
 
@@ -165,7 +165,7 @@ The shared Node server options, and:
 
 Guide: [NestJS](../backend/nestjs.md).
 
-### codegen-fastify
+### fastify
 
 The shared Node server options, and:
 
@@ -175,19 +175,19 @@ The shared Node server options, and:
 
 Guide: [Fastify](../backend/fastify.md).
 
-### codegen-express
+### express
 
 The shared Node server options only. Guide: [Express](../backend/express.md).
 
-### codegen-hono
+### hono
 
 The shared Node server options only. Guide: [Hono](../backend/hono.md).
 
-### codegen-nextjs
+### nextjs
 
 The shared Node server options, except `catchAll: false`: the api's catch-all route file is its only route. Guide: [Next.js](../backend/nextjs.md).
 
-### codegen-adonis
+### adonis
 
 The shared Node server options, and:
 
@@ -197,25 +197,25 @@ The shared Node server options, and:
 
 Guide: [AdonisJS](../backend/adonisjs.md).
 
-### codegen-ts
+### ts
 
 Takes no options.
 
-### codegen-zod
+### zod
 
 | Option | Default | What it does |
 |---|---|---|
 | `rules` | `native` | `native` uses the library's own rules. `seampact-consistent` gives the contract's exact checks. See [Validators](validators.md). |
 
-### codegen-yup
+### yup
 
-The same `rules` option as [codegen-zod](#codegen-zod).
+The same `rules` option as [zod](#zod).
 
-### codegen-class-validator
+### class-validator
 
-The same `rules` option as [codegen-zod](#codegen-zod).
+The same `rules` option as [zod](#zod).
 
-### codegen-fetch
+### fetch
 
 | Option | Default | What it does |
 |---|---|---|
@@ -223,11 +223,11 @@ The same `rules` option as [codegen-zod](#codegen-zod).
 
 Guide: [React](../frontend/react.md) shows the client it feeds.
 
-### codegen-axios
+### axios
 
-The options of `codegen-fetch` (`errorStyle`). Guide: [Axios client](../frontend/axios-client.md).
+The options of `fetch` (`errorStyle`). Guide: [Axios client](../frontend/axios-client.md).
 
-### codegen-react
+### react
 
 | Option | Default | What it does |
 |---|---|---|
@@ -241,21 +241,21 @@ The options of `codegen-fetch` (`errorStyle`). Guide: [Axios client](../frontend
 
 With `query: fetch`, `invalidate` and `infinite` are always `off`. Guide: [React](../frontend/react.md).
 
-### codegen-vue
+### vue
 
-The same switches as [codegen-react](#codegen-react), except `useClientDirective`. `query` is `tanstack`, `pinia-colada` or `fetch`. Guide: [Vue](../frontend/vue.md).
+The same switches as [react](#react), except `useClientDirective`. `query` is `tanstack`, `pinia-colada` or `fetch`. Guide: [Vue](../frontend/vue.md).
 
-### codegen-angular
+### angular
 
 | Option | Default | What it does |
 |---|---|---|
 | `query` | required | `fetch` is the only value today. |
-| `errors`, `invalidate`, `staleTime`, `infinite`, `keys.root` | as [codegen-react](#codegen-react) | The same switches. |
+| `errors`, `invalidate`, `staleTime`, `infinite`, `keys.root` | as [react](#react) | The same switches. |
 | `state` | none | `ngrx` or `ngrx-signals` adds state code. |
 
 Guide: [Angular](../frontend/angular.md).
 
-### codegen-msw
+### msw
 
 Takes no options. `validateRequests` is refused with `options.validateRequests.unsupported`. Guide: [MSW](../frontend/msw.md).
 
@@ -295,9 +295,9 @@ Guide: [Symfony](../backend/symfony.md).
 
 The options of [`symfony`](#symfony). Guide: [API Platform](../backend/api-platform.md).
 
-### seampact-fastapi
+### fastapi
 
-Python targets are named `pypi:<distribution>` in `use` (`pypi:seampact-fastapi`, `pypi:seampact-drf`, `pypi:seampact-ninja`).
+The Python target ids are `fastapi`, `drf` and `ninja`.
 
 | Option | Default | What it does |
 |---|---|---|
@@ -307,12 +307,12 @@ Python targets are named `pypi:<distribution>` in `use` (`pypi:seampact-fastapi`
 
 `artefacts` takes `routeHelpers`, `bootCheck` and `nativeDocs`. The naming options, `layout`, `handlers: perOperation` and an `indent` other than 4 are refused by name. Guide: [FastAPI](../backend/fastapi.md).
 
-### seampact-drf
+### drf
 
-The options of [seampact-fastapi](#seampact-fastapi), except `bodyValidation`, which DRF refuses at boot until it is served. `artefacts` takes `routeHelpers` and `bootCheck`. Guide: [Django REST Framework](../backend/drf.md).
+The options of [seampact-fastapi](#fastapi), except `bodyValidation`, which DRF refuses at boot until it is served. `artefacts` takes `routeHelpers` and `bootCheck`. Guide: [Django REST Framework](../backend/drf.md).
 
-### seampact-ninja
+### ninja
 
-The options of [seampact-fastapi](#seampact-fastapi), except `bodyValidation`, plus `views` (`sync` default, or `async`). `artefacts` takes `routeHelpers`, `bootCheck` and `nativeDocs`. Guide: [Django Ninja](../backend/ninja.md).
+The options of [seampact-fastapi](#fastapi), except `bodyValidation`, plus `views` (`sync` default, or `async`). `artefacts` takes `routeHelpers`, `bootCheck` and `nativeDocs`. Guide: [Django Ninja](../backend/ninja.md).
 
 Next: [Troubleshooting config errors](../troubleshooting/config.md).

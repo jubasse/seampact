@@ -16,7 +16,7 @@ In `seampact.config.yaml`, use the target for each api:
 targets:
   - id: tasks
     out: Tasks
-    use: seampact/api-platform
+    use: api-platform
     api: tasks
 ```
 

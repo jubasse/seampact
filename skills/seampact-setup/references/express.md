@@ -16,7 +16,7 @@ Install Express and seampact.
 
 ```sh
 npm install express@5 zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @types/express@5 @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-express
+npm install --save-dev @types/express@5 @seampact/cli
 ```
 
 For Express 4, install `express@4` and `@types/express@4` instead. The generated code and your handlers are the same.
@@ -30,13 +30,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-express"
+    use: express
     apis: [notes]
     options:
       bodyValidation: true

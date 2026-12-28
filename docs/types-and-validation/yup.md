@@ -1,6 +1,6 @@
 # yup
 
-`@seampact/codegen-yup` writes a yup schema for each schema of your contract. NestJS, Express, Fastify, AdonisJS, Hono and Next.js can use them to refuse a bad request before your handler runs.
+The `yup` target writes a yup schema for each schema of your contract. NestJS, Express, Fastify, AdonisJS, Hono and Next.js can use them to refuse a bad request before your handler runs.
 
 Used by: any Node server that takes the `validators` link: [NestJS](../backend/nestjs.md), [Express](../backend/express.md), [Hono](../backend/hono.md), [Next.js](../backend/nextjs.md), [Fastify](../backend/fastify.md) and [AdonisJS](../backend/adonisjs.md). The default is [zod](zod.md).
 
@@ -11,7 +11,7 @@ Install `yup` in your app, then point the `validators` entry at this package.
 ```yaml
 # seampact.config.yaml, under targets
   - id: validators
-    use: "@seampact/codegen-yup"
+    use: yup
     apis: [notes]
 ```
 

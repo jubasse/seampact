@@ -1,6 +1,6 @@
 # Symfony
 
-`seampact/symfony` generates the contract's PHP code for Symfony. You write the controllers and the hooks; the generated boundary checks each request and each reply.
+The `symfony` target generates the contract's PHP code for Symfony. You write the controllers and the hooks; the generated boundary checks each request and each reply.
 
 Symfony 7.4 and 8 on PHP 8.3, 8.4 or 8.5. See [Supported versions](../supported-versions.md).
 
@@ -27,7 +27,7 @@ sources:
 targets:
   - id: tasks
     out: Tasks
-    use: seampact/symfony
+    use: symfony
     api: tasks
 ```
 

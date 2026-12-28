@@ -6,13 +6,13 @@ Used by: [FastAPI](../backend/fastapi.md) and [Django Ninja](../backend/ninja.md
 
 ## Set up
 
-Nothing to add: the `pypi:seampact-fastapi` or `pypi:seampact-ninja` target writes the models. Its one option for validation is `rules`.
+Nothing to add: the `fastapi` or `ninja` target writes the models. Its one option for validation is `rules`.
 
 ```yaml
 # seampact.config.yaml, under targets
   - id: notes
     out: notes
-    use: pypi:seampact-fastapi
+    use: fastapi
     api: notes
     options: { rules: seampact-consistent }
 ```

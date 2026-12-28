@@ -16,7 +16,7 @@ Install Fastify and seampact. The Fastify target checks bodies with Ajv validato
 
 ```sh
 npm install fastify ajv @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-fastify
+npm install --save-dev @seampact/cli
 ```
 
 In `seampact.config.yaml`, add the targets.
@@ -28,10 +28,10 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-fastify"
+    use: fastify
     apis: [notes]
     options:
       bodyValidation: true

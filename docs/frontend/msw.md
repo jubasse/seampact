@@ -7,14 +7,14 @@ seampact writes [Mock Service Worker](https://mswjs.io) 2 handlers for each oper
 ```yaml
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: client
-    use: "@seampact/codegen-fetch"
+    use: fetch
     apis: [notes]
     link: { types: types }
   - id: mocks
-    use: "@seampact/codegen-msw"
+    use: msw
     apis: [notes]
     link: { types: types }
 ```

@@ -25,15 +25,15 @@ sources:
   notes:
     path: ../contract
 targets:
-  - { id: types, use: "@seampact/codegen-ts", apis: [notes] }
-  - { id: client, use: "@seampact/codegen-fetch", apis: [notes], link: { types: types } }
-  - { id: queries, use: "@seampact/codegen-react", apis: [notes], options: { query: tanstack }, link: { client: client } }
+  - { id: types, use: ts, apis: [notes] }
+  - { id: client, use: fetch, apis: [notes], link: { types: types } }
+  - { id: queries, use: react, apis: [notes], options: { query: tanstack }, link: { client: client } }
 ```
 
 ```yaml
 # admin/seampact.config.yaml (same sources and `client` entry as web)
 targets:
-  - { id: queries, use: "@seampact/codegen-react", apis: [notes], options: { query: swr }, link: { client: client } }
+  - { id: queries, use: react, apis: [notes], options: { query: swr }, link: { client: client } }
 ```
 
 Root keys: [Config reference](reference.md#root-config).

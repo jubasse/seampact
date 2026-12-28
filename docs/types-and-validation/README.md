@@ -43,7 +43,7 @@ Set `rules: seampact-consistent` to get the contract's exact checks instead. Eve
 ```yaml
 # seampact.config.yaml, under targets
   - id: validators
-    use: "@seampact/codegen-yup"
+    use: yup
     apis: [notes]
     options:
       rules: seampact-consistent

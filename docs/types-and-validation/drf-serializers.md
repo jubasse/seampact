@@ -6,13 +6,13 @@ Used by: [Django REST Framework](../backend/drf.md).
 
 ## Set up
 
-Nothing to add: the `pypi:seampact-drf` target writes the classes. Its one option for validation is `rules`.
+Nothing to add: the `drf` target writes the classes. Its one option for validation is `rules`.
 
 ```yaml
 # seampact.config.yaml, under targets
   - id: notes
     out: notes
-    use: pypi:seampact-drf
+    use: drf
     api: notes
 ```
 

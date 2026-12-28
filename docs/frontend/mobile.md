@@ -6,7 +6,7 @@ Capacitor and Ionic apps are web apps: use the React, Angular or Vue targets.
 
 ## Generate
 
-Add `@seampact/codegen-ts`, `@seampact/codegen-fetch` and, for hooks, `@seampact/codegen-react` to the targets of your `seampact.config.yaml`, as on the [React page](react.md), then run `npx seampact generate`. The examples below use its target ids, `client` and `queries`. The client has no runtime dependency.
+Add the `ts`, `fetch` and, for hooks, `react` targets to your `seampact.config.yaml`, as on the [React page](react.md), then run `npx seampact generate`. The examples below use its target ids, `client` and `queries`. The client has no runtime dependency.
 
 ## Create the client
 

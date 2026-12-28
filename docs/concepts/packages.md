@@ -1,6 +1,6 @@
 # Package map
 
-You install the core, then only the generators your project uses. Installing the CLI pulls no code generator.
+You install the CLI, which carries every code generator, then the runtime packages the generated code imports.
 
 ## Core (npm)
 
@@ -12,28 +12,27 @@ You install the core, then only the generators your project uses. Installing the
 | `@seampact/openapi` | writes the OpenAPI 3.1 documents your configs ask for (one per api or declared document, or one merged across a monorepo's apps), with what OpenAPI cannot say as published `x-seampact-*` extensions |
 | `@seampact/lint` | lint rules over the IR, and the API to write your own |
 | `@seampact/diff` | classifies changes between two versions as additive or breaking, per direction |
-| `@seampact/codegen-core` | the API code generators are written against |
 
-## Code generators for TypeScript (npm)
+## TypeScript targets
 
-| You want | Install |
+| You want | `use` |
 |---|---|
-| types only | `@seampact/codegen-ts` |
-| validators | `@seampact/codegen-zod`, `@seampact/codegen-yup` or `@seampact/codegen-class-validator` |
-| a typed `fetch` client | `@seampact/codegen-fetch` |
-| the same client over your axios instance | `@seampact/codegen-axios`, plus `@seampact/codegen-fetch` |
-| a server boundary | `@seampact/codegen-nestjs`, `@seampact/codegen-fastify`, `@seampact/codegen-express` or `@seampact/codegen-adonis`, plus `@seampact/server-runtime` as a production dependency, at the same version as the generators, and `@seampact/hooks` unless the target vendors its types |
-| React hooks (TanStack Query, SWR, RTK Query or no library) | `@seampact/codegen-react` |
-| an Angular or Vue client | `@seampact/codegen-angular` or `@seampact/codegen-vue` |
-| a Web-standard server boundary (Hono 4) | `@seampact/codegen-hono` |
-| a Next.js 16 route handler | `@seampact/codegen-nextjs`, plus `@seampact/server-runtime` as a production dependency, at the same version as the generators |
-| mock handlers for tests and local work | `@seampact/codegen-msw` |
+| types only | `ts` |
+| validators | `zod`, `yup` or `class-validator` |
+| a typed `fetch` client | `fetch` |
+| the same client over your axios instance | `axios` |
+| a server boundary | `nestjs`, `fastify`, `express` or `adonis`, plus `@seampact/server-runtime` as a production dependency, at the same version as the CLI, and `@seampact/hooks` unless the target vendors its types |
+| React hooks (TanStack Query, SWR, RTK Query or no library) | `react` |
+| an Angular or Vue client | `angular` or `vue` |
+| a Web-standard server boundary (Hono 4) | `hono` |
+| a Next.js 16 route handler | `nextjs`, plus `@seampact/server-runtime` as a production dependency, at the same version as the CLI |
+| mock handlers for tests and local work | `msw` |
 
-A server generator does not install a validator generator. You choose one and link the two in your app's `seampact.config.yaml`, where you also turn each generated artefact on or off. The CLI checks the combination against a published compatibility matrix and, when it does not work, names the ones that do.
+A server target does not add a validator target. You choose one and link the two in your app's `seampact.config.yaml`, where you also turn each generated artefact on or off. The CLI checks the combination against a published compatibility matrix and, when it does not work, names the ones that do.
 
-`codegen-class-validator` works on `codegen-nestjs` only, and the app must load `reflect-metadata` once at startup (`import "reflect-metadata"` in its entry file) for the decorators to work.
+`class-validator` works on `nestjs` only, and the app must load `reflect-metadata` once at startup (`import "reflect-metadata"` in its entry file) for the decorators to work.
 
-Each app of a repository (frontend, backend, service) has its own `seampact.config.yaml`; a monorepo can add a root one that lists the apps and shares contract sources. An app that only needs the OpenAPI document installs no generator at all, and an app that wants no seampact document says so.
+Each app of a repository (frontend, backend, service) has its own `seampact.config.yaml`; a monorepo can add a root one that lists the apps and shares contract sources. An app that only needs the OpenAPI document lists no target, and an app that wants no seampact document says so.
 
 ## Java and PHP
 

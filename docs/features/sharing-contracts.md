@@ -56,7 +56,7 @@ sources:
   notes:
     path: ./contract
 targets:
-  - { id: types, use: "@seampact/codegen-ts", apis: [notes] }
+  - { id: types, use: ts, apis: [notes] }
 ```
 
 To release, run `seampact bundle --npm-package dist`, publish `dist`, and note the integrity it prints. A git tag or a release asset works too.
@@ -95,8 +95,8 @@ sources:
     version: 1.2.0
     integrity: sha256-...
 targets:
-  - { id: types, use: "@seampact/codegen-ts", apis: [orders, notes] }
-  - { id: client, use: "@seampact/codegen-fetch", apis: [notes], link: { types: types } }
+  - { id: types, use: ts, apis: [orders, notes] }
+  - { id: client, use: fetch, apis: [notes], link: { types: types } }
 ```
 
 ## Good to know

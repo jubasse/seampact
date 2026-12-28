@@ -1,18 +1,18 @@
 # Laravel rules
 
-`seampact/laravel` writes a `FormRequest` for each operation, with Laravel validation rules built from your contract, and a readonly class for each schema. Laravel runs them before your controller.
+The `laravel` target writes a `FormRequest` for each operation, with Laravel validation rules built from your contract, and a readonly class for each schema. Laravel runs them before your controller.
 
 Used by: [Laravel](../backend/laravel.md).
 
 ## Set up
 
-Nothing to add: the `seampact/laravel` target writes the classes. Its one option for validation is `rules`.
+Nothing to add: the `laravel` target writes the classes. Its one option for validation is `rules`.
 
 ```yaml
 # seampact.config.yaml, under targets
   - id: notes
     out: Notes
-    use: seampact/laravel
+    use: laravel
     api: notes
     options: { rules: seampact-consistent }
 ```

@@ -36,29 +36,29 @@ doc	docs/configuration/reference.md	##	Diff
 doc	docs/configuration/reference.md	##	Root config		openapi
 doc	docs/configuration/reference.md	##	Per-target options		
 doc	docs/configuration/reference.md	###	Node servers		
-doc	docs/configuration/reference.md	###	codegen-nestjs		
-doc	docs/configuration/reference.md	###	codegen-fastify		
-doc	docs/configuration/reference.md	###	codegen-express		
-doc	docs/configuration/reference.md	###	codegen-hono		
-doc	docs/configuration/reference.md	###	codegen-nextjs		
-doc	docs/configuration/reference.md	###	codegen-adonis		
-doc	docs/configuration/reference.md	###	codegen-ts		
-doc	docs/configuration/reference.md	###	codegen-zod		
-doc	docs/configuration/reference.md	###	codegen-yup		
-doc	docs/configuration/reference.md	###	codegen-class-validator		
-doc	docs/configuration/reference.md	###	codegen-fetch		
-doc	docs/configuration/reference.md	###	codegen-axios		
-doc	docs/configuration/reference.md	###	codegen-react		
-doc	docs/configuration/reference.md	###	codegen-vue		
-doc	docs/configuration/reference.md	###	codegen-angular		
-doc	docs/configuration/reference.md	###	codegen-msw		
+doc	docs/configuration/reference.md	###	nestjs		
+doc	docs/configuration/reference.md	###	fastify		
+doc	docs/configuration/reference.md	###	express		
+doc	docs/configuration/reference.md	###	hono		
+doc	docs/configuration/reference.md	###	nextjs		
+doc	docs/configuration/reference.md	###	adonis		
+doc	docs/configuration/reference.md	###	ts		
+doc	docs/configuration/reference.md	###	zod		
+doc	docs/configuration/reference.md	###	yup		
+doc	docs/configuration/reference.md	###	class-validator		
+doc	docs/configuration/reference.md	###	fetch		
+doc	docs/configuration/reference.md	###	axios		
+doc	docs/configuration/reference.md	###	react		
+doc	docs/configuration/reference.md	###	vue		
+doc	docs/configuration/reference.md	###	angular		
+doc	docs/configuration/reference.md	###	msw		
 doc	docs/configuration/reference.md	###	spring-boot		
 doc	docs/configuration/reference.md	###	laravel		
 doc	docs/configuration/reference.md	###	symfony		
 doc	docs/configuration/reference.md	###	api-platform		
-doc	docs/configuration/reference.md	###	seampact-fastapi		
-doc	docs/configuration/reference.md	###	seampact-drf		
-doc	docs/configuration/reference.md	###	seampact-ninja		
+doc	docs/configuration/reference.md	###	fastapi		
+doc	docs/configuration/reference.md	###	drf		
+doc	docs/configuration/reference.md	###	ninja		
 file	docs/configuration/targets-and-links.md	Use this page to add targets and to link them (see the [glossary](../concepts/glossary.md)).
 doc	docs/configuration/targets-and-links.md	#	Targets and links		generate ir
 doc	docs/configuration/targets-and-links.md	##	Add a target		
