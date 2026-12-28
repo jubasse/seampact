@@ -937,6 +937,57 @@ fn an_answer_no_module_writes_is_refused_by_name() -> TestResult {
 }
 
 #[test]
+fn a_header_the_server_writes_is_refused_by_name() -> TestResult {
+    let header = |name: &str| {
+        json!({
+            "name": name,
+            "type": { "kind": "scalar", "type": "string", "refinements": {} },
+            "required": true,
+        })
+    };
+    let ir = reference_ir_with("tasks", |document| {
+        reject_stripped_fields(document)?;
+        answer_every_written_form(document)?;
+
+        json_at_mut(operation_mut(document, "createTask")?, "/responses/0")?["headers"] = json!([
+            header("content-TYPE"),
+            header("Content-Length"),
+            header("TRANSFER-ENCODING"),
+            header("Connection"),
+        ]);
+        // Without a body, nothing else writes the media.
+        json_at_mut(operation_mut(document, "purgeTask")?, "/responses/0")?["headers"] =
+            json!([header("Content-Type")]);
+
+        Ok(())
+    })?;
+    let operation = ir
+        .operations
+        .iter()
+        .position(|operation| operation.id.as_str() == "createTask")
+        .ok_or("no createTask")?;
+    let (_, refusals) = printed_operations(&ir)?;
+    let found: Vec<(String, Option<String>)> = refusals
+        .into_iter()
+        .map(|refusal| (refusal.code.as_str().to_owned(), refusal.member))
+        .collect();
+    let expected: Vec<(String, Option<String>)> = (0..4)
+        .map(|index| {
+            (
+                "response.header.unsupported".to_owned(),
+                Some(format!(
+                    "/operations/{operation}/responses/0/headers/{index}"
+                )),
+            )
+        })
+        .collect();
+
+    assert_eq!(found, expected);
+
+    Ok(())
+}
+
+#[test]
 fn an_error_no_module_can_describe_is_refused_by_name() -> TestResult {
     let ir = reference_ir_with("tasks", |document| {
         reject_stripped_fields(document)?;

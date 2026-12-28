@@ -15,6 +15,9 @@ use crate::rust_struct::write_struct;
 const RESULT_DERIVES: &str = "#[derive(Clone, Debug, PartialEq)]";
 /// The end of a media type whose body is JSON (RFC 6839).
 const JSON_SUFFIX: &str = "+json";
+const CONTENT_TYPE_HEADER: &str = "content-type";
+/// The headers that frame a message, which the HTTP server writes.
+const FRAMING_HEADERS: [&str; 3] = ["content-length", "transfer-encoding", "connection"];
 
 /// The body of a success.
 pub(super) enum SuccessBody {
@@ -89,7 +92,10 @@ impl OperationsModule<'_> {
 
         for (index, header) in response.headers.iter().enumerate() {
             if let Some(field) = names.headers.get(&header.name) {
-                self.refuse_unwritten_header(header, &at.below_index("headers", index));
+                let header_at = at.below_index("headers", index);
+
+                self.refuse_server_header(header, &body, &header_at);
+                self.refuse_unwritten_header(header, &header_at);
                 headers.push(AnsweredHeader { header, field });
             }
         }
@@ -184,6 +190,29 @@ impl OperationsModule<'_> {
         }
 
         self.refusals.add_at_free_places(refusals);
+    }
+
+    /// Refuses a header the answer already has: a handler's value would be a second one.
+    fn refuse_server_header(
+        &mut self,
+        header: &ResponseHeader,
+        body: &SuccessBody,
+        at: &IrLocation,
+    ) {
+        let name = header.name.to_ascii_lowercase();
+        let is_media = name == CONTENT_TYPE_HEADER && matches!(body, SuccessBody::Json(_));
+
+        if is_media || FRAMING_HEADERS.contains(&name.as_str()) {
+            self.refusals
+                .add_at_free_places(vec![refuse_not_generated_yet(
+                    NotGeneratedForm::ResponseHeader,
+                    &format!(
+                        "The response header '{}', which the server writes itself,",
+                        header.name
+                    ),
+                    at,
+                )]);
+        }
     }
 
     fn refuse_unwritten_header(&mut self, header: &ResponseHeader, at: &IrLocation) {
