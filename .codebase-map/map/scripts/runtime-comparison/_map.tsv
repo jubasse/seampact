@@ -1,0 +1,9 @@
+dir	scripts/runtime-comparison		The random comparison of what a server runtime reads with...
+file	scripts/runtime-comparison/README.md	The random comparison of what a server runtime reads with what the Node server runtime reads, run by hand: its use is at the top of compa...
+file	scripts/runtime-comparison/compare-with-node.mjs	Checks what another server runtime reads against the Node server runtime, from one JSON line {kind, input, got} per case.
+sym	scripts/runtime-comparison/compare-with-node.mjs	AGREES	constant	private		By kind of case, whether Node reads the input as the other runtime did.
+sym	scripts/runtime-comparison/compare-with-node.mjs	NON_ASCII_RUN	constant	private		
+sym	scripts/runtime-comparison/compare-with-node.mjs	bodyDecoder	constant	private		As the Node servers decode a body.
+sym	scripts/runtime-comparison/compare-with-node.mjs	caseCounts	constant	private		
+sym	scripts/runtime-comparison/compare-with-node.mjs	casesPath	constant	private		
+sym	scripts/runtime-comparison/compare-with-node.mjs	differences	constant	private		
