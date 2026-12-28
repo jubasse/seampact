@@ -62,6 +62,14 @@ fn size(value: &InputValue<'_>, issues: &mut Issues) -> Result<i64, Invalid> {
     Ok(number)
 }
 
+fn even(value: &InputValue<'_>, issues: &mut Issues) -> Result<i64, Invalid> {
+    let number = value.integer(issues)?;
+
+    value.check_step(number % 2 == 0, issues);
+
+    Ok(number)
+}
+
 fn task(value: &InputValue<'_>, issues: &mut Issues) -> Result<Task, Invalid> {
     let object = value.object(issues)?;
     let title_value = object.required("title", issues, title);
@@ -218,6 +226,9 @@ fn an_integer_past_the_safe_range_breaks_a_bound() {
 
     // The bound of the contract is checked all the same.
     assert_issues(&json!(1e300), size, &[("", "maximum"), ("", "maximum")]);
+    // A step is not: the number read stands in for the one sent.
+    assert_issues(&json!(1e300), even, &[("", "maximum")]);
+    assert_issues(&json!(3), even, &[("", "multipleOf")]);
 }
 
 #[test]

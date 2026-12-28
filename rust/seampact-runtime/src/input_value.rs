@@ -20,6 +20,7 @@ const MINIMUM_RULE: &str = "minimum";
 const MAXIMUM_RULE: &str = "maximum";
 const MIN_ITEMS_RULE: &str = "minItems";
 const MAX_ITEMS_RULE: &str = "maxItems";
+const MULTIPLE_OF_RULE: &str = "multipleOf";
 
 /// A value that has no conversion: its issue is in the list, unless the list is full.
 ///
@@ -159,24 +160,37 @@ impl<'walk> InputValue<'walk> {
             return Err(self.refuse(TYPE_RULE, issues));
         }
 
-        let exact = self.sent.and_then(Value::as_i64);
-        let is_negative = double < 0.0;
-
-        match exact {
-            Some(integer) if integer.unsigned_abs() <= MAX_SAFE_INTEGER.unsigned_abs() => {
-                Ok(integer)
-            }
-            _ if is_negative => {
-                self.check(false, MINIMUM_RULE, issues);
-
-                Ok(-MAX_SAFE_INTEGER)
-            }
-            _ => {
-                self.check(false, MAXIMUM_RULE, issues);
-
-                Ok(MAX_SAFE_INTEGER)
-            }
+        if let Some(integer) = self.safe_integer() {
+            return Ok(integer);
         }
+
+        if double < 0.0 {
+            self.check(false, MINIMUM_RULE, issues);
+
+            return Ok(-MAX_SAFE_INTEGER);
+        }
+
+        self.check(false, MAXIMUM_RULE, issues);
+
+        Ok(MAX_SAFE_INTEGER)
+    }
+
+    /// Reports that an integer is no multiple of the step of the contract, unless it `holds`.
+    ///
+    /// No step is checked past 2^53 - 1: [`Self::integer`] reported the value and gave another number in its place.
+    pub fn check_step(&self, holds: bool, issues: &mut Issues) {
+        self.check(
+            holds || self.safe_integer().is_none(),
+            MULTIPLE_OF_RULE,
+            issues,
+        );
+    }
+
+    /// The integer sent, when its magnitude is at most 2^53 - 1.
+    fn safe_integer(&self) -> Option<i64> {
+        self.sent
+            .and_then(Value::as_i64)
+            .filter(|integer| integer.unsigned_abs() <= MAX_SAFE_INTEGER.unsigned_abs())
     }
 
     /// The value of an enum that `read` finds for the text sent.

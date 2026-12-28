@@ -205,6 +205,7 @@ sym	rust/seampact-runtime/src/input_value.rs	InputValue.at	method	pub(crate)	2
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.body	method	pub	2	The body of a request.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.boolean	method	pub		The value when it is `true` or `false`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.check	method	pub	3	Reports that the value breaks a rule of the contract, unless it `holds`.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.check_step	method	pub		Reports that an integer is no multiple of the step of the contract, unless it `holds`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.integer	method	pub	2	The value when it is a whole number, however it is written: `1.0` is 1.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.is_null	method	pub(crate)	3	
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.is_sent	method	pub(crate)		
@@ -218,6 +219,7 @@ sym	rust/seampact-runtime/src/input_value.rs	InputValue.one_of	method	pub		The v
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.read_apart	method	pub		What `wrap` makes of the value `read` converts, in a frame of its own.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.refuse	method	pub		Reports that the value breaks a rule of the contract, and that it has no conversion.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.refuse_tag	method	pub	3	Reports that the member `name` tells no variant of the union.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.safe_integer	method	private	3	The integer sent, when its magnitude is at most 2^53 - 1.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.tag	method	pub	4	The text of the member `name`, which tells the variant of a union.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.tagged_by	method	pub		The same value for the readers of its variant, which do not declare the member `name`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.text	method	pub	2	The value when it is a text.
@@ -230,6 +232,7 @@ sym	rust/seampact-runtime/src/input_value.rs	MAX_ITEMS_RULE	constant	private
 sym	rust/seampact-runtime/src/input_value.rs	MAX_SAFE_INTEGER	constant	private		2^53 - 1: past it a contract's plain integer has no exact value on every server.
 sym	rust/seampact-runtime/src/input_value.rs	MINIMUM_RULE	constant	private		
 sym	rust/seampact-runtime/src/input_value.rs	MIN_ITEMS_RULE	constant	private		
+sym	rust/seampact-runtime/src/input_value.rs	MULTIPLE_OF_RULE	constant	private		
 sym	rust/seampact-runtime/src/input_value.rs	ONE_OF_RULE	constant	private		
 sym	rust/seampact-runtime/src/input_value.rs	REQUIRED_RULE	constant	pub(crate)		
 sym	rust/seampact-runtime/src/input_value.rs	TYPE_RULE	constant	private		

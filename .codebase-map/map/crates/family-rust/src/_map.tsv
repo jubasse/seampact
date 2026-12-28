@@ -128,7 +128,7 @@ file	crates/family-rust/src/validate_module.rs	The `validate` module: for each s
 sym	crates/family-rust/src/validate_module.rs	CONVERSION_OPENING	constant	private		The runtime function that converts an object, up to the body of the closure it takes.
 sym	crates/family-rust/src/validate_module.rs	Member	struct	private	3	A member of an object: its field, and the call that reads it.
 sym	crates/family-rust/src/validate_module.rs	Member.local	method	private	4	The variable that holds the member; no planned name ends with an underscore.
-sym	crates/family-rust/src/validate_module.rs	Member.value	method	private	25	The field and its value, once every member was read.
+sym	crates/family-rust/src/validate_module.rs	Member.value	method	private	26	The field and its value, once every member was read.
 sym	crates/family-rust/src/validate_module.rs	PAST_EVERY_INTEGER	constant	private		2^53, just past the integers the runtime reads.
 sym	crates/family-rust/src/validate_module.rs	PATTERN_REFUSED_CODE	constant	private		
 sym	crates/family-rust/src/validate_module.rs	READER_NAMES	constant	private		The names a reader gives to its own values, and those of the runtime functions it calls.
@@ -137,7 +137,7 @@ sym	crates/family-rust/src/validate_module.rs	RUNTIME_IMPORT	constant	private
 sym	crates/family-rust/src/validate_module.rs	SCHEMAS_IMPORT	constant	private		
 sym	crates/family-rust/src/validate_module.rs	STATEMENT_INDENT	constant	private		The columns a statement of a reader starts at.
 sym	crates/family-rust/src/validate_module.rs	ValidateModule	struct	private	2	
-sym	crates/family-rust/src/validate_module.rs	ValidateModule.condition	method	private	3	What holds for a value that keeps `check`; none when every value does, or for a pattern refused here.
+sym	crates/family-rust/src/validate_module.rs	ValidateModule.condition	method	private	4	What holds for a value that keeps `check`; none when every value does, or for a pattern refused here.
 sym	crates/family-rust/src/validate_module.rs	ValidateModule.enumeration	method	private	4	
 sym	crates/family-rust/src/validate_module.rs	ValidateModule.finish	method	private	2	
 sym	crates/family-rust/src/validate_module.rs	ValidateModule.member_call	method	private	2	

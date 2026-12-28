@@ -375,11 +375,18 @@ impl ValidateModule<'_> {
         let mut checks = Vec::with_capacity(scalar.checks.len());
 
         for check in &scalar.checks {
-            if let Some(condition) = self.condition(check, scalar.base, at)? {
+            let Some(condition) = self.condition(check, scalar.base, at)? else {
+                continue;
+            };
+
+            // The runtime knows when a number stands in for the one sent, which no step is checked on.
+            checks.push(if matches!(check, ScalarCheck::MultipleOf { .. }) {
+                format!("value.check_step({condition}, issues);")
+            } else {
                 let rule = string_literal(check.rule());
 
-                checks.push(format!("value.check({condition}, {rule}, issues);"));
-            }
+                format!("value.check({condition}, {rule}, issues);")
+            });
         }
 
         if checks.is_empty() {

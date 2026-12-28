@@ -238,6 +238,20 @@ fn a_broken_scalar_rule_is_named_as_behind_node() {
 }
 
 #[test]
+fn an_integer_past_the_safe_range_breaks_its_bound_and_no_step() {
+    assert_refused(
+        r#"{"step":9007199254740992}"#,
+        schemas::Bounds::from_input,
+        &[("/step", "maximum")],
+    );
+    assert_refused(
+        r#"{"step":-9007199254740992}"#,
+        schemas::Bounds::from_input,
+        &[("/step", "minimum")],
+    );
+}
+
+#[test]
 fn a_bound_between_integers_and_a_step_past_them_keep_the_same_integers() {
     let edges = schemas::Edges::from_input;
 
