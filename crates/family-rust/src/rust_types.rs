@@ -115,17 +115,7 @@ impl<'run> RustTypes<'run> {
                 self.named(self.names.enum_types.get(id))
             }
             KnownTypeUseRef::Ref(reference) => {
-                let id = reference.schema.as_str();
-
-                if !self.ir.schemas.contains_key(id) {
-                    refusals.inconsistent(
-                        SCHEMA_UNDECLARED,
-                        &format!("The schema '{id}' is not declared"),
-                        at,
-                    );
-                }
-
-                self.named(self.names.schema_types.get(id))
+                self.schema_type(reference.schema.as_str(), at, refusals)
             }
             KnownTypeUseRef::Array(array) => {
                 let items = self.type_text(&array.items, &at.below(&["items"]), refusals);
@@ -139,6 +129,19 @@ impl<'run> RustTypes<'run> {
                 TEXT.to_owned()
             }
         }
+    }
+
+    /// The type of the schema `id`.
+    pub(crate) fn schema_type(self, id: &str, at: &IrLocation, refusals: &mut Refusals) -> String {
+        if !self.ir.schemas.contains_key(id) {
+            refusals.inconsistent(
+                SCHEMA_UNDECLARED,
+                &format!("The schema '{id}' is not declared"),
+                at,
+            );
+        }
+
+        self.named(self.names.schema_types.get(id))
     }
 
     /// The name of a type, or text for one whose name was refused.

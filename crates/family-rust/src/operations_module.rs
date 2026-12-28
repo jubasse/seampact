@@ -1,6 +1,7 @@
 //! The `operations` module: the input of each operation, a struct per part of the request its handler reads, and what
 //! the handler answers.
 
+mod errors;
 mod results;
 
 use seampact_code_model::is_nullable;
@@ -13,6 +14,9 @@ use crate::rust_struct::{StructDerives, StructField, write_struct};
 use crate::rust_types::RustTypes;
 use crate::rust_writer::RustWriter;
 
+/// No type of an operation has one of these names, which end with none of their roles.
+const RUNTIME_IMPORT: &str =
+    "use ::seampact_runtime::{DelayHeader, DelayUnit, ErrorContract, Failure};";
 const SCHEMAS_IMPORT: &str = "use super::schemas;";
 const STRUCT_DERIVES: StructDerives = StructDerives {
     plain: "#[derive(Clone, Debug, PartialEq)]",
@@ -31,7 +35,10 @@ pub fn operations_module(ir: &ContractIr, names: &RustNames, refusals: &mut Refu
     };
 
     module.writer.blank_line();
+    module.writer.line(RUNTIME_IMPORT);
+    module.writer.blank_line();
     module.writer.line(SCHEMAS_IMPORT);
+    module.error_constants(names);
 
     for (index, operation) in ir.operations.iter().enumerate() {
         let at = IrLocation::operation_location(index, operation.id.clone());
@@ -45,6 +52,7 @@ pub fn operations_module(ir: &ContractIr, names: &RustNames, refusals: &mut Refu
 
         if let Some(outcome) = names.operation_outcomes.get(operation.id.as_str()) {
             module.results(operation, outcome, &at);
+            module.errors(operation, names, outcome, &at);
         }
     }
 

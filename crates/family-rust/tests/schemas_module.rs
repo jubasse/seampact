@@ -41,6 +41,8 @@ mod readers_test {
 /// The generated module in a private module of an app, where clippy also reads the names and sizes of its enums.
 /// Past the length at which each statement of a reader breaks.
 const LONGEST_OPERATION_NAME: usize = 60;
+/// Past the length at which each statement about an error breaks.
+const LONGEST_ERROR_CODE: usize = 64;
 const APP: &str = "#[path = \"lib.rs\"]\nmod generated;\n\nfn main() {}\n";
 
 fn text() -> Value {
@@ -133,7 +135,7 @@ fn document_everything(document: &mut Value) -> TestResult {
         "description": "- a list\nthat goes on\n\n\tan indented line\n\n```\nnot rust\n```\n\nA \u{202e}turn.",
     });
 
-    for collection in ["/schemas", "/enums"] {
+    for collection in ["/schemas", "/enums", "/errors"] {
         let declarations = json_at_mut(document, collection)?
             .as_object_mut()
             .ok_or("the declarations are no object")?;
@@ -386,6 +388,111 @@ fn answer_every_written_form(document: &mut Value) -> TestResult {
     Ok(())
 }
 
+/// Gives a search an error code of each form a constant takes, and one of each length a code may have, with parameters
+/// and without. A health check answers no declared error.
+fn add_every_error_form(document: &mut Value) -> TestResult {
+    let limited = json_at_mut(document, "/errors/api.rate_limited")?.clone();
+    let mut added = Vec::new();
+
+    for (code, declared) in [
+        (
+            "quota.reached",
+            json!({ "title": "The quota is \"used\".", "noStore": true }),
+        ),
+        (
+            "quota.titled",
+            json!({ "title": "A title that takes more than the sixty columns a call may have", "params": null }),
+        ),
+        ("quota.secret", json!({ "noStore": true, "params": null })),
+        ("quota.short", json!({ "params": "FewParams" })),
+        ("quota.long", json!({ "params": "ManyParams" })),
+        ("quota.internal", json!({ "params": null })),
+    ] {
+        added.push((code.to_owned(), declared));
+    }
+
+    for (prefix, declared) in [
+        ("a.", json!({ "params": null })),
+        ("b.", json!({})),
+        ("cc.dd.ee.ff.gg.hh.", json!({})),
+    ] {
+        for length in 1..=LONGEST_ERROR_CODE - prefix.len() {
+            added.push((format!("{prefix}{}", "x".repeat(length)), declared.clone()));
+        }
+    }
+
+    let required = json!({});
+    let short_names = [
+        "one", "two", "three", "four", "five", "six", "seven", "eight",
+    ];
+    let few = short_names[..2]
+        .iter()
+        .map(|name| property(name, &text(), &required));
+    let many = short_names
+        .iter()
+        .flat_map(|name| [(*name).to_owned(), format!("{name}s")])
+        .map(|name| property(&name, &text(), &required));
+
+    add_object(
+        document,
+        "FewParams",
+        &["few", "params"],
+        &few.collect::<Vec<_>>(),
+    )?;
+    add_object(
+        document,
+        "ManyParams",
+        &["many", "params"],
+        &many.collect::<Vec<_>>(),
+    )?;
+
+    for (code, declared) in added {
+        let mut declaration = with_members(limited.clone(), &declared);
+
+        *json_at_mut(&mut declaration, "/code")? = json!(code);
+
+        if json_at_mut(&mut declaration, "/params")?.is_null() {
+            declaration
+                .as_object_mut()
+                .ok_or("an error is no object")?
+                .remove("params");
+        }
+
+        json_at_mut(document, "/errors")?
+            .as_object_mut()
+            .ok_or("the errors are no object")?
+            .insert(code.clone(), declaration);
+
+        let origin = json!({ "layer": "api", "pointer": "/errors" });
+
+        json_at_mut(operation_mut(document, "searchTasks")?, "/errors")?
+            .as_array_mut()
+            .ok_or("the errors are no list")?
+            .push(json!({ "code": code, "origin": origin }));
+    }
+
+    let limited = json_at_mut(operation_mut(document, "createTask")?, "/errors")?
+        .as_array()
+        .and_then(|errors| {
+            errors
+                .iter()
+                .find(|error| error.get("retryHeader").is_some())
+        })
+        .ok_or("no error has a delay")?
+        .clone();
+    let mut waiting = with_members(limited, &json!({ "code": "quota.reached" }));
+
+    *json_at_mut(&mut waiting, "/retryHeader/unit")? = json!("ms");
+    json_at_mut(operation_mut(document, "purgeTask")?, "/errors")?
+        .as_array_mut()
+        .ok_or("the errors are no list")?
+        .push(waiting);
+
+    *json_at_mut(operation_mut(document, "health")?, "/errors")? = json!([]);
+
+    Ok(())
+}
+
 /// The reference contract, with the forms it does not hold and without those no module writes.
 fn contract_with_every_form() -> TestResult<ContractIr> {
     let required = json!({});
@@ -459,6 +566,7 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
         answer_every_written_form(document)?;
         add_faulty_part_forms(document)?;
         add_every_operation_name(document)?;
+        add_every_error_form(document)?;
         document_everything(document)
     })
 }
@@ -799,6 +907,50 @@ fn an_answer_no_module_writes_is_refused_by_name() -> TestResult {
             ("createTask", "response.header.type.unsupported"),
             ("listChannels", "response.shape.unsupported"),
             ("listTasks", "response.shape.unsupported"),
+        ]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn an_error_no_module_can_describe_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        reject_stripped_fields(document)?;
+        answer_every_written_form(document)?;
+
+        for error in json_at_mut(operation_mut(document, "createTask")?, "/errors")?
+            .as_array_mut()
+            .ok_or("the errors are no list")?
+        {
+            if error["code"] == "api.not_found" {
+                error["code"] = json!("api.gone");
+            } else if error.get("retryHeader").is_some() {
+                error["retryHeader"]["unit"] = json!("fortnight");
+            }
+        }
+
+        Ok(())
+    })?;
+    let (_, refusals) = printed_operations(&ir)?;
+    let found: Vec<(&str, &str)> = refusals
+        .iter()
+        .map(|refusal| {
+            (
+                refusal.code.as_str(),
+                refusal.member.as_deref().unwrap_or_default(),
+            )
+        })
+        .collect();
+
+    assert_eq!(
+        found,
+        [
+            ("error.code.undeclared", "/operations/2/errors/4"),
+            (
+                "ir.value.unknown",
+                "/operations/2/errors/9/retryHeader/unit"
+            ),
         ]
     );
 

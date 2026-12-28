@@ -1,4 +1,23 @@
 dir	crates/family-rust/src/operations_module		
+file	crates/family-rust/src/operations_module/errors.rs	The errors of an api and of its operations: a constant per code, then an enum per operation, which its handler answers with.
+sym	crates/family-rust/src/operations_module/errors.rs	DISPLAY_SIGNATURE	constant	private		
+sym	crates/family-rust/src/operations_module/errors.rs	DeclaredError	struct	private		An error the handler of an operation answers with.
+sym	crates/family-rust/src/operations_module/errors.rs	DeclaredError.described	method	private		The constant that describes the error on its operation, borrowed.
+sym	crates/family-rust/src/operations_module/errors.rs	DeclaredError.pattern	method	private	2	The pattern of the variant, whose parameters are bound to `params`.
+sym	crates/family-rust/src/operations_module/errors.rs	DelayText	struct	private	2	The header that repeats the delay of an error on one operation.
+sym	crates/family-rust/src/operations_module/errors.rs	ERROR_DERIVE	constant	private		
+sym	crates/family-rust/src/operations_module/errors.rs	INTERNAL_MESSAGE	constant	private		What `Display` says of an error the contract does not declare, as the runtime does; its source says the rest.
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.declared_errors	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.delay_text	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.error_constant	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.error_constants	method	pub(super)		Writes the constant of each error code of the api, whether an operation answers it or the boundary does.
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.error_conversion	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.error_display	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.error_source	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.errors	method	pub(super)	4	Writes the enum of the errors of `operation`, and what the boundary makes of it.
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.required_params	method	private	2	The parameters `declaration` never goes without, as string literals.
+sym	crates/family-rust/src/operations_module/errors.rs	SOURCE_SIGNATURE	constant	private		
+sym	crates/family-rust/src/operations_module/errors.rs	delay_constant	function	private	2	Writes the constant of an error on an operation that repeats its delay in a header.
 file	crates/family-rust/src/operations_module/results.rs	The successes of an operation: an enum with a variant per status, and the struct each variant holds.
 sym	crates/family-rust/src/operations_module/results.rs	AnsweredHeader	struct	private	2	A header the handler answers.
 sym	crates/family-rust/src/operations_module/results.rs	JSON_SUFFIX	constant	private		The end of a media type whose body is JSON (RFC 6839).
