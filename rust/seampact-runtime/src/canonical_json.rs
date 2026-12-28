@@ -4,12 +4,6 @@ use std::cmp::Ordering;
 
 use serde_json::{Map, Value};
 
-/// ECMAScript writes a number in plain digits while its decimal point sits at most this far right.
-const PLAIN_POINT_MAX: i32 = 21;
-
-/// And at least this far left: `0.000001` is plain, `1e-7` is not.
-const PLAIN_POINT_MIN: i32 = -5;
-
 /// What a digest reads, borrowed: a request's body may be large.
 pub(crate) enum CanonicalInput<'request> {
     /// One value.
@@ -166,42 +160,10 @@ fn push_string(text: &mut String, string: &str) {
 }
 
 /// A finite number as ECMAScript's `Number::toString` writes it.
+///
+/// Not from `std`, which takes the upper one of two shortest texts equally close to the number.
 fn number_text(number: f64) -> String {
-    if number == 0.0 {
-        return "0".to_owned();
-    }
-
-    // Rust's exponent form holds the same shortest digits as ECMAScript's, always as `<digits>e<exponent>`.
-    let scientific = format!("{number:e}");
-    let (sign, magnitude) = match scientific.strip_prefix('-') {
-        Some(magnitude) => ("-", magnitude),
-        None => ("", scientific.as_str()),
-    };
-    let (mantissa, exponent_text) = magnitude.split_once('e').unwrap_or((magnitude, "0"));
-    let exponent = exponent_text.parse().unwrap_or(0);
-
-    format!("{sign}{}", magnitude_text(mantissa, exponent))
-}
-
-fn magnitude_text(mantissa: &str, exponent: i32) -> String {
-    let point = exponent + 1;
-
-    if !(PLAIN_POINT_MIN..=PLAIN_POINT_MAX).contains(&point) {
-        return format!("{mantissa}e{exponent:+}");
-    }
-
-    let digits = mantissa.replace('.', "");
-    let shift = usize::try_from(point.unsigned_abs()).unwrap_or(0);
-
-    if point <= 0 {
-        return format!("0.{}{digits}", "0".repeat(shift));
-    }
-
-    match digits.split_at_checked(shift) {
-        Some((integral, "")) => integral.to_owned(),
-        Some((integral, fraction)) => format!("{integral}.{fraction}"),
-        None => format!("{digits:0<shift$}"),
-    }
+    ryu_js::Buffer::new().format_finite(number).to_owned()
 }
 
 #[cfg(test)]
@@ -209,11 +171,6 @@ mod tests {
     use super::*;
     use proptest::prelude::*;
     use serde_json::json;
-
-    /// The number text of the `ryu-js` crate, an ECMAScript implementation's own.
-    fn ecmascript_text(number: f64) -> String {
-        ryu_js::Buffer::new().format_finite(number).to_owned()
-    }
 
     #[test]
     fn numbers_change_form_at_the_ecmascript_thresholds() {
@@ -237,6 +194,14 @@ mod tests {
         }
     }
 
+    /// `-1172481875877679.25` sits halfway between two shortest texts: ECMAScript takes the even digit.
+    #[test]
+    fn a_tie_between_two_shortest_texts_goes_to_the_even_digit() {
+        let number = f64::from_bits(14_055_920_764_899_458_237);
+
+        assert_eq!(number_text(number), "-1172481875877679.2");
+    }
+
     #[test]
     fn only_canonical_integers_below_the_largest_u32_sort_as_indexes() {
         let object = json!({"b": 1, "": 2, "00": 3, "+1": 4, "4294967295": 5, "4294967294": 6, "0": 7, "10": 8, "9": 9});
@@ -247,23 +212,31 @@ mod tests {
         );
     }
 
+    /// The binary exponents and fraction places whose every number is halfway between two shortest
+    /// texts: its exact decimal text ends in 25 or 75, and one digit less still reads back as it.
+    const TIE_RANGES: [(u32, u32); 4] = [(43, 4), (46, 3), (49, 2), (50, 2)];
+
     proptest! {
         #[test]
-        fn numbers_read_as_the_ecmascript_reference_writes_them(bits in any::<u64>()) {
-            let number = f64::from_bits(bits);
-            prop_assume!(number.is_finite());
-
-            prop_assert_eq!(number_text(number), ecmascript_text(number));
-        }
-
-        #[test]
-        fn everyday_numbers_read_as_the_ecmascript_reference_writes_them(
-            digits in -1_000_000_000_i32..1_000_000_000,
-            scale in -12_i32..25,
+        fn every_tie_goes_to_the_even_digit(
+            (exponent, places) in prop::sample::select(TIE_RANGES.to_vec()),
+            random_bits in any::<u64>(),
+            is_negative in any::<bool>(),
         ) {
-            let number = f64::from(digits) * 10_f64.powi(scale);
+            // The last of the fraction places is set and every finer one cleared.
+            let last_place = f64::MANTISSA_DIGITS - 1 - exponent - places;
+            let mantissa = (((random_bits >> 12) >> last_place) | 1) << last_place;
+            let sign = u64::from(is_negative) << 63;
+            let number = f64::from_bits(sign | (u64::from(1023 + exponent) << 52) | mantissa);
 
-            prop_assert_eq!(number_text(number), ecmascript_text(number));
+            let exact = format!("{number:.*}", usize::try_from(places).unwrap());
+            let below = exact.strip_suffix('5').unwrap();
+            let even = match below.strip_suffix('7') {
+                Some(head) => format!("{head}8"),
+                None => below.to_owned(),
+            };
+
+            prop_assert_eq!(number_text(number), even, "exact {}", exact);
         }
 
         #[test]

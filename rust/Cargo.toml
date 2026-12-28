@@ -15,6 +15,8 @@ flate2 = "1.1.11"
 # The version rand 0.9 brings into an app's tree.
 getrandom = { version = "0.3.4", features = ["std"] }
 percent-encoding = "2.3.2"
+# ECMAScript's number text, which the digests read.
+ryu-js = "1.0.3"
 serde = { version = "1.0.229", default-features = false, features = ["std"] }
 # float_roundtrip parses a number to the nearest double, as the other servers do: the digests depend on it.
 # unbounded_depth lifts its limit of 128 levels: the runtime bounds the depth itself.
@@ -27,7 +29,6 @@ tracing = { version = "0.1.45", default-features = false, features = ["std"] }
 validator = "0.21.0"
 # Tests.
 proptest = "1.6.0"
-ryu-js = "1.0.3"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
