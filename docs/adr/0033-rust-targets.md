@@ -150,8 +150,10 @@ pub trait TasksEndpoints: Send + Sync + 'static {
 pub trait TasksHooks: Send + Sync + 'static {
     type ChannelScope: Send + Sync + 'static;
 
-    fn authenticate_user(&self, request: AuthenticateUser<'_>)
-        -> impl Future<Output = Authentication<UserPrincipal, UserDenial>> + Send;
+    fn authenticate_user(
+        &self,
+        request: AuthenticateUser<'_>,
+    ) -> impl Future<Output = Authentication<schemas::UserPrincipal, UserDenial>> + Send;
 }
 ```
 
@@ -205,6 +207,8 @@ On actix-web the traits drop `Send`, `Sync` and `+ Send`, while the boxed errors
 - The principal is the generated struct of the contract (`UserPrincipal`): the boundary validates it and reads its members for scopes and the idempotency key (ADR 0012). The value of a resolved scope is an associated type, so the app's own. Record loaders wait, as on the other servers and for the reason ADR 0032 gives: a later release adds them through an entry key that names the resource types.
 
 `TasksHooks` has one method per identity, right (`decide_right_<name>`), rule (`decide_rule_<name>`) and scope the api uses, so a right and a rule of one name do not clash. The three hook results (authenticate, decide, resolve scope) also have an `Internal` variant for an unexpected failure, never read as allow. `on_unexpected_error` is its only method with a default body. It logs through `tracing`, by way of the runtime, and so do the boundary's own messages.
+
+Each hook takes one request struct, generated beside the trait (`AuthenticateUser`). The framework's view of the request in it is the `HookRequest` type of the adapter's crate, whose path the generator receives.
 
 The idempotency store is an argument of `router(..)` and `TasksRoutes::new(..)`, an `Arc<S>` the app builds once in `main`, never a member of the hooks. The argument exists only when an operation needs it.
 
@@ -388,6 +392,9 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate`, actix-web | more than 16 parameters in one path (`path.parameters.tooMany.unsupported`), where actix-web panics | shorten the path |
 | `generate`, actix-web | two entries with equal or nested base paths that both keep `catchAll: true` (`path.base.shared.unsupported`) | set `catchAll: false` on one |
 | `generate` | an input field right whose policy is `strip` (`fieldRight.inputPolicy.strip.unsupported`), until the first beta | set the policy to `reject`, or remove the operation from `operations` |
+| `generate` | a right, rule or scope asked by callers of two principal schemas (`right.principals.unsupported`, `rule.principals.unsupported`, `scope.principals.unsupported`): a hook takes one caller type | give the identities one principal schema, or remove the operation from `operations` |
+| `generate` | a right on a scope asked of another value than the resolved scope, or whose subject comes from the host, the subdomain, the client address or a resolver (`right.subject.source.unsupported`): the request of the hook holds the resolved scope, never an id | ask it of the resolved scope, or remove the operation from `operations` |
+| `generate` | a denial whose delay header differs between the operations that ask one right or rule (`denial.retryHeader.unsupported`) | declare one header |
 | `generate` | two items of one module, struct or trait equal after casing and the trailing `_` (`name.collision`) | rename one |
 | `generate` | an operation with principal bindings (step 8 of the check order) or principal requirements (step 3), as every server target does until a contract needs them | remove them, or the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |
@@ -414,6 +421,8 @@ Each lane is one PR, in this order.
 | axum-3 | paging, throttle, cache and version headers, field rights, signed routes, relays, absolute URLs, a signed-webhook helper | the suite over every operation, with an empty refusal list; the redaction test |
 | actix-1 | first the fallible constructor with per-worker state, then `seampact-actix-web` and the actix-web target | a compiled app holding an `Rc` per worker and one store for all; the golden on 1.89 with tokio 1.54 |
 | actix-2 | the sample app, `docs/backend/actix-web.md`, the workflow | the suite over every operation; the `OPERATIONS` test; the shutdown test |
+
+The hooks of axum-1 already take the throttle bucket type of the runtime; the throttling itself comes with axum-3.
 
 If actix-1 shows that the constructor cannot work as written, this ADR is amended before the lane goes on.
 
