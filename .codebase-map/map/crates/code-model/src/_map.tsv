@@ -241,6 +241,7 @@ sym	crates/code-model/src/printer.rs	push_member_doc	function	private	4	The doc 
 sym	crates/code-model/src/printer.rs	push_members	function	private	2	The members, those of one kind together and a blank line before a method or a new kind, as the 1.x printers group them.
 sym	crates/code-model/src/printer.rs	push_method	function	private	3	A method of the declaration named `owner`, or a free function when `owner` is `None`.
 sym	crates/code-model/src/printer.rs	push_section_gap	function	private	6	
+sym	crates/code-model/src/printer.rs	push_statement_doc	function	private		The one-line doc before a statement; a line comment where docs are docstrings.
 sym	crates/code-model/src/printer.rs	python_import_line	function	private	2	
 sym	crates/code-model/src/printer.rs	split_lines	module	private		
 sym	crates/code-model/src/printer.rs	typed_name	function	private	3	`name` with its type where the language writes it, and the variable sigil.

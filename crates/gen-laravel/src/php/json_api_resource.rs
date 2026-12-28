@@ -6,13 +6,15 @@
 use indexmap::IndexMap;
 use seampact_code_model::{
     ApiDeclaration, ArrayEntry, ArrayLayout, Declaration, DeclarationRole, Expression, Field,
-    LogicalOperator, Member, Modifier, OperationPart, PHP, PHP_LARAVEL, PhpClassFile, Statement,
-    TypeUse, Visibility, call_on, class_constant, class_declaration, doc_lines, dumped,
+    LogicalOperator, Member, Modifier, OperationPart, PHP, PHP_LARAVEL, PHP_TYPES, PhpClassFile,
+    Statement, TypeUse, Visibility, call_on, class_constant, class_declaration, doc_lines, dumped,
     function_call, identifier_of, member_of, method, parameter, short_name_of, split_wire_name,
     this_member, variable,
 };
 use seampact_diagnostics::InternalError;
-use seampact_ir::{ContractIr, Operation, RelationshipTarget, Schema, TypeUse as IrTypeUse};
+use seampact_ir::{
+    ContractIr, Operation, RelationshipTarget, ScalarType, Schema, TypeUse as IrTypeUse,
+};
 use seampact_naming::Role;
 use seampact_plan::server_forms::KeptForms;
 use seampact_target::TargetFailure;
@@ -39,6 +41,8 @@ pub(crate) struct JsonApiCollection {
     pub schema_id: String,
     /// The record's id property, a wire name.
     pub id_property: String,
+    /// What the contract says the resource holds under that property.
+    pub held_id: HeldId,
     /// The wire names of the record's other properties, the relationship fields left out.
     pub attributes: Vec<String>,
     /// The relationships of the collection, in name order.
@@ -48,6 +52,16 @@ pub(crate) struct JsonApiCollection {
     pub operations: Vec<String>,
     /// The identifier the resource class is named by, before its suffix.
     pub identifier: String,
+}
+
+/// The id a resource holds, as `toId` reads it, with its PHPDoc type.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum HeldId {
+    /// A string id, which `toId` answers as held.
+    Text(String),
+    /// Any other id, which `toId` writes as a string; a null stays null, so Laravel falls back to
+    /// the model's key.
+    Converted(String),
 }
 
 /// One relationship of a collection, as its resource class lists it.
@@ -202,11 +216,35 @@ fn collection_of(
         resource_type: resource_type.to_owned(),
         schema_id: schema_id.to_owned(),
         id_property: id_property.to_owned(),
+        held_id: held_id_of(ir, schema_id, id_property),
         attributes,
         relationships,
         operations,
         identifier: identifier_of(&PHP, &split_wire_name(resource_type)?, Role::Schema, None)?,
     }))
+}
+
+// An id the record schema does not declare as a string or an integer scalar may be either.
+fn held_id_of(ir: &ContractIr, schema_id: &str, id_property: &str) -> HeldId {
+    let property = match ir.schemas.get(schema_id) {
+        Some(Schema::Object(object)) => object
+            .properties
+            .iter()
+            .find(|property| property.name == id_property),
+        _ => None,
+    };
+    let scalar = property.and_then(|property| match &property.r#type {
+        IrTypeUse::Scalar(scalar) => Some((&scalar.r#type, property.nullable)),
+        _ => None,
+    });
+    let (string, integer) = (PHP_TYPES.string, PHP_TYPES.integer);
+
+    match scalar {
+        Some((ScalarType::String, false)) => HeldId::Text(string.to_owned()),
+        Some((ScalarType::String, true)) => HeldId::Text(format!("{string}|null")),
+        Some((ScalarType::Integer, _)) => HeldId::Converted(format!("{integer}|null")),
+        _ => HeldId::Converted(format!("{integer}|{string}|null")),
+    }
 }
 
 // The relationships every operation of the collection carries, read from the first that has any.
@@ -282,7 +320,6 @@ pub(crate) fn json_api_resource_declaration(
     let base_name = file.type_name(JSON_API_RESOURCE);
     let base = TypeUse::named(&base_name);
     let request = TypeUse::named(&file.type_name(REQUEST));
-    let id_property = this_resource_member(&collection.id_property);
     let relationships_doc = if collection.relationships.is_empty() {
         "and no relationship"
     } else {
@@ -337,7 +374,7 @@ pub(crate) fn json_api_resource_declaration(
         Vec::new(),
         vec![parameter(REQUEST_PARAMETER, Some(request))],
         None,
-        Some(vec![Statement::Return(Some(id_property))]),
+        Some(id_statements(collection)),
     )));
     declaration
         .members
@@ -374,9 +411,34 @@ fn relationship_classes(
         .collect()
 }
 
-// `$this->resource->name`.
-fn this_resource_member(name: &str) -> Expression {
-    member_of(this_member("resource"), name)
+// `$held = $this->resource;` typed by the contract, since Laravel types the resource `mixed`.
+fn id_statements(collection: &JsonApiCollection) -> Vec<Statement> {
+    let held = variable("held");
+    let id = member_of(held.clone(), &collection.id_property);
+    let (doc_type, answer) = match &collection.held_id {
+        HeldId::Text(doc_type) => (doc_type, id),
+        HeldId::Converted(doc_type) => (
+            doc_type,
+            Expression::Conditional {
+                condition: Box::new(Expression::IsNull(Box::new(id.clone()))),
+                then: Box::new(Expression::Null),
+                otherwise: Box::new(function_call("strval", vec![id])),
+            },
+        ),
+    };
+
+    vec![
+        Statement::DocComment(format!(
+            "@var object{{{}: {doc_type}}} $held",
+            collection.id_property
+        )),
+        Statement::Assign {
+            target: held,
+            value: this_member("resource"),
+        },
+        Statement::BlankLine,
+        Statement::Return(Some(answer)),
+    ]
 }
 
 fn public_array(name: &str, type_doc: String, entries: Vec<ArrayEntry>) -> Field {

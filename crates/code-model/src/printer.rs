@@ -931,6 +931,18 @@ fn push_member_doc(lines: &mut Lines<'_>, doc: &[String], depth: usize) {
     push_block_doc(lines, doc, depth, short);
 }
 
+/// The one-line doc before a statement; a line comment where docs are docstrings.
+fn push_statement_doc(lines: &mut Lines<'_>, text: &str, depth: usize) {
+    let marker = lines.rules().line_comment;
+
+    match lines.rules().doc_comment {
+        DocCommentSyntax::Block { open, close, .. } => {
+            lines.push(depth, &format!("{open} {text}{close}"));
+        }
+        DocCommentSyntax::Docstring => lines.push(depth, &format!("{marker} {text}")),
+    }
+}
+
 /// A block doc before the documented item; a docstring language writes it in the body instead.
 fn push_block_doc(lines: &mut Lines<'_>, doc: &[String], depth: usize, short: ShortDocs) {
     let DocCommentSyntax::Block {
