@@ -309,10 +309,10 @@ The Python target ids are `fastapi`, `drf` and `ninja`.
 
 ### drf
 
-The options of [seampact-fastapi](#fastapi), except `bodyValidation`, which DRF refuses at boot until it is served. `artefacts` takes `routeHelpers` and `bootCheck`. Guide: [Django REST Framework](../backend/drf.md).
+The options of [fastapi](#fastapi), except `bodyValidation`, which DRF refuses at boot until it is served. `artefacts` takes `routeHelpers` and `bootCheck`. Guide: [Django REST Framework](../backend/drf.md).
 
 ### ninja
 
-The options of [seampact-fastapi](#fastapi), except `bodyValidation`, plus `views` (`sync` default, or `async`). `artefacts` takes `routeHelpers`, `bootCheck` and `nativeDocs`. Guide: [Django Ninja](../backend/ninja.md).
+The options of [fastapi](#fastapi), except `bodyValidation`, plus `views` (`sync` default, or `async`). `artefacts` takes `routeHelpers`, `bootCheck` and `nativeDocs`. Guide: [Django Ninja](../backend/ninja.md).
 
 Next: [Troubleshooting config errors](../troubleshooting/config.md).
