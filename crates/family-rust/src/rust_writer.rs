@@ -179,7 +179,8 @@ impl RustWriter {
                 format!("{line} {item},")
             };
 
-            if self.fits(&longer) {
+            // `rustfmt` keeps one column free on each line of a filled array.
+            if self.depth * INDENT.len() + longer.chars().count() < LINE_WIDTH {
                 line = longer;
             } else {
                 self.line(&line);
@@ -192,15 +193,9 @@ impl RustWriter {
 
     /// Writes a struct value of `fields`, between `opening` and `closing`.
     pub(crate) fn struct_value(&mut self, opening: &str, fields: &[(&str, String)], closing: &str) {
-        let written: Vec<String> = fields
-            .iter()
-            .map(|(name, value)| format!("{name}: {value}"))
-            .collect();
-        let on_one_line = written.join(", ");
-
         if fields.is_empty() {
             self.line(&format!("{opening} {{}}{closing}"));
-        } else if on_one_line.chars().count() <= STRUCT_VALUE_WIDTH {
+        } else if let Some(on_one_line) = one_line_fields(fields) {
             self.line(&format!("{opening} {{ {on_one_line} }}{closing}"));
         } else {
             self.block_with_end(
@@ -276,6 +271,18 @@ impl RustWriter {
     fn fits(&self, line: &str) -> bool {
         self.depth * INDENT.len() + line.chars().count() <= LINE_WIDTH
     }
+}
+
+/// The fields of a struct value as the one line `rustfmt` leaves them on; none when they are too wide for one.
+#[must_use]
+pub(crate) fn one_line_fields(fields: &[(&str, String)]) -> Option<String> {
+    let written: Vec<String> = fields
+        .iter()
+        .map(|(name, value)| format!("{name}: {value}"))
+        .collect();
+    let on_one_line = written.join(", ");
+
+    (on_one_line.chars().count() <= STRUCT_VALUE_WIDTH).then_some(on_one_line)
 }
 
 /// `text` as a Rust string literal. A character that does not show, such as a change of the text's direction, is

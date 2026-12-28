@@ -213,7 +213,7 @@ sym	rust/seampact-runtime/src/input_value.rs	InputValue.json_or_null	method	pub	
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.list	method	pub	5	The items `read` converts, when the value is a list that holds as many as `count`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.nullable	method	pub		The value `read` converts; none when it is `null`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.number	method	pub	2	The value when it is a number.
-sym	rust/seampact-runtime/src/input_value.rs	InputValue.object	method	pub	5	The members of the value, when it is an object.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.object	method	pub	6	The members of the value, when it is an object.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.one_of	method	pub		The value of an enum that `read` finds for the text sent.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.refuse	method	pub		Reports that the value breaks a rule of the contract, and that it has no conversion.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.refuse_tag	method	pub	3	Reports that the member `name` tells no variant of the union.
@@ -232,6 +232,7 @@ sym	rust/seampact-runtime/src/input_value.rs	MIN_ITEMS_RULE	constant	private
 sym	rust/seampact-runtime/src/input_value.rs	ONE_OF_RULE	constant	private		
 sym	rust/seampact-runtime/src/input_value.rs	REQUIRED_RULE	constant	pub(crate)		
 sym	rust/seampact-runtime/src/input_value.rs	TYPE_RULE	constant	private		
+sym	rust/seampact-runtime/src/input_value.rs	build_value	function	pub		Runs the conversion of an object whose members are all read.
 file	rust/seampact-runtime/src/issue.rs	What a request got wrong, as the 400 of the contract reports it.
 sym	rust/seampact-runtime/src/issue.rs	Issue	struct	pub		One rule of the contract a request breaks.
 sym	rust/seampact-runtime/src/issue.rs	Issue.new	method	pub		An issue about the value at a JSON Pointer.
@@ -419,7 +420,7 @@ sym	rust/seampact-runtime/src/restricted_field.rs	OperationContract.check_restri
 sym	rust/seampact-runtime/src/restricted_field.rs	OperationContract.with_field_pointer	method	private	2	
 sym	rust/seampact-runtime/src/restricted_field.rs	merged	function	private	2	The parameters of a denial, joined by those the contract's template writes, which win.
 file	rust/seampact-runtime/src/strict_json.rs	A request body read as JSON, stricter than `serde_json` alone.
-sym	rust/seampact-runtime/src/strict_json.rs	MAX_DEPTH	constant	private		The deepest nesting read, as the PHP and Python servers: every later step recurses over the value.
+sym	rust/seampact-runtime/src/strict_json.rs	MAX_DEPTH	constant	private		The deepest nesting read, `serde_json`'s own default: every later step recurses over the value, and the typed readers of a wide recursive...
 sym	rust/seampact-runtime/src/strict_json.rs	MalformedJson	struct	pub(crate)		A body that is not one JSON document.
 sym	rust/seampact-runtime/src/strict_json.rs	NUMBER_TOKEN	constant	private		The member under which `serde_json` hands a number over when its `arbitrary_precision` is on.
 sym	rust/seampact-runtime/src/strict_json.rs	NumberForm	enum	private	2	How `serde_json` hands a number to a visitor.

@@ -61,7 +61,7 @@ pub use idempotency_store::{
 pub use identity::{CredentialLocation, CredentialSource, Credentials, IdentityContract};
 pub use input_names::{InputNames, WireFields, WireMember, WireShape};
 pub use input_object::InputObject;
-pub use input_value::{InputValue, Invalid};
+pub use input_value::{InputValue, Invalid, build_value};
 pub use issue::{Issue, Issues, RequestPart};
 pub use method::Method;
 pub use operation::{ApiContract, FailureReply, OperationContract, RefusalContract};

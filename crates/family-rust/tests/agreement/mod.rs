@@ -8,9 +8,10 @@ use seampact_ir::ContractIr;
 use seampact_target_testing::{TestResult, json_at_mut};
 use serde_json::{Value, json};
 
-use super::{add_object, property, reference};
+use super::{add_object, property, reference, text};
 
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures");
+const DEEP_TEXT_MEMBERS: usize = 120;
 
 /// The schemas the table names and the readers do not run, with why.
 const LEFT_OUT_SCHEMAS: &[(&str, &str)] = &[
@@ -95,6 +96,20 @@ fn add_edges(document: &mut Value) -> TestResult {
     )
 }
 
+/// Adds `Deep`, a wide schema that holds itself and a list of itself: no reader takes more stack for each level.
+fn add_deep(document: &mut Value) -> TestResult {
+    let optional = json!({ "optional": true });
+    let kids = json!({ "kind": "array", "items": reference("Deep") });
+    let mut properties: Vec<Value> = (0..DEEP_TEXT_MEMBERS)
+        .map(|index| property(&format!("text{index}"), &text(), &optional))
+        .collect();
+
+    properties.push(property("next", &reference("Deep"), &optional));
+    properties.push(property("kids", &kids, &optional));
+
+    add_object(document, "Deep", &["deep"], &properties)
+}
+
 fn remove_what_is_left_out(document: &mut Value) -> TestResult {
     let schemas = json_at_mut(document, "/schemas")?
         .as_object_mut()
@@ -124,6 +139,7 @@ pub fn agreement_ir() -> TestResult<ContractIr> {
     remove_what_is_left_out(&mut document)?;
     add_listed(&mut document)?;
     add_edges(&mut document)?;
+    add_deep(&mut document)?;
 
     Ok(ContractIr::from_json_text(&document.to_string())?)
 }

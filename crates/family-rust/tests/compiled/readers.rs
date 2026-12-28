@@ -57,6 +57,48 @@ fn assert_refused<T>(body: &str, read: Reader<T>, expected: &[(&str, &'static st
     assert_eq!(answer(body, read), Answer::Refused(issues), "body {body}");
 }
 
+/// The deepest nesting of arrays and objects a body may have.
+const DEEPEST_BODY: usize = 128;
+/// The stack of a worker thread of tokio, and of a thread of std.
+const WORKER_STACK: usize = 2 * 1024 * 1024;
+
+/// Decodes, reads and drops a body on a thread with the stack of a worker.
+fn answer_on_a_worker(body: String) -> Answer {
+    std::thread::Builder::new()
+        .stack_size(WORKER_STACK)
+        .spawn(move || answer(&body, schemas::Deep::from_input))
+        .unwrap()
+        .join()
+        .unwrap()
+}
+
+/// `levels` nested values: each `opening` holds the next one, and `innermost` is the last.
+fn nested(levels: usize, opening: &str, innermost: &str, closing: &str) -> String {
+    let openings = opening.repeat(levels - 1);
+    let closings = closing.repeat(levels - 1);
+
+    format!("{openings}{innermost}{closings}")
+}
+
+#[test]
+fn the_deepest_body_of_a_wide_recursive_member_is_read_on_a_worker_stack() {
+    let deepest = nested(DEEPEST_BODY, r#"{"next":"#, "{}", "}");
+    let too_deep = nested(DEEPEST_BODY + 1, r#"{"next":"#, "{}", "}");
+
+    assert_eq!(answer_on_a_worker(deepest), Answer::Converted);
+    assert_eq!(answer_on_a_worker(too_deep), Answer::Undecoded);
+}
+
+#[test]
+fn the_deepest_body_of_a_wide_list_of_itself_is_read_on_a_worker_stack() {
+    // An object and its list are two levels.
+    let deepest = nested(DEEPEST_BODY / 2, r#"{"kids":["#, r#"{"kids":[]}"#, "]}");
+    let too_deep = nested(DEEPEST_BODY / 2, r#"{"kids":["#, r#"{"kids":[{}]}"#, "]}");
+
+    assert_eq!(answer_on_a_worker(deepest), Answer::Converted);
+    assert_eq!(answer_on_a_worker(too_deep), Answer::Undecoded);
+}
+
 // The expected rules and pointers are those zod 4.6.7 and `inputIssues` of the Node servers gave for the same
 // bodies; the union of `Notice`, which the Node validators do not write, was read by a discriminated union of zod.
 // Those of `Edges` alone follow the same rules without such a run.

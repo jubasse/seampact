@@ -31,6 +31,19 @@ impl Invalid {
     pub(crate) const REPORTED: Self = Self(());
 }
 
+/// Runs the conversion of an object whose members are all read.
+///
+/// A wide struct takes kilobytes of stack to convert. In its own frame, never inlined, they are taken once the nested
+/// values are read, not under each of them.
+///
+/// # Errors
+///
+/// That of `convert`.
+#[inline(never)]
+pub fn build_value<T>(convert: impl FnOnce() -> Result<T, Invalid>) -> Result<T, Invalid> {
+    convert()
+}
+
 /// A value of a request, sent or not, and its place in it.
 #[derive(Clone, Copy)]
 pub struct InputValue<'walk> {

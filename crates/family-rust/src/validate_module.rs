@@ -15,7 +15,7 @@ use crate::portable_pattern::portable_pattern;
 use crate::reader_text::{Reader, ReaderCall};
 use crate::rust_names::RustNames;
 use crate::rust_types::RustTypes;
-use crate::rust_writer::{INDENT, RustWriter, string_literal};
+use crate::rust_writer::{INDENT, RustWriter, one_line_fields, string_literal};
 
 /// The forms the shared plan refuses for the other validators targets, and that the types of this library hold.
 const WRITTEN_FORMS: &[NotGeneratedForm] = &[
@@ -26,14 +26,18 @@ const WRITTEN_FORMS: &[NotGeneratedForm] = &[
     NotGeneratedForm::EnumCodeNames,
 ];
 const PATTERN_REFUSED_CODE: &str = "scalar.pattern.unsupported";
-const IMPORTS: [&str; 2] = [
-    "use ::seampact_runtime::{InputValue, Invalid, Issues, Pattern, is_date_time, is_uuid};",
-    "use super::schemas;",
+const RUNTIME_IMPORT: [&str; 3] = [
+    "use ::seampact_runtime::{",
+    "    InputValue, Invalid, Issues, Pattern, build_value, is_date_time, is_uuid,",
+    "};",
 ];
+const SCHEMAS_IMPORT: &str = "use super::schemas;";
+/// The runtime function that converts an object, up to the body of the closure it takes.
+const CONVERSION_OPENING: &str = "build_value(|| -> Result<Self, Invalid>";
 const READER_SIGNATURE: &str =
     "fn from_input(value: &InputValue<'_>, issues: &mut Issues) -> Result<Self, Invalid>";
-/// The names a reader gives to its own values.
-const READER_NAMES: [&str; 3] = ["value", "issues", "object"];
+/// The names a reader gives to its own values, and those of the runtime functions it calls.
+const READER_NAMES: [&str; 4] = ["value", "issues", "object", "build_value"];
 /// The columns a statement of a reader starts at.
 const STATEMENT_INDENT: usize = 2 * INDENT.len();
 /// 2^53, just past the integers the runtime reads.
@@ -215,7 +219,7 @@ impl ValidateModule<'_> {
 
             let values: Vec<(&str, String)> = members.iter().map(Member::value).collect();
 
-            body.struct_value("Ok(Self", &values, ")");
+            write_conversion(body, &values);
         });
 
         Ok(())
@@ -459,10 +463,14 @@ impl ValidateModule<'_> {
     fn finish(self) -> String {
         let mut file = RustWriter::new();
 
-        for import in IMPORTS {
-            file.blank_line();
-            file.line(import);
+        file.blank_line();
+
+        for line in RUNTIME_IMPORT {
+            file.line(line);
         }
+
+        file.blank_line();
+        file.line(SCHEMAS_IMPORT);
 
         if !self.patterns.is_empty() {
             file.blank_line();
@@ -486,6 +494,33 @@ impl ValidateModule<'_> {
 
         format!("{}{readers}", file.finish())
     }
+}
+
+/// Writes the struct value of a reader.
+///
+/// The runtime runs the conversion of the members in a frame of its own: without it, a nested body on a wide recursive
+/// schema overflows a worker's stack.
+fn write_conversion(body: &mut RustWriter, values: &[(&str, String)]) {
+    if values.is_empty() {
+        body.struct_value("Ok(Self", values, ")");
+
+        return;
+    }
+
+    // `rustfmt` keeps the closure on the line of the call while its struct value takes one line.
+    if let Some(fields) = one_line_fields(values) {
+        body.line(&format!(
+            "{CONVERSION_OPENING} {{ Ok(Self {{ {fields} }}) }})"
+        ));
+
+        return;
+    }
+
+    body.block_with_end(
+        CONVERSION_OPENING,
+        |conversion| conversion.struct_value("Ok(Self", values, ")"),
+        "})",
+    );
 }
 
 /// A member of an object: its field, and the call that reads it.

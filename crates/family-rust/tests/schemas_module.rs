@@ -188,6 +188,11 @@ fn add_folders_and_notices(document: &mut Value) -> TestResult {
     )
 }
 
+/// The names of the objects of one member, whose names have the lengths 1 to 10.
+const SHORT_NAME_SEGMENTS: [&str; 10] = [
+    "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+];
+
 /// Adds objects whose member names have every length from 1 to 80, for each shape of the statement that reads one:
 /// `rustfmt` breaks a statement according to the room its name leaves.
 fn add_every_name_length(document: &mut Value) -> TestResult {
@@ -213,6 +218,18 @@ fn add_every_name_length(document: &mut Value) -> TestResult {
             .collect();
 
         add_object(document, id, &[segment, "names"], &properties)?;
+    }
+
+    // One member alone: the conversion of its object stays on one line while the name is short.
+    for (length, segment) in SHORT_NAME_SEGMENTS.iter().enumerate() {
+        let member = property(&"m".repeat(length + 1), &text(), &required);
+
+        add_object(
+            document,
+            &format!("Only{segment}"),
+            &["only", segment],
+            &[member],
+        )?;
     }
 
     Ok(())
