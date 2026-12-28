@@ -1,11 +1,14 @@
 # docs/conformance/proofs/p2-finalize.yaml
 lane: p2-finalize
 proofs:
+  # The operating system and time zone matrix over the IR is waiting for the full CI.
   - id: CHK-103
     tests:
       - 'core: crates/json/src/canonical.rs#two_objects_in_another_key_order_have_one_canonical_text_at_any_depth'
       - 'core: crates/json/src/canonical.rs#the_document_writes_members_in_utf16_order_with_two_space_indent_and_a_final_newline'
       - 'core: crates/finalize/tests/canonical_order.rs#the_sorted_rows_are_the_rows_of_adr_0004_section_9'
+      - 'core: crates/load/tests/expand/property.rs#inline_equals_included'
+      - 'core: crates/load/tests/loader/compose.rs#the_load_is_deterministic_across_line_endings'
   - id: CHK-172
     fixtures: [fixtures/passes/finalize/id-collisions]
     tests:
