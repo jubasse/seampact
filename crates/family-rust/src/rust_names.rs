@@ -7,9 +7,11 @@ use std::str::FromStr;
 use indexmap::IndexMap;
 use seampact_code_model::{enum_case_segments, split_wire_name};
 use seampact_diagnostics::InternalError;
-use seampact_ir::{ContractIr, Enum, KnownSchemaRef, Name as IrName, ObjectSchema, UnionSchema};
+use seampact_ir::{
+    ContractIr, Enum, KnownSchemaRef, Name as IrName, ObjectSchema, Operation, Param, UnionSchema,
+};
 use seampact_naming::{IdentifierOptions, Language, Name, NamingError, Role, identifier};
-use seampact_plan::server_forms::Refusals;
+use seampact_plan::server_forms::{Refusals, handler_headers};
 use seampact_target::{IrLocation, TargetFailure};
 
 /// The refusal code of two items of one scope that give one Rust name.
@@ -34,6 +36,30 @@ pub struct RustNames {
     pub union_variants: IndexMap<String, IndexMap<String, String>>,
     /// The function of each operation, by operation id.
     pub operation_functions: IndexMap<String, String>,
+    /// The input types of each operation, by operation id.
+    pub operation_inputs: IndexMap<String, OperationInputNames>,
+}
+
+/// The types of the input of one operation. A part without a member has none.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct OperationInputNames {
+    /// The type of the whole input.
+    pub input: String,
+    /// The path parameters.
+    pub path: Option<InputPartNames>,
+    /// The query parameters.
+    pub query: Option<InputPartNames>,
+    /// The headers the handler reads, those the boundary consumes left out.
+    pub headers: Option<InputPartNames>,
+}
+
+/// The type of one part of an input, and its members.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct InputPartNames {
+    /// The type.
+    pub type_name: String,
+    /// The field of each parameter, by wire name.
+    pub fields: IndexMap<String, String>,
 }
 
 /// The names of `ir`'s schemas, enums and operations.
@@ -93,18 +119,104 @@ pub fn rust_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<RustNames,
     }
 
     let mut functions = Scope::new("operation");
+    let mut input_types = Scope::new("operation");
 
     for (index, operation) in ir.operations.iter().enumerate() {
-        let at = IrLocation::operation_location(index, operation.id.clone()).below(&["name"]);
+        let at = IrLocation::operation_location(index, operation.id.clone());
+        let name_at = at.below(&["name"]);
 
-        if let Some(function) = functions.planned_name(&operation.name, at, refusals) {
+        if let Some(function) = functions.planned_name(&operation.name, name_at, refusals) {
             names
                 .operation_functions
                 .insert(operation.id.to_string(), function);
         }
+
+        if let Some(input) = operation_input_names(operation, &at, &mut input_types, refusals)? {
+            names
+                .operation_inputs
+                .insert(operation.id.to_string(), input);
+        }
     }
 
     Ok(names)
+}
+
+fn operation_input_names(
+    operation: &Operation,
+    at: &IrLocation,
+    types: &mut Scope,
+    refusals: &mut Refusals,
+) -> Result<Option<OperationInputNames>, TargetFailure> {
+    let segments = &operation.name.segments;
+    let name_at = at.below(&["name"]);
+    let params = &operation.params;
+    let input = types.type_name(segments, Role::Input, name_at.clone(), refusals);
+    let mut part = |role, member: &str, declared: &[Param], params: Vec<&Param>| {
+        if params.is_empty() {
+            return Ok(None);
+        }
+
+        let type_name = types.type_name(segments, role, name_at.clone(), refusals);
+        let fields = param_fields(declared, &params, &at.below(&["params", member]), refusals)?;
+
+        Ok::<_, TargetFailure>(type_name.map(|type_name| InputPartNames { type_name, fields }))
+    };
+    let path = part(
+        Role::Path,
+        "path",
+        &params.path,
+        params.path.iter().collect(),
+    )?;
+    let query = part(
+        Role::Query,
+        "query",
+        &params.query,
+        params.query.iter().collect(),
+    )?;
+    let headers = part(
+        Role::Headers,
+        "header",
+        &params.header,
+        handler_headers(operation),
+    )?;
+
+    Ok(input.map(|input| OperationInputNames {
+        input,
+        path,
+        query,
+        headers,
+    }))
+}
+
+/// The place of `param`, one of the parameters `declared` at `at`.
+pub(crate) fn param_location(declared: &[Param], param: &Param, at: &IrLocation) -> IrLocation {
+    declared
+        .iter()
+        .position(|candidate| std::ptr::eq(candidate, param))
+        .map_or_else(|| at.clone(), |index| at.at_index(index))
+}
+
+fn param_fields(
+    declared: &[Param],
+    params: &[&Param],
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> Result<IndexMap<String, String>, TargetFailure> {
+    let mut scope = Scope::new("parameter");
+    let mut fields = IndexMap::new();
+
+    for param in params {
+        let segments = split_wire_name(&param.name)?;
+        let place = param_location(declared, param, at);
+
+        if let Some(field) =
+            scope.member_name(&param.name, segments, Role::Member, place, refusals)?
+        {
+            fields.insert(param.name.clone(), field);
+        }
+    }
+
+    Ok(fields)
 }
 
 fn object_fields(
@@ -202,7 +314,29 @@ impl Scope {
             return None;
         };
 
-        match rust_identifier(name.segments.clone(), role, name.status) {
+        self.role_name(name.segments.clone(), role, name.status, at, refusals)
+    }
+
+    /// The name of a type of the operation whose name has these `segments`.
+    fn type_name(
+        &mut self,
+        segments: &[String],
+        role: Role,
+        at: IrLocation,
+        refusals: &mut Refusals,
+    ) -> Option<String> {
+        self.role_name(segments.to_vec(), role, None, at, refusals)
+    }
+
+    fn role_name(
+        &mut self,
+        segments: Vec<String>,
+        role: Role,
+        status: Option<i64>,
+        at: IrLocation,
+        refusals: &mut Refusals,
+    ) -> Option<String> {
+        match rust_identifier(segments, role, status) {
             Ok(written) => {
                 if let Some(written) = &written {
                     self.take(written, at, refusals);

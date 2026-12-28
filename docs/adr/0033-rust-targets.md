@@ -105,7 +105,7 @@ pub struct UpdateTask {
 pub struct UpdateTaskInput {
     pub path: UpdateTaskPath,
     pub headers: UpdateTaskHeaders,
-    pub body: UpdateTask,
+    pub body: schemas::UpdateTask,
 }
 
 pub enum UpdateTaskResult {
@@ -186,7 +186,8 @@ On actix-web the traits drop `Send`, `Sync` and `+ Send`, while the boxed errors
 - Rust names follow [ADR 0007](0007-cross-language-naming.md): Pascal types, snake case operations and members, Pascal enum members, and a trailing `_` on a reserved word (`type_`) with a serde rename. Rejected: raw identifiers, which `crate`, `self`, `super` and `Self` do not have. Rust becomes a language of that ADR: a naming list and a column in the vectors. The list, frozen with the vectors, also holds the prelude's type names, since a schema `Option`, `Result` or `String` would shadow what the generated files use, and `Internal` for error variants.
 - Two items of one module, struct or trait that are equal after casing and the trailing `_` are refused by `generate` (`name.collision`), naming both.
 - A member both optional and nullable is a three-state `Field<T>` of the runtime, since plain serde reads an absent member and `null` the same.
-- The contract's docs are the doc comments of the types, their members and the variants of a union, kept as Markdown. Brackets and angle brackets are escaped, so nothing links to an item or is read as HTML, and every code block is marked `text`, or `cargo test` would compile it.
+- The contract's docs are the doc comments of the types, their members and the variants of a union, kept as Markdown. Brackets and angle brackets are escaped, so nothing links to an item or is read as HTML, and every code block is marked `text`, or `cargo test` would compile it. A schema or member the contract deprecates ends with the line "Deprecated.", without the attribute, which would warn inside the generated code.
+- An operation's input holds the parts of the request its handler reads. The headers the boundary consumes (credentials, CSRF token) and the proof fields of a body are checked and are in no struct. The body of a signed request is printed as `[redacted]`.
 - Dates, UUIDs and decimals are strings the boundary has already checked. Rejected for now: `time` or `chrono`, since choosing one would impose it.
 - A type that holds a sensitive value gets a written `Debug` that prints `[redacted]`, the list being ADR 0023's [Redaction](0023-laravel-target/09-redaction.md). Serializing it still shows the value.
 - Every operation returns its generated `UpdateTaskResult`, an enum with one variant per success status, even with a single one. Each variant holds a struct with the body and the declared response headers; those the boundary writes itself, such as `Idempotency-Replayed`, are not among them. `From<Task>` is generated when the only success is a body without headers, so a handler writes `Ok(task.into())`. An undeclared status or code cannot be written. The error enums implement `Error` by hand, so the app needs no `thiserror`.
@@ -373,6 +374,7 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate` | a segment that mixes a parameter and text (`path.segment.mixed.unsupported`): matchit 0.8.4 has no suffix, and actix-web is held to the same rule so that one contract serves both | `/{id}/archive` instead of `/{id}:archive` |
 | `generate`, actix-web | more than 16 parameters in one path (`path.parameters.tooMany.unsupported`), where actix-web panics | shorten the path |
 | `generate`, actix-web | two entries with equal or nested base paths that both keep `catchAll: true` (`path.base.shared.unsupported`) | set `catchAll: false` on one |
+| `generate` | an input field right whose policy is `strip` (`fieldRight.inputPolicy.strip.unsupported`), until the first beta | set the policy to `reject`, or remove the operation from `operations` |
 | `generate` | two items of one module, struct or trait equal after casing and the trailing `_` (`name.collision`) | rename one |
 | `generate` | an operation with principal bindings (step 8 of the check order) or principal requirements (step 3), as every server target does until a contract needs them | remove them, or the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |

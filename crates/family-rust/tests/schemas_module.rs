@@ -1,4 +1,4 @@
-//! The `schemas` module over the reference contract with every form it writes added: `rustfmt` leaves it as it is,
+//! The `schemas` and `operations` modules over the reference contract with every form it writes added: `rustfmt` leaves it as it is,
 //! clippy accepts it, and it reads and writes the contract's JSON (`compiled/wire_names.rs`). The `validate` module
 //! of the agreement contract answers its table as the Node validators do (`compiled/readers.rs`).
 
@@ -8,7 +8,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-use seampact_family_rust::{MODULE_LINTS, rust_names, schemas_module, validate_module};
+use seampact_family_rust::{
+    MODULE_LINTS, operations_module, rust_names, schemas_module, validate_module,
+};
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
@@ -245,7 +247,26 @@ fn add_every_name_length(document: &mut Value) -> TestResult {
     Ok(())
 }
 
-/// The reference contract, with the forms it does not hold.
+/// Sets the one input member removed when its right is denied to a refused one.
+fn reject_stripped_fields(document: &mut Value) -> TestResult {
+    let operations = json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or("the operations are no list")?;
+
+    for operation in operations {
+        let field_rights = operation["fieldRights"].as_array_mut();
+
+        for field_right in field_rights.into_iter().flatten() {
+            if field_right["inputPolicy"] == "strip" {
+                field_right["inputPolicy"] = json!("reject");
+            }
+        }
+    }
+
+    Ok(())
+}
+
+/// The reference contract, with the forms it does not hold and without the one no module writes.
 fn contract_with_every_form() -> TestResult<ContractIr> {
     let required = json!({});
     let optional = json!({ "optional": true });
@@ -280,7 +301,7 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
             "Vault",
             &["vault"],
             &[
-                property("owner", &text(), &required),
+                property("owner", &text(), &json!({ "deprecated": true })),
                 property("streamKey", &text(), &sensitive),
                 property(
                     "aSensitiveMemberWhoseNameIsLongEnoughToBreakACall",
@@ -314,6 +335,7 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
             ],
         )?;
 
+        reject_stripped_fields(document)?;
         document_everything(document)
     })
 }
@@ -322,6 +344,14 @@ fn printed_schemas(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
     let mut refusals = Refusals::new(TargetId::new("axum"));
     let names = rust_names(ir, &mut refusals)?;
     let text = schemas_module(ir, &names, &mut refusals);
+
+    Ok((text, refusals.into_refusals()))
+}
+
+fn printed_operations(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+    let text = operations_module(ir, &names, &mut refusals);
 
     Ok((text, refusals.into_refusals()))
 }
@@ -364,14 +394,19 @@ fn assert_succeeds(what: &str, output: &Output) {
     );
 }
 
-/// The two modules generated from a contract.
+/// The modules generated from a contract.
 struct Modules {
     schemas: String,
+    operations: String,
     validation: String,
 }
 
 fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
     let (schemas, refusals) = printed_schemas(ir)?;
+
+    assert_eq!(refusals, []);
+
+    let (operations, refusals) = printed_operations(ir)?;
 
     assert_eq!(refusals, []);
 
@@ -381,6 +416,7 @@ fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
 
     Ok(Modules {
         schemas,
+        operations,
         validation,
     })
 }
@@ -401,10 +437,13 @@ fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestR
     fs::copy(RUNTIME_LOCK_FILE, root.join("Cargo.lock"))?;
     fs::write(
         root.join("src/lib.rs"),
-        format!("{MODULE_LINTS}\nmod agreement;\npub mod schemas;\nmod validate;\n"),
+        format!(
+            "{MODULE_LINTS}\nmod agreement;\npub mod operations;\npub mod schemas;\nmod validate;\n"
+        ),
     )?;
     fs::write(root.join("src/main.rs"), APP)?;
     fs::write(root.join("src/schemas.rs"), &every_form.schemas)?;
+    fs::write(root.join("src/operations.rs"), &every_form.operations)?;
     fs::write(root.join("src/validate.rs"), &every_form.validation)?;
     fs::write(
         root.join("src/agreement/mod.rs"),
@@ -452,6 +491,7 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
             "2024",
             "--check",
             "src/schemas.rs",
+            "src/operations.rs",
             "src/validate.rs",
             "src/agreement/schemas.rs",
             "src/agreement/validate.rs",
@@ -510,6 +550,128 @@ pub struct UpdateTask {
 "#;
 
     assert!(schemas.contains(expected), "{schemas}");
+
+    Ok(())
+}
+
+/// What `written` holds between `start` and the next line that is `}`.
+fn item<'text>(written: &'text str, start: &str) -> TestResult<&'text str> {
+    let after = written
+        .split_once(start)
+        .ok_or_else(|| format!("no '{start}' in {written}"))?
+        .1;
+
+    Ok(after
+        .split_once("\n}\n")
+        .ok_or_else(|| format!("'{start}' has no end"))?
+        .0)
+}
+
+#[test]
+fn an_input_holds_the_parts_its_handler_reads() -> TestResult {
+    let ir = reference_ir_with("tasks", reject_stripped_fields)?;
+    let (operations, refusals) = printed_operations(&ir)?;
+
+    assert_eq!(refusals, []);
+
+    let expected = "
+    pub path: UpdateTaskPath,
+    pub headers: UpdateTaskHeaders,
+    pub body: schemas::UpdateTask,";
+
+    assert_eq!(item(&operations, "pub struct UpdateTaskInput {")?, expected);
+
+    // The credentials stay at the boundary.
+    let expected = "\n    pub idempotency_key: String,";
+
+    assert_eq!(
+        item(&operations, "pub struct UpdateTaskHeaders {")?,
+        expected
+    );
+
+    let expected = "
+    pub state: Option<Vec<schemas::TaskState>>,
+    pub cursor: Option<String>,
+    pub limit: Option<i64>,
+    pub sort: Option<Vec<String>>,";
+
+    assert_eq!(item(&operations, "pub struct ListTasksQuery {")?, expected);
+    assert!(
+        operations.contains("pub struct HealthInput {}\n"),
+        "{operations}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_signed_body_is_never_printed() -> TestResult {
+    let ir = reference_ir_with("tasks", reject_stripped_fields)?;
+    let (operations, _) = printed_operations(&ir)?;
+    let debug = item(&operations, "impl ::std::fmt::Debug for PaymentsInput {")?;
+
+    assert!(
+        debug.contains(r#".field("body", &format_args!("[redacted]"))"#),
+        "{debug}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn an_input_member_removed_when_its_right_is_denied_is_refused_by_name() -> TestResult {
+    let ir = reference_ir("tasks")?;
+    let operation = ir
+        .operations
+        .iter()
+        .position(|operation| operation.id.as_str() == "updatePreferences")
+        .ok_or("no updatePreferences")?;
+    let (_, refusals) = printed_operations(&ir)?;
+    let refused: Vec<(String, Option<String>)> = refusals
+        .into_iter()
+        .map(|refusal| (refusal.code.as_str().to_owned(), refusal.member))
+        .collect();
+
+    assert_eq!(
+        refused,
+        [(
+            "fieldRight.inputPolicy.strip.unsupported".to_owned(),
+            Some(format!("/operations/{operation}/fieldRights/0/inputPolicy"))
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_deprecated_declaration_says_so_after_its_docs() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let documented = json!({ "deprecated": true, "docs": { "summary": "The old name." } });
+        let bare = json!({ "deprecated": true });
+        let members = [
+            property("documented", &text(), &documented),
+            property("bare", &text(), &bare),
+        ];
+
+        add_object(document, "Old", &["old"], &members)?;
+        json_at_mut(document, "/schemas/Old")?["deprecated"] = json!(true);
+
+        Ok(())
+    })?;
+    let (schemas, _) = printed_schemas(&ir)?;
+    let expected = "
+    /// The old name.
+    ///
+    /// Deprecated.
+    pub documented: String,
+    /// Deprecated.
+    pub bare: String,";
+
+    assert_eq!(item(&schemas, "pub struct Old {")?, expected);
+    assert!(
+        schemas.contains("\n/// Deprecated.\n#[derive(Clone, Debug, PartialEq, "),
+        "{schemas}"
+    );
 
     Ok(())
 }
