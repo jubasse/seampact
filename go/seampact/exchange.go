@@ -15,6 +15,8 @@ type Exchange struct {
 	operation *Operation
 	request   Request
 	decoded   decodedRequest
+	// entityTagVersion is nil until SentVersion reads one.
+	entityTagVersion *string
 	// claim is nil while the request owns no idempotency key.
 	claim *runningClaim
 }

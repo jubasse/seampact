@@ -37,6 +37,8 @@ type Operation struct {
 	Errors []*ErrorContract
 	// Refusals are the codes of what the boundary refuses by itself.
 	Refusals []RefusalContract
+	// VersionHeader is nil for an operation that reads no version from a header.
+	VersionHeader *VersionHeader
 	// Idempotency is nil for an operation whose retries run again.
 	Idempotency *IdempotencyContract
 	// Responses are its successes, one per status. A 304 is derived, never listed.

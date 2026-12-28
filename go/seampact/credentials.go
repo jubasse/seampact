@@ -10,8 +10,9 @@ const bearerScheme = "Bearer"
 // emptyList is what stands between the values of a header sent more than once, all of them empty.
 const emptyList = ", "
 
-// cookieWhitespace may stand around the name and the value of a cookie (RFC 6265 section 5.2).
-const cookieWhitespace = " \t"
+// headerWhitespace may stand around the value of a header (RFC 9110 section 5.5), and around the name and the value of a
+// cookie (RFC 6265 section 5.2).
+const headerWhitespace = " \t"
 
 // CredentialPlace is where a request carries a credential.
 type CredentialPlace int
@@ -97,8 +98,8 @@ func cookie(header http.Header, name string) (string, bool) {
 		for pair := range strings.SplitSeq(field, ";") {
 			sentName, value, isPair := strings.Cut(pair, "=")
 
-			if isPair && strings.Trim(sentName, cookieWhitespace) == name {
-				text := latin1Text(strings.Trim(value, cookieWhitespace))
+			if isPair && strings.Trim(sentName, headerWhitespace) == name {
+				text := latin1Text(strings.Trim(value, headerWhitespace))
 
 				return text, text != ""
 			}

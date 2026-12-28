@@ -148,7 +148,7 @@ func (x *Exchange) newClaim(contract *IdempotencyContract, clientKey string, cal
 
 	return IdempotencyClaim{
 		ID:          ClaimID{Key: parts.digest(), Owner: rand.Text()},
-		Fingerprint: requestFingerprint(x.operation.Method, contract.Path, x.decoded, contract.CountedHeaders),
+		Fingerprint: requestFingerprint(x.operation.Method, contract.Path, x.handedRequest(), contract.CountedHeaders),
 		Operation:   x.operation.ID,
 		Lifetime:    contract.Lifetime,
 	}, nil

@@ -148,6 +148,12 @@ sym	go/seampact/failure_reply.go	API.failure	method	private	2	failure renders an
 sym	go/seampact/failure_reply.go	API.internalError	method	private	2	
 sym	go/seampact/failure_reply.go	Operation.refusalError	method	private	2	
 sym	go/seampact/failure_reply.go	failureReply	struct	private	2	failureReply is the reply of a request that fails.
+file	go/seampact/field_right.go	
+sym	go/seampact/field_right.go	DecideField	function	export	2	DecideField is Decide for a restricted member of the body, at that JSON pointer.
+sym	go/seampact/field_right.go	Operation.deniedParams	method	private	2	deniedParams adds to the parameters of a denial those its code has as the operation's forbidden role.
+sym	go/seampact/field_right.go	fieldDenialError	struct	private	2	fieldDenialError is the denial of a right on a member the client sent.
+sym	go/seampact/field_right.go	fieldDenialError.Error	method	export		
+sym	go/seampact/field_right.go	fieldDenialError.Unwrap	method	export		
 file	go/seampact/framework_route.go	
 sym	go/seampact/framework_route.go	API.CheckRoutes	method	export	2	CheckRoutes refuses, in one error, the app's routes that the check reads and the contract's config does not allow.
 sym	go/seampact/framework_route.go	API.allows	method	private	3	
@@ -386,3 +392,7 @@ sym	go/seampact/utf8_repair.go	repairedUTF8	function	private	2	repairedUTF8 repl
 file	go/seampact/version.go	
 sym	go/seampact/version.go	CheckVersion	function	export	2	CheckVersion refuses the code of an api that a module at the installed version does not serve.
 sym	go/seampact/version.go	servesVersion	function	private	3	servesVersion lets a prerelease serve itself only.
+file	go/seampact/version_header.go	
+sym	go/seampact/version_header.go	Exchange.SentVersion	method	export	2	SentVersion is the version a write sends in a header, without the quotes of an entity tag.
+sym	go/seampact/version_header.go	Exchange.handedRequest	method	private	2	handedRequest is the request as the handler reads it, with the version of its entity tag.
+sym	go/seampact/version_header.go	VersionHeader	struct	export	2	VersionHeader is the declared header in which a write sends the version it read.

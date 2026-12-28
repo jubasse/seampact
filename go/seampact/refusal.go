@@ -17,7 +17,8 @@ const (
 	RefusalUnsupportedMediaType RefusalRole = "unsupportedMediaType"
 	// RefusalUnauthenticated is a request without the credentials the operation requires.
 	RefusalUnauthenticated RefusalRole = "unauthenticated"
-	// RefusalForbidden is a 403 of the app's middleware.
+	// RefusalForbidden is a 403 of the app's middleware, or of a right the caller lacks. Its parameters may read pointer,
+	// which only a restricted member of the body has.
 	RefusalForbidden RefusalRole = "forbidden"
 	// RefusalRateLimited is a 429 of the app's middleware. Its parameters may read retryAfterMs, which has no value
 	// when the middleware gives no Retry-After.
@@ -27,6 +28,10 @@ const (
 	// RefusalSchemaInvalid is a request that breaks its schemas. Its parameters may read issues, each with in, pointer
 	// and rule.
 	RefusalSchemaInvalid RefusalRole = "schemaInvalid"
+	// RefusalPreconditionRequired is a write without the version it read.
+	RefusalPreconditionRequired RefusalRole = "preconditionRequired"
+	// RefusalPreconditionFailed is a write whose entity tag can match no version.
+	RefusalPreconditionFailed RefusalRole = "preconditionFailed"
 	// RefusalIdempotencyInProgress is an idempotency key whose first request still runs.
 	RefusalIdempotencyInProgress RefusalRole = "idempotencyInProgress"
 	// RefusalIdempotencyKeyReused is an idempotency key of a different request.

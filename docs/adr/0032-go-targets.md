@@ -276,12 +276,17 @@ The steps are ADR 0012's. What each framework does to them:
 | 1. Transport | raw path match, exact media type, bounded read, decoding | the router answers first: 404 and 405, gin's path redirects. App middleware runs before the boundary |
 | 2. Authenticate | `Hooks.Authenticate<Identity>`, over the raw body when signed | none: a signature covers the decoded bytes ([ADR 0013](0013-signed-webhooks.md)), so who decoded them changes nothing |
 | 3 to 5. Principal, scopes, requirements | the generated id checks, then `Resolve<Scope>`, `DecideRight<Name>` and `DecideRule<Name>` | none |
-| 6. Input | every issue of the four parts at once, then the typed input | none: `Bind`, `ShouldBind`, `Validate` and `c.Param` are never called |
-| 7, 8. Restricted fields, bindings | generated | none |
+| 6. Input | the version header, then every issue of the four parts at once, then the typed input | none: `Bind`, `ShouldBind`, `Validate` and `c.Param` are never called |
+| 7, 8. Restricted fields, bindings | generated; the core answers the 403 of a member sent without its right | none |
 | Idempotency | replay or claim | none; every store call outlives the request's context ("Idempotency") |
 | 8b. App rules | `InputRules`, "App input rules" below | none |
 | 9. Handler | the interface method | `c.Request().Context()` on echo, `c.Request.Context()` on gin, read after the hooks; `*gin.Context` has a nil `Done` |
 | 10. Response | projection, encoding, headers, one write | app middleware or a hook, which holds the context, may already have written: the boundary then writes nothing and reports it ("Replies and errors") |
+
+The core answers these refusals, never the handler:
+
+- A write that reads its version from a header gets the `preconditionRequired` role (428) when the header is missing or empty, before any issue of its input is reported. `*` in `If-Match` counts as missing. An `If-Match` that is not one entity tag can match no version: that is the `preconditionFailed` role (412). A weak tag is accepted. The handler gets the version without its quotes, as does the request fingerprint, compares it with the stored one, and returns the contract's error for a stale one.
+- A restricted member of the body sent without its right gets the denial of `DecideRight<Name>`. When the operation's `forbidden` role has the same code, the core adds the parameters the contract writes for it, such as the member's pointer; they win over the denial's own.
 
 ### Idempotency
 

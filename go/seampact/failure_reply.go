@@ -91,6 +91,10 @@ func (a *API) contractError(operation *Operation, detail ErrorDetail, cause erro
 		data.params = &params
 	}
 
+	if denied, isDenied := errors.AsType[*fieldDenialError](cause); isDenied {
+		data.params = operation.deniedParams(denied, detail.Code, data.params)
+	}
+
 	if missing, isMissing := data.missing(contract.RequiredParams); isMissing {
 		return nil, errorData{}, fmt.Errorf(
 			"the code %q was returned without its required parameter %q; fill the parameters of the error: %w", detail.Code, missing, cause,
