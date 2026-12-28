@@ -130,7 +130,11 @@ fn the_record_response_and_the_page_items_accept_the_resource_beside_the_record(
         "{response}"
     );
     assert!(
-        page.contains("list<Note|NotesJsonApiResource>  $items"),
+        response.contains("@param  Note|NotesJsonApiResource<*>  $body"),
+        "{response}"
+    );
+    assert!(
+        page.contains("list<Note|NotesJsonApiResource<*>>  $items"),
         "{page}"
     );
 

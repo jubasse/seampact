@@ -66,7 +66,7 @@ sym	crates/gen-laravel/src/php/json_api_resource.rs	relationship_classes	functio
 sym	crates/gen-laravel/src/php/json_api_resource.rs	relationships_of	function	private	2	The relationships every operation of the collection carries, read from the first that has any.
 sym	crates/gen-laravel/src/php/json_api_resource.rs	rendered_by_pack	function	private	2	
 sym	crates/gen-laravel/src/php/json_api_resource.rs	target_collection	function	private	2	
-sym	crates/gen-laravel/src/php/json_api_resource.rs	widen_members	function	private	2	`Note` becomes `Note|NotesJsonApiResource` in the constructor's parameter types and `list<Note>` in its doc.
+sym	crates/gen-laravel/src/php/json_api_resource.rs	widen_members	function	private	2	`Note` becomes `Note|NotesJsonApiResource` in the constructor's parameter types and `list<Note>` in its doc, where the resource takes any...
 file	crates/gen-laravel/src/php/names.rs	Every PHP name the target writes for one api, computed once (`PhpLayout.php`): the shared names of the api layout, the `FormRequest`s bes...
 sym	crates/gen-laravel/src/php/names.rs	LaravelNames	struct	pub(crate)		The names of one api's classes.
 sym	crates/gen-laravel/src/php/names.rs	LaravelNames.claim	method	pub(crate)		Claims the placement classes, the request of each kept operation that has names, and the identities under `<namespace>\Laravel` in `layout`.

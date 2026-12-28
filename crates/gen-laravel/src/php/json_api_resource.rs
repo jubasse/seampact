@@ -674,9 +674,10 @@ pub(crate) fn accept_resources(
 }
 
 // `Note` becomes `Note|NotesJsonApiResource` in the constructor's parameter types and `list<Note>`
-// in its doc.
+// in its doc, where the resource takes any model (`<*>`).
 fn widen_members(declaration: &mut Declaration, record: &str, resource: &str) {
     let widened = format!("{record}|{resource}");
+    let documented = format!("{widened}<*>");
 
     for member in &mut declaration.members {
         let Member::Method(constructor) = member else {
@@ -684,12 +685,15 @@ fn widen_members(declaration: &mut Declaration, record: &str, resource: &str) {
         };
 
         for line in &mut constructor.doc {
-            *line = line.replace(&format!("list<{record}>"), &format!("list<{widened}>"));
+            *line = line.replace(&format!("list<{record}>"), &format!("list<{documented}>"));
         }
 
         for parameter in &mut constructor.parameters {
             if parameter.type_use == Some(TypeUse::named(record)) {
                 parameter.type_use = Some(TypeUse::named(&widened));
+                constructor
+                    .doc
+                    .push(format!("@param {documented} ${}", parameter.name));
             }
         }
     }
