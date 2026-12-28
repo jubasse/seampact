@@ -1,0 +1,11 @@
+# Two schemas no operation reaches, one of them allowed.
+api: { name: tasks, version: 1 }
+
+schemas:
+  Allowed:
+    lint: { allow: { seampact/unused-declaration: "Kept for the v1 migration." } }
+    type: object
+    properties: { id: { type: string } }
+  Reported:
+    type: object
+    properties: { id: { type: string } }
