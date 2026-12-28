@@ -18,7 +18,9 @@ func appendCanonical(out []byte, value Value) []byte {
 	case kindText:
 		return appendCanonicalText(out, value.text)
 	case kindNumber:
-		return appendCanonicalNumber(out, value)
+		number, _ := value.Float64()
+
+		return appendNumber(out, number)
 	case kindArray:
 		return appendCanonicalList(out, value.items)
 	case kindObject:
@@ -39,9 +41,8 @@ func appendCanonicalText(out []byte, text string) []byte {
 	return out
 }
 
-// appendCanonicalNumber writes the double nearest to the number, as ECMAScript does.
-func appendCanonicalNumber(out []byte, value Value) []byte {
-	number, _ := value.Float64()
+// appendNumber writes a number as ECMAScript does, so a digest and a header read the same on every server.
+func appendNumber(out []byte, number float64) []byte {
 	if number == 0 {
 		// jsontext keeps the sign of a negative zero, JSON.stringify does not.
 		return append(out, '0')

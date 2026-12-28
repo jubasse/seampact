@@ -55,7 +55,7 @@ func roleOfStatus(status int) (RefusalRole, bool) {
 }
 
 func (a *API) operationServing(request Request) (*Operation, bool) {
-	for _, operation := range a.operationsAt(request.EscapedPath) {
+	for _, operation := range a.operationsAt(request.ReceivedPath) {
 		if slices.Contains(operation.servedMethods(), request.Method) {
 			return operation, true
 		}

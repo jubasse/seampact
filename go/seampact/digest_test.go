@@ -111,9 +111,9 @@ func TestRequestFingerprint(t *testing.T) {
 		Headers:  []Parameter{{Name: "x-region"}, {Name: "authorization"}},
 	}
 	request, err := contract.decode(Request{
-		EscapedPath: "/v1/tasks/t%201",
-		RawQuery:    "limit=10",
-		Header:      http.Header{"X-Region": {"eu"}, "Authorization": {"a token"}},
+		ReceivedPath: "/v1/tasks/t%201",
+		RawQuery:     "limit=10",
+		Header:       http.Header{"X-Region": {"eu"}, "Authorization": {"a token"}},
 	})
 	if err != nil {
 		t.Fatal(err)

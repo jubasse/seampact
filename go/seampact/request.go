@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 )
 
 // Request is what an adapter gives the core of a request: no framework type and no writer. It prints as [redacted].
@@ -12,8 +13,8 @@ type Request struct {
 	redacted
 
 	Method string
-	// EscapedPath is the path as received, before the framework decodes or normalises it.
-	EscapedPath string
+	// ReceivedPath is the path before the framework decodes or normalises it, as the function of that name reads it.
+	ReceivedPath string
 	// RawQuery is the query as received, without its question mark.
 	RawQuery string
 	Header   http.Header
@@ -26,6 +27,19 @@ type Request struct {
 	TooLarge func(err error) bool
 	// ReportUnexpected gives the app an error the contract does not declare. The default logs it through slog.
 	ReportUnexpected func(err error, failure Failure)
+}
+
+// ReceivedPath is the path of a request as its client sent it, still percent-encoded. For adapters.
+//
+// EscapedPath alone does not give it: on a RawPath with a byte Go would have encoded, or left behind by a rewrite of
+// Path, it encodes the decoded path again, where %2F has become a separator.
+func ReceivedPath(received *url.URL) string {
+	if received.RawPath != "" {
+		return received.RawPath
+	}
+
+	// Without a RawPath, the path was sent exactly as Go encodes it.
+	return received.EscapedPath()
 }
 
 func (r Request) announcesBody() bool { return r.ContentLength > 0 || len(r.TransferEncoding) > 0 }
@@ -85,7 +99,7 @@ type decodedRequest struct {
 
 // decode is step 1 of the check order. The path and the headers refuse a request before its body is read.
 func (c RequestContract) decode(request Request) (decodedRequest, error) {
-	sent, isMatch := matchPath(c.Template, request.EscapedPath)
+	sent, isMatch := matchPath(c.Template, request.ReceivedPath)
 	if !isMatch {
 		return decodedRequest{}, errUnknownRoute
 	}

@@ -71,7 +71,7 @@ func TestAPI_RenderRefusal(t *testing.T) {
 			t.Parallel()
 
 			method, path, _ := strings.Cut(test.route, " ")
-			request := Request{Method: method, EscapedPath: path, ReportUnexpected: func(err error, _ Failure) {
+			request := Request{Method: method, ReceivedPath: path, ReportUnexpected: func(err error, _ Failure) {
 				t.Errorf("reported %v", err)
 			}}
 
@@ -108,7 +108,7 @@ func TestAPI_RenderRefusal_ReportsWhatItCannotWrite(t *testing.T) {
 			var reports []reported
 
 			method, path, _ := strings.Cut(test.route, " ")
-			request := Request{Method: method, EscapedPath: path, ReportUnexpected: func(err error, failure Failure) {
+			request := Request{Method: method, ReceivedPath: path, ReportUnexpected: func(err error, failure Failure) {
 				reports = append(reports, reported{err: err, failure: failure})
 			}}
 
@@ -139,7 +139,7 @@ func TestAPI_RenderRefusal_LeavesTheRestToTheApp(t *testing.T) {
 		{http.MethodGet, "/health", http.StatusUnauthorized},
 		{http.MethodPut, "/v1/tasks/mine", http.StatusUnauthorized},
 	} {
-		request := Request{Method: test.method, EscapedPath: test.path}
+		request := Request{Method: test.method, ReceivedPath: test.path}
 		if _, isRendered := refusingAPI().RenderRefusal(t.Context(), request, MiddlewareRefusal{Status: test.status}); isRendered {
 			t.Errorf("%s %s with a %d is rendered", test.method, test.path, test.status)
 		}

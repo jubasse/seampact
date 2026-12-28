@@ -58,7 +58,7 @@ func TestResponseContract_Reply(t *testing.T) {
 		},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			reply, err := test.contract.reply(test.result, Request{EscapedPath: "/v1/tasks/%37"})
+			reply, err := test.contract.reply(test.result, Request{ReceivedPath: "/v1/tasks/%37"})
 			if err != nil {
 				t.Fatal(err)
 			}

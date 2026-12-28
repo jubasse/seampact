@@ -40,7 +40,7 @@ func (i costlyInput) request() Request {
 		header.Set("Content-Encoding", i.coding)
 	}
 
-	return Request{EscapedPath: "/", RawQuery: i.query, Header: header, Body: strings.NewReader(i.body)}
+	return Request{ReceivedPath: "/", RawQuery: i.query, Header: header, Body: strings.NewReader(i.body)}
 }
 
 func costlyInputs(b *testing.B) []costlyInput {

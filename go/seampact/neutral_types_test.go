@@ -88,10 +88,10 @@ func TestNoSecretIsPrinted(t *testing.T) {
 	header := http.Header{"Authorization": {secret}}
 	contract := RequestContract{Template: "/{id}", Body: &BodyContract{Media: "application/json", LimitBytes: 64, KeepRaw: true}}
 	request := Request{
-		EscapedPath: "/" + secret,
-		RawQuery:    secret + "=" + secret,
-		Header:      http.Header{"Content-Type": {"application/json"}, "X-Key": {secret}},
-		Body:        strings.NewReader(`["` + secret + `"]`),
+		ReceivedPath: "/" + secret,
+		RawQuery:     secret + "=" + secret,
+		Header:       http.Header{"Content-Type": {"application/json"}, "X-Key": {secret}},
+		Body:         strings.NewReader(`["` + secret + `"]`),
 	}
 
 	decoded, err := contract.decode(request)

@@ -14,9 +14,9 @@ sym	go/seampact/body.go	malformedBody	function	private	4
 file	go/seampact/canonical_json.go	
 sym	go/seampact/canonical_json.go	appendCanonical	function	private	2	appendCanonical writes a value as JSON.stringify writes it once its members are sorted: the text every digest reads.
 sym	go/seampact/canonical_json.go	appendCanonicalList	function	private	2	
-sym	go/seampact/canonical_json.go	appendCanonicalNumber	function	private	3	appendCanonicalNumber writes the double nearest to the number, as ECMAScript does.
 sym	go/seampact/canonical_json.go	appendCanonicalObject	function	private	2	
 sym	go/seampact/canonical_json.go	appendCanonicalText	function	private	2	
+sym	go/seampact/canonical_json.go	appendNumber	function	private	3	appendNumber writes a number as ECMAScript does, so a digest and a header read the same on every server.
 sym	go/seampact/canonical_json.go	arrayIndex	function	private	4	arrayIndex is the array index a name spells: an integer below 2^32 - 1 without a leading zero.
 sym	go/seampact/canonical_json.go	compareNames	function	private	3	compareNames puts array-index names first in numeric order, as a JavaScript object keeps its own keys, then the others by UTF-16 code uni...
 sym	go/seampact/canonical_json.go	compareUTF16	function	private	2	
@@ -314,6 +314,7 @@ sym	go/seampact/reply.go	StoredResponse	struct	export	2	StoredResponse is an enc
 sym	go/seampact/reply.go	StoredResponse.Format	method	export	2	Format writes the status only, whatever the verb.
 sym	go/seampact/reply.go	StoredResponse.LogValue	method	export	2	LogValue shows the status only.
 file	go/seampact/request.go	
+sym	go/seampact/request.go	ReceivedPath	function	export	4	ReceivedPath is the path of a request as its client sent it, still percent-encoded.
 sym	go/seampact/request.go	Request	struct	export	2	Request is what an adapter gives the core of a request: no framework type and no writer.
 sym	go/seampact/request.go	Request.announcesBody	method	private		
 sym	go/seampact/request.go	RequestContract	struct	export	2	RequestContract is what the contract says of an operation's request.

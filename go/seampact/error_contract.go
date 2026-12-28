@@ -3,7 +3,6 @@ package seampact
 import (
 	"math"
 	"net/http"
-	"strconv"
 )
 
 const millisecondsPerSecond = 1000
@@ -122,6 +121,5 @@ func (u DelayUnit) text(delayMs float64) string {
 		delay = math.Ceil(delayMs / millisecondsPerSecond)
 	}
 
-	// Abs takes the sign of a negative zero away.
-	return strconv.FormatFloat(math.Abs(delay), 'f', -1, 64)
+	return string(appendNumber(nil, delay))
 }

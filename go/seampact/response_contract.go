@@ -39,7 +39,7 @@ func (c ResponseContract) reply(result Reply, request Request) (StoredResponse, 
 		return StoredResponse{Status: c.Status, Header: header}, nil
 	}
 
-	body, err := c.body(result.Body, request.EscapedPath)
+	body, err := c.body(result.Body, request.ReceivedPath)
 	if err != nil {
 		return StoredResponse{}, err
 	}

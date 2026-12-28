@@ -56,7 +56,7 @@ func assertTooLarge(t *testing.T, err error) {
 
 func TestRequestContract_Decode(t *testing.T) {
 	request, err := updateTask.decode(Request{
-		EscapedPath:   "/tasks/a%20b",
+		ReceivedPath:  "/tasks/a%20b",
 		RawQuery:      "dryRun=true&extra=1",
 		Header:        jsonHeader("X-Attempt", "2", "X-Tags", "a,b", "X-Undeclared", secret),
 		ContentLength: 14,
@@ -84,13 +84,13 @@ func TestRequestContract_Decode(t *testing.T) {
 
 func TestRequestContract_Decode_RefusesThePathBeforeTheBody(t *testing.T) {
 	body := &countingReader{from: strings.NewReader("{}")}
-	request := Request{EscapedPath: "/tasks/", Header: jsonHeader(), ContentLength: 2, Body: body}
+	request := Request{ReceivedPath: "/tasks/", Header: jsonHeader(), ContentLength: 2, Body: body}
 
 	if _, err := updateTask.decode(request); !errors.Is(err, errUnknownRoute) {
 		t.Errorf("an empty parameter: %v", err)
 	}
 
-	request.EscapedPath = "/tasks/%FF"
+	request.ReceivedPath = "/tasks/%FF"
 	_, err := updateTask.decode(request)
 	assertMalformed(t, err, Issue{In: InPath, Pointer: "/taskId", Rule: "type"})
 
@@ -103,7 +103,7 @@ func TestRequestContract_Decode_WithoutABody(t *testing.T) {
 	body := &countingReader{from: strings.NewReader("{}")}
 	contract := RequestContract{Template: "/tasks"}
 
-	request, err := contract.decode(Request{EscapedPath: "/tasks", ContentLength: 1000, Body: body})
+	request, err := contract.decode(Request{ReceivedPath: "/tasks", ContentLength: 1000, Body: body})
 	if err != nil || request.body != nil || body.reads > 0 {
 		t.Errorf("body %v, %d reads, %v", request.body, body.reads, err)
 	}

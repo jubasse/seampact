@@ -48,11 +48,11 @@ func newBoundary(t *testing.T, body string) *boundary {
 
 	served := &boundary{api: api, operation: update, current: t.Context}
 	served.request = Request{
-		Method:      http.MethodPatch,
-		EscapedPath: "/v1/tasks/7",
-		RawQuery:    "dryRun=true&more=1",
-		Header:      jsonHeader("X-Trace", "abc", "Authorization", "Bearer t1"),
-		Body:        strings.NewReader(body),
+		Method:       http.MethodPatch,
+		ReceivedPath: "/v1/tasks/7",
+		RawQuery:     "dryRun=true&more=1",
+		Header:       jsonHeader("X-Trace", "abc", "Authorization", "Bearer t1"),
+		Body:         strings.NewReader(body),
 		ReportUnexpected: func(err error, failure Failure) {
 			served.reports = append(served.reports, reported{err: err, failure: failure})
 		},
@@ -175,7 +175,7 @@ func TestServe_RefusesTheRequest(t *testing.T) {
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			served := newBoundary(t, test.body)
-			served.request.EscapedPath = test.path
+			served.request.ReceivedPath = test.path
 			served.request.Header.Set("X-Trace", test.header)
 
 			outcome := served.serve(func(x *Exchange) (StoredResponse, error) {

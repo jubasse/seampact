@@ -19,10 +19,10 @@ func FuzzRequestContract_Decode(f *testing.F) {
 
 	f.Fuzz(func(t *testing.T, path, query, field, coding, body string) {
 		decoded, err := contract.decode(Request{
-			EscapedPath: path,
-			RawQuery:    query,
-			Header:      jsonHeader("X-Tags", field, "X-Attempt", field, "Content-Encoding", coding),
-			Body:        strings.NewReader(body),
+			ReceivedPath: path,
+			RawQuery:     query,
+			Header:       jsonHeader("X-Tags", field, "X-Attempt", field, "Content-Encoding", coding),
+			Body:         strings.NewReader(body),
 		})
 		if err != nil {
 			assertKnownRefusal(t, err)
@@ -76,7 +76,7 @@ func FuzzServe(f *testing.F) {
 	f.Fuzz(func(t *testing.T, path, query, field, authorization, cookie, coding, body string) {
 		request := Request{
 			Method:           http.MethodPut,
-			EscapedPath:      path,
+			ReceivedPath:     path,
 			RawQuery:         query,
 			Header:           jsonHeader("X-Tags", field, "X-CSRF", field, "Authorization", authorization, "Cookie", cookie, "Content-Encoding", coding),
 			ReportUnexpected: func(err error, failure Failure) { t.Errorf("reported %v\n%s", err, failure.Stack) },
