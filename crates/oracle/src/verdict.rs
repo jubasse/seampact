@@ -74,6 +74,8 @@ pub struct Verdict {
     pub failing_files: FailingFiles,
     /// The problems that fail the run besides mismatches.
     pub problems: Vec<String>,
+    /// What the run asks the reader to do next, without failing it.
+    pub notes: Vec<String>,
     /// The rule ids of the subject's stages against the coverage keys.
     pub rule_ids: Option<RuleIdCheck>,
     /// The schema service replay, when the selection includes `tree.schemas`.
@@ -135,8 +137,8 @@ impl fmt::Display for Verdict {
             }
         }
 
-        for problem in &self.problems {
-            write!(formatter, "\noracle: {problem}")?;
+        for line in self.problems.iter().chain(&self.notes) {
+            write!(formatter, "\noracle: {line}")?;
         }
 
         if let Some(failure) = &self.first_failure {

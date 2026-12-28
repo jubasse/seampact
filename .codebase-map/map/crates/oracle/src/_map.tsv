@@ -208,8 +208,11 @@ sym	crates/oracle/src/php_install.rs	install_php_packages	function	pub		Writes i
 sym	crates/oracle/src/php_install.rs	write	function	private	4	
 file	crates/oracle/src/rule_ids.rs	The rule ids the stages declare, held against the keys of `fixtures/expected/rule-coverage.json`.
 sym	crates/oracle/src/rule_ids.rs	BlessedRuleCoverage	struct	pub(crate)		`rule-coverage.json` as a bless run writes it.
+sym	crates/oracle/src/rule_ids.rs	ListedFixtures	typedef	private		The fixtures `rule-coverage.json` lists for each rule id.
 sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds	struct	pub(crate)		The rule ids the fixtures' diagnostics reported, each with those fixtures in run order.
-sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds.coverage	method	pub(crate)	9	Every id the registry declares, with the fixtures that reported it, none when uncovered.
+sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds.changes_coverage_of	method	pub(crate)		Whether `compiled_fixtures` report other rule ids than the coverage file lists for them.
+sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds.coverage	method	pub(crate)	10	Every id the registry declares, with the fixtures that reported it, none when uncovered.
+sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds.coverage_differences	method	pub(crate)		One line per rule id, declared and listed, whose listed fixtures are not the ones observed; one line when the file differs from what a bl...
 sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds.holds	method	pub(crate)	2	Whether a fixture reported `rule_id`.
 sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds.note	method	pub(crate)		
 sym	crates/oracle/src/rule_ids.rs	RULE_COVERAGE_FILE	constant	pub		The rule coverage file, relative to the repository root.
@@ -221,7 +224,8 @@ sym	crates/oracle/src/rule_ids.rs	StagePorting	enum	pub		Whether every stage of 
 sym	crates/oracle/src/rule_ids.rs	StageRuleIds	struct	pub		The rule ids one stage declares: its `RULES` constant.
 sym	crates/oracle/src/rule_ids.rs	check_rule_ids	function	pub		Holds the registry against the keys of `rule-coverage.json`.
 sym	crates/oracle/src/rule_ids.rs	coverage_keys	function	private	3	
-sym	crates/oracle/src/rule_ids.rs	rule_id_check	function	pub	2	Holds the registry against a set of coverage keys.
+sym	crates/oracle/src/rule_ids.rs	listed_fixtures	function	private	4	Reads `text`, the coverage file at `path`.
+sym	crates/oracle/src/rule_ids.rs	rule_id_check	function	pub	3	Holds the registry against a set of coverage keys.
 file	crates/oracle/src/run.rs	One oracle run: every selected fixture compiled by the subject and compared with its expected files, then the whole-tree and rule-id checks.
 sym	crates/oracle/src/run.rs	DELTA_EXTENSION	constant	private		The extension of a half's delta file.
 sym	crates/oracle/src/run.rs	DeltaStep	struct	private		One expected delta with its file name and the deltas before it in the same api.
@@ -247,6 +251,7 @@ sym	crates/oracle/src/run.rs	Run.expected_deltas_by_api	method	private	2	The exp
 sym	crates/oracle/src/run.rs	Run.expected_path	method	private	5	
 sym	crates/oracle/src/run.rs	Run.file_mismatches	method	private	2	
 sym	crates/oracle/src/run.rs	Run.half_diagnostics_name_of	method	private	2	
+sym	crates/oracle/src/run.rs	Run.hold_rule_coverage	method	private	2	Holds the coverage file to the rule ids the compilations reported: a whole comparison fails on a difference, a bless of a part of the tre...
 sym	crates/oracle/src/run.rs	Run.note_failure	method	private	2	Keeps the first failure of the run, and every failing file with its first mismatch.
 sym	crates/oracle/src/run.rs	Run.note_internal_error	method	private	6	Fails the run on a subject's internal error, as a problem naming where it happened.
 sym	crates/oracle/src/run.rs	Run.recorded_calls	method	private	2	The recorded schema service calls of `api`, none when the fixture has no file for it.
@@ -267,7 +272,7 @@ sym	crates/oracle/src/run.rs	half_report_text	function	private	3	The text of a h
 sym	crates/oracle/src/run.rs	refuse_unknown_half	function	private	2	
 sym	crates/oracle/src/run.rs	replayed_calls_value	function	private	3	The schema-calls file the subject's answers give: the recorded calls with their answers replaced, an absent answer omitted.
 sym	crates/oracle/src/run.rs	run_oracle	function	pub		Runs the oracle on the repository at `repository_root` with `subject` as the compiler.
-sym	crates/oracle/src/run.rs	selected_fixtures	function	private	4	
+sym	crates/oracle/src/run.rs	selected_fixtures	function	private	5	
 sym	crates/oracle/src/run.rs	tree_problems	function	private	2	The whole-tree problems: expected outputs of no compiled fixture, `excluded.json` keys naming no fixture.
 file	crates/oracle/src/run_root.rs	The run root of a CLI case: a fresh copy of its `tree/` in a temporary directory, with the bare repository of its `git-source/` beside th...
 sym	crates/oracle/src/run_root.rs	COMPOSER_FILE	constant	private		

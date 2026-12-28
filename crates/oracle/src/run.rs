@@ -23,7 +23,7 @@ use crate::verdict::{FirstFailure, ServiceCalls, Verdict};
 use crate::{
     ApiDeltas, ApiRecord, BlessedFile, ExcludedFixtures, ExpectedDelta, ExpectedFilesUse, Fixture,
     FixtureGlob, HalfInput, OracleError, OracleSubject, OutputFile, OutputKind, RULE_COVERAGE_FILE,
-    SubjectAnswer, TimeLimitAction, rule_id_check,
+    RuleIdRegistry, SubjectAnswer, TimeLimitAction, rule_id_check,
 };
 
 /// What a run compares.
@@ -99,6 +99,7 @@ pub fn run_oracle(
             ..Verdict::default()
         },
         observed_rule_ids: ObservedRuleIds::default(),
+        uncompiled_fixtures: 0,
     };
 
     let expected_by_fixture = expected_files_of(repository_root, &selected_fixtures)?;
@@ -132,6 +133,9 @@ pub fn run_oracle(
     }
 
     let registry = subject.rule_id_registry();
+
+    run.hold_rule_coverage(&registry, &selected_fixtures)?;
+
     let rule_ids = if selection.blesses() && selection.is_whole_run() {
         let coverage = run.observed_rule_ids.coverage(&registry);
 
@@ -308,6 +312,8 @@ struct Run<'run> {
     excluded: &'run ExcludedFixtures,
     verdict: Verdict,
     observed_rule_ids: ObservedRuleIds,
+    /// The fixtures the subject gave no diagnostics for: the observed rule ids miss theirs.
+    uncompiled_fixtures: usize,
 }
 
 /// What comparing one fixture's files found.
@@ -318,6 +324,50 @@ struct FixtureTally {
 }
 
 impl Run<'_> {
+    /// Holds the coverage file to the rule ids the compilations reported: a whole comparison
+    /// fails on a difference, a bless of a part of the tree asks for a whole one.
+    fn hold_rule_coverage(
+        &mut self,
+        registry: &RuleIdRegistry,
+        selected_fixtures: &[Fixture],
+    ) -> Result<(), OracleError> {
+        if self.selection.half.is_some() || self.uncompiled_fixtures > 0 {
+            return Ok(());
+        }
+
+        if self.selection.is_whole_run() {
+            if !self.selection.blesses() {
+                let differences = self
+                    .observed_rule_ids
+                    .coverage_differences(self.repository_root, registry)?;
+
+                self.verdict.problems.extend(differences);
+            }
+
+            return Ok(());
+        }
+
+        if !self.selection.blesses() {
+            return Ok(());
+        }
+
+        let compiled_fixtures: HashSet<&str> = selected_fixtures
+            .iter()
+            .map(|fixture| fixture.path.as_str())
+            .collect();
+
+        if self
+            .observed_rule_ids
+            .changes_coverage_of(self.repository_root, &compiled_fixtures)?
+        {
+            self.verdict
+                .notes
+                .push(format!("{RULE_COVERAGE_FILE} needs a whole bless"));
+        }
+
+        Ok(())
+    }
+
     fn compare_fixture(
         &mut self,
         fixture: &Fixture,
@@ -381,20 +431,23 @@ impl Run<'_> {
         let compilation = match self.subject.compile(fixture) {
             SubjectAnswer::Ported(compilation) => compilation,
             SubjectAnswer::NotPorted => {
+                self.uncompiled_fixtures += 1;
                 self.refuse_to_bless_not_ported(&fixture.path);
 
                 return Ok(());
             }
             SubjectAnswer::InternalError { message } => {
+                self.uncompiled_fixtures += 1;
                 self.note_internal_error(&fixture.path, &message, tally);
 
                 return Ok(());
             }
         };
 
+        self.observed_rule_ids
+            .note(&fixture.path, &compilation.diagnostics);
+
         if self.selection.blesses() {
-            self.observed_rule_ids
-                .note(&fixture.path, &compilation.diagnostics);
             self.verdict.problems.extend(missing_pack_problem(
                 &fixture.path,
                 &compilation.diagnostics,
