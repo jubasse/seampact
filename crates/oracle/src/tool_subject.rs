@@ -45,6 +45,15 @@ impl CliCase {
     }
 }
 
+/// What compiling a fixture for the tools gave.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CompiledIrs {
+    /// The text of the IR of each api that compiles to one.
+    pub irs: BTreeMap<String, String>,
+    /// The value of `diagnostics.json`, as the compiler run writes it.
+    pub diagnostics: JsonValue,
+}
+
 /// What emitting OpenAPI documents gave: the documents, or the refusals.
 #[derive(Debug, Clone, PartialEq)]
 pub enum OpenApiAnswer {
@@ -160,7 +169,7 @@ pub trait ToolSubject: Sync {
 
     /// The text of the IR of each api of `fixture` that compiles to one, by api name. A bless
     /// plans lint and openapi from it: the expected IR may be about to change.
-    fn compiled_irs(&self, fixture: &Fixture) -> SubjectAnswer<BTreeMap<String, String>>;
+    fn compiled_irs(&self, fixture: &Fixture) -> SubjectAnswer<CompiledIrs>;
 
     /// The diff codes and table, `{ "codes", "table" }`.
     fn diff_table(&self) -> SubjectAnswer<JsonValue>;

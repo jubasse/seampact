@@ -71,7 +71,7 @@ sym	crates/cli/src/oracle/json.rs	push_present_texts	function	pub(crate)		Append
 file	crates/cli/src/oracle/lint.rs	The lint cases: the diagnostics of one compiled api, and the IR a bless plans them from.
 sym	crates/cli/src/oracle/lint.rs	compiled_fixture	function	private	2	
 sym	crates/cli/src/oracle/lint.rs	compiled_irs	function	private	2	
-sym	crates/cli/src/oracle/lint.rs	compiled_irs_answer	function	pub(crate)		The text of the IR of each api of `fixture` that compiles to one.
+sym	crates/cli/src/oracle/lint.rs	compiled_irs_answer	function	pub(crate)		The text of the IR of each api of `fixture` that compiles to one, and what compiling it reported.
 sym	crates/cli/src/oracle/lint.rs	lint_answer	function	pub(crate)		Compiles `fixture` and lints its api `api`.
 sym	crates/cli/src/oracle/lint.rs	lint_diagnostics	function	private	2	
 file	crates/cli/src/oracle/openapi.rs	The OpenAPI cases: the documents of one IR, and the merge of several.

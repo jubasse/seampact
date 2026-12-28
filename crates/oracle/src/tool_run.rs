@@ -8,6 +8,7 @@ use seampact_json::JsonValue;
 
 use crate::expected::files_below;
 use crate::job_threads::run_in_job_order;
+use crate::missing_pack::missing_pack_problem;
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath, discover_tool_cases};
 use crate::tool_job::{ToolJob, ToolWork};
 use crate::tool_outputs::{
@@ -16,9 +17,9 @@ use crate::tool_outputs::{
 };
 use crate::tool_settlement::ToolSettlement;
 use crate::{
-    BundleAnswer, EXPECTED_DIRECTORY, ExpectedFilesUse, FIXTURES_DIRECTORY, Fixture, FixtureGlob,
-    OpenApiAnswer, OracleError, SubjectAnswer, Tool, ToolSubject, ToolTally, ToolVerdict,
-    discover_fixtures, read_bundle_case, read_diff_case, read_merge_case,
+    BundleAnswer, DIAGNOSTICS_FILE, EXPECTED_DIRECTORY, ExpectedFilesUse, FIXTURES_DIRECTORY,
+    Fixture, FixtureGlob, OpenApiAnswer, OracleError, SubjectAnswer, Tool, ToolSubject, ToolTally,
+    ToolVerdict, discover_fixtures, read_bundle_case, read_diff_case, read_merge_case,
 };
 
 /// What a tool run compares.
@@ -275,13 +276,24 @@ impl ToolRun<'_> {
             }
             SubjectAnswer::InternalError { message } => return Err(unplanned(message)),
         };
+        let expected_diagnostics = self
+            .expected_directory(&fixture.path)
+            .join(DIAGNOSTICS_FILE);
+
+        if let Some(problem) =
+            missing_pack_problem(&fixture.path, &compiled.diagnostics, &expected_diagnostics)?
+        {
+            return Err(unplanned(problem));
+        }
+
         let gone = expected
             .into_iter()
-            .filter(|api| !compiled.contains_key(api))
+            .filter(|api| !compiled.irs.contains_key(api))
             .collect();
 
         Ok(PlannedApis {
             apis: compiled
+                .irs
                 .into_iter()
                 .map(|(api, ir)| (api, Some(ir)))
                 .collect(),

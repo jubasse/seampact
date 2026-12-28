@@ -13,7 +13,7 @@ use camino::{Utf8Path, Utf8PathBuf};
 use indexmap::IndexMap;
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    BlessSession, BundleAnswer, BundleCase, CliCase, CliCommand, DiffAnswer, DiffCase,
+    BlessSession, BundleAnswer, BundleCase, CliCase, CliCommand, CompiledIrs, DiffAnswer, DiffCase,
     ExpectedFilesUse, FirstFailure, Fixture, MergeCase, OpenApiAnswer, RecordedAnswer,
     RecordedToolCall, RecordedUnit, RuleIdRegistry, SubjectAnswer, Tool, ToolSelection,
     ToolSubject, ToolVerdict, Transcript, run_tools, sha256_hex,
@@ -35,6 +35,14 @@ struct GeneratingSubject {
     value: u64,
     manifest_hash: ManifestHash,
     ported: Ported,
+    compiles: Compiles,
+}
+
+/// What compiling a fixture reports.
+#[derive(Clone, Copy, PartialEq)]
+enum Compiles {
+    Renamed,
+    PackNotFound,
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -55,6 +63,7 @@ impl GeneratingSubject {
             value,
             manifest_hash: ManifestHash::OfTheFile,
             ported: Ported::Yes,
+            compiles: Compiles::Renamed,
         }
     }
 
@@ -102,8 +111,16 @@ impl ToolSubject for GeneratingSubject {
         SubjectAnswer::Ported(JsonValue::text("linted"))
     }
 
-    fn compiled_irs(&self, _: &Fixture) -> SubjectAnswer<BTreeMap<String, String>> {
-        SubjectAnswer::Ported(BTreeMap::from([("renamed".to_owned(), "{}".to_owned())]))
+    fn compiled_irs(&self, _: &Fixture) -> SubjectAnswer<CompiledIrs> {
+        let diagnostics = match self.compiles {
+            Compiles::Renamed => "[]",
+            Compiles::PackNotFound => r#"[{ "rule": "seampact/load/pack-not-found" }]"#,
+        };
+
+        SubjectAnswer::Ported(CompiledIrs {
+            irs: BTreeMap::from([("renamed".to_owned(), "{}".to_owned())]),
+            diagnostics: serde_json::from_str(diagnostics).unwrap(),
+        })
     }
 
     fn diff_table(&self) -> SubjectAnswer<JsonValue> {
@@ -404,4 +421,36 @@ fn a_bless_lints_the_apis_it_compiles_and_removes_the_files_of_an_api_that_is_go
     BlessSession::default().write(verdict.blessed).unwrap();
     assert!(!expected.join("lint/gone.json").exists());
     assert!(expected.join("lint/renamed.json").exists());
+}
+
+#[test]
+fn a_bless_without_an_installed_pack_fails_and_removes_nothing() {
+    let root = cli_repository("tool-bless-pack-not-found");
+    let expected = root.join("fixtures/expected/golden/one");
+    let files = [
+        (root.join("fixtures/golden/one/workspace.yaml"), "{}\n"),
+        (expected.join("diagnostics.json"), "[]\n"),
+        (expected.join("ir/gone.json"), "{}\n"),
+        (expected.join("lint/gone.json"), "[]\n"),
+    ];
+
+    for (path, text) in files {
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    }
+
+    let subject = GeneratingSubject {
+        compiles: Compiles::PackNotFound,
+        ..GeneratingSubject::writing(1)
+    };
+    let selection = ToolSelection {
+        tool: Some(Tool::Lint),
+        case_glob: None,
+        expected_files: ExpectedFilesUse::Bless,
+    };
+
+    let refused = run_tools(&root, &selection, &subject, NonZeroUsize::MIN).unwrap_err();
+
+    assert!(refused.to_string().contains("pnpm install"), "{refused}");
+    assert!(expected.join("lint/gone.json").exists());
 }

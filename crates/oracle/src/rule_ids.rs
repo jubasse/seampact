@@ -109,6 +109,11 @@ impl ObservedRuleIds {
         }
     }
 
+    /// Whether a fixture reported `rule_id`.
+    pub(crate) fn holds(&self, rule_id: &str) -> bool {
+        self.fixtures_by_rule_id.contains_key(rule_id)
+    }
+
     /// Every id the registry declares, with the fixtures that reported it, none when uncovered.
     pub(crate) fn coverage(&self, registry: &RuleIdRegistry) -> BlessedRuleCoverage {
         let mut rule_ids: Vec<&str> = registry

@@ -638,3 +638,63 @@ fn a_blessed_run_fails_on_a_fixture_that_is_not_ported() {
         ]
     );
 }
+
+/// A compiler whose machine lacks a pack: the fixture stops at the load stage.
+struct MissingPack;
+
+impl OracleSubject for MissingPack {
+    fn compile(&self, _fixture: &Fixture) -> SubjectAnswer<Compilation> {
+        let diagnostics =
+            serde_json::from_str(r#"[{ "rule": "seampact/load/pack-not-found" }]"#).unwrap();
+
+        SubjectAnswer::Ported(Compilation {
+            diagnostics,
+            apis: Vec::new(),
+        })
+    }
+
+    fn run_half(
+        &self,
+        _fixture: &Fixture,
+        _api: &str,
+        _half: &str,
+        _input: &HalfInput<'_>,
+        _calls: &[RecordedCall],
+    ) -> SubjectAnswer<HalfOutput> {
+        SubjectAnswer::NotPorted
+    }
+
+    fn replay_schema_calls(
+        &self,
+        _fixture: &Fixture,
+        _api: &str,
+        _input: &HalfInput<'_>,
+        _calls: &[RecordedCall],
+    ) -> SubjectAnswer<Vec<Option<JsonValue>>> {
+        SubjectAnswer::NotPorted
+    }
+
+    fn record_halves(&self, _fixture: &Fixture) -> SubjectAnswer<Vec<ApiRecord>> {
+        SubjectAnswer::Ported(Vec::new())
+    }
+
+    fn rule_id_registry(&self) -> RuleIdRegistry {
+        RuleIdRegistry::empty()
+    }
+}
+
+#[test]
+fn a_blessed_run_fails_on_a_pack_that_is_not_installed() {
+    let root = scratch_repository("bless-pack-not-found", &[("diagnostics.json", "[]\n")]);
+
+    let verdict = run_oracle(&root, &blessing_selection(), &MissingPack).unwrap();
+
+    assert!(!verdict.passed(), "{verdict}");
+    assert!(
+        verdict
+            .problems
+            .iter()
+            .any(|problem| problem.contains("pnpm install")),
+        "{verdict}"
+    );
+}

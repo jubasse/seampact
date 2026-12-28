@@ -16,6 +16,7 @@ mod generated_manifest;
 mod generator_version;
 mod glob;
 mod job_threads;
+mod missing_pack;
 mod native_tokens;
 mod native_tree;
 mod php_install;
@@ -78,8 +79,8 @@ pub use tool_compare::{line_mismatches, sha256_hex, written_mismatches};
 pub use tool_discovery::{ToolCaseKind, ToolCasePath, discover_tool_cases};
 pub use tool_run::{ToolSelection, run_tools};
 pub use tool_subject::{
-    BundleAnswer, DiffAnswer, OpenApiAnswer, RecordedAnswer, RecordedToolCall, RecordedUnit,
-    ToolSubject, Transcript,
+    BundleAnswer, CompiledIrs, DiffAnswer, OpenApiAnswer, RecordedAnswer, RecordedToolCall,
+    RecordedUnit, ToolSubject, Transcript,
 };
 pub use tool_verdict::{ToolTally, ToolVerdict};
 pub use ustar_listing::{gunzipped_ustar_entries, ustar_entries};

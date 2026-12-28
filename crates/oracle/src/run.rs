@@ -15,6 +15,7 @@ use crate::expected::{
     half_delta_file, read_expected_files, read_schema_calls, schema_calls_file,
 };
 use crate::fixtures::{discover_fixtures, read_excluded};
+use crate::missing_pack::missing_pack_problem;
 use crate::rule_ids::{ObservedRuleIds, check_rule_ids};
 use crate::stabilized::stabilized_text;
 use crate::time_limit::FixtureTimer;
@@ -394,6 +395,11 @@ impl Run<'_> {
         if self.selection.blesses() {
             self.observed_rule_ids
                 .note(&fixture.path, &compilation.diagnostics);
+            self.verdict.problems.extend(missing_pack_problem(
+                &fixture.path,
+                &compilation.diagnostics,
+                &self.expected_path(fixture, DIAGNOSTICS_FILE),
+            )?);
         }
 
         let mut actual_files: IndexMap<String, String> = IndexMap::new();

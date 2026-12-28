@@ -134,6 +134,7 @@ sym	crates/oracle/src/lib.rs	generated_manifest	module	private
 sym	crates/oracle/src/lib.rs	generator_version	module	private		
 sym	crates/oracle/src/lib.rs	glob	module	private		
 sym	crates/oracle/src/lib.rs	job_threads	module	private		
+sym	crates/oracle/src/lib.rs	missing_pack	module	private		
 sym	crates/oracle/src/lib.rs	native_tokens	module	private		
 sym	crates/oracle/src/lib.rs	native_tree	module	private		
 sym	crates/oracle/src/lib.rs	php_install	module	private		
@@ -158,6 +159,9 @@ sym	crates/oracle/src/lib.rs	tool_verdict	module	private
 sym	crates/oracle/src/lib.rs	ustar_listing	module	private		
 sym	crates/oracle/src/lib.rs	verdict	module	private		
 sym	crates/oracle/src/lib.rs	yaml_value	module	private		
+file	crates/oracle/src/missing_pack.rs	A bless never records a pack that is not installed: without its package the fixture does not compile as it should, and its expected files...
+sym	crates/oracle/src/missing_pack.rs	missing_pack_problem	function	pub(crate)		Why the fixture at `fixture` cannot be blessed, when `diagnostics`, those of this run, report a pack that is not found and its expected o...
+sym	crates/oracle/src/missing_pack.rs	reports	function	private	3	
 file	crates/oracle/src/native_tokens.rs	The token streams the native generators' files compare as: PHP, Java and Kotlin whitespace aside, Python with its `NEWLINE`, `INDENT` and...
 sym	crates/oracle/src/native_tokens.rs	DEDENT_TOKEN	constant	private		Written once per level a logical line is indented less than the one before.
 sym	crates/oracle/src/native_tokens.rs	INDENT_TOKEN	constant	private		Written where a logical line is indented one level deeper than the one before.
@@ -206,6 +210,7 @@ file	crates/oracle/src/rule_ids.rs	The rule ids the stages declare, held against
 sym	crates/oracle/src/rule_ids.rs	BlessedRuleCoverage	struct	pub(crate)		`rule-coverage.json` as a bless run writes it.
 sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds	struct	pub(crate)		The rule ids the fixtures' diagnostics reported, each with those fixtures in run order.
 sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds.coverage	method	pub(crate)	9	Every id the registry declares, with the fixtures that reported it, none when uncovered.
+sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds.holds	method	pub(crate)	2	Whether a fixture reported `rule_id`.
 sym	crates/oracle/src/rule_ids.rs	ObservedRuleIds.note	method	pub(crate)		
 sym	crates/oracle/src/rule_ids.rs	RULE_COVERAGE_FILE	constant	pub		The rule coverage file, relative to the repository root.
 sym	crates/oracle/src/rule_ids.rs	RULE_MEMBER	constant	private		The member of a diagnostic that holds its rule id.
@@ -239,7 +244,7 @@ sym	crates/oracle/src/run.rs	Run.compare_halves	method	private	2	Compares each h
 sym	crates/oracle/src/run.rs	Run.compare_service_replay	method	private	2	Answers the recorded calls of `api` with the subject's schema service and compares the answers with the recorded ones.
 sym	crates/oracle/src/run.rs	Run.count_service_calls	method	private	4	
 sym	crates/oracle/src/run.rs	Run.expected_deltas_by_api	method	private	2	The expected deltas of each api with expected halves, in run order, keyed by api in file name order; each delta beside its file name.
-sym	crates/oracle/src/run.rs	Run.expected_path	method	private	4	
+sym	crates/oracle/src/run.rs	Run.expected_path	method	private	5	
 sym	crates/oracle/src/run.rs	Run.file_mismatches	method	private	2	
 sym	crates/oracle/src/run.rs	Run.half_diagnostics_name_of	method	private	2	
 sym	crates/oracle/src/run.rs	Run.note_failure	method	private	2	Keeps the first failure of the run, and every failing file with its first mismatch.
@@ -500,6 +505,7 @@ sym	crates/oracle/src/tool_subject.rs	BundleAnswer	enum	pub		What a bundle case 
 sym	crates/oracle/src/tool_subject.rs	CliCase.is_family	method	pub		Whether this case runs a generator family (`family-<id>-<variant>`), whose config names the 1.x package the TypeScript side links.
 sym	crates/oracle/src/tool_subject.rs	CliCase.is_native	method	pub		Whether this case runs a native generator (`native-<id>-<variant>`): the TypeScript CLI refuses a native target, so the 1.x runtime's rec...
 sym	crates/oracle/src/tool_subject.rs	CliCase.names_first_party_target	method	pub		Whether this case's config names the 1.x package of a first-party target, which the Rust harness writes as its short id: a family case or...
+sym	crates/oracle/src/tool_subject.rs	CompiledIrs	struct	pub		What compiling a fixture for the tools gave.
 sym	crates/oracle/src/tool_subject.rs	DiffAnswer	struct	pub		What a diff case gave: the result as `JSON.stringify` writes it and the report text.
 sym	crates/oracle/src/tool_subject.rs	FAMILY_CASE_PREFIX	constant	private		The name prefix of the cases that run a generator family.
 sym	crates/oracle/src/tool_subject.rs	NATIVE_CASE_PREFIX	constant	private		The name prefix of the cases that run a native generator, whose 1.x output the oracle records.

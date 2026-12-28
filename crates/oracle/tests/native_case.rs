@@ -4,7 +4,6 @@
 
 mod support;
 
-use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::fs;
 use std::num::NonZeroUsize;
@@ -13,7 +12,7 @@ use camino::{Utf8Path, Utf8PathBuf};
 use indexmap::IndexMap;
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    BlessSession, BundleAnswer, BundleCase, CliCase, CliCommand, DiffAnswer, DiffCase,
+    BlessSession, BundleAnswer, BundleCase, CliCase, CliCommand, CompiledIrs, DiffAnswer, DiffCase,
     ExpectedFilesUse, Fixture, MergeCase, OpenApiAnswer, RecordedAnswer, RecordedToolCall,
     RecordedUnit, RuleIdRegistry, SubjectAnswer, Tool, ToolSelection, ToolSubject, ToolVerdict,
     Transcript, run_tools,
@@ -106,7 +105,7 @@ impl ToolSubject for NativeSubject {
         SubjectAnswer::NotPorted
     }
 
-    fn compiled_irs(&self, _: &Fixture) -> SubjectAnswer<BTreeMap<String, String>> {
+    fn compiled_irs(&self, _: &Fixture) -> SubjectAnswer<CompiledIrs> {
         SubjectAnswer::NotPorted
     }
 

@@ -2668,6 +2668,7 @@ dependencies = [
  "seampact-diagnostics",
  "seampact-js",
  "seampact-json",
+ "seampact-load",
  "serde",
  "serde_json",
  "sha2",

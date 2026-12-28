@@ -1,13 +1,11 @@
 //! The tool subject the oracle runs beside the compiler.
 
-use std::collections::BTreeMap;
-
 use camino::Utf8Path;
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    BundleAnswer, BundleCase, CliCase, CliCommand, DiffAnswer, DiffCase, Fixture, MergeCase,
-    OpenApiAnswer, RecordedAnswer, RecordedToolCall, RecordedUnit, RuleIdRegistry, StagePorting,
-    StageRuleIds, SubjectAnswer, ToolSubject, Transcript,
+    BundleAnswer, BundleCase, CliCase, CliCommand, CompiledIrs, DiffAnswer, DiffCase, Fixture,
+    MergeCase, OpenApiAnswer, RecordedAnswer, RecordedToolCall, RecordedUnit, RuleIdRegistry,
+    StagePorting, StageRuleIds, SubjectAnswer, ToolSubject, Transcript,
 };
 
 use crate::oracle::{bundle, cli_case, diff, lint, openapi, recorded};
@@ -29,7 +27,7 @@ impl ToolSubject for CliToolSubject {
         lint::lint_answer(fixture, api)
     }
 
-    fn compiled_irs(&self, fixture: &Fixture) -> SubjectAnswer<BTreeMap<String, String>> {
+    fn compiled_irs(&self, fixture: &Fixture) -> SubjectAnswer<CompiledIrs> {
         lint::compiled_irs_answer(fixture)
     }
 
