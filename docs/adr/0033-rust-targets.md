@@ -74,7 +74,7 @@ The samples come from `updateTask` of the reference contract (`PATCH /v1/channel
 `mod.rs`:
 
 ```rust
-#![allow(clippy::enum_variant_names, clippy::large_enum_variant)]
+#![allow(clippy::enum_variant_names, clippy::large_enum_variant, clippy::upper_case_acronyms)]
 #![allow(dead_code, unused_imports)]
 
 pub mod handlers;
@@ -83,7 +83,7 @@ pub mod schemas;
 mod validate;
 ```
 
-The two rustc lints fired in an app that uses part of the module. The two clippy lints fire on enums whose names and sizes come from the contract. It is `allow`, not `expect`, since nothing fires in the crate layout. An app that sets one of them to `forbid` needs that layout.
+The two rustc lints fired in an app that uses part of the module. The three clippy lints fire on enums whose names and sizes come from the contract. It is `allow`, not `expect`, since nothing fires in the crate layout. An app that sets one of them to `forbid` needs that layout.
 
 `schemas.rs` and `operations.rs` are never re-exported flat, since a schema and an operation type may share a name (`GetTasksBatchInput`).
 
@@ -272,6 +272,8 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | A required enum member left out | the rule `required` | `enum`, zod's own wording |
 | Several unknown keys in one object | in alphabetical order | in the order sent |
 | The keys of a `table` answer | in alphabetical order, from a `BTreeMap` | in the order of the handler |
+| The members of an error body, and of a success inside an envelope of its format | in alphabetical order, from a sorted `serde_json::Map` | in the order of the format's template |
+| `Content-Type` of a success whose media ends in `+json` | the contract's media | `application/json` |
 | A text where a list with `minItems` goes | the rule `type` | `type`, then `minLength` when the text has fewer characters |
 
 - Two answers follow Node where PHP differs. A path parameter that holds `;`, or decodes to `.` or `..`, is served; PHP answers 404. A body both over the limit and of another media type is a 415; PHP and Python answer 413.

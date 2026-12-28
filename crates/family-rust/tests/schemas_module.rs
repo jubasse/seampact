@@ -418,6 +418,8 @@ fn add_every_error_form(document: &mut Value) -> TestResult {
         // A variant spelt as its constant: one word with a digit, or one letter.
         ("E429", json!({})),
         ("x", json!({})),
+        // A variant in capitals, one letter per word.
+        ("a.b.c", json!({ "params": null })),
     ] {
         added.push((code.to_owned(), declared));
     }
