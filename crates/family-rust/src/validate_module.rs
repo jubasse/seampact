@@ -1,11 +1,12 @@
-//! The `validate` module: for each schema and enum of a request, the function that checks a value and converts it, and
-//! for each operation the one that validates its whole request.
+//! The `validate` module: for each schema and enum of a request or of a principal, the function that checks a value and
+//! converts it, and for each operation the one that validates its whole request.
 
+mod checked_types;
 mod operation_readers;
 
 use indexmap::IndexMap;
 use seampact_diagnostics::InternalError;
-use seampact_ir::{ContractIr, Direction, KnownSchemaRef, ObjectSchema, SchemaId, TypeUse};
+use seampact_ir::{ContractIr, KnownSchemaRef, ObjectSchema, SchemaId, TypeUse};
 use seampact_plan::SchemaDirection;
 use seampact_plan::server_forms::{OPERATION_FIX, Refusals};
 use seampact_plan::validators::{
@@ -19,6 +20,7 @@ use crate::reader_text::{Reader, ReaderCall};
 use crate::rust_names::RustNames;
 use crate::rust_types::RustTypes;
 use crate::rust_writer::{INDENT, LINE_WIDTH, RustWriter, one_line_fields, string_literal};
+use crate::validate_module::checked_types::CheckedTypes;
 
 /// The forms the shared plan refuses for the other validators targets, and that the types of this library hold.
 const WRITTEN_FORMS: &[NotGeneratedForm] = &[
@@ -38,8 +40,8 @@ const TYPES_IMPORT: &str = "use super::{operations, schemas};";
 /// The runtime function that converts an object, up to the body of the closure it takes. It is called by its path: an
 /// operation may have its name.
 const CONVERSION_OPENING: &str = "::seampact_runtime::build_value(|| -> Result<Self, Invalid>";
-const READER_SIGNATURE: &str =
-    "fn from_input(value: &InputValue<'_>, issues: &mut Issues) -> Result<Self, Invalid>";
+/// The router names the reader of a principal, so the module of the api sees each of them.
+const READER_SIGNATURE: &str = "pub(super) fn from_input(value: &InputValue<'_>, issues: &mut Issues) -> Result<Self, Invalid>";
 /// The names a reader gives to its own values.
 const READER_NAMES: [&str; 4] = ["value", "issues", "object", "request"];
 /// The columns a statement of a reader starts at.
@@ -60,7 +62,9 @@ pub fn validate_module(
     names: &RustNames,
     refusals: &mut Refusals,
 ) -> Result<String, TargetFailure> {
-    let collected = plan_validators_with_written_forms(ir, layout(ir, names), WRITTEN_FORMS)?;
+    let checked = CheckedTypes::new(ir);
+    let collected =
+        plan_validators_with_written_forms(ir, layout(ir, names, &checked), WRITTEN_FORMS)?;
 
     refusals.add_at_free_places(collected.refusals);
 
@@ -77,8 +81,8 @@ pub fn validate_module(
         writer: RustWriter::new(),
     };
 
-    for (enum_id, enumeration) in &ir.enums {
-        if enumeration.directions.contains(&Direction::Input) {
+    for enum_id in ir.enums.keys() {
+        if checked.has_enum(enum_id.as_str()) {
             module.enumeration(enum_id.as_str())?;
         }
     }
@@ -94,7 +98,7 @@ pub fn validate_module(
     }
 
     for union in &collected.plan.schema_modules.unions {
-        if !input_directions(ir, &union.schema_id).is_empty() {
+        if checked.has_schema(&union.schema_id) {
             module.union(union)?;
         }
     }
@@ -113,7 +117,7 @@ pub fn validate_module(
 }
 
 /// The planned names, in the input direction alone: serde writes the replies.
-fn layout(ir: &ContractIr, names: &RustNames) -> ValidatorsLayout {
+fn layout(ir: &ContractIr, names: &RustNames, checked: &CheckedTypes<'_>) -> ValidatorsLayout {
     let schema_ids = ir.schemas.keys();
 
     ValidatorsLayout {
@@ -122,7 +126,11 @@ fn layout(ir: &ContractIr, names: &RustNames) -> ValidatorsLayout {
             .filter_map(|id| Some((id.clone(), names.schema_types.get(id.as_str())?.clone())))
             .collect(),
         schema_directions: schema_ids
-            .map(|id| (id.clone(), input_directions(ir, id)))
+            .map(|id| {
+                let direction = checked.has_schema(id).then_some(SchemaDirection::Input);
+
+                (id.clone(), direction.into_iter().collect())
+            })
             .collect(),
         operation_export_names: ir
             .operations
@@ -133,21 +141,6 @@ fn layout(ir: &ContractIr, names: &RustNames) -> ValidatorsLayout {
                 Some((operation.id.clone(), function.clone()))
             })
             .collect(),
-    }
-}
-
-fn input_directions(ir: &ContractIr, schema_id: &SchemaId) -> Vec<SchemaDirection> {
-    let directions = match ir.schemas.get(schema_id).map(KnownSchemaRef::try_from) {
-        Some(Ok(KnownSchemaRef::Object(object))) => &object.directions,
-        Some(Ok(KnownSchemaRef::Map(map))) => &map.directions,
-        Some(Ok(KnownSchemaRef::Union(union))) => &union.directions,
-        Some(Err(_)) | None => return Vec::new(),
-    };
-
-    if directions.contains(&Direction::Input) {
-        vec![SchemaDirection::Input]
-    } else {
-        Vec::new()
     }
 }
 

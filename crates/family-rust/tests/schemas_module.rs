@@ -2,7 +2,8 @@
 //! clippy accepts it, and it reads and writes the contract's JSON (`compiled/wire_names.rs`). Its `validate` module
 //! answers whole requests (`compiled/requests.rs`), and that of the agreement contract its table (`compiled/readers.rs`),
 //! both as the Node validators do. Its `rules` module takes the rules of an app (`compiled/rules.rs`),
-//! and the `hooks` module of the reference contract its access hooks (`compiled/hooks.rs`).
+//! and the `hooks` module of the reference contract its access hooks (`compiled/hooks.rs`), whose principals its
+//! `validate` module checks (`compiled/principals.rs`).
 
 mod agreement;
 
@@ -27,6 +28,7 @@ const READERS_TEST: &str = include_str!("compiled/readers.rs");
 const REQUESTS_TEST: &str = include_str!("compiled/requests.rs");
 const OUTCOMES_TEST: &str = include_str!("compiled/outcomes.rs");
 const RULES_TEST: &str = include_str!("compiled/rules.rs");
+const PRINCIPALS_TEST: &str = include_str!("compiled/principals.rs");
 const HOOKS_TEST: &str = include_str!("compiled/hooks.rs");
 /// The view of a request a framework's crate gives the hooks, which a small crate stands for here.
 const REQUEST_VIEW: &str = "::framework_view::HookRequest";
@@ -52,7 +54,7 @@ mod requests_test {
     include!(\"requests.rs\");
 }
 ";
-/// Appended to the `validate` module of the agreement contract, whose readers only its own modules see.
+/// Appended to the `validate` module of the agreement contract, whose readers are private to its api.
 const READERS_MODULE: &str = "
 #[cfg(test)]
 mod readers_test {
@@ -424,9 +426,47 @@ fn push(document: &mut Value, list: &str, item: Value) -> TestResult {
     Ok(())
 }
 
-/// The reference contract with a right that a public operation asks too.
+/// Gives the principal of the webhooks members the boundary checks: a sensitive one, and types no request has.
+fn add_principal_members(document: &mut Value) -> TestResult {
+    let required = json!({});
+    let sensitive = json!({ "optional": true, "sensitive": true });
+    let list = |items: Value| json!({ "kind": "array", "items": items });
+    let plan = json!({ "kind": "enum", "enum": "WebhookPlan" });
+    let secret = json!({ "kind": "scalar", "type": "string", "refinements": { "minLength": 8 } });
+    let seats = json!({ "kind": "scalar", "type": "integer", "refinements": { "minimum": "1" } });
+
+    add_enum(
+        document,
+        "WebhookPlan",
+        &["webhook", "plan"],
+        &["monthly", "yearly"],
+    )?;
+    add_object(
+        document,
+        "WebhookSender",
+        &["webhook", "sender"],
+        &[property("seats", &seats, &required)],
+    )?;
+
+    for added in ["/enums/WebhookPlan", "/schemas/WebhookSender"] {
+        json_at_mut(document, added)?["directions"] = json!(["output"]);
+    }
+
+    for member in [
+        property("signingSecret", &secret, &sensitive),
+        property("plans", &list(plan), &required),
+        property("senders", &list(reference("WebhookSender")), &required),
+    ] {
+        push(document, "/schemas/WebhookCaller/properties", member)?;
+    }
+
+    Ok(())
+}
+
+/// The reference contract with a right that a public operation asks too, and a principal of several members.
 fn contract_with_a_guest() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
+        add_principal_members(document)?;
         reject_stripped_fields(document)?;
         answer_every_written_form(document)?;
         add_declaration(document, "/rights", "tasks.seeEffort", "visits", &json!({}))?;
@@ -870,8 +910,8 @@ fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
 }
 
 /// A crate that uses the runtime of this repository, under its lock file: the modules of the contract with every form
-/// at its root, those of the agreement contract in `agreement`, with the tests of its readers, and those the hooks of the
-/// contract with a guest need in `access`.
+/// at its root, those of the agreement contract in `agreement`, with the tests of its readers, and those of the contract
+/// with a guest but its rules in `access`, with the tests of its principals.
 fn crate_with(
     every_form: &Modules,
     agreed: &Modules,
@@ -922,7 +962,7 @@ fn crate_with(
     fs::write(root.join("src/hooks.rs"), &every_form.hooks)?;
     fs::write(
         root.join("src/access/mod.rs"),
-        "pub mod hooks;\npub mod operations;\npub mod schemas;\n",
+        "pub mod hooks;\npub mod operations;\n#[cfg(test)]\nmod principals;\npub mod schemas;\nmod validate;\n",
     )?;
     fs::write(root.join("src/access/hooks.rs"), &with_guest.hooks)?;
     fs::write(
@@ -930,6 +970,8 @@ fn crate_with(
         &with_guest.operations,
     )?;
     fs::write(root.join("src/access/schemas.rs"), &with_guest.schemas)?;
+    fs::write(root.join("src/access/validate.rs"), &with_guest.validation)?;
+    fs::write(root.join("src/access/principals.rs"), PRINCIPALS_TEST)?;
     fs::write(root.join("tests/hooks.rs"), HOOKS_TEST)?;
     fs::write(
         root.join("src/agreement/mod.rs"),
@@ -985,6 +1027,7 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
             "src/rules.rs",
             "src/hooks.rs",
             "src/access/hooks.rs",
+            "src/access/validate.rs",
             "src/validate.rs",
             "src/agreement/rules.rs",
             "src/agreement/schemas.rs",

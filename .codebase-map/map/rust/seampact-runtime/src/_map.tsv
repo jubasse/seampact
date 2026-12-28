@@ -171,12 +171,13 @@ sym	rust/seampact-runtime/src/identity.rs	Credentials	struct	pub	4	The credentia
 sym	rust/seampact-runtime/src/identity.rs	Credentials.csrf_token	method	pub	7	The value of the CSRF header of a write authenticated by a cookie, for the hook to check.
 sym	rust/seampact-runtime/src/identity.rs	Credentials.fmt	method	public	3	
 sym	rust/seampact-runtime/src/identity.rs	Credentials.get	method	pub		The credential of a scheme, each of its bytes read as Latin-1; none when the request carries another one.
-sym	rust/seampact-runtime/src/identity.rs	Credentials.new	method	pub	5	The credential of each scheme, for the test of an app's hook.
+sym	rust/seampact-runtime/src/identity.rs	Credentials.new	method	pub	7	The credential of each scheme, for the test of an app's hook.
 sym	rust/seampact-runtime/src/identity.rs	Credentials.with_csrf_token	method	pub		The same credentials with the CSRF header of a write, for the test of an app's hook.
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract	struct	pub		What the contract says of the identity that calls an operation.
+sym	rust/seampact-runtime/src/identity.rs	IdentityContract.checked_principal	method	pub		The JSON of the principal the authenticate hook answered, once `read`, the generated reader of its schema, takes it.
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract.credentials	method	pub	4	The credentials of the request, on an operation that also serves an anonymous caller.
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract.csrf_token	method	private	3	
-sym	rust/seampact-runtime/src/identity.rs	IdentityContract.invalid_principal	method	pub		The unexpected failure of a principal that breaks its schema: the hook's bug, never a caller let in.
+sym	rust/seampact-runtime/src/identity.rs	IdentityContract.invalid_principal	method	private	3	
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract.new	method	pub	2	An identity, the schema of its principal and the credentials the operation accepts of it.
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract.required_credentials	method	pub		The credentials of the request, on an operation that serves no anonymous caller.
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract.with_csrf_header	method	pub		The same on an operation that writes, where a cookie alone also needs this header.

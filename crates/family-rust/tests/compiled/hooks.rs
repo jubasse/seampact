@@ -87,6 +87,9 @@ impl TasksHooks for AppHooks {
     ) -> Authentication<WebhookCaller, StripeDenial> {
         Authentication::Authenticated(WebhookCaller {
             account: String::from_utf8_lossy(request.raw_body).into_owned(),
+            signing_secret: None,
+            plans: Vec::new(),
+            senders: Vec::new(),
         })
     }
 
