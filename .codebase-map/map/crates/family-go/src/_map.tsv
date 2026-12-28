@@ -5,11 +5,11 @@ sym	crates/family-go/src/aligned_rows.rs	aligned_rows	function	pub(crate)		The l
 sym	crates/family-go/src/aligned_rows.rs	pad_column	function	private	2	
 file	crates/family-go/src/doc_comment.rs	The doc comment of a contract's docs, as `gofmt` leaves it.
 sym	crates/family-go/src/doc_comment.rs	BUILD_CONSTRAINT	constant	private		What starts a build constraint in the old form.
+sym	crates/family-go/src/doc_comment.rs	CODE_FENCE	constant	private		The fence around a code block that keeps its own.
 sym	crates/family-go/src/doc_comment.rs	CODE_INDENT	constant	private		The indentation Markdown reads as a code block.
 sym	crates/family-go/src/doc_comment.rs	DEPRECATED_LINE	constant	private		
 sym	crates/family-go/src/doc_comment.rs	DEPRECATION_NOTICE	constant	private		What starts the paragraph that makes `staticcheck` report each use, those of the generated code included.
 sym	crates/family-go/src/doc_comment.rs	MAX_HEADING_LEVEL	constant	private		The deepest level of a heading.
-sym	crates/family-go/src/doc_comment.rs	MIN_FENCE	constant	private		The fewest characters of a code fence.
 sym	crates/family-go/src/doc_comment.rs	NEVER_IN_A_TITLE	constant	private		The characters no title holds for `go/doc/comment` (`isOldHeading`).
 sym	crates/family-go/src/doc_comment.rs	TAB	constant	private		
 sym	crates/family-go/src/doc_comment.rs	code_lines	function	private	2	

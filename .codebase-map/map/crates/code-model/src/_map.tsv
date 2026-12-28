@@ -150,12 +150,14 @@ sym	crates/code-model/src/contract_facts.rs	is_signed	function	pub		Whether the 
 sym	crates/code-model/src/contract_facts.rs	principal_schema	function	pub		The schema of the identity's principal, `None` for an unknown identity or one with a principal per variant.
 sym	crates/code-model/src/contract_facts.rs	schemes_of	function	pub		The schemes the kept operations read the identity through, sorted.
 sym	crates/code-model/src/contract_facts.rs	type_identifier	function	pub		The identifier of a type's name, or a refusal when the name is not one ADR 0007 builds an identifier from; the placeholder for the refuse...
-file	crates/code-model/src/doc_comments.rs	The `PHPDoc` text of the contract's docs.
+file	crates/code-model/src/doc_comments.rs	The `PHPDoc` text of the contract's docs, and the Markdown every language reads in them.
 sym	crates/code-model/src/doc_comments.rs	COMMENT_CLOSE	constant	private		
 sym	crates/code-model/src/doc_comments.rs	COMMENT_CLOSE_DEFANGED	constant	private		
+sym	crates/code-model/src/doc_comments.rs	MIN_FENCE	constant	private		The fewest characters of a code fence.
 sym	crates/code-model/src/doc_comments.rs	PARAGRAPH_BREAK	constant	private		
 sym	crates/code-model/src/doc_comments.rs	doc_comment_of	function	pub		The text of `docs`, or `fallback` when it has none.
 sym	crates/code-model/src/doc_comments.rs	doc_text	function	pub		The summary of `docs`, then its description after a blank line; `None` when both are blank.
+sym	crates/code-model/src/doc_comments.rs	opening_fence	function	pub		The fence the Markdown line `content` opens a code block with; none for another line.
 file	crates/code-model/src/expression_builders.rs	The small expressions every language's builders are written from: member reads, calls, instance creations and named arguments.
 sym	crates/code-model/src/expression_builders.rs	call_on	function	pub		`target.method(arguments)`.
 sym	crates/code-model/src/expression_builders.rs	function_call	function	pub		`function(arguments)`.

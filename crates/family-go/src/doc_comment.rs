@@ -5,7 +5,7 @@
 
 use std::mem;
 
-use seampact_code_model::doc_text;
+use seampact_code_model::{doc_text, opening_fence};
 use seampact_ir::Docs;
 
 use crate::go_literal::unicode_escape;
@@ -18,8 +18,8 @@ const BUILD_CONSTRAINT: &str = "+build";
 const TAB: &str = "    ";
 /// The indentation Markdown reads as a code block.
 const CODE_INDENT: usize = 4;
-/// The fewest characters of a code fence.
-const MIN_FENCE: usize = 3;
+/// The fence around a code block that keeps its own.
+const CODE_FENCE: &str = "```";
 /// The deepest level of a heading.
 const MAX_HEADING_LEVEL: usize = 6;
 /// The characters no title holds for `go/doc/comment` (`isOldHeading`).
@@ -227,23 +227,6 @@ fn without_indent(line: &str, indent: usize) -> String {
         .to_owned()
 }
 
-/// The fence `content` opens a code block with.
-fn opening_fence(content: &str) -> Option<String> {
-    let marker = content.chars().next()?;
-    let fence: String = content
-        .chars()
-        .take_while(|character| *character == marker)
-        .collect();
-    let info = content.strip_prefix(&fence)?;
-    let is_fence = match marker {
-        '`' => !info.contains('`'),
-        '~' => true,
-        _ => false,
-    };
-
-    (is_fence && fence.len() >= MIN_FENCE).then_some(fence)
-}
-
 /// The text of the heading `content` is, of any level: Go has only one.
 fn heading(content: &str) -> Option<&str> {
     let text = content.trim_start_matches('#');
@@ -408,10 +391,8 @@ fn code_lines(lines: &[String]) -> Vec<String> {
         .first()
         .is_some_and(|line| list_item(line.trim()).is_some())
     {
-        let fence = "`".repeat(MIN_FENCE);
-
-        code.insert(0, fence.clone());
-        code.push(fence);
+        code.insert(0, CODE_FENCE.to_owned());
+        code.push(CODE_FENCE.to_owned());
     }
 
     code.iter()

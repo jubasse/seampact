@@ -44,7 +44,7 @@ pub use contract_facts::{
     AccessIdentity, NameCase, NameClaims, access_identity, endpoints_owner, enum_case_segments,
     identity_of, is_signed, principal_schema, schemes_of, type_identifier,
 };
-pub use doc_comments::{doc_comment_of, doc_text};
+pub use doc_comments::{doc_comment_of, doc_text, opening_fence};
 pub use expression_builders::{
     call_on, function_call, instance, member_of, named_argument, static_call, static_member,
 };

@@ -1,10 +1,12 @@
-//! The `PHPDoc` text of the contract's docs.
+//! The `PHPDoc` text of the contract's docs, and the Markdown every language reads in them.
 
 use seampact_ir::Docs;
 
 const COMMENT_CLOSE: &str = "*/";
 const COMMENT_CLOSE_DEFANGED: &str = "* /";
 const PARAGRAPH_BREAK: &str = "\n\n";
+/// The fewest characters of a code fence.
+const MIN_FENCE: usize = 3;
 
 /// The summary of `docs`, then its description after a blank line; `None` when both are blank.
 #[must_use]
@@ -26,6 +28,24 @@ pub fn doc_comment_of(docs: Option<&Docs>, fallback: &str) -> String {
         .unwrap_or_else(|| fallback.to_owned());
 
     text.replace(COMMENT_CLOSE, COMMENT_CLOSE_DEFANGED)
+}
+
+/// The fence the Markdown line `content` opens a code block with; none for another line.
+#[must_use]
+pub fn opening_fence(content: &str) -> Option<String> {
+    let marker = content.chars().next()?;
+    let fence: String = content
+        .chars()
+        .take_while(|character| *character == marker)
+        .collect();
+    let info = content.strip_prefix(&fence)?;
+    let is_fence = match marker {
+        '`' => !info.contains('`'),
+        '~' => true,
+        _ => false,
+    };
+
+    (is_fence && fence.len() >= MIN_FENCE).then_some(fence)
 }
 
 #[cfg(test)]

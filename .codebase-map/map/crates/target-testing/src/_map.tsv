@@ -1,9 +1,43 @@
 dir	crates/target-testing/src		Test helpers the generator targets share, a dev-dependenc...
+file	crates/target-testing/src/every_form.rs	The reference contract with every form a server module writes, and the edits of an IR document it is made with.
+sym	crates/target-testing/src/every_form.rs	LONGEST_ERROR_CODE	constant	private		Past the length at which each statement about an error breaks.
+sym	crates/target-testing/src/every_form.rs	LONGEST_OPERATION_NAME	constant	private		Past the length at which each statement of a reader breaks.
+sym	crates/target-testing/src/every_form.rs	LONG_TYPE_SEGMENTS	constant	private		The words of a type name too long to stay beside the equals sign that names its reader.
+sym	crates/target-testing/src/every_form.rs	LONG_VARIANT_TAG	constant	private		A tag whose variant name breaks the call that reads it over several lines.
+sym	crates/target-testing/src/every_form.rs	SHORT_NAME_SEGMENTS	constant	private		The names of the objects of one member, whose names have the lengths 1 to 10.
+sym	crates/target-testing/src/every_form.rs	add_declaration	function	pub		Adds a declaration `id` to `collection`, copied from `base` with `added`.
+sym	crates/target-testing/src/every_form.rs	add_enum	function	pub		Adds the enum `id`, whose name is made of `segments`.
+sym	crates/target-testing/src/every_form.rs	add_error	function	private		Declares the error `code`, with the members of `declared`, and gives it to a search.
+sym	crates/target-testing/src/every_form.rs	add_every_access_name	function	private	2	Gives each operation [`add_every_operation_length`] adds a scope, a right and a rule of the same name.
+sym	crates/target-testing/src/every_form.rs	add_every_error_form	function	private		Gives a search an error code of each form a constant takes, with parameters and without.
+sym	crates/target-testing/src/every_form.rs	add_every_error_length	function	private	2	Gives a search an error code of each length a code may have, with parameters and without, and a proof the longest.
+sym	crates/target-testing/src/every_form.rs	add_every_form	function	private	3	
+sym	crates/target-testing/src/every_form.rs	add_every_name_length	function	private	2	Adds objects whose member names have every length from 1 to 80, for each shape of the statement that reads one: `rustfmt` breaks a statem...
+sym	crates/target-testing/src/every_form.rs	add_every_operation_length	function	private	2	Adds an operation of each length a name may have.
+sym	crates/target-testing/src/every_form.rs	add_faulty_part_forms	function	private		Gives a proof a body that has members, and a search with a body the two cursors of a list.
+sym	crates/target-testing/src/every_form.rs	add_folders_and_notices	function	private		Adds a folder that holds a folder, by itself and through a union: neither has a size without a box.
+sym	crates/target-testing/src/every_form.rs	add_object	function	pub		Adds the object schema `id`, whose name is made of `segments`, with these `properties`.
+sym	crates/target-testing/src/every_form.rs	add_operations_with_nested_bodies	function	private	2	Adds an operation whose body holds objects and itself, one whose body holds every member name, and one whose method reads as a constructor.
+sym	crates/target-testing/src/every_form.rs	add_schema	function	pub		Adds the schema `id`, whose name is made of `segments`, with the members of `form`.
+sym	crates/target-testing/src/every_form.rs	answer_every_written_form	function	pub		Answers a list where the contract has a page, a form no module writes yet, and gives the headers of a creation to its handler.
+sym	crates/target-testing/src/every_form.rs	contract_with_every_form	function	pub		The reference contract, with the forms it does not hold and without those no server module writes.
+sym	crates/target-testing/src/every_form.rs	contract_with_every_form_and_length	function	pub		[`contract_with_every_form`], with names of every length: a formatter such as `rustfmt` breaks a line according to the room they leave.
+sym	crates/target-testing/src/every_form.rs	document_everything	function	private		Writes docs that `rustdoc`, clippy and the compiler would each read as something else, on every type and member.
+sym	crates/target-testing/src/every_form.rs	limited_error	function	private		The error of a creation that tells how long to wait.
+sym	crates/target-testing/src/every_form.rs	name_operations_like_functions	function	private		Names operations like the runtime functions their readers call.
+sym	crates/target-testing/src/every_form.rs	operation_mut	function	pub		The operation `id` of the IR `document`.
+sym	crates/target-testing/src/every_form.rs	property	function	pub		The required member `name`, with the members of `presence` (`optional`, `docs`) in place of its own.
+sym	crates/target-testing/src/every_form.rs	push	function	pub		Adds `item` to the end of `list`, a JSON pointer into the document.
+sym	crates/target-testing/src/every_form.rs	reference	function	pub	2	The use of the schema `schema`, as the type of a member.
+sym	crates/target-testing/src/every_form.rs	reject_stripped_fields	function	pub		Sets the one input member removed when its right is denied to a refused one.
+sym	crates/target-testing/src/every_form.rs	text	function	pub	2	A plain text, as the type of a member.
+sym	crates/target-testing/src/every_form.rs	with_members	function	pub		The object `base` with the members of `added`, which replace its own.
 file	crates/target-testing/src/lib.rs	Test helpers the generator targets share, a dev-dependency only: the reference IR with one edit, the golden IRs, JSON pointers into them,...
 sym	crates/target-testing/src/lib.rs	GOLDEN_DIRECTORY	constant	private		The directory of the golden fixtures, each set holding one `<api>.ir.json` per contract.
 sym	crates/target-testing/src/lib.rs	REFERENCE_IR_DIRECTORY	constant	private		The directory of the reference contracts' recorded IR, one `<api>.json` each.
 sym	crates/target-testing/src/lib.rs	TestResult	typedef	pub		The result of a test or a test helper: any failure ends the test with its message.
 sym	crates/target-testing/src/lib.rs	client_link	function	pub		A link to the fetch client written at `../client`, in the `error_style` (`result` or `throw`).
+sym	crates/target-testing/src/lib.rs	every_form	module	private		
 sym	crates/target-testing/src/lib.rs	file_text	function	pub		The contents of the generated file at `path`.
 sym	crates/target-testing/src/lib.rs	golden_ir	function	pub		The recorded IR of the contract `api` of the golden set `set` (`pack-hal`, for example).
 sym	crates/target-testing/src/lib.rs	json_at_mut	function	pub		The value at the JSON Pointer `pointer` of `document`.

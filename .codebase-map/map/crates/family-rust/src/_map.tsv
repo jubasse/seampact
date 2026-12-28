@@ -19,7 +19,6 @@ sym	crates/family-rust/src/doc_comment.rs	CodeBlock	struct	private		An open code
 sym	crates/family-rust/src/doc_comment.rs	DEPRECATED_LINE	constant	private		
 sym	crates/family-rust/src/doc_comment.rs	FENCE_LANGUAGE	constant	private		The language of every code block: without one, `cargo test` compiles it as Rust.
 sym	crates/family-rust/src/doc_comment.rs	MAX_INDENT	constant	private		The deepest indentation Markdown does not read as a code block.
-sym	crates/family-rust/src/doc_comment.rs	MIN_FENCE	constant	private		The fewest characters of a code fence.
 sym	crates/family-rust/src/doc_comment.rs	MarkdownLines	struct	private	2	
 sym	crates/family-rust/src/doc_comment.rs	MarkdownLines.finish	method	private	2	
 sym	crates/family-rust/src/doc_comment.rs	MarkdownLines.read	method	private	4	
@@ -31,7 +30,6 @@ sym	crates/family-rust/src/doc_comment.rs	declaration_comment	function	pub(crate
 sym	crates/family-rust/src/doc_comment.rs	doc_comment	function	pub(crate)		The `///` lines of `docs`; none without text.
 sym	crates/family-rust/src/doc_comment.rs	escaped	function	private	2	`text` with each URL a link, and without any other link or HTML; a code span is left as it is.
 sym	crates/family-rust/src/doc_comment.rs	is_list_item	function	private	2	
-sym	crates/family-rust/src/doc_comment.rs	opening_fence	function	private	2	The fence `content` opens a code block with.
 sym	crates/family-rust/src/doc_comment.rs	url	function	private	4	The URL `text` starts with, without the punctuation that ends its sentence.
 sym	crates/family-rust/src/doc_comment.rs	visible	function	private	2	`line` with its tabs as spaces, and each character that does not show as its escape: the compiler refuses one that changes the direction ...
 file	crates/family-rust/src/hooks_module.rs	The `hooks` module: the trait of the app's access hooks, with what each hook is asked and what it denies with.

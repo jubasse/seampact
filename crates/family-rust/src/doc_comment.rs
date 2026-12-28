@@ -3,13 +3,11 @@
 //! The text stays Markdown, without what Rust would read as something else: a link to an item, raw HTML, or a code
 //! block that `cargo test` compiles.
 
-use seampact_code_model::doc_text;
+use seampact_code_model::{doc_text, opening_fence};
 use seampact_ir::Docs;
 
 /// The deepest indentation Markdown does not read as a code block.
 const MAX_INDENT: usize = 3;
-/// The fewest characters of a code fence.
-const MIN_FENCE: usize = 3;
 /// The language of every code block: without one, `cargo test` compiles it as Rust.
 const FENCE_LANGUAGE: &str = "text";
 const DEPRECATED_LINE: &str = "/// Deprecated.";
@@ -138,23 +136,6 @@ impl MarkdownLines {
 
         self.lines
     }
-}
-
-/// The fence `content` opens a code block with.
-fn opening_fence(content: &str) -> Option<String> {
-    let marker = content.chars().next()?;
-    let fence: String = content
-        .chars()
-        .take_while(|character| *character == marker)
-        .collect();
-    let info = content.strip_prefix(&fence)?;
-    let is_fence = match marker {
-        '`' => !info.contains('`'),
-        '~' => true,
-        _ => false,
-    };
-
-    (is_fence && fence.len() >= MIN_FENCE).then_some(fence)
 }
 
 fn is_list_item(words: &[&str]) -> bool {
