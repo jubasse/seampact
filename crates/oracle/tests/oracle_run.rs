@@ -845,3 +845,22 @@ fn a_globbed_bless_changing_the_rule_ids_asks_for_a_whole_bless() {
         );
     }
 }
+
+#[test]
+fn an_expected_directory_no_fixture_owns_fails_a_whole_comparison() {
+    for entry in ["halves", "schema-calls", "ir", "source-map"] {
+        let root = scratch_repository(&format!("unowned-{entry}"), &[("diagnostics.json", "[]\n")]);
+        let unowned_entry = root.join("fixtures/expected/gone").join(entry);
+
+        std::fs::create_dir_all(&unowned_entry).unwrap();
+        std::fs::write(unowned_entry.join("tasks.json"), "{}\n").unwrap();
+
+        let verdict = run_oracle(&root, &Selection::default(), &NothingPorted).unwrap();
+
+        assert_eq!(
+            verdict.problems,
+            ["expected/gone belongs to no compiled fixture: delete it"],
+            "{entry}"
+        );
+    }
+}

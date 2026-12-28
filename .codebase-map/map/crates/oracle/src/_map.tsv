@@ -55,7 +55,7 @@ sym	crates/oracle/src/expected.rs	OutputKind	enum	pub		The output a fixture's ex
 sym	crates/oracle/src/expected.rs	RecordedCall	struct	pub		One call a half after `tree.schemas` made to the schema service, read from `schema-calls/<api>.json`.
 sym	crates/oracle/src/expected.rs	collect_expected_fixture_paths	function	private	2	
 sym	crates/oracle/src/expected.rs	expected_directory_of	function	pub		The expected directory of a fixture.
-sym	crates/oracle/src/expected.rs	expected_fixture_paths	function	pub		The paths under `fixtures/expected/` that hold a `diagnostics.json`: the fixtures that have expected outputs.
+sym	crates/oracle/src/expected.rs	expected_fixture_paths	function	pub		The paths under `fixtures/expected/` that hold one of a fixture's own entries: the fixtures that have expected outputs.
 sym	crates/oracle/src/expected.rs	files_below	function	pub(crate)	2	
 sym	crates/oracle/src/expected.rs	half_delta_file	function	pub(crate)		The delta file of the half at `position` (from 1, in run order), relative to the fixture's expected directory.
 sym	crates/oracle/src/expected.rs	half_of_stem	function	private	3	The `<half>` of `<NN>-<half>`.

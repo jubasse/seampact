@@ -249,8 +249,8 @@ pub(crate) fn files_below(
     Ok(())
 }
 
-/// The paths under `fixtures/expected/` that hold a `diagnostics.json`: the fixtures that have
-/// expected outputs.
+/// The paths under `fixtures/expected/` that hold one of a fixture's own entries: the fixtures
+/// that have expected outputs.
 ///
 /// # Errors
 ///
@@ -273,7 +273,11 @@ fn collect_expected_fixture_paths(
     prefix: &str,
     found_paths: &mut Vec<String>,
 ) -> Result<(), OracleError> {
-    if !prefix.is_empty() && directory.join(DIAGNOSTICS_FILE).is_file() {
+    let holds_own_entry = OWN_EXPECTED_ENTRIES
+        .iter()
+        .any(|entry| directory.join(entry).exists());
+
+    if !prefix.is_empty() && holds_own_entry {
         found_paths.push(prefix.to_owned());
     }
 
