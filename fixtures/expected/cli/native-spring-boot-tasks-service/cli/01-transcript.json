@@ -1,7 +1,7 @@
 {
-  "exit": 1,
-  "stdout": "",
-  "stderr": "config.target.native: entry 'api': The target 'io.github.jubasse:seampact-spring-boot' is a native target: the runner of its ecosystem (Gradle, Maven, Composer or pip) generates it, not the Node CLI. Fix: Run that runner to generate it; the Node CLI only compiles the contract for it (`seampact compile`).\n",
+  "exit": 0,
+  "stdout": "entry 'api', api 'tasksService': 34 written, 0 unchanged, 0 removed (<root>/src/main/java/api).\n",
+  "stderr": "warning: config.matrix.installed-not-given: entry 'api': The run was given no installed versions, so org.springframework.boot:spring-boot and io.github.jubasse:seampact-spring-runtime are not checked, and the Spring Security beans are generated unless 'springSecurity' is false. Fix: Pass `--installed <group:artifact>=<version>` for each of these the compile classpath of the generated code holds: org.springframework.boot:spring-boot, io.github.jubasse:seampact-spring-runtime, org.springframework.security:spring-security-web, org.springframework.security:spring-security-config.\nwarning: identity.headers.handler: entry 'api', api 'tasksService': The headers of the identity 'service' in operation 'getTask' at /operations/0/access is not enforced by the generated boundary. Fix: Read the identity headers the boundary validated in the handler.\n",
   "written": {},
   "removed": []
 }

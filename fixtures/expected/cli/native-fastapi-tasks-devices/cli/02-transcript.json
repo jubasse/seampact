@@ -1,7 +1,7 @@
 {
-  "exit": 1,
-  "stdout": "",
-  "stderr": "config.target.native: entry 'api': The target 'pypi:seampact-fastapi' is a native target: the runner of its ecosystem (Gradle, Maven, Composer or pip) generates it, not the Node CLI. Fix: Run that runner to generate it; the Node CLI only compiles the contract for it (`seampact compile`).\n",
+  "exit": 0,
+  "stdout": "check: the generated files and documents match the committed ones.\n",
+  "stderr": "warning: config.matrix.installed-not-given: entry 'api': The run was given no installed Python distributions, so the Python frameworks and the seampact runtime are not checked. Fix: Run it through the `seampact` command of the `seampact-compiler` package, installed in the app's environment, which passes `--installed pypi:<name>=<version>`.\n",
   "written": {},
   "removed": []
 }

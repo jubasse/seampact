@@ -1,7 +1,7 @@
 {
-  "exit": 1,
-  "stdout": "",
-  "stderr": "config.target.native: entry 'api': The target 'seampact/laravel' is a native target: the runner of its ecosystem (Gradle, Maven, Composer or pip) generates it, not the Node CLI. Fix: Run that runner to generate it; the Node CLI only compiles the contract for it (`seampact compile`).\n",
+  "exit": 0,
+  "stdout": "entry 'api', api 'tasksService': 36 written, 0 unchanged, 0 removed (<root>/app/Generated/Api).\n",
+  "stderr": "warning: identity.headers.handler: entry 'api', api 'tasksService': The headers of the identity 'service' in operation 'getTask' at /operations/0/access is not enforced by the generated boundary. Fix: Read the identity headers the boundary validated in the handler.\n",
   "written": {},
   "removed": []
 }
