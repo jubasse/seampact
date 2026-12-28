@@ -129,6 +129,53 @@ fn document_everything(document: &mut Value) -> TestResult {
     Ok(())
 }
 
+/// Adds a folder that holds a folder, by itself and through a union: neither has a size without a box.
+fn add_folders_and_notices(document: &mut Value) -> TestResult {
+    let required = json!({});
+    let optional = json!({ "optional": true });
+    let optional_nullable = json!({ "optional": true, "nullable": true });
+    let list = |items: Value| json!({ "kind": "array", "items": items });
+
+    add_object(
+        document,
+        "Folder",
+        &["folder"],
+        &[
+            property("parent", &reference("Folder"), &optional_nullable),
+            property("children", &list(reference("Folder")), &required),
+            property("lastNotice", &reference("Notice"), &optional),
+        ],
+    )?;
+    add_object(document, "NoticeEmpty", &["notice", "empty"], &[])?;
+    add_object(
+        document,
+        "NoticeMoved",
+        &["notice", "moved"],
+        &[property("folder", &reference("Folder"), &required)],
+    )?;
+    add_schema(
+        document,
+        "Notice",
+        &["notice"],
+        &json!({
+            "kind": "union",
+            "tag": { "in": "body", "property": "kind" },
+            "variants": [
+                { "tag": "empty", "schema": "NoticeEmpty" },
+                { "tag": "folder.moved", "schema": "NoticeMoved" },
+                { "tag": "large", "schema": "NoticeLarge" },
+            ],
+        }),
+    )?;
+    add_object(
+        document,
+        "NoticeLarge",
+        &["notice", "large"],
+        &["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]
+            .map(|name| property(name, &text(), &required)),
+    )
+}
+
 /// The reference contract, with the forms it does not hold.
 fn contract_with_every_form() -> TestResult<ContractIr> {
     let required = json!({});
@@ -173,45 +220,7 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
                 ),
             ],
         )?;
-        // A folder holds a folder, by itself and through a union: neither has a size without a box.
-        add_object(
-            document,
-            "Folder",
-            &["folder"],
-            &[
-                property("parent", &reference("Folder"), &optional_nullable),
-                property("children", &list(reference("Folder")), &required),
-                property("lastNotice", &reference("Notice"), &optional),
-            ],
-        )?;
-        add_object(document, "NoticeEmpty", &["notice", "empty"], &[])?;
-        add_object(
-            document,
-            "NoticeMoved",
-            &["notice", "moved"],
-            &[property("folder", &reference("Folder"), &required)],
-        )?;
-        add_schema(
-            document,
-            "Notice",
-            &["notice"],
-            &json!({
-                "kind": "union",
-                "tag": { "in": "body", "property": "kind" },
-                "variants": [
-                    { "tag": "empty", "schema": "NoticeEmpty" },
-                    { "tag": "folder.moved", "schema": "NoticeMoved" },
-                    { "tag": "large", "schema": "NoticeLarge" },
-                ],
-            }),
-        )?;
-        add_object(
-            document,
-            "NoticeLarge",
-            &["notice", "large"],
-            &["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]
-                .map(|name| property(name, &text(), &required)),
-        )?;
+        add_folders_and_notices(document)?;
         add_enum(
             document,
             "DueState",
