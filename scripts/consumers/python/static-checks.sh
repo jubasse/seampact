@@ -4,7 +4,8 @@
 # file with the config of `python/pyproject.toml` and the tools and stubs of the locked `python/` workspace, which is
 # synced when it has no environment yet (an existing one is used as it is, so a floor row's pins stay). The app also
 # generates the reference contract under `golden-options.yaml` and checks that tree too; it is removed when the checks
-# pass. The `seampact` command is SEAMPACT_BIN, or the one on the PATH.
+# pass. That config is a project of its own inside the app: beside the app's config it would remove the app's OpenAPI
+# documents, which its `openapi: none` plans none of. The `seampact` command is SEAMPACT_BIN, or the one on the PATH.
 set -eu
 
 if [ "$#" -ne 1 ]; then
@@ -48,10 +49,12 @@ if [ -z "$(find "$generated" -name '*.py' 2> /dev/null)" ]; then
   exit 1
 fi
 
-options_contract="$app/static-checks-contract"
-options_config="$app/seampact.static-checks.config.yaml"
-options_tree="$app/static_checks_generated"
-rm -rf "$options_tree" "$options_contract"
+options_project="$app/static_checks_project"
+options_contract="$options_project/static-checks-contract"
+options_config="$options_project/seampact.config.yaml"
+options_tree="$options_project/static_checks_generated"
+rm -rf "$options_project"
+mkdir -p "$options_project"
 cp -R "$repo/fixtures/reference" "$options_contract"
 
 # Members `data`, `errors` and `fields` on the body of `createTask`, which picks them from `Task`.
@@ -113,4 +116,4 @@ if [ -n "$failed" ]; then
 fi
 echo "static-checks.sh: ruff check, ruff format, mypy and pyright pass on $file_count files."
 
-rm -rf "$options_tree" "$options_contract" "$options_config"
+rm -rf "$options_project"
