@@ -415,6 +415,9 @@ fn add_every_error_form(document: &mut Value) -> TestResult {
         ("quota.short", json!({ "params": "FewParams" })),
         ("quota.long", json!({ "params": "ManyParams" })),
         ("quota.internal", json!({ "params": null })),
+        // A variant spelt as its constant: one word with a digit, or one letter.
+        ("E429", json!({})),
+        ("x", json!({})),
     ] {
         added.push((code.to_owned(), declared));
     }
@@ -488,13 +491,21 @@ fn add_every_error_form(document: &mut Value) -> TestResult {
         })
         .ok_or("no error has a delay")?
         .clone();
-    let mut waiting = with_members(limited, &json!({ "code": "quota.reached" }));
+    let mut waiting = with_members(limited.clone(), &json!({ "code": "quota.reached" }));
 
     *json_at_mut(&mut waiting, "/retryHeader/unit")? = json!("ms");
-    json_at_mut(operation_mut(document, "purgeTask")?, "/errors")?
+
+    let purge_errors = json_at_mut(operation_mut(document, "purgeTask")?, "/errors")?
         .as_array_mut()
-        .ok_or("the errors are no list")?
-        .push(waiting);
+        .ok_or("the errors are no list")?;
+
+    purge_errors.push(waiting);
+
+    let longest = format!("cc.dd.ee.ff.gg.hh.{}", "x".repeat(LONGEST_ERROR_CODE - 18));
+
+    for code in ["E429", "x", &longest] {
+        purge_errors.push(with_members(limited.clone(), &json!({ "code": code })));
+    }
 
     *json_at_mut(operation_mut(document, "health")?, "/errors")? = json!([]);
 

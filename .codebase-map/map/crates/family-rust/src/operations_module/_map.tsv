@@ -18,6 +18,7 @@ sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.errors	m
 sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.required_params	method	private	2	The parameters `declaration` never goes without, as string literals.
 sym	crates/family-rust/src/operations_module/errors.rs	SOURCE_SIGNATURE	constant	private		
 sym	crates/family-rust/src/operations_module/errors.rs	delay_constant	function	private	2	Writes the constant of an error on an operation that repeats its delay in a header.
+sym	crates/family-rust/src/operations_module/errors.rs	delay_constant_name	function	private	2	The name of the constant an enum holds for an error with a delay.
 file	crates/family-rust/src/operations_module/replies.rs	What the boundary makes of an operation's success: the reply of its status, its body and its headers.
 sym	crates/family-rust/src/operations_module/replies.rs	NO_HEADERS	constant	private		
 sym	crates/family-rust/src/operations_module/replies.rs	OperationsModule.reply_conversion	method	pub(super)		Writes the method that turns the enum `result` into a reply.

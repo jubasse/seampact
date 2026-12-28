@@ -38,12 +38,9 @@ struct DelayText<'run> {
 impl DeclaredError<'_> {
     /// The constant that describes the error on its operation, borrowed.
     fn described(&self) -> String {
-        let constant = self.constant;
-
-        if self.delay.is_some() {
-            format!("&Self::{constant}")
-        } else {
-            format!("&{constant}")
+        match &self.delay {
+            Some(_) => format!("&Self::{}", delay_constant_name(self.constant)),
+            None => format!("&{}", self.constant),
         }
     }
 
@@ -329,6 +326,12 @@ impl OperationsModule<'_> {
     }
 }
 
+/// The name of the constant an enum holds for an error with a delay. No variant can have it: a variant has no
+/// underscore before a word, and `E429` or `X` would otherwise be both.
+fn delay_constant_name(constant: &str) -> String {
+    format!("{constant}_WITH_DELAY")
+}
+
 /// Writes the constant of an error on an operation that repeats its delay in a header.
 fn delay_constant(body: &mut RustWriter, constant: &str, delay: &DelayText<'_>) {
     let arguments = [
@@ -337,13 +340,23 @@ fn delay_constant(body: &mut RustWriter, constant: &str, delay: &DelayText<'_>) 
         delay.unit.to_owned(),
     ];
 
-    body.block_with_end(
-        &format!("const {constant}: ErrorContract ="),
-        |value| {
-            value.call("let delay = DelayHeader::new(", &arguments, ");");
-            value.blank_line();
-            value.line(&format!("{constant}.with_delay_header(delay)"));
-        },
-        "};",
-    );
+    let name = delay_constant_name(constant);
+    let head = format!("const {name}: ErrorContract =");
+    let write_value = |value: &mut RustWriter| {
+        value.call("let delay = DelayHeader::new(", &arguments, ");");
+        value.blank_line();
+        value.line(&format!("{constant}.with_delay_header(delay)"));
+    };
+
+    if body.fits(&format!("{head} {{")) {
+        body.block_with_end(&head, write_value, "};");
+
+        return;
+    }
+
+    // `rustfmt` moves the type below the name, and leaves the value where it was.
+    body.line(&format!("const {name}:"));
+    body.indented(|below| below.line("ErrorContract = {"));
+    body.indented(write_value);
+    body.line("};");
 }
