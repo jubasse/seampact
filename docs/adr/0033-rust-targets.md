@@ -241,7 +241,9 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | 1. malformed body, 400 | runtime | None: no `Json` extractor runs |
 | 2. authenticate | adapter awaits the hook | The hook's request view comes from the adapter crate and reads the extensions the app's own layers set. axum: `Body` is not `Sync`, so the request is split into parts and body before the first `.await` |
 | 3 to 5. requirements, scopes | runtime decides, adapter awaits the hooks | actix-web: the hook's view never hands out the `extensions()` borrow, since a later `extensions_mut()` would panic |
-| 6 and 7. input, restricted fields | runtime, on `validate.rs` | None. A failed conversion after a clean validation is a 500 |
+| 6. version header | runtime, before the input is validated | None. A missing or empty header, or `If-Match: *`, is the operation's `preconditionRequired` code (428); an `If-Match` that is not one entity tag is its `preconditionFailed` code (412). The handler gets the version unquoted, a weak tag's too, and returns its own error on a stale one |
+| 6. input | runtime, on `validate.rs` | None. A failed conversion after a clean validation is a 500 |
+| 7. restricted fields | adapter awaits the hook, runtime answers | None. A member of the body sent without its right is the denial's code (403), with the member's pointer in its parameters |
 | idempotency claim | runtime guard, adapter awaits | "Idempotency" |
 | 8b. app input rules | adapter awaits the rule | "App input rules" |
 | 9. handler | adapter awaits, a panic caught | A panic is the api's 500 on both, with `catch_unwind`. No effect under `panic = "abort"` |
@@ -269,6 +271,8 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 - A gzip body of more than 1024 members is a 400: each member costs a decoder before authentication, and the other servers have no such limit.
 - A reply header that holds a control character other than a tab is the api's 500, before the reply is stored for a replay. Node finds it only when it writes the reply.
 - A negative delay writes no `Retry-After`; Node writes the negative number.
+- An empty credential counts as absent, whatever carries it, so it does not lift the CSRF check of a cookie sent beside it.
+- A declared error without a parameter the contract requires is the api's 500, reported and never kept for a replay.
 - A cookie loses the spaces and tabs around it only, as RFC 6265 says; Node also drops a last byte 0xA0.
 - A decoded body of small objects takes about 83 times its bytes in memory. No server caps the number of values, so the Rust backend guide gives this factor beside `bodyLimit`.
 - A header is read as Latin-1, and a reply header given as text is written so, as on Node. A text with a character past U+00FF goes out as UTF-8, where Node refuses it.
@@ -297,6 +301,8 @@ pub trait IdempotencyStore: Send + Sync + 'static {
 - **Every store must expire its claims.** A forced actix-web shutdown, a kill or a crash runs no guard. Expiry is part of the trait's contract. A running claim is kept for the contract's lifetime unless the app sets a shorter expiry, which must exceed its longest handler.
 - The idempotency key, the request fingerprint and the throttle bucket key have the same bytes as on the Node targets: the SHA-256 of the text `JSON.stringify` writes, with members sorted in UTF-16 order (array-index names first, in numeric order) and ECMAScript numbers. They are computed from the decoded JSON tree, never from the typed input. The strong ETag is the SHA-256, base64url, of the reply's body bytes, as on the Node targets. Shared vectors prove all four before the first release.
 
+A stored reply whose status is not from 200 to 499 is the api's 500: none is ever recorded, so the store read its record wrong.
+
 Rejected: expiry alone, with no guard. Every timeout would then answer 409 until the claim expires.
 
 The guides state the difference: an axum disconnect cancels the handler and frees the key, so a retry runs a half-done handler again; on actix-web the handler completes and its reply is stored.
@@ -306,7 +312,7 @@ The guides state the difference: an axum disconnect cancels the handler and free
 ADR 0028 writes a rule in the configured validator library. Rust has none here, since the contract checks are generated, so the rules are the trait of `rules.rs`:
 
 - one method per operation with input, over the whole input as on Spring; the default accepts;
-- it returns the violations, each with its part, its pointer and its rule name, rendered `app.<name>` (`app.invalid`, logged once, for a name [ADR 0028](0028-app-input-rules.md) does not accept), or an error: a `Box<dyn Error + Send + Sync>` that is the api's 500 and releases the claim;
+- it returns the violations, each with its part, its pointer and its rule name, rendered `app.<name>` (`app.invalid`, logged once, for a name [ADR 0028](0028-app-input-rules.md) does not accept; a pointer that is no JSON Pointer is logged and left out), or an error: a `Box<dyn Error + Send + Sync>` that is the api's 500 and releases the claim;
 - it takes `&Input`, so it can only refuse;
 - `NoRules` is the empty implementation;
 - a misspelt operation, a missing part and a rule on a relay do not compile, which replaces ADR 0028's boot refusals.

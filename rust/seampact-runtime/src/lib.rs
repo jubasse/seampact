@@ -30,12 +30,14 @@ mod reply;
 mod request;
 mod request_body;
 mod response_contract;
+mod restricted_field;
 mod strict_json;
 mod task_spawner;
 mod template;
 mod unexpected_error;
 #[cfg(feature = "validator")]
 mod validator_errors;
+mod version_header;
 mod violation;
 
 pub use digest::{

@@ -127,6 +127,32 @@ fn a_declared_code_writes_its_members_and_merges_its_parameters() {
 }
 
 #[test]
+fn a_code_without_a_parameter_it_requires_is_the_api_s_500() {
+    static FULL: ErrorContract =
+        ErrorContract::new("tasks.full", 409, "conflict").with_required_params(&["kind", "limit"]);
+
+    let incomplete = [
+        Failure::declared(&FULL),
+        Failure::declared_with(&FULL, &json!({ "kind": "channel" })),
+    ];
+
+    for (failure, missing) in incomplete.into_iter().zip(["'kind'", "'limit'"]) {
+        let answer = UPDATE_TASK.failure_reply(failure);
+        let cause = answer.unexpected.expect("a cause").to_string();
+
+        assert_eq!(answer.reply.status(), 500);
+        assert!(
+            cause.contains("'tasks.full'") && cause.contains(missing),
+            "{cause}"
+        );
+    }
+
+    let complete = Failure::declared_with(&FULL, &json!({ "kind": "channel", "limit": null }));
+
+    assert_eq!(declared(&UPDATE_TASK.failure_reply(complete)).0, 409);
+}
+
+#[test]
 fn a_format_that_writes_absent_members_says_null() {
     let answer = ENVELOPED.failure_reply(Failure::declared(&NOT_FOUND));
 

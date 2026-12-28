@@ -29,6 +29,12 @@ pub enum RefusalRole {
     CsrfInvalid,
     /// A request that breaks the rules of its schemas.
     SchemaInvalid,
+    /// A write without the version it changes.
+    PreconditionRequired,
+    /// A write whose version can match no stored one.
+    PreconditionFailed,
+    /// A member of the body the caller has no right to send.
+    Forbidden,
     /// A request whose idempotency key belongs to one that still runs.
     IdempotencyInProgress,
     /// A request whose idempotency key belongs to a different request.
@@ -46,6 +52,9 @@ impl RefusalRole {
             Self::Unauthenticated => "unauthenticated",
             Self::CsrfInvalid => "csrfInvalid",
             Self::SchemaInvalid => "schemaInvalid",
+            Self::PreconditionRequired => "preconditionRequired",
+            Self::PreconditionFailed => "preconditionFailed",
+            Self::Forbidden => "forbidden",
             Self::IdempotencyInProgress => "idempotencyInProgress",
             Self::IdempotencyKeyReused => "idempotencyKeyReused",
         }

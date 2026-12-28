@@ -40,10 +40,12 @@ sym	rust/seampact-runtime/src/error_contract.rs	DelayHeader.new	method	pub		A he
 sym	rust/seampact-runtime/src/error_contract.rs	DelayHeader.text	method	private		Nothing when the parameters hold no such delay: the code may leave it optional.
 sym	rust/seampact-runtime/src/error_contract.rs	DelayUnit	enum	pub		The unit a header writes a delay in.
 sym	rust/seampact-runtime/src/error_contract.rs	ErrorContract	struct	pub		An error code of the contract.
+sym	rust/seampact-runtime/src/error_contract.rs	ErrorContract.missing_parameter	method	pub(crate)		
 sym	rust/seampact-runtime/src/error_contract.rs	ErrorContract.new	method	pub	2	A code with its status and its nature.
 sym	rust/seampact-runtime/src/error_contract.rs	ErrorContract.sensitive	method	pub	4	The same code with sensitive parameters: its reply says `Cache-Control: no-store`.
 sym	rust/seampact-runtime/src/error_contract.rs	ErrorContract.titled	method	pub		The same code with its written title.
 sym	rust/seampact-runtime/src/error_contract.rs	ErrorContract.with_delay_header	method	pub		The same code with the header that repeats its delay.
+sym	rust/seampact-runtime/src/error_contract.rs	ErrorContract.with_required_params	method	pub		The same code with the parameters it never goes without: an answer that lacks one is the api's 500.
 sym	rust/seampact-runtime/src/error_contract.rs	ErrorFormat	struct	pub		How an api writes its errors.
 sym	rust/seampact-runtime/src/error_contract.rs	ErrorFormat.new	method	pub	3	A media type and the template of a body, which reads `code`, `title`, `status`, `nature` and `params`.
 sym	rust/seampact-runtime/src/error_contract.rs	ErrorFormat.reply	method	pub(crate)	4	
@@ -122,6 +124,7 @@ sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.new_claim	metho
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.replay	method	private	3	Only a success says it is a replay, as on every seampact server.
 sym	rust/seampact-runtime/src/idempotency.rs	IdempotencyContract.with_counted_headers	method	pub		The same with the declared headers that tell two requests apart, in lower case.
 sym	rust/seampact-runtime/src/idempotency.rs	OWNER_TOKEN_BYTES	constant	private		
+sym	rust/seampact-runtime/src/idempotency.rs	SUCCESS_STATUS	constant	private		The first status a handler's reply may have.
 sym	rust/seampact-runtime/src/idempotency.rs	new_owner_token	function	private	2	
 sym	rust/seampact-runtime/src/idempotency.rs	refused	function	private	3	
 file	rust/seampact-runtime/src/idempotency_guard.rs	The claim a running request holds on its idempotency key, released whatever way the request ends.
@@ -154,7 +157,7 @@ file	rust/seampact-runtime/src/identity.rs	What the contract says of the callers
 sym	rust/seampact-runtime/src/identity.rs	BEARER_SCHEME	constant	private		
 sym	rust/seampact-runtime/src/identity.rs	COOKIE_WHITESPACE	constant	private		Around the name and the value of a cookie (RFC 6265 section 5.2).
 sym	rust/seampact-runtime/src/identity.rs	CredentialLocation	enum	pub		Where a request carries a credential.
-sym	rust/seampact-runtime/src/identity.rs	CredentialLocation.read	method	private		
+sym	rust/seampact-runtime/src/identity.rs	CredentialLocation.read	method	private		An empty credential is none: it would otherwise lift the CSRF check of the cookie beside it.
 sym	rust/seampact-runtime/src/identity.rs	CredentialSource	struct	pub		A security scheme of the contract and where its credential is.
 sym	rust/seampact-runtime/src/identity.rs	CredentialSource.new	method	pub		The scheme of that name.
 sym	rust/seampact-runtime/src/identity.rs	Credentials	struct	pub	4	The credentials of a request, by the security scheme of each.
@@ -169,7 +172,8 @@ sym	rust/seampact-runtime/src/identity.rs	IdentityContract.new	method	pub	2	An i
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract.required_credentials	method	pub		The credentials of the request, on an operation that serves no anonymous caller.
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract.with_csrf_header	method	pub		The same on an operation that writes, where a cookie alone also needs this header.
 sym	rust/seampact-runtime/src/identity.rs	bearer_token	function	private	2	
-sym	rust/seampact-runtime/src/identity.rs	cookie	function	private	8	The first cookie of that name.
+sym	rust/seampact-runtime/src/identity.rs	cookie	function	private	9	The first cookie of that name.
+sym	rust/seampact-runtime/src/identity.rs	header	function	private	7	None when every field of that name is empty, whose joined text is not.
 file	rust/seampact-runtime/src/input_names.rs	Where the fields of a generated input are on the wire.
 sym	rust/seampact-runtime/src/input_names.rs	InputNames	struct	pub		The parts of an operation's input, each with the names its fields have on the wire.
 sym	rust/seampact-runtime/src/input_names.rs	InputNames.new	method	pub		The parts the operation takes.
@@ -226,11 +230,13 @@ sym	rust/seampact-runtime/src/lib.rs	reply	module	private
 sym	rust/seampact-runtime/src/lib.rs	request	module	private		
 sym	rust/seampact-runtime/src/lib.rs	request_body	module	private		
 sym	rust/seampact-runtime/src/lib.rs	response_contract	module	private		
+sym	rust/seampact-runtime/src/lib.rs	restricted_field	module	private		
 sym	rust/seampact-runtime/src/lib.rs	strict_json	module	private		
 sym	rust/seampact-runtime/src/lib.rs	task_spawner	module	private		
 sym	rust/seampact-runtime/src/lib.rs	template	module	private		
 sym	rust/seampact-runtime/src/lib.rs	unexpected_error	module	private		
 sym	rust/seampact-runtime/src/lib.rs	validator_errors	module	private		
+sym	rust/seampact-runtime/src/lib.rs	version_header	module	private		
 sym	rust/seampact-runtime/src/lib.rs	violation	module	private		
 file	rust/seampact-runtime/src/method.rs	The HTTP methods a contract declares.
 sym	rust/seampact-runtime/src/method.rs	Method	enum	pub		The method of a contract operation.
@@ -246,11 +252,14 @@ sym	rust/seampact-runtime/src/operation.rs	FailureReply.expected	method	private	
 sym	rust/seampact-runtime/src/operation.rs	NOT_FOUND_STATUS	constant	private		
 sym	rust/seampact-runtime/src/operation.rs	OperationContract	struct	pub		What the contract says of an operation's errors.
 sym	rust/seampact-runtime/src/operation.rs	OperationContract.failure_reply	method	pub		The reply of a failure, in the operation's error format.
+sym	rust/seampact-runtime/src/operation.rs	OperationContract.incomplete	method	private	2	
 sym	rust/seampact-runtime/src/operation.rs	OperationContract.method_not_served	method	pub		The 404 of a method the operation's path does not serve.
 sym	rust/seampact-runtime/src/operation.rs	OperationContract.new	method	pub	3	An operation of an api, with its error format and the codes of the boundary's own refusals.
-sym	rust/seampact-runtime/src/operation.rs	OperationContract.refusal	method	private	7	
+sym	rust/seampact-runtime/src/operation.rs	OperationContract.refusal	method	private	9	
+sym	rust/seampact-runtime/src/operation.rs	OperationContract.role_params	method	pub(crate)		What the template of `role` writes for a refusal the app's own `error` answers.
 sym	rust/seampact-runtime/src/operation.rs	OperationContract.unbound	method	private	2	
-sym	rust/seampact-runtime/src/operation.rs	OperationContract.unexpected_reply	method	private	3	
+sym	rust/seampact-runtime/src/operation.rs	OperationContract.unexpected_reply	method	private	4	
+sym	rust/seampact-runtime/src/operation.rs	OperationContract.with_version_header	method	pub		The same on a write that says in a request header which version it changes.
 sym	rust/seampact-runtime/src/operation.rs	RefusalContract	struct	pub		The code an operation answers a refusal with.
 sym	rust/seampact-runtime/src/operation.rs	RefusalContract.new	method	pub	2	A refusal and its code, which takes no parameters.
 sym	rust/seampact-runtime/src/operation.rs	RefusalContract.params	method	private	4	
@@ -342,6 +351,11 @@ sym	rust/seampact-runtime/src/response_contract.rs	JsonResponse.enveloped	method
 sym	rust/seampact-runtime/src/response_contract.rs	JsonResponse.new	method	pub	3	A success of that status and media type, whose body is the handler's.
 sym	rust/seampact-runtime/src/response_contract.rs	JsonResponse.reply	method	pub	6	The reply of the handler's payload, with the headers it answered.
 sym	rust/seampact-runtime/src/response_contract.rs	check_sendable	function	private	3	A line break in a value would let a caller write headers of its own.
+file	rust/seampact-runtime/src/restricted_field.rs	Step 7 of the check order: a member of the body only some callers may send.
+sym	rust/seampact-runtime/src/restricted_field.rs	DecodedRequest.sends_member	method	pub		Whether the body has the member at that JSON Pointer, `null` included, so that its right has to be decided.
+sym	rust/seampact-runtime/src/restricted_field.rs	OperationContract.check_restricted_field	method	pub		Refuses a request that sends the member at `pointer` when the app's hook denies its right.
+sym	rust/seampact-runtime/src/restricted_field.rs	OperationContract.with_field_pointer	method	private	2	
+sym	rust/seampact-runtime/src/restricted_field.rs	merged	function	private	2	The parameters of a denial, joined by those the contract's template writes, which win.
 file	rust/seampact-runtime/src/strict_json.rs	A request body read as JSON, stricter than `serde_json` alone.
 sym	rust/seampact-runtime/src/strict_json.rs	MAX_DEPTH	constant	private		The deepest nesting read, as the PHP and Python servers: every later step recurses over the value.
 sym	rust/seampact-runtime/src/strict_json.rs	MalformedJson	struct	pub(crate)		A body that is not one JSON document.
@@ -430,18 +444,32 @@ sym	rust/seampact-runtime/src/validator_errors.rs	Violations.is_full	method	priv
 sym	rust/seampact-runtime/src/validator_errors.rs	part_field	function	private	3	The field of the generated input that holds a part.
 sym	rust/seampact-runtime/src/validator_errors.rs	violations_from	function	pub	3	The violations of an input rule written with the `validator` crate (0.21).
 sym	rust/seampact-runtime/src/validator_errors.rs	whole_input	function	private	2	The part a rule on the whole input points at.
+file	rust/seampact-runtime/src/version_header.rs	The version a write sends in a request header, read before its input is validated.
+sym	rust/seampact-runtime/src/version_header.rs	ANY_ENTITY_TAG	constant	private		
+sym	rust/seampact-runtime/src/version_header.rs	FIELD_WHITESPACE	constant	private		Around the value of a header field (RFC 9110 section 5.5).
+sym	rust/seampact-runtime/src/version_header.rs	IF_MATCH_HEADER	constant	private		
+sym	rust/seampact-runtime/src/version_header.rs	OperationContract.sent_version	method	pub		The version an `If-Match` tag carries, unquoted, to hand over in place of the header's own text.
+sym	rust/seampact-runtime/src/version_header.rs	QUOTE	constant	private		
+sym	rust/seampact-runtime/src/version_header.rs	WEAK_PREFIX	constant	private		
+sym	rust/seampact-runtime/src/version_header.rs	entity_tag_value	function	private	2	What one entity tag holds between its quotes; none for a list or a text that is no tag.
+sym	rust/seampact-runtime/src/version_header.rs	refused	function	private	3	
 file	rust/seampact-runtime/src/violation.rs	What an app's own input rules refuse, and the names those rules have on the wire.
-sym	rust/seampact-runtime/src/violation.rs	LOGGED_RULES	variable	private		The rules already logged for their name, each with its api and its operation.
+sym	rust/seampact-runtime/src/violation.rs	Fault	enum	private	2	What the app wrote wrong in a violation.
+sym	rust/seampact-runtime/src/violation.rs	LOGGED_RULES	variable	private		The rules already logged, each with what is wrong, its api, its operation and its name.
 sym	rust/seampact-runtime/src/violation.rs	MAX_LOGGED_RULES	constant	private		An app that builds its names at run time would otherwise fill the memory and the log.
 sym	rust/seampact-runtime/src/violation.rs	MAX_NAME_LENGTH	constant	private		
 sym	rust/seampact-runtime/src/violation.rs	OperationContract.check_violations	method	pub		Refuses the request as invalid when the app's input rules found something.
+sym	rust/seampact-runtime/src/violation.rs	OperationContract.log_malformed_pointer	method	private	2	Without the pointer: it may repeat a key the client sent.
 sym	rust/seampact-runtime/src/violation.rs	OperationContract.log_unusable_name	method	private	2	
 sym	rust/seampact-runtime/src/violation.rs	OperationContract.rule_on_the_wire	method	private	2	
+sym	rust/seampact-runtime/src/violation.rs	OperationContract.usable_pointer	method	private	2	
 sym	rust/seampact-runtime/src/violation.rs	UNNAMED_RULE	constant	private		What a rule without a usable name answers.
 sym	rust/seampact-runtime/src/violation.rs	UUID_GROUPS	constant	private		The lengths of a UUID's groups: a library's own code, no name an app gave.
 sym	rust/seampact-runtime/src/violation.rs	Violation	struct	pub		A rule of the app that a request breaks.
 sym	rust/seampact-runtime/src/violation.rs	Violation.new	method	pub	2	A rule broken by the value at a JSON Pointer.
-sym	rust/seampact-runtime/src/violation.rs	is_first_log	function	private	2	
+sym	rust/seampact-runtime/src/violation.rs	is_first_log	function	private	3	
+sym	rust/seampact-runtime/src/violation.rs	is_json_pointer	function	private	2	RFC 6901: empty, or steps that each start with `/` and hold a `~` in `~0` and `~1` only.
 sym	rust/seampact-runtime/src/violation.rs	is_usable_name	function	private	2	
 sym	rust/seampact-runtime/src/violation.rs	is_uuid_shaped	function	private	2	
-sym	rust/seampact-runtime/src/violation.rs	str	variable	private	2	The rules already logged for their name, each with its api and its operation.
+sym	rust/seampact-runtime/src/violation.rs	shown_name	function	private	7	
+sym	rust/seampact-runtime/src/violation.rs	str	variable	private	2	The rules already logged, each with what is wrong, its api, its operation and its name.
