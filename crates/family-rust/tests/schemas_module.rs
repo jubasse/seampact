@@ -188,6 +188,36 @@ fn add_folders_and_notices(document: &mut Value) -> TestResult {
     )
 }
 
+/// Adds objects whose member names have every length from 1 to 80, for each shape of the statement that reads one:
+/// `rustfmt` breaks a statement according to the room its name leaves.
+fn add_every_name_length(document: &mut Value) -> TestResult {
+    let lengths = 1..=80;
+    let required = json!({});
+    let optional_nullable = json!({ "optional": true, "nullable": true });
+    let checked = json!({ "kind": "scalar", "type": "string", "refinements": { "minLength": 2 } });
+    let nested = json!({
+        "kind": "array",
+        "items": { "kind": "array", "items": reference("Folder"), "maxItems": 2 },
+    });
+    let shapes = [
+        ("PlainNames", "plain", &text(), &required),
+        ("CheckedNames", "checked", &checked, &optional_nullable),
+        ("NestedNames", "nested", &nested, &optional_nullable),
+        ("ReferredNames", "referred", &reference("Folder"), &required),
+    ];
+
+    for (id, segment, type_use, presence) in shapes {
+        let properties: Vec<Value> = lengths
+            .clone()
+            .map(|length| property(&"m".repeat(length), type_use, presence))
+            .collect();
+
+        add_object(document, id, &[segment, "names"], &properties)?;
+    }
+
+    Ok(())
+}
+
 /// The reference contract, with the forms it does not hold.
 fn contract_with_every_form() -> TestResult<ContractIr> {
     let required = json!({});
@@ -233,6 +263,7 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
             ],
         )?;
         add_folders_and_notices(document)?;
+        add_every_name_length(document)?;
         add_enum(
             document,
             "DueState",
@@ -275,6 +306,26 @@ fn printed_validation(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
     let text = validate_module(ir, &names, &mut refusals)?;
 
     Ok((text, refusals.into_refusals()))
+}
+
+/// The codes and places of the refusals both modules of `ir` give, through one list as a target does.
+fn refused_by_both_modules(ir: &ContractIr) -> TestResult<Vec<(String, String)>> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+
+    schemas_module(ir, &names, &mut refusals);
+    validate_module(ir, &names, &mut refusals)?;
+
+    Ok(refusals
+        .into_refusals()
+        .into_iter()
+        .map(|refusal| {
+            (
+                refusal.code.as_str().to_owned(),
+                refusal.member.unwrap_or_default(),
+            )
+        })
+        .collect())
 }
 
 fn assert_succeeds(what: &str, output: &Output) {
@@ -458,6 +509,57 @@ fn two_members_with_one_rust_name_are_refused() -> TestResult {
         .collect();
 
     assert_eq!(codes, ["name.collision"]);
+
+    Ok(())
+}
+
+#[test]
+fn a_pattern_the_regex_crate_cannot_compile_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let looking_ahead = json!({
+            "kind": "scalar",
+            "type": "string",
+            "refinements": { "pattern": { "normalized": "^(?=a)", "source": "^(?=a)" } },
+        });
+        let code = property("code", &looking_ahead, &json!({}));
+
+        add_object(document, "Coded", &["coded"], &[code])
+    })?;
+
+    assert_eq!(
+        refused_by_both_modules(&ir)?,
+        [(
+            "scalar.pattern.unsupported".to_owned(),
+            "/schemas/Coded/properties/0/type/refinements/pattern".to_owned()
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_union_tagged_by_a_header_is_refused_once_for_both_modules() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        add_object(document, "Waiting", &["waiting"], &[])?;
+        add_schema(
+            document,
+            "Event",
+            &["event"],
+            &json!({
+                "kind": "union",
+                "tag": { "in": "header", "name": "X-Event" },
+                "variants": [{ "tag": "waiting", "schema": "Waiting" }],
+            }),
+        )
+    })?;
+
+    assert_eq!(
+        refused_by_both_modules(&ir)?,
+        [(
+            "schema.union.header.unsupported".to_owned(),
+            "/schemas/Event/tag".to_owned()
+        )]
+    );
 
     Ok(())
 }

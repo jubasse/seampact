@@ -36,16 +36,19 @@ file	crates/family-rust/src/reader_text.rs	The text of a call whose last argumen
 sym	crates/family-rust/src/reader_text.rs	BOX_CALL	constant	private		
 sym	crates/family-rust/src/reader_text.rs	CHAIN_WIDTH	constant	private		The widest chain of calls `rustfmt` keeps on one line (`chain_width`).
 sym	crates/family-rust/src/reader_text.rs	CLOSURE_HEAD	constant	private		
+sym	crates/family-rust/src/reader_text.rs	EMPTY_BLOCK_END	constant	private		What `rustfmt` adds after the opening brace of a closure to see whether it can stay beside its arguments.
 sym	crates/family-rust/src/reader_text.rs	Reader	enum	pub(crate)		The last argument of a call to the runtime: what checks and converts one value.
 sym	crates/family-rust/src/reader_text.rs	Reader.block	method	private	2	The body of the closure between its braces, at `indent` columns; none for a function.
 sym	crates/family-rust/src/reader_text.rs	Reader.on_its_own	method	private	2	The reader on its own lines at `indent` columns, among arguments that take a line each.
 sym	crates/family-rust/src/reader_text.rs	Reader.on_one_line	method	private	2	
 sym	crates/family-rust/src/reader_text.rs	ReaderCall	struct	pub(crate)	2	A call whose last argument is a reader: `opening`, `arguments`, the reader, then `)`.
 sym	crates/family-rust/src/reader_text.rs	ReaderCall.bound_to	method	pub(crate)		The lines of `binding call;` at `indent` columns, `binding` ending with its equals sign.
-sym	crates/family-rust/src/reader_text.rs	ReaderCall.lines	method	pub(crate)	8	The lines of the call at `indent` columns, between `prefix` and `suffix`.
+sym	crates/family-rust/src/reader_text.rs	ReaderCall.chained	method	private	3	The call broken after its receiver, as `rustfmt` does when its opening does not fit beside `binding`; none for a call without a receiver,...
+sym	crates/family-rust/src/reader_text.rs	ReaderCall.lines	method	pub(crate)	11	The lines of the call at `indent` columns, between `prefix` and `suffix`.
 sym	crates/family-rust/src/reader_text.rs	fits	function	private	3	
-sym	crates/family-rust/src/reader_text.rs	fits_at	function	private	5	
-sym	crates/family-rust/src/reader_text.rs	indented	function	private	6	
+sym	crates/family-rust/src/reader_text.rs	fits_at	function	private	7	
+sym	crates/family-rust/src/reader_text.rs	indented	function	private	7	
+sym	crates/family-rust/src/reader_text.rs	opens_arguments	function	private	2	Whether the first line ends where the arguments of a call start.
 file	crates/family-rust/src/rust_names.rs	The Rust names of one api: a type per schema and per enum, a field per member of an object, and a variant per value of an enum and per va...
 sym	crates/family-rust/src/rust_names.rs	COLLISION_CODE	constant	private		The refusal code of two items of one scope that give one Rust name.
 sym	crates/family-rust/src/rust_names.rs	INVALID_CODE	constant	private		The refusal code of a name ADR 0007 builds no identifier from.

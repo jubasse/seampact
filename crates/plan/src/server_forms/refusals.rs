@@ -198,6 +198,49 @@ mod tests {
     }
 
     #[test]
+    fn the_refusals_of_another_plan_are_added_only_at_free_places() {
+        let place = IrLocation::schema_location("Event");
+        let mut other = Refusals::new(SYMFONY);
+
+        other.waiting(
+            "union",
+            "A union",
+            &place.below(&["tag"]),
+            Delivery::Consumer,
+        );
+        other.waiting(
+            "map",
+            "A map",
+            &place.below(&["values"]),
+            Delivery::Consumer,
+        );
+
+        let mut refusals = Refusals::new(SYMFONY);
+
+        refusals.waiting(
+            "header",
+            "A header tag",
+            &place.below(&["tag"]),
+            Delivery::Consumer,
+        );
+        refusals.add_at_free_places(other.into_refusals());
+
+        let members: Vec<Option<String>> = refusals
+            .into_refusals()
+            .into_iter()
+            .map(|refusal| refusal.member)
+            .collect();
+
+        assert_eq!(
+            members,
+            [
+                Some("/schemas/Event/tag".to_owned()),
+                Some("/schemas/Event/values".to_owned())
+            ]
+        );
+    }
+
+    #[test]
     fn a_pending_form_names_its_release_or_its_delivery() {
         let mut refusals = Refusals::new(SYMFONY);
 

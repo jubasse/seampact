@@ -158,6 +158,48 @@ fn a_broken_scalar_rule_is_named_as_behind_node() {
 }
 
 #[test]
+fn a_bound_between_integers_and_a_step_past_them_keep_the_same_integers() {
+    let edges = schemas::Edges::from_input;
+
+    assert_eq!(
+        answer(
+            r#"{"atLeastHalf":1,"atMostLessHalf":-1,"step":0,"grid":[["a"],[]]}"#,
+            edges
+        ),
+        Answer::Converted
+    );
+    assert_refused(
+        r#"{"atLeastHalf":0,"atMostLessHalf":0,"step":5}"#,
+        edges,
+        &[
+            ("/atLeastHalf", "minimum"),
+            ("/atMostLessHalf", "maximum"),
+            ("/step", "multipleOf"),
+        ],
+    );
+}
+
+#[test]
+fn a_list_in_a_list_and_a_member_named_like_a_local_are_read() {
+    let edges = schemas::Edges::from_input;
+
+    assert_eq!(
+        answer(r#"{"value":"a","issues":"b","object":"c"}"#, edges),
+        Answer::Converted
+    );
+    assert_refused(
+        r#"{"grid":[["a"],["b",""]],"value":"","issues":1,"object":""}"#,
+        edges,
+        &[
+            ("/grid/1/1", "minLength"),
+            ("/value", "minLength"),
+            ("/issues", "type"),
+            ("/object", "minLength"),
+        ],
+    );
+}
+
+#[test]
 fn a_union_without_a_known_tag_is_refused_at_its_tag_as_behind_node() {
     let notice = schemas::Notice::from_input;
 

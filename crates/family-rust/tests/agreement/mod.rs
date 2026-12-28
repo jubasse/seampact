@@ -63,6 +63,38 @@ fn add_listed(document: &mut Value) -> TestResult {
     )
 }
 
+/// Adds `Edges`, whose members reach what no schema of the contract does: a bound between two integers, a step past
+/// every integer, a list in a list, and the names a reader gives to its own values.
+fn add_edges(document: &mut Value) -> TestResult {
+    let optional = json!({ "optional": true });
+    let integer = |refinements: Value| json!({ "kind": "scalar", "type": "integer", "refinements": refinements });
+    let checked = json!({ "kind": "scalar", "type": "string", "refinements": { "minLength": 1 } });
+    let list = |items: Value| json!({ "kind": "array", "items": items });
+
+    add_object(
+        document,
+        "Edges",
+        &["edges"],
+        &[
+            property(
+                "atLeastHalf",
+                &integer(json!({ "minimum": "0.5" })),
+                &optional,
+            ),
+            property(
+                "atMostLessHalf",
+                &integer(json!({ "maximum": "-0.5" })),
+                &optional,
+            ),
+            property("step", &integer(json!({ "multipleOf": "1e30" })), &optional),
+            property("grid", &list(list(checked.clone())), &optional),
+            property("value", &checked, &optional),
+            property("issues", &checked, &optional),
+            property("object", &checked, &optional),
+        ],
+    )
+}
+
 fn remove_what_is_left_out(document: &mut Value) -> TestResult {
     let schemas = json_at_mut(document, "/schemas")?
         .as_object_mut()
@@ -91,6 +123,7 @@ pub fn agreement_ir() -> TestResult<ContractIr> {
     *json_at_mut(&mut document, "/operations")? = json!([]);
     remove_what_is_left_out(&mut document)?;
     add_listed(&mut document)?;
+    add_edges(&mut document)?;
 
     Ok(ContractIr::from_json_text(&document.to_string())?)
 }
