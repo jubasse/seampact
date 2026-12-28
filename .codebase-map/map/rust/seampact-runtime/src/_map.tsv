@@ -2,8 +2,6 @@ dir	rust/seampact-runtime/src		The framework-neutral steps the seampact Rust ser
 file	rust/seampact-runtime/src/canonical_json.rs	JSON text as `JSON.stringify` writes it with object members sorted, the text every digest reads.
 sym	rust/seampact-runtime/src/canonical_json.rs	CanonicalInput	enum	pub(crate)		What a digest reads, borrowed: a request's body may be large.
 sym	rust/seampact-runtime/src/canonical_json.rs	CanonicalInput.from	method	public	2	
-sym	rust/seampact-runtime/src/canonical_json.rs	PLAIN_POINT_MAX	constant	private		ECMAScript writes a number in plain digits while its decimal point sits at most this far right.
-sym	rust/seampact-runtime/src/canonical_json.rs	PLAIN_POINT_MIN	constant	private		And at least this far left: `0.000001` is plain, `1e-7` is not.
 sym	rust/seampact-runtime/src/canonical_json.rs	array_index	function	private	2	The array index a member name spells: a canonical integer below 2^32 - 1.
 sym	rust/seampact-runtime/src/canonical_json.rs	canonical_list	function	pub(crate)		The canonical text of a list of values.
 sym	rust/seampact-runtime/src/canonical_json.rs	canonical_value	function	pub(crate)		The canonical text of one value.

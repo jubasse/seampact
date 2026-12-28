@@ -101,6 +101,13 @@
       "text": "[{},[],{\"a\":{\"b\":[{}]}},null,true,false]",
       "hex": "729f16d11d29994e67b430fcfc8521b1218c4712d27c579621b7f02e5b05db81",
       "base64Url": "cp8W0R0pmU5ntDD8_IUhsSGMRxLSfFeWIbfwLlsF24E"
+    },
+    {
+      "name": "a number halfway between two shortest texts takes the even digit",
+      "parts": [-1172481875877679.25, 1172481875877679.75, 88964750323090.125],
+      "text": "[-1172481875877679.2,1172481875877679.8,88964750323090.12]",
+      "hex": "47d626808135c07458c4171181ae667c48d4bc492d5073101a6265624f6531a4",
+      "base64Url": "R9YmgIE1wHRYxBcRga5mfEjUvEktUHMQGmJlYk9lMaQ"
     }
   ],
   "bodies": [

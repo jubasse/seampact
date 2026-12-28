@@ -145,6 +145,9 @@ fn a_delay_in_the_parameters_is_repeated_in_its_header() {
         (json!({ "retryAfterMs": -1 }), None),
         (json!({ "retryAfterMs": "1500" }), None),
         (json!({}), None),
+        // As JavaScript writes the number, on every server.
+        (json!({ "retryAfterMs": -0.0 }), Some("0")),
+        (json!({ "retryAfterMs": 1e300 }), Some("1e+297")),
     ] {
         let answer = UPDATE_TASK.failure_reply(Failure::declared_with(&LIMITED, &params));
 

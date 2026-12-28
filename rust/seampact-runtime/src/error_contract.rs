@@ -2,6 +2,7 @@
 
 use serde_json::{Map, Value};
 
+use crate::canonical_json;
 use crate::headers::Headers;
 use crate::reply::Reply;
 use crate::template::{AbsentMember, Template};
@@ -49,7 +50,7 @@ impl DelayHeader {
             DelayUnit::Milliseconds => milliseconds,
         };
 
-        Some(delay.to_string())
+        Some(canonical_json::number_text(delay))
     }
 }
 
