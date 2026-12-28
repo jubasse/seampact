@@ -55,7 +55,7 @@ pub(crate) struct JsonApiCollection {
     pub identifier: String,
 }
 
-/// The id a resource holds, as `toId` reads it, with its PHPDoc type.
+/// The id a resource holds, as `toId` reads it, with its `PHPDoc` type.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum HeldId {
     /// A string id, which `toId` answers as held.

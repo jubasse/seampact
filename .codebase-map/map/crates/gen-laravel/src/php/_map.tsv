@@ -38,7 +38,7 @@ sym	crates/gen-laravel/src/php/form_request.rs	form_request_declaration	function
 file	crates/gen-laravel/src/php/json_api_resource.rs	The optional `abstract class <Collection>JsonApiResource` of each collection whose records `@seampact/pack-jsonapi` renders: a Laravel `J...
 sym	crates/gen-laravel/src/php/json_api_resource.rs	ATTRIBUTES_DOC	constant	private		
 sym	crates/gen-laravel/src/php/json_api_resource.rs	CLASS_SUFFIX	constant	private		
-sym	crates/gen-laravel/src/php/json_api_resource.rs	HeldId	enum	pub(crate)	2	The id a resource holds, as `toId` reads it, with its PHPDoc type.
+sym	crates/gen-laravel/src/php/json_api_resource.rs	HeldId	enum	pub(crate)	2	The id a resource holds, as `toId` reads it, with its `PHPDoc` type.
 sym	crates/gen-laravel/src/php/json_api_resource.rs	JSON_API_RESOURCE	constant	private		
 sym	crates/gen-laravel/src/php/json_api_resource.rs	JsonApiCollection	struct	pub(crate)		A collection whose records the pack renders, with what its resource class is written from.
 sym	crates/gen-laravel/src/php/json_api_resource.rs	JsonApiCollection.class_name	method	pub(crate)		The short class name of the collection's resource.
