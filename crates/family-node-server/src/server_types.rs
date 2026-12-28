@@ -2,7 +2,6 @@
 //! handler interface of each resource (ADR 0007 `handlers: perResource`) and the hook types the
 //! app registers.
 
-use indexmap::{IndexMap, IndexSet};
 use seampact_family_typescript::{
     ImportClause, import_statement, internal_naming_error, string_literal, type_script_identifier,
     union_or_never,
@@ -13,7 +12,6 @@ use seampact_target::{
     IrLocation, Refusal, TargetFailure, TypesDescriptor, refuse_inconsistent_ir,
 };
 
-use crate::asked_requirements::{RequirementMember, asked_requirements};
 use crate::refusal_code;
 use crate::type_imports::TypeImports;
 
@@ -29,7 +27,6 @@ pub(crate) const HANDLER_INPUTS_EXPORT: &str = "HandlerInputs";
 
 const RESOLVED_SCOPE_TYPE: &str = "ResolvedScope";
 const EMPTY_ACCESS_TYPE: &str = "Record<never, never>";
-const UNAUTHENTICATED_ROLE: &str = "unauthenticated";
 const UNKNOWN_TYPE: &str = "unknown";
 
 /// The name of the handler interface of the resource `operation` belongs to, else of its surface.
@@ -94,27 +91,6 @@ fn uses_word(body: &str, name: &str) -> bool {
 
         !before.is_some_and(is_word_character) && !after.is_some_and(is_word_character)
     })
-}
-
-/// The denial codes the operations of `identity_id` declare for a missing or refused credential.
-#[must_use]
-pub fn unauthenticated_codes(ir: &ContractIr, identity_id: &str) -> Vec<String> {
-    let codes: IndexSet<&str> = ir
-        .operations
-        .iter()
-        .filter(|operation| access_identity(&operation.access).is_some_and(|id| id == identity_id))
-        .flat_map(|operation| &operation.errors)
-        .filter(|error| {
-            error.roles.as_ref().is_some_and(|roles| {
-                roles
-                    .iter()
-                    .any(|binding| binding.role.as_str() == UNAUTHENTICATED_ROLE)
-            })
-        })
-        .map(|error| error.code.as_str())
-        .collect();
-
-    codes.into_iter().map(str::to_owned).collect()
 }
 
 /// The identity an access reads, when it has one.
@@ -217,71 +193,6 @@ pub fn handler_access_type(
     }
 
     format!("{{ {} }}", members.join("; "))
-}
-
-/// The params schema of a right or rule, and where it is declared.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct RequirementParams {
-    /// The params schema's id.
-    pub schema: String,
-    /// The declaration's `params` member.
-    pub location: IrLocation,
-}
-
-/// A right or rule some operation asks, with its denial codes, the operations that ask it and
-/// its params schema.
-#[derive(Debug, Clone)]
-pub struct RequirementName<'ir> {
-    /// The right's or rule's id.
-    pub name: String,
-    /// The denial codes its declaration lists.
-    pub codes: Vec<String>,
-    /// The operations that ask it, one entry per ask.
-    pub operations: Vec<&'ir Operation>,
-    /// Its params schema, when its declaration has one.
-    pub params: Option<RequirementParams>,
-}
-
-/// Each right and rule an operation of `ir` asks, in the order first asked.
-#[must_use]
-pub fn requirement_names(ir: &ContractIr) -> Vec<RequirementName<'_>> {
-    let mut by_name: IndexMap<String, RequirementName<'_>> = IndexMap::new();
-
-    for operation in &ir.operations {
-        for asked in asked_requirements(operation) {
-            let (errors, params) = match asked.member {
-                RequirementMember::Rights => ir
-                    .rights
-                    .get(asked.name.as_str())
-                    .map(|right| (&right.errors, right.params.as_ref())),
-                RequirementMember::Rules => ir
-                    .rules
-                    .get(asked.name.as_str())
-                    .map(|rule| (&rule.errors, rule.params.as_ref())),
-            }
-            .unzip();
-            let params = params.flatten().map(|schema| RequirementParams {
-                schema: schema.as_str().to_owned(),
-                location: IrLocation::root().below(&[asked.member.as_str(), &asked.name, "params"]),
-            });
-            let entry = by_name
-                .entry(asked.name.clone())
-                .or_insert_with(|| RequirementName {
-                    name: asked.name.clone(),
-                    codes: errors
-                        .into_iter()
-                        .flatten()
-                        .map(|code| code.as_str().to_owned())
-                        .collect(),
-                    operations: Vec::new(),
-                    params,
-                });
-
-            entry.operations.push(operation);
-        }
-    }
-
-    by_name.into_values().collect()
 }
 
 /// The denial type of a list of codes: each code with its params as an operation's errors type

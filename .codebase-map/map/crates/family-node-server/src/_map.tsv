@@ -25,11 +25,6 @@ sym	crates/family-node-server/src/access_entries.rs	signed_source	function	pub		
 sym	crates/family-node-server/src/access_entries.rs	source_entry	function	private	2	
 sym	crates/family-node-server/src/access_entries.rs	subject_type	function	pub		The subject a right's check reads: the resource type, the scope, or the right's own id.
 sym	crates/family-node-server/src/access_entries.rs	value_source	function	pub		Where a value is read from; a source the runtime does not read is pushed on `refusals`.
-file	crates/family-node-server/src/asked_requirements.rs	The rights and rules an operation asks, through its requires and its field rights; one walk for every reader.
-sym	crates/family-node-server/src/asked_requirements.rs	AskedRequirement	struct	pub		A right or rule an operation asks.
-sym	crates/family-node-server/src/asked_requirements.rs	RequirementMember	enum	pub		Which declaration table an asked requirement is in.
-sym	crates/family-node-server/src/asked_requirements.rs	RequirementMember.as_str	method	pub		The member as the IR writes it.
-sym	crates/family-node-server/src/asked_requirements.rs	asked_requirements	function	pub		The requirements `operation` asks, those of its `requires` first, then its field rights'.
 file	crates/family-node-server/src/boundary_files.rs	The files of one api's Node server boundary: the route table, handler interfaces and hook types, the target's framework module and the ap...
 sym	crates/family-node-server/src/boundary_files.rs	BOUNDARY_ARTEFACT	constant	pub		The artefact of the boundary: the route table, handler interfaces, hook types and the framework module.
 sym	crates/family-node-server/src/boundary_files.rs	HOOKS_MODULE	constant	pub(crate)		
@@ -113,7 +108,6 @@ sym	crates/family-node-server/src/input_rules_type.rs	part_type	function	private
 sym	crates/family-node-server/src/input_rules_type.rs	parts_with_input	function	private	2	
 file	crates/family-node-server/src/lib.rs	The Node server library every server target shares: its options, the route table source and its values, the handler and hook types, the r...
 sym	crates/family-node-server/src/lib.rs	access_entries	module	private		
-sym	crates/family-node-server/src/lib.rs	asked_requirements	module	private		
 sym	crates/family-node-server/src/lib.rs	boundary_files	module	private		
 sym	crates/family-node-server/src/lib.rs	error_entries	module	private		
 sym	crates/family-node-server/src/lib.rs	framework_routes_value	module	private		
@@ -381,19 +375,14 @@ sym	crates/family-node-server/src/server_types.rs	HANDLER_INPUTS_EXPORT	constant
 sym	crates/family-node-server/src/server_types.rs	HOOKS_PACKAGE	constant	pub(crate)		The package that exports the hook types of a boundary.
 sym	crates/family-node-server/src/server_types.rs	OPERATION_ACCESS_EXPORT	constant	pub(crate)		The export of the type of what each handler reads of its caller.
 sym	crates/family-node-server/src/server_types.rs	RESOLVED_SCOPE_TYPE	constant	private		
-sym	crates/family-node-server/src/server_types.rs	RequirementName	struct	pub		A right or rule some operation asks, with its denial codes, the operations that ask it and its params schema.
-sym	crates/family-node-server/src/server_types.rs	RequirementParams	struct	pub		The params schema of a right or rule, and where it is declared.
-sym	crates/family-node-server/src/server_types.rs	UNAUTHENTICATED_ROLE	constant	private		
 sym	crates/family-node-server/src/server_types.rs	UNKNOWN_TYPE	constant	private		
-sym	crates/family-node-server/src/server_types.rs	access_identity	function	pub(crate)	2	The identity an access reads, when it has one.
+sym	crates/family-node-server/src/server_types.rs	access_identity	function	pub(crate)		The identity an access reads, when it has one.
 sym	crates/family-node-server/src/server_types.rs	ascii_words	function	private	2	`text.match(/[a-z0-9]+/g)`: the runs of lower case ASCII letters and digits.
 sym	crates/family-node-server/src/server_types.rs	denial_type	function	pub		The denial type of a list of codes: each code with its params as an operation's errors type declares them, or the union of what the code ...
 sym	crates/family-node-server/src/server_types.rs	handler_access_type	function	pub		The type of what the handler of `operation` receives of its access: the principal and the scopes.
 sym	crates/family-node-server/src/server_types.rs	handler_interface_name	function	pub		The name of the handler interface of the resource `operation` belongs to, else of its surface.
 sym	crates/family-node-server/src/server_types.rs	import_line	function	pub		An import of the names the body uses, so a strict consumer's `noUnusedLocals` finds none unused.
 sym	crates/family-node-server/src/server_types.rs	principal_type	function	pub		The type of the principal `identity_id` authenticates, or `unknown` when the identity names none.
-sym	crates/family-node-server/src/server_types.rs	requirement_names	function	pub		Each right and rule an operation of `ir` asks, in the order first asked.
-sym	crates/family-node-server/src/server_types.rs	unauthenticated_codes	function	pub		The denial codes the operations of `identity_id` declare for a missing or refused credential.
 sym	crates/family-node-server/src/server_types.rs	uses_word	function	private	2	`new RegExp("\\b" + name + "\\b").test(body)` for a name of word characters.
 file	crates/family-node-server/src/sibling_imports.rs	The imports a framework module takes from the generated modules beside it.
 sym	crates/family-node-server/src/sibling_imports.rs	CONTRACT_DOCUMENT_MODULE	constant	private		The module, below the root of the generated tree, holding the copied contract document guards.
