@@ -1,0 +1,178 @@
+//! The agreement contract as far as the Rust types hold it, and the rows of its table that its readers then run.
+
+use std::collections::BTreeMap;
+use std::fmt::Write as _;
+use std::fs;
+
+use seampact_ir::ContractIr;
+use seampact_target_testing::{TestResult, json_at_mut};
+use serde_json::{Value, json};
+
+use super::{add_object, property, reference};
+
+const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures");
+
+/// The schemas the table names and the readers do not run, with why.
+const LEFT_OUT_SCHEMAS: &[(&str, &str)] = &[
+    ("Counts", "map"),
+    ("Day", "format date"),
+    ("IgnoreKeys", "unknown keys ignored"),
+    ("KeepKeys", "unknown keys kept"),
+    ("Owner", "narrowed enum"),
+    ("Tags", "root list, which has no type in `schemas`"),
+];
+/// The schemas that go with those, which no row names.
+const LEFT_OUT_CHILDREN: &[&str] = &["IgnoreChild", "KeepChild"];
+/// The members removed from a schema whose other rows run, with why.
+const LEFT_OUT_MEMBERS: &[(&str, &str, &str)] = &[
+    ("Formats", "email", "format email"),
+    ("Formats", "uri", "format uri"),
+    ("Formats", "uriReference", "format uri-reference"),
+    ("Formats", "big", "format int64"),
+    ("Formats", "amount", "format decimal"),
+    ("PatchArticle", "publishOn", "format date"),
+    ("SubtreeKeys", "inner", "unknown keys ignored"),
+];
+
+/// Adds `Listed`, a list with bounds and lists of checked and nested values, which the contract lacks.
+fn add_listed(document: &mut Value) -> TestResult {
+    let required = json!({});
+    let optional = json!({ "optional": true });
+    let scalar = |refinements: Value| json!({ "kind": "scalar", "type": "string", "refinements": refinements });
+    let names = json!({
+        "kind": "array",
+        "items": scalar(json!({ "minLength": 2 })),
+        "minItems": 2,
+        "maxItems": 3,
+    });
+    let id = json!({ "kind": "scalar", "type": "string", "format": "uuid", "refinements": {} });
+    let code = scalar(json!({ "pattern": { "normalized": "^[a-z]+$", "source": "^[a-z]+$" } }));
+    let children = json!({ "kind": "array", "items": reference("StrictChild") });
+
+    add_object(
+        document,
+        "Listed",
+        &["listed"],
+        &[
+            property("names", &names, &required),
+            property("id", &id, &optional),
+            property("code", &code, &optional),
+            property("child", &reference("StrictChild"), &optional),
+            property("children", &children, &optional),
+        ],
+    )
+}
+
+fn remove_what_is_left_out(document: &mut Value) -> TestResult {
+    let schemas = json_at_mut(document, "/schemas")?
+        .as_object_mut()
+        .ok_or("the schemas are no object")?;
+    let left_out = LEFT_OUT_SCHEMAS.iter().map(|(schema, _)| schema);
+
+    for schema in left_out.chain(LEFT_OUT_CHILDREN) {
+        schemas.remove(*schema);
+    }
+
+    for (schema, member, _) in LEFT_OUT_MEMBERS {
+        json_at_mut(document, &format!("/schemas/{schema}/properties"))?
+            .as_array_mut()
+            .ok_or("the properties are no list")?
+            .retain(|property| property["name"] != *member);
+    }
+
+    Ok(())
+}
+
+/// The golden IR of the agreement contract without its operations and what the Rust types do not hold.
+pub fn agreement_ir() -> TestResult<ContractIr> {
+    let recorded = fs::read_to_string(format!("{FIXTURES}/golden/agreement/agreement.ir.json"))?;
+    let mut document: Value = serde_json::from_str(&recorded)?;
+
+    *json_at_mut(&mut document, "/operations")? = json!([]);
+    remove_what_is_left_out(&mut document)?;
+    add_listed(&mut document)?;
+
+    Ok(ContractIr::from_json_text(&document.to_string())?)
+}
+
+/// The rows of the table as one test of the generated crate, and how many it runs and leaves out.
+pub struct TableRows {
+    pub source: String,
+    pub run: usize,
+    pub left_out: BTreeMap<&'static str, usize>,
+}
+
+/// Why the readers do not run `row`; none when they do.
+fn left_out_reason(row: &Value) -> Option<&'static str> {
+    if row["direction"] != "input" {
+        return Some("output direction, which serde writes");
+    }
+
+    let of_the_schema = LEFT_OUT_SCHEMAS
+        .iter()
+        .find(|(schema, _)| row["schema"] == *schema)
+        .map(|(_, reason)| *reason);
+
+    of_the_schema.or_else(|| {
+        LEFT_OUT_MEMBERS
+            .iter()
+            .find(|(schema, member, _)| {
+                row["schema"] == *schema && row["payload"].get(member).is_some()
+            })
+            .map(|(_, _, reason)| *reason)
+    })
+}
+
+/// The call that compares the answer to the body of `row` with what the table expects.
+fn comparison(row: &Value) -> TestResult<String> {
+    let id = row["id"].as_str().ok_or("a row without an id")?;
+    let schema = row["schema"].as_str().ok_or("a row without a schema")?;
+    let body = match row["payloadText"].as_str() {
+        Some(written) => written.to_owned(),
+        None => row
+            .get("payload")
+            .ok_or("a row without a payload")?
+            .to_string(),
+    };
+    let accepted = row["expected"] == "accept";
+
+    Ok(format!(
+        "    compare({id:?}, answer({body:?}, schemas::{schema}::from_input), {accepted}, &mut otherwise);\n"
+    ))
+}
+
+pub fn table_rows() -> TestResult<TableRows> {
+    let table = fs::read_to_string(format!("{FIXTURES}/validator-agreement/table.json"))?;
+    let table: Value = serde_json::from_str(&table)?;
+    let rows = table
+        .get("rows")
+        .and_then(Value::as_array)
+        .ok_or("the table has no rows")?;
+    let mut calls = String::new();
+    let mut run = 0;
+    let mut left_out = BTreeMap::new();
+
+    for row in rows {
+        if let Some(reason) = left_out_reason(row) {
+            *left_out.entry(reason).or_insert(0) += 1;
+
+            continue;
+        }
+
+        write!(calls, "{}", comparison(row)?)?;
+        run += 1;
+    }
+
+    let source = format!(
+        "fn compare(row: &'static str, answer: Answer, accepted: bool, otherwise: &mut Vec<&'static str>) {{\n    \
+         if (answer == Answer::Converted) != accepted {{\n        otherwise.push(row);\n    }}\n}}\n\n\
+         #[test]\nfn the_rows_of_the_table_are_answered_as_expected() {{\n    let mut otherwise = Vec::new();\n\n\
+         {calls}\n    assert_eq!(otherwise, Vec::<&str>::new());\n}}\n"
+    );
+
+    Ok(TableRows {
+        source,
+        run,
+        left_out,
+    })
+}

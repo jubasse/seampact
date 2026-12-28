@@ -1,5 +1,8 @@
 //! The `schemas` module over the reference contract with every form it writes added: `rustfmt` leaves it as it is,
-//! clippy accepts it, and it reads and writes the contract's JSON (`compiled/wire_names.rs`).
+//! clippy accepts it, and it reads and writes the contract's JSON (`compiled/wire_names.rs`). The `validate` module
+//! of the agreement contract answers its table as the Node validators do (`compiled/readers.rs`).
+
+mod agreement;
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -15,6 +18,15 @@ use serde_json::{Value, json};
 const RUNTIME_CRATE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/seampact-runtime");
 const RUNTIME_LOCK_FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/Cargo.lock");
 const WIRE_NAMES_TEST: &str = include_str!("compiled/wire_names.rs");
+const READERS_TEST: &str = include_str!("compiled/readers.rs");
+/// Appended to the `validate` module of the agreement contract, whose readers only its own modules see.
+const READERS_MODULE: &str = "
+#[cfg(test)]
+mod readers_test {
+    include!(\"readers.rs\");
+    include!(\"table_rows.rs\");
+}
+";
 /// The generated module in a private module of an app, where clippy also reads the names and sizes of its enums.
 const APP: &str = "#[path = \"lib.rs\"]\nmod generated;\n\nfn main() {}\n";
 
@@ -274,8 +286,30 @@ fn assert_succeeds(what: &str, output: &Output) {
     );
 }
 
-/// A crate that holds `schemas` and uses the runtime of this repository, under its lock file.
-fn crate_with(schemas: &str, validation: &str) -> TestResult<PathBuf> {
+/// The two modules generated from a contract.
+struct Modules {
+    schemas: String,
+    validation: String,
+}
+
+fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
+    let (schemas, refusals) = printed_schemas(ir)?;
+
+    assert_eq!(refusals, []);
+
+    let (validation, refusals) = printed_validation(ir)?;
+
+    assert_eq!(refusals, []);
+
+    Ok(Modules {
+        schemas,
+        validation,
+    })
+}
+
+/// A crate that uses the runtime of this repository, under its lock file: the modules of the contract with every form
+/// at its root, those of the agreement contract in `agreement`, with the tests of its readers.
+fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestResult<PathBuf> {
     let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("schemas-crate");
     let manifest = format!(
         "[package]\nname = \"generated-schemas\"\nversion = \"0.0.0\"\nedition = \"2024\"\n\n\
@@ -283,17 +317,28 @@ fn crate_with(schemas: &str, validation: &str) -> TestResult<PathBuf> {
          serde = {{ version = \"1\", features = [\"derive\"] }}\nserde_json = \"1\"\n\n[workspace]\n"
     );
 
-    fs::create_dir_all(root.join("src"))?;
+    fs::create_dir_all(root.join("src/agreement"))?;
     fs::create_dir_all(root.join("tests"))?;
     fs::write(root.join("Cargo.toml"), manifest)?;
     fs::copy(RUNTIME_LOCK_FILE, root.join("Cargo.lock"))?;
     fs::write(
         root.join("src/lib.rs"),
-        format!("{MODULE_LINTS}\npub mod schemas;\nmod validate;\n"),
+        format!("{MODULE_LINTS}\nmod agreement;\npub mod schemas;\nmod validate;\n"),
     )?;
     fs::write(root.join("src/main.rs"), APP)?;
-    fs::write(root.join("src/schemas.rs"), schemas)?;
-    fs::write(root.join("src/validate.rs"), validation)?;
+    fs::write(root.join("src/schemas.rs"), &every_form.schemas)?;
+    fs::write(root.join("src/validate.rs"), &every_form.validation)?;
+    fs::write(
+        root.join("src/agreement/mod.rs"),
+        "pub mod schemas;\nmod validate;\n",
+    )?;
+    fs::write(root.join("src/agreement/schemas.rs"), &agreed.schemas)?;
+    fs::write(
+        root.join("src/agreement/validate.rs"),
+        format!("{}{READERS_MODULE}", agreed.validation),
+    )?;
+    fs::write(root.join("src/agreement/readers.rs"), READERS_TEST)?;
+    fs::write(root.join("src/agreement/table_rows.rs"), table_rows)?;
     fs::write(root.join("tests/wire_names.rs"), WIRE_NAMES_TEST)?;
 
     Ok(root)
@@ -320,16 +365,9 @@ fn cargo(root: &Path, arguments: &[&str]) -> std::io::Result<Output> {
 
 #[test]
 fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
-    let ir = contract_with_every_form()?;
-    let (schemas, refusals) = printed_schemas(&ir)?;
-
-    assert_eq!(refusals, []);
-
-    let (validation, refusals) = printed_validation(&ir)?;
-
-    assert_eq!(refusals, []);
-
-    let root = crate_with(&schemas, &validation)?;
+    let every_form = printed_modules(&contract_with_every_form()?)?;
+    let agreed = printed_modules(&agreement::agreement_ir()?)?;
+    let root = crate_with(&every_form, &agreed, &agreement::table_rows()?.source)?;
     let formatting = Command::new("rustfmt")
         .args([
             "--edition",
@@ -337,6 +375,8 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
             "--check",
             "src/schemas.rs",
             "src/validate.rs",
+            "src/agreement/schemas.rs",
+            "src/agreement/validate.rs",
         ])
         .current_dir(&root)
         .output()?;
@@ -348,6 +388,32 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
     assert_succeeds("cargo clippy", &cargo(&root, &lints)?);
     assert_succeeds("cargo doc", &cargo_doc(&root)?);
     assert_succeeds("cargo test", &cargo(&root, &["test"])?);
+
+    Ok(())
+}
+
+#[test]
+fn the_table_rows_run_but_for_those_of_forms_no_app_needs_yet() -> TestResult {
+    let rows = agreement::table_rows()?;
+
+    assert_eq!(rows.run, 145);
+    assert_eq!(
+        rows.left_out.into_iter().collect::<Vec<_>>(),
+        [
+            ("format date", 8),
+            ("format decimal", 8),
+            ("format email", 9),
+            ("format int64", 7),
+            ("format uri", 7),
+            ("format uri-reference", 5),
+            ("map", 5),
+            ("narrowed enum", 3),
+            ("output direction, which serde writes", 15),
+            ("root list, which has no type in `schemas`", 6),
+            ("unknown keys ignored", 7),
+            ("unknown keys kept", 4),
+        ]
+    );
 
     Ok(())
 }

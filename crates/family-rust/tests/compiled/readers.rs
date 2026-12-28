@@ -1,0 +1,167 @@
+// Runs the generated readers of the agreement contract. A test module of `validate` holds this file, since the
+// readers are private to it.
+
+use ::seampact_runtime::{
+    BodyContract, Headers, InputValue, Invalid, Issue, Issues, PathSegment, PathTemplate, RawBody,
+    RequestContract, RequestPart,
+};
+
+use super::schemas;
+
+const CONTRACT: RequestContract = RequestContract::new(PathTemplate::new(&[PathSegment::Literal(
+    "rows",
+)]))
+.with_body(BodyContract::new(
+    "application/json",
+    1024 * 1024,
+    RawBody::Dropped,
+));
+
+type Reader<T> = fn(&InputValue<'_>, &mut Issues) -> Result<T, Invalid>;
+
+/// What the server makes of a body: it converts it, refuses what it breaks, or cannot decode it at all.
+#[derive(Debug, PartialEq)]
+enum Answer {
+    Converted,
+    Refused(Issues),
+    Undecoded,
+}
+
+fn answer<T>(body: &str, read: Reader<T>) -> Answer {
+    let headers: Headers = [("content-type", "application/json")]
+        .into_iter()
+        .collect();
+    let decoded = CONTRACT
+        .open("/rows", "", &headers)
+        .and_then(|head| head.decode_body(body.as_bytes()));
+    let Ok(request) = decoded else {
+        return Answer::Undecoded;
+    };
+    let mut issues = Issues::new();
+    let converted = read(&InputValue::body(&request), &mut issues);
+
+    match issues.into_result(converted) {
+        Ok(_) => Answer::Converted,
+        Err(issues) => Answer::Refused(issues),
+    }
+}
+
+#[track_caller]
+fn assert_refused<T>(body: &str, read: Reader<T>, expected: &[(&str, &'static str)]) {
+    let mut issues = Issues::new();
+
+    for (pointer, rule) in expected {
+        issues.push(Issue::new(RequestPart::Body, *pointer, *rule));
+    }
+
+    assert_eq!(answer(body, read), Answer::Refused(issues), "body {body}");
+}
+
+// The expected rules and pointers are those zod 4.6.7 and `inputIssues` of the Node servers gave for the same
+// bodies; the union of `Notice`, which the Node validators do not write, was read by a discriminated union of zod.
+#[test]
+fn a_list_and_its_items_are_checked_as_behind_node() {
+    let listed = schemas::Listed::from_input;
+
+    assert_refused("{}", listed, &[("/names", "required")]);
+    assert_refused(r#"{"names":1}"#, listed, &[("/names", "type")]);
+    assert_refused(r#"{"names":["ab"]}"#, listed, &[("/names", "minItems")]);
+    assert_refused(
+        r#"{"names":["ab","cd","ef","gh"]}"#,
+        listed,
+        &[("/names", "maxItems")],
+    );
+    assert_refused(
+        r#"{"names":["ab","c"]}"#,
+        listed,
+        &[("/names/1", "minLength")],
+    );
+}
+
+#[test]
+fn a_nested_value_is_named_by_its_pointer_as_behind_node() {
+    let listed = schemas::Listed::from_input;
+
+    assert_refused(
+        r#"{"names":["ab","cd"],"id":"nope","code":"A1"}"#,
+        listed,
+        &[("/id", "format"), ("/code", "pattern")],
+    );
+    assert_refused(
+        r#"{"names":["ab","cd"],"child":{"name":1}}"#,
+        listed,
+        &[("/child/name", "type")],
+    );
+    assert_refused(
+        r#"{"names":["ab","cd"],"children":[{"name":"a"},{}]}"#,
+        listed,
+        &[("/children/1/name", "required")],
+    );
+    assert_refused(
+        r#"{"names":["ab","cd"],"extra":1}"#,
+        listed,
+        &[("/extra", "unknownKeys")],
+    );
+}
+
+#[test]
+fn issues_come_in_the_order_of_node() {
+    assert_refused(
+        r#"{"code":"1","zz":1,"names":["a"]}"#,
+        schemas::Listed::from_input,
+        &[
+            ("/names/0", "minLength"),
+            ("/names", "minItems"),
+            ("/code", "pattern"),
+            ("/zz", "unknownKeys"),
+        ],
+    );
+    assert_refused(
+        r#"{"left":"x"}"#,
+        schemas::Point::from_input,
+        &[("/left", "type"), ("/top", "required")],
+    );
+}
+
+#[test]
+fn a_broken_scalar_rule_is_named_as_behind_node() {
+    assert_refused(
+        r#"{"label":"abcd"}"#,
+        schemas::Labelled::from_input,
+        &[("/label", "maxLength")],
+    );
+    assert_refused(
+        r#"{"value":-1}"#,
+        schemas::Percent::from_input,
+        &[("/value", "minimum")],
+    );
+    assert_refused(
+        r#"{"value":101}"#,
+        schemas::Percent::from_input,
+        &[("/value", "maximum")],
+    );
+    assert_refused(
+        r#"{"aboveZero":0,"belowHundred":100,"step":7}"#,
+        schemas::Bounds::from_input,
+        &[
+            ("/aboveZero", "exclusiveMinimum"),
+            ("/belowHundred", "exclusiveMaximum"),
+            ("/step", "multipleOf"),
+        ],
+    );
+    assert_refused(
+        r#"{"role":"admin"}"#,
+        schemas::Member::from_input,
+        &[("/role", "enum")],
+    );
+    assert_refused("[1]", schemas::Point::from_input, &[("", "type")]);
+}
+
+#[test]
+fn a_union_without_a_known_tag_is_refused_at_its_tag_as_behind_node() {
+    let notice = schemas::Notice::from_input;
+
+    assert_refused(r#"{"taskId":"x"}"#, notice, &[("/kind", "oneOf")]);
+    assert_refused(r#"{"kind":"archived"}"#, notice, &[("/kind", "oneOf")]);
+    assert_refused(r#"{"kind":1}"#, notice, &[("/kind", "oneOf")]);
+}
