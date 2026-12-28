@@ -45,14 +45,19 @@ proofs:
     tests:
       - 'nestjs: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
       - 'nestjs: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'nestjs: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
       - 'fastify: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
       - 'fastify: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'fastify: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
       - 'express: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
       - 'express: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'express: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
       - 'adonis: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
       - 'adonis: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'adonis: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
       - 'hono: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
       - 'hono: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'hono: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
   - id: CHK-078
     fixtures: [fixtures/golden/reference]
     tests:
@@ -123,6 +128,7 @@ proofs:
       - 'nestjs: fixtures/expected/cli/family-nestjs-tasks/cli/01-transcript.json#export interface TasksEndpoints'
       - 'nestjs: scripts/consumers/targets/nestjs/src/controllers.mts#implements TasksNest.TasksEndpoints'
       - 'nestjs: fixtures/expected/cli/family-nestjs-tasks/cli/01-transcript.json#src/__generated__/server/tasks/handlers.ts'
+      - 'nestjs: fixtures/expected/cli/generate-upgrade-from-1x/cli/01-transcript.json#__generated__/server/a.ts'
       - 'fastify: fixtures/expected/cli/family-fastify-tasks/cli/01-transcript.json#export interface TasksEndpoints'
       - 'fastify: scripts/consumers/targets/fastify/test/server.mts#TasksEndpoints: tasksHandlers'
       - 'fastify: fixtures/expected/cli/family-fastify-tasks/cli/01-transcript.json#src/__generated__/server/tasks/handlers.ts'

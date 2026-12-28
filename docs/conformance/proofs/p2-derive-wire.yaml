@@ -6,6 +6,7 @@ proofs:
       - fixtures/passes/derive-wire/reference/tasks.derive-wire.json
     tests:
       - 'core: crates/test-server/cases/cache-family-headers.json#CHK-036'
+      - 'core: crates/test-server/cases/every-cache-directive.json#every-cache-directive'
   - id: CHK-038
     fixtures:
       - fixtures/passes/derive-wire/wire/api.yaml
@@ -73,7 +74,7 @@ proofs:
       - fixtures/passes/derive-wire/formats/api.yaml
     tests:
       - 'core: crates/test-server/cases/absolute-urls-from-public-origin.json#CHK-130'
-      - 'core: fixtures/expected/converted/derive.wire/api-wire/a-written-default-is-accepted/ir/tasksSplitSort.json#"urls": "relative"'
+      - 'core: fixtures/expected/reference/ir/tasksSplitSort.json#"urls": "relative"'
   - id: CHK-138
     fixtures:
       - fixtures/passes/derive-wire/lifecycle/api.yaml

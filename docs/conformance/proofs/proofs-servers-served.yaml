@@ -25,6 +25,7 @@ proofs:
     tests:
       - 'nextjs: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
       - 'nextjs: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'nextjs: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
       - "api-platform: php/ir/tests/IrReaderTest.php#testRefusesOtherVersion"
       - "api-platform: php/ir/tests/IrReaderTest.php#testRefusesOtherRevision"
   - id: CHK-078

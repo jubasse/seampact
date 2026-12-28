@@ -13,6 +13,7 @@ proofs:
     tests:
       - 'core: fixtures/expected/passes/tree-nodes/bodies/halves/uploads/02-tree.nodes.json#multipart/form-data'
       - 'core: fixtures/expected/passes/tree-nodes/bodies-refused/diagnostics.json#seampact/tree/input-file-size'
+      - 'core: fixtures/expected/passes/tree-nodes/bodies/halves/uploads/01-tree.schemas.json#"maxSizeBytes": 20971520'
       - 'core: fixtures/expected/passes/tree-nodes/bodies-refused/diagnostics.json#seampact/tree/form-input'
   - id: CHK-145
     fixtures: [fixtures/passes/tree-nodes/ops-and-ids]
@@ -32,10 +33,13 @@ proofs:
       - 'core: fixtures/expected/converted/tree.nodes/api/path-versions-a-string-version-with-every/halves/audit/02-tree.nodes.json#"pathVersion": "none"'
       - 'core: fixtures/expected/converted/tree.nodes/api/path-versions-a-literal-version-segment/diagnostics.json#holds the literal version segment v2'
       - 'core: fixtures/expected/converted/tree.nodes/api/path-versions-pathversion-none-set-by-a-pack/halves/audit/02-tree.nodes.json#/audit/ping'
+      - 'core: fixtures/expected/converted/tree.nodes/api/path-versions-the-api-s-path-version-the-2/halves/audit/02-tree.nodes.json#"path": "/audit/ping"'
   - id: CHK-134
     fixtures: []
     tests:
       - 'core: crates/test-server/cases/undeclared-query-key-on-health.json#CHK-134'
+      - 'core: fixtures/expected/passes/derive-wire/wire/halves/wire/02-tree.nodes.json#"unknownKeys"'
+      - 'core: fixtures/expected/passes/derive-wire/wire/halves/wire/05-derive.wire.json#"reason": "Older clients still send fields the api dropped."'
       - 'core: fixtures/expected/converted/tree.nodes/routes/unknown-query-keys-the-nearest-unknownquery/halves/a/02-tree.nodes.json#"unknownQuery"'
   - id: CHK-009
     fixtures: []
