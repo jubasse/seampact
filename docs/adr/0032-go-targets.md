@@ -236,6 +236,12 @@ type Task struct {
 
 A required member is a plain field; an optional or a nullable one is a pointer; one that is both is `seampact.Optional[T]`, which tells absent, null and value apart. A list is `[]T` and a map `map[string]T`. An optional one keeps that type, nil when absent and empty when empty; a nullable one is a pointer, since a nil list is written `[]` and a nil map `{}`. A `number` is a `float64`, a boolean a `bool`, an enum a string type with one constant per value, opaque JSON a `jsontext.Value`. Integers are `int64`, never read through `float64`. Lengths count code points, and patterns are ADR 0003's portable subset, run by `regexp`. A date-time is a `time.Time`; any other format stays a checked `string`. A union is a sealed interface; an optional or a nullable one is the interface itself, nil when absent, and one that is both stays `Optional`.
 
+- Each variant of a union has a wrapper named after the union, then the variant, then `Variant` (`NoticeAssignedVariant`), with one field `Value` that holds the variant's schema. The wrapper alone implements the interface and writes the tag, since the same schema may be used outside the union, or in another one.
+- Opaque JSON holds `null` itself, so an optional or a nullable one stays a `jsontext.Value`, nil when absent.
+- In an object that leads back to itself, a member that is optional and nullable is `seampact.Optional[*T]`: a Go struct cannot hold itself.
+- An optional date-time has the tag option `omitempty`, every other optional member `omitzero`, which would leave out a pointer to `0001-01-01T00:00:00Z`.
+- A deprecated declaration or member ends its comment with "Deprecated.", as in Rust, not with a `Deprecated: ` paragraph, which `staticcheck` would report inside the generated code.
+
 The redacted values are those of ADR 0023 [Redaction](0023-laravel-target/09-redaction.md). Every generated type that reaches one, through any depth, prints it `[redacted]` through `String`, `GoString` and `LogValue`: operation inputs, results and hook requests included, since slog's JSON handler marshals a nested value without calling its `LogValue`. `json.Marshal` does not redact, nor does that handler on an app struct that holds such a value, and the guide says so.
 
 ### Errors
@@ -425,7 +431,7 @@ ADR 0007 gains a Go column, additive as its section 5 allows:
 
 - Types, operations and members are Pascal case; an enum constant is its type then its value (`TaskStateOpen`). Initialisms keep one case (`TaskID`, `APIForbiddenError`), from a list frozen with the vectors: a later addition would rename generated code.
 - A leading digit takes `X` (`X404GoneError`), not `_`: a name starting with `_` is not exported.
-- `Error`, `String`, `GoString`, `LogValue` and `ContractError` are escaped as members (`Error_`), since a field and a method cannot share a name. So are `Format`, `MarshalJSONTo` and `UnmarshalJSONFrom`, which generated types also carry, and the methods whose signature `go vet` checks, such as `ReadByte`.
+- `Error`, `String`, `GoString`, `LogValue` and `ContractError` are escaped as members (`Error_`), since a field and a method cannot share a name. So are `Format` and `MarshalJSONTo`, which generated types also carry, `UnmarshalJSONFrom`, which none carries yet (the checks read a union), and the methods whose signature `go vet` checks, such as `ReadByte`.
 - Two identifiers of one Go package, struct or interface that are equal after casing, initialisms and the `X` prefix are refused by `generate` (`name.collision`), naming both.
 
 The printer emits gofmt's output and only the imports a file uses. CI runs `gofmt -l`, `go vet` and golangci-lint on the goldens with `linters.exclusions.generated: disable`, since golangci-lint skips generated files by default.
@@ -456,6 +462,8 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | both | a package name that is a Go keyword, `main` or starts with a digit | `package.name.unsupported` | the option `package` |
 | both | an output path `./...` skips | `out.package.unsupported` | `outDir: internal/generated` |
 | both | two identifiers equal in one package, struct or interface ("Names and format") | `name.collision` | rename one |
+| both | a member or a union tag whose wire name holds a comma, a quote, a backtick or a backslash, or is `-`: `encoding/json/v2` cannot read it in a tag | `member.name.unsupported` | rename the member |
+| both | an object that leads back to itself through required members alone: no JSON satisfies it | `schema.recursion.endless` | make one optional, nullable or a list |
 | both | `catchAll`: the wrappers take its place | `options.catchAll.unsupported` | install or leave out the wrapper |
 | both | `artefacts.bootCheck.hooks` other than `error`: the compiler already refuses a missing hook | `artefacts.bootCheck.hooks.unsupported` | remove the key |
 | both | `hooks: vendored` | `options.hooks.unsupported` | the published core |

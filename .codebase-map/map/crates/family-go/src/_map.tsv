@@ -30,6 +30,43 @@ sym	crates/family-go/src/go_file.rs	GoImports.standard	method	pub	3	Imports the 
 sym	crates/family-go/src/go_file.rs	go_file	function	pub		The file of `package` that holds `declarations`, below the package's `comment` in the one file that carries it.
 file	crates/family-go/src/go_literal.rs	Go string literals and struct tags.
 sym	crates/family-go/src/go_literal.rs	string_literal	function	pub		`text` as a Go string literal, on one line.
+file	crates/family-go/src/go_names.rs	The Go names of one api: a type per schema and per enum, a field per member of an object, a constant per value of an enum, and a wrapper ...
+sym	crates/family-go/src/go_names.rs	ENUM_VALUE_KIND	constant	private		
+sym	crates/family-go/src/go_names.rs	GoNames	struct	pub		The names of an api's generated packages.
+sym	crates/family-go/src/go_names.rs	MEMBER_KIND	constant	private		
+sym	crates/family-go/src/go_names.rs	TYPE_KIND	constant	private		
+sym	crates/family-go/src/go_names.rs	VARIANT_KIND	constant	private		
+sym	crates/family-go/src/go_names.rs	VARIANT_SUFFIX	constant	private		The end of a wrapper's name.
+sym	crates/family-go/src/go_names.rs	enum_constants	function	private	4	
+sym	crates/family-go/src/go_names.rs	go_names	function	pub		The names of `ir`'s schemas and enums.
+sym	crates/family-go/src/go_names.rs	object_fields	function	private	2	
+sym	crates/family-go/src/go_names.rs	union_variants	function	private	4	
+file	crates/family-go/src/go_types.rs	The Go type of each use of a contract's types.
+sym	crates/family-go/src/go_types.rs	ENDLESS_CODE	constant	private		The refusal code of an object no finite JSON can write.
+sym	crates/family-go/src/go_types.rs	GoTypes	struct	pub		The types of an api, as the generated files name them.
+sym	crates/family-go/src/go_types.rs	GoTypes.leads_back	method	private	3	Whether the member's own value leads back to `owner`, the object that has it, through the members `follows` keeps.
+sym	crates/family-go/src/go_types.rs	GoTypes.member_type	method	pub(crate)		The type of the member `property` of the object `owner`, according to its presence.
+sym	crates/family-go/src/go_types.rs	GoTypes.new	method	pub		The types of `ir`, under `names`, as the package `schemas` names them.
+sym	crates/family-go/src/go_types.rs	GoTypes.nil_of	method	private	3	
+sym	crates/family-go/src/go_types.rs	GoTypes.plain_type	method	private	3	The type of `type_use` when it is not `null`.
+sym	crates/family-go/src/go_types.rs	GoTypes.schema	method	private	7	
+sym	crates/family-go/src/go_types.rs	GoTypes.schema_type	method	pub(crate)		The type of the schema `id`.
+sym	crates/family-go/src/go_types.rs	GoTypes.type_text	method	pub	2	The type of `type_use`, a pointer when it may be `null` and has no nil of its own.
+sym	crates/family-go/src/go_types.rs	JSON_TEXT_PACKAGE	constant	pub(crate)		
+sym	crates/family-go/src/go_types.rs	MemberType	struct	pub(crate)		The type of a member and the option of its `json` tag that leaves it out when absent.
+sym	crates/family-go/src/go_types.rs	Nil	enum	private		What the zero value of a Go type can stand for.
+sym	crates/family-go/src/go_types.rs	OPAQUE	constant	private		
+sym	crates/family-go/src/go_types.rs	Presence	enum	private	11	
+sym	crates/family-go/src/go_types.rs	Presence.holds_its_value	method	private	2	Whether the struct holds the value of such a member itself, not a pointer to it.
+sym	crates/family-go/src/go_types.rs	Presence.of	method	private	17	
+sym	crates/family-go/src/go_types.rs	RUNTIME_PACKAGE	constant	pub		The import path of the runtime every generated package calls.
+sym	crates/family-go/src/go_types.rs	TEXT	constant	private		
+sym	crates/family-go/src/go_types.rs	TIME	constant	private		
+sym	crates/family-go/src/go_types.rs	TIME_PACKAGE	constant	private		
+sym	crates/family-go/src/go_types.rs	WIDE_FORMATS	constant	private		The number formats a contract sends as text, which a plain `string` would leave unchecked.
+sym	crates/family-go/src/go_types.rs	named	function	private	3	The name of a type, or text for one whose name was refused.
+sym	crates/family-go/src/go_types.rs	referred_schema	function	private	3	
+sym	crates/family-go/src/go_types.rs	scalar_type	function	private	2	
 file	crates/family-go/src/go_value.rs	The composite values and calls of a Go file, laid out as `gofmt` leaves them.
 sym	crates/family-go/src/go_value.rs	KEY_LENGTH_RATIO	constant	private		How many times longer or shorter than the keys above it a key may be, before `gofmt` starts new columns.
 sym	crates/family-go/src/go_value.rs	SHORT_KEY	constant	private		The longest key `gofmt` aligns whatever the keys above it (`smallSize` of `go/printer`).
@@ -65,5 +102,38 @@ sym	crates/family-go/src/lib.rs	aligned_rows	module	private
 sym	crates/family-go/src/lib.rs	doc_comment	module	private		
 sym	crates/family-go/src/lib.rs	go_file	module	private		
 sym	crates/family-go/src/lib.rs	go_literal	module	private		
+sym	crates/family-go/src/lib.rs	go_names	module	private		
+sym	crates/family-go/src/lib.rs	go_types	module	private		
 sym	crates/family-go/src/lib.rs	go_value	module	private		
 sym	crates/family-go/src/lib.rs	go_writer	module	private		
+sym	crates/family-go/src/lib.rs	name_scope	module	private		
+sym	crates/family-go/src/lib.rs	schemas_module	module	private		
+file	crates/family-go/src/name_scope.rs	The names one Go package or struct already holds.
+sym	crates/family-go/src/name_scope.rs	COLLISION_CODE	constant	private		The refusal code of two items of one scope that give one Go name.
+sym	crates/family-go/src/name_scope.rs	INVALID_CODE	constant	private		The refusal code of a name ADR 0007 builds no identifier from.
+sym	crates/family-go/src/name_scope.rs	NO_SEGMENT_CODE	constant	private		The refusal code of a name with no word to write an identifier from.
+sym	crates/family-go/src/name_scope.rs	NameScope	struct	pub(crate)		The names of a package or a struct, each with what took it.
+sym	crates/family-go/src/name_scope.rs	NameScope.take	method	pub(crate)		Takes `written` for the item of `kind` at `at`.
+sym	crates/family-go/src/name_scope.rs	Owner	struct	private	2	
+sym	crates/family-go/src/name_scope.rs	go_identifier	function	private	3	
+sym	crates/family-go/src/name_scope.rs	planned_identifier	function	pub(crate)		The Go identifier of a name the contract plans; none when it is refused.
+sym	crates/family-go/src/name_scope.rs	wire_identifier	function	pub(crate)		The Go identifier of the item of `kind` the contract calls `wire_name`; none when it has no word, which is refused.
+file	crates/family-go/src/schemas_module.rs	The file of the package `schemas`: a string type per contract enum, a struct per object schema and a sealed interface per tagged union, w...
+sym	crates/family-go/src/schemas_module.rs	HIDDEN_FIELD_NAME	constant	private		The whole tag that hides a field from the JSON.
+sym	crates/family-go/src/schemas_module.rs	JSON_KEY	constant	private		
+sym	crates/family-go/src/schemas_module.rs	JSON_PACKAGE	constant	private		
+sym	crates/family-go/src/schemas_module.rs	NAME_CODE	constant	private		
+sym	crates/family-go/src/schemas_module.rs	NEVER_IN_A_JSON_NAME	constant	private		The characters `encoding/json/v2` reads as the end or the quoting of a name in a `json` tag.
+sym	crates/family-go/src/schemas_module.rs	PACKAGE_LINE	constant	private		
+sym	crates/family-go/src/schemas_module.rs	SCHEMAS_PACKAGE	constant	private		
+sym	crates/family-go/src/schemas_module.rs	SchemasModule	struct	private	2	
+sym	crates/family-go/src/schemas_module.rs	SchemasModule.enumeration	method	private	4	
+sym	crates/family-go/src/schemas_module.rs	SchemasModule.field	method	private	3	
+sym	crates/family-go/src/schemas_module.rs	SchemasModule.object	method	private	3	
+sym	crates/family-go/src/schemas_module.rs	SchemasModule.refuse_unwritable_name	method	private	3	
+sym	crates/family-go/src/schemas_module.rs	SchemasModule.union	method	private	4	
+sym	crates/family-go/src/schemas_module.rs	Wrapper	struct	private		A variant of a union, as its wrapper is written.
+sym	crates/family-go/src/schemas_module.rs	listed	function	private	2	The names of `wrappers`, as a sentence lists them.
+sym	crates/family-go/src/schemas_module.rs	schema_sentence	function	private	3	
+sym	crates/family-go/src/schemas_module.rs	schemas_module	function	pub		The file of the package `schemas` of `ir`: its enums, then its schemas, each kind in the order of its ids.
+sym	crates/family-go/src/schemas_module.rs	write_wrapper	function	private	2	Writes the wrapper of a variant: the schema is also used where nothing tells its tag, so the wrapper alone writes it.

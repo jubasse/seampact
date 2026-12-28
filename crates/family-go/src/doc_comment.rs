@@ -25,27 +25,32 @@ const MAX_HEADING_LEVEL: usize = 6;
 /// The characters no title holds for `go/doc/comment` (`isOldHeading`).
 const NEVER_IN_A_TITLE: &str = ";:!?+*/=[]{}_^°&§~%#@<\">\\";
 
-/// The `//` lines of `docs`; none without text.
+/// The `//` lines of a field: its `docs`, then a last line when the contract deprecates it; none without either.
 #[must_use]
-pub fn doc_comment(docs: &Docs) -> Vec<String> {
-    written(blocks_of(docs))
+pub fn doc_comment(docs: &Docs, deprecated: Option<bool>) -> Vec<String> {
+    written(with_deprecation(blocks_of(docs), deprecated))
 }
 
 /// The `//` lines of a declaration: the `sentence` that starts with its name, its `docs`, then a last line when the
 /// contract deprecates it.
-///
-/// Not the paragraph `Deprecated: `, which would warn inside the generated code.
 #[must_use]
 pub fn declaration_comment(sentence: &str, docs: &Docs, deprecated: Option<bool>) -> Vec<String> {
     let mut blocks = vec![Block::Paragraph(vec![sentence.to_owned()])];
 
     blocks.extend(blocks_of(docs));
 
+    written(with_deprecation(blocks, deprecated))
+}
+
+/// `blocks`, then a last line when the contract deprecates what they document.
+///
+/// Not the paragraph `Deprecated: `, which would warn inside the generated code.
+fn with_deprecation(mut blocks: Vec<Block>, deprecated: Option<bool>) -> Vec<Block> {
     if deprecated == Some(true) {
         blocks.push(Block::Paragraph(vec![DEPRECATED_LINE.to_owned()]));
     }
 
-    written(blocks)
+    blocks
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -501,7 +506,7 @@ mod tests {
     }
 
     fn comment_of(description: &str) -> String {
-        doc_comment(&docs(description)).join("\n")
+        doc_comment(&docs(description), None).join("\n")
     }
 
     #[test]

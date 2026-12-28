@@ -1,0 +1,420 @@
+//! The package `schemas` over the reference contract with every form, and over a contract that gives each type each
+//! presence, whose JSON the tests of `go/familytest` write and read back.
+
+mod familytest;
+
+use seampact_family_go::{go_names, schemas_module};
+use seampact_ir::{ContractIr, Schema};
+use seampact_plan::server_forms::Refusals;
+use seampact_target::{Refusal, TargetId};
+use seampact_target_testing::{
+    TestResult, add_enum, add_object, add_schema, contract_with_every_form, json_at_mut, property,
+    reference, reference_ir_with, text, with_members,
+};
+use serde_json::{Value, json};
+
+/// The member of the contract with every form that no `json` tag can name.
+const UNWRITABLE_NAME: &str = "nick\"name";
+
+fn printed_schemas(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
+    let mut refusals = Refusals::new(TargetId::new("echo"));
+    let names = go_names(ir, &mut refusals)?;
+    let file = schemas_module(ir, &names, &mut refusals);
+
+    Ok((file, refusals.into_refusals()))
+}
+
+/// The code and the place of each refusal of the reference contract after `edit`.
+fn refused(edit: impl FnOnce(&mut Value) -> TestResult) -> TestResult<Vec<(String, String)>> {
+    let (_, refusals) = printed_schemas(&reference_ir_with("tasks", edit)?)?;
+
+    Ok(refusals
+        .into_iter()
+        .map(|refusal| (refusal.code, refusal.member.unwrap_or_default()))
+        .collect())
+}
+
+fn places(expected: &[(&str, &str)]) -> Vec<(String, String)> {
+    expected
+        .iter()
+        .map(|(code, place)| ((*code).to_owned(), (*place).to_owned()))
+        .collect()
+}
+
+fn scalar(kind: &str) -> Value {
+    json!({ "kind": "scalar", "type": kind, "refinements": {} })
+}
+
+fn list(items: &Value) -> Value {
+    json!({ "kind": "array", "items": items })
+}
+
+fn nullable(type_use: Value) -> Value {
+    with_members(type_use, &json!({ "nullable": true }))
+}
+
+/// The same member under each presence, its name ending like the `kind` of its type.
+fn every_presence(kind: &str, type_use: &Value) -> [Value; 4] {
+    [
+        ("required", json!({})),
+        ("optional", json!({ "optional": true })),
+        ("nullable", json!({ "nullable": true })),
+        ("either", json!({ "optional": true, "nullable": true })),
+    ]
+    .map(|(presence, form)| property(&format!("{presence}{kind}"), type_use, &form))
+}
+
+/// Adds a union, and an object that holds it under each presence.
+fn add_choices(document: &mut Value) -> TestResult {
+    let required = json!({});
+
+    add_schema(
+        document,
+        "Choice",
+        &["choice"],
+        &json!({
+            "kind": "union",
+            "tag": { "in": "body", "property": "kind" },
+            "variants": [
+                { "tag": "item", "schema": "Item", "docs": { "summary": "One item." } },
+                { "tag": "nothing.at_all", "schema": "Empty" },
+            ],
+        }),
+    )?;
+    add_object(
+        document,
+        "Choices",
+        &["choices"],
+        &[
+            &every_presence("Choice", &reference("Choice"))[..],
+            &[property(
+                "list",
+                &list(&nullable(reference("Choice"))),
+                &required,
+            )],
+        ]
+        .concat(),
+    )
+}
+
+/// Adds a folder that holds a folder: by itself, through a list and through a file.
+fn add_folders(document: &mut Value) -> TestResult {
+    let required = json!({});
+    let either = json!({ "optional": true, "nullable": true });
+
+    add_object(
+        document,
+        "Folder",
+        &["folder"],
+        &[
+            property("name", &text(), &required),
+            property("parent", &reference("Folder"), &either),
+            property("children", &list(&reference("Folder")), &required),
+            property("cover", &reference("File"), &either),
+            property("next", &reference("Folder"), &json!({ "nullable": true })),
+        ],
+    )?;
+    add_object(
+        document,
+        "File",
+        &["file"],
+        &[property("folder", &reference("Folder"), &required)],
+    )
+}
+
+/// A contract that holds only the schemas and enums of this test.
+fn contract_with_every_presence() -> TestResult<ContractIr> {
+    let required = json!({});
+    let opaque = json!({
+        "kind": "opaque",
+        "reason": "Kept as the sender wrote it.",
+        "origin": { "layer": "api", "pointer": "/schemas" },
+    });
+    let date_time = json!({
+        "kind": "scalar", "type": "string", "format": "date-time", "refinements": {}
+    });
+    let level = json!({ "kind": "enum", "enum": "Level" });
+    let members: Vec<Value> = [
+        ("Text", text()),
+        ("Count", scalar("integer")),
+        ("Ratio", scalar("number")),
+        ("Flag", scalar("boolean")),
+        ("Time", date_time),
+        ("Level", level),
+        ("Labels", list(&text())),
+        ("Item", reference("Item")),
+        ("Payload", opaque.clone()),
+    ]
+    .iter()
+    .flat_map(|(kind, type_use)| every_presence(kind, type_use))
+    .collect();
+
+    reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/schemas")? = json!({});
+        *json_at_mut(document, "/enums")? = json!({});
+
+        add_enum(
+            document,
+            "Level",
+            &["level"],
+            &["2", "high", "in_progress", "x_id"],
+        )?;
+        add_object(
+            document,
+            "Item",
+            &["item"],
+            &[property("id", &text(), &required)],
+        )?;
+        add_object(document, "Empty", &["empty"], &[])?;
+        add_object(document, "Presences", &["presences"], &members)?;
+        add_object(
+            document,
+            "Lists",
+            &["lists"],
+            &[
+                property("texts", &list(&nullable(text())), &required),
+                property("rows", &list(&list(&scalar("integer"))), &required),
+                property("holes", &list(&nullable(list(&text()))), &required),
+                property("items", &list(&nullable(reference("Item"))), &required),
+                property("payloads", &list(&opaque), &required),
+            ],
+        )?;
+        add_object(
+            document,
+            "Names",
+            &["names"],
+            &[
+                property("error", &text(), &json!({ "deprecated": true })),
+                property("$ref", &text(), &required),
+                property("a b.c", &text(), &required),
+                property("été-404", &text(), &required),
+                property("404", &text(), &required),
+                property("task_id", &text(), &required),
+            ],
+        )?;
+        add_choices(document)?;
+        add_folders(document)
+    })
+}
+
+#[test]
+fn the_committed_schemas_have_every_form() -> TestResult {
+    let mut ir = contract_with_every_form()?;
+    let presence = ir.schemas.get_mut("Presence");
+
+    if let Some(Schema::Object(object)) = presence {
+        for property in &mut object.properties {
+            if property.name == UNWRITABLE_NAME {
+                "nickname".clone_into(&mut property.name);
+            }
+        }
+    }
+
+    let (file, refusals) = printed_schemas(&ir)?;
+
+    assert_eq!(refusals, []);
+
+    familytest::assert_committed("tasks/schemas/schemas.go", &file)
+}
+
+#[test]
+fn the_committed_schemas_have_every_presence() -> TestResult {
+    let (file, refusals) = printed_schemas(&contract_with_every_presence()?)?;
+
+    assert_eq!(refusals, []);
+
+    familytest::assert_committed("presences/schemas/schemas.go", &file)
+}
+
+#[test]
+fn a_member_no_json_tag_can_name_is_refused() -> TestResult {
+    let (_, refusals) = printed_schemas(&contract_with_every_form()?)?;
+    let [refusal] = refusals.as_slice() else {
+        return Err(format!("expected one refusal, got {refusals:?}").into());
+    };
+
+    assert_eq!(refusal.code, "member.name.unsupported");
+    assert_eq!(
+        refusal.member.as_deref(),
+        Some("/schemas/Presence/properties/3/name")
+    );
+
+    let named = json!({ "codeName": { "role": "member", "segments": ["dash"] } });
+    let refused = refused(|document| {
+        add_object(document, "Item", &["item"], &[])?;
+        add_object(
+            document,
+            "Dash",
+            &["dash"],
+            &[property("-", &text(), &named)],
+        )?;
+        add_schema(
+            document,
+            "Choice",
+            &["choice"],
+            &json!({
+                "kind": "union",
+                "tag": { "in": "body", "property": "the,kind" },
+                "variants": [{ "tag": "item", "schema": "Item" }],
+            }),
+        )
+    })?;
+
+    assert_eq!(
+        refused,
+        places(&[
+            ("member.name.unsupported", "/schemas/Choice/tag/property"),
+            ("member.name.unsupported", "/schemas/Dash/properties/0/name"),
+        ])
+    );
+
+    Ok(())
+}
+
+#[test]
+fn two_items_with_one_go_name_are_refused_naming_both() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let due = |name: &str| property(name, &text(), &json!({}));
+
+        add_object(document, "Due", &["due"], &[due("dueId"), due("due_ID")])?;
+        add_enum(document, "Level", &["level"], &["high"])?;
+        add_object(document, "LevelHigh", &["level", "high"], &[])?;
+        add_object(
+            document,
+            "ChoiceDueVariant",
+            &["choice", "due", "variant"],
+            &[],
+        )?;
+        add_schema(
+            document,
+            "Choice",
+            &["choice"],
+            &json!({
+                "kind": "union",
+                "tag": { "in": "body", "property": "kind" },
+                "variants": [{ "tag": "due", "schema": "Due" }],
+            }),
+        )
+    })?;
+    let (_, refusals) = printed_schemas(&ir)?;
+    let mut messages: Vec<String> = refusals
+        .into_iter()
+        .map(|refusal| format!("{}: {}", refusal.code, refusal.message))
+        .collect();
+
+    messages.sort_unstable();
+
+    assert_eq!(
+        messages,
+        [
+            "name.collision: The member at /schemas/Due/properties/0 and the member at \
+             /schemas/Due/properties/1 both give the Go name 'DueID'.",
+            "name.collision: The type at /schemas/LevelHigh/name and the enum value at \
+             /enums/Level/values/0 both give the Go name 'LevelHigh'.",
+            "name.collision: The union variant at /schemas/Choice/variants/0 and the type at \
+             /schemas/ChoiceDueVariant/name both give the Go name 'ChoiceDueVariant'.",
+        ]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn an_object_no_json_satisfies_is_refused_at_each_member_of_the_cycle() -> TestResult {
+    let refused = refused(|document| {
+        let member = |schema: &str| property("held", &reference(schema), &json!({}));
+
+        add_object(document, "Egg", &["egg"], &[member("Hen")])?;
+        add_object(document, "Hen", &["hen"], &[member("Egg")])?;
+        add_object(document, "Farm", &["farm"], &[member("Hen")])
+    })?;
+
+    assert_eq!(
+        refused,
+        places(&[
+            ("schema.recursion.endless", "/schemas/Egg/properties/0/type"),
+            ("schema.recursion.endless", "/schemas/Hen/properties/0/type"),
+        ])
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_name_without_a_word_is_refused() -> TestResult {
+    let refused = refused(|document| {
+        add_object(
+            document,
+            "Signs",
+            &["signs"],
+            &[property("$$", &text(), &json!({}))],
+        )
+    })?;
+
+    assert_eq!(
+        refused,
+        places(&[("name.segment.missing", "/schemas/Signs/properties/0")])
+    );
+
+    Ok(())
+}
+
+#[test]
+fn the_forms_no_app_needs_yet_are_refused_by_name() -> TestResult {
+    let refused = refused(|document| {
+        let wide = json!({
+            "kind": "scalar", "type": "integer", "format": "int64", "refinements": {}
+        });
+        let file = json!({ "kind": "file", "media": ["image/png"], "maxBytes": 10 });
+        let defaulted = json!({ "optional": true, "default": "draft" });
+
+        add_object(
+            document,
+            "Waiting",
+            &["waiting"],
+            &[
+                property("size", &wide, &json!({})),
+                property("state", &text(), &defaulted),
+                property("scan", &file, &json!({})),
+            ],
+        )?;
+        add_schema(
+            document,
+            "Labels",
+            &["labels"],
+            &json!({ "kind": "map", "values": text() }),
+        )?;
+        add_schema(
+            document,
+            "Event",
+            &["event"],
+            &json!({
+                "kind": "union",
+                "tag": { "in": "header", "name": "X-Event" },
+                "variants": [{ "tag": "waiting", "schema": "Waiting" }],
+            }),
+        )
+    })?;
+
+    assert_eq!(
+        refused,
+        places(&[
+            ("schema.union.header.unsupported", "/schemas/Event/tag"),
+            ("schema.map.unsupported", "/schemas/Labels"),
+            (
+                "format.wide.unsupported",
+                "/schemas/Waiting/properties/0/type/format"
+            ),
+            (
+                "member.default.unsupported",
+                "/schemas/Waiting/properties/1/default"
+            ),
+            (
+                "type.file.unsupported",
+                "/schemas/Waiting/properties/2/type"
+            ),
+        ])
+    );
+
+    Ok(())
+}
