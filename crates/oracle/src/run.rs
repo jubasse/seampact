@@ -1,5 +1,5 @@
 //! One oracle run: every selected fixture compiled by the subject and compared with its expected
-//! files under the intended differences, then the whole-tree and rule-id checks.
+//! files, then the whole-tree and rule-id checks.
 
 use std::collections::HashSet;
 use std::time::Duration;
@@ -20,7 +20,7 @@ use crate::stabilized::stabilized_text;
 use crate::time_limit::FixtureTimer;
 use crate::verdict::{FirstFailure, ServiceCalls, Verdict};
 use crate::{
-    ApiDeltas, BlessedFile, ExcludedFixtures, ExpectedDelta, ExpectedFilesUse, Fixture,
+    ApiDeltas, ApiRecord, BlessedFile, ExcludedFixtures, ExpectedDelta, ExpectedFilesUse, Fixture,
     FixtureGlob, HalfInput, OracleError, OracleSubject, OutputFile, OutputKind, RULE_COVERAGE_FILE,
     SubjectAnswer, TimeLimitAction, rule_id_check,
 };
@@ -70,9 +70,6 @@ const DELTA_EXTENSION: &str = ".json";
 
 /// The extension of a half's diagnostics file, which replaces the delta's.
 const HALF_DIAGNOSTICS_EXTENSION: &str = ".diagnostics.json";
-
-/// The text of an absent half diagnostics file: the half reported nothing.
-const NO_HALF_DIAGNOSTICS: &str = "[]\n";
 
 /// Runs the oracle on the repository at `repository_root` with `subject` as the compiler.
 ///
@@ -333,9 +330,7 @@ impl Run<'_> {
             self.compare_compilation(fixture, expected_files, &mut tally)?;
         }
 
-        if !self.excluded.halves.contains_key(&fixture.path) {
-            self.compare_halves(fixture, expected_files, &mut tally)?;
-        }
+        self.compare_halves(fixture, expected_files, &mut tally)?;
 
         self.verdict.fixtures += 1;
 
@@ -444,6 +439,9 @@ impl Run<'_> {
         Ok(())
     }
 
+    /// Compares each half alone, from the expected files before it, then holds the expected files
+    /// to what a run of the whole compiler records, unless one half is selected. A bless writes
+    /// what is recorded.
     fn compare_halves(
         &mut self,
         fixture: &Fixture,
@@ -451,9 +449,26 @@ impl Run<'_> {
         tally: &mut FixtureTally,
     ) -> Result<(), OracleError> {
         if self.selection.blesses() {
-            return self.bless_halves(fixture, expected_files, tally);
+            return self.check_recorded_halves(fixture, expected_files, tally);
         }
 
+        if !self.excluded.halves.contains_key(&fixture.path) {
+            self.compare_each_half(fixture, expected_files, tally)?;
+        }
+
+        if self.selection.half.is_none() {
+            self.check_recorded_halves(fixture, expected_files, tally)?;
+        }
+
+        Ok(())
+    }
+
+    fn compare_each_half(
+        &mut self,
+        fixture: &Fixture,
+        expected_files: &ExpectedFiles,
+        tally: &mut FixtureTally,
+    ) -> Result<(), OracleError> {
         let deltas_by_api = self.expected_deltas_by_api(fixture, expected_files)?;
 
         for (api, deltas) in &deltas_by_api {
@@ -496,15 +511,22 @@ impl Run<'_> {
         Ok(())
     }
 
-    /// Blesses the halves and the schema calls the subject records for `fixture`; an expected one
-    /// it no longer records, of an api renamed or gone for instance, goes.
-    fn bless_halves(
+    /// Compares, or blesses, the halves and schema calls the subject records with the expected
+    /// files, over the names of both: neither side has a file alone. A fixture excluded from
+    /// halves records none.
+    fn check_recorded_halves(
         &mut self,
         fixture: &Fixture,
         expected_files: &ExpectedFiles,
         tally: &mut FixtureTally,
     ) -> Result<(), OracleError> {
-        let records = match self.subject.record_halves(fixture) {
+        let answer = if self.excluded.halves.contains_key(&fixture.path) {
+            SubjectAnswer::Ported(Vec::new())
+        } else {
+            self.subject.record_halves(fixture)
+        };
+
+        let records = match answer {
             SubjectAnswer::Ported(records) => records,
             SubjectAnswer::NotPorted => {
                 self.refuse_to_bless_not_ported(&format!("{} (halves)", fixture.path));
@@ -520,22 +542,58 @@ impl Run<'_> {
             }
         };
 
-        let mut recorded_names = HashSet::new();
+        let recorded_files = self.recorded_files(fixture, &records)?;
 
-        for record in &records {
+        for (name, recorded_text) in &recorded_files {
+            let expected_text = expected_files.get(name).map(String::as_str);
+
+            self.check_recorded_file(
+                fixture,
+                name,
+                expected_text,
+                recorded_text.as_deref(),
+                tally,
+            )?;
+        }
+
+        // A run of one half records nothing about the others: it says nothing of their files.
+        if self.selection.half.is_some() {
+            return Ok(());
+        }
+
+        let unrecorded_files = expected_files.iter().filter(|(name, _)| {
+            (name.starts_with(HALVES_PREFIX) || name.starts_with(SCHEMA_CALLS_PREFIX))
+                && !recorded_files.contains_key(*name)
+        });
+
+        for (name, expected_text) in unrecorded_files {
+            self.check_recorded_file(fixture, name, Some(expected_text), None, tally)?;
+        }
+
+        Ok(())
+    }
+
+    /// The expected files `records` give for the selected halves, by name in run order; no text
+    /// for the diagnostics file of a half that reported nothing. A bless counts the recorded
+    /// calls as matched, which the replay does in a comparison.
+    fn recorded_files(
+        &mut self,
+        fixture: &Fixture,
+        records: &[ApiRecord],
+    ) -> Result<IndexMap<String, Option<String>>, OracleError> {
+        let mut files = IndexMap::new();
+
+        for record in records {
             for (position, half) in (1..).zip(&record.halves) {
                 if !self.selection.includes_half(&half.half) {
                     continue;
                 }
 
                 let name = half_delta_file(&record.api, position, &half.half);
-                let delta = indented_json(&half.output.delta);
                 let diagnostics_name = self.half_diagnostics_name_of(fixture, &name)?;
-                let diagnostics = indented_json(&half.output.diagnostics);
 
-                self.compare_file(fixture, &name, None, Some(&delta), tally)?;
-                self.compare_file(fixture, &diagnostics_name, None, Some(&diagnostics), tally)?;
-                recorded_names.extend([name, diagnostics_name]);
+                files.insert(name, Some(indented_json(&half.output.delta)));
+                files.insert(diagnostics_name, half_report_text(&half.output.diagnostics));
             }
 
             let calls = &record.schema_calls;
@@ -545,30 +603,38 @@ impl Run<'_> {
             }
 
             let answers = calls.iter().map(|call| call.answer.clone()).collect();
-            let text = indented_json(&replayed_calls_value(calls, answers));
-            let name = schema_calls_file(&record.api);
 
-            self.count_service_calls(|counts| {
-                counts.matched += calls.len();
-                counts.total += calls.len();
-            });
-            self.compare_file(fixture, &name, None, Some(&text), tally)?;
-            recorded_names.insert(name);
-        }
-
-        // A run of one half records nothing about the others: it removes none of their files.
-        if self.selection.half.is_none() {
-            let gone_names = expected_files.keys().filter(|name| {
-                (name.starts_with(HALVES_PREFIX) || name.starts_with(SCHEMA_CALLS_PREFIX))
-                    && !recorded_names.contains(*name)
-            });
-
-            for name in gone_names {
-                self.compare_file(fixture, name, None, None, tally)?;
+            if self.selection.blesses() {
+                self.count_service_calls(|counts| {
+                    counts.matched += calls.len();
+                    counts.total += calls.len();
+                });
             }
+
+            files.insert(
+                schema_calls_file(&record.api),
+                Some(indented_json(&replayed_calls_value(calls, answers))),
+            );
         }
 
-        Ok(())
+        Ok(files)
+    }
+
+    /// Compares or blesses one file of [`Self::check_recorded_halves`]; a file its half run alone
+    /// already failed is not listed twice.
+    fn check_recorded_file(
+        &mut self,
+        fixture: &Fixture,
+        name: &str,
+        expected_text: Option<&str>,
+        recorded_text: Option<&str>,
+        tally: &mut FixtureTally,
+    ) -> Result<(), OracleError> {
+        if self.verdict.failing_files.holds(&fixture.path, name) {
+            return Ok(());
+        }
+
+        self.compare_file(fixture, name, expected_text, recorded_text, tally)
     }
 
     fn half_diagnostics_name_of(
@@ -644,16 +710,13 @@ impl Run<'_> {
         )?;
 
         let diagnostics_name = self.half_diagnostics_name_of(fixture, step.name)?;
-        let expected_diagnostics = expected_files
-            .get(&diagnostics_name)
-            .map_or(NO_HALF_DIAGNOSTICS, String::as_str);
-        let actual_diagnostics = indented_json(&output.diagnostics);
+        let actual_diagnostics = half_report_text(&output.diagnostics);
 
         self.compare_file(
             fixture,
             &diagnostics_name,
-            Some(expected_diagnostics),
-            Some(&actual_diagnostics),
+            expected_files.get(&diagnostics_name).map(String::as_str),
+            actual_diagnostics.as_deref(),
             tally,
         )
     }
@@ -800,8 +863,7 @@ impl Run<'_> {
         Ok(())
     }
 
-    /// Keeps what the run produced for the expected file `name`: none, and a half that reported
-    /// nothing, delete it.
+    /// Keeps what the run produced for the expected file `name`: none deletes it.
     fn bless_file(
         &mut self,
         fixture: &Fixture,
@@ -809,12 +871,9 @@ impl Run<'_> {
         actual_text: Option<&str>,
         tally: &mut FixtureTally,
     ) {
-        let is_half_report =
-            OutputFile::of(name).is_some_and(|file| file.output == OutputKind::HalfDiagnostics);
         let path = self.expected_path(fixture, name);
-        let written = actual_text.filter(|text| !(is_half_report && *text == NO_HALF_DIAGNOSTICS));
 
-        self.verdict.blessed.push(match written {
+        self.verdict.blessed.push(match actual_text {
             Some(text) => BlessedFile::written(path, text),
             None => BlessedFile::removed(path),
         });
@@ -895,6 +954,13 @@ fn half_diagnostics_name(delta_name: &str) -> Option<String> {
     delta_name
         .strip_suffix(DELTA_EXTENSION)
         .map(|stem| format!("{stem}{HALF_DIAGNOSTICS_EXTENSION}"))
+}
+
+/// The text of a half diagnostics file, none for a half that reported nothing: it has no file.
+fn half_report_text(diagnostics: &JsonValue) -> Option<String> {
+    let reports_nothing = matches!(diagnostics, JsonValue::Array(entries) if entries.is_empty());
+
+    (!reports_nothing).then(|| indented_json(diagnostics))
 }
 
 /// The delta file beside the half diagnostics file `name`, `None` for any other file.

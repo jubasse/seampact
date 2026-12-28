@@ -149,9 +149,12 @@ pub trait OracleSubject {
     ) -> SubjectAnswer<Vec<Option<JsonValue>>>;
 
     /// Compiles `fixture` and records what each half of each api did: a bless writes the halves
-    /// and the schema calls from this, never from the expected files that are there.
+    /// and the schema calls from this, never from the expected files that are there, and a
+    /// comparison of every half fails on an expected file that differs from them, is missing or
+    /// is not among them.
     ///
-    /// A subject that cannot record answers [`SubjectAnswer::NotPorted`], which fails a bless.
+    /// A subject that cannot record answers [`SubjectAnswer::NotPorted`], which fails a bless and
+    /// leaves a comparison to the halves run alone.
     fn record_halves(&self, _fixture: &Fixture) -> SubjectAnswer<Vec<ApiRecord>> {
         SubjectAnswer::NotPorted
     }

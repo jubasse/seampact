@@ -66,8 +66,9 @@ sym	crates/oracle/src/expected.rs	schema_calls_file	function	pub		The schema-cal
 file	crates/oracle/src/failing_files.rs	Every file a run fails on, with its mismatch kinds and the lines around its first mismatch, listed per fixture for `cargo xtask oracle --...
 sym	crates/oracle/src/failing_files.rs	FailingFile	struct	pub		One file with a mismatch no difference accepts.
 sym	crates/oracle/src/failing_files.rs	FailingFiles	struct	pub		The failing files of a run, in run order.
-sym	crates/oracle/src/failing_files.rs	FailingFiles.files	method	pub	7	The failing files, in run order.
+sym	crates/oracle/src/failing_files.rs	FailingFiles.files	method	pub	8	The failing files, in run order.
 sym	crates/oracle/src/failing_files.rs	FailingFiles.fmt	method	public	3	
+sym	crates/oracle/src/failing_files.rs	FailingFiles.holds	method	pub(crate)		Whether `file` of `fixture` already failed.
 sym	crates/oracle/src/failing_files.rs	FailingFiles.is_empty	method	pub		Whether no file fails.
 sym	crates/oracle/src/failing_files.rs	FailingFiles.note	method	pub(crate)		Notes one mismatch of `file`: the first of a file builds its [`FirstFailure`] with `first`, the next ones only count.
 sym	crates/oracle/src/failing_files.rs	MAX_CONTEXT_LINES_PER_FILE	constant	pub		The most context lines listed for one side of one file; the others are counted.
@@ -216,24 +217,25 @@ sym	crates/oracle/src/rule_ids.rs	StageRuleIds	struct	pub		The rule ids one stag
 sym	crates/oracle/src/rule_ids.rs	check_rule_ids	function	pub		Holds the registry against the keys of `rule-coverage.json`.
 sym	crates/oracle/src/rule_ids.rs	coverage_keys	function	private	3	
 sym	crates/oracle/src/rule_ids.rs	rule_id_check	function	pub	2	Holds the registry against a set of coverage keys.
-file	crates/oracle/src/run.rs	One oracle run: every selected fixture compiled by the subject and compared with its expected files under the intended differences, then ...
+file	crates/oracle/src/run.rs	One oracle run: every selected fixture compiled by the subject and compared with its expected files, then the whole-tree and rule-id checks.
 sym	crates/oracle/src/run.rs	DELTA_EXTENSION	constant	private		The extension of a half's delta file.
 sym	crates/oracle/src/run.rs	DeltaStep	struct	private		One expected delta with its file name and the deltas before it in the same api.
 sym	crates/oracle/src/run.rs	FixtureTally	struct	private		What comparing one fixture's files found.
 sym	crates/oracle/src/run.rs	HALF_DIAGNOSTICS_EXTENSION	constant	private		The extension of a half's diagnostics file, which replaces the delta's.
 sym	crates/oracle/src/run.rs	HALVES_PREFIX	constant	private		The halves directory of a fixture's expected files.
-sym	crates/oracle/src/run.rs	NO_HALF_DIAGNOSTICS	constant	private		The text of an absent half diagnostics file: the half reported nothing.
 sym	crates/oracle/src/run.rs	NamedDeltas	struct	private		The expected deltas of one api in run order, and the file name of each.
 sym	crates/oracle/src/run.rs	NamedDeltas.push	method	private	3	
 sym	crates/oracle/src/run.rs	NamedDeltas.steps	method	private		Every delta in run order, each with the ones before it.
 sym	crates/oracle/src/run.rs	Run	struct	private	3	The state of one run.
-sym	crates/oracle/src/run.rs	Run.bless_file	method	private	2	Keeps what the run produced for the expected file `name`: none, and a half that reported nothing, delete it.
-sym	crates/oracle/src/run.rs	Run.bless_halves	method	private	2	Blesses the halves and the schema calls the subject records for `fixture`; an expected one it no longer records, of an api renamed or gon...
+sym	crates/oracle/src/run.rs	Run.bless_file	method	private	2	Keeps what the run produced for the expected file `name`: none deletes it.
+sym	crates/oracle/src/run.rs	Run.check_recorded_file	method	private	3	Compares or blesses one file of [`Self::check_recorded_halves`]; a file its half run alone already failed is not listed twice.
+sym	crates/oracle/src/run.rs	Run.check_recorded_halves	method	private	3	Compares, or blesses, the halves and schema calls the subject records with the expected files, over the names of both: neither side has a...
 sym	crates/oracle/src/run.rs	Run.compare_compilation	method	private	2	
-sym	crates/oracle/src/run.rs	Run.compare_file	method	private	9	
+sym	crates/oracle/src/run.rs	Run.compare_each_half	method	private	2	
+sym	crates/oracle/src/run.rs	Run.compare_file	method	private	6	
 sym	crates/oracle/src/run.rs	Run.compare_fixture	method	private	2	
 sym	crates/oracle/src/run.rs	Run.compare_half	method	private	2	
-sym	crates/oracle/src/run.rs	Run.compare_halves	method	private	2	
+sym	crates/oracle/src/run.rs	Run.compare_halves	method	private	2	Compares each half alone, from the expected files before it, then holds the expected files to what a run of the whole compiler records, u...
 sym	crates/oracle/src/run.rs	Run.compare_service_replay	method	private	2	Answers the recorded calls of `api` with the subject's schema service and compares the answers with the recorded ones.
 sym	crates/oracle/src/run.rs	Run.count_service_calls	method	private	4	
 sym	crates/oracle/src/run.rs	Run.expected_deltas_by_api	method	private	2	The expected deltas of each api with expected halves, in run order, keyed by api in file name order; each delta beside its file name.
@@ -243,6 +245,7 @@ sym	crates/oracle/src/run.rs	Run.half_diagnostics_name_of	method	private	2
 sym	crates/oracle/src/run.rs	Run.note_failure	method	private	2	Keeps the first failure of the run, and every failing file with its first mismatch.
 sym	crates/oracle/src/run.rs	Run.note_internal_error	method	private	6	Fails the run on a subject's internal error, as a problem naming where it happened.
 sym	crates/oracle/src/run.rs	Run.recorded_calls	method	private	2	The recorded schema service calls of `api`, none when the fixture has no file for it.
+sym	crates/oracle/src/run.rs	Run.recorded_files	method	private	4	The expected files `records` give for the selected halves, by name in run order; no text for the diagnostics file of a half that reported...
 sym	crates/oracle/src/run.rs	Run.refuse_to_bless_not_ported	method	private	5	Fails a bless run on an output the subject cannot produce yet, so nothing is written.
 sym	crates/oracle/src/run.rs	Run.report_misnamed_half_files	method	private	2	A file under `halves/` that is not `halves/<api>/<NN>-<half>.json` is compared by no path: it is a problem, never dropped.
 sym	crates/oracle/src/run.rs	SCHEMA_CALLS_PREFIX	constant	private		The schema service call logs of a fixture's expected files, compared by the service replay.
@@ -255,6 +258,7 @@ sym	crates/oracle/src/run.rs	compiled_only	function	private	2	The mismatch of a 
 sym	crates/oracle/src/run.rs	delta_name_of	function	private	2	The delta file beside the half diagnostics file `name`, `None` for any other file.
 sym	crates/oracle/src/run.rs	expected_files_of	function	private	2	The expected files of each fixture, every one checked to be JSON: a file no reader can parse fails the run whatever the subject has ported.
 sym	crates/oracle/src/run.rs	half_diagnostics_name	function	private	2	The diagnostics file beside the delta file `delta_name`, `None` for a name with no `.json`.
+sym	crates/oracle/src/run.rs	half_report_text	function	private	3	The text of a half diagnostics file, none for a half that reported nothing: it has no file.
 sym	crates/oracle/src/run.rs	refuse_unknown_half	function	private	2	
 sym	crates/oracle/src/run.rs	replayed_calls_value	function	private	3	The schema-calls file the subject's answers give: the recorded calls with their answers replaced, an absent answer omitted.
 sym	crates/oracle/src/run.rs	run_oracle	function	pub		Runs the oracle on the repository at `repository_root` with `subject` as the compiler.
