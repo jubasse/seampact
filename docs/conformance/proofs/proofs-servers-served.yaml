@@ -11,7 +11,9 @@ proofs:
       - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
   - id: CHK-061
     tests:
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#a handler whose status, error code or body the operation does not declare fails to type-check"
+      - 'nextjs: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredCode'
+      - 'nextjs: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredStatus'
+      - 'nextjs: scripts/consumers/targets/server-types/src/contract-types.mts#WrongBody'
       - "api-platform: php/symfony/tests/HandlerReturnTypeTest.php#testAHandlerReturningItsOperationsResultLoads"
       - "api-platform: php/symfony/tests/HandlerReturnTypeTest.php#testAHandlerReturningAnotherTypeThanItsOperationsResultIsRefusedWhenTheClassLoads"
       - "api-platform: php/symfony/tests/HandlerReturnTypeTest.php#testAHandlerReturningAnotherOperationsResultIsRefusedWhenTheClassLoads"
@@ -33,10 +35,10 @@ proofs:
       - "api-platform: php/ir/tests/IrReaderTest.php#testRefusesUnknownKind"
   - id: CHK-086
     tests:
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#the decide request is typed per right and rule of the contract"
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#the decide request of a right carries the right's declared params type"
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#the decide request of a rule carries the rule's declared params type"
-      - "nextjs: packages/targets/codegen-nextjs/src/generation-proofs.test.ts#the decide request of a right or rule without params admits no params"
+      - 'nextjs: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRights'
+      - 'nextjs: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRules'
+      - 'nextjs: scripts/consumers/targets/server-types/src/contract-types.mts#noRightParams'
+      - 'nextjs: scripts/consumers/targets/server-types/src/contract-types.mts#noRuleParams'
       - "api-platform: php/symfony/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARightCarriesItsGeneratedParamsClass"
       - "api-platform: php/symfony/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARuleCarriesItsGeneratedParamsClass"
       - "api-platform: php/symfony/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARightWithoutParamsCarriesNone"
