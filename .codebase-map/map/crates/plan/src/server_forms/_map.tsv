@@ -98,6 +98,7 @@ sym	crates/plan/src/server_forms/refusals.rs	INCONSISTENT_FIX	constant	private		
 sym	crates/plan/src/server_forms/refusals.rs	OPERATION_FIX	constant	pub		The fix of a form an operation uses.
 sym	crates/plan/src/server_forms/refusals.rs	Refusals	struct	pub	2	Why a native server target writes no file, collected while it plans.
 sym	crates/plan/src/server_forms/refusals.rs	Refusals.add	method	pub		Adds a refusal of `code` at `at`; the same code at the same place is kept once, at [`Refusals::into_refusals`].
+sym	crates/plan/src/server_forms/refusals.rs	Refusals.add_at_free_places	method	pub		Adds the refusals another plan of the same contract gave, but for a place that has one already.
 sym	crates/plan/src/server_forms/refusals.rs	Refusals.inconsistent	method	pub		An IR that breaks a rule the compiler guarantees, such as a reference to a missing schema.
 sym	crates/plan/src/server_forms/refusals.rs	Refusals.into_refusals	method	pub	2	The refusals in the order they were found, a code at one place once, the first kept.
 sym	crates/plan/src/server_forms/refusals.rs	Refusals.is_empty	method	pub		Whether nothing is refused yet.

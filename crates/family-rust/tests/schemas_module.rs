@@ -5,7 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-use seampact_family_rust::{MODULE_LINTS, rust_names, schemas_module};
+use seampact_family_rust::{MODULE_LINTS, rust_names, schemas_module, validate_module};
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
@@ -256,6 +256,15 @@ fn printed_schemas(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
     Ok((text, refusals.into_refusals()))
 }
 
+/// The `validate` module of `ir`, whose readers the test of the crate reaches through `read_body`.
+fn printed_validation(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+    let text = validate_module(ir, &names, &mut refusals)?;
+
+    Ok((text, refusals.into_refusals()))
+}
+
 fn assert_succeeds(what: &str, output: &Output) {
     assert!(
         output.status.success(),
@@ -266,7 +275,7 @@ fn assert_succeeds(what: &str, output: &Output) {
 }
 
 /// A crate that holds `schemas` and uses the runtime of this repository, under its lock file.
-fn crate_with(schemas: &str) -> TestResult<PathBuf> {
+fn crate_with(schemas: &str, validation: &str) -> TestResult<PathBuf> {
     let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("schemas-crate");
     let manifest = format!(
         "[package]\nname = \"generated-schemas\"\nversion = \"0.0.0\"\nedition = \"2024\"\n\n\
@@ -280,10 +289,11 @@ fn crate_with(schemas: &str) -> TestResult<PathBuf> {
     fs::copy(RUNTIME_LOCK_FILE, root.join("Cargo.lock"))?;
     fs::write(
         root.join("src/lib.rs"),
-        format!("{MODULE_LINTS}\npub mod schemas;\n"),
+        format!("{MODULE_LINTS}\npub mod schemas;\nmod validate;\n"),
     )?;
     fs::write(root.join("src/main.rs"), APP)?;
     fs::write(root.join("src/schemas.rs"), schemas)?;
+    fs::write(root.join("src/validate.rs"), validation)?;
     fs::write(root.join("tests/wire_names.rs"), WIRE_NAMES_TEST)?;
 
     Ok(root)
@@ -310,13 +320,24 @@ fn cargo(root: &Path, arguments: &[&str]) -> std::io::Result<Output> {
 
 #[test]
 fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
-    let (schemas, refusals) = printed_schemas(&contract_with_every_form()?)?;
+    let ir = contract_with_every_form()?;
+    let (schemas, refusals) = printed_schemas(&ir)?;
 
     assert_eq!(refusals, []);
 
-    let root = crate_with(&schemas)?;
+    let (validation, refusals) = printed_validation(&ir)?;
+
+    assert_eq!(refusals, []);
+
+    let root = crate_with(&schemas, &validation)?;
     let formatting = Command::new("rustfmt")
-        .args(["--edition", "2024", "--check", "src/schemas.rs"])
+        .args([
+            "--edition",
+            "2024",
+            "--check",
+            "src/schemas.rs",
+            "src/validate.rs",
+        ])
         .current_dir(&root)
         .output()?;
 

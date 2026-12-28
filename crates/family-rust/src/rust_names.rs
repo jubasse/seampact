@@ -19,7 +19,7 @@ const NO_SEGMENT_CODE: &str = "name.segment.missing";
 /// The refusal code of a name ADR 0007 builds no identifier from.
 const INVALID_CODE: &str = "name.invalid";
 
-/// The names of an api's `schemas` module.
+/// The names of an api's generated modules.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct RustNames {
     /// The type of each schema, by schema id.
@@ -32,9 +32,11 @@ pub struct RustNames {
     pub enum_variants: IndexMap<String, IndexMap<String, String>>,
     /// The variant of each tag of each union schema, by schema id then tag.
     pub union_variants: IndexMap<String, IndexMap<String, String>>,
+    /// The function of each operation, by operation id.
+    pub operation_functions: IndexMap<String, String>,
 }
 
-/// The names of `ir`'s schemas and enums.
+/// The names of `ir`'s schemas, enums and operations.
 ///
 /// Two names of one scope that are equal once written in Rust are refused as `name.collision`, naming both.
 ///
@@ -57,7 +59,7 @@ pub fn rust_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<RustNames,
             KnownSchemaRef::Union(union) => &union.name,
         };
 
-        if let Some(type_name) = module.type_name(name, at.below(&["name"]), refusals) {
+        if let Some(type_name) = module.planned_name(name, at.below(&["name"]), refusals) {
             names.schema_types.insert(schema_id.to_string(), type_name);
         }
 
@@ -79,7 +81,8 @@ pub fn rust_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<RustNames,
     for (enum_id, enumeration) in &ir.enums {
         let at = IrLocation::enum_location(enum_id.as_str());
 
-        if let Some(type_name) = module.type_name(&enumeration.name, at.below(&["name"]), refusals)
+        if let Some(type_name) =
+            module.planned_name(&enumeration.name, at.below(&["name"]), refusals)
         {
             names.enum_types.insert(enum_id.to_string(), type_name);
         }
@@ -87,6 +90,18 @@ pub fn rust_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<RustNames,
         let variants = enum_variants(enumeration, &at, refusals)?;
 
         names.enum_variants.insert(enum_id.to_string(), variants);
+    }
+
+    let mut functions = Scope::new("operation");
+
+    for (index, operation) in ir.operations.iter().enumerate() {
+        let at = IrLocation::operation_location(index, operation.id.clone()).below(&["name"]);
+
+        if let Some(function) = functions.planned_name(&operation.name, at, refusals) {
+            names
+                .operation_functions
+                .insert(operation.id.to_string(), function);
+        }
     }
 
     Ok(names)
@@ -175,7 +190,7 @@ impl Scope {
         }
     }
 
-    fn type_name(
+    fn planned_name(
         &mut self,
         name: &IrName,
         at: IrLocation,

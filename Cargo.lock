@@ -2092,6 +2092,7 @@ name = "seampact-family-rust"
 version = "2.0.0-alpha.1"
 dependencies = [
  "indexmap",
+ "regex",
  "seampact-code-model",
  "seampact-diagnostics",
  "seampact-ir",

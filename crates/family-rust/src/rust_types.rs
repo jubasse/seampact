@@ -57,12 +57,16 @@ impl<'run> RustTypes<'run> {
     ) -> String {
         let plain = self.plain_type(&property.r#type, at, refusals);
 
-        match &property.r#type {
-            TypeUse::Ref(reference) if self.holds(&reference.schema, owner) => {
-                format!("Box<{plain}>")
-            }
-            _ => plain,
+        if self.is_boxed(owner, property) {
+            return format!("Box<{plain}>");
         }
+
+        plain
+    }
+
+    /// Whether the member's own value leads back to `owner`, the object that has it.
+    pub(crate) fn is_boxed(self, owner: &SchemaId, property: &Property) -> bool {
+        matches!(&property.r#type, TypeUse::Ref(reference) if self.holds(&reference.schema, owner))
     }
 
     fn plain_type(self, type_use: &TypeUse, at: &IrLocation, refusals: &mut Refusals) -> String {

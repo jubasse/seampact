@@ -9,6 +9,7 @@ publish.workspace = true
 
 [dependencies]
 indexmap.workspace = true
+regex.workspace = true
 seampact-code-model.workspace = true
 seampact-diagnostics.workspace = true
 seampact-ir.workspace = true

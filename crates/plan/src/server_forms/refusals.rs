@@ -80,6 +80,19 @@ impl Refusals {
         self.waiting_with_fix(form, description, at, delivery, OPERATION_FIX);
     }
 
+    /// Adds the refusals another plan of the same contract gave, but for a place that has one already.
+    pub fn add_at_free_places(&mut self, refusals: Vec<Refusal>) {
+        for refusal in refusals {
+            let is_taken = self.refusals.iter().any(|earlier| {
+                earlier.operation == refusal.operation && earlier.member == refusal.member
+            });
+
+            if !is_taken {
+                self.refusals.push(refusal);
+            }
+        }
+    }
+
     /// A form a later release, or a consumer, brings, with the fix that suits it.
     pub fn waiting_with_fix(
         &mut self,

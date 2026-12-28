@@ -1,12 +1,19 @@
 //! The text of a Rust file, laid out as `rustfmt` leaves it under its default configuration.
 
-const INDENT: &str = "    ";
+/// One level of indentation.
+pub(crate) const INDENT: &str = "    ";
 /// The longest line `rustfmt` writes (`max_width`).
-const LINE_WIDTH: usize = 100;
+pub(crate) const LINE_WIDTH: usize = 100;
 /// The widest arguments of an attribute `rustfmt` keeps on one line (`attr_fn_like_width`).
 const ATTRIBUTE_WIDTH: usize = 70;
 /// The widest arguments of a call `rustfmt` keeps on one line (`fn_call_width`).
-const CALL_WIDTH: usize = 60;
+pub(crate) const CALL_WIDTH: usize = 60;
+/// The widest array `rustfmt` keeps on one line (`array_width`).
+const ARRAY_WIDTH: usize = 60;
+/// The widest items of an array that `rustfmt` writes several to a line (`short_array_element_width_threshold`).
+const SHORT_ITEM_WIDTH: usize = 10;
+/// The widest fields of a struct value `rustfmt` keeps on one line (`struct_lit_width`).
+const STRUCT_VALUE_WIDTH: usize = 18;
 
 /// Writes a Rust file line by line, at the current depth.
 #[derive(Debug, Clone, Default)]
@@ -31,6 +38,12 @@ impl RustWriter {
 
     /// Writes one line.
     pub fn line(&mut self, line: &str) {
+        if line.is_empty() {
+            self.text.push('\n');
+
+            return;
+        }
+
         for _ in 0..self.depth {
             self.text.push_str(INDENT);
         }
@@ -55,6 +68,11 @@ impl RustWriter {
 
     /// Writes `header {`, then `body` one level deeper, then `}`; `header {}` for an empty body.
     pub fn block(&mut self, header: &str, body: impl FnOnce(&mut Self)) {
+        self.block_with_end(header, body, "}");
+    }
+
+    /// Writes a block that ends with `end` instead of `}`.
+    pub(crate) fn block_with_end(&mut self, header: &str, body: impl FnOnce(&mut Self), end: &str) {
         let mut inner = Self {
             text: String::new(),
             depth: self.depth + 1,
@@ -63,14 +81,14 @@ impl RustWriter {
         body(&mut inner);
 
         if inner.text.is_empty() {
-            self.line(&format!("{header} {{}}"));
+            self.line(&format!("{header} {{{end}"));
 
             return;
         }
 
         self.line(&format!("{header} {{"));
         self.text.push_str(&inner.text);
-        self.line("}");
+        self.line(end);
     }
 
     /// Writes `body` one level deeper.
@@ -98,9 +116,113 @@ impl RustWriter {
         self.list(opening, arguments, closing, CALL_WIDTH, LastItem::WithComma);
     }
 
+    /// Writes a call whose first argument is the array `items`, borrowed, and whose second is `last`.
+    pub(crate) fn call_with_array(
+        &mut self,
+        opening: &str,
+        items: &[String],
+        last: &str,
+        closing: &str,
+    ) {
+        let array = format!("&[{}]", items.join(", "));
+        let line = format!("{opening}{array}, {last}{closing}");
+
+        if array.chars().count() + ", ".len() + last.len() <= CALL_WIDTH && self.fits(&line) {
+            self.line(&line);
+
+            return;
+        }
+
+        self.line(opening);
+        self.indented(|inner| {
+            inner.array(items);
+            inner.line(&format!("{last},"));
+        });
+        self.line(closing);
+    }
+
+    /// Writes the borrowed array `items`, then a comma.
+    fn array(&mut self, items: &[String]) {
+        let on_one_line = items.join(", ");
+
+        if on_one_line.chars().count() <= ARRAY_WIDTH {
+            self.line(&format!("&[{on_one_line}],"));
+
+            return;
+        }
+
+        let is_short = items
+            .iter()
+            .all(|item| item.chars().count() <= SHORT_ITEM_WIDTH);
+
+        self.line("&[");
+        self.indented(|inner| {
+            if is_short {
+                inner.filled_lines(items);
+            } else {
+                for item in items {
+                    inner.line(&format!("{item},"));
+                }
+            }
+        });
+        self.line("],");
+    }
+
+    /// Writes `items` with a comma after each, as many to a line as fit.
+    fn filled_lines(&mut self, items: &[String]) {
+        let mut line = String::new();
+
+        for item in items {
+            let longer = if line.is_empty() {
+                format!("{item},")
+            } else {
+                format!("{line} {item},")
+            };
+
+            if self.fits(&longer) {
+                line = longer;
+            } else {
+                self.line(&line);
+                line = format!("{item},");
+            }
+        }
+
+        self.line(&line);
+    }
+
+    /// Writes a struct value of `fields`, between `opening` and `closing`.
+    pub(crate) fn struct_value(&mut self, opening: &str, fields: &[(&str, String)], closing: &str) {
+        let written: Vec<String> = fields
+            .iter()
+            .map(|(name, value)| format!("{name}: {value}"))
+            .collect();
+        let on_one_line = written.join(", ");
+
+        if fields.is_empty() {
+            self.line(&format!("{opening} {{}}{closing}"));
+        } else if on_one_line.chars().count() <= STRUCT_VALUE_WIDTH {
+            self.line(&format!("{opening} {{ {on_one_line} }}{closing}"));
+        } else {
+            self.block_with_end(
+                opening,
+                |body| {
+                    for (name, value) in fields {
+                        body.struct_field(name, value);
+                    }
+                },
+                &format!("}}{closing}"),
+            );
+        }
+    }
+
     /// Writes the public field `name` of a struct.
     pub fn field(&mut self, name: &str, type_text: &str) {
-        let field = format!("pub {name}: {type_text},");
+        self.struct_field(&format!("pub {name}"), type_text);
+    }
+
+    /// Writes `name: content,`, the content on its own line when both do not fit on one.
+    fn struct_field(&mut self, name: &str, content: &str) {
+        let field = format!("{name}: {content},");
 
         if self.fits(&field) {
             self.line(&field);
@@ -108,8 +230,8 @@ impl RustWriter {
             return;
         }
 
-        self.line(&format!("pub {name}:"));
-        self.indented(|inner| inner.line(&format!("{type_text},")));
+        self.line(&format!("{name}:"));
+        self.indented(|inner| inner.line(&format!("{content},")));
     }
 
     /// The text of the file.
