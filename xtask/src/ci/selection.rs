@@ -495,6 +495,17 @@ mod tests {
     }
 
     #[test]
+    fn a_shared_vector_selects_the_runtimes_that_read_it() {
+        let selection = selected(&["fixtures/vectors/digests.json"]);
+
+        assert_eq!(
+            selection.runtimes,
+            BTreeSet::from([Runtime::Rust, Runtime::Go])
+        );
+        assert!(selection.apps.is_empty());
+    }
+
+    #[test]
     fn a_runtime_selects_itself_alone() {
         for (path, runtime) in [
             ("rust/README.md", Runtime::Rust),
