@@ -13,7 +13,9 @@ use seampact_target::IrLocation;
 
 use crate::rust_names::RustNames;
 
-const TEXT: &str = "String";
+/// The module of the schemas, as the other generated files name it.
+const SCHEMAS_PATH: &str = "schemas::";
+pub(crate) const TEXT: &str = "String";
 const OPAQUE: &str = "::serde_json::Value";
 /// The number formats a contract sends as text, which `i64` and `String` alone would write wrong or leave unchecked.
 const WIDE_FORMATS: [&str; 2] = ["int64", "decimal"];
@@ -23,13 +25,28 @@ const WIDE_FORMATS: [&str; 2] = ["int64", "decimal"];
 pub struct RustTypes<'run> {
     ir: &'run ContractIr,
     names: &'run RustNames,
+    /// What stands before the name of a schema or an enum.
+    schemas_path: &'static str,
 }
 
 impl<'run> RustTypes<'run> {
-    /// The types of `ir`, under `names`.
+    /// The types of `ir`, under `names`, as the `schemas` module names them.
     #[must_use]
     pub const fn new(ir: &'run ContractIr, names: &'run RustNames) -> Self {
-        Self { ir, names }
+        Self {
+            ir,
+            names,
+            schemas_path: "",
+        }
+    }
+
+    /// The types of `ir`, under `names`, as a module beside `schemas` names them.
+    pub(crate) const fn beside_schemas(ir: &'run ContractIr, names: &'run RustNames) -> Self {
+        Self {
+            ir,
+            names,
+            schemas_path: SCHEMAS_PATH,
+        }
     }
 
     /// The type of `type_use`, an `Option` when it may be `null`.
@@ -69,7 +86,13 @@ impl<'run> RustTypes<'run> {
         matches!(&property.r#type, TypeUse::Ref(reference) if self.holds(&reference.schema, owner))
     }
 
-    fn plain_type(self, type_use: &TypeUse, at: &IrLocation, refusals: &mut Refusals) -> String {
+    /// The type of `type_use` when it is not `null`.
+    pub(crate) fn plain_type(
+        self,
+        type_use: &TypeUse,
+        at: &IrLocation,
+        refusals: &mut Refusals,
+    ) -> String {
         let Ok(known) = KnownTypeUseRef::try_from(type_use) else {
             refusals.unknown_value(&at.below(&["kind"]), type_use.tag());
 
@@ -89,20 +112,10 @@ impl<'run> RustTypes<'run> {
                     );
                 }
 
-                named(self.names.enum_types.get(id))
+                self.named(self.names.enum_types.get(id))
             }
             KnownTypeUseRef::Ref(reference) => {
-                let id = reference.schema.as_str();
-
-                if !self.ir.schemas.contains_key(id) {
-                    refusals.inconsistent(
-                        SCHEMA_UNDECLARED,
-                        &format!("The schema '{id}' is not declared"),
-                        at,
-                    );
-                }
-
-                named(self.names.schema_types.get(id))
+                self.schema_type(reference.schema.as_str(), at, refusals)
             }
             KnownTypeUseRef::Array(array) => {
                 let items = self.type_text(&array.items, &at.below(&["items"]), refusals);
@@ -116,6 +129,27 @@ impl<'run> RustTypes<'run> {
                 TEXT.to_owned()
             }
         }
+    }
+
+    /// The type of the schema `id`.
+    pub(crate) fn schema_type(self, id: &str, at: &IrLocation, refusals: &mut Refusals) -> String {
+        if !self.ir.schemas.contains_key(id) {
+            refusals.inconsistent(
+                SCHEMA_UNDECLARED,
+                &format!("The schema '{id}' is not declared"),
+                at,
+            );
+        }
+
+        self.named(self.names.schema_types.get(id))
+    }
+
+    /// The name of a type, or text for one whose name was refused.
+    fn named(self, type_name: Option<&String>) -> String {
+        type_name.map_or_else(
+            || TEXT.to_owned(),
+            |name| format!("{}{name}", self.schemas_path),
+        )
     }
 
     /// Whether a value of `from` holds a value of `owner` without a list between them.
@@ -156,11 +190,6 @@ impl<'run> RustTypes<'run> {
             Some(Ok(KnownSchemaRef::Map(_)) | Err(_)) | None => Vec::new(),
         }
     }
-}
-
-/// The name of a type, or text for one whose name was refused.
-fn named(type_name: Option<&String>) -> String {
-    type_name.cloned().unwrap_or_else(|| TEXT.to_owned())
 }
 
 fn scalar_type(scalar: &ScalarTypeUse, at: &IrLocation, refusals: &mut Refusals) -> &'static str {

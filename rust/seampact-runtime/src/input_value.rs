@@ -4,6 +4,7 @@ use std::ops::{Bound, RangeBounds};
 
 use serde_json::Value;
 
+use crate::body_proofs::BodyProofs;
 use crate::input_object::InputObject;
 use crate::input_place::Place;
 use crate::issue::{Issues, RequestPart};
@@ -50,8 +51,8 @@ pub fn build_value<T>(convert: impl FnOnce() -> Result<T, Invalid>) -> Result<T,
 pub struct InputValue<'walk> {
     sent: Option<&'walk Value>,
     place: Place<'walk>,
-    /// The members of this object that its own schema does not declare and another check reads.
-    known_members: &'walk [&'walk str],
+    /// The proofs this body carries beside the members of its schema.
+    proofs: Option<&'walk BodyProofs<'walk>>,
     /// The member that tells which variant of a union this object is.
     tag: Option<&'walk str>,
 }
@@ -67,17 +68,35 @@ impl<'walk> InputValue<'walk> {
         Self {
             sent,
             place,
-            known_members: &[],
+            proofs: None,
             tag: None,
         }
     }
 
-    /// The same value, whose schema leaves these members to another check, such as the tag of a union.
+    /// The same body, which also carries `proofs`: the reader of its schema checks them, before it refuses the members
+    /// it does not know.
     #[must_use]
-    pub const fn with_known_members(mut self, names: &'walk [&'walk str]) -> Self {
-        self.known_members = names;
+    pub const fn with_proofs(mut self, proofs: &'walk BodyProofs<'walk>) -> Self {
+        self.proofs = Some(proofs);
 
         self
+    }
+
+    /// The value `read` converts.
+    ///
+    /// # Errors
+    ///
+    /// That of `read`, or [`Invalid`] once the list of issues is full.
+    pub fn read<T>(
+        &self,
+        issues: &mut Issues,
+        read: impl FnOnce(&InputValue<'_>, &mut Issues) -> Result<T, Invalid>,
+    ) -> Result<T, Invalid> {
+        if issues.is_full() {
+            return Err(Invalid::REPORTED);
+        }
+
+        read(self, issues)
     }
 
     /// Reports that the value breaks a rule of the contract, and that it has no conversion.
@@ -336,7 +355,9 @@ impl<'walk> InputValue<'walk> {
     pub fn object(&self, issues: &mut Issues) -> Result<InputObject<'walk>, Invalid> {
         let members = self.typed(Value::as_object, issues)?;
 
-        Ok(InputObject::new(members, self.place, self.known_members).with_tag(self.tag))
+        Ok(InputObject::new(members, self.place)
+            .with_proofs(self.proofs)
+            .with_tag(self.tag))
     }
 
     pub(crate) const fn is_sent(&self) -> bool {

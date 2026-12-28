@@ -1,4 +1,7 @@
-//! The `validate` module: for each schema and enum of a request, the function that checks a value and converts it.
+//! The `validate` module: for each schema and enum of a request, the function that checks a value and converts it, and
+//! for each operation the one that validates its whole request.
+
+mod operation_readers;
 
 use indexmap::IndexMap;
 use seampact_diagnostics::InternalError;
@@ -15,7 +18,7 @@ use crate::portable_pattern::portable_pattern;
 use crate::reader_text::{Reader, ReaderCall};
 use crate::rust_names::RustNames;
 use crate::rust_types::RustTypes;
-use crate::rust_writer::{INDENT, RustWriter, one_line_fields, string_literal};
+use crate::rust_writer::{INDENT, LINE_WIDTH, RustWriter, one_line_fields, string_literal};
 
 /// The forms the shared plan refuses for the other validators targets, and that the types of this library hold.
 const WRITTEN_FORMS: &[NotGeneratedForm] = &[
@@ -28,29 +31,23 @@ const WRITTEN_FORMS: &[NotGeneratedForm] = &[
 const PATTERN_REFUSED_CODE: &str = "scalar.pattern.unsupported";
 const RUNTIME_IMPORT: [&str; 3] = [
     "use ::seampact_runtime::{",
-    "    InputValue, Invalid, Issues, Pattern, build_value, is_date_time, is_uuid,",
+    "    BodyProofs, DecodedRequest, InputObject, InputValue, Invalid, Issues, Pattern,",
     "};",
 ];
-const SCHEMAS_IMPORT: &str = "use super::schemas;";
-/// The runtime function that converts an object, up to the body of the closure it takes.
-const CONVERSION_OPENING: &str = "build_value(|| -> Result<Self, Invalid>";
+const TYPES_IMPORT: &str = "use super::{operations, schemas};";
+/// The runtime function that converts an object, up to the body of the closure it takes. It is called by its path: an
+/// operation may have its name.
+const CONVERSION_OPENING: &str = "::seampact_runtime::build_value(|| -> Result<Self, Invalid>";
 const READER_SIGNATURE: &str =
     "fn from_input(value: &InputValue<'_>, issues: &mut Issues) -> Result<Self, Invalid>";
-/// The names a reader gives to its own values, and those of the runtime functions it calls.
-const READER_NAMES: [&str; 6] = [
-    "value",
-    "issues",
-    "object",
-    "build_value",
-    "is_uuid",
-    "is_date_time",
-];
+/// The names a reader gives to its own values.
+const READER_NAMES: [&str; 4] = ["value", "issues", "object", "request"];
 /// The columns a statement of a reader starts at.
 const STATEMENT_INDENT: usize = 2 * INDENT.len();
 /// 2^53, just past the integers the runtime reads.
 const PAST_EVERY_INTEGER: f64 = 9_007_199_254_740_992.0;
 
-/// The text of the `validate` module of `ir`: its enums, its objects, then its unions.
+/// The text of the `validate` module of `ir`: its enums, its objects, its unions, then its operations.
 ///
 /// A form this library does not check is refused through `refusals`; the text is then empty. The names of `ir` were
 /// planned without a refusal.
@@ -72,6 +69,7 @@ pub fn validate_module(
     }
 
     let mut module = ValidateModule {
+        ir,
         names,
         types: RustTypes::new(ir, names),
         refusals,
@@ -99,6 +97,12 @@ pub fn validate_module(
         if !input_directions(ir, &union.schema_id).is_empty() {
             module.union(union)?;
         }
+    }
+
+    let operation_plans = ir.operations.iter().zip(&collected.plan.operation_inputs);
+
+    for (index, (operation, plan)) in operation_plans.enumerate() {
+        module.operation(index, operation, plan)?;
     }
 
     if !module.refusals.is_empty() {
@@ -148,6 +152,7 @@ fn input_directions(ir: &ContractIr, schema_id: &SchemaId) -> Vec<SchemaDirectio
 }
 
 struct ValidateModule<'run> {
+    ir: &'run ContractIr,
     names: &'run RustNames,
     types: RustTypes<'run>,
     refusals: &'run mut Refusals,
@@ -197,36 +202,22 @@ impl ValidateModule<'_> {
             let is_boxed = self.types.is_boxed(schema_id, property);
 
             members.push(Member {
-                name: known_name(field_names, &field.key)?,
+                name: Some(known_name(field_names, &field.key)?),
                 call: self.member_call(field, &property.r#type, is_boxed, &place)?,
             });
         }
 
-        let keys: Vec<String> = plan
-            .fields
-            .iter()
-            .map(|field| string_literal(&field.key))
-            .collect();
-
         self.reader_of(type_name, |body| {
             body.line("let object = value.object(issues)?;");
-
-            for member in &members {
-                let binding = format!("let {} =", member.local());
-
-                body.lines(&member.call.bound_to(&binding, STATEMENT_INDENT));
-            }
-
+            write_checks(body, &members);
             body.blank_line();
 
             if plan.unknown_keys == UnknownKeys::Refuse {
-                body.call_with_array("object.refuse_unknown_members(", &keys, "issues", ");");
+                write_unknown_refusal(body, &plan.fields);
                 body.blank_line();
             }
 
-            let values: Vec<(&str, String)> = members.iter().map(Member::value).collect();
-
-            write_conversion(body, &values);
+            write_conversion(body, &values_of(&members));
         });
 
         Ok(())
@@ -421,8 +412,8 @@ impl ValidateModule<'_> {
     ) -> Result<Option<String>, InternalError> {
         Ok(match check {
             ScalarCheck::Format { format, .. } => Some(match format {
-                StringFormat::Uuid => "is_uuid(text)".to_owned(),
-                StringFormat::DateTime => "is_date_time(text)".to_owned(),
+                StringFormat::Uuid => "::seampact_runtime::is_uuid(text)".to_owned(),
+                StringFormat::DateTime => "::seampact_runtime::is_date_time(text)".to_owned(),
             }),
             // Every length is at least 0.
             ScalarCheck::MinLength { limit: 0, .. } => None,
@@ -488,7 +479,7 @@ impl ValidateModule<'_> {
         }
 
         file.blank_line();
-        file.line(SCHEMAS_IMPORT);
+        file.line(TYPES_IMPORT);
 
         if !self.patterns.is_empty() {
             file.blank_line();
@@ -514,6 +505,33 @@ impl ValidateModule<'_> {
     }
 }
 
+/// The names on the wire of the members `fields`, as literals.
+fn keys_of(fields: &[FieldPlan]) -> Vec<String> {
+    fields
+        .iter()
+        .map(|field| string_literal(&field.key))
+        .collect()
+}
+
+/// Writes the call that refuses the members of `object` beside `fields`.
+fn write_unknown_refusal(body: &mut RustWriter, fields: &[FieldPlan]) {
+    let opening = "object.refuse_unknown_members(";
+
+    body.call_with_array(opening, &keys_of(fields), "issues", ");");
+}
+
+/// Writes the call that reads each of `members`.
+fn write_checks(body: &mut RustWriter, members: &[Member<'_>]) {
+    for member in members {
+        body.lines(&member.call.bound_to(&member.binding(), STATEMENT_INDENT));
+    }
+}
+
+/// The fields of the struct value the reader of `members` converts to.
+fn values_of<'members>(members: &'members [Member<'_>]) -> Vec<(&'members str, String)> {
+    members.iter().filter_map(Member::value).collect()
+}
+
 /// Writes the struct value of a reader.
 ///
 /// The runtime runs the conversion of the members in a frame of its own: without it, a nested body on a wide recursive
@@ -525,13 +543,15 @@ fn write_conversion(body: &mut RustWriter, values: &[(&str, String)]) {
         return;
     }
 
-    // `rustfmt` keeps the closure on the line of the call while its struct value takes one line.
+    // `rustfmt` keeps the closure on the line of the call while all of it takes one line.
     if let Some(fields) = one_line_fields(values) {
-        body.line(&format!(
-            "{CONVERSION_OPENING} {{ Ok(Self {{ {fields} }}) }})"
-        ));
+        let line = format!("{CONVERSION_OPENING} {{ Ok(Self {{ {fields} }}) }})");
 
-        return;
+        if STATEMENT_INDENT + line.chars().count() <= LINE_WIDTH {
+            body.line(&line);
+
+            return;
+        }
     }
 
     body.block_with_end(
@@ -541,26 +561,34 @@ fn write_conversion(body: &mut RustWriter, values: &[(&str, String)]) {
     );
 }
 
-/// A member of an object: its field, and the call that reads it.
+/// A member of an object: the field that keeps it, none for one that is only checked, and the call that reads it.
 struct Member<'names> {
-    name: &'names str,
+    name: Option<&'names str>,
     call: ReaderCall,
 }
 
 impl Member<'_> {
-    /// The variable that holds the member; no planned name ends with an underscore.
-    fn local(&self) -> String {
-        if READER_NAMES.contains(&self.name) {
-            return format!("{}_", self.name);
+    /// The start of the statement that reads the member.
+    fn binding(&self) -> String {
+        match self.name {
+            Some(name) => format!("let {} =", local(name)),
+            None => "let _ =".to_owned(),
         }
-
-        self.name.to_owned()
     }
 
     /// The field and its value, once every member was read.
-    fn value(&self) -> (&str, String) {
-        (self.name, format!("{}?", self.local()))
+    fn value(&self) -> Option<(&str, String)> {
+        self.name.map(|name| (name, format!("{}?", local(name))))
     }
+}
+
+/// The variable that holds the field `name`; no planned name ends with an underscore.
+fn local(name: &str) -> String {
+    if READER_NAMES.contains(&name) {
+        return format!("{name}_");
+    }
+
+    name.to_owned()
 }
 
 fn item_range(min_items: Option<i64>, max_items: Option<i64>) -> String {

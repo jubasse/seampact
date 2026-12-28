@@ -12,6 +12,7 @@ const MAX_INDENT: usize = 3;
 const MIN_FENCE: usize = 3;
 /// The language of every code block: without one, `cargo test` compiles it as Rust.
 const FENCE_LANGUAGE: &str = "text";
+const DEPRECATED_LINE: &str = "/// Deprecated.";
 const TAB: &str = "    ";
 const URL_SCHEMES: [&str; 2] = ["https://", "http://"];
 
@@ -36,6 +37,25 @@ pub(crate) fn doc_comment(docs: &Docs) -> Vec<String> {
         .iter()
         .map(|line| format!("/// {line}").trim_end().to_owned())
         .collect()
+}
+
+/// The `///` lines of a declaration: its `docs`, then a last line when the contract deprecates it.
+///
+/// Not the attribute `#[deprecated]`, which would warn inside the generated code.
+pub(crate) fn declaration_comment(docs: &Docs, deprecated: Option<bool>) -> Vec<String> {
+    let mut lines = doc_comment(docs);
+
+    if deprecated != Some(true) {
+        return lines;
+    }
+
+    if !lines.is_empty() {
+        lines.push("///".to_owned());
+    }
+
+    lines.push(DEPRECATED_LINE.to_owned());
+
+    lines
 }
 
 /// An open code block: its fence, and the indentation its lines share.

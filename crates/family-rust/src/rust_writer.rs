@@ -113,7 +113,80 @@ impl RustWriter {
 
     /// Writes a call, whose `opening` ends with its parenthesis and whose `closing` starts with it.
     pub fn call(&mut self, opening: &str, arguments: &[String], closing: &str) {
-        self.list(opening, arguments, closing, CALL_WIDTH, LastItem::WithComma);
+        let width = call_width(arguments);
+
+        self.list(opening, arguments, closing, width, LastItem::WithComma);
+    }
+
+    /// Writes `head`, then a call, on the line below when its opening does not fit beside `head`.
+    pub(crate) fn call_after(
+        &mut self,
+        head: &str,
+        opening: &str,
+        arguments: &[String],
+        closing: &str,
+    ) {
+        let written = arguments.join(", ");
+        let is_one_line = written.chars().count() <= call_width(arguments);
+        let beside_head = if is_one_line {
+            format!("{head} {opening}{written}{closing}")
+        } else {
+            format!("{head} {opening}")
+        };
+
+        if self.fits(&beside_head) {
+            self.call(&format!("{head} {opening}"), arguments, closing);
+
+            return;
+        }
+
+        self.line(head);
+        self.indented(|inner| inner.call(opening, arguments, closing));
+    }
+
+    /// Writes an arm of a `match` whose value is a call, in a block when both do not fit on one line.
+    pub(crate) fn arm(
+        &mut self,
+        pattern: &str,
+        opening: &str,
+        arguments: &[String],
+        closing: &str,
+    ) {
+        let written = arguments.join(", ");
+        let is_one_line = written.chars().count() <= call_width(arguments);
+        let beside_pattern = if is_one_line {
+            format!("{pattern} => {opening}{written}{closing},")
+        } else {
+            // `rustfmt` keeps one column free after the opening.
+            format!("{pattern} => {opening},")
+        };
+
+        if self.fits(&beside_pattern) {
+            let opening = format!("{pattern} => {opening}");
+
+            self.call(&opening, arguments, &format!("{closing},"));
+
+            return;
+        }
+
+        self.block(&format!("{pattern} =>"), |body| {
+            body.call(opening, arguments, closing);
+        });
+    }
+
+    /// Writes a call whose only argument is the array `items`, borrowed.
+    pub(crate) fn call_of_array(&mut self, opening: &str, items: &[String], closing: &str) {
+        let array = format!("&[{}]", items.join(", "));
+
+        if array.chars().count() <= CALL_WIDTH {
+            self.line(&format!("{opening}{array}{closing}"));
+
+            return;
+        }
+
+        self.line(&format!("{opening}&["));
+        self.indented(|inner| inner.array_items(items));
+        self.line(&format!("]{closing}"));
     }
 
     /// Writes a call whose first argument is the array `items`, borrowed, and whose second is `last`.
@@ -151,21 +224,26 @@ impl RustWriter {
             return;
         }
 
+        self.line("&[");
+        self.indented(|inner| inner.array_items(items));
+        self.line("],");
+    }
+
+    /// Writes the items of an array that takes several lines: several to a line when each is short.
+    fn array_items(&mut self, items: &[String]) {
         let is_short = items
             .iter()
             .all(|item| item.chars().count() <= SHORT_ITEM_WIDTH);
 
-        self.line("&[");
-        self.indented(|inner| {
-            if is_short {
-                inner.filled_lines(items);
-            } else {
-                for item in items {
-                    inner.line(&format!("{item},"));
-                }
-            }
-        });
-        self.line("],");
+        if is_short {
+            self.filled_lines(items);
+
+            return;
+        }
+
+        for item in items {
+            self.line(&format!("{item},"));
+        }
     }
 
     /// Writes `items` with a comma after each, as many to a line as fit.
@@ -277,8 +355,17 @@ impl RustWriter {
         self.line(closing);
     }
 
-    fn fits(&self, line: &str) -> bool {
+    pub(crate) fn fits(&self, line: &str) -> bool {
         self.depth * INDENT.len() + line.chars().count() <= LINE_WIDTH
+    }
+}
+
+/// The widest `arguments` of a call on one line: a lone one stays beside its call as far as the line goes.
+const fn call_width(arguments: &[String]) -> usize {
+    if arguments.len() == 1 {
+        LINE_WIDTH
+    } else {
+        CALL_WIDTH
     }
 }
 

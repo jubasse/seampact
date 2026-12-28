@@ -1,0 +1,45 @@
+dir	crates/family-rust/src/operations_module		
+file	crates/family-rust/src/operations_module/errors.rs	The errors of an api and of its operations: a constant per code, then an enum per operation, which its handler answers with.
+sym	crates/family-rust/src/operations_module/errors.rs	DISPLAY_SIGNATURE	constant	private		
+sym	crates/family-rust/src/operations_module/errors.rs	DeclaredError	struct	private		An error the handler of an operation answers with.
+sym	crates/family-rust/src/operations_module/errors.rs	DeclaredError.described	method	private		The constant that describes the error on its operation, borrowed.
+sym	crates/family-rust/src/operations_module/errors.rs	DeclaredError.pattern	method	private	2	The pattern of the variant, whose parameters are bound to `params`.
+sym	crates/family-rust/src/operations_module/errors.rs	DelayText	struct	private	2	The header that repeats the delay of an error on one operation.
+sym	crates/family-rust/src/operations_module/errors.rs	ERROR_DERIVE	constant	private		
+sym	crates/family-rust/src/operations_module/errors.rs	INTERNAL_MESSAGE	constant	private		What `Display` says of an error the contract does not declare, as the runtime does; its source says the rest.
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.declared_errors	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.delay_text	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.error_constant	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.error_constants	method	pub(super)		Writes the constant of each error code of the api, whether an operation answers it or the boundary does.
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.error_conversion	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.error_display	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.error_source	method	private	2	
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.errors	method	pub(super)	4	Writes the enum of the errors of `operation`, and what the boundary makes of it.
+sym	crates/family-rust/src/operations_module/errors.rs	OperationsModule.required_params	method	private	2	The parameters `declaration` never goes without, as string literals.
+sym	crates/family-rust/src/operations_module/errors.rs	SOURCE_SIGNATURE	constant	private		
+sym	crates/family-rust/src/operations_module/errors.rs	delay_constant	function	private	2	Writes the constant of an error on an operation that repeats its delay in a header.
+sym	crates/family-rust/src/operations_module/errors.rs	delay_constant_name	function	private	2	The name of the constant an enum holds for an error with a delay.
+file	crates/family-rust/src/operations_module/replies.rs	What the boundary makes of an operation's success: the reply of its status, its body and its headers.
+sym	crates/family-rust/src/operations_module/replies.rs	NO_HEADERS	constant	private		
+sym	crates/family-rust/src/operations_module/replies.rs	OperationsModule.reply_conversion	method	pub(super)		Writes the method that turns the enum `result` into a reply.
+sym	crates/family-rust/src/operations_module/replies.rs	append_header	function	private	2	
+sym	crates/family-rust/src/operations_module/replies.rs	reply_arm	function	private	2	
+file	crates/family-rust/src/operations_module/results.rs	The successes of an operation: an enum with a variant per status, and the struct each variant holds.
+sym	crates/family-rust/src/operations_module/results.rs	AnsweredHeader	struct	pub(super)	2	A header the handler answers.
+sym	crates/family-rust/src/operations_module/results.rs	CONTENT_TYPE_HEADER	constant	private		
+sym	crates/family-rust/src/operations_module/results.rs	FRAMING_HEADERS	constant	private		The headers that frame a message, which the HTTP server writes.
+sym	crates/family-rust/src/operations_module/results.rs	JSON_SUFFIX	constant	private		The end of a media type whose body is JSON (RFC 6839).
+sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.body_conversion	method	private	2	Lets a handler write `Ok(task.into())` when its only success is a body without headers.
+sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.refuse_envelope	method	private	2	Refuses a format that writes more than the handler's body, once for all the operations that have it.
+sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.refuse_server_header	method	private	2	Refuses a header the answer already has: a handler's value would be a second one.
+sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.refuse_unwritten_header	method	private	2	
+sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.refuse_unwritten_media	method	private	2	
+sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.response_body	method	private	2	
+sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.response_struct	method	private	2	
+sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.results	method	pub(super)		
+sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.success	method	private	8	What `response` holds; none for a form that is refused.
+sym	crates/family-rust/src/operations_module/results.rs	RESULT_DERIVES	constant	private		
+sym	crates/family-rust/src/operations_module/results.rs	Success	struct	pub(super)		A success the handler answers.
+sym	crates/family-rust/src/operations_module/results.rs	SuccessBody	enum	pub(super)		The body of a success.
+sym	crates/family-rust/src/operations_module/results.rs	header_type	function	pub(super)	2	The type of a header that is written as text; text for one that is refused.
+sym	crates/family-rust/src/operations_module/results.rs	is_written_as_text	function	private	2	

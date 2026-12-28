@@ -1,6 +1,7 @@
-//! The `schemas` module over the reference contract with every form it writes added: `rustfmt` leaves it as it is,
-//! clippy accepts it, and it reads and writes the contract's JSON (`compiled/wire_names.rs`). The `validate` module
-//! of the agreement contract answers its table as the Node validators do (`compiled/readers.rs`).
+//! The `schemas` and `operations` modules over the reference contract with every form it writes added: `rustfmt` leaves it as it is,
+//! clippy accepts it, and it reads and writes the contract's JSON (`compiled/wire_names.rs`). Its `validate` module
+//! answers whole requests (`compiled/requests.rs`), and that of the agreement contract its table (`compiled/readers.rs`),
+//! both as the Node validators do.
 
 mod agreement;
 
@@ -8,7 +9,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-use seampact_family_rust::{MODULE_LINTS, rust_names, schemas_module, validate_module};
+use seampact_family_rust::{
+    MODULE_LINTS, operations_module, rust_names, schemas_module, validate_module,
+};
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
@@ -19,6 +22,22 @@ const RUNTIME_CRATE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/sea
 const RUNTIME_LOCK_FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/Cargo.lock");
 const WIRE_NAMES_TEST: &str = include_str!("compiled/wire_names.rs");
 const READERS_TEST: &str = include_str!("compiled/readers.rs");
+const REQUESTS_TEST: &str = include_str!("compiled/requests.rs");
+const OUTCOMES_TEST: &str = include_str!("compiled/outcomes.rs");
+/// Appended to the `operations` module of the contract with every form, whose conversions are not public.
+const OUTCOMES_MODULE: &str = "
+#[cfg(test)]
+mod outcomes_test {
+    include!(\"outcomes.rs\");
+}
+";
+/// Appended to the `validate` module of the contract with every form, whose functions are not public.
+const REQUESTS_MODULE: &str = "
+#[cfg(test)]
+mod requests_test {
+    include!(\"requests.rs\");
+}
+";
 /// Appended to the `validate` module of the agreement contract, whose readers only its own modules see.
 const READERS_MODULE: &str = "
 #[cfg(test)]
@@ -28,6 +47,10 @@ mod readers_test {
 }
 ";
 /// The generated module in a private module of an app, where clippy also reads the names and sizes of its enums.
+/// Past the length at which each statement of a reader breaks.
+const LONGEST_OPERATION_NAME: usize = 60;
+/// Past the length at which each statement about an error breaks.
+const LONGEST_ERROR_CODE: usize = 64;
 const APP: &str = "#[path = \"lib.rs\"]\nmod generated;\n\nfn main() {}\n";
 
 fn text() -> Value {
@@ -120,7 +143,7 @@ fn document_everything(document: &mut Value) -> TestResult {
         "description": "- a list\nthat goes on\n\n\tan indented line\n\n```\nnot rust\n```\n\nA \u{202e}turn.",
     });
 
-    for collection in ["/schemas", "/enums"] {
+    for collection in ["/schemas", "/enums", "/errors"] {
         let declarations = json_at_mut(document, collection)?
             .as_object_mut()
             .ok_or("the declarations are no object")?;
@@ -245,7 +268,253 @@ fn add_every_name_length(document: &mut Value) -> TestResult {
     Ok(())
 }
 
-/// The reference contract, with the forms it does not hold.
+fn operation_mut<'document>(
+    document: &'document mut Value,
+    id: &str,
+) -> TestResult<&'document mut Value> {
+    json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or("the operations are no list")?
+        .iter_mut()
+        .find(|operation| operation.get("id").and_then(Value::as_str) == Some(id))
+        .ok_or_else(|| format!("no operation '{id}'").into())
+}
+
+/// Gives a proof a body that has members, and a search with a body the two cursors of a list.
+fn add_faulty_part_forms(document: &mut Value) -> TestResult {
+    *json_at_mut(operation_mut(document, "purgeTask")?, "/input/schema")? = reference("CreateTask");
+
+    let list = operation_mut(document, "listChannels")?;
+    let paging = with_members(
+        json_at_mut(list, "/paging")?.clone(),
+        &json!({ "style": "bothWays" }),
+    );
+    let cursor = json_at_mut(list, "/params/query/0")?.clone();
+    let limit = json_at_mut(list, "/params/query/1")?.clone();
+    let named = |name: &str| with_members(cursor.clone(), &json!({ "name": name }));
+    let query = json!([named("starting_after"), named("ending_before"), limit]);
+
+    let search = operation_mut(document, "searchTasks")?;
+
+    *search = with_members(search.clone(), &json!({ "paging": paging }));
+    *json_at_mut(search, "/params/query")? = query;
+
+    let request = json!([
+        { "in": "query", "name": "starting_after", "role": "after" },
+        { "in": "query", "name": "ending_before", "role": "before" },
+        { "in": "query", "name": "limit", "role": "limit" },
+    ]);
+    let style = with_members(
+        json_at_mut(document, "/pagings/cursor")?.clone(),
+        &json!({ "id": "bothWays", "request": request }),
+    );
+    let pagings = json_at_mut(document, "/pagings")?;
+
+    *pagings = with_members(pagings.clone(), &json!({ "bothWays": style }));
+
+    Ok(())
+}
+
+/// Names an operation like a runtime function its readers call, and adds one of each length a name may have.
+fn add_every_operation_name(document: &mut Value) -> TestResult {
+    for (id, segments) in [
+        ("getChannel", ["build", "value"]),
+        ("getDraft", ["is", "uuid"]),
+    ] {
+        *json_at_mut(operation_mut(document, id)?, "/name/segments")? = json!(segments);
+    }
+
+    let archive = operation_mut(document, "archiveTask")?.clone();
+    let operations = json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or("the operations are no list")?;
+
+    for length in 1..=LONGEST_OPERATION_NAME {
+        let name = "x".repeat(length);
+        let mut operation = with_members(archive.clone(), &json!({ "id": name }));
+
+        *json_at_mut(&mut operation, "/name/segments")? = json!([name]);
+        operations.push(operation);
+    }
+
+    Ok(())
+}
+
+/// Sets the one input member removed when its right is denied to a refused one.
+fn reject_stripped_fields(document: &mut Value) -> TestResult {
+    let operations = json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or("the operations are no list")?;
+
+    for operation in operations {
+        let field_rights = operation["fieldRights"].as_array_mut();
+
+        for field_right in field_rights.into_iter().flatten() {
+            if field_right["inputPolicy"] == "strip" {
+                field_right["inputPolicy"] = json!("reject");
+            }
+        }
+    }
+
+    Ok(())
+}
+
+/// Answers a list where the contract has a page, a form no module writes yet, and gives the headers of a creation to
+/// its handler.
+fn answer_every_written_form(document: &mut Value) -> TestResult {
+    let operations = json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or("the operations are no list")?;
+
+    for operation in operations {
+        for response in operation["responses"].as_array_mut().into_iter().flatten() {
+            if response["shape"] == "page" {
+                response["shape"] = json!("list");
+            }
+        }
+    }
+
+    let creation = json_at_mut(operation_mut(document, "createTask")?, "/responses/0")?;
+    let header = |name: &str, scalar: &str, required: bool| {
+        json!({
+            "name": name,
+            "type": { "kind": "scalar", "type": scalar, "refinements": {} },
+            "required": required,
+        })
+    };
+
+    creation["docs"] = json!({ "summary": "The task and where it is." });
+    creation["headers"]
+        .as_array_mut()
+        .ok_or("the headers are no list")?
+        .extend([
+            header("Location", "string", true),
+            header("X-Rank", "integer", false),
+            header("X-First", "boolean", false),
+        ]);
+
+    Ok(())
+}
+
+/// Gives a search an error code of each form a constant takes, and one of each length a code may have, with parameters
+/// and without. A health check answers no declared error.
+fn add_every_error_form(document: &mut Value) -> TestResult {
+    let limited = json_at_mut(document, "/errors/api.rate_limited")?.clone();
+    let mut added = Vec::new();
+
+    for (code, declared) in [
+        (
+            "quota.reached",
+            json!({ "title": "The quota is \"used\".", "noStore": true }),
+        ),
+        (
+            "quota.titled",
+            json!({ "title": "A title that takes more than the sixty columns a call may have", "params": null }),
+        ),
+        ("quota.secret", json!({ "noStore": true, "params": null })),
+        ("quota.short", json!({ "params": "FewParams" })),
+        ("quota.long", json!({ "params": "ManyParams" })),
+        ("quota.internal", json!({ "params": null })),
+        // A variant spelt as its constant: one word with a digit, or one letter.
+        ("E429", json!({})),
+        ("x", json!({})),
+        // A variant in capitals, one letter per word.
+        ("a.b.c", json!({ "params": null })),
+    ] {
+        added.push((code.to_owned(), declared));
+    }
+
+    for (prefix, declared) in [
+        ("a.", json!({ "params": null })),
+        ("b.", json!({})),
+        ("cc.dd.ee.ff.gg.hh.", json!({})),
+    ] {
+        for length in 1..=LONGEST_ERROR_CODE - prefix.len() {
+            added.push((format!("{prefix}{}", "x".repeat(length)), declared.clone()));
+        }
+    }
+
+    let required = json!({});
+    let short_names = [
+        "one", "two", "three", "four", "five", "six", "seven", "eight",
+    ];
+    let few = short_names[..2]
+        .iter()
+        .map(|name| property(name, &text(), &required));
+    let many = short_names
+        .iter()
+        .flat_map(|name| [(*name).to_owned(), format!("{name}s")])
+        .map(|name| property(&name, &text(), &required));
+
+    add_object(
+        document,
+        "FewParams",
+        &["few", "params"],
+        &few.collect::<Vec<_>>(),
+    )?;
+    add_object(
+        document,
+        "ManyParams",
+        &["many", "params"],
+        &many.collect::<Vec<_>>(),
+    )?;
+
+    for (code, declared) in added {
+        let mut declaration = with_members(limited.clone(), &declared);
+
+        *json_at_mut(&mut declaration, "/code")? = json!(code);
+
+        if json_at_mut(&mut declaration, "/params")?.is_null() {
+            declaration
+                .as_object_mut()
+                .ok_or("an error is no object")?
+                .remove("params");
+        }
+
+        json_at_mut(document, "/errors")?
+            .as_object_mut()
+            .ok_or("the errors are no object")?
+            .insert(code.clone(), declaration);
+
+        let origin = json!({ "layer": "api", "pointer": "/errors" });
+
+        json_at_mut(operation_mut(document, "searchTasks")?, "/errors")?
+            .as_array_mut()
+            .ok_or("the errors are no list")?
+            .push(json!({ "code": code, "origin": origin }));
+    }
+
+    let limited = json_at_mut(operation_mut(document, "createTask")?, "/errors")?
+        .as_array()
+        .and_then(|errors| {
+            errors
+                .iter()
+                .find(|error| error.get("retryHeader").is_some())
+        })
+        .ok_or("no error has a delay")?
+        .clone();
+    let mut waiting = with_members(limited.clone(), &json!({ "code": "quota.reached" }));
+
+    *json_at_mut(&mut waiting, "/retryHeader/unit")? = json!("ms");
+
+    let purge_errors = json_at_mut(operation_mut(document, "purgeTask")?, "/errors")?
+        .as_array_mut()
+        .ok_or("the errors are no list")?;
+
+    purge_errors.push(waiting);
+
+    let longest = format!("cc.dd.ee.ff.gg.hh.{}", "x".repeat(LONGEST_ERROR_CODE - 18));
+
+    for code in ["E429", "x", &longest] {
+        purge_errors.push(with_members(limited.clone(), &json!({ "code": code })));
+    }
+
+    *json_at_mut(operation_mut(document, "health")?, "/errors")? = json!([]);
+
+    Ok(())
+}
+
+/// The reference contract, with the forms it does not hold and without those no module writes.
 fn contract_with_every_form() -> TestResult<ContractIr> {
     let required = json!({});
     let optional = json!({ "optional": true });
@@ -280,7 +549,7 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
             "Vault",
             &["vault"],
             &[
-                property("owner", &text(), &required),
+                property("owner", &text(), &json!({ "deprecated": true })),
                 property("streamKey", &text(), &sensitive),
                 property(
                     "aSensitiveMemberWhoseNameIsLongEnoughToBreakACall",
@@ -314,6 +583,11 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
             ],
         )?;
 
+        reject_stripped_fields(document)?;
+        answer_every_written_form(document)?;
+        add_faulty_part_forms(document)?;
+        add_every_operation_name(document)?;
+        add_every_error_form(document)?;
         document_everything(document)
     })
 }
@@ -322,6 +596,14 @@ fn printed_schemas(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
     let mut refusals = Refusals::new(TargetId::new("axum"));
     let names = rust_names(ir, &mut refusals)?;
     let text = schemas_module(ir, &names, &mut refusals);
+
+    Ok((text, refusals.into_refusals()))
+}
+
+fn printed_operations(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+    let text = operations_module(ir, &names, &mut refusals);
 
     Ok((text, refusals.into_refusals()))
 }
@@ -364,14 +646,19 @@ fn assert_succeeds(what: &str, output: &Output) {
     );
 }
 
-/// The two modules generated from a contract.
+/// The modules generated from a contract.
 struct Modules {
     schemas: String,
+    operations: String,
     validation: String,
 }
 
 fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
     let (schemas, refusals) = printed_schemas(ir)?;
+
+    assert_eq!(refusals, []);
+
+    let (operations, refusals) = printed_operations(ir)?;
 
     assert_eq!(refusals, []);
 
@@ -381,6 +668,7 @@ fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
 
     Ok(Modules {
         schemas,
+        operations,
         validation,
     })
 }
@@ -401,15 +689,27 @@ fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestR
     fs::copy(RUNTIME_LOCK_FILE, root.join("Cargo.lock"))?;
     fs::write(
         root.join("src/lib.rs"),
-        format!("{MODULE_LINTS}\nmod agreement;\npub mod schemas;\nmod validate;\n"),
+        format!(
+            "{MODULE_LINTS}\nmod agreement;\npub mod operations;\npub mod schemas;\nmod validate;\n"
+        ),
     )?;
     fs::write(root.join("src/main.rs"), APP)?;
     fs::write(root.join("src/schemas.rs"), &every_form.schemas)?;
-    fs::write(root.join("src/validate.rs"), &every_form.validation)?;
+    fs::write(
+        root.join("src/operations.rs"),
+        format!("{}{OUTCOMES_MODULE}", every_form.operations),
+    )?;
+    fs::write(root.join("src/outcomes.rs"), OUTCOMES_TEST)?;
+    fs::write(
+        root.join("src/validate.rs"),
+        format!("{}{REQUESTS_MODULE}", every_form.validation),
+    )?;
+    fs::write(root.join("src/requests.rs"), REQUESTS_TEST)?;
     fs::write(
         root.join("src/agreement/mod.rs"),
-        "pub mod schemas;\nmod validate;\n",
+        "pub mod operations;\npub mod schemas;\nmod validate;\n",
     )?;
+    fs::write(root.join("src/agreement/operations.rs"), &agreed.operations)?;
     fs::write(root.join("src/agreement/schemas.rs"), &agreed.schemas)?;
     fs::write(
         root.join("src/agreement/validate.rs"),
@@ -452,6 +752,7 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
             "2024",
             "--check",
             "src/schemas.rs",
+            "src/operations.rs",
             "src/validate.rs",
             "src/agreement/schemas.rs",
             "src/agreement/validate.rs",
@@ -510,6 +811,333 @@ pub struct UpdateTask {
 "#;
 
     assert!(schemas.contains(expected), "{schemas}");
+
+    Ok(())
+}
+
+/// What `written` holds between `start` and the next line that is `}`.
+fn item<'text>(written: &'text str, start: &str) -> TestResult<&'text str> {
+    let after = written
+        .split_once(start)
+        .ok_or_else(|| format!("no '{start}' in {written}"))?
+        .1;
+
+    Ok(after
+        .split_once("\n}\n")
+        .ok_or_else(|| format!("'{start}' has no end"))?
+        .0)
+}
+
+#[test]
+fn an_input_holds_the_parts_its_handler_reads() -> TestResult {
+    let ir = contract_with_every_form()?;
+    let (operations, refusals) = printed_operations(&ir)?;
+
+    assert_eq!(refusals, []);
+
+    let expected = "
+    pub path: UpdateTaskPath,
+    pub headers: UpdateTaskHeaders,
+    pub body: schemas::UpdateTask,";
+
+    assert_eq!(item(&operations, "pub struct UpdateTaskInput {")?, expected);
+
+    // The credentials stay at the boundary.
+    let expected = "\n    pub idempotency_key: String,";
+
+    assert_eq!(
+        item(&operations, "pub struct UpdateTaskHeaders {")?,
+        expected
+    );
+
+    let expected = "
+    pub state: Option<Vec<schemas::TaskState>>,
+    pub cursor: Option<String>,
+    pub limit: Option<i64>,
+    pub sort: Option<Vec<String>>,";
+
+    assert_eq!(item(&operations, "pub struct ListTasksQuery {")?, expected);
+    assert!(
+        operations.contains("pub struct HealthInput {}\n"),
+        "{operations}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_result_has_a_variant_for_each_success_its_handler_answers() -> TestResult {
+    let (operations, _) = printed_operations(&contract_with_every_form()?)?;
+
+    for (start, expected) in [
+        (
+            "pub struct CreateTaskResponse201 {",
+            "\n    pub body: schemas::Task,\n    pub location: String,\n    pub x_rank: Option<i64>,\n    \
+             pub x_first: Option<bool>,",
+        ),
+        (
+            "pub enum GetPreferencesResult {",
+            "\n    Status200(GetPreferencesResponse200),",
+        ),
+        (
+            "pub struct ListTasksResponse200 {",
+            "\n    pub body: Vec<schemas::Task>,",
+        ),
+        (
+            "pub enum PurgeTaskResult {",
+            "\n    Status204(PurgeTaskResponse204),",
+        ),
+    ] {
+        assert_eq!(item(&operations, start)?, expected, "{start}");
+    }
+
+    assert!(operations.contains("impl From<schemas::Task> for UpdateTaskResult {"));
+    assert!(!operations.contains(" for CreateTaskResult {"));
+    assert!(!operations.contains(" for PurgeTaskResult {"));
+
+    Ok(())
+}
+
+#[test]
+fn an_answer_no_module_writes_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        reject_stripped_fields(document)?;
+
+        let creation = json_at_mut(operation_mut(document, "createTask")?, "/responses/0")?;
+
+        creation["media"] = json!("text/csv");
+        creation["headers"] = json!([{
+            "name": "X-Ratio",
+            "type": { "kind": "scalar", "type": "number", "refinements": {} },
+            "required": true,
+        }]);
+
+        Ok(())
+    })?;
+    let (_, refusals) = printed_operations(&ir)?;
+    let found: Vec<(&str, &str)> = refusals
+        .iter()
+        .map(|refusal| {
+            (
+                refusal.operation.as_ref().map_or("", |id| id.as_str()),
+                refusal.code.as_str(),
+            )
+        })
+        .collect();
+
+    assert_eq!(
+        found,
+        [
+            ("createTask", "response.media.unsupported"),
+            ("createTask", "response.header.type.unsupported"),
+            ("listChannels", "response.shape.unsupported"),
+            ("listTasks", "response.shape.unsupported"),
+        ]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_header_the_server_writes_is_refused_by_name() -> TestResult {
+    let header = |name: &str| {
+        json!({
+            "name": name,
+            "type": { "kind": "scalar", "type": "string", "refinements": {} },
+            "required": true,
+        })
+    };
+    let ir = reference_ir_with("tasks", |document| {
+        reject_stripped_fields(document)?;
+        answer_every_written_form(document)?;
+
+        json_at_mut(operation_mut(document, "createTask")?, "/responses/0")?["headers"] = json!([
+            header("content-TYPE"),
+            header("Content-Length"),
+            header("TRANSFER-ENCODING"),
+            header("Connection"),
+        ]);
+        // Without a body, nothing else writes the media.
+        json_at_mut(operation_mut(document, "purgeTask")?, "/responses/0")?["headers"] =
+            json!([header("Content-Type")]);
+
+        Ok(())
+    })?;
+    let operation = ir
+        .operations
+        .iter()
+        .position(|operation| operation.id.as_str() == "createTask")
+        .ok_or("no createTask")?;
+    let (_, refusals) = printed_operations(&ir)?;
+    let found: Vec<(String, Option<String>)> = refusals
+        .into_iter()
+        .map(|refusal| (refusal.code.as_str().to_owned(), refusal.member))
+        .collect();
+    let expected: Vec<(String, Option<String>)> = (0..4)
+        .map(|index| {
+            (
+                "response.header.unsupported".to_owned(),
+                Some(format!(
+                    "/operations/{operation}/responses/0/headers/{index}"
+                )),
+            )
+        })
+        .collect();
+
+    assert_eq!(found, expected);
+
+    Ok(())
+}
+
+#[test]
+fn an_error_no_module_can_describe_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        reject_stripped_fields(document)?;
+        answer_every_written_form(document)?;
+
+        // Only an IR of a later revision holds a nature this generator does not know.
+        *json_at_mut(document, "/errors/api.rate_limited/nature")? = json!("zzz");
+
+        for error in json_at_mut(operation_mut(document, "createTask")?, "/errors")?
+            .as_array_mut()
+            .ok_or("the errors are no list")?
+        {
+            if error["code"] == "api.not_found" {
+                error["code"] = json!("api.gone");
+            } else if error.get("retryHeader").is_some() {
+                error["retryHeader"]["unit"] = json!("fortnight");
+            }
+        }
+
+        Ok(())
+    })?;
+    let (_, refusals) = printed_operations(&ir)?;
+    let found: Vec<(&str, &str)> = refusals
+        .iter()
+        .map(|refusal| {
+            (
+                refusal.code.as_str(),
+                refusal.member.as_deref().unwrap_or_default(),
+            )
+        })
+        .collect();
+
+    assert_eq!(
+        found,
+        [
+            ("ir.value.unknown", "/errors/api.rate_limited/nature"),
+            ("error.code.undeclared", "/operations/2/errors/4"),
+            (
+                "ir.value.unknown",
+                "/operations/2/errors/9/retryHeader/unit"
+            ),
+        ]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_nullable_body_with_proofs_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        reject_stripped_fields(document)?;
+
+        // A `null` body would be accepted before its proofs are looked for.
+        *json_at_mut(operation_mut(document, "purgeTask")?, "/input/schema")? =
+            with_members(reference("CreateTask"), &json!({ "nullable": true }));
+
+        Ok(())
+    })?;
+    let operation = ir
+        .operations
+        .iter()
+        .position(|operation| operation.id.as_str() == "purgeTask")
+        .ok_or("no purgeTask")?;
+    let (_, refusals) = printed_validation(&ir)?;
+    let refused: Vec<(String, Option<String>)> = refusals
+        .into_iter()
+        .map(|refusal| (refusal.code.as_str().to_owned(), refusal.member))
+        .collect();
+
+    assert_eq!(
+        refused,
+        [(
+            "input.proofs.unsupported".to_owned(),
+            Some(format!("/operations/{operation}/input/proofs"))
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_signed_body_is_never_printed() -> TestResult {
+    let ir = reference_ir_with("tasks", reject_stripped_fields)?;
+    let (operations, _) = printed_operations(&ir)?;
+    let debug = item(&operations, "impl ::std::fmt::Debug for PaymentsInput {")?;
+
+    assert!(
+        debug.contains(r#".field("body", &format_args!("[redacted]"))"#),
+        "{debug}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn an_input_member_removed_when_its_right_is_denied_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", answer_every_written_form)?;
+    let operation = ir
+        .operations
+        .iter()
+        .position(|operation| operation.id.as_str() == "updatePreferences")
+        .ok_or("no updatePreferences")?;
+    let (_, refusals) = printed_operations(&ir)?;
+    let refused: Vec<(String, Option<String>)> = refusals
+        .into_iter()
+        .map(|refusal| (refusal.code.as_str().to_owned(), refusal.member))
+        .collect();
+
+    assert_eq!(
+        refused,
+        [(
+            "fieldRight.inputPolicy.strip.unsupported".to_owned(),
+            Some(format!("/operations/{operation}/fieldRights/0/inputPolicy"))
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_deprecated_declaration_says_so_after_its_docs() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let documented = json!({ "deprecated": true, "docs": { "summary": "The old name." } });
+        let bare = json!({ "deprecated": true });
+        let members = [
+            property("documented", &text(), &documented),
+            property("bare", &text(), &bare),
+        ];
+
+        add_object(document, "Old", &["old"], &members)?;
+        json_at_mut(document, "/schemas/Old")?["deprecated"] = json!(true);
+
+        Ok(())
+    })?;
+    let (schemas, _) = printed_schemas(&ir)?;
+    let expected = "
+    /// The old name.
+    ///
+    /// Deprecated.
+    pub documented: String,
+    /// Deprecated.
+    pub bare: String,";
+
+    assert_eq!(item(&schemas, "pub struct Old {")?, expected);
+    assert!(
+        schemas.contains("\n/// Deprecated.\n#[derive(Clone, Debug, PartialEq, "),
+        "{schemas}"
+    );
 
     Ok(())
 }

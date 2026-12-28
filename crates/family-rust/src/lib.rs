@@ -3,16 +3,22 @@
 
 mod doc_comment;
 mod module_lints;
+mod operations_module;
 mod portable_pattern;
 mod reader_text;
 mod rust_names;
+mod rust_struct;
 mod rust_types;
 mod rust_writer;
 mod schemas_module;
 mod validate_module;
 
 pub use module_lints::MODULE_LINTS;
-pub use rust_names::{RustNames, rust_names};
+pub use operations_module::operations_module;
+pub use rust_names::{
+    InputPartNames, OperationInputNames, OperationOutcomeNames, ResponseNames, RustNames,
+    rust_names,
+};
 pub use rust_types::RustTypes;
 pub use rust_writer::{RustWriter, string_literal};
 pub use schemas_module::schemas_module;

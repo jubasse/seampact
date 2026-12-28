@@ -1,0 +1,9 @@
+dir	crates/family-rust/src/rust_names		
+file	crates/family-rust/src/rust_names/outcome_names.rs	The Rust names of what an operation answers: its successes and its errors.
+sym	crates/family-rust/src/rust_names/outcome_names.rs	BODY_FIELD	constant	pub(crate)		The field of a response that holds its body.
+sym	crates/family-rust/src/rust_names/outcome_names.rs	OperationOutcomeNames	struct	pub		The types of what the handler of one operation answers.
+sym	crates/family-rust/src/rust_names/outcome_names.rs	ResponseNames	struct	pub	2	The names of one success.
+sym	crates/family-rust/src/rust_names/outcome_names.rs	error_constants	function	pub(super)		The constant that describes each error code of `ir`, by code.
+sym	crates/family-rust/src/rust_names/outcome_names.rs	error_variants	function	private	4	
+sym	crates/family-rust/src/rust_names/outcome_names.rs	header_fields	function	private	2	The headers the handler answers, those the boundary writes itself left out.
+sym	crates/family-rust/src/rust_names/outcome_names.rs	operation_outcome_names	function	pub(super)		

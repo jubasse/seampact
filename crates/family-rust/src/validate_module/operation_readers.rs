@@ -1,0 +1,409 @@
+//! The readers of the `operations` types, and the function that validates the whole request of an operation.
+
+use seampact_code_model::is_nullable;
+use seampact_diagnostics::InternalError;
+use seampact_ir::{Operation, OperationInput, Param};
+use seampact_plan::paging::{PagingEntry, paging_entry};
+use seampact_plan::validators::{BodyPlan, ObjectPlan, OperationInputPlan, UnknownKeys};
+use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
+
+use super::{
+    Member, STATEMENT_INDENT, ValidateModule, keys_of, known_name, values_of, write_checks,
+    write_conversion, write_unknown_refusal,
+};
+use crate::reader_text::ReaderCall;
+use crate::rust_names::InputPartNames;
+use crate::rust_writer::{INDENT, LINE_WIDTH, RustWriter, string_literal};
+
+const FROM_REQUEST: &str =
+    "fn from_request(request: &DecodedRequest, issues: &mut Issues) -> Result<Self, Invalid>";
+const CHECK_HEADERS: &str = "fn check_headers(request: &DecodedRequest, issues: &mut Issues)";
+const CHECK_PROOFS: &str = "fn check_proofs(object: &InputObject<'_>, issues: &mut Issues)";
+/// The widest arguments `rustfmt` leaves side by side once a call is broken (`short_array_element_width_threshold`).
+const SHORT_ARGUMENT_WIDTH: usize = 10;
+const REQUEST_PARAMETER: &str = "request: &DecodedRequest";
+
+/// A part of a request beside its body, whose members have names.
+struct RequestPart<'run> {
+    /// The runtime function that gives the part, which is also the field of the input that holds it.
+    field: &'static str,
+    declared: &'run [Param],
+    plan: &'run ObjectPlan,
+    at: IrLocation,
+}
+
+/// How the reader of an input goes through one part of the request.
+enum PartRead<'run> {
+    /// The type of the part reads it, into the field of the input.
+    Typed {
+        field: &'static str,
+        type_name: &'run str,
+    },
+    /// The part declares no member, and refuses each one sent.
+    RefuseAll { field: &'static str },
+    /// The handler reads none of these headers, which are checked all the same.
+    CheckHeaders(Vec<Member<'run>>),
+}
+
+/// The calls that read a body and check the proofs beside its members.
+struct BodyRead<'run> {
+    call: ReaderCall,
+    proof_keys: Vec<String>,
+    proof_checks: Vec<Member<'run>>,
+}
+
+impl<'run> ValidateModule<'run> {
+    /// Writes the readers of the input of `operation`, then its function.
+    pub(super) fn operation(
+        &mut self,
+        index: usize,
+        operation: &'run Operation,
+        plan: &'run OperationInputPlan,
+    ) -> Result<(), InternalError> {
+        let names = self.names;
+        let input = known_name(&names.operation_inputs, operation.id.as_str())?;
+        let function = known_name(&names.operation_functions, operation.id.as_str())?;
+        let at = IrLocation::operation_location(index, operation.id.clone());
+        let params_at = at.below(&["params"]);
+        let mut parts = Vec::new();
+
+        if let Some(path) = &plan.path {
+            let part = RequestPart {
+                field: "path",
+                declared: &operation.params.path,
+                plan: path,
+                at: params_at.below(&["path"]),
+            };
+
+            parts.push(self.part(&part, input.path.as_ref())?);
+        }
+
+        let query = RequestPart {
+            field: "query",
+            declared: &operation.params.query,
+            plan: &plan.query,
+            at: params_at.below(&["query"]),
+        };
+
+        parts.push(self.part(&query, input.query.as_ref())?);
+
+        if let Some(headers) = &plan.headers {
+            let part = RequestPart {
+                field: "headers",
+                declared: &operation.params.header,
+                plan: headers,
+                at: params_at.below(&["header"]),
+            };
+
+            parts.push(self.part(&part, input.headers.as_ref())?);
+        }
+
+        let body = match (&plan.body, &operation.input) {
+            (Some(body), Some(declared)) => {
+                Some(self.body(body, declared, &at.below(&["input"]))?)
+            }
+            (None, None) => None,
+            (Some(_), None) | (None, Some(_)) => {
+                return Err(InternalError::new(
+                    "the plan of an operation does not follow the body it declares",
+                ));
+            }
+        };
+        let paging = self.paging(operation, &at);
+
+        self.input_reader(&input.input, &parts, body.as_ref(), paging.as_ref());
+        self.operation_function(function, &input.input);
+
+        Ok(())
+    }
+
+    fn part(
+        &mut self,
+        part: &RequestPart<'run>,
+        names: Option<&'run InputPartNames>,
+    ) -> Result<PartRead<'run>, InternalError> {
+        let field = part.field;
+        let refuses_unknown = part.plan.unknown_keys == UnknownKeys::Refuse;
+        let mut members = Vec::with_capacity(part.declared.len());
+
+        for (index, (plan, param)) in part.plan.fields.iter().zip(part.declared).enumerate() {
+            let place = part.at.at_index(index).below(&["type"]);
+
+            members.push(Member {
+                name: names
+                    .and_then(|names| names.fields.get(&param.name))
+                    .map(String::as_str),
+                call: self.member_call(plan, &param.r#type, false, &place)?,
+            });
+        }
+
+        let Some(names) = names else {
+            return Ok(if refuses_unknown {
+                PartRead::RefuseAll { field }
+            } else {
+                PartRead::CheckHeaders(members)
+            });
+        };
+
+        self.impl_of(&names.type_name, |methods| {
+            methods.block(FROM_REQUEST, |body| {
+                body.line(&object_of(field));
+                write_checks(body, &members);
+                body.blank_line();
+
+                if refuses_unknown {
+                    write_unknown_refusal(body, &part.plan.fields);
+                    body.blank_line();
+                }
+
+                write_conversion(body, &values_of(&members));
+            });
+        });
+
+        Ok(PartRead::Typed {
+            field,
+            type_name: &names.type_name,
+        })
+    }
+
+    fn body(
+        &mut self,
+        plan: &BodyPlan,
+        declared: &OperationInput,
+        at: &IrLocation,
+    ) -> Result<BodyRead<'run>, InternalError> {
+        let proofs = declared.proofs.as_deref().unwrap_or_default();
+
+        self.refuse_nullable_body_with_proofs(declared, at);
+
+        let mut proof_checks = Vec::with_capacity(proofs.len());
+
+        for (index, (field, proof)) in plan.proof_fields.iter().zip(proofs).enumerate() {
+            let place = at.below_index("proofs", index).below(&["schema"]);
+
+            proof_checks.push(Member {
+                name: None,
+                call: self.member_call(field, &proof.schema, false, &place)?,
+            });
+        }
+
+        let schema_at = at.below(&["schema"]);
+        let reader = self.reader(&plan.r#type, &declared.schema, false, &schema_at)?;
+
+        Ok(BodyRead {
+            call: ReaderCall {
+                opening: "sent.read(".to_owned(),
+                arguments: vec!["issues".to_owned()],
+                reader: Box::new(reader),
+            },
+            proof_keys: keys_of(&plan.proof_fields),
+            proof_checks,
+        })
+    }
+
+    /// The proofs are read from the members of the body: a `null` body would be accepted without them.
+    fn refuse_nullable_body_with_proofs(&mut self, declared: &OperationInput, at: &IrLocation) {
+        let has_proofs = declared
+            .proofs
+            .as_ref()
+            .is_some_and(|proofs| !proofs.is_empty());
+
+        if has_proofs && is_nullable(&declared.schema) {
+            self.refusals
+                .add_at_free_places(vec![refuse_not_generated_yet(
+                    NotGeneratedForm::InputProofs,
+                    "Proof fields beside a nullable body",
+                    &at.below(&["proofs"]),
+                )]);
+        }
+    }
+
+    /// The paging of a list, whose refusals the route table gives too.
+    fn paging(&mut self, operation: &Operation, at: &IrLocation) -> Option<PagingEntry> {
+        let mut refusals = Vec::new();
+        let paging = paging_entry(self.ir, operation, at, &mut refusals);
+
+        self.refusals.add_at_free_places(refusals);
+
+        paging
+    }
+
+    fn input_reader(
+        &mut self,
+        type_name: &str,
+        parts: &[PartRead<'_>],
+        body: Option<&BodyRead<'_>>,
+        paging: Option<&PagingEntry>,
+    ) {
+        let header_checks = parts.iter().find_map(|part| match part {
+            PartRead::CheckHeaders(checks) => Some(checks),
+            PartRead::Typed { .. } | PartRead::RefuseAll { .. } => None,
+        });
+        let proof_checks = body
+            .map(|body| &body.proof_checks)
+            .filter(|checks| !checks.is_empty());
+
+        self.impl_of(type_name, |methods| {
+            methods.block(FROM_REQUEST, |statements| {
+                write_input_reader(statements, parts, body, paging);
+            });
+
+            if let Some(checks) = header_checks {
+                methods.blank_line();
+                methods.block(CHECK_HEADERS, |statements| {
+                    statements.line(&object_of("headers"));
+                    write_checks(statements, checks);
+                });
+            }
+
+            if let Some(checks) = proof_checks {
+                methods.blank_line();
+                methods.block(CHECK_PROOFS, |statements| write_checks(statements, checks));
+            }
+        });
+    }
+
+    fn operation_function(&mut self, function: &str, type_name: &str) {
+        let opening = format!("pub(super) fn {function}(");
+        let output = format!(") -> Result<operations::{type_name}, Issues>");
+        let on_one_line = format!("{opening}{REQUEST_PARAMETER}{output}");
+        let write_body = |body: &mut RustWriter| {
+            body.line("let mut issues = Issues::new();");
+            write_part_read(body, "input", type_name, "&mut issues");
+            body.blank_line();
+            body.line("issues.into_result(input)");
+        };
+
+        self.writer.blank_line();
+
+        if on_one_line.chars().count() + " {".len() <= LINE_WIDTH {
+            self.writer.block(&on_one_line, write_body);
+
+            return;
+        }
+
+        self.writer.line(&opening);
+        self.writer
+            .indented(|signature| signature.line(&format!("{REQUEST_PARAMETER},")));
+        self.writer.block(&output, write_body);
+    }
+
+    fn impl_of(&mut self, type_name: &str, methods: impl FnOnce(&mut RustWriter)) {
+        self.writer.blank_line();
+        self.writer
+            .block(&format!("impl operations::{type_name}"), methods);
+    }
+}
+
+/// Writes the statements that read the parts in the order of their issues: those of the two cursors come last.
+fn write_input_reader(
+    statements: &mut RustWriter,
+    parts: &[PartRead<'_>],
+    body: Option<&BodyRead<'_>>,
+    paging: Option<&PagingEntry>,
+) {
+    let mut fields = Vec::with_capacity(parts.len() + 1);
+
+    for part in parts {
+        match part {
+            PartRead::Typed { field, type_name } => {
+                write_part_read(statements, field, type_name, "issues");
+                fields.push(*field);
+            }
+            PartRead::RefuseAll { field } => {
+                statements.line(&object_of(field));
+                write_unknown_refusal(statements, &[]);
+            }
+            PartRead::CheckHeaders(_) => statements.line("Self::check_headers(request, issues);"),
+        }
+
+        statements.blank_line();
+    }
+
+    if let Some(body) = body {
+        write_body_read(statements, body);
+        statements.blank_line();
+        fields.push("body");
+    }
+
+    if let Some(paging) = paging
+        && let Some(before) = &paging.before_param
+    {
+        let arguments = [
+            string_literal(&paging.position_param),
+            string_literal(before),
+            "issues".to_owned(),
+        ];
+
+        statements.line(&object_of("query"));
+        statements.call("object.refuse_both_cursors(", &arguments, ");");
+        statements.blank_line();
+    }
+
+    let values: Vec<(&str, String)> = fields
+        .into_iter()
+        .map(|field| (field, format!("{field}?")))
+        .collect();
+
+    write_conversion(statements, &values);
+}
+
+fn write_body_read(statements: &mut RustWriter, body: &BodyRead<'_>) {
+    if body.proof_checks.is_empty() {
+        statements.line("let sent = InputValue::body(request);");
+    } else {
+        statements.call_with_array(
+            "let proofs = BodyProofs::new(",
+            &body.proof_keys,
+            "Self::check_proofs",
+            ");",
+        );
+        statements.line("let sent = InputValue::body(request).with_proofs(&proofs);");
+    }
+
+    statements.lines(&body.call.bound_to("let body =", STATEMENT_INDENT));
+}
+
+/// Writes the statement that reads a type of the `operations` module into the variable `name`.
+fn write_part_read(statements: &mut RustWriter, name: &str, type_name: &str, issues: &str) {
+    let opening = format!("let {name} = operations::{type_name}::from_request(");
+    let call = format!("operations::{type_name}::from_request(request, {issues})");
+
+    if statements.fits(&format!("{INDENT}{call};")) {
+        statements.binding(name, &call);
+
+        return;
+    }
+
+    if statements.fits(&opening) {
+        write_broken_call(statements, &opening, issues);
+
+        return;
+    }
+
+    statements.line(&format!("let {name} ="));
+    statements.indented(|below| {
+        write_broken_call(
+            below,
+            &format!("operations::{type_name}::from_request("),
+            issues,
+        );
+    });
+}
+
+fn write_broken_call(statements: &mut RustWriter, opening: &str, issues: &str) {
+    statements.line(opening);
+    statements.indented(|arguments| {
+        if issues.len() <= SHORT_ARGUMENT_WIDTH {
+            arguments.line(&format!("request, {issues},"));
+        } else {
+            arguments.line("request,");
+            arguments.line(&format!("{issues},"));
+        }
+    });
+    statements.line(");");
+}
+
+fn object_of(field: &str) -> String {
+    format!("let object = InputObject::{field}(request);")
+}

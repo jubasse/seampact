@@ -1,4 +1,7 @@
 dir	rust/seampact-runtime/src		The framework-neutral steps the seampact Rust server targ...
+file	rust/seampact-runtime/src/body_proofs.rs	The members of a body that prove an access rule, beside those its schema declares.
+sym	rust/seampact-runtime/src/body_proofs.rs	BodyProofs	struct	pub		The proofs a body carries: their names, and what checks them.
+sym	rust/seampact-runtime/src/body_proofs.rs	BodyProofs.new	method	pub		The proofs `names`, each of which `check` reads.
 file	rust/seampact-runtime/src/canonical_json.rs	JSON text as `JSON.stringify` writes it with object members sorted, the text every digest reads.
 sym	rust/seampact-runtime/src/canonical_json.rs	CanonicalInput	enum	pub(crate)		What a digest reads, borrowed: a request's body may be large.
 sym	rust/seampact-runtime/src/canonical_json.rs	CanonicalInput.from	method	public	2	
@@ -183,16 +186,19 @@ sym	rust/seampact-runtime/src/input_names.rs	WireMember	struct	pub	3
 sym	rust/seampact-runtime/src/input_names.rs	WireMember.new	method	pub	3	A field by its Rust name, then its name on the wire and what it holds.
 sym	rust/seampact-runtime/src/input_names.rs	WireShape	enum	pub	3	What a value holds that a pointer can enter.
 file	rust/seampact-runtime/src/input_object.rs	The members of an object of a request, read by name.
+sym	rust/seampact-runtime/src/input_object.rs	EXCLUSIVE_CURSORS_RULE	constant	private		
 sym	rust/seampact-runtime/src/input_object.rs	InputObject	struct	pub		An object of a request: a part of it that has names, or a value of its body.
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.headers	method	pub	2	The declared headers of a request, by lower-case name.
-sym	rust/seampact-runtime/src/input_object.rs	InputObject.member	method	private	11	
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.member	method	private	14	
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.new	method	pub(crate)		
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.optional	method	pub		The value `read` converts for a member; none when it was not sent.
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.optional_nullable	method	pub		The value `read` converts for a member that may be absent, `null` or a value.
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.path	method	pub	2	The path parameters of a request.
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.query	method	pub	2	The query parameters of a request, undeclared ones included.
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.refuse_both_cursors	method	pub		Reports the member `before` when `after` was sent too: a page starts from one cursor.
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.refuse_unknown_members	method	pub		Reports each member the contract does not declare, `names` being those it does.
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.required	method	pub		The value `read` converts for a member, sent or not: the readers of [`InputValue`] refuse an absent value.
+sym	rust/seampact-runtime/src/input_object.rs	InputObject.with_proofs	method	pub(crate)		
 sym	rust/seampact-runtime/src/input_object.rs	InputObject.with_tag	method	pub(crate)		
 sym	rust/seampact-runtime/src/input_object.rs	UNKNOWN_KEYS_RULE	constant	private		
 file	rust/seampact-runtime/src/input_place.rs	Where a value of a request is, written as a pointer only when an issue needs one.
@@ -202,29 +208,30 @@ file	rust/seampact-runtime/src/input_value.rs	The readers a generated validation
 sym	rust/seampact-runtime/src/input_value.rs	ENUM_RULE	constant	private		
 sym	rust/seampact-runtime/src/input_value.rs	InputValue	struct	pub		A value of a request, sent or not, and its place in it.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.at	method	pub(crate)	2	
-sym	rust/seampact-runtime/src/input_value.rs	InputValue.body	method	pub	2	The body of a request.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.body	method	pub	3	The body of a request.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.boolean	method	pub		The value when it is `true` or `false`.
-sym	rust/seampact-runtime/src/input_value.rs	InputValue.check	method	pub	3	Reports that the value breaks a rule of the contract, unless it `holds`.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.check	method	pub		Reports that the value breaks a rule of the contract, unless it `holds`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.check_step	method	pub		Reports that an integer is no multiple of the step of the contract, unless it `holds`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.integer	method	pub	2	The value when it is a whole number, however it is written: `1.0` is 1.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.is_null	method	pub(crate)	3	
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.is_sent	method	pub(crate)		
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.json	method	pub		The value as the client wrote it, whatever its type but `null`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.json_or_null	method	pub	2	The value as the client wrote it, whatever its type.
-sym	rust/seampact-runtime/src/input_value.rs	InputValue.list	method	pub	5	The items `read` converts, when the value is a list that holds as many as `count`.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.list	method	pub	6	The items `read` converts, when the value is a list that holds as many as `count`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.nullable	method	pub		The value `read` converts; none when it is `null`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.number	method	pub	2	The value when it is a number.
-sym	rust/seampact-runtime/src/input_value.rs	InputValue.object	method	pub	6	The members of the value, when it is an object.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.object	method	pub	5	The members of the value, when it is an object.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.one_of	method	pub		The value of an enum that `read` finds for the text sent.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.read	method	pub	5	The value `read` converts.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.read_apart	method	pub		What `wrap` makes of the value `read` converts, in a frame of its own.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.refuse	method	pub		Reports that the value breaks a rule of the contract, and that it has no conversion.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.refuse_tag	method	pub	3	Reports that the member `name` tells no variant of the union.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.safe_integer	method	private	3	The integer sent, when its magnitude is at most 2^53 - 1.
-sym	rust/seampact-runtime/src/input_value.rs	InputValue.tag	method	pub	4	The text of the member `name`, which tells the variant of a union.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.tag	method	pub	3	The text of the member `name`, which tells the variant of a union.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.tagged_by	method	pub		The same value for the readers of its variant, which do not declare the member `name`.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.text	method	pub	2	The value when it is a text.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.typed	method	private	7	
-sym	rust/seampact-runtime/src/input_value.rs	InputValue.with_known_members	method	pub		The same value, whose schema leaves these members to another check, such as the tag of a union.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.with_proofs	method	pub		The same body, which also carries `proofs`: the reader of its schema checks them, before it refuses the members it does not know.
 sym	rust/seampact-runtime/src/input_value.rs	Invalid	struct	pub		A value that has no conversion: its issue is in the list, unless the list is full.
 sym	rust/seampact-runtime/src/input_value.rs	Invalid.REPORTED	constant	pub(crate)		
 sym	rust/seampact-runtime/src/input_value.rs	MAXIMUM_RULE	constant	private		
@@ -263,6 +270,7 @@ sym	rust/seampact-runtime/src/json_number.rs	is_json_number	function	private	2
 sym	rust/seampact-runtime/src/json_number.rs	parse	function	pub(crate)		The value of a JSON number text; none when the text is not one, or is past every double.
 file	rust/seampact-runtime/src/lib.rs	The framework-neutral steps the seampact Rust server targets run around an app's handlers.
 sym	rust/seampact-runtime/src/lib.rs	VERSION	constant	pub		This crate's version.
+sym	rust/seampact-runtime/src/lib.rs	body_proofs	module	private		
 sym	rust/seampact-runtime/src/lib.rs	canonical_json	module	private		
 sym	rust/seampact-runtime/src/lib.rs	content_coding	module	private		
 sym	rust/seampact-runtime/src/lib.rs	digest	module	private		

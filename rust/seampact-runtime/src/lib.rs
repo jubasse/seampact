@@ -6,6 +6,7 @@
 //!
 //! The feature `validator` adds `violations_from`, for input rules written with that crate. It needs Rust 1.88.
 
+mod body_proofs;
 mod canonical_json;
 mod content_coding;
 mod digest;
@@ -45,6 +46,7 @@ mod validator_errors;
 mod version_header;
 mod violation;
 
+pub use body_proofs::BodyProofs;
 pub use digest::{
     IdempotencyKeyParts, idempotency_key, request_fingerprint, strong_etag, throttle_key,
 };

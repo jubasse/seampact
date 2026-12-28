@@ -2,6 +2,7 @@
 
 use serde_json::{Map, Value};
 
+use crate::body_proofs::BodyProofs;
 use crate::field::Field;
 use crate::input_place::Place;
 use crate::input_value::{InputValue, Invalid};
@@ -9,6 +10,7 @@ use crate::issue::{Issues, RequestPart};
 use crate::request::DecodedRequest;
 
 const UNKNOWN_KEYS_RULE: &str = "unknownKeys";
+const EXCLUSIVE_CURSORS_RULE: &str = "exclusiveCursors";
 
 /// An object of a request: a part of it that has names, or a value of its body.
 ///
@@ -18,20 +20,16 @@ const UNKNOWN_KEYS_RULE: &str = "unknownKeys";
 pub struct InputObject<'walk> {
     members: &'walk Map<String, Value>,
     place: Place<'walk>,
-    known_members: &'walk [&'walk str],
+    proofs: Option<&'walk BodyProofs<'walk>>,
     tag: Option<&'walk str>,
 }
 
 impl<'walk> InputObject<'walk> {
-    pub(crate) const fn new(
-        members: &'walk Map<String, Value>,
-        place: Place<'walk>,
-        known_members: &'walk [&'walk str],
-    ) -> Self {
+    pub(crate) const fn new(members: &'walk Map<String, Value>, place: Place<'walk>) -> Self {
         Self {
             members,
             place,
-            known_members,
+            proofs: None,
             tag: None,
         }
     }
@@ -42,22 +40,28 @@ impl<'walk> InputObject<'walk> {
         self
     }
 
+    pub(crate) const fn with_proofs(mut self, proofs: Option<&'walk BodyProofs<'walk>>) -> Self {
+        self.proofs = proofs;
+
+        self
+    }
+
     /// The path parameters of a request.
     #[must_use]
     pub fn path(request: &'walk DecodedRequest) -> Self {
-        Self::new(request.path(), Place::Part(RequestPart::Path), &[])
+        Self::new(request.path(), Place::Part(RequestPart::Path))
     }
 
     /// The query parameters of a request, undeclared ones included.
     #[must_use]
     pub fn query(request: &'walk DecodedRequest) -> Self {
-        Self::new(request.query(), Place::Part(RequestPart::Query), &[])
+        Self::new(request.query(), Place::Part(RequestPart::Query))
     }
 
     /// The declared headers of a request, by lower-case name.
     #[must_use]
     pub fn headers(request: &'walk DecodedRequest) -> Self {
-        Self::new(request.headers(), Place::Part(RequestPart::Headers), &[])
+        Self::new(request.headers(), Place::Part(RequestPart::Headers))
     }
 
     /// The value `read` converts for a member, sent or not: the readers of [`InputValue`] refuse an absent value.
@@ -121,18 +125,35 @@ impl<'walk> InputObject<'walk> {
     }
 
     /// Reports each member the contract does not declare, `names` being those it does.
+    ///
+    /// The proofs of the body are checked first, and are known: their issues come after those of the members, before
+    /// the unknown ones.
     pub fn refuse_unknown_members(&self, names: &[&str], issues: &mut Issues) {
+        let proof_names = self.proofs.map_or(&[][..], |proofs| proofs.names);
+
+        if let Some(proofs) = self.proofs {
+            (proofs.check)(self, issues);
+        }
+
         for name in self.members.keys() {
             if issues.is_full() {
                 return;
             }
 
             let is_known = names.contains(&name.as_str())
-                || self.known_members.contains(&name.as_str())
+                || proof_names.contains(&name.as_str())
                 || self.tag == Some(name);
 
             self.member(name).check(is_known, UNKNOWN_KEYS_RULE, issues);
         }
+    }
+
+    /// Reports the member `before` when `after` was sent too: a page starts from one cursor.
+    pub fn refuse_both_cursors(&self, after: &str, before: &str, issues: &mut Issues) {
+        let are_both_sent = self.member(after).is_sent() && self.member(before).is_sent();
+
+        self.member(before)
+            .check(!are_both_sent, EXCLUSIVE_CURSORS_RULE, issues);
     }
 
     fn member<'object>(&'object self, name: &'object str) -> InputValue<'object> {

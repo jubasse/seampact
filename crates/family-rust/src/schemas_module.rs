@@ -6,11 +6,12 @@ use seampact_ir::{
     ContractIr, Enum, KnownSchemaRef, ObjectSchema, Property, SchemaId, TypeUse, UnionSchema,
     UnionTag,
 };
-use seampact_plan::server_forms::{Delivery, REDACTED, Refusals, is_sensitive};
+use seampact_plan::server_forms::{Delivery, Refusals, is_sensitive};
 use seampact_target::IrLocation;
 
-use crate::doc_comment::doc_comment;
+use crate::doc_comment::{declaration_comment, doc_comment};
 use crate::rust_names::RustNames;
+use crate::rust_struct::{StructDerives, StructField, write_struct};
 use crate::rust_types::RustTypes;
 use crate::rust_writer::{RustWriter, string_literal};
 
@@ -18,9 +19,10 @@ const ENUM_DERIVES: &str =
     "#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, ::serde::Serialize, ::serde::Deserialize)]";
 const TYPE_DERIVES: &str =
     "#[derive(Clone, Debug, PartialEq, ::serde::Serialize, ::serde::Deserialize)]";
-/// The derives of a struct whose `Debug` is written, since it holds a sensitive value.
-const REDACTED_TYPE_DERIVES: &str =
-    "#[derive(Clone, PartialEq, ::serde::Serialize, ::serde::Deserialize)]";
+const STRUCT_DERIVES: StructDerives = StructDerives {
+    plain: TYPE_DERIVES,
+    redacted: "#[derive(Clone, PartialEq, ::serde::Serialize, ::serde::Deserialize)]",
+};
 
 /// The text of the `schemas` module of `ir`: its enums, then its schemas, each kind in the order of its ids.
 ///
@@ -73,15 +75,6 @@ struct SchemasModule<'run> {
     writer: RustWriter,
 }
 
-/// A field of a generated struct.
-struct StructField<'run> {
-    doc: Vec<String>,
-    name: &'run str,
-    type_text: String,
-    attributes: Vec<String>,
-    is_sensitive: bool,
-}
-
 // A name `RustNames` lacks was refused there, so its item is left out here.
 impl SchemasModule<'_> {
     fn enumeration(&mut self, enum_id: &str, enumeration: &Enum) {
@@ -132,7 +125,8 @@ impl SchemasModule<'_> {
         };
 
         self.writer.blank_line();
-        self.writer.lines(&doc_comment(&union.docs));
+        self.writer
+            .lines(&declaration_comment(&union.docs, union.deprecated));
         self.writer.line(TYPE_DERIVES);
         self.writer
             .attribute("serde", &[format!("tag = {}", string_literal(property))]);
@@ -161,27 +155,11 @@ impl SchemasModule<'_> {
         let Some(type_name) = self.names.schema_types.get(schema_id.as_str()) else {
             return;
         };
-        let is_redacted = fields.iter().any(|field| field.is_sensitive);
 
         self.writer.blank_line();
-        self.writer.lines(&doc_comment(&object.docs));
-        self.writer.line(if is_redacted {
-            REDACTED_TYPE_DERIVES
-        } else {
-            TYPE_DERIVES
-        });
         self.writer
-            .block(&format!("pub struct {type_name}"), |body| {
-                for field in &fields {
-                    body.lines(&field.doc);
-                    body.attribute("serde", &field.attributes);
-                    body.field(field.name, &field.type_text);
-                }
-            });
-
-        if is_redacted {
-            redacted_debug(&mut self.writer, type_name, &fields);
-        }
+            .lines(&declaration_comment(&object.docs, object.deprecated));
+        write_struct(&mut self.writer, STRUCT_DERIVES, type_name, &fields);
     }
 }
 
@@ -231,7 +209,7 @@ impl<'run> SchemasModule<'run> {
         };
 
         Some(StructField {
-            doc: doc_comment(&property.docs),
+            doc: declaration_comment(&property.docs, Some(property.deprecated)),
             name,
             type_text,
             attributes,
@@ -251,32 +229,4 @@ fn rename(wire_name: &str, written: &str) -> Vec<String> {
 
 fn skip_when(predicate: &str) -> String {
     format!("skip_serializing_if = {}", string_literal(predicate))
-}
-
-/// The `Debug` of a struct that prints its sensitive fields as `[redacted]`.
-fn redacted_debug(writer: &mut RustWriter, type_name: &str, fields: &[StructField<'_>]) {
-    let signature =
-        "fn fmt(&self, formatter: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result";
-
-    writer.blank_line();
-    writer.block(&format!("impl ::std::fmt::Debug for {type_name}"), |body| {
-        body.block(signature, |method| {
-            method.line("formatter");
-            method.indented(|chain| {
-                chain.call(".debug_struct(", &[string_literal(type_name)], ")");
-
-                for field in fields {
-                    let value = if field.is_sensitive {
-                        format!("&format_args!({})", string_literal(REDACTED))
-                    } else {
-                        format!("&self.{}", field.name)
-                    };
-
-                    chain.call(".field(", &[string_literal(field.name), value], ")");
-                }
-
-                chain.line(".finish()");
-            });
-        });
-    });
 }
