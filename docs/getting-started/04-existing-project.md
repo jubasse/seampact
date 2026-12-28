@@ -65,6 +65,8 @@ You see `Linted 1 api(s): 0 error(s)`.
 
 Open the section of your server. NestJS shows the full path with the shop app; the other servers list what differs and link their guide.
 
+On every server, implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+
 <details>
 <summary>Node: NestJS</summary>
 
@@ -72,12 +74,12 @@ Install the packages, in the app folder.
 
 ```sh
 npm install @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-nestjs
+npm install --save-dev @seampact/cli
 ```
 
 The app needs NestJS 12 and `experimentalDecorators`. Your own DTOs need `emitDecoratorMetadata` too, for the class-validator `ValidationPipe`. Run the app from compiled output: `tsx` does not emit decorator metadata, so validation of your DTOs would silently do nothing.
 
-Create `seampact.config.yaml`. This one keeps class-validator; `@seampact/codegen-zod` and `@seampact/codegen-yup` work too.
+Create `seampact.config.yaml`. This one keeps class-validator; `zod` and `yup` work too.
 
 ```yaml
 outDir: src/__generated__
@@ -86,13 +88,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [shop]
   - id: validators
-    use: "@seampact/codegen-class-validator"
+    use: class-validator
     apis: [shop]
   - id: server
-    use: "@seampact/codegen-nestjs"
+    use: nestjs
     apis: [shop]
     options:
       bodyValidation: true
@@ -160,40 +162,40 @@ Start the app. You see it refuse to start: `2 framework routes are outside the c
 <details>
 <summary>Node: Express</summary>
 
-Follow [Set up](../backend/express.md#set-up) of the Express guide to install it, then add to `seampact.config.yaml`: the three Node targets (`@seampact/codegen-ts`, `@seampact/codegen-zod`, `@seampact/codegen-express`) with `apis: [shop]`.
+Follow [Set up](../backend/express.md#set-up) of the Express guide to install it, then add to `seampact.config.yaml`: the three Node targets (`ts`, `zod`, `express`) with `apis: [shop]`.
 
-Generate, then commit the files. Implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces: [Write a handler](../backend/express.md#write-a-handler). Mount the router in your existing app, without a path, before the routes you keep ([Wire it in](../backend/express.md#wire-it-in)).
+Generate, then commit the files. See [Write a handler](../backend/express.md#write-a-handler). Mount the router in your existing app, without a path, before the routes you keep ([Wire it in](../backend/express.md#wire-it-in)).
 
-The app refuses to start while a route outside the contract is not allowed: `checkFrameworkRoutes` throws and names it. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+The app refuses to start while a route outside the contract is not allowed: `checkFrameworkRoutes` throws and names it.
 
 </details>
 
 <details>
 <summary>Node: Fastify</summary>
 
-Follow [Set up](../backend/fastify.md#set-up) of the Fastify guide to install it, then add to `seampact.config.yaml`: `@seampact/codegen-ts` and `@seampact/codegen-fastify` with `apis: [shop]`.
+Follow [Set up](../backend/fastify.md#set-up) of the Fastify guide to install it, then add to `seampact.config.yaml`: `ts` and `fastify` with `apis: [shop]`.
 
-Generate, then commit the files. Implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces: [Write a handler](../backend/fastify.md#write-a-handler). Register the plugin without a prefix ([Wire it in](../backend/fastify.md#wire-it-in)).
+Generate, then commit the files. See [Write a handler](../backend/fastify.md#write-a-handler). Register the plugin without a prefix ([Wire it in](../backend/fastify.md#wire-it-in)).
 
-The plugin refuses to start while a route outside the contract is not allowed. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+The plugin refuses to start while a route outside the contract is not allowed.
 
 </details>
 
 <details>
 <summary>Node: Hono</summary>
 
-Follow [Set up](../backend/hono.md#set-up) of the Hono guide to install it, then add to `seampact.config.yaml`: `@seampact/codegen-ts`, `@seampact/codegen-zod` and `@seampact/codegen-hono` with `apis: [shop]`.
+Follow [Set up](../backend/hono.md#set-up) of the Hono guide to install it, then add to `seampact.config.yaml`: `ts`, `zod` and `hono` with `apis: [shop]`.
 
-Generate, then commit the files. Implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces: [Write a handler](../backend/hono.md#write-a-handler). Call `registerRoutes` on your existing app ([Wire it in](../backend/hono.md#wire-it-in)).
+Generate, then commit the files. See [Write a handler](../backend/hono.md#write-a-handler). Call `registerRoutes` on your existing app ([Wire it in](../backend/hono.md#wire-it-in)).
 
-`checkFrameworkRoutes` throws at start while a route outside the contract is not allowed. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+`checkFrameworkRoutes` throws at start while a route outside the contract is not allowed.
 
 </details>
 
 <details>
 <summary>Node: Next.js</summary>
 
-Follow [Set up](../backend/nextjs.md#set-up) of the Next.js guide to install it, then add to `seampact.config.yaml`: `@seampact/codegen-ts`, `@seampact/codegen-zod` and `@seampact/codegen-nextjs` with `apis: [shop]`. Turn off the trailing-slash redirect in `next.config.ts`, as that section shows.
+Follow [Set up](../backend/nextjs.md#set-up) of the Next.js guide to install it, then add to `seampact.config.yaml`: `ts`, `zod` and `nextjs` with `apis: [shop]`. Turn off the trailing-slash redirect in `next.config.ts`, as that section shows.
 
 Generate, then commit the files. Implement the generated interface for the products routes: [Write a handler](../backend/nextjs.md#write-a-handler). Put the catch-all route file under the api's base path ([Wire it in](../backend/nextjs.md#wire-it-in)).
 
@@ -204,88 +206,88 @@ Your own pages and route files stay as they are: keep them outside the api's bas
 <details>
 <summary>Node: AdonisJS</summary>
 
-Follow [Set up](../backend/adonisjs.md#set-up) of the AdonisJS guide to install it, then add to `seampact.config.yaml`: `@seampact/codegen-ts` and `@seampact/codegen-adonis` with `apis: [shop]`.
+Follow [Set up](../backend/adonisjs.md#set-up) of the AdonisJS guide to install it, then add to `seampact.config.yaml`: `ts` and `adonis` with `apis: [shop]`.
 
-Generate, then commit the files. Implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces: [Write a handler](../backend/adonisjs.md#write-a-handler). Call `registerRoutes` in `start/routes.ts` outside any prefixed group ([Wire it in](../backend/adonisjs.md#wire-it-in)).
+Generate, then commit the files. See [Write a handler](../backend/adonisjs.md#write-a-handler). Call `registerRoutes` in `start/routes.ts` outside any prefixed group ([Wire it in](../backend/adonisjs.md#wire-it-in)).
 
-The app refuses to start while a route outside the contract is not allowed. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+The app refuses to start while a route outside the contract is not allowed.
 
 </details>
 
 <details>
 <summary>Java: Spring Boot</summary>
 
-Follow [Set up](../backend/spring-boot.md#set-up) of the Spring Boot guide to install it, then add to `seampact.config.yaml`: the plugin to your build and one entry with `use: io.github.jubasse:seampact-spring-boot` and `api: shop`.
+Follow [Set up](../backend/spring-boot.md#set-up) of the Spring Boot guide to install it, then add to `seampact.config.yaml`: the plugin to your build and one entry with `use: spring-boot` and `api: shop`.
 
-Build to generate (the build writes the files, so you do not commit them). Implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces: [Write a handler](../backend/spring-boot.md#write-a-handler). Keep your `@RestController`: implement the generated interface and the mapping annotations replace yours; Spring finds the generated configuration class by component scan ([Wire it in](../backend/spring-boot.md#wire-it-in)).
+Build to generate (the build writes the files, so you do not commit them). See [Write a handler](../backend/spring-boot.md#write-a-handler). Keep your `@RestController`: implement the generated interface and the mapping annotations replace yours; Spring finds the generated configuration class by component scan ([Wire it in](../backend/spring-boot.md#wire-it-in)).
 
-The Spring context fails to start, and the build log lists every problem. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+The Spring context fails to start, and the build log lists every problem.
 
 </details>
 
 <details>
 <summary>PHP: Laravel</summary>
 
-Follow [Set up](../backend/laravel.md#set-up) of the Laravel guide to install it, then add to `seampact.config.yaml`: `composer require seampact/laravel` and one entry with `use: seampact/laravel` and `api: shop`.
+Follow [Set up](../backend/laravel.md#set-up) of the Laravel guide to install it, then add to `seampact.config.yaml`: `composer require seampact/laravel` and one entry with `use: laravel` and `api: shop`.
 
-Generate, then commit the files. Implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces: [Write a handler](../backend/laravel.md#write-a-handler). List the generated provider and call `Route::seampact('shop')` once ([Wire it in](../backend/laravel.md#wire-it-in)).
+Generate, then commit the files. See [Write a handler](../backend/laravel.md#write-a-handler). List the generated provider and call `Route::seampact('shop')` once ([Wire it in](../backend/laravel.md#wire-it-in)).
 
-The app refuses to boot, and the message lists every problem. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+The app refuses to boot, and the message lists every problem.
 
 </details>
 
 <details>
 <summary>PHP: Symfony</summary>
 
-Follow [Set up](../backend/symfony.md#set-up) of the Symfony guide to install it, then add to `seampact.config.yaml`: `composer require seampact/symfony` and one entry with `use: seampact/symfony` and `api: shop`.
+Follow [Set up](../backend/symfony.md#set-up) of the Symfony guide to install it, then add to `seampact.config.yaml`: `composer require seampact/symfony` and one entry with `use: symfony` and `api: shop`.
 
-Generate, then commit the files. Implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces: [Write a handler](../backend/symfony.md#write-a-handler). List the api's bundle and import its routes ([Wire it in](../backend/symfony.md#wire-it-in)).
+Generate, then commit the files. See [Write a handler](../backend/symfony.md#write-a-handler). List the api's bundle and import its routes ([Wire it in](../backend/symfony.md#wire-it-in)).
 
-The app refuses to boot, and the message lists every problem. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+The app refuses to boot, and the message lists every problem.
 
 </details>
 
 <details>
 <summary>PHP: API Platform</summary>
 
-Follow [Set up](../backend/api-platform.md#set-up) of the API Platform guide to install it (`composer require seampact/api-platform api-platform/symfony`), then add to `seampact.config.yaml` one entry with `use: seampact/api-platform` and `api: shop`.
+Follow [Set up](../backend/api-platform.md#set-up) of the API Platform guide to install it (`composer require seampact/api-platform api-platform/symfony`), then add to `seampact.config.yaml` one entry with `use: api-platform` and `api: shop`.
 
-Generate, then commit the files. Implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces: [Write a handler](../backend/api-platform.md#write-a-handler). List the api's bundle and let API Platform read the generated resources ([Wire it in](../backend/api-platform.md#wire-it-in)).
+Generate, then commit the files. See [Write a handler](../backend/api-platform.md#write-a-handler). List the api's bundle and let API Platform read the generated resources ([Wire it in](../backend/api-platform.md#wire-it-in)).
 
-The app refuses to boot, and the message lists every problem. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+The app refuses to boot, and the message lists every problem.
 
 </details>
 
 <details>
 <summary>Python: FastAPI</summary>
 
-Follow [Set up](../backend/fastapi.md#set-up) of the FastAPI guide to install it, then add to `seampact.config.yaml`: `use: pypi:seampact-fastapi`, `api: shop`.
+Follow [Set up](../backend/fastapi.md#set-up) of the FastAPI guide to install it, then add to `seampact.config.yaml`: `use: fastapi`, `api: shop`.
 
-Generate, then commit the files. Implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces: [Write a handler](../backend/fastapi.md#write-a-handler). Call `bind_shop()` last in your existing app ([Wire it in](../backend/fastapi.md#wire-it-in)).
+Generate, then commit the files. See [Write a handler](../backend/fastapi.md#write-a-handler). Call `bind_shop()` last in your existing app ([Wire it in](../backend/fastapi.md#wire-it-in)).
 
-The app refuses to start: uvicorn exits with `Application startup failed. Exiting.`. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+The app refuses to start: uvicorn exits with `Application startup failed. Exiting.`.
 
 </details>
 
 <details>
 <summary>Python: Django REST Framework</summary>
 
-Follow [Set up](../backend/drf.md#set-up) of the Django REST Framework guide to install it, then add to `seampact.config.yaml`: `use: pypi:seampact-drf`, `api: shop`.
+Follow [Set up](../backend/drf.md#set-up) of the Django REST Framework guide to install it, then add to `seampact.config.yaml`: `use: drf`, `api: shop`.
 
-Generate, then commit the files. Implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces: [Write a handler](../backend/drf.md#write-a-handler). Add the boundary to `MIDDLEWARE`, the settings and the urls ([Wire it in](../backend/drf.md#wire-it-in)).
+Generate, then commit the files. See [Write a handler](../backend/drf.md#write-a-handler). Add the boundary to `MIDDLEWARE`, the settings and the urls ([Wire it in](../backend/drf.md#wire-it-in)).
 
-The app refuses to start: gunicorn stops with `Worker failed to boot.`, and a Django system check reports it. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+The app refuses to start: gunicorn stops with `Worker failed to boot.`, and a Django system check reports it.
 
 </details>
 
 <details>
 <summary>Python: Django Ninja</summary>
 
-Follow [Set up](../backend/ninja.md#set-up) of the Django Ninja guide to install it, then add to `seampact.config.yaml`: `use: pypi:seampact-ninja`, `api: shop`.
+Follow [Set up](../backend/ninja.md#set-up) of the Django Ninja guide to install it, then add to `seampact.config.yaml`: `use: ninja`, `api: shop`.
 
-Generate, then commit the files. Implement the generated interface in your existing controller for the products routes, and delete the DTO or request classes it replaces: [Write a handler](../backend/ninja.md#write-a-handler). Call `bind_shop()` on your `NinjaAPI` ([Wire it in](../backend/ninja.md#wire-it-in)).
+Generate, then commit the files. See [Write a handler](../backend/ninja.md#write-a-handler). Call `bind_shop()` on your `NinjaAPI` ([Wire it in](../backend/ninja.md#wire-it-in)).
 
-The app refuses to start: gunicorn stops with `Worker failed to boot.`, and a Django system check reports it. The boot check lists your other routes: allow-list them as in "Keep your other routes" below.
+The app refuses to start: gunicorn stops with `Worker failed to boot.`, and a Django system check reports it.
 
 </details>
 

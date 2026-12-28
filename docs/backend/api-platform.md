@@ -1,6 +1,6 @@
 # API Platform
 
-`seampact/api-platform` generates the contract's PHP code for API Platform 5 on Symfony. API Platform routes the operations and keeps its docs and security glue. The generated boundary checks each request, as on Symfony.
+The `api-platform` target generates the contract's PHP code for API Platform 5 on Symfony. API Platform routes the operations and keeps its docs and security glue. The generated boundary checks each request, as on Symfony.
 
 seampact writes the wire, not API Platform: the boundary checks each request and writes every reply, from your handler's result or a declared error. API Platform's serializer never writes a body. For the API Platform look, see [The API Platform pack](#the-api-platform-pack).
 
@@ -18,7 +18,7 @@ In `seampact.config.yaml`, use the target for each api:
 targets:
   - id: tasks
     out: Tasks
-    use: seampact/api-platform
+    use: api-platform
     api: tasks
 ```
 

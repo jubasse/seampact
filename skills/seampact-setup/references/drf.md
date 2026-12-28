@@ -35,7 +35,7 @@ sources:
 targets:
   - id: shop
     out: shop
-    use: pypi:seampact-drf
+    use: drf
     api: shop
     options: { rules: seampact-consistent }
 ```

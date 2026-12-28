@@ -17,7 +17,7 @@ Install NestJS and seampact. The Fastify platform is refused at boot.
 
 ```sh
 npm install @nestjs/common @nestjs/core @nestjs/platform-express reflect-metadata rxjs zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-nestjs
+npm install --save-dev @seampact/cli
 ```
 
 In `seampact.config.yaml`, add the targets. To use yup or class-validator instead of zod, see [Switch the validator](https://jubasse.github.io/seampact/configuration/validators/).
@@ -29,13 +29,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-nestjs"
+    use: nestjs
     apis: [notes]
     options:
       bodyValidation: true

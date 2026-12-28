@@ -1,6 +1,6 @@
 # Fastify
 
-`@seampact/codegen-fastify` generates a Fastify plugin that checks access, input and replies for every route of the contract. You write the handlers and the [hooks](node-hooks.md). Fastify 5 is supported; see [Supported versions](../supported-versions.md).
+The `fastify` target generates a Fastify plugin that checks access, input and replies for every route of the contract. You write the handlers and the [hooks](node-hooks.md). Fastify 5 is supported; see [Supported versions](../supported-versions.md).
 
 ## Set up
 
@@ -14,7 +14,7 @@ Install Fastify and seampact. The Fastify target checks bodies with Ajv validato
 
 ```sh
 npm install fastify ajv @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-fastify
+npm install --save-dev @seampact/cli
 ```
 
 In `seampact.config.yaml`, add the targets.
@@ -26,10 +26,10 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-fastify"
+    use: fastify
     apis: [notes]
     options:
       bodyValidation: true
@@ -162,7 +162,7 @@ Set these in `options:` of the `server` entry.
 | `catchAll` | `true` | Answer the api's 404 for a path under its base path that no route serves, or a method it does not serve. `false` leaves those requests to your app. |
 | `compression` | `{ thresholdBytes: 1024 }` | When `@fastify/compress` is registered, compress replies of at least this size. `off` never compresses. `{ thresholdBytes: 4096 }` moves the threshold. |
 
-Every option of this target is in the [config reference](../configuration/reference.md#codegen-fastify). Entry keys shared by the Node servers: [`mount`](../configuration/reference.md#mount), [`frameworkRoutes`](../configuration/reference.md#framework-routes) and the [boot check](../configuration/reference.md#boot-check).
+Every option of this target is in the [config reference](../configuration/reference.md#fastify). Entry keys shared by the Node servers: [`mount`](../configuration/reference.md#mount), [`frameworkRoutes`](../configuration/reference.md#framework-routes) and the [boot check](../configuration/reference.md#boot-check).
 
 `register(plugin, { handlers, hooks, logger })` takes `logger: { warn, error }`. seampact then writes its messages there instead of `console`. The logger is shared by the whole generated api, so the last registration wins.
 

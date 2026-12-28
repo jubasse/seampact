@@ -17,7 +17,7 @@ Install seampact.
 
 ```sh
 npm install zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-nextjs
+npm install --save-dev @seampact/cli
 ```
 
 In `seampact.config.yaml`, add the targets.
@@ -29,13 +29,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-nextjs"
+    use: nextjs
     apis: [notes]
     options:
       bodyValidation: true
@@ -44,7 +44,7 @@ targets:
       validators: validators
 ```
 
-The request is checked with [zod](https://jubasse.github.io/seampact/types-and-validation/zod/), and the types come from [TypeScript types](https://jubasse.github.io/seampact/types-and-validation/typescript-types/). To check with [yup](https://jubasse.github.io/seampact/types-and-validation/yup/) instead, use `@seampact/codegen-yup` in the `validators` entry: the rest is the same.
+The request is checked with [zod](https://jubasse.github.io/seampact/types-and-validation/zod/), and the types come from [TypeScript types](https://jubasse.github.io/seampact/types-and-validation/typescript-types/). To check with [yup](https://jubasse.github.io/seampact/types-and-validation/yup/) instead, use `yup` in the `validators` entry: the rest is the same.
 
 Generate, then commit the files: `seampact check` fails later if they drift from the contract.
 

@@ -1,6 +1,6 @@
 # Next.js
 
-`@seampact/codegen-nextjs` generates a route handler per api. You put it in one catch-all route file, and it serves every route of the contract: it checks access, input and replies around your handlers. You write the handlers and the [hooks](node-hooks.md). Next.js 16 on the Node.js runtime is supported; see [Supported versions](../supported-versions.md).
+The `nextjs` target generates a route handler per api. You put it in one catch-all route file, and it serves every route of the contract: it checks access, input and replies around your handlers. You write the handlers and the [hooks](node-hooks.md). Next.js 16 on the Node.js runtime is supported; see [Supported versions](../supported-versions.md).
 
 ## Set up
 
@@ -15,7 +15,7 @@ Install seampact.
 
 ```sh
 npm install zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-nextjs
+npm install --save-dev @seampact/cli
 ```
 
 In `seampact.config.yaml`, add the targets.
@@ -27,13 +27,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-nextjs"
+    use: nextjs
     apis: [notes]
     options:
       bodyValidation: true
@@ -42,7 +42,7 @@ targets:
       validators: validators
 ```
 
-The request is checked with [zod](../types-and-validation/zod.md), and the types come from [TypeScript types](../types-and-validation/typescript-types.md). To check with [yup](../types-and-validation/yup.md) instead, use `@seampact/codegen-yup` in the `validators` entry: the rest is the same.
+The request is checked with [zod](../types-and-validation/zod.md), and the types come from [TypeScript types](../types-and-validation/typescript-types.md). To check with [yup](../types-and-validation/yup.md) instead, use `yup` in the `validators` entry: the rest is the same.
 
 Generate, then commit the files: `seampact check` fails later if they drift from the contract.
 
@@ -179,7 +179,7 @@ Set these in `options:` of the `server` entry.
 
 `routeHandler` also takes `inputRules` and `logger: { warn, error }`, as on Hono. See [Add your own rules](hono.md#add-your-own-rules).
 
-Every option of this target is in the [config reference](../configuration/reference.md#codegen-nextjs). The entry key [`mount`](../configuration/reference.md#mount) is shared by the Node servers.
+Every option of this target is in the [config reference](../configuration/reference.md#nextjs). The entry key [`mount`](../configuration/reference.md#mount) is shared by the Node servers.
 
 ## Errors from your own code
 

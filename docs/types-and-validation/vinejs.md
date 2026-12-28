@@ -6,7 +6,7 @@ Used by: [AdonisJS](../backend/adonisjs.md) only, when its entry has no `validat
 
 ## Set up
 
-Nothing to add: the AdonisJS starter depends on `@vinejs/vine`, and the `@seampact/codegen-adonis` target writes the validators in its own `validators/` folder. There is no separate validators target.
+Nothing to add: the AdonisJS starter depends on `@vinejs/vine`, and the `adonis` target writes the validators in its own `validators/` folder. There is no separate validators target.
 
 To use [zod](zod.md) or [yup](yup.md) instead, add a `validators` entry and link it ([Switch the validator](../configuration/validators.md)).
 
@@ -30,7 +30,7 @@ Each VineJS error becomes one issue of the [400 body](README.md#when-a-check-fai
 
 ## Native or consistent rules
 
-`@seampact/codegen-adonis` takes the `rules` option (`native` by default). With `native`, the validators use VineJS's own rules, which differ from the contract in a few places.
+The `adonis` target takes the `rules` option (`native` by default). With `native`, the validators use VineJS's own rules, which differ from the contract in a few places.
 
 - Lengths count UTF-16 units: an emoji counts 2, so `maxLength: 1` refuses "😀".
 - `uuid` also checks the version and variant digits. `00000000-0000-9000-8000-000000000000` is refused.

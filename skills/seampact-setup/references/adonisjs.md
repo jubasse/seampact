@@ -23,7 +23,7 @@ Install seampact.
 
 ```sh
 npm install @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-adonis
+npm install --save-dev @seampact/cli
 ```
 
 The generated code does not compile with the starter's `lib` and unused-variable checks. Replace `tsconfig.json`.
@@ -51,10 +51,10 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-adonis"
+    use: adonis
     apis: [notes]
     options:
       bodyValidation: true

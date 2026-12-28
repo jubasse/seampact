@@ -35,7 +35,7 @@ sources:
 targets:
   - id: notes
     out: notes
-    use: pypi:seampact-fastapi
+    use: fastapi
     api: notes
     options: { rules: seampact-consistent }
 ```

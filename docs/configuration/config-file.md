@@ -59,12 +59,12 @@ A Node entry lists the apis in `apis: [notes]`. Every other entry names one api 
 
 | Stack | `use` | Apis |
 |---|---|---|
-| NestJS, Express, Fastify, Hono, AdonisJS, Next.js | `"@seampact/codegen-nestjs"`, `-express`, `-fastify`, `-hono`, `-adonis`, `-nextjs` | `apis: [notes]` |
-| Spring Boot | `io.github.jubasse:seampact-spring-boot` | `api: notes` |
-| Laravel | `seampact/laravel` | `api: notes` |
-| Symfony | `seampact/symfony` | `api: notes` |
-| API Platform | `seampact/api-platform` | `api: notes` |
-| FastAPI, DRF, Ninja | `pypi:seampact-fastapi`, `pypi:seampact-drf`, `pypi:seampact-ninja` | `api: notes` |
+| NestJS, Express, Fastify, Hono, AdonisJS, Next.js | `nestjs`, `express`, `fastify`, `hono`, `adonis`, `nextjs` | `apis: [notes]` |
+| Spring Boot | `spring-boot` | `api: notes` |
+| Laravel | `laravel` | `api: notes` |
+| Symfony | `symfony` | `api: notes` |
+| API Platform | `api-platform` | `api: notes` |
+| FastAPI, DRF, Ninja | `fastapi`, `drf`, `ninja` | `api: notes` |
 
 The full entry of each server is in its guide: [server guides](../README.md#server-guides).
 
@@ -76,7 +76,7 @@ sources:
   notes:
     path: ./contract
 targets:
-  - { id: server, use: "@seampact/codegen-nestjs", apis: [notes] }
+  - { id: server, use: nestjs, apis: [notes] }
 checks:
   generated: error
 ```

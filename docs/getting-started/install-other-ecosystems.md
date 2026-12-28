@@ -5,10 +5,10 @@ Every package is on its ecosystem's registry, at the same version. Pick yours. F
 ## npm
 
 ```sh
-npm install --save-dev @seampact/cli @seampact/codegen-ts
+npm install --save-dev @seampact/cli
 ```
 
-Add the generators you use: [the package map](../concepts/packages.md) lists them.
+The CLI carries every TypeScript target; [the package map](../concepts/packages.md) lists them and their runtime packages.
 
 ## Maven Central (Gradle and Maven)
 
@@ -73,7 +73,7 @@ Python 3.12 or later, and a FastAPI, Django REST Framework or Django Ninja app.
 pip install "seampact-fastapi[generate]"
 ```
 
-Use `seampact-drf` or `seampact-ninja` for Django REST Framework or Django Ninja. Set `use: pypi:seampact-fastapi` (or `pypi:seampact-drf`, `pypi:seampact-ninja`) in `seampact.config.yaml`, then run `seampact generate`. The steps are in the guide of your framework: [FastAPI](../backend/fastapi.md#set-up), [Django REST Framework](../backend/drf.md#set-up) or [Django Ninja](../backend/ninja.md#set-up).
+Use `seampact-drf` or `seampact-ninja` for Django REST Framework or Django Ninja. Set `use: fastapi` (or `drf`, `ninja`) in `seampact.config.yaml`, then run `seampact generate`. The steps are in the guide of your framework: [FastAPI](../backend/fastapi.md#set-up), [Django REST Framework](../backend/drf.md#set-up) or [Django Ninja](../backend/ninja.md#set-up).
 
 The Python `seampact` command has `generate` and `check` only. It reads the contract as a [bundle](../concepts/glossary.md): a packed, versioned copy. Make it with `seampact bundle`, from the npm CLI or the compiler binary (see [Sharing a contract](../features/sharing-contracts.md)). A `path` source or the OpenAPI documents need the compiler: install `seampact-ir[compiler]`.
 

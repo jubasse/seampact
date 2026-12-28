@@ -110,7 +110,7 @@ Install NestJS and seampact. NestJS decorators need `experimentalDecorators` in 
 
 ```sh
 npm install @nestjs/common @nestjs/core @nestjs/platform-express reflect-metadata rxjs zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-nestjs
+npm install --save-dev @seampact/cli
 ```
 
 ```json
@@ -139,13 +139,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-nestjs"
+    use: nestjs
     apis: [notes]
     options:
       bodyValidation: true
@@ -253,7 +253,7 @@ Install Express and seampact.
 
 ```sh
 npm install express@5 zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @types/express@5 @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-express
+npm install --save-dev @types/express@5 @seampact/cli
 ```
 
 Add the targets to `seampact.config.yaml`, then generate. The files appear in `src/__generated__`.
@@ -265,13 +265,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-express"
+    use: express
     apis: [notes]
     options:
       bodyValidation: true
@@ -359,7 +359,7 @@ Install Fastify and seampact. Fastify has no decorators: leave `experimentalDeco
 
 ```sh
 npm install fastify ajv @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-fastify
+npm install --save-dev @seampact/cli
 ```
 
 Add the targets to `seampact.config.yaml`, then generate. The files appear in `src/__generated__`.
@@ -371,10 +371,10 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-fastify"
+    use: fastify
     apis: [notes]
     options:
       bodyValidation: true
@@ -468,7 +468,7 @@ Install Hono and seampact.
 
 ```sh
 npm install hono @hono/node-server zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-hono
+npm install --save-dev @seampact/cli
 ```
 
 Add the targets to `seampact.config.yaml`, then generate. The files appear in `src/__generated__`.
@@ -480,13 +480,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-hono"
+    use: hono
     apis: [notes]
     options:
       bodyValidation: true
@@ -580,7 +580,7 @@ Install seampact in your Next.js 16 app (App Router, Node.js 24 or later).
 
 ```sh
 npm install zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-nextjs
+npm install --save-dev @seampact/cli
 ```
 
 Add the targets to `seampact.config.yaml`, then generate. The files appear in `src/__generated__`.
@@ -592,13 +592,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-nextjs"
+    use: nextjs
     apis: [notes]
     options:
       bodyValidation: true
@@ -703,7 +703,7 @@ Install seampact.
 
 ```sh
 npm install @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-adonis
+npm install --save-dev @seampact/cli
 ```
 
 The generated code does not compile with the starter's `lib` and unused-variable checks. Replace `tsconfig.json`.
@@ -731,10 +731,10 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-adonis"
+    use: adonis
     apis: [notes]
     options:
       bodyValidation: true
@@ -859,7 +859,7 @@ sources:
     path: ./contract
 targets:
   - id: notes
-    use: io.github.jubasse:seampact-spring-boot
+    use: spring-boot
     api: notes
     options: { package: com.example.notes.api }
 ```
@@ -945,7 +945,7 @@ sources:
 targets:
   - id: notes
     out: Notes
-    use: seampact/laravel
+    use: laravel
     api: notes
     options: { rules: seampact-consistent }
 ```
@@ -1019,7 +1019,7 @@ sources:
 targets:
   - id: notes
     out: Notes
-    use: seampact/symfony
+    use: symfony
     api: notes
 ```
 
@@ -1093,7 +1093,7 @@ sources:
 targets:
   - id: notes
     out: Notes
-    use: seampact/api-platform
+    use: api-platform
     api: notes
 ```
 
@@ -1180,7 +1180,7 @@ sources:
 targets:
   - id: notes
     out: notes
-    use: pypi:seampact-fastapi
+    use: fastapi
     api: notes
     options: { rules: seampact-consistent }
 ```
@@ -1259,7 +1259,7 @@ sources:
 targets:
   - id: notes
     out: notes
-    use: pypi:seampact-drf
+    use: drf
     api: notes
     options: { rules: seampact-consistent }
 ```
@@ -1357,7 +1357,7 @@ sources:
 targets:
   - id: notes
     out: notes
-    use: pypi:seampact-ninja
+    use: ninja
     api: notes
     options: { views: sync }
 ```

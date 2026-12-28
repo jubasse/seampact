@@ -1,6 +1,6 @@
 # Express
 
-`@seampact/codegen-express` generates an Express router that checks access, input and replies for every route of the contract. You write the handlers and the [hooks](node-hooks.md). Express 4 (4.22 or later) and 5 are supported; see [Supported versions](../supported-versions.md).
+The `express` target generates an Express router that checks access, input and replies for every route of the contract. You write the handlers and the [hooks](node-hooks.md). Express 4 (4.22 or later) and 5 are supported; see [Supported versions](../supported-versions.md).
 
 ## Set up
 
@@ -14,7 +14,7 @@ Install Express and seampact.
 
 ```sh
 npm install express@5 zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @types/express@5 @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-express
+npm install --save-dev @types/express@5 @seampact/cli
 ```
 
 For Express 4, install `express@4` and `@types/express@4` instead. The generated code and your handlers are the same.
@@ -28,13 +28,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-express"
+    use: express
     apis: [notes]
     options:
       bodyValidation: true
@@ -158,7 +158,7 @@ Set these in `options:` of the `server` entry.
 | `frameworkEtag` | `strip` | `strip` removes an ETag Express adds to a reply written outside the contract. `keep` leaves it. |
 | `catchAll` | `true` | Answer the api's 404 for a path under its base path that no route serves, or a method it does not serve. `false` leaves those requests to your app. |
 
-Every option of this target is in the [config reference](../configuration/reference.md#codegen-express). Entry keys shared by the Node servers: [`mount`](../configuration/reference.md#mount), [`frameworkRoutes`](../configuration/reference.md#framework-routes) and the [boot check](../configuration/reference.md#boot-check).
+Every option of this target is in the [config reference](../configuration/reference.md#express). Entry keys shared by the Node servers: [`mount`](../configuration/reference.md#mount), [`frameworkRoutes`](../configuration/reference.md#framework-routes) and the [boot check](../configuration/reference.md#boot-check).
 
 `router({ handlers, hooks, logger })` takes `logger: { warn, error }`. seampact then writes its messages there instead of `console`. The logger is shared by the whole generated api, so the last registration wins.
 

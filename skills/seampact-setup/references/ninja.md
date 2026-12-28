@@ -35,7 +35,7 @@ sources:
 targets:
   - id: shop
     out: shop
-    use: pypi:seampact-ninja
+    use: ninja
     api: shop
     options: { views: sync }
 ```

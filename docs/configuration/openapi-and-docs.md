@@ -84,7 +84,7 @@ The boot check reads only the routes under the api's paths. When the api serves 
 `nativeDocs` puts the contract's routes in FastAPI's own `/openapi.json` and `/docs`.
 
 ```yaml
-    use: pypi:seampact-fastapi
+    use: fastapi
     artefacts:
       nativeDocs: true
 ```

@@ -7,10 +7,10 @@ The fetch client is a typed function per operation of your contract, sent with t
 ```yaml
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: client
-    use: "@seampact/codegen-fetch"
+    use: fetch
     apis: [notes]
     link: { types: types }
 ```
@@ -67,7 +67,7 @@ With `errorStyle: throw`, a call returns the success and throws everything else 
 
 ```yaml
   - id: client
-    use: "@seampact/codegen-fetch"
+    use: fetch
     apis: [notes]
     link: { types: types }
     options: { errorStyle: throw }

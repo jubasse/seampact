@@ -27,7 +27,7 @@ All compiler directories below are under `packages/core/compiler/src`.
 
 A step that reports an error stops the pipeline after it completes, so later passes always get consistent input, while every error of the failing step is still reported. Diagnostics (`diagnostics`) carry a rule id of the form `seampact/<step>/<rule>`, a message, a fix sentence and an origin that the side table turns into file, line and column (ADR 0006, section "4. Diagnostics"). The pass interface and the field ownership of each pass are in ADR 0006 sections 2 and 3; the orchestrator and its default parts are in `pipeline`.
 
-Around the compiler, the other core packages read the IR: `openapi` writes the OpenAPI 3.1 documents, `lint` runs rules over the IR, `diff` classifies changes between two contract versions, `codegen-core` is the API generators are written against, and `cli` is the `seampact` command. `spec` holds the JSON Schemas of the YAML files and of the IR with their types, and the naming vectors.
+Around the compiler, the other core packages read the IR: `openapi` writes the OpenAPI 3.1 documents, `lint` runs rules over the IR, `diff` classifies changes between two contract versions, and `cli` is the `seampact` command. `spec` holds the JSON Schemas of the YAML files and of the IR with their types, and the naming vectors.
 
 ## 2. Folders and groups
 
@@ -35,8 +35,8 @@ Rule (ADR 0009, section "Repository layout"): npm packages live at `packages/<gr
 
 | Path | What it holds |
 |---|---|
-| `packages/core/*` | Exists today: `cli`, `codegen-core`, `compiler`, `diff`, `lint`, `openapi`, `spec`. Role `core` in the package manifest. |
-| `packages/targets/` | One generator per framework or language: `codegen-ts`, `-fetch`, `-axios`, `-zod`, `-yup`, `-class-validator`, `-msw`, `-express`, `-fastify`, `-hono`, `-nextjs`, `-nestjs`, `-adonis`, `-react`, `-vue` and `-angular`; for example `targets/codegen-zod` for `@seampact/codegen-zod`. |
+| `packages/core/*` | Exists today: `cli`, `compiler`, `diff`, `lint`, `openapi`, `spec`. Role `core` in the package manifest. |
+| `crates/gen-<id>` | One generator per target, built into the `seampact` binary (ADR 0031) and named by its id in `use`; for example `crates/gen-zod` for `use: zod`. |
 | `packages/packs/` | Data-only convention packs (ADR 0008): `pack-hal`, `pack-jsonapi`, `pack-crud-rights`, `pack-api-platform`, `pack-laravel` and `pack-spring`. |
 | `packages/runtime/` | The hooks, helper (`server-runtime` among them) and adapter packages that generated code depends on at run time (ADR 0009, section "Package roles"). |
 | `packages/tools/` | Repository-side tools: `binary` (the standalone compiler, ADR 0010) and `docs-site` (the documentation website, private). |
@@ -86,12 +86,12 @@ Work that needs the member (a pass that writes it, a target that reads it) start
 
 ### 3.3 Add a target
 
-A target is a separate package the consumer installs explicitly; the CLI never depends on or bundles one (ADR 0009, Context). Steps:
+A target is a crate built into the `seampact` binary (ADR 0031). Steps:
 
 1. Do not start target work before the IR freeze gate of ADR 0005, section "1. Two steps" is met. Whether that gate is met today is recorded in `docs/decisions.md`, not in these documents.
-2. Create the package at `packages/targets/<name>`, for example `packages/targets/codegen-zod` for `@seampact/codegen-zod`, with role `target` in its manifest (ADR 0009, sections "Repository layout" and "Package roles"). Give its `index.ts` the directory header. JVM and PHP targets use `jvm/` and `php/<name>` instead.
+2. Create the crate `crates/gen-<name>`, for example `crates/gen-zod`, with a `//!` header in its `lib.rs`.
 3. Write the first test before the generator: the target's output for the reference contract fixture under `fixtures/reference`. The conformance and determinism rules are in ADR 0015.
-4. Write the generator against `@seampact/codegen-core` (`defineTarget`, file writer, formatting hook, provider seam, version checks; ADR 0009, section "Package list for 1.0"). Compose with other targets through the provider seam, never through package dependencies (ADR 0009, section "The provider seam"). The dependency rules are in ADR 0009, section "Dependency rules".
+4. Implement the `Generator` trait of `crates/target` and register the generator in `crates/generators`. Compose with other targets through the provider seam, never through crate dependencies (ADR 0009, section "The provider seam").
 5. Meet the obligations of ADR 0012, section "Target obligations": the per-framework items it lists, and for every target the per-route body limit as a generated check and query decoding from the raw query string.
 6. Declare the target in the compatibility matrix and make it resolvable from the app config (ADR 0009, sections "Target resolution from the app config" and "Artefacts and the compatibility matrix").
 7. Add the target's own ADR, which states its obligations besides its placement (ADR 0012, section "Target obligations" says each target's own ADR does).

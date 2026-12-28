@@ -7,14 +7,14 @@ seampact writes React hooks over the [fetch client](fetch-client.md) (or the [ax
 ```yaml
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: client
-    use: "@seampact/codegen-fetch"
+    use: fetch
     apis: [notes]
     link: { types: types }
   - id: queries
-    use: "@seampact/codegen-react"
+    use: react
     apis: [notes]
     options: { query: tanstack }
     link: { client: client }

@@ -1,18 +1,18 @@
 # Symfony constraints
 
-`seampact/symfony` writes a readonly class for each schema, with Symfony Validator attributes, and a generated constraint for each operation that checks the request. The bundle runs the constraint before your controller.
+The `symfony` target writes a readonly class for each schema, with Symfony Validator attributes, and a generated constraint for each operation that checks the request. The bundle runs the constraint before your controller.
 
 Used by: [Symfony](../backend/symfony.md).
 
 ## Set up
 
-Nothing to add: the `seampact/symfony` target writes the classes. Its one option for validation is `rules`.
+Nothing to add: the `symfony` target writes the classes. Its one option for validation is `rules`.
 
 ```yaml
 # seampact.config.yaml, under targets
   - id: tasks
     out: Tasks
-    use: seampact/symfony
+    use: symfony
     api: tasks
 ```
 

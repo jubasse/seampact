@@ -11,7 +11,7 @@ npm create vite@latest notes-web -- --template react-ts
 cd notes-web
 npm install
 npm install @tanstack/react-query
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-fetch @seampact/codegen-react
+npm install --save-dev @seampact/cli
 ```
 
 Each app has its own `seampact.config.yaml`. This one reads the contract of the backend and generates three targets. Create it in `notes-web`.
@@ -23,14 +23,14 @@ sources:
     path: ../notes-app/contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: client
-    use: "@seampact/codegen-fetch"
+    use: fetch
     apis: [notes]
     link: { types: types }
   - id: queries
-    use: "@seampact/codegen-react"
+    use: react
     apis: [notes]
     options: { query: tanstack }
     link: { client: client }

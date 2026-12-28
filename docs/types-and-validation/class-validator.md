@@ -1,6 +1,6 @@
 # class-validator
 
-`@seampact/codegen-class-validator` writes a decorated DTO class for each schema of your contract, input and output, and NestJS uses the input ones to refuse a bad request before your handler runs.
+The `class-validator` target writes a decorated DTO class for each schema of your contract, input and output, and NestJS uses the input ones to refuse a bad request before your handler runs.
 
 Used by: [NestJS](../backend/nestjs.md) only.
 
@@ -11,7 +11,7 @@ Install `class-validator` and `class-transformer` in your app, and set `experime
 ```yaml
 # seampact.config.yaml, under targets
   - id: validators
-    use: "@seampact/codegen-class-validator"
+    use: class-validator
     apis: [notes]
 ```
 

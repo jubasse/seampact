@@ -14,7 +14,7 @@ doc	docs/types-and-validation/ajv.md	##	When a check fails
 doc	docs/types-and-validation/ajv.md	##	Native or consistent rules		
 doc	docs/types-and-validation/ajv.md	##	Limits		
 doc	docs/types-and-validation/ajv.md	##	Next		
-file	docs/types-and-validation/class-validator.md	
+file	docs/types-and-validation/class-validator.md	The class-validator target writes a decorated DTO class for each schema of your contract, input and output, and NestJS uses the input one...
 doc	docs/types-and-validation/class-validator.md	#	class-validator		
 doc	docs/types-and-validation/class-validator.md	##	Set up		
 doc	docs/types-and-validation/class-validator.md	##	What you get		
@@ -39,7 +39,7 @@ doc	docs/types-and-validation/java-records.md	##	When a check fails
 doc	docs/types-and-validation/java-records.md	##	Native or consistent rules		
 doc	docs/types-and-validation/java-records.md	##	Limits		
 doc	docs/types-and-validation/java-records.md	##	Next		
-file	docs/types-and-validation/laravel-rules.md	seampact/laravel writes a FormRequest for each operation, with Laravel validation rules built from your contract, and a readonly class fo...
+file	docs/types-and-validation/laravel-rules.md	The laravel target writes a FormRequest for each operation, with Laravel validation rules built from your contract, and a readonly class ...
 doc	docs/types-and-validation/laravel-rules.md	#	Laravel rules		diff format
 doc	docs/types-and-validation/laravel-rules.md	##	Set up		
 doc	docs/types-and-validation/laravel-rules.md	##	What you get		
@@ -57,7 +57,7 @@ doc	docs/types-and-validation/pydantic.md	##	When a check fails
 doc	docs/types-and-validation/pydantic.md	##	Native or consistent rules		
 doc	docs/types-and-validation/pydantic.md	##	Limits		
 doc	docs/types-and-validation/pydantic.md	##	Next		
-file	docs/types-and-validation/symfony-constraints.md	seampact/symfony writes a readonly class for each schema, with Symfony Validator attributes, and a generated constraint for each operatio...
+file	docs/types-and-validation/symfony-constraints.md	The symfony target writes a readonly class for each schema, with Symfony Validator attributes, and a generated constraint for each operat...
 doc	docs/types-and-validation/symfony-constraints.md	#	Symfony constraints		diff
 doc	docs/types-and-validation/symfony-constraints.md	##	Set up		
 doc	docs/types-and-validation/symfony-constraints.md	##	What you get		
@@ -67,7 +67,7 @@ doc	docs/types-and-validation/symfony-constraints.md	##	Native or consistent rul
 doc	docs/types-and-validation/symfony-constraints.md	##	Add your own rules		diff
 doc	docs/types-and-validation/symfony-constraints.md	##	Limits		
 doc	docs/types-and-validation/symfony-constraints.md	##	Next		
-file	docs/types-and-validation/typescript-types.md	
+file	docs/types-and-validation/typescript-types.md	The ts target writes one TypeScript type for each schema of your contract, and one input, output and error type for each operation.
 doc	docs/types-and-validation/typescript-types.md	#	TypeScript types		
 doc	docs/types-and-validation/typescript-types.md	##	Set up		
 doc	docs/types-and-validation/typescript-types.md	##	What you get		
@@ -82,7 +82,7 @@ doc	docs/types-and-validation/vinejs.md	##	When a check fails
 doc	docs/types-and-validation/vinejs.md	##	Native or consistent rules		
 doc	docs/types-and-validation/vinejs.md	##	Limits		
 doc	docs/types-and-validation/vinejs.md	##	Next		
-file	docs/types-and-validation/yup.md	
+file	docs/types-and-validation/yup.md	The yup target writes a yup schema for each schema of your contract.
 doc	docs/types-and-validation/yup.md	#	yup		
 doc	docs/types-and-validation/yup.md	##	Set up		
 doc	docs/types-and-validation/yup.md	##	What you get		
@@ -91,7 +91,7 @@ doc	docs/types-and-validation/yup.md	##	When a check fails
 doc	docs/types-and-validation/yup.md	##	Native or consistent rules		
 doc	docs/types-and-validation/yup.md	##	Limits		
 doc	docs/types-and-validation/yup.md	##	Next		
-file	docs/types-and-validation/zod.md	
+file	docs/types-and-validation/zod.md	The zod target writes a zod schema for each schema of your contract.
 doc	docs/types-and-validation/zod.md	#	zod		format
 doc	docs/types-and-validation/zod.md	##	Set up		
 doc	docs/types-and-validation/zod.md	##	What you get		

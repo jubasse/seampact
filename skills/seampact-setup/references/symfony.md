@@ -27,7 +27,7 @@ sources:
 targets:
   - id: tasks
     out: Tasks
-    use: seampact/symfony
+    use: symfony
     api: tasks
 ```
 

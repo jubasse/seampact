@@ -1,5 +1,5 @@
 dir	docs/backend		
-file	docs/backend/adonisjs.md	
+file	docs/backend/adonisjs.md	The adonis target generates the routes of the contract on the AdonisJS router and checks access, input and replies around your controllers.
 doc	docs/backend/adonisjs.md	#	AdonisJS		generate hooks server-runtime
 doc	docs/backend/adonisjs.md	##	Set up		hooks server-runtime
 doc	docs/backend/adonisjs.md	###	What changes for AdonisJS 6		
@@ -17,7 +17,7 @@ doc	docs/backend/adonisjs.md	###	Debug locally
 doc	docs/backend/adonisjs.md	##	Deploy		
 doc	docs/backend/adonisjs.md	##	Limits		generate
 doc	docs/backend/adonisjs.md	##	Next		
-file	docs/backend/api-platform.md	seampact/api-platform generates the contract's PHP code for API Platform 5 on Symfony.
+file	docs/backend/api-platform.md	The api-platform target generates the contract's PHP code for API Platform 5 on Symfony.
 doc	docs/backend/api-platform.md	#	API Platform		generate pack-api-platform validate
 doc	docs/backend/api-platform.md	##	Set up		
 doc	docs/backend/api-platform.md	##	What is generated		
@@ -45,7 +45,7 @@ doc	docs/backend/drf.md	###	The boot check		generate hooks
 doc	docs/backend/drf.md	##	Versions		
 doc	docs/backend/drf.md	##	Limits		generate
 doc	docs/backend/drf.md	##	Next		
-file	docs/backend/express.md	
+file	docs/backend/express.md	The express target generates an Express router that checks access, input and replies for every route of the contract.
 doc	docs/backend/express.md	#	Express		generate hooks server-runtime
 doc	docs/backend/express.md	##	Set up		hooks server-runtime
 doc	docs/backend/express.md	##	Write a handler		
@@ -82,7 +82,7 @@ doc	docs/backend/fastapi.md	##	Versions		generate
 doc	docs/backend/fastapi.md	###	Starlette		
 doc	docs/backend/fastapi.md	##	Limits		generate
 doc	docs/backend/fastapi.md	##	Next		
-file	docs/backend/fastify.md	
+file	docs/backend/fastify.md	The fastify target generates a Fastify plugin that checks access, input and replies for every route of the contract.
 doc	docs/backend/fastify.md	#	Fastify		generate hooks server-runtime
 doc	docs/backend/fastify.md	##	Set up		hooks server-runtime
 doc	docs/backend/fastify.md	##	Write a handler		
@@ -100,7 +100,7 @@ doc	docs/backend/fastify.md	###	Debug locally
 doc	docs/backend/fastify.md	##	Deploy		
 doc	docs/backend/fastify.md	##	Limits		generate
 doc	docs/backend/fastify.md	##	Next		
-file	docs/backend/hono.md	
+file	docs/backend/hono.md	The hono target generates the routes of the contract on a Hono app and checks access, input and replies around your handlers.
 doc	docs/backend/hono.md	#	Hono		generate hooks server-runtime
 doc	docs/backend/hono.md	##	Set up		hooks server-runtime
 doc	docs/backend/hono.md	##	Write a handler		
@@ -117,7 +117,7 @@ doc	docs/backend/hono.md	###	Debug locally
 doc	docs/backend/hono.md	##	Deploy		
 doc	docs/backend/hono.md	##	Limits		generate
 doc	docs/backend/hono.md	##	Next		
-file	docs/backend/laravel.md	seampact/laravel generates the contract's PHP code for Laravel 13.
+file	docs/backend/laravel.md	The laravel target generates the contract's PHP code for Laravel 13.
 doc	docs/backend/laravel.md	#	Laravel		generate json pack-jsonapi pack-laravel
 doc	docs/backend/laravel.md	##	Set up		json
 doc	docs/backend/laravel.md	##	Write a handler		
@@ -139,7 +139,7 @@ doc	docs/backend/laravel.md	###	The boot check
 doc	docs/backend/laravel.md	##	Other Laravel packages		
 doc	docs/backend/laravel.md	##	Limits		generate
 doc	docs/backend/laravel.md	##	Next		
-file	docs/backend/nestjs.md	
+file	docs/backend/nestjs.md	The nestjs target generates decorators, a module and a filter around your NestJS controllers, and checks access, input and replies for ev...
 doc	docs/backend/nestjs.md	#	NestJS		generate hooks nestjs-casl server-runtime
 doc	docs/backend/nestjs.md	##	Set up		hooks server-runtime
 doc	docs/backend/nestjs.md	##	Write a handler		
@@ -161,7 +161,7 @@ doc	docs/backend/nestjs.md	###	Debug locally
 doc	docs/backend/nestjs.md	##	Deploy		
 doc	docs/backend/nestjs.md	##	Limits		generate
 doc	docs/backend/nestjs.md	##	Next		
-file	docs/backend/nextjs.md	
+file	docs/backend/nextjs.md	The nextjs target generates a route handler per api.
 doc	docs/backend/nextjs.md	#	Next.js		generate hooks server-runtime
 doc	docs/backend/nextjs.md	##	Set up		hooks server-runtime
 doc	docs/backend/nextjs.md	##	Write a handler		
@@ -228,7 +228,7 @@ doc	docs/backend/spring-boot.md	###	The boot check
 doc	docs/backend/spring-boot.md	##	Versions		
 doc	docs/backend/spring-boot.md	##	Limits		generate
 doc	docs/backend/spring-boot.md	##	Next		
-file	docs/backend/symfony.md	seampact/symfony generates the contract's PHP code for Symfony.
+file	docs/backend/symfony.md	The symfony target generates the contract's PHP code for Symfony.
 doc	docs/backend/symfony.md	#	Symfony		generate json
 doc	docs/backend/symfony.md	##	Set up		json
 doc	docs/backend/symfony.md	##	Write a handler		

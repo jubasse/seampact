@@ -3,10 +3,10 @@ file	docs/concepts/README.md	What seampact is and the words these docs use.
 doc	docs/concepts/README.md	#	Concepts		
 file	docs/concepts/glossary.md	One meaning for each word.
 doc	docs/concepts/glossary.md	#	Glossary		generate lint
-file	docs/concepts/packages.md	You install the core, then only the generators your project uses.
+file	docs/concepts/packages.md	You install the CLI, which carries every code generator, then the runtime packages the generated code imports.
 doc	docs/concepts/packages.md	#	Package map		bundle diff generate hooks lint pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring server-runtime signed-webhooks spec
 doc	docs/concepts/packages.md	##	Core (npm)		bundle diff generate lint spec
-doc	docs/concepts/packages.md	##	Code generators for TypeScript (npm)		hooks server-runtime
+doc	docs/concepts/packages.md	##	TypeScript targets		hooks server-runtime
 doc	docs/concepts/packages.md	##	Java and PHP		bundle diff generate lint
 doc	docs/concepts/packages.md	##	Python		generate
 doc	docs/concepts/packages.md	##	Optional packages		pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring signed-webhooks

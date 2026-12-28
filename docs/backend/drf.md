@@ -35,7 +35,7 @@ sources:
 targets:
   - id: shop
     out: shop
-    use: pypi:seampact-drf
+    use: drf
     api: shop
     options: { rules: seampact-consistent }
 ```
@@ -221,7 +221,7 @@ Set under `options:` on the target entry.
 | `frameworkEtag` | `strip` | Drops an ETag or a 304 that the boundary did not write. `keep` leaves them. |
 | `catchAll` | `true` | Unknown paths under the api's base path answer the contract's 404. |
 
-Also on the entry: [`mount`](../configuration/reference.md#mount) (a path prefix), [`frameworkRoutes`](../configuration/reference.md#framework-routes) (see [The boot check](#the-boot-check)), `allowUntested`, and under `artefacts`: `routeHelpers` and [`bootCheck`](../configuration/reference.md#boot-check). Settings set on a group flow down to the routes below it: see [Settings flow down the tree](../contract/01-basics.md#settings-flow-down-the-tree). The full list is in the [configuration reference](../configuration/reference.md#seampact-drf).
+Also on the entry: [`mount`](../configuration/reference.md#mount) (a path prefix), [`frameworkRoutes`](../configuration/reference.md#framework-routes) (see [The boot check](#the-boot-check)), `allowUntested`, and under `artefacts`: `routeHelpers` and [`bootCheck`](../configuration/reference.md#boot-check). Settings set on a group flow down to the routes below it: see [Settings flow down the tree](../contract/01-basics.md#settings-flow-down-the-tree). The full list is in the [configuration reference](../configuration/reference.md#drf).
 
 `bodyValidation` (and `body_validation` in `SEAMPACT`) is not served on DRF: the boot check refuses it. Use FastAPI for it.
 

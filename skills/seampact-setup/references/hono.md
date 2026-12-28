@@ -16,7 +16,7 @@ Install Hono and seampact. You do not need `experimentalDecorators`.
 
 ```sh
 npm install hono @hono/node-server zod @seampact/server-runtime @seampact/hooks
-npm install --save-dev @seampact/cli @seampact/codegen-ts @seampact/codegen-zod @seampact/codegen-hono
+npm install --save-dev @seampact/cli
 ```
 
 In `seampact.config.yaml`, add the targets.
@@ -28,13 +28,13 @@ sources:
     path: ./contract
 targets:
   - id: types
-    use: "@seampact/codegen-ts"
+    use: ts
     apis: [notes]
   - id: validators
-    use: "@seampact/codegen-zod"
+    use: zod
     apis: [notes]
   - id: server
-    use: "@seampact/codegen-hono"
+    use: hono
     apis: [notes]
     options:
       bodyValidation: true
