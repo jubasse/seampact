@@ -392,6 +392,7 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate`, actix-web | more than 16 parameters in one path (`path.parameters.tooMany.unsupported`), where actix-web panics | shorten the path |
 | `generate`, actix-web | two entries with equal or nested base paths that both keep `catchAll: true` (`path.base.shared.unsupported`) | set `catchAll: false` on one |
 | `generate` | an input field right whose policy is `strip` (`fieldRight.inputPolicy.strip.unsupported`), until the first beta | set the policy to `reject`, or remove the operation from `operations` |
+| `generate` | a sort key restricted by a right (`paging.sortKey.right.unsupported`) | leave the key out of `sortable`, or remove the operation from `operations` |
 | `generate` | a right, rule or scope asked by callers of two principal schemas (`right.principals.unsupported`, `rule.principals.unsupported`, `scope.principals.unsupported`): a hook takes one caller type | give the identities one principal schema, or remove the operation from `operations` |
 | `generate` | a right on a scope asked of another value than the resolved scope, or whose subject comes from the host, the subdomain, the client address or a resolver (`right.subject.source.unsupported`): the request of the hook holds the resolved scope, never an id | ask it of the resolved scope, or remove the operation from `operations` |
 | `generate` | a denial whose delay header differs between the operations that ask one right or rule (`denial.retryHeader.unsupported`) | declare one header |

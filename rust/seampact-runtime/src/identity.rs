@@ -175,6 +175,30 @@ pub struct Credentials {
 }
 
 impl Credentials {
+    /// The credential of each scheme, for the test of an app's hook.
+    ///
+    /// An empty one is left out, as from a request.
+    #[must_use]
+    pub fn new(value_by_scheme: impl IntoIterator<Item = (&'static str, String)>) -> Self {
+        let values = value_by_scheme
+            .into_iter()
+            .filter(|(_, value)| !value.is_empty())
+            .collect();
+
+        Self {
+            values,
+            csrf_token: None,
+        }
+    }
+
+    /// The same credentials with the CSRF header of a write, for the test of an app's hook.
+    #[must_use]
+    pub fn with_csrf_token(mut self, token: impl Into<String>) -> Self {
+        self.csrf_token = Some(token.into());
+
+        self
+    }
+
     /// The credential of a scheme, each of its bytes read as Latin-1; none when the request carries another one.
     #[must_use]
     pub fn get(&self, scheme: &str) -> Option<&str> {

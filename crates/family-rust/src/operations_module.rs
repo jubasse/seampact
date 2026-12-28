@@ -8,7 +8,9 @@ mod results;
 
 use seampact_code_model::is_nullable;
 use seampact_ir::{ContractIr, InputPolicy, Operation, Param};
-use seampact_plan::server_forms::{Delivery, Refusals, handler_headers, is_sensitive, is_signed};
+use seampact_plan::server_forms::{
+    Delivery, Refusals, handler_headers, is_sensitive, is_signed, refuse_restricted_sort_keys,
+};
 use seampact_target::IrLocation;
 
 use crate::access_types::AccessTypes;
@@ -50,6 +52,7 @@ pub fn operations_module(ir: &ContractIr, names: &RustNames, refusals: &mut Refu
         let at = IrLocation::operation_location(index, operation.id.clone());
 
         module.refuse_stripped_fields(operation, &at);
+        refuse_restricted_sort_keys(operation, &at, module.refusals);
 
         // A name `RustNames` lacks was refused there.
         if let Some(input) = names.operation_inputs.get(operation.id.as_str()) {

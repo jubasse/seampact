@@ -1366,6 +1366,39 @@ fn an_input_member_removed_when_its_right_is_denied_is_refused_by_name() -> Test
 }
 
 #[test]
+fn a_sort_key_a_right_restricts_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        reject_stripped_fields(document)?;
+        answer_every_written_form(document)?;
+
+        let sort_key = json_at_mut(operation_mut(document, "listTasks")?, "/paging/sortKeys/0")?;
+
+        sort_key["right"] = json!("tasks.seeEffort");
+        sort_key["subject"] = json!({ "source": { "in": "query", "name": "state" } });
+
+        Ok(())
+    })?;
+    let operation = ir
+        .operations
+        .iter()
+        .position(|operation| operation.id.as_str() == "listTasks")
+        .ok_or("no listTasks")?;
+    let (_, refusals) = printed_operations(&ir)?;
+    let refused: Vec<(&str, Option<&str>)> = refusals
+        .iter()
+        .map(|refusal| (refusal.code.as_str(), refusal.member.as_deref()))
+        .collect();
+    let right = format!("/operations/{operation}/paging/sortKeys/0/right");
+
+    assert_eq!(
+        refused,
+        [("paging.sortKey.right.unsupported", Some(right.as_str()))]
+    );
+
+    Ok(())
+}
+
+#[test]
 fn a_deprecated_declaration_says_so_after_its_docs() -> TestResult {
     let ir = reference_ir_with("tasks", |document| {
         let documented = json!({ "deprecated": true, "docs": { "summary": "The old name." } });

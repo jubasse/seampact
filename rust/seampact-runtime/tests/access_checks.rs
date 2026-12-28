@@ -196,6 +196,23 @@ fn a_csrf_header_is_not_asked_of_a_read_nor_beside_another_credential() {
 }
 
 #[test]
+fn a_test_builds_the_credentials_a_request_carries() {
+    let headers = Headers::from_iter([
+        ("cookie", "sid=s1"),
+        ("x-api-key", ""),
+        ("x-csrf-token", "c1"),
+    ]);
+    let built = Credentials::new([("session", "s1".to_owned()), ("apiKey", String::new())]);
+
+    assert_eq!(carried(&built), [None, Some("s1"), None]);
+    assert_eq!(built.csrf_token(), None);
+    assert_eq!(
+        built.with_csrf_token("c1"),
+        WRITER.required_credentials(&headers).expect("a session")
+    );
+}
+
+#[test]
 fn debug_shows_the_schemes_of_the_credentials_only() {
     let headers = Headers::from_iter([("cookie", "sid=s3cret"), ("x-csrf-token", "t0ken")]);
     let shown = format!("{:?}", WRITER.required_credentials(&headers));
