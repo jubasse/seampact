@@ -1,6 +1,7 @@
 //! The `schemas` and `operations` modules over the reference contract with every form it writes added: `rustfmt` leaves it as it is,
-//! clippy accepts it, and it reads and writes the contract's JSON (`compiled/wire_names.rs`). The `validate` module
-//! of the agreement contract answers its table as the Node validators do (`compiled/readers.rs`).
+//! clippy accepts it, and it reads and writes the contract's JSON (`compiled/wire_names.rs`). Its `validate` module
+//! answers whole requests (`compiled/requests.rs`), and that of the agreement contract its table (`compiled/readers.rs`),
+//! both as the Node validators do.
 
 mod agreement;
 
@@ -21,6 +22,14 @@ const RUNTIME_CRATE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/sea
 const RUNTIME_LOCK_FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/Cargo.lock");
 const WIRE_NAMES_TEST: &str = include_str!("compiled/wire_names.rs");
 const READERS_TEST: &str = include_str!("compiled/readers.rs");
+const REQUESTS_TEST: &str = include_str!("compiled/requests.rs");
+/// Appended to the `validate` module of the contract with every form, whose functions are not public.
+const REQUESTS_MODULE: &str = "
+#[cfg(test)]
+mod requests_test {
+    include!(\"requests.rs\");
+}
+";
 /// Appended to the `validate` module of the agreement contract, whose readers only its own modules see.
 const READERS_MODULE: &str = "
 #[cfg(test)]
@@ -520,7 +529,11 @@ fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestR
     fs::write(root.join("src/main.rs"), APP)?;
     fs::write(root.join("src/schemas.rs"), &every_form.schemas)?;
     fs::write(root.join("src/operations.rs"), &every_form.operations)?;
-    fs::write(root.join("src/validate.rs"), &every_form.validation)?;
+    fs::write(
+        root.join("src/validate.rs"),
+        format!("{}{REQUESTS_MODULE}", every_form.validation),
+    )?;
+    fs::write(root.join("src/requests.rs"), REQUESTS_TEST)?;
     fs::write(
         root.join("src/agreement/mod.rs"),
         "pub mod operations;\npub mod schemas;\nmod validate;\n",
