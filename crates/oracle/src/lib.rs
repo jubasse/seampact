@@ -20,6 +20,7 @@ mod missing_pack;
 mod native_tokens;
 mod native_tree;
 mod php_install;
+mod recorded_calls;
 mod rule_ids;
 mod run;
 mod run_root;

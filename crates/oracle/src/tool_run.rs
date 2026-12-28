@@ -154,7 +154,7 @@ impl ToolRun<'_> {
                 self.plan_recorded(tool, cases)
             }
             Tool::Cli => {
-                self.refuse_unplanned_recorded_calls(cases)?;
+                self.check_recorded_calls(cases)?;
 
                 Ok(self.plan_cases(tool, cases, ToolCaseKind::Cli, &ToolWork::Cli))
             }

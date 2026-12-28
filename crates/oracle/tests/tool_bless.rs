@@ -454,3 +454,137 @@ fn a_bless_without_an_installed_pack_fails_and_removes_nothing() {
     assert!(refused.to_string().contains("pnpm install"), "{refused}");
     assert!(expected.join("lint/gone.json").exists());
 }
+
+/// The expected directory of the scratch command case.
+fn case_directory(root: &Utf8Path) -> Utf8PathBuf {
+    root.join("fixtures/expected").join(CASE)
+}
+
+/// The scratch repository once its command case is blessed.
+fn blessed_cli_repository(name: &str) -> Utf8PathBuf {
+    let root = cli_repository(name);
+    let subject = GeneratingSubject::writing(1);
+    let blessed = run(&root, Tool::Cli, ExpectedFilesUse::Bless, &subject);
+
+    BlessSession::default().write(blessed.blessed).unwrap();
+
+    root
+}
+
+/// Why a run of the command cases of `root` is refused.
+fn refusal(root: &Utf8Path, expected_files: ExpectedFilesUse) -> String {
+    let selection = ToolSelection {
+        tool: Some(Tool::Cli),
+        case_glob: None,
+        expected_files,
+    };
+    let subject = GeneratingSubject::writing(1);
+
+    run_tools(root, &selection, &subject, NonZeroUsize::MIN)
+        .unwrap_err()
+        .to_string()
+}
+
+#[test]
+fn a_command_case_that_loses_its_calls_is_seen() {
+    let root = blessed_cli_repository("tool-bless-lost-calls");
+    let marker = case_directory(&root).join("recorded-calls.json");
+    let subject = GeneratingSubject::writing(1);
+
+    fs::remove_dir_all(case_directory(&root).join("cli-config")).unwrap();
+
+    let refused = refusal(&root, ExpectedFilesUse::Compare);
+
+    assert!(refused.contains("cannot be planned"), "{refused}");
+
+    let blessed = run(&root, Tool::Cli, ExpectedFilesUse::Bless, &subject);
+    let summary = BlessSession::default().write(blessed.blessed).unwrap();
+
+    assert_eq!(summary.added, 1);
+    assert_eq!(expected_file(&root, "recorded-calls.json"), "[]\n");
+
+    let compared = run(&root, Tool::Cli, ExpectedFilesUse::Compare, &subject);
+
+    assert!(compared.passed(), "{compared}");
+
+    fs::write(&marker, "{}\n").unwrap();
+
+    let refused = refusal(&root, ExpectedFilesUse::Compare);
+
+    assert!(refused.contains("holds `[]`"), "{refused}");
+}
+
+#[test]
+fn a_case_saying_it_records_no_call_fails_when_it_holds_one() {
+    let root = blessed_cli_repository("tool-bless-stale-marker");
+
+    fs::write(case_directory(&root).join("recorded-calls.json"), "[]\n").unwrap();
+
+    for expected_files in [ExpectedFilesUse::Compare, ExpectedFilesUse::Bless] {
+        let refused = refusal(&root, expected_files);
+
+        assert!(refused.contains("delete it"), "{refused}");
+    }
+}
+
+/// Records a call of the scratch case as made by the command at `step`.
+fn record_call_at(root: &Utf8Path, name: &str, step: &str) {
+    let call = format!(
+        r#"{{ "function": "readAppConfig", "args": [null, null], "result": "old"{step} }}"#
+    );
+
+    fs::write(case_directory(root).join("cli-config").join(name), call).unwrap();
+}
+
+#[test]
+fn the_calls_of_a_steps_case_cover_its_commands_one_for_one() {
+    let root = cli_repository("tool-bless-steps");
+    let subject = GeneratingSubject::writing(1);
+
+    fs::write(
+        root.join("fixtures").join(CASE).join("cli.json"),
+        r#"{ "steps": [{ "argv": ["generate"] }, { "argv": ["generate"] }] }"#,
+    )
+    .unwrap();
+    record_call_at(&root, "01-readAppConfig.json", r#", "step": 1"#);
+
+    for expected_files in [ExpectedFilesUse::Compare, ExpectedFilesUse::Bless] {
+        let refused = refusal(&root, expected_files);
+
+        assert!(refused.contains("cannot be planned"), "{refused}");
+    }
+
+    record_call_at(&root, "02-readAppConfig.json", r#", "step": 2"#);
+
+    let blessed = run(&root, Tool::Cli, ExpectedFilesUse::Bless, &subject);
+
+    assert!(blessed.passed(), "{blessed}");
+
+    for stray_step in [r#", "step": 3"#, ""] {
+        record_call_at(&root, "03-readAppConfig.json", stray_step);
+
+        let refused = refusal(&root, ExpectedFilesUse::Compare);
+
+        assert!(refused.contains("cannot be planned"), "{refused}");
+    }
+}
+
+#[test]
+fn a_transcript_past_the_last_command_fails_and_a_bless_removes_it() {
+    let root = blessed_cli_repository("tool-bless-extra-transcript");
+    let subject = GeneratingSubject::writing(1);
+    let extra = case_directory(&root).join("cli/02-transcript.json");
+
+    fs::write(&extra, "{}\n").unwrap();
+
+    let compared = run(&root, Tool::Cli, ExpectedFilesUse::Compare, &subject);
+    let failure = compared.first_failure.unwrap();
+
+    assert_eq!(failure.file, "cli/02-transcript.json");
+
+    let blessed = run(&root, Tool::Cli, ExpectedFilesUse::Bless, &subject);
+    let summary = BlessSession::default().write(blessed.blessed).unwrap();
+
+    assert_eq!(summary.removed, 1);
+    assert!(!extra.exists());
+}

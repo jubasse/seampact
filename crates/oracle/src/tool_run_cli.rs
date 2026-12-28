@@ -7,9 +7,10 @@ use seampact_js::cmp_utf16;
 use seampact_json::indented_json;
 use serde_json::Value;
 
-use crate::compare::{Mismatch, MismatchKind, text_only, value_mismatches};
+use crate::compare::{Mismatch, MismatchKind, only_in_one, text_only, value_mismatches};
 use crate::expected::files_below;
 use crate::native_tree::{native_tree_directory, read_native_tree};
+use crate::recorded_calls::{NO_RECORDED_CALLS_FILE, NO_RECORDED_CALLS_TEXT, recorded_steps};
 use crate::run_root::{RunRoot, prepared_run_root};
 use crate::stabilized::{stabilized_text, stabilized_written_files};
 use crate::tool_bless::{
@@ -21,9 +22,9 @@ use crate::tool_job::{ToolJob, ToolWork};
 use crate::tool_outputs::{CaseOutcome, ComparedOutput, below};
 use crate::tool_run::{ToolRun, read_json};
 use crate::{
-    BlessedFile, CliCase, CliCommand, CliStep, ExpectedFilesUse, ExpectedTranscript, OracleError,
-    RecordedUnit, SubjectAnswer, Tool, Transcript, read_cli_case, read_expected_transcript,
-    read_recorded_tool_file,
+    BlessedFile, CliCase, CliCaseForm, CliCommand, CliStep, ExpectedFilesUse, ExpectedTranscript,
+    OracleError, RecordedUnit, SubjectAnswer, Tool, Transcript, read_cli_case,
+    read_expected_transcript, read_recorded_tool_file,
 };
 
 /// The code of the answer a build gives for a first-party target whose family is not ported yet.
@@ -34,7 +35,7 @@ const NOT_BUILT_CODE: &str = "config.target.not-built";
 const NATIVE_EXIT: i32 = 0;
 
 /// The directory of a command case's transcripts, under its expected directory.
-const TRANSCRIPT_DIRECTORY: &str = "cli";
+pub(crate) const TRANSCRIPT_DIRECTORY: &str = "cli";
 
 /// The command whose written files a native case compares with the recorded tree.
 const GENERATE_COMMAND: &str = "generate";
@@ -69,9 +70,79 @@ impl ToolRun<'_> {
             }
         }
 
+        let unowned_transcripts = self.unowned_transcripts(&cli_case, position)?;
+
         Ok(match self.expected_files {
-            ExpectedFilesUse::Compare => CaseOutcome::Compared(compared),
-            ExpectedFilesUse::Bless => CaseOutcome::Blessed(blessed),
+            ExpectedFilesUse::Compare => {
+                for name in unowned_transcripts {
+                    compared.push(self.removed_transcript(&cli_case, name)?);
+                }
+
+                CaseOutcome::Compared(compared)
+            }
+            ExpectedFilesUse::Bless => {
+                let directory = self.expected_directory(&cli_case.path);
+
+                blessed.extend(
+                    unowned_transcripts
+                        .into_iter()
+                        .map(|name| BlessedFile::removed(directory.join(name))),
+                );
+
+                if records_no_call(&cli_case, &directory)? {
+                    blessed.push(BlessedFile::written(
+                        directory.join(NO_RECORDED_CALLS_FILE),
+                        NO_RECORDED_CALLS_TEXT.to_owned(),
+                    ));
+                }
+
+                CaseOutcome::Blessed(blessed)
+            }
+        })
+    }
+
+    /// The files under the case's transcript directory that none of its `command_count` commands
+    /// writes.
+    fn unowned_transcripts(
+        &self,
+        cli_case: &CliCase,
+        command_count: usize,
+    ) -> Result<Vec<String>, OracleError> {
+        let mut names = Vec::new();
+
+        files_below(
+            &self
+                .expected_directory(&cli_case.path)
+                .join(TRANSCRIPT_DIRECTORY),
+            TRANSCRIPT_DIRECTORY,
+            &mut names,
+        )?;
+        names.retain(|name| {
+            (1..=command_count).all(|position| *name != cli_case.transcript_file(position))
+        });
+        names.sort();
+
+        Ok(names)
+    }
+
+    /// The comparison of a transcript no command writes: it is only in the expected files.
+    fn removed_transcript(
+        &self,
+        cli_case: &CliCase,
+        name: String,
+    ) -> Result<ComparedOutput, OracleError> {
+        let expected_text = read_text(&self.expected_directory(&cli_case.path).join(&name))?;
+        let whole_file = Value::String(expected_text.clone());
+
+        Ok(ComparedOutput {
+            name,
+            mismatches: vec![only_in_one(
+                String::new(),
+                MismatchKind::Removed,
+                &whole_file,
+            )],
+            expected_text: Some(expected_text),
+            actual_text: None,
         })
     }
 
@@ -279,49 +350,6 @@ impl ToolRun<'_> {
         })
     }
 
-    /// Fails a bless on a command case never blessed and holding no recorded call: the subject
-    /// records none, so the case would be blessed without them in silence.
-    pub(crate) fn refuse_unplanned_recorded_calls(
-        &self,
-        cases: &[ToolCasePath],
-    ) -> Result<(), OracleError> {
-        if self.expected_files != ExpectedFilesUse::Bless {
-            return Ok(());
-        }
-
-        for case in cases {
-            if case.kind != ToolCaseKind::Cli || !self.selects(&case.path) {
-                continue;
-            }
-
-            let directory = self.expected_directory(&case.path);
-            let holds_expected_files = [
-                TRANSCRIPT_DIRECTORY,
-                RecordedUnit::CliConfig.as_str(),
-                RecordedUnit::EditorSchemas.as_str(),
-                RecordedUnit::BundleFetch.as_str(),
-            ]
-            .iter()
-            .any(|entry| directory.join(entry).exists());
-
-            if holds_expected_files || read_cli_case(self.repository_root, &case.path)?.is_native()
-            {
-                continue;
-            }
-
-            return Err(OracleError::Shape {
-                path: directory,
-                problem: "a new command case: its recorded calls cannot be planned, the CLI \
-                          records none. Commit the calls it records as \
-                          <unit>/<NN>-<function>.json, or `{}` as its transcript under cli/ when \
-                          it records none, then bless again"
-                    .to_owned(),
-            });
-        }
-
-        Ok(())
-    }
-
     /// One job per recorded call of the unit of `tool` under each selected CLI case.
     pub(crate) fn plan_recorded(
         &self,
@@ -460,6 +488,13 @@ impl ToolRun<'_> {
             actual_text: Some(actual_text),
         }]))
     }
+}
+
+/// Whether the case is a one-command case, not native, that records no call.
+fn records_no_call(cli_case: &CliCase, directory: &Utf8Path) -> Result<bool, OracleError> {
+    let may_say_so = cli_case.form == CliCaseForm::Command && !cli_case.is_native();
+
+    Ok(may_say_so && recorded_steps(directory)?.is_empty())
 }
 
 /// The mismatches of each field of a transcript that is not the recorded one.

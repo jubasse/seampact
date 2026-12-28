@@ -138,6 +138,7 @@ sym	crates/oracle/src/lib.rs	missing_pack	module	private
 sym	crates/oracle/src/lib.rs	native_tokens	module	private		
 sym	crates/oracle/src/lib.rs	native_tree	module	private		
 sym	crates/oracle/src/lib.rs	php_install	module	private		
+sym	crates/oracle/src/lib.rs	recorded_calls	module	private		
 sym	crates/oracle/src/lib.rs	rule_ids	module	private		
 sym	crates/oracle/src/lib.rs	run	module	private		
 sym	crates/oracle/src/lib.rs	run_root	module	private		
@@ -206,6 +207,12 @@ sym	crates/oracle/src/php_install.rs	RUNTIMES	constant	private		The seampact run
 sym	crates/oracle/src/php_install.rs	RUNTIME_VERSION_FILE	constant	private		
 sym	crates/oracle/src/php_install.rs	install_php_packages	function	pub		Writes into `root` what Composer installs for a PHP app, its runtime at this build's version, and a `composer.json` when `root` holds none.
 sym	crates/oracle/src/php_install.rs	write	function	private	4	
+file	crates/oracle/src/recorded_calls.rs	The calls a command case recorded, held against its commands, so that a lost call set is seen.
+sym	crates/oracle/src/recorded_calls.rs	NO_RECORDED_CALLS_FILE	constant	pub(crate)		The file by which a one-command case says it records no call.
+sym	crates/oracle/src/recorded_calls.rs	NO_RECORDED_CALLS_TEXT	constant	pub(crate)		What that file holds: no call.
+sym	crates/oracle/src/recorded_calls.rs	ToolRun.check_case_calls	method	private	2	
+sym	crates/oracle/src/recorded_calls.rs	ToolRun.check_recorded_calls	method	pub(crate)		Fails on a selected command case whose recorded calls do not match its commands: the subject records none, so a case would be compared or...
+sym	crates/oracle/src/recorded_calls.rs	recorded_steps	function	pub(crate)	6	The `step` of each call recorded under the case's expected `directory`, whatever its unit.
 file	crates/oracle/src/rule_ids.rs	The rule ids the stages declare, held against the keys of `fixtures/expected/rule-coverage.json`.
 sym	crates/oracle/src/rule_ids.rs	BlessedRuleCoverage	struct	pub(crate)		`rule-coverage.json` as a bless run writes it.
 sym	crates/oracle/src/rule_ids.rs	ListedFixtures	typedef	private		The fixtures `rule-coverage.json` lists for each rule id.
@@ -476,7 +483,7 @@ sym	crates/oracle/src/tool_run_cli.rs	NATIVE_EXIT	constant	private		The exit cod
 sym	crates/oracle/src/tool_run_cli.rs	NOT_BUILT_CODE	constant	private		The code of the answer a build gives for a first-party target whose family is not ported yet.
 sym	crates/oracle/src/tool_run_cli.rs	STDERR_STREAM	constant	pub(crate)		
 sym	crates/oracle/src/tool_run_cli.rs	STDOUT_STREAM	constant	pub(crate)		The names a command's streams are stabilised under: they hold no source.
-sym	crates/oracle/src/tool_run_cli.rs	TRANSCRIPT_DIRECTORY	constant	private		The directory of a command case's transcripts, under its expected directory.
+sym	crates/oracle/src/tool_run_cli.rs	TRANSCRIPT_DIRECTORY	constant	pub(crate)		The directory of a command case's transcripts, under its expected directory.
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.blessed_command_case	method	private	2	
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.blessed_native_command_case	method	private	2	A command of a native case is blessed as its transcript without the written files, which are the recorded tree its `generate` blesses; ev...
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.cli_case	method	pub(crate)		Runs the steps of a CLI case on one root, comparing each command with its transcript or blessing it; the first command not ported, or fai...
@@ -486,8 +493,9 @@ sym	crates/oracle/src/tool_run_cli.rs	ToolRun.native_tree_mismatches	method	priv
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.plan_recorded	method	pub(crate)		One job per recorded call of the unit of `tool` under each selected CLI case.
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.recorded_case	method	private	2	
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.recorded_case_named	method	pub(crate)		Replays the recorded call `name` of the CLI case at `case_path`.
-sym	crates/oracle/src/tool_run_cli.rs	ToolRun.refuse_unplanned_recorded_calls	method	pub(crate)		Fails a bless on a command case never blessed and holding no recorded call: the subject records none, so the case would be blessed withou...
+sym	crates/oracle/src/tool_run_cli.rs	ToolRun.removed_transcript	method	private	2	The comparison of a transcript no command writes: it is only in the expected files.
 sym	crates/oracle/src/tool_run_cli.rs	ToolRun.run_steps_before	method	private		Runs the steps before the command at `position` on `root`; `Some` outcome when one of those commands is not ported or fails.
+sym	crates/oracle/src/tool_run_cli.rs	ToolRun.unowned_transcripts	method	private	4	The files under the case's transcript directory that none of its `command_count` commands writes.
 sym	crates/oracle/src/tool_run_cli.rs	answers_not_built	function	private	3	Whether the Rust build answered a family or native case with the refusal of a target it has not built: the case is not ported yet, never ...
 sym	crates/oracle/src/tool_run_cli.rs	apply_file_step	function	private	3	Applies a `write` or `remove` step under `root`; a path to remove that is absent, or a file that cannot be written, is a case error.
 sym	crates/oracle/src/tool_run_cli.rs	blessed_file_outcome	function	private	3	The blessed file at `path`, or the reason it cannot be written as an internal error.
@@ -496,7 +504,8 @@ sym	crates/oracle/src/tool_run_cli.rs	in_utf16_order	function	pub(crate)	2	`path
 sym	crates/oracle/src/tool_run_cli.rs	is_generate	function	private	3	
 sym	crates/oracle/src/tool_run_cli.rs	naming_the_text	function	private	3	The mismatches of two texts that differ: those of their fields, else one of the text itself.
 sym	crates/oracle/src/tool_run_cli.rs	native_bless_problem	function	private	2	Why the answer to a command of a native case cannot be blessed.
-sym	crates/oracle/src/tool_run_cli.rs	read_text	function	private	3	
+sym	crates/oracle/src/tool_run_cli.rs	read_text	function	private	4	
+sym	crates/oracle/src/tool_run_cli.rs	records_no_call	function	private	2	Whether the case is a one-command case, not native, that records no call.
 sym	crates/oracle/src/tool_run_cli.rs	run_root_of	function	private	3	
 sym	crates/oracle/src/tool_run_cli.rs	string_list	function	private	2	
 sym	crates/oracle/src/tool_run_cli.rs	transcript_mismatches	function	private	2	The mismatches of each field of a transcript that is not the recorded one.
