@@ -70,12 +70,15 @@ fn add_listed(document: &mut Value) -> TestResult {
 }
 
 /// Adds `Edges`, whose members reach what no schema of the contract does: a bound between two integers, a step past
-/// every integer, a list in a list, and the names a reader gives to its own values.
+/// every integer, a list in a list, the names a reader gives to its own values, and those of the functions it calls,
+/// ahead of the members that have them called.
 fn add_edges(document: &mut Value) -> TestResult {
     let optional = json!({ "optional": true });
     let integer = |refinements: Value| json!({ "kind": "scalar", "type": "integer", "refinements": refinements });
     let checked = json!({ "kind": "scalar", "type": "string", "refinements": { "minLength": 1 } });
     let list = |items: Value| json!({ "kind": "array", "items": items });
+    let boolean = json!({ "kind": "scalar", "type": "boolean", "refinements": {} });
+    let formatted = |format: &str| json!({ "kind": "scalar", "type": "string", "format": format, "refinements": {} });
 
     add_object(
         document,
@@ -97,6 +100,11 @@ fn add_edges(document: &mut Value) -> TestResult {
             property("value", &checked, &optional),
             property("issues", &checked, &optional),
             property("object", &checked, &optional),
+            property("isUuid", &boolean, &optional),
+            property("isDateTime", &boolean, &optional),
+            property("buildValue", &boolean, &optional),
+            property("owner", &formatted("uuid"), &optional),
+            property("since", &formatted("date-time"), &optional),
         ],
     )
 }

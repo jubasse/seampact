@@ -280,6 +280,28 @@ fn a_list_in_a_list_and_a_member_named_like_a_local_are_read() {
 }
 
 #[test]
+fn a_member_named_like_a_function_a_reader_calls_is_read() {
+    let edges = schemas::Edges::from_input;
+
+    assert_eq!(
+        answer(
+            r#"{"isUuid":true,"isDateTime":true,"buildValue":true,"owner":"00000000-0000-4000-8000-000000000000","since":"2026-01-01T00:00:00Z"}"#,
+            edges
+        ),
+        Answer::Converted
+    );
+    assert_refused(
+        r#"{"isUuid":1,"owner":"nope","since":"nope"}"#,
+        edges,
+        &[
+            ("/isUuid", "type"),
+            ("/owner", "format"),
+            ("/since", "format"),
+        ],
+    );
+}
+
+#[test]
 fn a_union_without_a_known_tag_is_refused_at_its_tag_as_behind_node() {
     let notice = schemas::Notice::from_input;
 

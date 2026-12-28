@@ -37,7 +37,14 @@ const CONVERSION_OPENING: &str = "build_value(|| -> Result<Self, Invalid>";
 const READER_SIGNATURE: &str =
     "fn from_input(value: &InputValue<'_>, issues: &mut Issues) -> Result<Self, Invalid>";
 /// The names a reader gives to its own values, and those of the runtime functions it calls.
-const READER_NAMES: [&str; 4] = ["value", "issues", "object", "build_value"];
+const READER_NAMES: [&str; 6] = [
+    "value",
+    "issues",
+    "object",
+    "build_value",
+    "is_uuid",
+    "is_date_time",
+];
 /// The columns a statement of a reader starts at.
 const STATEMENT_INDENT: usize = 2 * INDENT.len();
 /// 2^53, just past the integers the runtime reads.
