@@ -36,6 +36,7 @@ sym	crates/gen-laravel/src/php/form_request.rs	VALIDATOR	constant	private
 sym	crates/gen-laravel/src/php/form_request.rs	anonymous_allowed	function	private	3	The principal is null for an anonymous caller on an optional-auth route only.
 sym	crates/gen-laravel/src/php/form_request.rs	form_request_declaration	function	pub(crate)		The `FormRequest` of the operation, and the file that claimed its names.
 file	crates/gen-laravel/src/php/json_api_resource.rs	The optional `abstract class <Collection>JsonApiResource` of each collection whose records `@seampact/pack-jsonapi` renders: a Laravel `J...
+sym	crates/gen-laravel/src/php/json_api_resource.rs	ATTRIBUTES_DOC	constant	private		
 sym	crates/gen-laravel/src/php/json_api_resource.rs	CLASS_SUFFIX	constant	private		
 sym	crates/gen-laravel/src/php/json_api_resource.rs	JSON_API_RESOURCE	constant	private		
 sym	crates/gen-laravel/src/php/json_api_resource.rs	JsonApiCollection	struct	pub(crate)		A collection whose records the pack renders, with what its resource class is written from.

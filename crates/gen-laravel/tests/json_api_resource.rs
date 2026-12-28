@@ -56,7 +56,8 @@ fn a_collection_rendered_by_the_jsonapi_pack_gets_an_abstract_resource_of_its_at
     for expected in [
         "abstract class NotesJsonApiResource extends JsonApiResource",
         "@template TResource",
-        "public $attributes = ['title'];",
+        "/** @var list<string> */\n    public $attributes = ['title'];",
+        "/** @var array<string, class-string<JsonApiResource>> */\n    public $relationships = [",
         "protected bool $usesRequestQueryString = false;",
         "return 'notes';",
         "return $this->resource->noteId;",

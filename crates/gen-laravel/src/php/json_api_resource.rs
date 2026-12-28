@@ -28,6 +28,7 @@ const RECORD_METHOD: &str = "seampactRecord";
 const RELATED_METHOD: &str = "seampactRelated";
 const REQUEST_PARAMETER: &str = "request";
 const STD_CLASS: &str = "\\stdClass";
+const ATTRIBUTES_DOC: &str = "@var list<string>";
 
 /// A collection whose records the pack renders, with what its resource class is written from.
 #[derive(Debug, Clone)]
@@ -278,7 +279,8 @@ pub(crate) fn json_api_resource_declaration(
     names: &LaravelNames,
 ) -> Result<(PhpClassFile, Declaration), TargetFailure> {
     let mut file = PhpClassFile::new(&PHP_LARAVEL, class_name);
-    let base = TypeUse::named(&file.type_name(JSON_API_RESOURCE));
+    let base_name = file.type_name(JSON_API_RESOURCE);
+    let base = TypeUse::named(&base_name);
     let request = TypeUse::named(&file.type_name(REQUEST));
     let id_property = this_resource_member(&collection.id_property);
     let relationships_doc = if collection.relationships.is_empty() {
@@ -296,14 +298,18 @@ pub(crate) fn json_api_resource_declaration(
     declaration.extends.push(base);
     declaration.members.push(Member::Field(public_array(
         "attributes",
+        ATTRIBUTES_DOC.to_owned(),
         collection
             .attributes
             .iter()
             .map(|attribute| ArrayEntry::listed(dumped(attribute)))
             .collect(),
     )));
+    let relationships_type = format!("@var array<string, class-string<{base_name}>>");
+
     declaration.members.push(Member::Field(public_array(
         "relationships",
+        relationships_type,
         relationship_classes(collection, names, &mut file)?,
     )));
     declaration.members.push(Member::Field(Field {
@@ -373,10 +379,10 @@ fn this_resource_member(name: &str) -> Expression {
     member_of(this_member("resource"), name)
 }
 
-fn public_array(name: &str, entries: Vec<ArrayEntry>) -> Field {
+fn public_array(name: &str, type_doc: String, entries: Vec<ArrayEntry>) -> Field {
     Field {
         name: name.to_owned(),
-        doc: Vec::new(),
+        doc: vec![type_doc],
         attributes: Vec::new(),
         visibility: Some(Visibility::Public),
         modifiers: Vec::new(),
