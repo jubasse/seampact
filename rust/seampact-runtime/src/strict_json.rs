@@ -8,8 +8,9 @@ use serde_json::{Map, Number, Value};
 
 use crate::json_number;
 
-/// The deepest nesting read, as the PHP and Python servers: every later step recurses over the value.
-const MAX_DEPTH: usize = 512;
+/// The deepest nesting read, the default of .NET's `System.Text.Json`: every later step recurses over the value, and
+/// the typed readers of a wide recursive schema take some kilobytes of stack for each level.
+const MAX_DEPTH: usize = 64;
 
 /// The member under which `serde_json` hands a number over when its `arbitrary_precision` is on.
 const NUMBER_TOKEN: &str = "$serde_json::private::Number";
@@ -27,8 +28,6 @@ pub(crate) fn parse(body: &[u8]) -> Result<Value, MalformedJson> {
     }
 
     let mut deserializer = serde_json::Deserializer::from_str(text);
-    // Its own limit is 128; the scan above bounds the recursion.
-    deserializer.disable_recursion_limit();
 
     let value = StrictValue {
         number_form: NumberForm::in_this_build(),

@@ -153,6 +153,16 @@ impl MemoryStore {
             .collect()
     }
 
+    /// Changes the status of each stored reply, as a store that reads its records wrong does.
+    fn corrupt(&self, status: u16) {
+        for reply in locked(&self.records)
+            .values_mut()
+            .filter_map(|record| record.reply.as_mut())
+        {
+            reply.status = status;
+        }
+    }
+
     fn claims(&self) -> Vec<IdempotencyClaim> {
         locked(&self.records)
             .values()
@@ -735,6 +745,45 @@ fn a_store_that_fails_to_claim_is_the_api_s_500_and_keeps_no_claim() {
     );
     assert_eq!(app.store.records(), NO_RECORD);
     assert_eq!(app.run_tasks(), 0, "released before the reply");
+}
+
+#[test]
+fn a_stored_status_no_reply_is_kept_with_is_the_api_s_500() {
+    let request = request(Some("k1"), "Plan").unwrap();
+
+    for (status, answered) in [
+        (0, None),
+        (199, None),
+        (200, Some(200)),
+        (499, Some(499)),
+        (500, None),
+        (999, None),
+    ] {
+        let app = App::default();
+        let guard = app.start(&request).expect("the first request");
+
+        assert!(app.settle(guard, &reply(201, &[]).unwrap()));
+
+        app.store.corrupt(status);
+
+        let Some(claimed) = app.claimed(&request) else {
+            panic!("the claim of {status} never ends");
+        };
+
+        match claimed {
+            Ok(Claimed::Replay(replay)) => assert_eq!(Some(replay.status()), answered),
+            Ok(Claimed::Started(guard)) => panic!("a second run, {guard:?}, for {status}"),
+            Err(failure) => {
+                let answer = CREATE_TASK.failure_reply(failure);
+                let cause = answer.unexpected.expect("a cause").to_string();
+
+                assert_eq!((answer.reply.status(), answered), (500, None));
+                assert!(cause.contains(&format!("status {status}")), "{cause}");
+            }
+        }
+
+        assert_eq!(app.store.records().len(), 1, "the record of {status} stays");
+    }
 }
 
 #[test]

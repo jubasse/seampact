@@ -1,0 +1,647 @@
+//! The `schemas` module over the reference contract with every form it writes added: `rustfmt` leaves it as it is,
+//! clippy accepts it, and it reads and writes the contract's JSON (`compiled/wire_names.rs`). The `validate` module
+//! of the agreement contract answers its table as the Node validators do (`compiled/readers.rs`).
+
+mod agreement;
+
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+use seampact_family_rust::{MODULE_LINTS, rust_names, schemas_module, validate_module};
+use seampact_ir::ContractIr;
+use seampact_plan::server_forms::Refusals;
+use seampact_target::{Refusal, TargetId};
+use seampact_target_testing::{TestResult, json_at_mut, reference_ir, reference_ir_with};
+use serde_json::{Value, json};
+
+const RUNTIME_CRATE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/seampact-runtime");
+const RUNTIME_LOCK_FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/Cargo.lock");
+const WIRE_NAMES_TEST: &str = include_str!("compiled/wire_names.rs");
+const READERS_TEST: &str = include_str!("compiled/readers.rs");
+/// Appended to the `validate` module of the agreement contract, whose readers only its own modules see.
+const READERS_MODULE: &str = "
+#[cfg(test)]
+mod readers_test {
+    include!(\"readers.rs\");
+    include!(\"table_rows.rs\");
+}
+";
+/// The generated module in a private module of an app, where clippy also reads the names and sizes of its enums.
+const APP: &str = "#[path = \"lib.rs\"]\nmod generated;\n\nfn main() {}\n";
+
+fn text() -> Value {
+    json!({ "kind": "scalar", "type": "string", "refinements": {} })
+}
+
+fn reference(schema: &str) -> Value {
+    json!({ "kind": "ref", "schema": schema })
+}
+
+/// The object `base` with the members of `added`, which replace its own.
+fn with_members(mut base: Value, added: &Value) -> Value {
+    if let (Some(members), Some(added)) = (base.as_object_mut(), added.as_object()) {
+        members.extend(added.clone());
+    }
+
+    base
+}
+
+fn property(name: &str, type_use: &Value, presence: &Value) -> Value {
+    let required = json!({
+        "name": name,
+        "type": type_use,
+        "optional": false,
+        "nullable": false,
+        "sensitive": false,
+        "deprecated": false,
+        "docs": {},
+        "extensions": {},
+        "origin": { "layer": "api", "pointer": "/schemas" },
+    });
+
+    with_members(required, presence)
+}
+
+/// Adds the schema `id`, whose name is made of `segments`, with the members of `form`.
+fn add_schema(document: &mut Value, id: &str, segments: &[&str], form: &Value) -> TestResult {
+    let common = json!({
+        "id": id,
+        "name": { "role": "schema", "segments": segments },
+        "directions": ["input", "output"],
+        "examples": [],
+        "docs": {},
+        "extensions": {},
+        "origin": { "layer": "api", "pointer": "/schemas" },
+    });
+
+    json_at_mut(document, "/schemas")?
+        .as_object_mut()
+        .ok_or("the schemas are no object")?
+        .insert(id.to_owned(), with_members(common, form));
+
+    Ok(())
+}
+
+fn add_object(
+    document: &mut Value,
+    id: &str,
+    segments: &[&str],
+    properties: &[Value],
+) -> TestResult {
+    let form = json!({ "kind": "object", "properties": properties });
+
+    add_schema(document, id, segments, &form)
+}
+
+/// Adds the enum `id`, whose name is made of `segments`.
+fn add_enum(document: &mut Value, id: &str, segments: &[&str], values: &[&str]) -> TestResult {
+    let enumeration = json!({
+        "id": id,
+        "name": { "role": "schema", "segments": segments },
+        "values": values,
+        "directions": ["input", "output"],
+        "docs": {},
+        "origin": { "layer": "api", "pointer": "/enums" },
+    });
+
+    json_at_mut(document, "/enums")?
+        .as_object_mut()
+        .ok_or("the enums are no object")?
+        .insert(id.to_owned(), enumeration);
+
+    Ok(())
+}
+
+/// Writes docs that `rustdoc`, clippy and the compiler would each read as something else, on every type and member.
+fn document_everything(document: &mut Value) -> TestResult {
+    let docs = json!({
+        "summary": "An [unknown item], <b>html</b> and https://example.test/docs.",
+        "description": "- a list\nthat goes on\n\n\tan indented line\n\n```\nnot rust\n```\n\nA \u{202e}turn.",
+    });
+
+    for collection in ["/schemas", "/enums"] {
+        let declarations = json_at_mut(document, collection)?
+            .as_object_mut()
+            .ok_or("the declarations are no object")?;
+
+        for declaration in declarations.values_mut() {
+            declaration["docs"] = docs.clone();
+
+            for members in ["properties", "variants"] {
+                let members = declaration.get_mut(members).and_then(Value::as_array_mut);
+
+                for member in members.into_iter().flatten() {
+                    member["docs"] = docs.clone();
+                }
+            }
+        }
+    }
+
+    Ok(())
+}
+
+/// A tag whose variant name breaks the call that reads it over several lines.
+const LONG_VARIANT_TAG: &str = "notice.of.a.folder.whose.name.is.too.long.here.now.a";
+/// The words of a type name too long to stay beside the equals sign that names its reader.
+const LONG_TYPE_SEGMENTS: [&str; 15] = [
+    "notice", "of", "a", "folder", "whose", "name", "is", "too", "long", "here", "now", "a", "for",
+    "one", "lines",
+];
+
+/// Adds a folder that holds a folder, by itself and through a union: neither has a size without a box.
+fn add_folders_and_notices(document: &mut Value) -> TestResult {
+    let required = json!({});
+    let optional = json!({ "optional": true });
+    let optional_nullable = json!({ "optional": true, "nullable": true });
+    let list = |items: Value| json!({ "kind": "array", "items": items });
+
+    add_object(
+        document,
+        "Folder",
+        &["folder"],
+        &[
+            property("parent", &reference("Folder"), &optional_nullable),
+            property("children", &list(reference("Folder")), &required),
+            property("lastNotice", &reference("Notice"), &optional),
+        ],
+    )?;
+    add_object(document, "NoticeEmpty", &["notice", "empty"], &[])?;
+    add_object(document, "NoticeLong", &LONG_TYPE_SEGMENTS, &[])?;
+    add_object(
+        document,
+        "NoticeMoved",
+        &["notice", "moved"],
+        &[property("folder", &reference("Folder"), &required)],
+    )?;
+    add_schema(
+        document,
+        "Notice",
+        &["notice"],
+        &json!({
+            "kind": "union",
+            "tag": { "in": "body", "property": "kind" },
+            "variants": [
+                { "tag": "empty", "schema": "NoticeEmpty" },
+                { "tag": "folder.moved", "schema": "NoticeMoved" },
+                { "tag": "large", "schema": "NoticeLarge" },
+                { "tag": LONG_VARIANT_TAG, "schema": "NoticeLong" },
+            ],
+        }),
+    )?;
+    add_object(
+        document,
+        "NoticeLarge",
+        &["notice", "large"],
+        &["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]
+            .map(|name| property(name, &text(), &required)),
+    )
+}
+
+/// The names of the objects of one member, whose names have the lengths 1 to 10.
+const SHORT_NAME_SEGMENTS: [&str; 10] = [
+    "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+];
+
+/// Adds objects whose member names have every length from 1 to 80, for each shape of the statement that reads one:
+/// `rustfmt` breaks a statement according to the room its name leaves.
+fn add_every_name_length(document: &mut Value) -> TestResult {
+    let lengths = 1..=80;
+    let required = json!({});
+    let optional_nullable = json!({ "optional": true, "nullable": true });
+    let checked = json!({ "kind": "scalar", "type": "string", "refinements": { "minLength": 2 } });
+    let nested = json!({
+        "kind": "array",
+        "items": { "kind": "array", "items": reference("Folder"), "maxItems": 2 },
+    });
+    let shapes = [
+        ("PlainNames", "plain", &text(), &required),
+        ("CheckedNames", "checked", &checked, &optional_nullable),
+        ("NestedNames", "nested", &nested, &optional_nullable),
+        ("ReferredNames", "referred", &reference("Folder"), &required),
+    ];
+
+    for (id, segment, type_use, presence) in shapes {
+        let properties: Vec<Value> = lengths
+            .clone()
+            .map(|length| property(&"m".repeat(length), type_use, presence))
+            .collect();
+
+        add_object(document, id, &[segment, "names"], &properties)?;
+    }
+
+    // One member alone: the conversion of its object stays on one line while the name is short.
+    for (length, segment) in SHORT_NAME_SEGMENTS.iter().enumerate() {
+        let member = property(&"m".repeat(length + 1), &text(), &required);
+
+        add_object(
+            document,
+            &format!("Only{segment}"),
+            &["only", segment],
+            &[member],
+        )?;
+    }
+
+    Ok(())
+}
+
+/// The reference contract, with the forms it does not hold.
+fn contract_with_every_form() -> TestResult<ContractIr> {
+    let required = json!({});
+    let optional = json!({ "optional": true });
+    let nullable = json!({ "nullable": true });
+    let optional_nullable = json!({ "optional": true, "nullable": true });
+    let sensitive = json!({ "sensitive": true, "optional": true });
+    let opaque = json!({
+        "kind": "opaque",
+        "reason": "Kept as the sender wrote it.",
+        "origin": { "layer": "api", "pointer": "/schemas" },
+    });
+    let list = |items: Value| json!({ "kind": "array", "items": items });
+    let nullable_text = with_members(text(), &nullable);
+
+    reference_ir_with("tasks", |document| {
+        add_object(
+            document,
+            "Presence",
+            &["presence"],
+            &[
+                property("type", &text(), &required),
+                property("firstName", &text(), &optional),
+                property("lastName", &text(), &nullable),
+                property("nick\"name", &text(), &optional_nullable),
+                property("aliases", &list(nullable_text), &required),
+                property("payload", &opaque, &nullable),
+                property("lastPayload", &opaque, &optional_nullable),
+            ],
+        )?;
+        add_object(
+            document,
+            "Vault",
+            &["vault"],
+            &[
+                property("owner", &text(), &required),
+                property("streamKey", &text(), &sensitive),
+                property(
+                    "aSensitiveMemberWhoseNameIsLongEnoughToBreakACall",
+                    &text(),
+                    &sensitive,
+                ),
+            ],
+        )?;
+        add_folders_and_notices(document)?;
+        add_every_name_length(document)?;
+        add_enum(
+            document,
+            "DueState",
+            &["due", "state"],
+            &["due_today", "due_soon", "due_never"],
+        )?;
+
+        add_object(
+            document,
+            "LongNames",
+            &[
+                "a", "schema", "whose", "name", "is", "as", "long", "as", "the", "one", "of", "a",
+            ],
+            &[
+                property(
+                    "aMemberWhoseNameLeavesNoRoomForItsTypeOnTheLineItStartsWhateverYouDo",
+                    &reference("LongNames"),
+                    &optional_nullable,
+                ),
+                property("aMemberOfOrdinaryLength", &text(), &optional),
+            ],
+        )?;
+
+        document_everything(document)
+    })
+}
+
+fn printed_schemas(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+    let text = schemas_module(ir, &names, &mut refusals);
+
+    Ok((text, refusals.into_refusals()))
+}
+
+/// The `validate` module of `ir`, whose readers the test of the crate reaches through `read_body`.
+fn printed_validation(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+    let text = validate_module(ir, &names, &mut refusals)?;
+
+    Ok((text, refusals.into_refusals()))
+}
+
+/// The codes and places of the refusals both modules of `ir` give, through one list as a target does.
+fn refused_by_both_modules(ir: &ContractIr) -> TestResult<Vec<(String, String)>> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+
+    schemas_module(ir, &names, &mut refusals);
+    validate_module(ir, &names, &mut refusals)?;
+
+    Ok(refusals
+        .into_refusals()
+        .into_iter()
+        .map(|refusal| {
+            (
+                refusal.code.as_str().to_owned(),
+                refusal.member.unwrap_or_default(),
+            )
+        })
+        .collect())
+}
+
+fn assert_succeeds(what: &str, output: &Output) {
+    assert!(
+        output.status.success(),
+        "{what} failed:\n{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+}
+
+/// The two modules generated from a contract.
+struct Modules {
+    schemas: String,
+    validation: String,
+}
+
+fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
+    let (schemas, refusals) = printed_schemas(ir)?;
+
+    assert_eq!(refusals, []);
+
+    let (validation, refusals) = printed_validation(ir)?;
+
+    assert_eq!(refusals, []);
+
+    Ok(Modules {
+        schemas,
+        validation,
+    })
+}
+
+/// A crate that uses the runtime of this repository, under its lock file: the modules of the contract with every form
+/// at its root, those of the agreement contract in `agreement`, with the tests of its readers.
+fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestResult<PathBuf> {
+    let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("schemas-crate");
+    let manifest = format!(
+        "[package]\nname = \"generated-schemas\"\nversion = \"0.0.0\"\nedition = \"2024\"\n\n\
+         [dependencies]\nseampact-runtime = {{ path = {RUNTIME_CRATE:?} }}\n\
+         serde = {{ version = \"1\", features = [\"derive\"] }}\nserde_json = \"1\"\n\n[workspace]\n"
+    );
+
+    fs::create_dir_all(root.join("src/agreement"))?;
+    fs::create_dir_all(root.join("tests"))?;
+    fs::write(root.join("Cargo.toml"), manifest)?;
+    fs::copy(RUNTIME_LOCK_FILE, root.join("Cargo.lock"))?;
+    fs::write(
+        root.join("src/lib.rs"),
+        format!("{MODULE_LINTS}\nmod agreement;\npub mod schemas;\nmod validate;\n"),
+    )?;
+    fs::write(root.join("src/main.rs"), APP)?;
+    fs::write(root.join("src/schemas.rs"), &every_form.schemas)?;
+    fs::write(root.join("src/validate.rs"), &every_form.validation)?;
+    fs::write(
+        root.join("src/agreement/mod.rs"),
+        "pub mod schemas;\nmod validate;\n",
+    )?;
+    fs::write(root.join("src/agreement/schemas.rs"), &agreed.schemas)?;
+    fs::write(
+        root.join("src/agreement/validate.rs"),
+        format!("{}{READERS_MODULE}", agreed.validation),
+    )?;
+    fs::write(root.join("src/agreement/readers.rs"), READERS_TEST)?;
+    fs::write(root.join("src/agreement/table_rows.rs"), table_rows)?;
+    fs::write(root.join("tests/wire_names.rs"), WIRE_NAMES_TEST)?;
+
+    Ok(root)
+}
+
+/// `cargo doc` of the crate, where a warning is an error.
+fn cargo_doc(root: &Path) -> std::io::Result<Output> {
+    Command::new("cargo")
+        .args(["doc", "--no-deps", "--lib"])
+        .current_dir(root)
+        .env("CARGO_TARGET_DIR", root.join("target"))
+        .env("RUSTDOCFLAGS", "-D warnings")
+        .output()
+}
+
+fn cargo(root: &Path, arguments: &[&str]) -> std::io::Result<Output> {
+    Command::new("cargo")
+        .args(arguments)
+        .current_dir(root)
+        .env("CARGO_TARGET_DIR", root.join("target"))
+        .env_remove("RUSTFLAGS")
+        .output()
+}
+
+#[test]
+fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
+    let every_form = printed_modules(&contract_with_every_form()?)?;
+    let agreed = printed_modules(&agreement::agreement_ir()?)?;
+    let root = crate_with(&every_form, &agreed, &agreement::table_rows()?.source)?;
+    let formatting = Command::new("rustfmt")
+        .args([
+            "--edition",
+            "2024",
+            "--check",
+            "src/schemas.rs",
+            "src/validate.rs",
+            "src/agreement/schemas.rs",
+            "src/agreement/validate.rs",
+        ])
+        .current_dir(&root)
+        .output()?;
+
+    assert_succeeds("rustfmt --check", &formatting);
+
+    let lints = ["clippy", "--all-targets", "--", "-D", "warnings"];
+
+    assert_succeeds("cargo clippy", &cargo(&root, &lints)?);
+    assert_succeeds("cargo doc", &cargo_doc(&root)?);
+    assert_succeeds("cargo test", &cargo(&root, &["test"])?);
+
+    Ok(())
+}
+
+#[test]
+fn the_table_rows_run_but_for_those_of_forms_no_app_needs_yet() -> TestResult {
+    let rows = agreement::table_rows()?;
+
+    assert_eq!(rows.run, 145);
+    assert_eq!(
+        rows.left_out.into_iter().collect::<Vec<_>>(),
+        [
+            ("format date", 8),
+            ("format decimal", 8),
+            ("format email", 9),
+            ("format int64", 7),
+            ("format uri", 7),
+            ("format uri-reference", 5),
+            ("map", 5),
+            ("narrowed enum", 3),
+            ("output direction, which serde writes", 15),
+            ("root list, which has no type in `schemas`", 6),
+            ("unknown keys ignored", 7),
+            ("unknown keys kept", 4),
+        ]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn the_reference_contract_has_the_types_of_its_schemas() -> TestResult {
+    let (schemas, refusals) = printed_schemas(&reference_ir("tasks")?)?;
+
+    assert_eq!(refusals, []);
+
+    let expected = r#"
+#[derive(Clone, Debug, PartialEq, ::serde::Serialize, ::serde::Deserialize)]
+pub struct UpdateTask {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+"#;
+
+    assert!(schemas.contains(expected), "{schemas}");
+
+    Ok(())
+}
+
+#[test]
+fn two_members_with_one_rust_name_are_refused() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let required = json!({});
+
+        add_object(
+            document,
+            "Twice",
+            &["twice"],
+            &[
+                property("dueAt", &text(), &required),
+                property("due_at", &text(), &required),
+            ],
+        )
+    })?;
+    let (_, refusals) = printed_schemas(&ir)?;
+    let codes: Vec<&str> = refusals
+        .iter()
+        .map(|refusal| refusal.code.as_str())
+        .collect();
+
+    assert_eq!(codes, ["name.collision"]);
+
+    Ok(())
+}
+
+#[test]
+fn a_pattern_the_regex_crate_cannot_compile_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let looking_ahead = json!({
+            "kind": "scalar",
+            "type": "string",
+            "refinements": { "pattern": { "normalized": "^(?=a)", "source": "^(?=a)" } },
+        });
+        let code = property("code", &looking_ahead, &json!({}));
+
+        add_object(document, "Coded", &["coded"], &[code])
+    })?;
+
+    assert_eq!(
+        refused_by_both_modules(&ir)?,
+        [(
+            "scalar.pattern.unsupported".to_owned(),
+            "/schemas/Coded/properties/0/type/refinements/pattern".to_owned()
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_union_tagged_by_a_header_is_refused_once_for_both_modules() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        add_object(document, "Waiting", &["waiting"], &[])?;
+        add_schema(
+            document,
+            "Event",
+            &["event"],
+            &json!({
+                "kind": "union",
+                "tag": { "in": "header", "name": "X-Event" },
+                "variants": [{ "tag": "waiting", "schema": "Waiting" }],
+            }),
+        )
+    })?;
+
+    assert_eq!(
+        refused_by_both_modules(&ir)?,
+        [(
+            "schema.union.header.unsupported".to_owned(),
+            "/schemas/Event/tag".to_owned()
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn the_forms_no_app_needs_yet_are_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let wide = json!({
+            "kind": "scalar", "type": "integer", "format": "int64", "refinements": {}
+        });
+        let defaulted = json!({ "optional": true, "default": "draft" });
+
+        add_object(
+            document,
+            "Waiting",
+            &["waiting"],
+            &[
+                property("size", &wide, &json!({})),
+                property("state", &text(), &defaulted),
+            ],
+        )?;
+        add_schema(
+            document,
+            "Labels",
+            &["labels"],
+            &json!({ "kind": "map", "values": text() }),
+        )?;
+        add_schema(
+            document,
+            "Event",
+            &["event"],
+            &json!({
+                "kind": "union",
+                "tag": { "in": "header", "name": "X-Event" },
+                "variants": [{ "tag": "waiting", "schema": "Waiting" }],
+            }),
+        )
+    })?;
+    let (_, refusals) = printed_schemas(&ir)?;
+    let mut codes: Vec<&str> = refusals
+        .iter()
+        .map(|refusal| refusal.code.as_str())
+        .collect();
+
+    codes.sort_unstable();
+
+    assert_eq!(
+        codes,
+        [
+            "format.wide.unsupported",
+            "member.default.unsupported",
+            "schema.map.unsupported",
+            "schema.union.header.unsupported",
+        ]
+    );
+
+    Ok(())
+}

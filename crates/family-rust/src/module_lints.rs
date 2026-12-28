@@ -1,0 +1,9 @@
+//! The lints a generated module allows, whatever its framework.
+
+/// The first lines of the `mod.rs` of an api.
+///
+/// An app uses a part of the module, and its contract gives the names and the sizes of its enums.
+pub const MODULE_LINTS: &str = "\
+#![allow(clippy::enum_variant_names, clippy::large_enum_variant)]
+#![allow(dead_code, unused_imports)]
+";

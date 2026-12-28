@@ -63,6 +63,7 @@ pub struct ErrorContract {
     title: Option<&'static str>,
     delay_header: Option<DelayHeader>,
     sensitive: bool,
+    required_params: &'static [&'static str],
 }
 
 impl ErrorContract {
@@ -76,6 +77,7 @@ impl ErrorContract {
             title: None,
             delay_header: None,
             sensitive: false,
+            required_params: &[],
         }
     }
 
@@ -101,6 +103,21 @@ impl ErrorContract {
         self.sensitive = true;
 
         self
+    }
+
+    /// The same code with the parameters it never goes without: an answer that lacks one is the api's 500.
+    #[must_use]
+    pub const fn with_required_params(mut self, names: &'static [&'static str]) -> Self {
+        self.required_params = names;
+
+        self
+    }
+
+    pub(crate) fn missing_parameter(&self, params: Option<&Value>) -> Option<&'static str> {
+        self.required_params
+            .iter()
+            .copied()
+            .find(|name| params.and_then(|params| params.get(name)).is_none())
     }
 }
 

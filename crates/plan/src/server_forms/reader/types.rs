@@ -6,14 +6,14 @@ use std::mem;
 use seampact_ir::{
     EnumTypeUse, ErrorCode, InputMediaType, ObjectSchema, OperationInput, Param, QueryStyle,
     QueryWireKind, Response, ResponseShape, ScalarType, ScalarTypeUse, Schema, SchemaId, TypeUse,
-    UnknownKeys, UnknownKeysPolicy, derivation_ids,
+    UnionSchema, UnknownKeys, UnknownKeysPolicy, derivation_ids,
 };
 use seampact_target::IrLocation;
 
 use crate::refusal_code::{ENUM_UNDECLARED, ERROR_CODE_UNDECLARED, SCHEMA_UNDECLARED};
 use crate::server_forms::reader::{KeptFormsReader, ParamPart};
 use crate::server_forms::{
-    Delivery, ERROR_NO_STORE_FIX, FORMAT_DATE_TIME, FORMAT_UUID, PendingForm,
+    Delivery, ERROR_NO_STORE_FIX, FORMAT_DATE_TIME, FORMAT_UUID, PendingForm, arrival_of,
 };
 
 /// The formats of a string the native targets generate.
@@ -378,15 +378,36 @@ impl KeptFormsReader<'_> {
                 &format!("The schema '{schema_id}' is not declared"),
                 at,
             ),
-            Some(Schema::Union(_)) => {
-                self.pending(PendingForm::Union, "schema.union", "A union", &schema_at);
-            }
+            Some(Schema::Union(union)) => self.read_union(schema_id, union, &schema_at),
             Some(Schema::Map(map)) => self.read_map(schema_id, map, &schema_at),
             Some(Schema::Object(schema)) => self.read_object(schema_id, schema, &schema_at),
             Some(Schema::Unknown(unknown)) => self
                 .refusals
                 .unknown_value(&schema_at.below(&["kind"]), unknown.tag()),
         }
+    }
+
+    // A union the target generates: its variants are kept with it. How its tag is sent is for the target to accept.
+    fn read_union(&mut self, schema_id: &SchemaId, union: &UnionSchema, at: &IrLocation) {
+        if arrival_of(self.releases, PendingForm::Union).is_some() {
+            self.pending(PendingForm::Union, "schema.union", "A union", at);
+
+            return;
+        }
+
+        if !self.unions.insert(schema_id.clone()) {
+            return;
+        }
+
+        let outside_property = mem::replace(&mut self.in_object_property, false);
+
+        for (index, variant) in union.variants.iter().enumerate() {
+            let variant_at = at.below_index("variants", index).below(&["schema"]);
+
+            self.read_ref(&variant.schema, None, &variant_at);
+        }
+
+        self.in_object_property = outside_property;
     }
 
     fn read_object(&mut self, schema_id: &SchemaId, schema: &ObjectSchema, at: &IrLocation) {

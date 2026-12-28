@@ -8,7 +8,9 @@ use seampact_target::{
 
 use crate::validators::operation_input_plan::plan_operation_inputs;
 use crate::validators::schema_plan::plan_schema_module;
-use crate::validators::{OperationInputPlan, SchemaPlan, ValidatorsLayout};
+use crate::validators::type_plan::WrittenForms;
+use crate::validators::union_plan::plan_unions;
+use crate::validators::{OperationInputPlan, SchemaPlan, UnionPlan, ValidatorsLayout};
 use crate::{Collected, SchemaDirection, refusal_gate};
 
 /// What every validators target writes for one api, whatever its library: the planned names, the
@@ -30,6 +32,8 @@ pub struct SchemaModules {
     pub input: Vec<SchemaPlan>,
     /// The output module's validators.
     pub output: Vec<SchemaPlan>,
+    /// The unions told by a member of the body, in IR order; none for a target that refuses them.
+    pub unions: Vec<UnionPlan>,
 }
 
 impl SchemaModules {
@@ -54,15 +58,36 @@ pub fn plan_validators_collecting_refusals(
     ir: &ContractIr,
     layout: ValidatorsLayout,
 ) -> Result<Collected<ValidatorsPlan>, TargetFailure> {
+    plan_validators_with_written_forms(ir, layout, &[])
+}
+
+/// The plan of `ir` under `layout`, for a target that writes `written_forms`.
+///
+/// These are the forms, among those the shared plan can hold, that the other validators targets refuse:
+/// nullable values, body-tagged unions, recursive schemas and code names. They are planned instead of refused.
+///
+/// # Errors
+///
+/// [`TargetFailure::Internal`] when `layout` lacks a name of `ir`.
+pub fn plan_validators_with_written_forms(
+    ir: &ContractIr,
+    layout: ValidatorsLayout,
+    written_forms: &'static [NotGeneratedForm],
+) -> Result<Collected<ValidatorsPlan>, TargetFailure> {
     let mut refusals: Vec<Refusal> = Vec::new();
 
-    refuse_api_forms(ir, &mut refusals);
+    refuse_api_forms(ir, written_forms, &mut refusals);
+
+    let module = |direction, refusals: &mut Vec<Refusal>| {
+        plan_schema_module(direction, ir, &layout, written_forms, refusals)
+    };
 
     let schema_modules = SchemaModules {
-        input: plan_schema_module(SchemaDirection::Input, ir, &layout, &mut refusals)?,
-        output: plan_schema_module(SchemaDirection::Output, ir, &layout, &mut refusals)?,
+        input: module(SchemaDirection::Input, &mut refusals)?,
+        output: module(SchemaDirection::Output, &mut refusals)?,
+        unions: plan_unions(ir, &layout, written_forms, &mut refusals)?,
     };
-    let operation_inputs = plan_operation_inputs(ir, &layout, &mut refusals)?;
+    let operation_inputs = plan_operation_inputs(ir, &layout, written_forms, &mut refusals)?;
 
     Ok(Collected {
         plan: ValidatorsPlan {
@@ -95,7 +120,8 @@ pub fn plan_validators(
     })
 }
 
-fn refuse_api_forms(ir: &ContractIr, refusals: &mut Vec<Refusal>) {
+fn refuse_api_forms(ir: &ContractIr, written_forms: WrittenForms, refusals: &mut Vec<Refusal>) {
+    let writes_code_names = written_forms.contains(&NotGeneratedForm::EnumCodeNames);
     let output_enums_location = IrLocation::root().below(&["api", "wire", "outputEnums"]);
 
     match &ir.api.wire.output_enums {
@@ -116,7 +142,7 @@ fn refuse_api_forms(ir: &ContractIr, refusals: &mut Vec<Refusal>) {
     for (enum_id, declaration) in &ir.enums {
         let location = IrLocation::enum_location(enum_id.as_str());
 
-        if declaration.code_names.is_some() {
+        if declaration.code_names.is_some() && !writes_code_names {
             refusals.push(refuse_not_generated_yet(
                 NotGeneratedForm::EnumCodeNames,
                 "An enum value's code name",
@@ -161,6 +187,7 @@ pub(crate) mod tests {
         let modules = SchemaModules {
             input: vec![input_plan.clone()],
             output: Vec::new(),
+            unions: Vec::new(),
         };
 
         assert_eq!(modules.in_direction(SchemaDirection::Input), [input_plan]);

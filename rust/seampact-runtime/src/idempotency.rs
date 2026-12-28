@@ -14,11 +14,14 @@ use crate::idempotency_store::{
 };
 use crate::method::Method;
 use crate::operation::OperationContract;
-use crate::reply::{CLIENT_ERROR_STATUS, Reply};
+use crate::reply::{CLIENT_ERROR_STATUS, Reply, SERVER_ERROR_STATUS};
 use crate::request::DecodedRequest;
 use crate::task_spawner::{TaskEnd, TaskSpawner};
 
 const OWNER_TOKEN_BYTES: usize = 16;
+
+/// The first status a handler's reply may have.
+const SUCCESS_STATUS: u16 = 200;
 
 const CLAIM_ENDED_EARLY: &str = "the task that claims a key in the idempotency store ended early. Check that the \
                                  store does not panic and that the app's runtime outlives its requests.";
@@ -124,7 +127,8 @@ impl IdempotencyContract {
     /// # Errors
     ///
     /// [`RefusalRole::IdempotencyInProgress`] and [`RefusalRole::IdempotencyKeyReused`], as the store answers, or the
-    /// unexpected failure of the store, once the claim it may have recorded is released. A request contract that does
+    /// unexpected failure of the store, once the claim it may have recorded is released. A stored reply no request
+    /// can have had, whose status is not from 200 to 499, is an unexpected failure. A request contract that does
     /// not declare the key header as a text is an unexpected failure too, whatever the client sent.
     pub async fn claim<Store: IdempotencyStore>(
         &self,
@@ -174,7 +178,7 @@ impl IdempotencyContract {
             Ok(IdempotencyBegin::Replay(stored)) => {
                 guard.disarm();
 
-                Ok(Claimed::Replay(self.replay(stored)))
+                self.replay(stored).map(Claimed::Replay)
             }
             Err(cause) => {
                 guard.release().await;
@@ -236,7 +240,15 @@ impl IdempotencyContract {
     }
 
     /// Only a success says it is a replay, as on every seampact server.
-    fn replay(&self, stored: StoredReply) -> Reply {
+    fn replay(&self, stored: StoredReply) -> Result<Reply, Failure> {
+        if !(SUCCESS_STATUS..SERVER_ERROR_STATUS).contains(&stored.status) {
+            return Err(Failure::unexpected(format!(
+                "the idempotency store of the operation '{}' answered a reply with the status {}, and none outside \
+                 200 to 499 is ever recorded. Check what the store reads back.",
+                self.operation.id, stored.status
+            )));
+        }
+
         let mut headers = stored.headers;
         headers.remove(self.replay_header);
 
@@ -244,7 +256,7 @@ impl IdempotencyContract {
             headers.append(self.replay_header, "true");
         }
 
-        Reply::new(stored.status, headers, stored.body)
+        Ok(Reply::new(stored.status, headers, stored.body))
     }
 }
 

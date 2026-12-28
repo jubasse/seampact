@@ -11,6 +11,7 @@ mod content_coding;
 mod digest;
 mod error_contract;
 mod failure;
+mod field;
 mod headers;
 mod hook_result;
 mod idempotency;
@@ -18,22 +19,30 @@ mod idempotency_guard;
 mod idempotency_store;
 mod identity;
 mod input_names;
+mod input_object;
+mod input_place;
+mod input_value;
 mod issue;
 mod json_number;
 mod method;
 mod operation;
 mod parameter;
 mod path_template;
+mod pattern;
 mod query;
 mod reply;
 mod request;
 mod request_body;
 mod response_contract;
+mod restricted_field;
 mod strict_json;
 mod task_spawner;
 mod template;
+mod text_format;
+mod unexpected_error;
 #[cfg(feature = "validator")]
 mod validator_errors;
+mod version_header;
 mod violation;
 
 pub use digest::{
@@ -41,6 +50,7 @@ pub use digest::{
 };
 pub use error_contract::{DelayHeader, DelayUnit, ErrorContract, ErrorFormat};
 pub use failure::{BoxError, Failure, RefusalRole};
+pub use field::Field;
 pub use headers::{FieldValue, Headers, HeadersIter};
 pub use hook_result::{Authentication, Decision, ScopeResolution};
 pub use idempotency::{Caller, Claimed, IdempotencyContract};
@@ -50,11 +60,14 @@ pub use idempotency_store::{
 };
 pub use identity::{CredentialLocation, CredentialSource, Credentials, IdentityContract};
 pub use input_names::{InputNames, WireFields, WireMember, WireShape};
+pub use input_object::InputObject;
+pub use input_value::{InputValue, Invalid, build_value};
 pub use issue::{Issue, Issues, RequestPart};
 pub use method::Method;
 pub use operation::{ApiContract, FailureReply, OperationContract, RefusalContract};
 pub use parameter::{ParameterRule, ScalarDecoding, WireDecoding};
 pub use path_template::{PathSegment, PathTemplate};
+pub use pattern::Pattern;
 pub use reply::Reply;
 pub use request::{DecodedRequest, RequestContract, RequestHead, RequestRefusal};
 pub use request_body::{BodyContract, RawBody};
@@ -64,6 +77,8 @@ pub use template::{
     AbsentMember, EachTemplate, GroupTemplate, Literal, MemberName, ObjectTemplate, SlotPath,
     Template, TemplateMember, TextPart,
 };
+pub use text_format::{is_date_time, is_uuid};
+pub use unexpected_error::{UnexpectedError, log_unexpected_error};
 #[cfg(feature = "validator")]
 pub use validator_errors::violations_from;
 pub use violation::Violation;

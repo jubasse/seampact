@@ -4,8 +4,12 @@ use std::borrow::Cow;
 
 use serde_json::{Value, json};
 
+use crate::input_value::Invalid;
+
 /// The most issues a reply reports, as on every seampact server.
 pub(crate) const MAX_REPORTED_ISSUES: usize = 100;
+/// The most text their pointers hold. A pointer repeats the keys the client sent, once per wrong value under them.
+const MAX_POINTER_BYTES: usize = 64 * 1024;
 
 /// The part of a request an issue is about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -71,26 +75,64 @@ pub(crate) fn pointer_token(name: &str) -> String {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Issues {
     issues: Vec<Issue>,
+    is_full: bool,
 }
 
 impl Issues {
     /// No issue.
     #[must_use]
     pub const fn new() -> Self {
-        Self { issues: Vec::new() }
+        Self {
+            issues: Vec::new(),
+            is_full: false,
+        }
     }
 
-    /// Adds an issue after the others. A reply reports the first hundred, so later ones are not kept.
+    /// Adds an issue after the others.
+    ///
+    /// The list ends at a hundred issues, or before the one that takes its pointers past 64 KiB. The first issue is
+    /// always kept, and nothing is kept after the end.
     pub fn push(&mut self, issue: Issue) {
-        if self.issues.len() < MAX_REPORTED_ISSUES {
+        self.is_full = self.is_full || !self.has_room_for(&issue);
+
+        if !self.is_full {
             self.issues.push(issue);
         }
+    }
+
+    fn has_room_for(&self, issue: &Issue) -> bool {
+        if self.issues.is_empty() {
+            return true;
+        }
+
+        let kept_bytes: usize = self.issues.iter().map(|kept| kept.pointer.len()).sum();
+
+        self.issues.len() < MAX_REPORTED_ISSUES
+            && kept_bytes + issue.pointer.len() <= MAX_POINTER_BYTES
     }
 
     /// Whether the request breaks no rule.
     #[must_use]
     pub fn is_empty(&self) -> bool {
         self.issues.is_empty()
+    }
+
+    /// Whether nothing more is kept, so the rest of the request needs no check.
+    #[must_use]
+    pub fn is_full(&self) -> bool {
+        self.is_full || self.issues.len() >= MAX_REPORTED_ISSUES
+    }
+
+    /// The converted request when it breaks no rule, else what it breaks.
+    ///
+    /// # Errors
+    ///
+    /// These issues, when there is one.
+    pub fn into_result<T>(self, converted: Result<T, Invalid>) -> Result<T, Self> {
+        match converted {
+            Ok(value) if self.is_empty() => Ok(value),
+            Ok(_) | Err(Invalid { .. }) => Err(self),
+        }
     }
 
     pub(crate) fn iter(&self) -> impl Iterator<Item = &Issue> {
@@ -116,6 +158,7 @@ impl From<Issue> for Issues {
     fn from(issue: Issue) -> Self {
         Self {
             issues: vec![issue],
+            is_full: false,
         }
     }
 }

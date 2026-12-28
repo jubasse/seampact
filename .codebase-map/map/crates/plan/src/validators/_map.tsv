@@ -52,6 +52,7 @@ sym	crates/plan/src/validators/schema_plan.rs	PlannedSchema	struct	private		A sc
 sym	crates/plan/src/validators/schema_plan.rs	SchemaPlan	struct	pub		The validator of one object schema in one direction.
 sym	crates/plan/src/validators/schema_plan.rs	SchemasById	typedef	pub		The schemas of one direction by id, for a renderer that writes a reference inline.
 sym	crates/plan/src/validators/schema_plan.rs	dependency_order	function	private	3	
+sym	crates/plan/src/validators/schema_plan.rs	holds_null	function	private	2	Whether the plan of `type_use` says by itself that its value may be `null`.
 sym	crates/plan/src/validators/schema_plan.rs	object_schema_plan	function	private	2	
 sym	crates/plan/src/validators/schema_plan.rs	plan_schema_module	function	pub(super)		The validators of the schemas used in one direction, each after the schemas it references.
 sym	crates/plan/src/validators/schema_plan.rs	property_field	function	private	2	
@@ -61,6 +62,8 @@ file	crates/plan/src/validators/type_plan.rs	What every validator library checks
 sym	crates/plan/src/validators/type_plan.rs	FieldPlan	struct	pub		One member of an object, parameter set or proof list.
 sym	crates/plan/src/validators/type_plan.rs	ObjectPlan	struct	pub		The validator of an object: its unknown-key policy and its members in declaration order.
 sym	crates/plan/src/validators/type_plan.rs	PlanContext	struct	pub(super)		What a plan walk needs: the IR, the planned names, where refusals go, and the direction its schema references resolve in.
+sym	crates/plan/src/validators/type_plan.rs	PlanContext.nullable_plan	method	pub(super)		The plan of a value that may be `null`: `plan` itself where the target does not write it.
+sym	crates/plan/src/validators/type_plan.rs	PlanContext.refuse_unless_written	method	pub(super)		Refuses `form`, unless the target writes it.
 sym	crates/plan/src/validators/type_plan.rs	ScalarBase	enum	pub		The JSON type a scalar validator starts from.
 sym	crates/plan/src/validators/type_plan.rs	ScalarBase.as_str	method	pub		The JSON type name the base is written as.
 sym	crates/plan/src/validators/type_plan.rs	ScalarCheck	enum	pub	2	One check of a scalar, one variant per contract rule.
@@ -71,18 +74,27 @@ sym	crates/plan/src/validators/type_plan.rs	StringFormat.as_str	method	pub	2	The
 sym	crates/plan/src/validators/type_plan.rs	TypePlan	enum	pub	2	The plan of a property, item, body or parameter: the kind, each check under its contract rule name with the message it reports, and a ref...
 sym	crates/plan/src/validators/type_plan.rs	UnknownKeys	enum	pub		What an object validator does with a key it does not declare.
 sym	crates/plan/src/validators/type_plan.rs	UnknownKeys.as_str	method	pub	3	The policy as the plan names it in a message: `refuse` or `strip`.
+sym	crates/plan/src/validators/type_plan.rs	WrittenForms	typedef	pub(super)	2	The forms a target writes although most validators targets refuse them.
 sym	crates/plan/src/validators/type_plan.rs	enum_plan	function	private	2	
+sym	crates/plan/src/validators/type_plan.rs	holds_null_beside_its_type	function	pub(super)	2	Whether the type use is `nullable: true`.
+sym	crates/plan/src/validators/type_plan.rs	plain_type_plan	function	private	3	
 sym	crates/plan/src/validators/type_plan.rs	plan_type_use	function	pub(super)		The plan of a property, item, body or parameter.
 sym	crates/plan/src/validators/type_plan.rs	ref_plan	function	private	2	
 sym	crates/plan/src/validators/type_plan.rs	referenced_schemas	function	pub(super)		The schemas a plan refers to, in the order it meets them.
-sym	crates/plan/src/validators/type_plan.rs	refuse_nullable_type	function	private	6	An opaque value holds `null` already, so only the other kinds refuse `nullable: true`.
 sym	crates/plan/src/validators/type_plan.rs	schema_reference_plan	function	private		
+file	crates/plan/src/validators/union_plan.rs	The unions a member of the body tells apart, for a target that writes them.
+sym	crates/plan/src/validators/union_plan.rs	UnionPlan	struct	pub		The validator of a union, the same in both directions.
+sym	crates/plan/src/validators/union_plan.rs	UnionVariantPlan	struct	pub	2	One variant of a union.
+sym	crates/plan/src/validators/union_plan.rs	body_tag_key	function	private	2	
+sym	crates/plan/src/validators/union_plan.rs	plan_unions	function	pub(super)		The unions of `ir`; none for a target that does not write them, which refuses them with the other schemas.
+sym	crates/plan/src/validators/union_plan.rs	variant_plans	function	private	2	
 file	crates/plan/src/validators/validators_plan.rs	What every validators target writes for one api, and the entry points that plan it.
 sym	crates/plan/src/validators/validators_plan.rs	SchemaModules	struct	pub	2	The schema validators of each direction module, each after the schemas it references.
 sym	crates/plan/src/validators/validators_plan.rs	SchemaModules.in_direction	method	pub		The validators of the `direction` module.
 sym	crates/plan/src/validators/validators_plan.rs	ValidatorsPlan	struct	pub		What every validators target writes for one api, whatever its library: the planned names, the schema validators of each direction and one...
 sym	crates/plan/src/validators/validators_plan.rs	plan_validators	function	pub		The plan of `ir` under `layout`, or every refusal at once: a form the slice does not use is refused by name, never approximated, so every...
 sym	crates/plan/src/validators/validators_plan.rs	plan_validators_collecting_refusals	function	pub		The plan of `ir` under `layout`, with the refusals found while building it, for a target that adds refusals of its own to the shared ones.
+sym	crates/plan/src/validators/validators_plan.rs	plan_validators_with_written_forms	function	pub	2	The plan of `ir` under `layout`, for a target that writes `written_forms`.
 sym	crates/plan/src/validators/validators_plan.rs	refuse_api_forms	function	private	2	
 file	crates/plan/src/validators/wire_name_check.rs	The wire names a validator library cannot hold exactly, refused beside the shared plan.
 sym	crates/plan/src/validators/wire_name_check.rs	WireNameLimit	struct	pub		The wire names a validator library cannot hold exactly, such as one its issue paths cannot tell from a nested path.

@@ -77,7 +77,8 @@ impl RefusalContract {
     /// The same with the template of the code's parameters.
     ///
     /// It reads `limitBytes` on [`RefusalRole::PayloadTooLarge`], and on [`RefusalRole::SchemaInvalid`]
-    /// `issues`, each with `in`, `pointer` and `rule`.
+    /// `issues`, each with `in`, `pointer` and `rule`. On [`RefusalRole::Forbidden`] it reads `pointer`, the member
+    /// refused; there the app's denial chooses the code, and the template serves the denial of that code only.
     #[must_use]
     pub const fn with_params(mut self, template: Template) -> Self {
         self.params = Some(template);
@@ -97,6 +98,7 @@ pub struct OperationContract {
     pub(crate) id: &'static str,
     error_format: &'static ErrorFormat,
     refusals: &'static [RefusalContract],
+    pub(crate) version_header: Option<&'static str>,
 }
 
 impl OperationContract {
@@ -113,7 +115,16 @@ impl OperationContract {
             id,
             error_format,
             refusals,
+            version_header: None,
         }
+    }
+
+    /// The same on a write that says in a request header which version it changes.
+    #[must_use]
+    pub const fn with_version_header(mut self, name: &'static str) -> Self {
+        self.version_header = Some(name);
+
+        self
     }
 
     /// The 404 of a method the operation's path does not serve.
@@ -140,7 +151,24 @@ impl OperationContract {
             FailureCause::Unexpected(cause) => return self.unexpected_reply(cause),
         };
 
+        if let Some(parameter) = error.missing_parameter(params.as_ref()) {
+            return self.unexpected_reply(self.incomplete(error, parameter));
+        }
+
         FailureReply::expected(self.error_format.reply(error, params))
+    }
+
+    /// What the template of `role` writes for a refusal the app's own `error` answers.
+    pub(crate) fn role_params(
+        &self,
+        role: RefusalRole,
+        error: &ErrorContract,
+        data: &Map<String, Value>,
+    ) -> Option<Value> {
+        self.refusals
+            .iter()
+            .find(|refusal| refusal.role == role && refusal.error.code == error.code)?
+            .params(data)
     }
 
     fn refusal(&self, role: RefusalRole) -> Option<&RefusalContract> {
@@ -151,6 +179,16 @@ impl OperationContract {
         let (id, role) = (self.id, role.as_str());
 
         format!("operation '{id}' declares no {role} code").into()
+    }
+
+    fn incomplete(&self, error: &ErrorContract, parameter: &str) -> BoxError {
+        let (id, code) = (self.id, error.code);
+
+        format!(
+            "operation '{id}' answers its error '{code}' without the required parameter '{parameter}'. Fill the \
+             parameters of the error."
+        )
+        .into()
     }
 
     fn unexpected_reply(&self, cause: BoxError) -> FailureReply {

@@ -31,6 +31,7 @@ seampact-family-front-queries = { path = "crates/family-front-queries", version 
 seampact-family-node-server = { path = "crates/family-node-server", version = "=2.0.0-alpha.1" }
 seampact-family-php = { path = "crates/family-php", version = "=2.0.0-alpha.1" }
 seampact-family-python = { path = "crates/family-python", version = "=2.0.0-alpha.1" }
+seampact-family-rust = { path = "crates/family-rust", version = "=2.0.0-alpha.1" }
 seampact-family-typescript = { path = "crates/family-typescript", version = "=2.0.0-alpha.1" }
 seampact-family-validators = { path = "crates/family-validators", version = "=2.0.0-alpha.1" }
 seampact-finalize = { path = "crates/finalize", version = "=2.0.0-alpha.1" }
@@ -92,6 +93,7 @@ serde = { version = "1.0.229", features = ["derive"] }
 serde_json = { version = "1.0.154", features = ["preserve_order", "arbitrary_precision", "float_roundtrip", "unbounded_depth"] }
 indexmap = { version = "2.14.2", features = ["serde"] }
 ryu-js = "1.0.3"
+regex = "1.13.2"
 regress = "0.12.0"
 jsonschema = { version = "0.65.0", default-features = false, features = ["arbitrary-precision"] }
 similar = "3.2.1"

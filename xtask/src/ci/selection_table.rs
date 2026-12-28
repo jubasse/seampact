@@ -408,6 +408,7 @@ pub const ROWS: &[Row] = &[
         &[Family::Fastapi],
     ),
     crates(&["crates/gen-spring-boot/"], CLI_CASES, &[Family::Spring]),
+    crates(&["crates/family-rust/"], CLI_CASES, &[]),
     apps_only(&["jvm/"], &[Family::Spring]),
     crates(
         &[

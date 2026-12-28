@@ -26,12 +26,15 @@ pub enum CredentialLocation {
 }
 
 impl CredentialLocation {
+    /// An empty credential is none: it would otherwise lift the CSRF check of the cookie beside it.
     fn read(self, headers: &Headers) -> Option<String> {
-        match self {
+        let credential = match self {
             Self::Bearer => bearer_token(&headers.text("authorization")?),
             Self::Cookie(name) => cookie(headers, name),
-            Self::Header(name) => headers.text(name),
-        }
+            Self::Header(name) => header(headers, name),
+        };
+
+        credential.filter(|value| !value.is_empty())
     }
 }
 
@@ -85,7 +88,7 @@ impl IdentityContract {
 
     /// The credentials of the request, on an operation that also serves an anonymous caller.
     ///
-    /// None when the request carries none: the caller is anonymous.
+    /// None when the request carries none, or empty ones only: the caller is anonymous.
     ///
     /// # Errors
     ///
@@ -197,6 +200,13 @@ impl fmt::Debug for Credentials {
             .field("schemes", &schemes)
             .finish_non_exhaustive()
     }
+}
+
+/// None when every field of that name is empty, whose joined text is not.
+fn header(headers: &Headers, name: &str) -> Option<String> {
+    let is_sent = headers.texts(name).any(|field| !field.is_empty());
+
+    headers.text(name).filter(|_| is_sent)
 }
 
 fn bearer_token(authorization: &str) -> Option<String> {

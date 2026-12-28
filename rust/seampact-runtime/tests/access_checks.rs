@@ -67,7 +67,7 @@ fn carried(credentials: &Credentials) -> Carried<'_> {
 
 #[test]
 fn each_credential_is_read_where_its_scheme_puts_it() {
-    let cases: [(Fields, Carried<'_>); 9] = [
+    let cases: [(Fields, Carried<'_>); 7] = [
         (
             &[("Authorization", "Bearer a.b")],
             [Some("a.b"), None, None],
@@ -77,7 +77,6 @@ fn each_credential_is_read_where_its_scheme_puts_it() {
             [Some("a b"), None, None],
         ),
         (&[("x-api-key", "k1")], [None, None, Some("k1")]),
-        (&[("X-API-KEY", "")], [None, None, Some("")]),
         (
             &[("cookie", "a=1; sid = s=1 ;sid=2")],
             [None, Some("s=1"), None],
@@ -86,7 +85,6 @@ fn each_credential_is_read_where_its_scheme_puts_it() {
             &[("cookie", "a=1"), ("cookie", "sid=s1")],
             [None, Some("s1"), None],
         ),
-        (&[("cookie", "sid=")], [None, Some(""), None]),
         (
             &[("cookie", "sid=s1"), ("authorization", "Bearer t1")],
             [Some("t1"), Some("s1"), None],
@@ -108,7 +106,7 @@ fn each_credential_is_read_where_its_scheme_puts_it() {
 
 #[test]
 fn a_request_without_a_credential_is_anonymous_or_refused() {
-    let cases: [Fields; 7] = [
+    let cases: [Fields; 12] = [
         &[],
         &[("authorization", "Bearer")],
         &[("authorization", "Basic dTpw")],
@@ -116,6 +114,11 @@ fn a_request_without_a_credential_is_anonymous_or_refused() {
         &[("authorization", "Bearers t1")],
         &[("cookie", "sid; SID=1; =2; xsid=3")],
         &[("x-csrf-token", "c1")],
+        &[("X-API-KEY", "")],
+        &[("x-api-key", ""), ("x-api-key", "")],
+        &[("authorization", "Bearer ")],
+        &[("cookie", "sid=")],
+        &[("cookie", "sid= ; sid=2")],
     ];
 
     for fields in cases {
@@ -146,6 +149,32 @@ fn a_write_by_cookie_alone_needs_its_csrf_header() {
     let credentials = WRITER.required_credentials(&with).expect("credentials");
 
     assert_eq!(credentials.csrf_token(), Some("c1"));
+}
+
+#[test]
+fn an_empty_credential_does_not_lift_the_csrf_check_of_a_cookie_nor_ask_for_it() {
+    let beside_a_cookie: [Fields; 3] = [
+        &[("cookie", "sid=s1"), ("x-api-key", "")],
+        &[("cookie", "sid=s1"), ("x-api-key", ""), ("x-api-key", "")],
+        &[("cookie", "sid=s1"), ("authorization", "Bearer ")],
+    ];
+
+    for fields in beside_a_cookie {
+        let headers = Headers::from_iter(fields.iter().copied());
+
+        assert_eq!(
+            status(WRITER.credentials(&headers)),
+            Some(403),
+            "fields {fields:?}"
+        );
+    }
+
+    let empty_cookie = Headers::from_iter([("cookie", "sid="), ("x-api-key", "k1")]);
+    let credentials = WRITER
+        .required_credentials(&empty_cookie)
+        .expect("credentials");
+
+    assert_eq!(carried(&credentials), [None, None, Some("k1")]);
 }
 
 #[test]

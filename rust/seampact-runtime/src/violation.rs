@@ -16,9 +16,16 @@ const UUID_GROUPS: [usize; 5] = [8, 4, 4, 4, 12];
 /// An app that builds its names at run time would otherwise fill the memory and the log.
 const MAX_LOGGED_RULES: usize = 100;
 
-/// The rules already logged for their name, each with its api and its operation.
-static LOGGED_RULES: Mutex<BTreeSet<(&'static str, &'static str, String)>> =
+/// The rules already logged, each with what is wrong, its api, its operation and its name.
+static LOGGED_RULES: Mutex<BTreeSet<(Fault, &'static str, &'static str, String)>> =
     Mutex::new(BTreeSet::new());
+
+/// What the app wrote wrong in a violation.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Fault {
+    Name,
+    Pointer,
+}
 
 /// A rule of the app that a request breaks.
 ///
@@ -53,7 +60,8 @@ impl Violation {
 impl OperationContract {
     /// Refuses the request as invalid when the app's input rules found something.
     ///
-    /// A rule whose name is not usable answers `app.invalid`, and the log says so once per rule.
+    /// A rule whose name is not usable answers `app.invalid`, and a pointer that is no JSON Pointer is left out: the
+    /// issue is then about the whole part. The log says so once per rule.
     ///
     /// # Errors
     ///
@@ -67,8 +75,9 @@ impl OperationContract {
 
         for violation in violations {
             let rule = self.rule_on_the_wire(&violation.rule);
+            let pointer = self.usable_pointer(violation.pointer, &violation.rule);
 
-            issues.push(Issue::new(violation.part, violation.pointer, rule));
+            issues.push(Issue::new(violation.part, pointer, rule));
         }
 
         Err(Failure::from(issues))
@@ -84,10 +93,37 @@ impl OperationContract {
         Cow::Borrowed(UNNAMED_RULE)
     }
 
-    fn log_unusable_name(&self, name: &str) {
-        let shown_name: String = name.chars().take(MAX_NAME_LENGTH).collect();
+    fn usable_pointer(&self, pointer: String, rule: &str) -> String {
+        if is_json_pointer(&pointer) {
+            return pointer;
+        }
 
-        if !is_first_log(self.api.id, self.id, &shown_name) {
+        self.log_malformed_pointer(rule);
+
+        String::new()
+    }
+
+    /// Without the pointer: it may repeat a key the client sent.
+    fn log_malformed_pointer(&self, rule: &str) {
+        let shown_name = shown_name(rule);
+
+        if !is_first_log(Fault::Pointer, self.api.id, self.id, &shown_name) {
+            return;
+        }
+
+        tracing::warn!(
+            api = self.api.id,
+            operation = self.id,
+            rule = ?shown_name,
+            "an app input rule gives a pointer that is no JSON Pointer, so its issue goes out without it. Start it with \
+             '/', and write '~0' for '~' and '~1' for '/' in a name."
+        );
+    }
+
+    fn log_unusable_name(&self, name: &str) {
+        let shown_name = shown_name(name);
+
+        if !is_first_log(Fault::Name, self.api.id, self.id, &shown_name) {
             return;
         }
 
@@ -101,10 +137,21 @@ impl OperationContract {
     }
 }
 
-fn is_first_log(api: &'static str, operation: &'static str, name: &str) -> bool {
+fn shown_name(name: &str) -> String {
+    name.chars().take(MAX_NAME_LENGTH).collect()
+}
+
+fn is_first_log(fault: Fault, api: &'static str, operation: &'static str, name: &str) -> bool {
     let mut logged = LOGGED_RULES.lock().unwrap_or_else(PoisonError::into_inner);
 
-    logged.len() < MAX_LOGGED_RULES && logged.insert((api, operation, name.to_owned()))
+    logged.len() < MAX_LOGGED_RULES && logged.insert((fault, api, operation, name.to_owned()))
+}
+
+/// RFC 6901: empty, or steps that each start with `/` and hold a `~` in `~0` and `~1` only.
+fn is_json_pointer(pointer: &str) -> bool {
+    let is_escape = |after_tilde: &str| after_tilde.starts_with(['0', '1']);
+
+    (pointer.is_empty() || pointer.starts_with('/')) && pointer.split('~').skip(1).all(is_escape)
 }
 
 fn is_usable_name(name: &str) -> bool {

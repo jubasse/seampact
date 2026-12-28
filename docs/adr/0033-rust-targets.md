@@ -74,6 +74,7 @@ The samples come from `updateTask` of the reference contract (`PATCH /v1/channel
 `mod.rs`:
 
 ```rust
+#![allow(clippy::enum_variant_names, clippy::large_enum_variant)]
 #![allow(dead_code, unused_imports)]
 
 pub mod handlers;
@@ -82,7 +83,7 @@ pub mod schemas;
 mod validate;
 ```
 
-Only these two lints fired in an app that uses part of the module. It is `allow`, not `expect`, since nothing fires in the crate layout. An app that sets one of them to `forbid` needs that layout.
+The two rustc lints fired in an app that uses part of the module. The two clippy lints fire on enums whose names and sizes come from the contract. It is `allow`, not `expect`, since nothing fires in the crate layout. An app that sets one of them to `forbid` needs that layout.
 
 `schemas.rs` and `operations.rs` are never re-exported flat, since a schema and an operation type may share a name (`GetTasksBatchInput`).
 
@@ -185,6 +186,7 @@ On actix-web the traits drop `Send`, `Sync` and `+ Send`, while the boxed errors
 - Rust names follow [ADR 0007](0007-cross-language-naming.md): Pascal types, snake case operations and members, Pascal enum members, and a trailing `_` on a reserved word (`type_`) with a serde rename. Rejected: raw identifiers, which `crate`, `self`, `super` and `Self` do not have. Rust becomes a language of that ADR: a naming list and a column in the vectors. The list, frozen with the vectors, also holds the prelude's type names, since a schema `Option`, `Result` or `String` would shadow what the generated files use, and `Internal` for error variants.
 - Two items of one module, struct or trait that are equal after casing and the trailing `_` are refused by `generate` (`name.collision`), naming both.
 - A member both optional and nullable is a three-state `Field<T>` of the runtime, since plain serde reads an absent member and `null` the same.
+- The contract's docs are the doc comments of the types, their members and the variants of a union, kept as Markdown. Brackets and angle brackets are escaped, so nothing links to an item or is read as HTML, and every code block is marked `text`, or `cargo test` would compile it.
 - Dates, UUIDs and decimals are strings the boundary has already checked. Rejected for now: `time` or `chrono`, since choosing one would impose it.
 - A type that holds a sensitive value gets a written `Debug` that prints `[redacted]`, the list being ADR 0023's [Redaction](0023-laravel-target/09-redaction.md). Serializing it still shows the value.
 - Every operation returns its generated `UpdateTaskResult`, an enum with one variant per success status, even with a single one. Each variant holds a struct with the body and the declared response headers; those the boundary writes itself, such as `Idempotency-Replayed`, are not among them. `From<Task>` is generated when the only success is a body without headers, so a handler writes `Ok(task.into())`. An undeclared status or code cannot be written. The error enums implement `Error` by hand, so the app needs no `thiserror`.
@@ -240,7 +242,9 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | 1. malformed body, 400 | runtime | None: no `Json` extractor runs |
 | 2. authenticate | adapter awaits the hook | The hook's request view comes from the adapter crate and reads the extensions the app's own layers set. axum: `Body` is not `Sync`, so the request is split into parts and body before the first `.await` |
 | 3 to 5. requirements, scopes | runtime decides, adapter awaits the hooks | actix-web: the hook's view never hands out the `extensions()` borrow, since a later `extensions_mut()` would panic |
-| 6 and 7. input, restricted fields | runtime, on `validate.rs` | None. A failed conversion after a clean validation is a 500 |
+| 6. version header | runtime, before the input is validated | None. A missing or empty header, or `If-Match: *`, is the operation's `preconditionRequired` code (428); an `If-Match` that is not one entity tag is its `preconditionFailed` code (412). The version replaces the tag, a weak one too, before the idempotency claim digests the headers; the handler gets it unquoted and returns its own error on a stale one |
+| 6. input | runtime, on `validate.rs` | None. A failed conversion after a clean validation is a 500 |
+| 7. restricted fields | adapter awaits the hook, runtime answers | None. A member of the body sent without its right is the denial's code (403), with the member's pointer in its parameters |
 | idempotency claim | runtime guard, adapter awaits | "Idempotency" |
 | 8b. app input rules | adapter awaits the rule | "App input rules" |
 | 9. handler | adapter awaits, a panic caught | A panic is the api's 500 on both, with `catch_unwind`. No effect under `panic = "abort"` |
@@ -249,7 +253,8 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 - In step 1, the raw path is an input the adapter gives to the runtime, never read back from the framework's routed URI, which may have been normalised.
 - The async orchestration is generated per operation in `router.rs`: 34 lines on axum and 38 on actix-web for one `PATCH`.
 - The value checks of step 6 (types, lengths, patterns, formats, unions) are generated into `validate.rs`; the runtime holds the list of issues they fill.
-- Patterns run on the `regex` crate, which `seampact-runtime` re-exports so that the app has one version of it and adds no dependency: [ADR 0003 section 9](0003-schema-language/09-portable-regular-expressions.md) keeps only patterns a linear engine reads.
+- Patterns run on the `regex` crate, behind the `Pattern` of `seampact-runtime`, so the app adds no dependency; the generator compiles each one with the same crate and refuses by name one it cannot: [ADR 0003 section 9](0003-schema-language/09-portable-regular-expressions.md) keeps only patterns a linear engine reads.
+- The decoder stops at 64 levels, the default of .NET's `System.Text.Json`: the typed readers recurse over the value, and the deepest body of a wide recursive schema must read within 1 MB of a worker's stack.
 - The decoder refuses a duplicate member as a malformed body, as the Go targets do; `serde_json::Value` alone keeps the last.
 - The decoder follows the PHP and Python servers where Node accepts more. A client sees these differences; "400" is the invalid-request error of step 1:
 
@@ -257,19 +262,27 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 |---|---|---|
 | A path parameter that is not UTF-8 (`%FF`) | 400, on that parameter | the validation reads the text still encoded |
 | A body that is not UTF-8 | 400 | the invalid bytes become U+FFFD |
-| A lone surrogate escape in a body (`"\ud800"`) | 400, as on Go | accepted |
+| A lone surrogate escape in a body (`"\ud800"`) | 400, as on Go | a `type` issue of step 6, after authentication |
 | A member twice in one object of a body | 400 | the last one counts |
-| A body nested deeper than 512 levels | 400 | no limit |
+| A body nested deeper than 64 levels | 400 | no limit |
 | A number past every double in a body (`1e400`) | 400, before authentication | an issue of step 6, after it |
 | `Content-Encoding: br` | 415 | decoded, where the platform has a decoder |
+| An integer past 2^53 - 1 that is no multiple of its step | `maximum` or `minimum` alone | that rule, then `multipleOf` |
+| A required enum member left out | the rule `required` | `enum`, zod's own wording |
+| Several unknown keys in one object | in alphabetical order | in the order sent |
+| A text where a list with `minItems` goes | the rule `type` | `type`, then `minLength` when the text has fewer characters |
 
 - Two answers follow Node where PHP differs. A path parameter that holds `;`, or decodes to `.` or `..`, is served; PHP answers 404. A body both over the limit and of another media type is a 415; PHP and Python answer 413.
+- Rust checks values as the `seampact-consistent` rules of zod do: a Node server on the default native rules also accepts some values the contract refuses, such as a non-multiple that floating-point rounding hides, and refuses a lower-case `t` or `z` in a date-time and a UUID outside the RFC variants.
 - `Content-Encoding: x-gzip` is a 415; PHP decodes it.
 - A gzip body of more than 1024 members is a 400: each member costs a decoder before authentication, and the other servers have no such limit.
 - A reply header that holds a control character other than a tab is the api's 500, before the reply is stored for a replay. Node finds it only when it writes the reply.
 - A negative delay writes no `Retry-After`; Node writes the negative number.
+- An empty credential counts as absent, whatever carries it, so it does not lift the CSRF check of a cookie sent beside it.
+- A declared error without a parameter the contract requires is the api's 500, reported and never kept for a replay.
 - A cookie loses the spaces and tabs around it only, as RFC 6265 says; Node also drops a last byte 0xA0.
 - A decoded body of small objects takes about 83 times its bytes in memory. No server caps the number of values, so the Rust backend guide gives this factor beside `bodyLimit`.
+- The typed values come on top: a list holds one struct for each item, so a list of `{}` on a schema of 42 members takes over 300 times the body, and the guide advises `maxItems` on every list of objects.
 - A header is read as Latin-1, and a reply header given as text is written so, as on Node. A text with a character past U+00FF goes out as UTF-8, where Node refuses it.
 - `Options` takes a `client_address` function, defaulting to the connection's peer: `ConnectInfo` on axum, present only when the app serves with it, and `peer_addr()` on actix-web. The default reads no forwarded header. A throttle keyed on an absent address refuses the request.
 
@@ -296,6 +309,8 @@ pub trait IdempotencyStore: Send + Sync + 'static {
 - **Every store must expire its claims.** A forced actix-web shutdown, a kill or a crash runs no guard. Expiry is part of the trait's contract. A running claim is kept for the contract's lifetime unless the app sets a shorter expiry, which must exceed its longest handler.
 - The idempotency key, the request fingerprint and the throttle bucket key have the same bytes as on the Node targets: the SHA-256 of the text `JSON.stringify` writes, with members sorted in UTF-16 order (array-index names first, in numeric order) and ECMAScript numbers. They are computed from the decoded JSON tree, never from the typed input. The strong ETag is the SHA-256, base64url, of the reply's body bytes, as on the Node targets. Shared vectors prove all four before the first release.
 
+A stored reply whose status is not from 200 to 499 is the api's 500: none is ever recorded, so the store read its record wrong.
+
 Rejected: expiry alone, with no guard. Every timeout would then answer 409 until the claim expires.
 
 The guides state the difference: an axum disconnect cancels the handler and frees the key, so a retry runs a half-done handler again; on actix-web the handler completes and its reply is stored.
@@ -305,7 +320,7 @@ The guides state the difference: an axum disconnect cancels the handler and free
 ADR 0028 writes a rule in the configured validator library. Rust has none here, since the contract checks are generated, so the rules are the trait of `rules.rs`:
 
 - one method per operation with input, over the whole input as on Spring; the default accepts;
-- it returns the violations, each with its part, its pointer and its rule name, rendered `app.<name>` (`app.invalid`, logged once, for a name [ADR 0028](0028-app-input-rules.md) does not accept), or an error: a `Box<dyn Error + Send + Sync>` that is the api's 500 and releases the claim;
+- it returns the violations, each with its part, its pointer and its rule name, rendered `app.<name>` (`app.invalid`, logged once, for a name [ADR 0028](0028-app-input-rules.md) does not accept; a pointer that is no JSON Pointer is logged and left out), or an error: a `Box<dyn Error + Send + Sync>` that is the api's 500 and releases the claim;
 - it takes `&Input`, so it can only refuse;
 - `NoRules` is the empty implementation;
 - a misspelt operation, a missing part and a rule on a relay do not compile, which replaces ADR 0028's boot refusals.

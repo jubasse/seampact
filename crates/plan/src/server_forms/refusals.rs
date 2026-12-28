@@ -80,6 +80,19 @@ impl Refusals {
         self.waiting_with_fix(form, description, at, delivery, OPERATION_FIX);
     }
 
+    /// Adds the refusals another plan of the same contract gave, but for a place that has one already.
+    pub fn add_at_free_places(&mut self, refusals: Vec<Refusal>) {
+        for refusal in refusals {
+            let is_taken = self.refusals.iter().any(|earlier| {
+                earlier.operation == refusal.operation && earlier.member == refusal.member
+            });
+
+            if !is_taken {
+                self.refusals.push(refusal);
+            }
+        }
+    }
+
     /// A form a later release, or a consumer, brings, with the fix that suits it.
     pub fn waiting_with_fix(
         &mut self,
@@ -182,6 +195,49 @@ mod tests {
         assert_eq!(found.len(), 2);
         assert_eq!(found[0].member.as_deref(), Some("/operations/0/paging"));
         assert_eq!(found[1].member.as_deref(), Some("/operations/1/paging"));
+    }
+
+    #[test]
+    fn the_refusals_of_another_plan_are_added_only_at_free_places() {
+        let place = IrLocation::schema_location("Event");
+        let mut other = Refusals::new(SYMFONY);
+
+        other.waiting(
+            "union",
+            "A union",
+            &place.below(&["tag"]),
+            Delivery::Consumer,
+        );
+        other.waiting(
+            "map",
+            "A map",
+            &place.below(&["values"]),
+            Delivery::Consumer,
+        );
+
+        let mut refusals = Refusals::new(SYMFONY);
+
+        refusals.waiting(
+            "header",
+            "A header tag",
+            &place.below(&["tag"]),
+            Delivery::Consumer,
+        );
+        refusals.add_at_free_places(other.into_refusals());
+
+        let members: Vec<Option<String>> = refusals
+            .into_refusals()
+            .into_iter()
+            .map(|refusal| refusal.member)
+            .collect();
+
+        assert_eq!(
+            members,
+            [
+                Some("/schemas/Event/tag".to_owned()),
+                Some("/schemas/Event/values".to_owned())
+            ]
+        );
     }
 
     #[test]

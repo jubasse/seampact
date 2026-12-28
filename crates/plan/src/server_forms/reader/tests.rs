@@ -1377,6 +1377,29 @@ fn a_target_that_does_not_write_maps_refuses_the_map_schema() -> TestResult {
     Ok(())
 }
 
+#[test]
+fn a_target_that_generates_unions_keeps_the_schemas_of_their_variants() -> TestResult {
+    let collected = plan_only(&["createTask"], Releases::Generated, |document| {
+        schema_of_kind(
+            document,
+            "CreateTask",
+            "union",
+            json!({"tag": {"in": "body", "property": "type"}, "variants": [
+                {"tag": "draft", "schema": "Draft"},
+                {"tag": "again", "schema": "CreateTask"},
+            ]}),
+        )
+    })?;
+    let ids =
+        |schemas: &[SchemaId]| -> Vec<String> { schemas.iter().map(ToString::to_string).collect() };
+
+    assert_eq!(codes_of(&collected), Vec::<&str>::new());
+    assert_eq!(ids(&collected.plan.unions), ["CreateTask"]);
+    assert!(ids(&collected.plan.objects).contains(&"Draft".to_owned()));
+
+    Ok(())
+}
+
 const JSON_API_MEDIA: &str = "application/vnd.api+json";
 
 fn text_of_slot(name: &str) -> Value {

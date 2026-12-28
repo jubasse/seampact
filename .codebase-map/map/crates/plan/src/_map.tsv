@@ -214,5 +214,6 @@ sym	crates/plan/src/validators.rs	prototype_wire_name	module	private
 sym	crates/plan/src/validators.rs	scalar_plan	module	private		
 sym	crates/plan/src/validators.rs	schema_plan	module	private		
 sym	crates/plan/src/validators.rs	type_plan	module	private		
+sym	crates/plan/src/validators.rs	union_plan	module	private		
 sym	crates/plan/src/validators.rs	validators_plan	module	private		
 sym	crates/plan/src/validators.rs	wire_name_check	module	private		

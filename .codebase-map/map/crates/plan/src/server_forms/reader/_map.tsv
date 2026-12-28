@@ -111,6 +111,7 @@ sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_ref	method
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_response	method	pub(super)		
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_scalar	method	private	2	
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_type	method	pub(super)	6	
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_union	method	private	2	A union the target generates: its variants are kept with it.
 sym	crates/plan/src/server_forms/reader/types.rs	SUPPORTED_FORMATS	constant	private		The formats of a string the native targets generate.
 sym	crates/plan/src/server_forms/reader/types.rs	SUPPORTED_RESPONSE_MEDIA	constant	private		The response media the replies write: JSON, and JSON-LD, which `pack-api-platform` declares for its items and pages.
 sym	crates/plan/src/server_forms/reader/types.rs	WIDE_FORMATS	constant	private		The formats that need more than the language's own number or text.
