@@ -142,10 +142,10 @@ proofs:
   - id: CHK-164
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/live-boundary.test.ts#a boundary reply gets no Express ETag and no 304'
-      - 'express: packages/targets/codegen-express/src/live-boundary.test.ts#a boundary reply gets no Express ETag and no 304'
+      - 'nestjs: scripts/consumers/targets/express-platform/test/framework-etag.test.mts#a contract reply gets no framework ETag and no 304'
+      - 'express: scripts/consumers/targets/express-platform/test/framework-etag.test.mts#a contract reply gets no framework ETag and no 304'
   - id: CHK-174
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'adonis: packages/targets/codegen-adonis/src/live-boundary.test.ts#steps 6 to 8 run in the route middleware before the controller: a refusal at any of them never reaches it'
-      - 'fastify: packages/targets/codegen-fastify/src/own-validators-proof.test.ts#without a validators link one Ajv validator checks the whole request and reports every issue'
+      - 'adonis: scripts/consumers/targets/adonis/test/contract-routes.test.mts#steps 6 to 8 run in the route middleware: a refusal at any of them never reaches the controller'
+      - 'fastify: scripts/consumers/targets/fastify/test/own-validators.test.mts#one Ajv validator checks the whole request and reports every issue'
