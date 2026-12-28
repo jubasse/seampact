@@ -181,3 +181,58 @@ fn a_tuple_of_one_item_keeps_its_comma() {
     assert_eq!(print_statements(&[one], 0, &PYTHON), "(\"a\",)\n");
     assert_eq!(print_statements(&[two], 0, &PYTHON), "(\"a\", \"b\")\n");
 }
+
+fn routes_assignment(path: &str) -> Statement {
+    Statement::Expression(Expression::SplitCall {
+        callee: Box::new(name("_runtime.Placement")),
+        arguments: vec![
+            named(
+                "routes",
+                Expression::TupleOnePerLine(vec![Expression::SplitCall {
+                    callee: Box::new(name("_runtime.OperationRoute")),
+                    arguments: vec![Argument::positional(text(path))],
+                    split: CallSplit::Explode,
+                }]),
+            ),
+            named("error_base", name(&"E".repeat(80))),
+        ],
+        split: CallSplit::Explode,
+    })
+}
+
+#[test]
+fn a_tuple_of_one_item_that_fits_is_joined_as_ruff_joins_it() {
+    assert_eq!(
+        printed_at_one_indent(routes_assignment("/tasks")),
+        format!(
+            concat!(
+                "    _runtime.Placement(\n",
+                "        routes=(_runtime.OperationRoute(\"/tasks\"),),\n",
+                "        error_base={error_base},\n",
+                "    )\n",
+            ),
+            error_base = "E".repeat(80)
+        )
+    );
+}
+
+#[test]
+fn a_tuple_of_one_item_that_does_not_fit_keeps_it_on_its_own_line() {
+    let path = "/tasks".repeat(13);
+
+    assert_eq!(
+        printed_at_one_indent(routes_assignment(&path)),
+        format!(
+            concat!(
+                "    _runtime.Placement(\n",
+                "        routes=(\n",
+                "            _runtime.OperationRoute(\"{path}\"),\n",
+                "        ),\n",
+                "        error_base={error_base},\n",
+                "    )\n",
+            ),
+            error_base = "E".repeat(80),
+            path = path
+        )
+    );
+}
