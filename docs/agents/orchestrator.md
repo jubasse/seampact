@@ -53,10 +53,10 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 - One crate per unit that lanes port in parallel, scaffolded by a seam PR with every shared hook in place (dispatch arm, rule ids, exports). After it, no lane touches a shared file. Parallel lanes in one crate conflicted on `lib.rs`, `trace.tsv` and `Cargo.toml`. Parallel fix lanes split by crate too; the one that changes a signature lands first and the other leaves those call sites as they are.
 - The design note splits each unit into briefs of about 1,000 TypeScript lines, one PR each. A relay at the stop is the next brief, not "continue". A brief that still holds more (a port plus a new writer, a crate plus its command and a consumer wiring) names its relays in the prompt, `relay k: scopes ...`, and each relay hands back at its last scope.
 - A diff that touches a path a Rust test reads (`php/codegen/runtime`, `packages/runtime/server-runtime`, the fixtures) gets the cargo gate before it lands, even from a lane with no Rust change. A compiler change that moves resource, grouping or naming facts gets one TS server consumer run (`hono`) before it lands: consumer runs are outside the feat/rust-core gate.
-- A lane that adds or renames a CLI command owns `fixtures/expected/differences.yaml`: the usage text is in several oracle CLI transcripts.
+- A lane that adds or renames a CLI command blesses `fixtures/expected/cli/**`: the usage text is in several transcripts.
 - A dependent lane starts only once its dependency's land has exited 0 (`wave.sh land ... && wave.sh start ...`). Never judge a land from filtered output.
 - Worktrees live in a durable directory (`WAVE_ROOT` outside `/tmp`). Agents commit each green step and keep the report's resume state current, so one cut by the usage limit or a crash resumes from its transcript by a message to it, losing nothing.
-- Reading an oracle run and adding a `differences.yaml` entry: `crates/oracle/README.md`.
+- Reading an oracle run and blessing a wanted change: `crates/oracle/README.md`.
 - Two lane PRs that change one directory conflict on its map file `.codebase-map/map/<dir>/_map.tsv`: resolve the sources, then `codebase-map refresh --all` and `git add .codebase-map`; never merge map text by hand.
 - Layer end: three handoff lines on what each level cost or saved (defects in the review file a higher level would have caught); the user decides any change.
 - A paused lane with one command left is finished by the lead, not by a fresh agent.

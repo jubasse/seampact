@@ -8,6 +8,7 @@ use seampact_json::escape_pointer;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
+use crate::generated_manifest::manifest_directory;
 use crate::ustar_listing::gunzipped_ustar_entries;
 use crate::{ExpectedWrittenFile, Mismatch, MismatchKind, value_mismatches};
 
@@ -58,7 +59,8 @@ pub fn sha256_hex(bytes: &[u8]) -> String {
 
 /// Every difference between the files expected written and those written, each at the pointer
 /// `/<path>`: a path in one side only, then per path the text line by line when both sides have
-/// text, else the hash; an archive is compared by its listing.
+/// text, else the hash; an archive is compared by its listing. The manifests come last: their hashes
+/// only repeat that a file changed, and a report names the first difference.
 #[must_use]
 pub fn written_mismatches(
     expected: &IndexMap<String, ExpectedWrittenFile>,
@@ -66,7 +68,11 @@ pub fn written_mismatches(
 ) -> Vec<Mismatch> {
     let mut mismatches = Vec::new();
 
-    for (path, expected_file) in expected {
+    let (manifests, files): (Vec<_>, Vec<_>) = expected
+        .iter()
+        .partition(|(path, _)| manifest_directory(path).is_some());
+
+    for (path, expected_file) in files.into_iter().chain(manifests) {
         let pointer = format!("/{}", escape_pointer(path));
 
         let Some(actual_bytes) = actual.get(path) else {
@@ -179,6 +185,37 @@ mod tests {
                 (Some("/1"), MismatchKind::Value),
                 (Some("/2"), MismatchKind::Value),
                 (Some("/3"), MismatchKind::Added),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_changed_file_is_named_before_the_manifest_that_hashes_it() {
+        let expected_file = |text: &str| ExpectedWrittenFile {
+            sha256: sha256_hex(text.as_bytes()),
+            text: Some(text.to_owned()),
+            ustar: None,
+        };
+        let manifest_path = "out/.seampact-manifest.json";
+        let expected = IndexMap::from([
+            (manifest_path.to_owned(), expected_file("old hash")),
+            ("out/a.ts".to_owned(), expected_file("old text")),
+        ]);
+        let written = IndexMap::from([
+            (manifest_path.to_owned(), b"new hash".to_vec()),
+            ("out/a.ts".to_owned(), b"new text".to_vec()),
+        ]);
+
+        let pointers: Vec<Option<String>> = written_mismatches(&expected, &written)
+            .into_iter()
+            .map(|mismatch| mismatch.pointer)
+            .collect();
+
+        assert_eq!(
+            pointers,
+            [
+                Some("/out~1a.ts/0".to_owned()),
+                Some("/out~1.seampact-manifest.json/0".to_owned()),
             ]
         );
     }
