@@ -7,6 +7,7 @@ import (
 	"compress/zlib"
 	"errors"
 	"io"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -250,5 +251,18 @@ func TestGunzip_BoundsTheMembers(t *testing.T) {
 
 	if _, err := gunzip([]byte(strings.Repeat(empty, maxGzipMembers+1)), testLimitBytes); !errors.Is(err, errTooManyMembers) {
 		t.Errorf("one member more: %v", err)
+	}
+}
+
+func TestBodyContract_ReadsUnderTheLargestLimit(t *testing.T) {
+	largest := BodyContract{Media: "application/json", LimitBytes: math.MaxInt64}
+
+	for coding, sent := range map[string]string{"identity": `{"a":1}`, "gzip": gzipped(t, `{"a":1}`), "deflate": deflated(t, `{"a":1}`)} {
+		header := jsonHeader("Content-Encoding", coding)
+
+		body, err := largest.decode(Request{Header: header, ContentLength: -1, Body: strings.NewReader(sent)})
+		if err != nil || body.value == nil || canonical(*body.value) != `{"a":1}` {
+			t.Errorf("%s: got %v and %v, want the body", coding, body.value, err)
+		}
 	}
 }

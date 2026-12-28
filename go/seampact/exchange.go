@@ -57,17 +57,17 @@ func (x *Exchange) ThrottleKey(bucket string, values ...any) (string, error) {
 
 // Path starts the check of the path parameters.
 func (x *Exchange) Path(issues *Issues) ObjectCursor {
-	return ObjectCursor{at: Cursor{value: x.decoded.path, in: InPath, issues: issues}}
+	return ObjectCursor{at: &Cursor{value: &x.decoded.path, in: InPath, issues: issues}}
 }
 
 // Query starts the check of the query, with the members the contract does not name.
 func (x *Exchange) Query(issues *Issues) ObjectCursor {
-	return ObjectCursor{at: Cursor{value: x.decoded.query, in: InQuery, issues: issues}}
+	return ObjectCursor{at: &Cursor{value: &x.decoded.query, in: InQuery, issues: issues}}
 }
 
 // Headers starts the check of the declared headers, by their lower-case names.
 func (x *Exchange) Headers(issues *Issues) ObjectCursor {
-	return ObjectCursor{at: Cursor{value: x.decoded.headers, in: InHeader, issues: issues}}
+	return ObjectCursor{at: &Cursor{value: &x.decoded.headers, in: InHeader, issues: issues}}
 }
 
 // OptionalBody starts the check of the body; it is false for a request without one.
@@ -76,7 +76,7 @@ func (x *Exchange) OptionalBody(issues *Issues) (Cursor, bool) {
 		return Cursor{}, false
 	}
 
-	return Cursor{value: *x.decoded.body, in: InBody, issues: issues}, true
+	return Cursor{value: x.decoded.body, in: InBody, issues: issues}, true
 }
 
 // RequiredBody starts the check of the body and refuses its absence.

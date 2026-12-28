@@ -70,7 +70,7 @@ func (c IdentityContract) CheckPrincipal(principal any, check func(principal Cur
 
 	var issues Issues
 
-	check(Cursor{value: value, issues: &issues})
+	check(Cursor{value: &value, issues: &issues})
 
 	if !issues.Any() {
 		return nil

@@ -121,3 +121,14 @@ func BenchmarkServe(b *testing.B) {
 		}
 	}
 }
+
+// BenchmarkItems gives a cursor to each item of a list.
+func BenchmarkItems(b *testing.B) {
+	list := bodyCursor(b, repeated("0"), &Issues{})
+
+	b.ReportAllocs()
+
+	for b.Loop() {
+		list.Items()
+	}
+}

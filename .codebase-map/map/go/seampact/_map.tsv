@@ -51,7 +51,7 @@ sym	go/seampact/check.go	T.bool	method	private	9
 sym	go/seampact/check.go	UUID	function	export	2	UUID is the uuid format, in either case.
 sym	go/seampact/check.go	checked	function	private	2	checked records every rule the value breaks, and gives the value back.
 sym	go/seampact/check.go	isDate	function	private	2	
-sym	go/seampact/check.go	isExactMultiple	function	private	3	isExactMultiple holds for numbers of any size, and costs far more than an integer remainder.
+sym	go/seampact/check.go	isExactMultiple	function	private	3	isExactMultiple holds for divisors of any size, and costs far more than isMultipleOf.
 sym	go/seampact/check.go	parseDateTime	function	private		
 sym	go/seampact/check.go	shortDecimal	function	private	2	
 file	go/seampact/content_coding.go	
@@ -85,8 +85,10 @@ sym	go/seampact/cursor.go	Cursor.Number	method	export	2	Number reads a number as
 sym	go/seampact/cursor.go	Cursor.Object	method	export	2	Object reads an object; it is false for another value.
 sym	go/seampact/cursor.go	Cursor.Refuse	method	export	2	Refuse records the rule this value breaks.
 sym	go/seampact/cursor.go	Cursor.Text	method	export	2	Text reads a string.
-sym	go/seampact/cursor.go	Cursor.child	method	private		
+sym	go/seampact/cursor.go	Cursor.item	method	private	3	
+sym	go/seampact/cursor.go	Cursor.member	method	private	3	member and item share their parent, which outlives the call.
 sym	go/seampact/cursor.go	Cursor.pointer	method	private		
+sym	go/seampact/cursor.go	Cursor.step	method	private	2	step is the place of the value in its parent.
 sym	go/seampact/cursor.go	ObjectCursor	struct	export	5	ObjectCursor is an object under check.
 sym	go/seampact/cursor.go	ObjectCursor.Members	method	export	2	Members gives every member in the order sent, for a map.
 sym	go/seampact/cursor.go	ObjectCursor.Optional	method	export	2	Optional reads a member; it is false when the member is absent.
@@ -94,10 +96,12 @@ sym	go/seampact/cursor.go	ObjectCursor.RefuseUnknown	method	export	2	RefuseUnkno
 sym	go/seampact/cursor.go	ObjectCursor.Required	method	export	2	Required reads a member and refuses its absence.
 file	go/seampact/decimal.go	
 sym	go/seampact/decimal.go	decimal	struct	private	2	decimal is coefficient * 10^exponent.
-sym	go/seampact/decimal.go	decimal.at	method	private	2	at is the coefficient for a lower exponent; it is false when an int64 does not hold it.
-sym	go/seampact/decimal.go	decimal.isMultipleOf	method	private	2	isMultipleOf answers when both numbers fit in an int64 at a common scale, which known says.
+sym	go/seampact/decimal.go	decimal.isMultipleOf	method	private	2	isMultipleOf costs a few integer operations whatever the exponents: a body may hold a million numbers.
 sym	go/seampact/decimal.go	decimalOf	function	private	2	decimalOf is false for a number whose digits do not fit in an int64.
-sym	go/seampact/decimal.go	powerOfTen	function	private	3	
+sym	go/seampact/decimal.go	magnitude	function	private	2	
+sym	go/seampact/decimal.go	multiplyModulo	function	private	5	multiplyModulo takes factors under the modulus.
+sym	go/seampact/decimal.go	powerOfTen	function	private	2	
+sym	go/seampact/decimal.go	powerOfTenModulo	function	private	2	
 sym	go/seampact/decimal.go	shortestDecimal	function	private	2	shortestDecimal is the shortest decimal that reads back to the double; it is false for what is not a finite number.
 file	go/seampact/digest.go	
 sym	go/seampact/digest.go	idempotencyKeyParts	struct	private	2	idempotencyKeyParts keeps the idempotency keys of two callers, operations or apis apart.

@@ -25,21 +25,38 @@ const maxSafeInteger = 1<<53 - 1
 type Cursor struct {
 	redacted
 
-	value  Value
+	// value is shared: a list of a million items copies none.
+	value  *Value
 	in     RequestPart
 	parent *Cursor
-	name   string
-	issues *Issues
+	// name is the member's in an object, position the item's in a list.
+	name     string
+	position int
+	issues   *Issues
 }
 
-func (c Cursor) child(name string, value Value) Cursor {
-	return Cursor{value: value, in: c.in, parent: &c, name: name, issues: c.issues}
+// member and item share their parent, which outlives the call.
+func (c *Cursor) member(name string, value *Value) Cursor {
+	return Cursor{value: value, in: c.in, parent: c, name: name, issues: c.issues}
+}
+
+func (c *Cursor) item(position int) Cursor {
+	return Cursor{value: &c.value.items[position], in: c.in, parent: c, position: position, issues: c.issues}
+}
+
+// step is the place of the value in its parent.
+func (c *Cursor) step() string {
+	if c.parent.value.kind == kindArray {
+		return "/" + strconv.Itoa(c.position)
+	}
+
+	return pointerStep(c.name)
 }
 
 func (c Cursor) pointer() string {
 	var steps []string
 	for at := &c; at.parent != nil; at = at.parent {
-		steps = append(steps, pointerStep(at.name))
+		steps = append(steps, at.step())
 	}
 
 	slices.Reverse(steps)
@@ -65,7 +82,7 @@ func (c Cursor) Refuse(rule string) {
 func (c Cursor) IsNull() bool { return c.value.kind == kindNull }
 
 // JSON is the value as it was sent, for a member the contract leaves opaque.
-func (c Cursor) JSON() jsontext.Value { return appendJSON(nil, c.value) }
+func (c Cursor) JSON() jsontext.Value { return appendJSON(nil, *c.value) }
 
 // Text reads a string.
 func (c Cursor) Text(checks ...Check[string]) string {
@@ -168,8 +185,8 @@ func (c Cursor) Items(checks ...Check[int]) []Cursor {
 	checked(c, len(c.value.items), checks)
 
 	items := make([]Cursor, len(c.value.items))
-	for position, item := range c.value.items {
-		items[position] = c.child(strconv.Itoa(position), item)
+	for position := range items {
+		items[position] = c.item(position)
 	}
 
 	return items
@@ -183,40 +200,44 @@ func (c Cursor) Object() (ObjectCursor, bool) {
 		return ObjectCursor{}, false
 	}
 
-	return ObjectCursor{at: c}, true
+	return ObjectCursor{at: &c}, true
 }
 
 // ObjectCursor is an object under check. For generated code.
 type ObjectCursor struct {
 	redacted
 
-	at Cursor
+	at *Cursor
 }
 
 // RefuseUnknown refuses each member the contract does not name. An object the contract leaves open skips it.
 func (o ObjectCursor) RefuseUnknown(known ...string) {
-	for _, each := range o.at.value.members {
+	for position := range o.at.value.members {
+		each := &o.at.value.members[position]
+
 		if !slices.Contains(known, each.name) {
-			o.at.child(each.name, each.value).Refuse(ruleUnknownKeys)
+			o.at.member(each.name, &each.value).Refuse(ruleUnknownKeys)
 		}
 	}
 }
 
 // Optional reads a member; it is false when the member is absent.
 func (o ObjectCursor) Optional(name string) (Cursor, bool) {
-	value, isPresent := findMember(o.at.value.members, name)
-	if !isPresent {
+	members := o.at.value.members
+
+	position := slices.IndexFunc(members, func(each member) bool { return each.name == name })
+	if position < 0 {
 		return Cursor{}, false
 	}
 
-	return o.at.child(name, value), true
+	return o.at.member(name, &members[position].value), true
 }
 
 // Required reads a member and refuses its absence.
 func (o ObjectCursor) Required(name string) (Cursor, bool) {
 	found, isPresent := o.Optional(name)
 	if !isPresent {
-		o.at.child(name, Value{}).Refuse(ruleRequired)
+		o.at.member(name, &Value{}).Refuse(ruleRequired)
 	}
 
 	return found, isPresent
@@ -225,8 +246,10 @@ func (o ObjectCursor) Required(name string) (Cursor, bool) {
 // Members gives every member in the order sent, for a map.
 func (o ObjectCursor) Members() iter.Seq2[string, Cursor] {
 	return func(yield func(string, Cursor) bool) {
-		for _, each := range o.at.value.members {
-			if !yield(each.name, o.at.child(each.name, each.value)) {
+		for position := range o.at.value.members {
+			each := &o.at.value.members[position]
+
+			if !yield(each.name, o.at.member(each.name, &each.value)) {
 				return
 			}
 		}

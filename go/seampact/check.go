@@ -96,9 +96,7 @@ func MultipleOf[T int64 | float64](divisor string) Check[T] {
 
 	return Check[T]{"multipleOf", func(number T) bool {
 		if short, fits := shortDecimal(number); isShort && fits {
-			if isMultiple, known := short.isMultipleOf(shortDivisor); known {
-				return isMultiple
-			}
+			return short.isMultipleOf(shortDivisor)
 		}
 
 		return isExactMultiple(number, exactDivisor)
@@ -113,7 +111,7 @@ func shortDecimal[T int64 | float64](number T) (decimal, bool) {
 	return decimal{coefficient: int64(number)}, true
 }
 
-// isExactMultiple holds for numbers of any size, and costs far more than an integer remainder.
+// isExactMultiple holds for divisors of any size, and costs far more than isMultipleOf.
 func isExactMultiple[T int64 | float64](number T, divisor *big.Rat) bool {
 	// %v writes a double as the shortest decimal that reads back to it.
 	exact, isNumber := new(big.Rat).SetString(fmt.Sprintf("%v", number))

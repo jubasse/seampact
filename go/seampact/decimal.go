@@ -1,14 +1,16 @@
 package seampact
 
 import (
-	"math"
 	"math/big"
+	"math/bits"
 	"strconv"
 	"strings"
 )
 
 // maxDecimalShift is the largest power of ten an int64 holds.
 const maxDecimalShift = 18
+
+const decimalBase = 10
 
 // decimal is coefficient * 10^exponent.
 type decimal struct {
@@ -39,36 +41,60 @@ func decimalOf(exact *big.Rat) (decimal, bool) {
 	return decimal{coefficient.Int64(), -places}, coefficient.IsInt64()
 }
 
-// at is the coefficient for a lower exponent; it is false when an int64 does not hold it.
-func (d decimal) at(exponent int) (int64, bool) {
-	shift := d.exponent - exponent
-	if shift > maxDecimalShift {
-		return 0, false
+// isMultipleOf costs a few integer operations whatever the exponents: a body may hold a million numbers.
+func (d decimal) isMultipleOf(divisor decimal) bool {
+	dividend, modulus := magnitude(d.coefficient), magnitude(divisor.coefficient)
+	shift := d.exponent - divisor.exponent
+
+	if dividend == 0 {
+		return true
 	}
 
-	power := powerOfTen(shift)
-	limit := math.MaxInt64 / power
+	// A divisor of a higher exponent holds a ten for each step, and the dividend has twenty digits at most.
+	for ; shift < 0; shift++ {
+		if dividend%decimalBase != 0 {
+			return false
+		}
 
-	return d.coefficient * power, d.coefficient >= -limit && d.coefficient <= limit
+		dividend /= decimalBase
+	}
+
+	return multiplyModulo(dividend%modulus, powerOfTenModulo(shift, modulus), modulus) == 0
 }
 
-// isMultipleOf answers when both numbers fit in an int64 at a common scale, which known says.
-func (d decimal) isMultipleOf(divisor decimal) (isMultiple, known bool) {
-	exponent := min(d.exponent, divisor.exponent)
-	dividend, fits := d.at(exponent)
-	scaledDivisor, divisorFits := divisor.at(exponent)
-
-	if !fits || !divisorFits {
-		return false, false
+func magnitude(coefficient int64) uint64 {
+	if coefficient < 0 {
+		return -uint64(coefficient) //nolint:gosec // The wrapped negation is exact, for the smallest int64 too.
 	}
 
-	return dividend%scaledDivisor == 0, true
+	return uint64(coefficient)
+}
+
+func powerOfTenModulo(exponent int, modulus uint64) uint64 {
+	power, square := 1%modulus, decimalBase%modulus
+
+	for ; exponent > 0; exponent /= 2 {
+		if exponent%2 == 1 {
+			power = multiplyModulo(power, square, modulus)
+		}
+
+		square = multiplyModulo(square, square, modulus)
+	}
+
+	return power
+}
+
+// multiplyModulo takes factors under the modulus.
+func multiplyModulo(first, second, modulus uint64) uint64 {
+	high, low := bits.Mul64(first, second)
+
+	return bits.Rem64(high, low, modulus)
 }
 
 func powerOfTen(exponent int) int64 {
 	power := int64(1)
 	for range exponent {
-		power *= 10
+		power *= decimalBase
 	}
 
 	return power

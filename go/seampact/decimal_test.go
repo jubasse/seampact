@@ -47,21 +47,25 @@ func TestDecimal_IsMultipleOf(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct {
-		number, divisor   decimal
-		isMultiple, known bool
+		number, divisor decimal
+		isMultiple      bool
 	}{
-		{decimal{3, -1}, decimal{1, -1}, true, true},
-		{decimal{35, -2}, decimal{1, -1}, false, true},
-		{decimal{1, 18}, decimal{7, 0}, false, true},
-		{decimal{9, 18}, decimal{3, 0}, true, true},
-		{decimal{10, 18}, decimal{1, 0}, false, false},
-		{decimal{1, 300}, decimal{1, -1}, false, false},
-		{decimal{5, -324}, decimal{1, 0}, false, false},
-		{decimal{math.MinInt64, 0}, decimal{1, 0}, false, false},
+		{decimal{3, -1}, decimal{1, -1}, true},
+		{decimal{35, -2}, decimal{1, -1}, false},
+		{decimal{1, 18}, decimal{7, 0}, false},
+		{decimal{9, 18}, decimal{3, 0}, true},
+		{decimal{10, 18}, decimal{1, 0}, true},
+		{decimal{1, 300}, decimal{1, -1}, true},
+		{decimal{1, 300}, decimal{3, -1}, false},
+		{decimal{1, 300}, decimal{math.MaxInt64, -18}, false},
+		{decimal{5, -324}, decimal{1, 0}, false},
+		{decimal{0, -324}, decimal{1, 0}, true},
+		{decimal{700, -2}, decimal{7, 0}, true},
+		{decimal{math.MinInt64, 0}, decimal{1, 0}, true},
+		{decimal{math.MinInt64, 0}, decimal{3, 0}, false},
 	} {
-		isMultiple, known := test.number.isMultipleOf(test.divisor)
-		if isMultiple != test.isMultiple || known != test.known {
-			t.Errorf("%v of %v: got %t, %t, want %t, %t", test.number, test.divisor, isMultiple, known, test.isMultiple, test.known)
+		if isMultiple := test.number.isMultipleOf(test.divisor); isMultiple != test.isMultiple {
+			t.Errorf("%v of %v: got %t, want %t", test.number, test.divisor, isMultiple, test.isMultiple)
 		}
 	}
 }
@@ -90,7 +94,7 @@ func FuzzMultipleOf(f *testing.F) {
 func BenchmarkMultipleOf(b *testing.B) {
 	check := MultipleOf[float64]("0.1")
 
-	for name, number := range map[string]float64{"zero": 0, "fraction": 1.5, "large": 1e300, "smallest": 5e-324} {
+	for name, number := range map[string]float64{"zero": 0, "fraction": 1.5, "large": 1e300, "past an int64": 1e20, "smallest": 5e-324} {
 		b.Run(name, func(b *testing.B) {
 			for b.Loop() {
 				check.holds(number)

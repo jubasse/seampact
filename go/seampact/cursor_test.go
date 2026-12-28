@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-func bodyCursor(t *testing.T, body string, issues *Issues) Cursor {
+func bodyCursor(t testing.TB, body string, issues *Issues) Cursor {
 	t.Helper()
 
 	value, err := decodeJSON([]byte(body))
@@ -17,7 +17,7 @@ func bodyCursor(t *testing.T, body string, issues *Issues) Cursor {
 		t.Fatal(err)
 	}
 
-	return Cursor{value: value, in: InBody, issues: issues}
+	return Cursor{value: &value, in: InBody, issues: issues}
 }
 
 // brokenRules are the rules a check of one value breaks.
@@ -283,11 +283,22 @@ func TestCursor_RunsNoCheckOnceTheIssuesAreFull(t *testing.T) {
 
 	var issues Issues
 
+	text := textValue("a")
+
 	for range 2 * maxReportedIssues {
-		Cursor{value: textValue("a"), in: InBody, issues: &issues}.Text(broken)
+		Cursor{value: &text, in: InBody, issues: &issues}.Text(broken)
 	}
 
 	if runs != maxReportedIssues {
 		t.Errorf("the check ran %d times, want %d", runs, maxReportedIssues)
+	}
+}
+
+func TestCursor_ItemsShareTheirList(t *testing.T) {
+	list := bodyCursor(t, "["+strings.Repeat("0,", 999)+"0]", &Issues{})
+
+	// One for the list's own cursor and one for the slice, whatever the length.
+	if allocations := testing.AllocsPerRun(10, func() { list.Items() }); allocations > 2 {
+		t.Errorf("got %v allocations for 1000 items, want 2", allocations)
 	}
 }

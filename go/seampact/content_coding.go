@@ -6,6 +6,7 @@ import (
 	"compress/zlib"
 	"errors"
 	"io"
+	"math"
 	"strings"
 )
 
@@ -117,7 +118,8 @@ func inflate(encoded []byte, limitBytes int64) ([]byte, error) {
 
 // readAtMost reads to the end, or fails past the limit, where io.LimitReader alone would cut in silence.
 func readAtMost(source io.Reader, limitBytes int64) ([]byte, error) {
-	content, err := io.ReadAll(io.LimitReader(source, limitBytes+1))
+	// One byte more tells a longer source, unless no larger limit exists.
+	content, err := io.ReadAll(io.LimitReader(source, min(limitBytes, math.MaxInt64-1)+1))
 	if int64(len(content)) > limitBytes {
 		return nil, errOverLimit
 	}
