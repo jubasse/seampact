@@ -65,6 +65,20 @@ sym	crates/code-model/src/api_layout.rs	PRINCIPAL_SEGMENT	constant	private
 sym	crates/code-model/src/api_layout.rs	RESULT_SEGMENT	constant	private		
 sym	crates/code-model/src/api_layout.rs	SCHEMAS_NAMESPACE_SEGMENT	constant	private		
 sym	crates/code-model/src/api_layout.rs	SCOPES_SEGMENT	constant	private		
+file	crates/code-model/src/asked_requirements.rs	The rights and rules the operations ask, through their requires and their field rights, and the codes that deny a caller; one walk for ev...
+sym	crates/code-model/src/asked_requirements.rs	AskedRequirement	struct	pub		A right or rule an operation asks.
+sym	crates/code-model/src/asked_requirements.rs	DEFAULT_UNAUTHENTICATED_CODE	constant	private		The default code of the role `unauthenticated` (ADR 0006), which every registry declares.
+sym	crates/code-model/src/asked_requirements.rs	RequirementMember	enum	pub		Which declaration table an asked requirement is in.
+sym	crates/code-model/src/asked_requirements.rs	RequirementMember.as_str	method	pub		The member as the IR writes it.
+sym	crates/code-model/src/asked_requirements.rs	RequirementName	struct	pub		A right or rule some operation asks, with its denial codes, the operations that ask it and its params schema.
+sym	crates/code-model/src/asked_requirements.rs	RequirementParams	struct	pub		The params schema of a right or rule, and where it is declared.
+sym	crates/code-model/src/asked_requirements.rs	api_unauthenticated_codes	function	pub		The codes of the api's error for a refused credential, whichever identity asks it: those its operations bind to the role `unauthenticated...
+sym	crates/code-model/src/asked_requirements.rs	asked_requirements	function	pub		The requirements `operation` asks, those of its `requires` first, then its field rights'.
+sym	crates/code-model/src/asked_requirements.rs	bound_unauthenticated_codes	function	private	3	
+sym	crates/code-model/src/asked_requirements.rs	grouped_requirements	function	private	3	
+sym	crates/code-model/src/asked_requirements.rs	requirement_declarations	function	pub		Each right and each rule an operation of `ir` asks, in the order first asked.
+sym	crates/code-model/src/asked_requirements.rs	requirement_names	function	pub		Each name of a right or rule an operation of `ir` asks, in the order first asked.
+sym	crates/code-model/src/asked_requirements.rs	unauthenticated_codes	function	pub		The denial codes the operations of `identity_id` declare for a missing or refused credential.
 file	crates/code-model/src/class_file.rs	The class names one generated file writes, and the import lines they need.
 sym	crates/code-model/src/class_file.rs	PhpClassFile	struct	pub		One generated file holding one class-like type: its namespace and the import lines its names need.
 sym	crates/code-model/src/class_file.rs	PhpClassFile.add_use	method	private	3	
@@ -190,6 +204,7 @@ file	crates/code-model/src/lib.rs	The code model of the PHP, Python and Java gen
 sym	crates/code-model/src/lib.rs	api_declarations	module	private		
 sym	crates/code-model/src/lib.rs	api_interface	module	private		
 sym	crates/code-model/src/lib.rs	api_layout	module	private		
+sym	crates/code-model/src/lib.rs	asked_requirements	module	private		
 sym	crates/code-model/src/lib.rs	class_file	module	private		
 sym	crates/code-model/src/lib.rs	contract_class	module	private		
 sym	crates/code-model/src/lib.rs	contract_facts	module	private		

@@ -1,6 +1,7 @@
 //! The hook types module: every hook the api's boundary calls, as the app registers them.
 
 use indexmap::IndexSet;
+use seampact_code_model::{RequirementParams, requirement_names, unauthenticated_codes};
 use seampact_family_typescript::string_literal;
 use seampact_ir::{ContractIr, Idempotency, Identity, Operation, SchemeId};
 use seampact_js::js_key_order;
@@ -12,8 +13,7 @@ use seampact_target::{
 use crate::refusal_code;
 use crate::server_runtime_check::SERVER_RUNTIME_PACKAGE;
 use crate::server_types::{
-    HOOKS_PACKAGE, RequirementParams, access_identity, denial_type, import_line, principal_type,
-    requirement_names, unauthenticated_codes,
+    HOOKS_PACKAGE, access_identity, denial_type, import_line, principal_type,
 };
 use crate::type_imports::TypeImports;
 

@@ -2,11 +2,14 @@
 
 use std::fmt;
 
-use serde_json::Map;
+use serde::Serialize;
+use serde_json::{Map, Value};
 
 use crate::failure::{Failure, RefusalRole};
 use crate::headers::Headers;
-use crate::issue::Issues;
+use crate::input_place::Place;
+use crate::input_value::{InputValue, Invalid};
+use crate::issue::{Issues, RequestPart};
 
 const BEARER_SCHEME: &str = "Bearer";
 
@@ -124,10 +127,32 @@ impl IdentityContract {
             .ok_or_else(|| Failure::refused(RefusalRole::Unauthenticated, Map::new()))
     }
 
-    /// The unexpected failure of a principal that breaks its schema: the hook's bug, never a caller let in.
+    /// The JSON of the principal the authenticate hook answered, once `read`, the generated reader of its schema, takes it.
     ///
-    /// It names where the issues are, never a value. The part of a request an issue names is not read.
-    pub fn invalid_principal(&self, issues: &Issues) -> Failure {
+    /// The principal is serialized here only: [`Caller::new`](crate::Caller::new) takes this value.
+    ///
+    /// # Errors
+    ///
+    /// An unexpected failure for a principal that breaks its schema: the hook's bug, never a caller let in. It names
+    /// where the issues are, never a value.
+    pub fn checked_principal<Principal: Serialize>(
+        &self,
+        principal: &Principal,
+        read: impl FnOnce(&InputValue<'_>, &mut Issues) -> Result<Principal, Invalid>,
+    ) -> Result<Value, Failure> {
+        let serialized = serde_json::to_value(principal).map_err(Failure::unexpected)?;
+        let mut issues = Issues::new();
+        // `invalid_principal` never reads the part, which a principal has none of.
+        let place = Place::Part(RequestPart::Body);
+        let converted = read(&InputValue::at(Some(&serialized), place), &mut issues);
+
+        match issues.into_result(converted) {
+            Ok(_) => Ok(serialized),
+            Err(issues) => Err(self.invalid_principal(&issues)),
+        }
+    }
+
+    fn invalid_principal(&self, issues: &Issues) -> Failure {
         let pointers: Vec<String> = issues
             .iter()
             .map(|issue| format!("'{}'", issue.pointer))
@@ -175,6 +200,30 @@ pub struct Credentials {
 }
 
 impl Credentials {
+    /// The credential of each scheme, for the test of an app's hook.
+    ///
+    /// An empty one is left out, as from a request.
+    #[must_use]
+    pub fn new(value_by_scheme: impl IntoIterator<Item = (&'static str, String)>) -> Self {
+        let values = value_by_scheme
+            .into_iter()
+            .filter(|(_, value)| !value.is_empty())
+            .collect();
+
+        Self {
+            values,
+            csrf_token: None,
+        }
+    }
+
+    /// The same credentials with the CSRF header of a write, for the test of an app's hook.
+    #[must_use]
+    pub fn with_csrf_token(mut self, token: impl Into<String>) -> Self {
+        self.csrf_token = Some(token.into());
+
+        self
+    }
+
     /// The credential of a scheme, each of its bytes read as Latin-1; none when the request carries another one.
     #[must_use]
     pub fn get(&self, scheme: &str) -> Option<&str> {

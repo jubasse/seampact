@@ -41,15 +41,15 @@ const COLLECTION_KEY: &str = "_tmp_validator";
 /// }
 ///
 /// // Generated in `rules.rs`.
-/// static CREATE_TASK: InputNames = InputNames::new(&[(
+/// static CREATE_TASK_NAMES: InputNames = InputNames::new(&[(
 ///     RequestPart::Body,
-///     WireShape::Object(&CREATE_TASK_BODY),
+///     WireShape::Object(&CREATE_TASK_SCHEMA),
 /// )]);
-/// static CREATE_TASK_BODY: WireFields =
+/// static CREATE_TASK_SCHEMA: WireFields =
 ///     WireFields::new(&[WireMember::new("owner_email", "ownerEmail", WireShape::Value)]);
 ///
 /// let rules = CreateTaskRules { body: BodyRules { owner_email: "nobody" } };
-/// let violations = rules.validate().map_or_else(|errors| violations_from(&errors, &CREATE_TASK), |()| Vec::new());
+/// let violations = rules.validate().map_or_else(|errors| violations_from(&errors, &CREATE_TASK_NAMES), |()| Vec::new());
 ///
 /// assert_eq!(violations, [Violation::new(RequestPart::Body, "/ownerEmail", "ownerEmail")]);
 /// ```

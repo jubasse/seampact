@@ -8,7 +8,8 @@ use crate::failure::{BoxError, Failure};
 pub enum Authentication<Principal, Denial> {
     /// The credentials are the principal's.
     Authenticated(Principal),
-    /// The credentials are no one's, or the caller may not come in.
+    /// The credentials are no one's, or the caller may not come in. On a route with `onRefused: anonymous` it is a
+    /// guest: match it before [`Authentication::into_result`], which makes it an error.
     Denied(Denial),
     /// The hook could not tell: the api's 500, never a caller let in.
     Internal(BoxError),
@@ -16,6 +17,8 @@ pub enum Authentication<Principal, Denial> {
 
 impl<Principal, Denial: Into<Failure>> Authentication<Principal, Denial> {
     /// The principal, to go on with.
+    ///
+    /// A route with `onRefused: anonymous` must match [`Authentication::Denied`] first and go on as a guest.
     ///
     /// # Errors
     ///

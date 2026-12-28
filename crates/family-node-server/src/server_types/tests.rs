@@ -1,7 +1,7 @@
 //! The handler and hook types of a Node server boundary, on the reference contract.
 
 use crate::module_imports::ModuleImports;
-use crate::server_types::{import_line, principal_type, requirement_names, unauthenticated_codes};
+use crate::server_types::{import_line, principal_type};
 use crate::type_imports::TypeImports;
 use seampact_ir::ContractIr;
 use seampact_target::{ImportSpecifierStyle, Link, TypesDescriptor};
@@ -107,19 +107,6 @@ fn link_of_module() -> TestResult<Link> {
 }
 
 #[test]
-fn the_unauthenticated_codes_of_an_identity_are_listed_once() -> TestResult {
-    let ir = ir()?;
-
-    assert_eq!(unauthenticated_codes(&ir, "user"), ["api.unauthenticated"]);
-    assert_eq!(
-        unauthenticated_codes(&ir, "nobody"),
-        [] as [std::string::String; 0]
-    );
-
-    Ok(())
-}
-
-#[test]
 fn types_the_principal_from_the_types_link_and_refuses_one_the_link_lacks() -> TestResult {
     let ir = ir()?;
     let descriptor = types_descriptor()?;
@@ -151,52 +138,6 @@ fn types_the_principal_from_the_types_link_and_refuses_one_the_link_lacks() -> T
         refusals[0]
             .message
             .starts_with("The types link has no output type for the principal 'UserPrincipal'")
-    );
-
-    Ok(())
-}
-
-#[test]
-fn lists_each_right_and_rule_once_in_the_order_first_asked() -> TestResult {
-    let ir = ir()?;
-
-    let names = requirement_names(&ir);
-    let listed: Vec<&str> = names.iter().map(|entry| entry.name.as_str()).collect();
-
-    assert_eq!(
-        listed,
-        [
-            "tasks.seeEffort",
-            "roles",
-            "throttle",
-            "recentAuth",
-            "tasks.read",
-            "preferences.digest",
-            "tasks.update"
-        ]
-    );
-    let roles = names
-        .iter()
-        .find(|entry| entry.name == "roles")
-        .ok_or("no roles")?;
-
-    assert_eq!(roles.codes, ["api.forbidden"]);
-    assert_eq!(
-        roles.params.as_ref().map(|params| params.schema.as_str()),
-        Some("RolesParams")
-    );
-    assert_eq!(
-        roles
-            .params
-            .as_ref()
-            .map(|params| params.location.member.as_str()),
-        Some("/rights/roles/params")
-    );
-    assert!(
-        roles
-            .operations
-            .iter()
-            .all(|operation| operation.requires.len() + operation.field_rights.len() > 0)
     );
 
     Ok(())

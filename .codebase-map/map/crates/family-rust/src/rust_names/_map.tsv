@@ -1,7 +1,23 @@
 dir	crates/family-rust/src/rust_names		
-file	crates/family-rust/src/rust_names/outcome_names.rs	The Rust names of what an operation answers: its successes and its errors.
+file	crates/family-rust/src/rust_names/hook_names.rs	The Rust names of the hooks of an api: a method per identity, right, rule and scope its operations use.
+sym	crates/family-rust/src/rust_names/hook_names.rs	HookMethodNames	struct	pub	5	The names of one hook.
+sym	crates/family-rust/src/rust_names/hook_names.rs	HookNames	struct	pub		The names of the `hooks` module of an api.
+sym	crates/family-rust/src/rust_names/hook_names.rs	HookScopes	struct	private		The names of the module, whose types and methods are each one scope.
+sym	crates/family-rust/src/rust_names/hook_names.rs	HookScopes.add	method	private	4	
+sym	crates/family-rust/src/rust_names/hook_names.rs	HookWords	struct	private		The words before the id of a declaration in the names of its hook.
+sym	crates/family-rust/src/rust_names/hook_names.rs	IDENTITY_WORDS	constant	private		
+sym	crates/family-rust/src/rust_names/hook_names.rs	RIGHT_WORDS	constant	private		
+sym	crates/family-rust/src/rust_names/hook_names.rs	RULE_WORDS	constant	private		
+sym	crates/family-rust/src/rust_names/hook_names.rs	SCOPE_WORDS	constant	private		
+sym	crates/family-rust/src/rust_names/hook_names.rs	ScopeValueNames	struct	pub	2	The names of the app's value of a scope.
+sym	crates/family-rust/src/rust_names/hook_names.rs	borrowed	function	private	3	
+sym	crates/family-rust/src/rust_names/hook_names.rs	hook_names	function	pub(super)		
+sym	crates/family-rust/src/rust_names/hook_names.rs	identity_codes	function	private	2	The codes an authenticate hook denies with: those of the identity, or else the api's own, asked by an operation of the identity or not, s...
+sym	crates/family-rust/src/rust_names/hook_names.rs	owned	function	private	3	
+sym	crates/family-rust/src/rust_names/hook_names.rs	texts	function	private	4	
+file	crates/family-rust/src/rust_names/outcome_names.rs	The Rust names of what the handler of an operation receives and answers: its context, successes and errors.
 sym	crates/family-rust/src/rust_names/outcome_names.rs	BODY_FIELD	constant	pub(crate)		The field of a response that holds its body.
-sym	crates/family-rust/src/rust_names/outcome_names.rs	OperationOutcomeNames	struct	pub		The types of what the handler of one operation answers.
+sym	crates/family-rust/src/rust_names/outcome_names.rs	OperationOutcomeNames	struct	pub		The types of what the handler of one operation receives and answers.
 sym	crates/family-rust/src/rust_names/outcome_names.rs	ResponseNames	struct	pub	2	The names of one success.
 sym	crates/family-rust/src/rust_names/outcome_names.rs	error_constants	function	pub(super)		The constant that describes each error code of `ir`, by code.
 sym	crates/family-rust/src/rust_names/outcome_names.rs	error_variants	function	private	4	

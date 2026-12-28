@@ -1,15 +1,19 @@
-//! The `operations` module: the input of each operation, a struct per part of the request its handler reads, and what
-//! the handler answers.
+//! The `operations` module: the input of each operation, a struct per part of the request its handler reads, what
+//! the boundary established about the call, and what the handler answers.
 
-mod errors;
+mod context;
+pub(crate) mod errors;
 mod replies;
 mod results;
 
 use seampact_code_model::is_nullable;
 use seampact_ir::{ContractIr, InputPolicy, Operation, Param};
-use seampact_plan::server_forms::{Delivery, Refusals, handler_headers, is_sensitive, is_signed};
+use seampact_plan::server_forms::{
+    Delivery, Refusals, handler_headers, is_sensitive, is_signed, refuse_restricted_sort_keys,
+};
 use seampact_target::IrLocation;
 
+use crate::access_types::AccessTypes;
 use crate::rust_names::{InputPartNames, OperationInputNames, RustNames, param_location};
 use crate::rust_struct::{StructDerives, StructField, write_struct};
 use crate::rust_types::RustTypes;
@@ -32,6 +36,7 @@ const STRUCT_DERIVES: StructDerives = StructDerives {
 pub fn operations_module(ir: &ContractIr, names: &RustNames, refusals: &mut Refusals) -> String {
     let mut module = OperationsModule {
         ir,
+        access: AccessTypes::new(ir, names),
         types: RustTypes::beside_schemas(ir, names),
         refusals,
         writer: RustWriter::new(),
@@ -47,6 +52,7 @@ pub fn operations_module(ir: &ContractIr, names: &RustNames, refusals: &mut Refu
         let at = IrLocation::operation_location(index, operation.id.clone());
 
         module.refuse_stripped_fields(operation, &at);
+        refuse_restricted_sort_keys(operation, &at, module.refusals);
 
         // A name `RustNames` lacks was refused there.
         if let Some(input) = names.operation_inputs.get(operation.id.as_str()) {
@@ -54,6 +60,7 @@ pub fn operations_module(ir: &ContractIr, names: &RustNames, refusals: &mut Refu
         }
 
         if let Some(outcome) = names.operation_outcomes.get(operation.id.as_str()) {
+            module.context(operation, outcome);
             module.results(operation, outcome, &at);
             module.errors(operation, names, outcome, &at);
         }
@@ -73,6 +80,7 @@ struct InputPart<'run> {
 
 struct OperationsModule<'run> {
     ir: &'run ContractIr,
+    access: AccessTypes<'run>,
     types: RustTypes<'run>,
     refusals: &'run mut Refusals,
     writer: RustWriter,

@@ -1,7 +1,19 @@
 dir	crates/family-rust/src		The Rust server library the axum and actix-web targets sh...
+sub	crates/family-rust/src/hooks_module	
 sub	crates/family-rust/src/operations_module	
 sub	crates/family-rust/src/rust_names	
 sub	crates/family-rust/src/validate_module	
+file	crates/family-rust/src/access_types.rs	The types of the caller and of the resolved scopes, as the hooks and the handlers of an api receive them.
+sym	crates/family-rust/src/access_types.rs	AccessTypes	struct	pub(crate)		
+sym	crates/family-rust/src/access_types.rs	AccessTypes.new	method	pub(crate)		
+sym	crates/family-rust/src/access_types.rs	AccessTypes.principal	method	pub(crate)		The caller of `operations`; none when they are all public.
+sym	crates/family-rust/src/access_types.rs	AccessTypes.scopes	method	pub(crate)	3	The scopes in `resolved`, a list per operation, in the order first met.
+sym	crates/family-rust/src/access_types.rs	Presence	enum	pub(crate)		Whether a value is there on each operation that reads it.
+sym	crates/family-rust/src/access_types.rs	Presence.always_if	method	pub(crate)		
+sym	crates/family-rust/src/access_types.rs	Presence.wrap	method	pub(crate)		`type_text`, an `Option` for a value that may be missing.
+sym	crates/family-rust/src/access_types.rs	PrincipalType	struct	pub(crate)		The caller of some operations.
+sym	crates/family-rust/src/access_types.rs	ScopeUse	struct	pub(crate)		A scope some operations resolve.
+sym	crates/family-rust/src/access_types.rs	scope_ids	function	pub(crate)		The scopes `operation` resolves, in its order.
 file	crates/family-rust/src/doc_comment.rs	The doc comment of a contract's docs, safe for `rustdoc`, clippy and the compiler.
 sym	crates/family-rust/src/doc_comment.rs	CodeBlock	struct	private		An open code block: its fence, and the indentation its lines share.
 sym	crates/family-rust/src/doc_comment.rs	DEPRECATED_LINE	constant	private		
@@ -22,12 +34,30 @@ sym	crates/family-rust/src/doc_comment.rs	is_list_item	function	private	2
 sym	crates/family-rust/src/doc_comment.rs	opening_fence	function	private	2	The fence `content` opens a code block with.
 sym	crates/family-rust/src/doc_comment.rs	url	function	private	4	The URL `text` starts with, without the punctuation that ends its sentence.
 sym	crates/family-rust/src/doc_comment.rs	visible	function	private	2	`line` with its tabs as spaces, and each character that does not show as its escape: the compiler refuses one that changes the direction ...
+file	crates/family-rust/src/hooks_module.rs	The `hooks` module: the trait of the app's access hooks, with what each hook is asked and what it denies with.
+sym	crates/family-rust/src/hooks_module.rs	Hook	struct	private		One hook of the api.
+sym	crates/family-rust/src/hooks_module.rs	HooksModule	struct	private	2	
+sym	crates/family-rust/src/hooks_module.rs	HooksModule.hooks	method	private	7	
+sym	crates/family-rust/src/hooks_module.rs	HooksModule.identity_hooks	method	private	2	
+sym	crates/family-rust/src/hooks_module.rs	HooksModule.requirement_hook	method	private	2	
+sym	crates/family-rust/src/hooks_module.rs	HooksModule.scope_hooks	method	private	2	
+sym	crates/family-rust/src/hooks_module.rs	IMPORTS	constant	private		`Future` is imported for an app whose edition has it in no prelude.
+sym	crates/family-rust/src/hooks_module.rs	UNEXPECTED_ERROR_HOOK	constant	private		
+sym	crates/family-rust/src/hooks_module.rs	denials	module	private		
+sym	crates/family-rust/src/hooks_module.rs	hook_method	function	private	2	
+sym	crates/family-rust/src/hooks_module.rs	hooks_module	function	pub		The text of the `hooks` module of `ir`: a method per identity, scope, right and rule its operations use.
+sym	crates/family-rust/src/hooks_module.rs	hooks_trait	function	private	3	
+sym	crates/family-rust/src/hooks_module.rs	requests	module	private		
 file	crates/family-rust/src/lib.rs	The Rust server library the axum and actix-web targets share: the names of an api's module, its types, and the layout of the source it wr...
+sym	crates/family-rust/src/lib.rs	access_types	module	private		
 sym	crates/family-rust/src/lib.rs	doc_comment	module	private		
+sym	crates/family-rust/src/lib.rs	hooks_module	module	private		
 sym	crates/family-rust/src/lib.rs	module_lints	module	private		
 sym	crates/family-rust/src/lib.rs	operations_module	module	private		
 sym	crates/family-rust/src/lib.rs	portable_pattern	module	private		
 sym	crates/family-rust/src/lib.rs	reader_text	module	private		
+sym	crates/family-rust/src/lib.rs	rules_module	module	private		
+sym	crates/family-rust/src/lib.rs	rust_expression	module	private		
 sym	crates/family-rust/src/lib.rs	rust_names	module	private		
 sym	crates/family-rust/src/lib.rs	rust_struct	module	private		
 sym	crates/family-rust/src/lib.rs	rust_types	module	private		
@@ -36,7 +66,7 @@ sym	crates/family-rust/src/lib.rs	schemas_module	module	private
 sym	crates/family-rust/src/lib.rs	validate_module	module	private		
 file	crates/family-rust/src/module_lints.rs	The lints a generated module allows, whatever its framework.
 sym	crates/family-rust/src/module_lints.rs	MODULE_LINTS	constant	pub		The first lines of the `mod.rs` of an api.
-file	crates/family-rust/src/operations_module.rs	The `operations` module: the input of each operation, a struct per part of the request its handler reads, and what the handler answers.
+file	crates/family-rust/src/operations_module.rs	The `operations` module: the input of each operation, a struct per part of the request its handler reads, what the boundary established a...
 sym	crates/family-rust/src/operations_module.rs	InputPart	struct	private		A part of a request beside its body: what the contract declares, and what the handler reads of it.
 sym	crates/family-rust/src/operations_module.rs	OperationsModule	struct	private	2	
 sym	crates/family-rust/src/operations_module.rs	OperationsModule.input	method	private	5	
@@ -46,7 +76,8 @@ sym	crates/family-rust/src/operations_module.rs	OperationsModule.refuse_stripped
 sym	crates/family-rust/src/operations_module.rs	RUNTIME_IMPORT	constant	private		No type of an operation has one of these names, which end with none of their roles.
 sym	crates/family-rust/src/operations_module.rs	SCHEMAS_IMPORT	constant	private		
 sym	crates/family-rust/src/operations_module.rs	STRUCT_DERIVES	constant	private		
-sym	crates/family-rust/src/operations_module.rs	errors	module	private		
+sym	crates/family-rust/src/operations_module.rs	context	module	private		
+sym	crates/family-rust/src/operations_module.rs	errors	module	pub(crate)		
 sym	crates/family-rust/src/operations_module.rs	operations_module	function	pub		The text of the `operations` module of `ir`, in the order of its operations.
 sym	crates/family-rust/src/operations_module.rs	plain_field	function	private	4	
 sym	crates/family-rust/src/operations_module.rs	replies	module	private		
@@ -71,6 +102,43 @@ sym	crates/family-rust/src/reader_text.rs	fits	function	private	3
 sym	crates/family-rust/src/reader_text.rs	fits_at	function	private	7	
 sym	crates/family-rust/src/reader_text.rs	indented	function	private	7	
 sym	crates/family-rust/src/reader_text.rs	opens_arguments	function	private	2	Whether the first line ends where the arguments of a call start.
+file	crates/family-rust/src/rules_module.rs	The `rules` module: the trait of the app's own input rules, and the names the fields of each input have on the wire.
+sym	crates/family-rust/src/rules_module.rs	MAP_SHAPE	constant	private		
+sym	crates/family-rust/src/rules_module.rs	NO_RULES	constant	private		The app's own rules on the input of each operation, checked once the contract accepts it.
+sym	crates/family-rust/src/rules_module.rs	OPERATIONS_IMPORT	constant	private		
+sym	crates/family-rust/src/rules_module.rs	RESULT_TYPE	constant	private		
+sym	crates/family-rust/src/rules_module.rs	RUNTIME_IMPORT	constant	private		
+sym	crates/family-rust/src/rules_module.rs	RulesModule	struct	private	2	
+sym	crates/family-rust/src/rules_module.rs	RulesModule.fields_table	method	private	3	
+sym	crates/family-rust/src/rules_module.rs	RulesModule.operation_names	method	private	2	
+sym	crates/family-rust/src/rules_module.rs	RulesModule.part_names	method	private	2	
+sym	crates/family-rust/src/rules_module.rs	RulesModule.rules_trait	method	private	2	
+sym	crates/family-rust/src/rules_module.rs	RulesModule.schema_names	method	private	2	Writes the table of each object an input holds, those its own members hold included.
+sym	crates/family-rust/src/rules_module.rs	RulesModule.schema_shape	method	private	2	The shape of a schema.
+sym	crates/family-rust/src/rules_module.rs	RulesModule.shape	method	private	7	What a pointer can enter in a value of `type_use`.
+sym	crates/family-rust/src/rules_module.rs	TRAIT_DOC	constant	private		
+sym	crates/family-rust/src/rules_module.rs	VALUE_SHAPE	constant	private		The whole of a value no pointer enters: a scalar, or a union, whose members depend on its variant.
+sym	crates/family-rust/src/rules_module.rs	WireName	typedef	private		The name a parameter of the contract has in the pointer of an issue.
+sym	crates/family-rust/src/rules_module.rs	object_shape	function	private	3	
+sym	crates/family-rust/src/rules_module.rs	part_entry	function	private	3	
+sym	crates/family-rust/src/rules_module.rs	rule_method	function	private	2	Writes the method that holds the app's rules on one operation.
+sym	crates/family-rust/src/rules_module.rs	rules_module	function	pub		The text of the `rules` module of `ir`: a method and a table of names per operation that takes an input.
+sym	crates/family-rust/src/rules_module.rs	takes_rules	function	private	2	Whether the handler of `operation` reads something a rule can refuse.
+sym	crates/family-rust/src/rules_module.rs	wire_member	function	private	3	
+file	crates/family-rust/src/rust_expression.rs	A nested value of a generated `static`, laid out as `rustfmt` leaves it under its default configuration.
+sym	crates/family-rust/src/rust_expression.rs	Expression	enum	pub(crate)		A value made of calls, tuples and arrays.
+sym	crates/family-rust/src/rust_expression.rs	Expression.borrowed	method	pub(crate)		
+sym	crates/family-rust/src/rust_expression.rs	Expression.borrowed_array	method	pub(crate)		
+sym	crates/family-rust/src/rust_expression.rs	Expression.broken	method	private		The brackets that open on the first line when the value takes several, those that close them, and the values between.
+sym	crates/family-rust/src/rust_expression.rs	Expression.call	method	pub(crate)	3	The call of `function`.
+sym	crates/family-rust/src/rust_expression.rs	Expression.one_line	method	private		The value on one line; none when it has a group too wide for one.
+sym	crates/family-rust/src/rust_expression.rs	Expression.text	method	pub(crate)		
+sym	crates/family-rust/src/rust_expression.rs	Expression.tuple	method	pub(crate)	2	
+sym	crates/family-rust/src/rust_expression.rs	Expression.write	method	private	2	
+sym	crates/family-rust/src/rust_expression.rs	Expression.write_after	method	pub(crate)		Writes `head value;`, the value on the line below when it does not fit beside `head`.
+sym	crates/family-rust/src/rust_expression.rs	Expression.write_broken	method	private	3	
+sym	crates/family-rust/src/rust_expression.rs	GroupKind	enum	pub(crate)	2	The brackets of a group.
+sym	crates/family-rust/src/rust_expression.rs	GroupKind.closing	method	private		
 file	crates/family-rust/src/rust_names.rs	The Rust names of one api: a type per schema and per enum, a field per member of an object, and a variant per value of an enum and per va...
 sym	crates/family-rust/src/rust_names.rs	COLLISION_CODE	constant	private		The refusal code of two items of one scope that give one Rust name.
 sym	crates/family-rust/src/rust_names.rs	INVALID_CODE	constant	private		The refusal code of a name ADR 0007 builds no identifier from.
@@ -78,22 +146,25 @@ sym	crates/family-rust/src/rust_names.rs	InputPartNames	struct	pub	4	The type of
 sym	crates/family-rust/src/rust_names.rs	NO_SEGMENT_CODE	constant	private		The refusal code of a name with no word to write an identifier from.
 sym	crates/family-rust/src/rust_names.rs	OperationInputNames	struct	pub	2	The types of the input of one operation.
 sym	crates/family-rust/src/rust_names.rs	RustNames	struct	pub		The names of an api's generated modules.
-sym	crates/family-rust/src/rust_names.rs	Scope	struct	private	9	The Rust names one module, struct or enum already holds, each with its place in the contract.
+sym	crates/family-rust/src/rust_names.rs	Scope	struct	private	10	The Rust names one module, struct or enum already holds, each with its place in the contract.
 sym	crates/family-rust/src/rust_names.rs	Scope.member_name	method	private	5	
-sym	crates/family-rust/src/rust_names.rs	Scope.new	method	private	12	
+sym	crates/family-rust/src/rust_names.rs	Scope.new	method	private	15	
 sym	crates/family-rust/src/rust_names.rs	Scope.planned_name	method	private	4	
 sym	crates/family-rust/src/rust_names.rs	Scope.role_name	method	private	3	
 sym	crates/family-rust/src/rust_names.rs	Scope.take	method	private	3	
-sym	crates/family-rust/src/rust_names.rs	Scope.type_name	method	private	9	The name of a type of the operation whose name has these `segments`.
+sym	crates/family-rust/src/rust_names.rs	Scope.type_name	method	private	11	The name of a type of the operation whose name has these `segments`.
 sym	crates/family-rust/src/rust_names.rs	enum_variants	function	private	4	
+sym	crates/family-rust/src/rust_names.rs	hook_names	module	private		
 sym	crates/family-rust/src/rust_names.rs	object_fields	function	private	2	
 sym	crates/family-rust/src/rust_names.rs	operation_input_names	function	private	2	
 sym	crates/family-rust/src/rust_names.rs	outcome_names	module	private		
 sym	crates/family-rust/src/rust_names.rs	param_fields	function	private	2	
 sym	crates/family-rust/src/rust_names.rs	param_location	function	pub(crate)		The place of `param`, one of the parameters `declared` at `at`.
-sym	crates/family-rust/src/rust_names.rs	rust_identifier	function	private	3	
+sym	crates/family-rust/src/rust_names.rs	rust_identifier	function	private	4	
 sym	crates/family-rust/src/rust_names.rs	rust_names	function	pub		The names of `ir`'s schemas, enums and operations.
+sym	crates/family-rust/src/rust_names.rs	table_name	function	private	4	The `static` that describes what has these `segments`, a name whose type was planned.
 sym	crates/family-rust/src/rust_names.rs	union_variants	function	private	4	
+sym	crates/family-rust/src/rust_names.rs	with_words	function	private	3	
 file	crates/family-rust/src/rust_struct.rs	The text of a generated struct, whose `Debug` never shows a sensitive value.
 sym	crates/family-rust/src/rust_struct.rs	StructDerives	struct	pub(crate)		The `derive` line of a struct.
 sym	crates/family-rust/src/rust_struct.rs	StructField	struct	pub(crate)		A field of a generated struct.
@@ -139,15 +210,17 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.call_with_array	method	pub(
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.field	method	pub	2	Writes the public field `name` of a struct.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.filled_lines	method	private	2	Writes `items` with a comma after each, as many to a line as fit.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.finish	method	pub		The text of the file.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub(crate)	6	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub(crate)	7	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.generic_block	method	pub(crate)		Writes the block of an item with type parameters.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.head_and_content	method	private	3	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.indented	method	pub		Writes `body` one level deeper.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.line	method	pub	10	Writes one line.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.lines	method	pub	2	Writes each of `lines`.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.list	method	private	4	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.list	method	private	5	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.new	method	pub		An empty file.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.struct_field	method	private	3	Writes `name: content,`, the content on its own line when both do not fit on one.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.struct_value	method	pub(crate)		Writes a struct value of `fields`, between `opening` and `closing`.
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.type_arguments	method	pub(crate)		Writes a type and its arguments, whose `opening` ends with `<` and whose `closing` starts with `>`.
 sym	crates/family-rust/src/rust_writer.rs	SHORT_ITEM_WIDTH	constant	private		The widest items of an array that `rustfmt` writes several to a line (`short_array_element_width_threshold`).
 sym	crates/family-rust/src/rust_writer.rs	STRUCT_VALUE_WIDTH	constant	private		The widest fields of a struct value `rustfmt` keeps on one line (`struct_lit_width`).
 sym	crates/family-rust/src/rust_writer.rs	call_width	function	private	4	The widest `arguments` of a call on one line: a lone one stays beside its call as far as the line goes.
@@ -165,7 +238,7 @@ sym	crates/family-rust/src/schemas_module.rs	TYPE_DERIVES	constant	private
 sym	crates/family-rust/src/schemas_module.rs	rename	function	private	4	The serde argument that gives `written` its name on the wire; none when it is the same.
 sym	crates/family-rust/src/schemas_module.rs	schemas_module	function	pub		The text of the `schemas` module of `ir`: its enums, then its schemas, each kind in the order of its ids.
 sym	crates/family-rust/src/schemas_module.rs	skip_when	function	private	3	
-file	crates/family-rust/src/validate_module.rs	The `validate` module: for each schema and enum of a request, the function that checks a value and converts it, and for each operation th...
+file	crates/family-rust/src/validate_module.rs	The `validate` module: for each schema and enum of a request or of a principal, the function that checks a value and converts it, and for...
 sym	crates/family-rust/src/validate_module.rs	CONVERSION_OPENING	constant	private		The runtime function that converts an object, up to the body of the closure it takes.
 sym	crates/family-rust/src/validate_module.rs	Member	struct	private	5	A member of an object: the field that keeps it, none for one that is only checked, and the call that reads it.
 sym	crates/family-rust/src/validate_module.rs	Member.binding	method	private	3	The start of the statement that reads the member.
@@ -173,24 +246,24 @@ sym	crates/family-rust/src/validate_module.rs	Member.value	method	private	26	The
 sym	crates/family-rust/src/validate_module.rs	PAST_EVERY_INTEGER	constant	private		2^53, just past the integers the runtime reads.
 sym	crates/family-rust/src/validate_module.rs	PATTERN_REFUSED_CODE	constant	private		
 sym	crates/family-rust/src/validate_module.rs	READER_NAMES	constant	private		The names a reader gives to its own values.
-sym	crates/family-rust/src/validate_module.rs	READER_SIGNATURE	constant	private		
+sym	crates/family-rust/src/validate_module.rs	READER_SIGNATURE	constant	private		The router names the reader of a principal, so the module of the api sees each of them.
 sym	crates/family-rust/src/validate_module.rs	RUNTIME_IMPORT	constant	private		
 sym	crates/family-rust/src/validate_module.rs	STATEMENT_INDENT	constant	private		The columns a statement of a reader starts at.
 sym	crates/family-rust/src/validate_module.rs	TYPES_IMPORT	constant	private		
 sym	crates/family-rust/src/validate_module.rs	ValidateModule	struct	private	2	
 sym	crates/family-rust/src/validate_module.rs	ValidateModule.condition	method	private	4	What holds for a value that keeps `check`; none when every value does, or for a pattern refused here.
-sym	crates/family-rust/src/validate_module.rs	ValidateModule.enumeration	method	private	4	
+sym	crates/family-rust/src/validate_module.rs	ValidateModule.enumeration	method	private	2	
 sym	crates/family-rust/src/validate_module.rs	ValidateModule.finish	method	private	2	
 sym	crates/family-rust/src/validate_module.rs	ValidateModule.member_call	method	private	2	
-sym	crates/family-rust/src/validate_module.rs	ValidateModule.object	method	private	6	
+sym	crates/family-rust/src/validate_module.rs	ValidateModule.object	method	private	5	
 sym	crates/family-rust/src/validate_module.rs	ValidateModule.pattern_constant	method	private	2	
-sym	crates/family-rust/src/validate_module.rs	ValidateModule.reader	method	private	5	
+sym	crates/family-rust/src/validate_module.rs	ValidateModule.reader	method	private	6	
 sym	crates/family-rust/src/validate_module.rs	ValidateModule.reader_of	method	private	4	Writes the reader of a type of the `schemas` module.
 sym	crates/family-rust/src/validate_module.rs	ValidateModule.scalar_reader	method	private	2	
-sym	crates/family-rust/src/validate_module.rs	ValidateModule.union	method	private	5	
+sym	crates/family-rust/src/validate_module.rs	ValidateModule.union	method	private	4	
 sym	crates/family-rust/src/validate_module.rs	WRITTEN_FORMS	constant	private		The forms the shared plan refuses for the other validators targets, and that the types of this library hold.
 sym	crates/family-rust/src/validate_module.rs	bound	function	private	6	A bound of the contract as a literal of the type of the value.
-sym	crates/family-rust/src/validate_module.rs	input_directions	function	private	3	
+sym	crates/family-rust/src/validate_module.rs	checked_types	module	private		
 sym	crates/family-rust/src/validate_module.rs	item_range	function	private	2	
 sym	crates/family-rust/src/validate_module.rs	keys_of	function	private		The names on the wire of the members `fields`, as literals.
 sym	crates/family-rust/src/validate_module.rs	known_name	function	private	10	
@@ -198,7 +271,7 @@ sym	crates/family-rust/src/validate_module.rs	layout	function	private	2	The plan
 sym	crates/family-rust/src/validate_module.rs	local	function	private	5	The variable that holds the field `name`; no planned name ends with an underscore.
 sym	crates/family-rust/src/validate_module.rs	operation_readers	module	private		
 sym	crates/family-rust/src/validate_module.rs	unlike_its_type	function	private	3	
-sym	crates/family-rust/src/validate_module.rs	validate_module	function	pub		The text of the `validate` module of `ir`: its enums, its objects, its unions, then its operations.
+sym	crates/family-rust/src/validate_module.rs	validate_module	function	pub	2	The text of the `validate` module of `ir`: its enums, its objects, its unions, then its operations.
 sym	crates/family-rust/src/validate_module.rs	values_of	function	private	2	The fields of the struct value the reader of `members` converts to.
 sym	crates/family-rust/src/validate_module.rs	write_checks	function	private	2	Writes the call that reads each of `members`.
 sym	crates/family-rust/src/validate_module.rs	write_conversion	function	private	2	Writes the struct value of a reader.

@@ -1,5 +1,5 @@
 // Runs the generated readers of the agreement contract. A test module of `validate` holds this file, since the
-// readers are private to it.
+// readers are private to the module of the api.
 
 use ::seampact_runtime::{
     BodyContract, Headers, InputValue, Invalid, Issue, Issues, PathSegment, PathTemplate, RawBody,

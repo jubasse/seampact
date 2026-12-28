@@ -9,6 +9,7 @@ publish.workspace = true
 
 [dependencies]
 indexmap.workspace = true
+seampact-code-model.workspace = true
 seampact-diagnostics.workspace = true
 seampact-family-typescript.workspace = true
 seampact-family-validators.workspace = true

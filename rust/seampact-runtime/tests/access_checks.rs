@@ -1,11 +1,15 @@
 //! Steps 2 to 5 of the check order: the credentials of a request, and what the app's access hooks answer.
 
+use std::cell::Cell;
+
 use seampact_runtime::{
     AbsentMember, ApiContract, Authentication, CredentialLocation, CredentialSource, Credentials,
-    Decision, ErrorContract, ErrorFormat, Failure, Headers, IdentityContract, Issue, Issues,
-    ObjectTemplate, OperationContract, RefusalContract, RefusalRole, RequestPart, ScopeResolution,
+    Decision, ErrorContract, ErrorFormat, Failure, Headers, IdentityContract, InputValue, Invalid,
+    Issues, ObjectTemplate, OperationContract, RefusalContract, RefusalRole, ScopeResolution,
     Template,
 };
+use serde::{Serialize, Serializer};
+use serde_json::json;
 
 static SOURCES: &[CredentialSource] = &[
     CredentialSource::new("token", CredentialLocation::Bearer),
@@ -196,6 +200,23 @@ fn a_csrf_header_is_not_asked_of_a_read_nor_beside_another_credential() {
 }
 
 #[test]
+fn a_test_builds_the_credentials_a_request_carries() {
+    let headers = Headers::from_iter([
+        ("cookie", "sid=s1"),
+        ("x-api-key", ""),
+        ("x-csrf-token", "c1"),
+    ]);
+    let built = Credentials::new([("session", "s1".to_owned()), ("apiKey", String::new())]);
+
+    assert_eq!(carried(&built), [None, Some("s1"), None]);
+    assert_eq!(built.csrf_token(), None);
+    assert_eq!(
+        built.with_csrf_token("c1"),
+        WRITER.required_credentials(&headers).expect("a session")
+    );
+}
+
+#[test]
 fn debug_shows_the_schemes_of_the_credentials_only() {
     let headers = Headers::from_iter([("cookie", "sid=s3cret"), ("x-csrf-token", "t0ken")]);
     let shown = format!("{:?}", WRITER.required_credentials(&headers));
@@ -207,20 +228,70 @@ fn debug_shows_the_schemes_of_the_credentials_only() {
     );
 }
 
+/// A principal that counts how often it is serialized.
+#[derive(Debug)]
+struct CountedPrincipal {
+    id: String,
+    serializations: Cell<usize>,
+}
+
+impl CountedPrincipal {
+    fn new(id: &str) -> Self {
+        Self {
+            id: id.to_owned(),
+            serializations: Cell::new(0),
+        }
+    }
+}
+
+impl Serialize for CountedPrincipal {
+    fn serialize<Target: Serializer>(
+        &self,
+        serializer: Target,
+    ) -> Result<Target::Ok, Target::Error> {
+        self.serializations.set(self.serializations.get() + 1);
+
+        json!({ "id": self.id }).serialize(serializer)
+    }
+}
+
+/// The reader the generator writes for the schema of the principal, whose id is not empty.
+fn read_principal(
+    value: &InputValue<'_>,
+    issues: &mut Issues,
+) -> Result<CountedPrincipal, Invalid> {
+    let object = value.object(issues)?;
+    let id = object.required("id", issues, |value, issues| {
+        let text = value.text(issues)?;
+
+        value.check(!text.is_empty(), "minLength", issues);
+
+        Ok(text.to_owned())
+    });
+
+    Ok(CountedPrincipal::new(&id?))
+}
+
+#[test]
+fn a_principal_of_its_schema_is_serialized_once() {
+    let principal = CountedPrincipal::new("u_1");
+    let checked = READER.checked_principal(&principal, read_principal);
+
+    assert_eq!(checked.expect("a principal"), json!({ "id": "u_1" }));
+    assert_eq!(principal.serializations.get(), 1);
+}
+
 #[test]
 fn a_principal_off_its_schema_is_the_api_s_500_that_names_no_value() {
-    let mut issues = Issues::new();
-    issues.push(Issue::new(RequestPart::Body, "/id", "type"));
-    issues.push(Issue::new(RequestPart::Body, "/roles/0", "enum"));
-
-    let answer = OPERATION.failure_reply(READER.invalid_principal(&issues));
+    let refused = READER.checked_principal(&CountedPrincipal::new(""), read_principal);
+    let answer = OPERATION.failure_reply(refused.expect_err("an empty id"));
 
     assert_eq!(answer.reply.status(), 500);
     assert_eq!(
         answer.unexpected.map(|cause| cause.to_string()).as_deref(),
         Some(
             "the authenticate hook of the identity 'user' answered a principal that does not match its schema \
-             'UserPrincipal' (issues at '/id', '/roles/0'). Return a principal of that schema."
+             'UserPrincipal' (issues at '/id'). Return a principal of that schema."
         )
     );
 }

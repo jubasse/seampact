@@ -75,6 +75,7 @@ The samples come from `updateTask` of the reference contract (`PATCH /v1/channel
 
 ```rust
 #![allow(clippy::enum_variant_names, clippy::large_enum_variant, clippy::upper_case_acronyms)]
+#![allow(clippy::wrong_self_convention)]
 #![allow(dead_code, unused_imports)]
 
 pub mod handlers;
@@ -83,7 +84,7 @@ pub mod schemas;
 mod validate;
 ```
 
-The two rustc lints fired in an app that uses part of the module. The three clippy lints fire on enums whose names and sizes come from the contract. It is `allow`, not `expect`, since nothing fires in the crate layout. An app that sets one of them to `forbid` needs that layout.
+The two rustc lints fired in an app that uses part of the module. Three clippy lints fire on enums whose names and sizes come from the contract, and the fourth on the method of an operation named `fromTemplate`. It is `allow`, not `expect`, since nothing fires in the crate layout. An app that sets one of them to `forbid` needs that layout.
 
 `schemas.rs` and `operations.rs` are never re-exported flat, since a schema and an operation type may share a name (`GetTasksBatchInput`).
 
@@ -149,8 +150,10 @@ pub trait TasksEndpoints: Send + Sync + 'static {
 pub trait TasksHooks: Send + Sync + 'static {
     type ChannelScope: Send + Sync + 'static;
 
-    fn authenticate_user(&self, request: AuthenticateUser<'_>)
-        -> impl Future<Output = Authentication<UserPrincipal, UserDenial>> + Send;
+    fn authenticate_user(
+        &self,
+        request: AuthenticateUser<'_>,
+    ) -> impl Future<Output = Authentication<schemas::UserPrincipal, UserDenial>> + Send;
 }
 ```
 
@@ -160,11 +163,20 @@ pub trait TasksHooks: Send + Sync + 'static {
 pub trait TasksInputRules: Send + Sync + 'static {
     fn update_task(
         &self,
-        input: &UpdateTaskInput,
-    ) -> impl Future<Output = Result<Vec<Violation>, Box<dyn ::std::error::Error + Send + Sync>>> + Send {
+        input: &operations::UpdateTaskInput,
+    ) -> impl ::std::future::Future<Output = InputRuleResult> + Send {
+        let _ = input;
+
         async { Ok(Vec::new()) }
     }
 }
+
+pub type InputRuleResult = Result<Vec<Violation>, Box<dyn ::std::error::Error + Send + Sync>>;
+
+pub static UPDATE_TASK_NAMES: InputNames = InputNames::new(&[
+    (RequestPart::Path, WireShape::Object(&UPDATE_TASK_PATH_FIELDS)),
+    (RequestPart::Body, WireShape::Object(&UPDATE_TASK_SCHEMA)),
+]);
 ```
 
 `router.rs`, the part the app calls:
@@ -192,9 +204,13 @@ On actix-web the traits drop `Send`, `Sync` and `+ Send`, while the boxed errors
 - A type that holds a sensitive value gets a written `Debug` that prints `[redacted]`, the list being ADR 0023's [Redaction](0023-laravel-target/09-redaction.md). Serializing it still shows the value.
 - Every operation returns its generated `UpdateTaskResult`, an enum with one variant per success status, even with a single one. Each variant holds a struct with the body and the declared response headers; those the boundary writes itself, such as `Idempotency-Replayed`, are not among them. `From<Task>` is generated when the only success is a body without headers, so a handler writes `Ok(task.into())`. An undeclared status or code cannot be written. The error enums implement `Error` by hand, so the app needs no `thiserror`.
 - The app implements `From<AppError> for UpdateTaskErrors` to use `?`. `Internal` answers the api's 500 and calls the `on_unexpected_error` hook. `actix_web::Error` is not `Send`, so an actix-web app maps it first.
-- The principal is the generated struct of the contract (`UserPrincipal`): the boundary validates it and reads its members for scopes and the idempotency key (ADR 0012). The value of a resolved scope is an associated type, so the app's own. Record loaders wait, as on the other servers and for the reason ADR 0032 gives: a later release adds them through an entry key that names the resource types.
+- The principal is the generated struct of the contract (`UserPrincipal`): the boundary validates it and reads its members for scopes and the idempotency key (ADR 0012). `validate.rs` holds the readers of what it reaches; a principal that breaks its schema is the api's 500, reported with the pointers of the issues and never a value, and one that keeps it is serialized once. The value of a resolved scope is an associated type, so the app's own. Record loaders wait, as on the other servers and for the reason ADR 0032 gives: a later release adds them through an entry key that names the resource types.
 
 `TasksHooks` has one method per identity, right (`decide_right_<name>`), rule (`decide_rule_<name>`) and scope the api uses, so a right and a rule of one name do not clash. The three hook results (authenticate, decide, resolve scope) also have an `Internal` variant for an unexpected failure, never read as allow. `on_unexpected_error` is its only method with a default body. It logs through `tracing`, by way of the runtime, and so do the boundary's own messages.
+
+An identity without `errors` always has the api's error of the role `unauthenticated` in its denial enum, asked by an operation or not, so an operation added later renames nothing; on a route with `onRefused: anonymous` the router reads any `Denied` as a guest.
+
+Each hook takes one request struct, generated beside the trait (`AuthenticateUser`). The framework's view of the request in it is the `HookRequest` type of the adapter's crate, whose path the generator receives.
 
 The idempotency store is an argument of `router(..)` and `TasksRoutes::new(..)`, an `Arc<S>` the app builds once in `main`, never a member of the hooks. The argument exists only when an operation needs it.
 
@@ -329,7 +345,7 @@ ADR 0028 writes a rule in the configured validator library. Rust has none here, 
 - `NoRules` is the empty implementation;
 - a misspelt operation, a missing part and a rule on a relay do not compile, which replaces ADR 0028's boot refusals.
 
-The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationErrors, table)`, for an app that keeps that crate inside its method. `validator` names Rust fields, even with serde renames, so `rules.rs` carries a table of wire names, looked up by path: a field name alone would mix two nested types. The app derives `Validate` on its own struct, with the generated field names; a path the table lacks points at its nearest known parent, and so does a map's entry, since `validator` numbers entries without giving their keys. The table is a graph of `static` values, so a type that contains itself has one. A rule on the whole input points at the body, or at the first part when there is none. Rejected: `ValidationErrors` as the return type, which imposes the crate and its minimum Rust on every app. The version of `validator` is part of the crate's public API: a later incompatible one gets a second feature beside this one.
+The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationErrors, table)`, for an app that keeps that crate inside its method. `validator` names Rust fields, even with serde renames, so `rules.rs` carries a table of wire names, looked up by path: a field name alone would mix two nested types. The app derives `Validate` on its own struct, with the generated field names; a path the table lacks points at its nearest known parent, and so do a map's entry, since `validator` numbers entries without giving their keys, and a union's member, which depends on the variant. The table is a graph of `static` values, so a type that contains itself has one. A rule on the whole input points at the body, or at the first part when there is none. Rejected: `ValidationErrors` as the return type, which imposes the crate and its minimum Rust on every app. The version of `validator` is part of the crate's public API: a later incompatible one gets a second feature beside this one.
 
 ### The boot check
 
@@ -378,11 +394,17 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate`, actix-web | more than 16 parameters in one path (`path.parameters.tooMany.unsupported`), where actix-web panics | shorten the path |
 | `generate`, actix-web | two entries with equal or nested base paths that both keep `catchAll: true` (`path.base.shared.unsupported`) | set `catchAll: false` on one |
 | `generate` | an input field right whose policy is `strip` (`fieldRight.inputPolicy.strip.unsupported`), until the first beta | set the policy to `reject`, or remove the operation from `operations` |
+| `generate` | a sort key restricted by a right (`paging.sortKey.right.unsupported`) | leave the key out of `sortable`, or remove the operation from `operations` |
+| `generate` | a right, rule or scope asked by callers of two principal schemas (`right.principals.unsupported`, `rule.principals.unsupported`, `scope.principals.unsupported`): a hook takes one caller type | give the identities one principal schema, or remove the operation from `operations` |
+| `generate` | a right on a scope asked of another value than the resolved scope, or whose subject comes from the host, the subdomain, the client address or a resolver (`right.subject.source.unsupported`): the request of the hook holds the resolved scope, never an id | ask it of the resolved scope, or remove the operation from `operations` |
+| `generate` | a denial whose delay header differs between the operations that ask one right or rule (`denial.retryHeader.unsupported`) | declare one header |
 | `generate` | two items of one module, struct or trait equal after casing and the trailing `_` (`name.collision`) | rename one |
 | `generate` | an operation with principal bindings (step 8 of the check order) or principal requirements (step 3), as every server target does until a contract needs them | remove them, or the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |
 | the generated route, on the request | a nest or a scope around the contract routes | set the entry's `mount` |
 | waits for an app that needs it | form, multipart, download and redirect bodies; native access (`artefacts.accessHooks: false`); native OpenAPI annotations; `time` and `chrono` types; every IR form absent from the reference contract | |
+
+A principal is held to the formats a request is: a format no reader checks in a request (`email`, `uri`, `date`) is refused in a principal too, by the same code (`scalar.format.unsupported`).
 
 ### The consumer and the proof
 
@@ -404,6 +426,8 @@ Each lane is one PR, in this order.
 | axum-3 | paging, throttle, cache and version headers, field rights, signed routes, relays, absolute URLs, a signed-webhook helper | the suite over every operation, with an empty refusal list; the redaction test |
 | actix-1 | first the fallible constructor with per-worker state, then `seampact-actix-web` and the actix-web target | a compiled app holding an `Rc` per worker and one store for all; the golden on 1.89 with tokio 1.54 |
 | actix-2 | the sample app, `docs/backend/actix-web.md`, the workflow | the suite over every operation; the `OPERATIONS` test; the shutdown test |
+
+The hooks of axum-1 already take the throttle bucket type of the runtime; the throttling itself comes with axum-3.
 
 If actix-1 shows that the constructor cannot work as written, this ADR is amended before the lane goes on.
 

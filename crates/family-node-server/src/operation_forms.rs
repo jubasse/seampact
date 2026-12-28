@@ -3,10 +3,9 @@
 
 use std::collections::HashSet;
 
+use seampact_code_model::{RequirementMember, asked_requirements};
 use seampact_ir::{ContractIr, Operation};
 use seampact_target::{IrLocation, NotGeneratedForm, Refusal, refuse_not_generated_yet};
-
-use crate::asked_requirements::{RequirementMember, asked_requirements};
 
 const SCOPES_MEMBER: &str = "scopes";
 

@@ -118,6 +118,32 @@ impl RustWriter {
         self.list(opening, arguments, closing, width, LastItem::WithComma);
     }
 
+    /// Writes a type and its arguments, whose `opening` ends with `<` and whose `closing` starts with `>`.
+    pub(crate) fn type_arguments(&mut self, opening: &str, arguments: &[String], closing: &str) {
+        self.list(opening, arguments, closing, LINE_WIDTH, LastItem::WithComma);
+    }
+
+    /// Writes the block of an item with type parameters. `body` writes something.
+    pub(crate) fn generic_block(
+        &mut self,
+        head: &str,
+        parameters: &[String],
+        body: impl FnOnce(&mut Self),
+    ) {
+        let opening = format!("{head}<");
+        let one_line = format!("{opening}{}>", parameters.join(", "));
+
+        if self.fits(&one_line) && !self.fits(&format!("{one_line} {{")) {
+            self.line(&one_line);
+            self.line("{");
+        } else {
+            self.type_arguments(&opening, parameters, "> {");
+        }
+
+        self.indented(body);
+        self.line("}");
+    }
+
     /// Writes `head`, then a call, on the line below when its opening does not fit beside `head`.
     pub(crate) fn call_after(
         &mut self,
