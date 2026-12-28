@@ -127,6 +127,17 @@ func TestAPI_FailureTheContractDoesNotDeclare(t *testing.T) {
 		})
 	}
 
+	update.Errors[1].RequiredParams = []string{"kind"}
+
+	var noParams *lockedParams
+
+	for name, params := range map[string]any{"none": nil, "a nil pointer": noParams, "an empty object": map[string]any{}, "no object": 3} {
+		failure := api.failure(update, lockedError{api: "tasks", code: "tasks.locked", params: params})
+		if failure.reply.Status != 500 || failure.unexpected == nil || !strings.Contains(failure.unexpected.Error(), `without its required parameter "kind"`) {
+			t.Errorf("parameters that are %s: got %d and %v", name, failure.reply.Status, failure.unexpected)
+		}
+	}
+
 	if failure := api.failure(update, fmt.Errorf("save: %w", errDatabase)); !errors.Is(failure.unexpected, errDatabase) {
 		t.Errorf("got %v, want the app's own error inside", failure.unexpected)
 	}

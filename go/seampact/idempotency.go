@@ -10,7 +10,8 @@ import (
 	"time"
 )
 
-// storeCallTimeout bounds each call of an idempotency store, which no disconnect ends.
+// storeCallTimeout is the deadline each call of an idempotency store is given, since no disconnect ends it. A store that
+// ignores its context is waited for.
 const storeCallTimeout = 5 * time.Second
 
 const (
@@ -34,7 +35,7 @@ type IdempotencyContract struct {
 }
 
 // Caller is the authenticated caller of a request, so the keys of two callers never meet. Its zero value is an
-// anonymous one. For generated code.
+// anonymous one, also on an operation that authenticates some of its callers. For generated code.
 type Caller struct {
 	redacted
 
@@ -135,6 +136,13 @@ func (x *Exchange) newClaim(contract *IdempotencyContract, clientKey string, cal
 			return IdempotencyClaim{}, &hookError{cause: fmt.Errorf("the principal of the identity %q is not JSON: %w", caller.Identity, err)}
 		}
 
+		if principal.kind == kindNull {
+			return IdempotencyClaim{}, &hookError{cause: fmt.Errorf(
+				"the identity %q has no principal, so its callers would share their keys; claim for the zero Caller when the caller is anonymous",
+				caller.Identity,
+			)}
+		}
+
 		parts.principal = &principal
 	}
 
@@ -181,7 +189,7 @@ func (x *Exchange) settleClaim(reply StoredResponse) {
 		return
 	}
 
-	// The handler has run: from here on the claim is never released, or a retry would run it again.
+	// Once the reply is kept, or may be, the claim is never released: a retry would run the handler again.
 	x.claim = nil
 
 	// The middleware may change the header it is given.

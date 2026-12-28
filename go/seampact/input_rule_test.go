@@ -53,6 +53,37 @@ func TestApplyRule(t *testing.T) {
 	}
 }
 
+func TestApplyRule_LeavesOutAPointerThatIsNone(t *testing.T) {
+	log := logged(t)
+	loggedPointers = onceLog{}
+
+	for pointer, want := range map[string]string{
+		"":                "",
+		"/":               "/",
+		"/tags/0/a~1b~0c": "/tags/0/a~1b~0c",
+		"/é":              "/é",
+		"title":           "",
+		"/a~b":            "",
+		"/a~":             "",
+		"/a\xff":          "",
+	} {
+		outcome := applyTo(newBoundary(t, `{}`), func(context.Context, taskPath) ([]Violation, error) {
+			return []Violation{{Rule: "closed", Pointer: pointer}}, nil
+		})
+
+		wanted := `{"in":"path","pointer":"` + want + `","rule":"app.closed"}`
+		if outcome.Response.Status != 400 || !strings.Contains(string(outcome.Response.Body), wanted) {
+			t.Errorf("%q: got %d %s, want %s", pointer, outcome.Response.Status, outcome.Response.Body, wanted)
+		}
+	}
+
+	assertLogged(t, log, "level=WARN", "no JSON Pointer", "rule=closed")
+
+	if lines := strings.Count(log.String(), "\n"); lines != 1 {
+		t.Errorf("got %d lines for one rule, want 1", lines)
+	}
+}
+
 func TestApplyRule_AnErrorIsUnexpected(t *testing.T) {
 	declared := &nilableError{code: "tasks.locked"}
 	served := newBoundary(t, `{}`)
@@ -105,19 +136,19 @@ func TestRuleOnTheWire(t *testing.T) {
 	}
 }
 
-func TestRuleLog_LogsEachRuleOnce(t *testing.T) {
+func TestOnceLog_LogsEachRuleOnce(t *testing.T) {
 	t.Parallel()
 
 	var (
-		log    ruleLog
+		log    onceLog
 		firsts atomic.Int64
 		group  sync.WaitGroup
 	)
 
 	for range 8 {
 		group.Go(func() {
-			for position := range 2 * maxLoggedRules {
-				if log.isFirst(loggedRule{name: strings.Repeat("a", position)}) {
+			for position := range 2 * maxLoggedOnce {
+				if log.isFirst(loggedPlace{rule: strings.Repeat("a", position)}) {
 					firsts.Add(1)
 				}
 			}
@@ -126,8 +157,8 @@ func TestRuleLog_LogsEachRuleOnce(t *testing.T) {
 
 	group.Wait()
 
-	if got := firsts.Load(); got != maxLoggedRules {
-		t.Errorf("logged %d rules, want %d", got, maxLoggedRules)
+	if got := firsts.Load(); got != maxLoggedOnce {
+		t.Errorf("logged %d rules, want %d", got, maxLoggedOnce)
 	}
 }
 

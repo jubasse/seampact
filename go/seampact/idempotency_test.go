@@ -3,6 +3,7 @@ package seampact
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"runtime"
 	"slices"
@@ -236,6 +237,9 @@ func TestClaim_EndsWithTheReply(t *testing.T) {
 	}{
 		{"an error of the handler", false, fail(&nilableError{code: "tasks.locked"}), 409, "complete"},
 		{"an error no cache may keep", true, fail(&nilableError{code: "tasks.locked"}), 409, "abandon"},
+		{"an error without its parameters", false, fail(&nilableError{code: "tasks.incomplete"}), 500, "abandon"},
+		{"a reply without a status", false, func(*Exchange) (StoredResponse, error) { return StoredResponse{}, nil }, 500, "abandon"},
+		{"a reply that ends nothing", false, func(*Exchange) (StoredResponse, error) { return StoredResponse{Status: 103}, nil }, 500, "abandon"},
 		{"an unknown error", false, fail(errors.New("unknown")), 500, "abandon"},
 		{"an input rule", false, func(x *Exchange) (StoredResponse, error) {
 			issues := Issues{}
@@ -252,6 +256,8 @@ func TestClaim_EndsWithTheReply(t *testing.T) {
 			store := &memoryStore{}
 			served := newIdempotentBoundary(t, `{"note":"hi"}`)
 			served.operation.Errors[1].Sensitive = test.sensitive
+			served.operation.Errors = append(served.operation.Errors,
+				&ErrorContract{Code: "tasks.incomplete", Status: 409, Nature: "refused", RequiredParams: []string{"kind"}})
 
 			if outcome := served.serve(claimed(store, test.handler)); outcome.Response.Status != test.status {
 				t.Errorf("got %d, want %d", outcome.Response.Status, test.status)
@@ -400,6 +406,31 @@ func TestClaim_RefusesAStoresBadAnswer(t *testing.T) {
 	assertReply(t, outcome.Response, 204, http.Header{"Idempotency-Replayed": {"true"}}, "")
 }
 
+func TestClaim_ReportsAStoreThatFailsOnceTheClientIsGone(t *testing.T) {
+	received, disconnect := context.WithCancel(t.Context())
+	store := &memoryStore{begun: func(context.Context) error {
+		disconnect()
+
+		return fmt.Errorf("pool closed: %w", context.Canceled)
+	}}
+	served := newIdempotentBoundary(t, `{"note":"hi"}`)
+	served.current = func() context.Context { return received }
+
+	served.assertInternalError(t, served.serve(claimed(store, unreachedStep(t))), 1)
+}
+
+func TestClaim_KeepsItsReplyWhenTheLogPanics(t *testing.T) {
+	loggedByAPanic(t)
+
+	store := &memoryStore{completed: func(context.Context) error { return errDatabase }}
+	served := newIdempotentBoundary(t, `{"note":"hi"}`)
+	served.request.ReportUnexpected = nil
+
+	if outcome := served.serve(claimed(store, answerOK)); outcome.Response.Status != 200 {
+		t.Errorf("got %d, want the reply all the same", outcome.Response.Status)
+	}
+}
+
 func TestClaim_WithoutAKeyCallsNoStore(t *testing.T) {
 	store := &memoryStore{}
 	served := newIdempotentBoundary(t, `{"note":"hi"}`)
@@ -440,12 +471,15 @@ func TestClaim_KeepsTwoCallersApart(t *testing.T) {
 		}
 	}
 
-	unwritable := Caller{Identity: "user", Principal: func() {}}
-	served := newIdempotentBoundary(t, `{"note":"hi"}`)
+	var anonymous *taskPayload
 
-	served.assertInternalError(t, served.serve(func(x *Exchange) (StoredResponse, error) {
-		_, _, err := x.Claim(store, unwritable)
+	for _, unusable := range []any{func() {}, nil, anonymous} {
+		served := newIdempotentBoundary(t, `{"note":"hi"}`)
 
-		return StoredResponse{}, err
-	}), 1)
+		served.assertInternalError(t, served.serve(func(x *Exchange) (StoredResponse, error) {
+			_, _, err := x.Claim(store, Caller{Identity: "user", Principal: unusable})
+
+			return StoredResponse{Status: 204}, err
+		}), 1)
+	}
 }

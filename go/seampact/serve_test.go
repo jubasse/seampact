@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"strings"
@@ -279,14 +280,28 @@ func TestServe_ACancelledContext(t *testing.T) {
 		served.assertInternalError(t, outcome, 1)
 	})
 
-	t.Run("the client is gone and the app fails otherwise", func(t *testing.T) {
-		served := newBoundary(t, `{}`)
-		ctx, cancel := context.WithCancel(t.Context())
-		served.current = func() context.Context { return ctx }
+	for _, test := range []struct {
+		name    string
+		fail    func(cancelled error) error
+		reports int
+	}{
+		{"wraps it", func(cancelled error) error { return fmt.Errorf("load the task: %w", cancelled) }, 0},
+		{"joins two of them", func(cancelled error) error { return errors.Join(cancelled, fmt.Errorf("roll back: %w", cancelled)) }, 0},
+		{"fails otherwise", func(error) error { return errDatabase }, 1},
+		{"fails otherwise too", func(cancelled error) error { return errors.Join(errDatabase, cancelled) }, 1},
+		{"has a hook that answers twice", func(cancelled error) error { return Decide(Allow, cancelled) }, 1},
+	} {
+		t.Run("the client is gone and the app "+test.name, func(t *testing.T) {
+			served := newBoundary(t, `{}`)
+			ctx, cancel := context.WithCancel(t.Context())
+			served.current = func() context.Context { return ctx }
 
-		cancel()
-		served.assertInternalError(t, served.serve(func(*Exchange) (StoredResponse, error) { return StoredResponse{}, errDatabase }), 1)
-	})
+			cancel()
+			served.assertInternalError(t, served.serve(func(*Exchange) (StoredResponse, error) {
+				return StoredResponse{}, test.fail(ctx.Err())
+			}), test.reports)
+		})
+	}
 }
 
 func TestServe_GivesTheContextAHookLeaves(t *testing.T) {
@@ -347,17 +362,51 @@ func TestServe_SurvivesTheAppsFunction(t *testing.T) {
 	assertLogged(t, log, "panic: the database", "no sink")
 }
 
-func TestServe_NamesTheDecompressionMiddleware(t *testing.T) {
-	log := logged(t)
-	served := newBoundary(t, `{}`)
-	served.request.Header.Set("Content-Encoding", "gzip")
+// panickingLog is the slog handler of an app that panics.
+type panickingLog struct{ slog.Handler }
 
-	outcome := served.serve(unreachedStep(t))
-	if outcome.Response.Status != 400 || len(served.reports) > 0 {
-		t.Errorf("got %d and the reports %v, want a 400", outcome.Response.Status, served.reports)
+func (panickingLog) Enabled(context.Context, slog.Level) bool { return true }
+
+func (panickingLog) Handle(context.Context, slog.Record) error { panic("no disk") }
+
+func loggedByAPanic(t *testing.T) {
+	t.Helper()
+
+	previous := slog.Default()
+
+	slog.SetDefault(slog.New(panickingLog{}))
+	t.Cleanup(func() { slog.SetDefault(previous) })
+}
+
+func TestServe_SurvivesTheAppsLog(t *testing.T) {
+	loggedByAPanic(t)
+
+	served := newBoundary(t, `{}`)
+	served.request.ReportUnexpected = nil
+
+	served.assertInternalError(t, served.serve(func(*Exchange) (StoredResponse, error) { return StoredResponse{}, errDatabase }), 0)
+	served.assertInternalError(t, served.serve(func(*Exchange) (StoredResponse, error) { panic(errDatabase) }), 0)
+}
+
+func TestServe_NamesTheDecompressionMiddlewareOnce(t *testing.T) {
+	log := logged(t)
+	loggedGzip = onceLog{}
+
+	for range 2 {
+		served := newBoundary(t, `{}`)
+		served.request.Header.Set("Content-Encoding", "gzip")
+
+		outcome := served.serve(unreachedStep(t))
+		if outcome.Response.Status != 400 || len(served.reports) > 0 {
+			t.Errorf("got %d and the reports %v, want a 400", outcome.Response.Status, served.reports)
+		}
 	}
 
 	assertLogged(t, log, "level=WARN", "decompression middleware")
+
+	if lines := strings.Count(log.String(), "\n"); lines != 1 {
+		t.Errorf("got %d lines for one operation, want 1", lines)
+	}
 }
 
 func TestRefuseUnchecked(t *testing.T) {

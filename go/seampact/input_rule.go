@@ -4,7 +4,6 @@ import (
 	"context"
 	"log/slog"
 	"regexp"
-	"sync"
 	"unicode/utf8"
 )
 
@@ -12,7 +11,8 @@ import (
 type Violation struct {
 	// Rule is the rule's name, written app.<rule> on the wire: a letter, then up to 63 letters, digits, '_', '.' or '-'.
 	Rule string
-	// Pointer is the JSON Pointer of the value inside that part, by its names on the wire, empty for the whole of it.
+	// Pointer is the JSON Pointer of the value inside that part, by its names on the wire, as /tags/0, empty for the whole of
+	// it. The issue goes out without a text that is no JSON Pointer, and the log says so.
 	Pointer string
 }
 
@@ -20,14 +20,13 @@ const (
 	appRulePrefix  = "app."
 	unnamedAppRule = appRulePrefix + "invalid"
 	maxShownRule   = 64
-	// maxLoggedRules bounds the memory of an app that builds its names at run time.
-	maxLoggedRules = 100
 )
 
 var (
-	usableRule = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_.-]{0,63}$`)
-	// loggedRules are those already logged for their name.
-	loggedRules ruleLog
+	usableRule  = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_.-]{0,63}$`)
+	jsonPointer = regexp.MustCompile(`^(?:/(?:[^~/]|~[01])*)*$`)
+	// loggedRules and loggedPointers are the rules already logged for their name and for a pointer.
+	loggedRules, loggedPointers onceLog
 )
 
 // ApplyRule gives a part of a valid input to the app's rule, nil for none, and adds what it refuses to the issues. Its
@@ -50,7 +49,7 @@ func ApplyRule[Input any](
 			return nil
 		}
 
-		issues.add(Issue{In: in, Pointer: violation.Pointer, Rule: x.ruleOnTheWire(violation.Rule)})
+		issues.add(Issue{In: in, Pointer: x.pointerOnTheWire(violation), Rule: x.ruleOnTheWire(violation.Rule)})
 	}
 
 	return nil
@@ -64,13 +63,31 @@ func (x *Exchange) ruleOnTheWire(name string) string {
 
 	shown := shownRule(name)
 
-	if loggedRules.isFirst(loggedRule{api: x.api.ID, operation: x.operation.ID, name: shown}) {
-		slog.WarnContext(x.Context(), "seampact: an app input rule has no usable name, so its issue is "+unnamedAppRule+
+	if loggedRules.isFirst(loggedPlace{api: x.api.ID, operation: x.operation.ID, rule: shown}) {
+		writeLog(x.Context(), slog.LevelWarn, "seampact: an app input rule has no usable name, so its issue is "+unnamedAppRule+
 			"; name it with a letter, then up to 63 letters, digits, '_', '.' or '-', and not with a UUID",
 			"api", x.api.ID, "operation", x.operation.ID, "rule", shown)
 	}
 
 	return unnamedAppRule
+}
+
+// pointerOnTheWire is empty for a text that is no JSON Pointer. The log names the rule only: a pointer may hold what the
+// client sent.
+func (x *Exchange) pointerOnTheWire(violation Violation) string {
+	if utf8.ValidString(violation.Pointer) && jsonPointer.MatchString(violation.Pointer) {
+		return violation.Pointer
+	}
+
+	shown := shownRule(violation.Rule)
+
+	if loggedPointers.isFirst(loggedPlace{api: x.api.ID, operation: x.operation.ID, rule: shown}) {
+		writeLog(x.Context(), slog.LevelWarn, "seampact: an app input rule gave a text that is no JSON Pointer, so its issue has none"+
+			"; start each step with '/', and write '~' as ~0 and '/' as ~1 inside a name",
+			"api", x.api.ID, "operation", x.operation.ID, "rule", shown)
+	}
+
+	return ""
 }
 
 func shownRule(name string) string {
@@ -80,29 +97,4 @@ func shownRule(name string) string {
 	}
 
 	return name[:end]
-}
-
-type loggedRule struct{ api, operation, name string }
-
-// ruleLog remembers what is logged, so that a request does not write a line each time.
-type ruleLog struct {
-	mutex sync.Mutex
-	seen  map[loggedRule]struct{}
-}
-
-func (l *ruleLog) isFirst(rule loggedRule) bool {
-	l.mutex.Lock()
-	defer l.mutex.Unlock()
-
-	if _, isSeen := l.seen[rule]; isSeen || len(l.seen) >= maxLoggedRules {
-		return false
-	}
-
-	if l.seen == nil {
-		l.seen = map[loggedRule]struct{}{}
-	}
-
-	l.seen[rule] = struct{}{}
-
-	return true
 }

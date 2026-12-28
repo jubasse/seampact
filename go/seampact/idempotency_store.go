@@ -10,6 +10,9 @@ import (
 //
 // Complete and Abandon change only a claim that still has the same owner. Every claim expires, since a crash releases
 // none.
+//
+// The context of a call outlives the client: a disconnect does not cancel it. It has a deadline of a few seconds, and
+// only the store can honour it: a call that goes on past its context holds the request as long.
 type IdempotencyStore interface {
 	// Begin claims the key, atomically, or says why it cannot.
 	Begin(ctx context.Context, claim IdempotencyClaim) (IdempotencyBegin, error)

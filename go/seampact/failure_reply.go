@@ -79,6 +79,7 @@ func (a *API) contractError(operation *Operation, detail ErrorDetail, cause erro
 		)
 	}
 
+	contract := operation.Errors[position]
 	data := errorData{retryAfterMs: detail.RetryAfterMs}
 
 	if detail.Params != nil {
@@ -90,5 +91,11 @@ func (a *API) contractError(operation *Operation, detail ErrorDetail, cause erro
 		data.params = &params
 	}
 
-	return operation.Errors[position], data, nil
+	if missing, isMissing := data.missing(contract.RequiredParams); isMissing {
+		return nil, errorData{}, fmt.Errorf(
+			"the code %q was returned without its required parameter %q; fill the parameters of the error: %w", detail.Code, missing, cause,
+		)
+	}
+
+	return contract, data, nil
 }

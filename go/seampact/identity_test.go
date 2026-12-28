@@ -64,6 +64,9 @@ func TestIdentityContract_CredentialsOfNoOne(t *testing.T) {
 		{"Authorization": {"Bearer"}},
 		{"Authorization": {"Basic dTpw"}},
 		{"Cookie": {"SID=1; sid2=1; sid"}},
+		{"X-Api-Key": {""}},
+		{"X-Api-Key": {"", ""}},
+		{"Authorization": {"Bearer "}},
 	} {
 		if _, isSent, err := staffIdentity.credentials(header); isSent || err != nil {
 			t.Errorf("%v: got %v and %v, want an anonymous caller", header, isSent, err)
@@ -75,7 +78,13 @@ func TestIdentityContract_CredentialsOfNoOne(t *testing.T) {
 }
 
 func TestIdentityContract_CSRFToken(t *testing.T) {
-	for _, header := range []http.Header{{"Cookie": {"sid=1"}}, {"Cookie": {"sid=1"}, "X-Csrf-Token": {""}}} {
+	for _, header := range []http.Header{
+		{"Cookie": {"sid=1"}},
+		{"Cookie": {"sid=1"}, "X-Csrf-Token": {""}},
+		{"Cookie": {"sid=1"}, "X-Api-Key": {""}},
+		{"Cookie": {"sid=1"}, "X-Api-Key": {"", ""}},
+		{"Cookie": {"sid=1"}, "Authorization": {"Bearer "}},
+	} {
 		_, err := staffIdentity.requiredCredentials(header)
 		assertRefusedAs(t, err, RefusalCSRFInvalid)
 	}

@@ -7,6 +7,9 @@ import (
 
 const bearerScheme = "Bearer"
 
+// emptyList is what stands between the values of a header sent more than once, all of them empty.
+const emptyList = ", "
+
 // cookieWhitespace may stand around the name and the value of a cookie (RFC 6265 section 5.2).
 const cookieWhitespace = " \t"
 
@@ -31,12 +34,16 @@ type CredentialSource struct {
 	Name string
 }
 
+// read counts an empty header as none: it would otherwise stand for a second credential beside a cookie, which then
+// needs no CSRF header.
 func (s CredentialSource) read(header http.Header) (string, bool) {
 	switch s.Place {
 	case CredentialInCookie:
 		return cookie(header, s.Name)
 	case CredentialInHeader:
-		return headerText(header, s.Name)
+		text, _ := headerText(header, s.Name)
+
+		return text, strings.Trim(text, emptyList) != ""
 	default:
 		return bearerToken(header)
 	}
@@ -79,7 +86,9 @@ func bearerToken(header http.Header) (string, bool) {
 		return "", false
 	}
 
-	return strings.TrimLeft(token, " "), true
+	token = strings.TrimLeft(token, " ")
+
+	return token, token != ""
 }
 
 // cookie is the first of that name. HTTP/2 may send one Cookie field per cookie.

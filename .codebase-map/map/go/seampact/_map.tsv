@@ -1,5 +1,11 @@
 dir	go/seampact		The framework-free runtime of seampact's Go server target...
 file	go/seampact/README.md	The framework-free runtime of seampact's Go server targets: request decoding, the check order, replies, errors and idempotency.
+file	go/seampact/app_log.go	
+sym	go/seampact/app_log.go	logUnexpected	function	private		
+sym	go/seampact/app_log.go	loggedPlace	struct	private	2	loggedPlace is what a line is about.
+sym	go/seampact/app_log.go	onceLog	struct	private	2	onceLog remembers what is logged, so that a request does not write a line each time.
+sym	go/seampact/app_log.go	onceLog.isFirst	method	private		
+sym	go/seampact/app_log.go	writeLog	function	private	2	writeLog writes a line to the app's logger.
 file	go/seampact/body.go	
 sym	go/seampact/body.go	BodyContract	struct	export	2	BodyContract is the JSON body an operation accepts.
 sym	go/seampact/body.go	BodyContract.checkHeaders	method	private	2	
@@ -58,13 +64,13 @@ sym	go/seampact/content_coding.go	readAtMost	function	private	4	readAtMost reads
 file	go/seampact/credentials.go	
 sym	go/seampact/credentials.go	CredentialPlace	type	export	2	CredentialPlace is where a request carries a credential.
 sym	go/seampact/credentials.go	CredentialSource	struct	export	2	CredentialSource is a security scheme of the contract and where its credential is.
-sym	go/seampact/credentials.go	CredentialSource.read	method	private		
+sym	go/seampact/credentials.go	CredentialSource.read	method	private	2	read counts an empty header as none: it would otherwise stand for a second credential beside a cookie, which then needs no CSRF header.
 sym	go/seampact/credentials.go	Credentials	struct	export	2	Credentials are those of a request, by the security scheme of each, for the hook to check.
 sym	go/seampact/credentials.go	Credentials.CSRFToken	method	export	2	CSRFToken is the CSRF header of a write that carries a cookie.
 sym	go/seampact/credentials.go	Credentials.Get	method	export	2	Get is the credential of a scheme, each of its bytes read as Latin-1; it is false when the request has none.
 sym	go/seampact/credentials.go	bearerToken	function	private	2	
 sym	go/seampact/credentials.go	carriedCredential	struct	private	2	
-sym	go/seampact/credentials.go	cookie	function	private	7	cookie is the first of that name.
+sym	go/seampact/credentials.go	cookie	function	private	8	cookie is the first of that name.
 file	go/seampact/cursor.go	
 sym	go/seampact/cursor.go	Cursor	struct	export	2	Cursor is a value of a request, its place, and where its issues go.
 sym	go/seampact/cursor.go	Cursor.Boolean	method	export	2	Boolean reads a boolean.
@@ -204,12 +210,10 @@ sym	go/seampact/identity.go	IdentityContract.credentials	method	private	3	creden
 sym	go/seampact/identity.go	IdentityContract.requiredCredentials	method	private	2	requiredCredentials are those of an operation without anonymous callers.
 file	go/seampact/input_rule.go	
 sym	go/seampact/input_rule.go	ApplyRule	function	export	2	ApplyRule gives a part of a valid input to the app's rule, nil for none, and adds what it refuses to the issues.
+sym	go/seampact/input_rule.go	Exchange.pointerOnTheWire	method	private	3	pointerOnTheWire is empty for a text that is no JSON Pointer.
 sym	go/seampact/input_rule.go	Exchange.ruleOnTheWire	method	private	2	
 sym	go/seampact/input_rule.go	Violation	struct	export	2	Violation is what an app's own input rule refuses in the part of the request it reads.
-sym	go/seampact/input_rule.go	loggedRule	struct	private	2	
-sym	go/seampact/input_rule.go	ruleLog	struct	private	3	ruleLog remembers what is logged, so that a request does not write a line each time.
-sym	go/seampact/input_rule.go	ruleLog.isFirst	method	private	2	
-sym	go/seampact/input_rule.go	shownRule	function	private	2	
+sym	go/seampact/input_rule.go	shownRule	function	private	3	
 file	go/seampact/issue.go	
 sym	go/seampact/issue.go	Issue	struct	export	2	Issue is one rule of the contract a request breaks.
 sym	go/seampact/issue.go	Issues	struct	export	2	Issues collects what a request gets wrong, in the order it is found.
@@ -334,13 +338,14 @@ sym	go/seampact/response_contract.go	holdsTag	function	private	3	holdsTag reads 
 sym	go/seampact/response_contract.go	isControl	function	private	2	
 sym	go/seampact/response_contract.go	sendableHeader	function	private	3	sendableHeader copies the header of a handler's result under canonical names.
 file	go/seampact/serve.go	
-sym	go/seampact/serve.go	Exchange.run	method	private	2	
+sym	go/seampact/serve.go	Exchange.run	method	private	3	
 sym	go/seampact/serve.go	Outcome	struct	export	2	Outcome is what an adapter does with a request.
 sym	go/seampact/serve.go	RefuseUnchecked	function	export	2	RefuseUnchecked answers in place of Serve until the api's Check has passed: the api's 500, before the body is read.
 sym	go/seampact/serve.go	Request.Report	method	export	5	Report gives an unexpected error to ReportUnexpected, or logs it.
 sym	go/seampact/serve.go	Serve	function	export	2	Serve runs an operation in the check order: it decodes the request, then runs the generated steps.
-sym	go/seampact/serve.go	isClientGone	function	private	2	
-sym	go/seampact/serve.go	logUnexpected	function	private	4	
+sym	go/seampact/serve.go	isCancellationAlone	function	private	3	isCancellationAlone looks at each error the tree ends with: a failure joined to a cancellation stays a failure.
+sym	go/seampact/serve.go	isFinalStatus	function	private	3	isFinalStatus is false for a reply no step filled, and for the statuses that announce another reply.
+sym	go/seampact/serve.go	isLeavingClient	function	private	3	isLeavingClient is true for an error that only says the client left.
 sym	go/seampact/serve.go	panicError	function	private	2	
 file	go/seampact/template.go	
 sym	go/seampact/template.go	Template	interface	export	3	Template is the JSON a wire format of the contract writes, filled with the slots of one reply.
