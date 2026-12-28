@@ -1,4 +1,7 @@
-//! The `operations` module: the input of each operation, a struct per part of the request its handler reads.
+//! The `operations` module: the input of each operation, a struct per part of the request its handler reads, and what
+//! the handler answers.
+
+mod results;
 
 use seampact_code_model::is_nullable;
 use seampact_ir::{ContractIr, InputPolicy, Operation, Param};
@@ -38,6 +41,10 @@ pub fn operations_module(ir: &ContractIr, names: &RustNames, refusals: &mut Refu
         // A name `RustNames` lacks was refused there.
         if let Some(input) = names.operation_inputs.get(operation.id.as_str()) {
             module.input(operation, input, &at);
+        }
+
+        if let Some(outcome) = names.operation_outcomes.get(operation.id.as_str()) {
+            module.results(operation, outcome, &at);
         }
     }
 
@@ -111,7 +118,7 @@ impl OperationsModule<'_> {
         for part in &parts {
             if let Some(part_names) = part.names {
                 self.part(part, part_names);
-                fields.push(input_field(part.field, part_names.type_name.clone()));
+                fields.push(plain_field(part.field, part_names.type_name.clone()));
             }
         }
 
@@ -122,7 +129,7 @@ impl OperationsModule<'_> {
             fields.push(StructField {
                 // The bytes a signature vouches for, as the other servers print them.
                 is_sensitive: is_signed(self.ir, operation) || is_sensitive(&input.schema),
-                ..input_field("body", body_type)
+                ..plain_field("body", body_type)
             });
         }
 
@@ -140,7 +147,7 @@ impl OperationsModule<'_> {
             if let Some(name) = names.fields.get(&param.name) {
                 fields.push(StructField {
                     is_sensitive: is_sensitive(&param.r#type),
-                    ..input_field(name, type_text)
+                    ..plain_field(name, type_text)
                 });
             }
         }
@@ -164,7 +171,7 @@ impl OperationsModule<'_> {
     }
 }
 
-fn input_field(name: &str, type_text: String) -> StructField<'_> {
+fn plain_field(name: &str, type_text: String) -> StructField<'_> {
     StructField {
         doc: Vec::new(),
         name,

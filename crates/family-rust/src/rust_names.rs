@@ -1,6 +1,8 @@
 //! The Rust names of one api: a type per schema and per enum, a field per member of an object, and
 //! a variant per value of an enum and per variant of a union.
 
+mod outcome_names;
+
 use std::collections::HashMap;
 use std::str::FromStr;
 
@@ -13,6 +15,9 @@ use seampact_ir::{
 use seampact_naming::{IdentifierOptions, Language, Name, NamingError, Role, identifier};
 use seampact_plan::server_forms::{Refusals, handler_headers};
 use seampact_target::{IrLocation, TargetFailure};
+
+pub(crate) use outcome_names::BODY_FIELD;
+pub use outcome_names::{OperationOutcomeNames, ResponseNames};
 
 /// The refusal code of two items of one scope that give one Rust name.
 const COLLISION_CODE: &str = "name.collision";
@@ -38,6 +43,10 @@ pub struct RustNames {
     pub operation_functions: IndexMap<String, String>,
     /// The input types of each operation, by operation id.
     pub operation_inputs: IndexMap<String, OperationInputNames>,
+    /// The types of what each operation answers, by operation id.
+    pub operation_outcomes: IndexMap<String, OperationOutcomeNames>,
+    /// The constant that describes each error code of the api, by code.
+    pub error_constants: IndexMap<String, String>,
 }
 
 /// The types of the input of one operation. A part without a member has none.
@@ -119,7 +128,7 @@ pub fn rust_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<RustNames,
     }
 
     let mut functions = Scope::new("operation");
-    let mut input_types = Scope::new("operation");
+    let mut types = Scope::new("operation");
 
     for (index, operation) in ir.operations.iter().enumerate() {
         let at = IrLocation::operation_location(index, operation.id.clone());
@@ -131,12 +140,22 @@ pub fn rust_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<RustNames,
                 .insert(operation.id.to_string(), function);
         }
 
-        if let Some(input) = operation_input_names(operation, &at, &mut input_types, refusals)? {
+        if let Some(input) = operation_input_names(operation, &at, &mut types, refusals)? {
             names
                 .operation_inputs
                 .insert(operation.id.to_string(), input);
         }
+
+        let outcome = outcome_names::operation_outcome_names(operation, &at, &mut types, refusals)?;
+
+        if let Some(outcome) = outcome {
+            names
+                .operation_outcomes
+                .insert(operation.id.to_string(), outcome);
+        }
     }
+
+    names.error_constants = outcome_names::error_constants(ir, refusals)?;
 
     Ok(names)
 }

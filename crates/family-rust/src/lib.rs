@@ -15,7 +15,10 @@ mod validate_module;
 
 pub use module_lints::MODULE_LINTS;
 pub use operations_module::operations_module;
-pub use rust_names::{InputPartNames, OperationInputNames, RustNames, rust_names};
+pub use rust_names::{
+    InputPartNames, OperationInputNames, OperationOutcomeNames, ResponseNames, RustNames,
+    rust_names,
+};
 pub use rust_types::RustTypes;
 pub use rust_writer::{RustWriter, string_literal};
 pub use schemas_module::schemas_module;

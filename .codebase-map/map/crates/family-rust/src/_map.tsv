@@ -1,4 +1,6 @@
 dir	crates/family-rust/src		The Rust server library the axum and actix-web targets sh...
+sub	crates/family-rust/src/operations_module	
+sub	crates/family-rust/src/rust_names	
 sub	crates/family-rust/src/validate_module	
 file	crates/family-rust/src/doc_comment.rs	The doc comment of a contract's docs, safe for `rustdoc`, clippy and the compiler.
 sym	crates/family-rust/src/doc_comment.rs	CodeBlock	struct	private		An open code block: its fence, and the indentation its lines share.
@@ -34,7 +36,7 @@ sym	crates/family-rust/src/lib.rs	schemas_module	module	private
 sym	crates/family-rust/src/lib.rs	validate_module	module	private		
 file	crates/family-rust/src/module_lints.rs	The lints a generated module allows, whatever its framework.
 sym	crates/family-rust/src/module_lints.rs	MODULE_LINTS	constant	pub		The first lines of the `mod.rs` of an api.
-file	crates/family-rust/src/operations_module.rs	The `operations` module: the input of each operation, a struct per part of the request its handler reads.
+file	crates/family-rust/src/operations_module.rs	The `operations` module: the input of each operation, a struct per part of the request its handler reads, and what the handler answers.
 sym	crates/family-rust/src/operations_module.rs	InputPart	struct	private		A part of a request beside its body: what the contract declares, and what the handler reads of it.
 sym	crates/family-rust/src/operations_module.rs	OperationsModule	struct	private	2	
 sym	crates/family-rust/src/operations_module.rs	OperationsModule.input	method	private	5	
@@ -43,8 +45,9 @@ sym	crates/family-rust/src/operations_module.rs	OperationsModule.part	method	pri
 sym	crates/family-rust/src/operations_module.rs	OperationsModule.refuse_stripped_fields	method	private	2	
 sym	crates/family-rust/src/operations_module.rs	SCHEMAS_IMPORT	constant	private		
 sym	crates/family-rust/src/operations_module.rs	STRUCT_DERIVES	constant	private		
-sym	crates/family-rust/src/operations_module.rs	input_field	function	private	4	
 sym	crates/family-rust/src/operations_module.rs	operations_module	function	pub		The text of the `operations` module of `ir`, in the order of its operations.
+sym	crates/family-rust/src/operations_module.rs	plain_field	function	private	4	
+sym	crates/family-rust/src/operations_module.rs	results	module	private		
 file	crates/family-rust/src/portable_pattern.rs	A normalised pattern of the contract in the syntax of the `regex` crate.
 sym	crates/family-rust/src/portable_pattern.rs	CLASS_OPERATORS	constant	private		The characters that a class of the `regex` crate reads as a nested class or a set operation, unlike ECMAScript.
 sym	crates/family-rust/src/portable_pattern.rs	portable_pattern	function	pub(crate)		`normalized` for the `regex` crate.
@@ -82,6 +85,7 @@ sym	crates/family-rust/src/rust_names.rs	Scope.type_name	method	private	9	The na
 sym	crates/family-rust/src/rust_names.rs	enum_variants	function	private	4	
 sym	crates/family-rust/src/rust_names.rs	object_fields	function	private	2	
 sym	crates/family-rust/src/rust_names.rs	operation_input_names	function	private	2	
+sym	crates/family-rust/src/rust_names.rs	outcome_names	module	private		
 sym	crates/family-rust/src/rust_names.rs	param_fields	function	private	2	
 sym	crates/family-rust/src/rust_names.rs	param_location	function	pub(crate)		The place of `param`, one of the parameters `declared` at `at`.
 sym	crates/family-rust/src/rust_names.rs	rust_identifier	function	private	3	

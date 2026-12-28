@@ -349,7 +349,44 @@ fn reject_stripped_fields(document: &mut Value) -> TestResult {
     Ok(())
 }
 
-/// The reference contract, with the forms it does not hold and without the one no module writes.
+/// Answers a list where the contract has a page, a form no module writes yet, and gives the headers of a creation to
+/// its handler.
+fn answer_every_written_form(document: &mut Value) -> TestResult {
+    let operations = json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or("the operations are no list")?;
+
+    for operation in operations {
+        for response in operation["responses"].as_array_mut().into_iter().flatten() {
+            if response["shape"] == "page" {
+                response["shape"] = json!("list");
+            }
+        }
+    }
+
+    let creation = json_at_mut(operation_mut(document, "createTask")?, "/responses/0")?;
+    let header = |name: &str, scalar: &str, required: bool| {
+        json!({
+            "name": name,
+            "type": { "kind": "scalar", "type": scalar, "refinements": {} },
+            "required": required,
+        })
+    };
+
+    creation["docs"] = json!({ "summary": "The task and where it is." });
+    creation["headers"]
+        .as_array_mut()
+        .ok_or("the headers are no list")?
+        .extend([
+            header("Location", "string", true),
+            header("X-Rank", "integer", false),
+            header("X-First", "boolean", false),
+        ]);
+
+    Ok(())
+}
+
+/// The reference contract, with the forms it does not hold and without those no module writes.
 fn contract_with_every_form() -> TestResult<ContractIr> {
     let required = json!({});
     let optional = json!({ "optional": true });
@@ -419,6 +456,7 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
         )?;
 
         reject_stripped_fields(document)?;
+        answer_every_written_form(document)?;
         add_faulty_part_forms(document)?;
         add_every_operation_name(document)?;
         document_everything(document)
@@ -659,7 +697,7 @@ fn item<'text>(written: &'text str, start: &str) -> TestResult<&'text str> {
 
 #[test]
 fn an_input_holds_the_parts_its_handler_reads() -> TestResult {
-    let ir = reference_ir_with("tasks", reject_stripped_fields)?;
+    let ir = contract_with_every_form()?;
     let (operations, refusals) = printed_operations(&ir)?;
 
     assert_eq!(refusals, []);
@@ -695,6 +733,79 @@ fn an_input_holds_the_parts_its_handler_reads() -> TestResult {
 }
 
 #[test]
+fn a_result_has_a_variant_for_each_success_its_handler_answers() -> TestResult {
+    let (operations, _) = printed_operations(&contract_with_every_form()?)?;
+
+    for (start, expected) in [
+        (
+            "pub struct CreateTaskResponse201 {",
+            "\n    pub body: schemas::Task,\n    pub location: String,\n    pub x_rank: Option<i64>,\n    \
+             pub x_first: Option<bool>,",
+        ),
+        (
+            "pub enum GetPreferencesResult {",
+            "\n    Status200(GetPreferencesResponse200),",
+        ),
+        (
+            "pub struct ListTasksResponse200 {",
+            "\n    pub body: Vec<schemas::Task>,",
+        ),
+        (
+            "pub enum PurgeTaskResult {",
+            "\n    Status204(PurgeTaskResponse204),",
+        ),
+    ] {
+        assert_eq!(item(&operations, start)?, expected, "{start}");
+    }
+
+    assert!(operations.contains("impl From<schemas::Task> for UpdateTaskResult {"));
+    assert!(!operations.contains(" for CreateTaskResult {"));
+    assert!(!operations.contains(" for PurgeTaskResult {"));
+
+    Ok(())
+}
+
+#[test]
+fn an_answer_no_module_writes_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        reject_stripped_fields(document)?;
+
+        let creation = json_at_mut(operation_mut(document, "createTask")?, "/responses/0")?;
+
+        creation["media"] = json!("text/csv");
+        creation["headers"] = json!([{
+            "name": "X-Ratio",
+            "type": { "kind": "scalar", "type": "number", "refinements": {} },
+            "required": true,
+        }]);
+
+        Ok(())
+    })?;
+    let (_, refusals) = printed_operations(&ir)?;
+    let found: Vec<(&str, &str)> = refusals
+        .iter()
+        .map(|refusal| {
+            (
+                refusal.operation.as_ref().map_or("", |id| id.as_str()),
+                refusal.code.as_str(),
+            )
+        })
+        .collect();
+
+    assert_eq!(
+        found,
+        [
+            ("createTask", "response.media.unsupported"),
+            ("createTask", "response.header.type.unsupported"),
+            ("listChannels", "response.shape.unsupported"),
+            ("listTasks", "response.shape.unsupported"),
+        ]
+    );
+
+    Ok(())
+}
+
+#[test]
 fn a_signed_body_is_never_printed() -> TestResult {
     let ir = reference_ir_with("tasks", reject_stripped_fields)?;
     let (operations, _) = printed_operations(&ir)?;
@@ -710,7 +821,7 @@ fn a_signed_body_is_never_printed() -> TestResult {
 
 #[test]
 fn an_input_member_removed_when_its_right_is_denied_is_refused_by_name() -> TestResult {
-    let ir = reference_ir("tasks")?;
+    let ir = reference_ir_with("tasks", answer_every_written_form)?;
     let operation = ir
         .operations
         .iter()
