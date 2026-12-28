@@ -19,6 +19,10 @@ sym	scripts/consumers/targets/adonis/src/paging-controllers.mts	CappedController
 sym	scripts/consumers/targets/adonis/src/paging-controllers.mts	ChangesController	class	export		
 sym	scripts/consumers/targets/adonis/src/paging-controllers.mts	EventsController	class	export		
 sym	scripts/consumers/targets/adonis/src/paging-controllers.mts	NotesController	class	export		
+file	scripts/consumers/targets/adonis/src/refusing-middleware.mts	A server middleware of the app that refuses the requests the tests mark, as AdonisJS's shield and auth do before routing: it throws an er...
+sym	scripts/consumers/targets/adonis/src/refusing-middleware.mts	REFUSALS	constant	private		
+sym	scripts/consumers/targets/adonis/src/refusing-middleware.mts	RefusingMiddleware	class	export		
+sym	scripts/consumers/targets/adonis/src/refusing-middleware.mts	RefusingMiddleware.handle	method	public		
 file	scripts/consumers/targets/adonis/src/responses-controllers.mts	The consumer's AdonisJS controllers of the `tasksResponses` api: each implements a generated endpoints interface and delegates to the sha...
 sym	scripts/consumers/targets/adonis/src/responses-controllers.mts	MemosController	class	export		
 sym	scripts/consumers/targets/adonis/src/responses-controllers.mts	NotesController	class	export		

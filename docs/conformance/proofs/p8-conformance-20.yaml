@@ -66,8 +66,8 @@ proofs:
   - id: CHK-162
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'adonis: packages/targets/codegen-adonis/src/live-boundary.test.ts#routes are named <api>.<operation>, listed by access kind'
-      - 'nestjs: packages/targets/codegen-nestjs/src/live-boundary.test.ts#a 429 HttpException after a named throttler''s Retry-After answers the rateLimited code with its delay'
+      - 'adonis: scripts/consumers/targets/adonis/test/contract-routes.test.mts#routes are named <api>.<operation>, listed by access kind'
+      - 'nestjs: scripts/consumers/targets/nestjs/test/contract-routes.test.mts#a 429 HttpException after a named throttler''s Retry-After answers the rateLimited code with its delay'
       - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/optins/api/spring/SecurityMatchersTest.java#thePublicTemplateIsPermitted'
       - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/optins/api/spring/SecurityMatchersTest.java#theOptionalAuthRouteIsPermitted'
       - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/optins/api/spring/SecurityMatchersTest.java#anIdentityLiteralBesideAPublicTemplateKeepsTheAppsRules'
@@ -78,8 +78,8 @@ proofs:
       - 'symfony: php/symfony/tests/GeneratedPlacementTest.php#testEachAccessKindHasARequestMatcherServiceThatMatchesOnlyItsOperations'
       - 'symfony: php/symfony/tests/Runtime/ExceptionRolesTest.php#testAnHttpExceptionOf401403404429Or503TakesTheRoleOfItsStatus'
       - 'symfony: php/symfony/tests/Runtime/ExceptionRolesTest.php#testTheRateLimitersDelayComesBeforeTheResponsesRetryAfter'
-      - 'nestjs: packages/targets/codegen-nestjs/src/live-boundary.test.ts#each contract handler carries its operation and access kind as route metadata a guard reads'
-      - 'adonis: packages/targets/codegen-adonis/src/live-boundary.test.ts#a %s refusal of server middleware is rendered by the pre-routing helper'
+      - 'nestjs: scripts/consumers/targets/nestjs/test/contract-routes.test.mts#a guard reads each contract handler''s operation and access kind from its metadata'
+      - 'adonis: scripts/consumers/targets/adonis/test/contract-routes.test.mts#a %s refusal of server middleware is rendered by the pre-routing helper'
       - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/optins/api/spring/SecurityMatchersTest.java#theEntryPointAnswersAnAnonymousCallerWithTheOperationsUnauthenticatedCode'
       - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/optins/api/spring/SecurityMatchersTest.java#theAccessDeniedHandlerAnswersACallerWithoutTheRoleWithTheOperationsForbiddenCode'
       - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/optins/api/spring/SecurityMatchersTest.java#aRefusalOutsideTheApisRoutesKeepsSpringSecuritysDefault'

@@ -20,4 +20,4 @@ proofs:
       - 'hono: crates/generators/tests/node_server_refusals.rs#native_access_hooks_are_refused_by_name_on_every_node_server'
   - id: CHK-161
     tests:
-      - 'nestjs: packages/targets/codegen-nestjs/src/live-boundary.test.ts#the operation composite routes the full contract path, version-neutral'
+      - 'nestjs: scripts/consumers/targets/nestjs/test/contract-routes.test.mts#an app versioning its routes by default still serves a contract route at its full contract path'

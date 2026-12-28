@@ -65,6 +65,7 @@ export async function startServer(): Promise<RunningServer> {
 
   router.use([() => import("@adonisjs/core/bodyparser_middleware")]);
   server.errorHandler(() => import("../src/exception-handler.mjs"));
+  server.use([() => import("../src/refusing-middleware.mjs")]);
   registerContractRoutes(router);
   // The server boots, committing the routes, inside the start callback, as Adonis's own HTTP server process does:
   // the framework-route check reads the committed routes once the app is ready.
