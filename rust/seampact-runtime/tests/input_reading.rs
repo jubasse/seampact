@@ -209,6 +209,30 @@ fn a_list_that_is_too_long_is_not_read() {
 }
 
 #[test]
+fn an_integer_is_read_however_it_is_written_up_to_the_safe_range() -> Result<(), Box<dyn Error>> {
+    let cases = [
+        ("1.0", 1),
+        ("-0", 0),
+        ("-0.0", 0),
+        ("9007199254740991", 9_007_199_254_740_991),
+        ("-9007199254740991", -9_007_199_254_740_991),
+    ];
+
+    for (body, expected) in cases {
+        let read = read_body(body.as_bytes(), integer)?;
+
+        assert_eq!(read, Ok(expected), "body {body}");
+    }
+
+    assert_eq!(
+        read_body(b"25e-1", integer)?,
+        Err(issues_of(&[("", "type")]))
+    );
+
+    Ok(())
+}
+
+#[test]
 fn an_integer_past_the_safe_range_breaks_a_bound() {
     let cases = [
         (json!(9_007_199_254_740_992_i64), "maximum"),
