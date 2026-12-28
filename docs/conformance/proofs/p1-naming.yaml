@@ -5,12 +5,11 @@ proofs:
       - packages/core/spec/vectors/naming/vectors.json
       - packages/core/spec/vectors/naming/reserved-words.json
     tests:
-      - 'core: packages/core/spec/src/naming/naming.test.ts#vectors pass for every language'
-      - 'core: packages/core/spec/src/naming/naming.test.ts#vectors cover the required cases'
-      - 'core: packages/core/spec/src/naming/naming.test.ts#right without segments'
-      - 'core: packages/core/spec/src/naming/naming.test.ts#digit-led identifiers'
-      - 'core: packages/core/spec/src/naming/naming.test.ts#vectors file matches its schema'
-      - 'core: packages/core/spec/src/naming/naming.test.ts#reserved-words.json matches its schema and is sorted'
-      - 'core: packages/core/spec/src/naming/naming.test.ts#status is an integer, present exactly for a response'
-      - 'core: packages/core/spec/src/naming/naming.test.ts#fails closed on a malformed name'
-      - 'core: packages/core/spec/src/naming/naming.test.ts#options seam: suffixes, escape and enumCase'
+      - 'core: crates/naming/tests/naming.rs#vectors_pass_for_every_language'
+      - 'core: crates/naming/tests/naming.rs#vectors_cover_the_required_cases'
+      - 'core: crates/naming/tests/naming.rs#right_without_segments'
+      - 'core: crates/naming/tests/naming.rs#digit_led_identifiers'
+      - 'core: crates/naming/tests/naming.rs#reserved_words_file_is_sorted_and_names_each_language_once'
+      - 'core: crates/naming/tests/naming.rs#status_is_present_exactly_for_a_response_and_within_range'
+      - 'core: crates/naming/tests/naming.rs#fails_closed_on_a_malformed_name'
+      - 'core: crates/naming/tests/naming.rs#options_seam_suffixes_escape_and_enum_case'

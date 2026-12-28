@@ -14,10 +14,11 @@ file	packages/tools/docs-site/src/prebuild/excerpt-check.ts
 sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	ELISION_LINE	constant	private		
 sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	EXCERPT_MARKER	constant	private		
 sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	PageExcerpt	interface	export		One excerpt a page claims: the golden file it comes from and the lines it shows.
+sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	RecordedRun	interface	private		A recorded CLI run, as far as an excerpt reads it: the files it wrote.
 sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	checkPageExcerpts	function	export		The problems of a page's excerpts against the golden files under `repositoryRoot`, one sentence each.
 sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	listPageExcerpts	function	export		The excerpts of a page: each `<!-- excerpt: <path> -->` comment and the code fence right after it.
 sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	missingExcerptLines	function	export		The excerpt lines the golden does not show in order, empty when the excerpt is true.
-sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	readGolden	function	private	2	
+sym	packages/tools/docs-site/src/prebuild/excerpt-check.ts	readGolden	function	private	2	A golden is a file, or `<transcript>#<path>` for a file a recorded CLI run wrote.
 file	packages/tools/docs-site/src/prebuild/folder-index.ts	
 sym	packages/tools/docs-site/src/prebuild/folder-index.ts	ListedPage	interface	export		A page the folder index lists.
 sym	packages/tools/docs-site/src/prebuild/folder-index.ts	PAGES_NAMED_IN_DESCRIPTION	constant	private		

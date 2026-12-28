@@ -19,7 +19,7 @@ The target has no options. Run `npx seampact generate`; the files land in `types
 
 For the `CreateTask` schema of the [overview](README.md), in `schemas.ts`. A property outside `required` gets a `?`:
 
-<!-- excerpt: packages/targets/codegen-ts/types-snapshots/schemas.ts.snap -->
+<!-- excerpt: fixtures/expected/cli/family-ts-tasks/cli/01-transcript.json#src/__generated__/types/tasks/schemas.ts -->
 ```ts
 export interface CreateTask {
   title: string;
@@ -29,14 +29,14 @@ export interface CreateTask {
 
 An enum is a union of its values:
 
-<!-- excerpt: packages/targets/codegen-ts/types-snapshots/schemas.ts.snap -->
+<!-- excerpt: fixtures/expected/cli/family-ts-tasks/cli/01-transcript.json#src/__generated__/types/tasks/schemas.ts -->
 ```ts
 export type TaskState = "open" | "done" | "archived";
 ```
 
 Each operation has an input type over the parts it declares among `path`, `headers`, `query` and `body`, in `operations/input.ts`:
 
-<!-- excerpt: packages/targets/codegen-ts/types-snapshots/operations/input.ts.snap -->
+<!-- excerpt: fixtures/expected/cli/family-ts-tasks/cli/01-transcript.json#src/__generated__/types/tasks/operations/input.ts -->
 ```ts
 export type CreateTaskInput = {
   path: {

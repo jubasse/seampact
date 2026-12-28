@@ -29,7 +29,7 @@ Run `npx seampact generate`. The files land in `validators/<api>/` under your `o
 
 For the `CreateTask` schema of the [overview](README.md), trimmed from `schemas/input.ts`:
 
-<!-- excerpt: packages/targets/codegen-yup/rules-snapshots/native/schemas/input.ts.snap -->
+<!-- excerpt: fixtures/expected/cli/family-yup-tasks/cli/01-transcript.json#src/__generated__/validators/tasks/schemas/input.ts -->
 ```ts
 export const CreateTaskSchema = yup
   .object({

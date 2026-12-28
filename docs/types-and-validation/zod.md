@@ -29,7 +29,7 @@ Run `npx seampact generate`. The files land in `validators/<api>/` under your `o
 
 For the `CreateTask` schema of the [overview](README.md), the input schema refuses a key the contract does not declare. Trimmed from `schemas/input.ts`:
 
-<!-- excerpt: packages/targets/codegen-zod/rules-snapshots/native/schemas/input.ts.snap -->
+<!-- excerpt: fixtures/expected/cli/family-zod-tasks/cli/01-transcript.json#src/__generated__/validators/tasks/schemas/input.ts -->
 ```ts
 export const CreateTaskSchema = z.strictObject({
   title: z
@@ -42,7 +42,7 @@ export const CreateTaskSchema = z.strictObject({
 
 Each operation also gets one schema over its `path`, `query`, `headers` and `body`, in `operations/input.ts`:
 
-<!-- excerpt: packages/targets/codegen-zod/rules-snapshots/native/operations/input.ts.snap -->
+<!-- excerpt: fixtures/expected/cli/family-zod-tasks/cli/01-transcript.json#src/__generated__/validators/tasks/operations/input.ts -->
 ```ts
 export const CreateTaskInputSchema = z.object({
   path: z.object({
@@ -87,7 +87,7 @@ With the default `rules: native`, the schemas use zod's own rules (`.min()`, `z.
 
 Set `rules: seampact-consistent` for the contract's exact checks. The title above then reads:
 
-<!-- excerpt: packages/targets/codegen-zod/rules-snapshots/seampact-consistent/schemas/input.ts.snap -->
+<!-- excerpt: fixtures/expected/cli/family-zod-rules-seampact-consistent/cli/01-transcript.json#src/__generated__/validators/tasks/schemas/input.ts -->
 ```ts
 export const CreateTaskSchema = z.strictObject({
   title: z
