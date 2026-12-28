@@ -4,6 +4,7 @@
 use camino::Utf8PathBuf;
 
 use super::app_run::{AppRun, run_step};
+use super::drf::check_drf;
 use super::http_suite_app::{
     INPUT_RULES_BUNDLE, PACK_LARAVEL_BUNDLE, REFERENCE_BUNDLE, SuiteApp, Variant,
     generate_and_check,
@@ -12,6 +13,9 @@ use super::http_suite_app::{
 pub const BUILD_WHEELS: &str = "scripts/consumers/python/build-wheels.sh";
 pub const REQUIREMENTS: &str = "scripts/consumers/python/requirements.sh";
 pub const INSTALL: &str = "scripts/consumers/python/install.sh";
+
+/// ruff, mypy and pyright over what one Python app generated, with the tools of `python/`.
+pub const PYTHON_STATIC_CHECKS: &str = "scripts/consumers/python/static-checks.sh";
 
 /// The variable the suite finds the virtual environment with.
 const ENVIRONMENT_VARIABLE: &str = "SEAMPACT_FASTAPI_VENV";
@@ -44,12 +48,18 @@ pub const FASTAPI: SuiteApp = SuiteApp {
     reports_variable: "SEAMPACT_FASTAPI_REPORTS",
 };
 
-/// Installs the environment, assembles and generates each app, then runs the http suite over them.
+/// Installs the environment, assembles, generates and statically checks each app, those of DRF
+/// too, then runs the http suite over the `FastAPI` ones.
 pub fn run_fastapi(run: &AppRun<'_>) -> anyhow::Result<()> {
     let environment = install_environment(run)?;
     let seampact = environment.join("bin/seampact");
 
-    FASTAPI.assemble(run, |app| generate_and_check(run, &seampact, app))?;
+    FASTAPI.assemble(run, |app| {
+        generate_and_check(run, &seampact, app)?;
+
+        run.check_statically(PYTHON_STATIC_CHECKS, app, &[])
+    })?;
+    check_drf(run)?;
 
     FASTAPI.run_suite(run, &[(ENVIRONMENT_VARIABLE, &environment)])
 }

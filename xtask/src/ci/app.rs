@@ -3,6 +3,7 @@
 
 mod app_run;
 mod command;
+mod drf;
 mod fastapi;
 mod http_suite_app;
 mod laravel;

@@ -1,5 +1,5 @@
 //! What the Laravel and `FastAPI` apps share: the contracts bundled, each app the shared http suite
-//! needs assembled and generated, then the suite over them.
+//! needs assembled and generated, then the suite over them. The DRF apps share the first two.
 
 use camino::{Utf8Path, Utf8PathBuf};
 
