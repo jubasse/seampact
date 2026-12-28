@@ -182,6 +182,8 @@ file	go/seampact/hook.go
 sym	go/seampact/hook.go	Answered	function	export	2	Answered is the principal or the scope a hook returns, a pointer or an interface.
 sym	go/seampact/hook.go	Decide	function	export	2	Decide lets a caller go on when a deciding hook answers Allow alone.
 sym	go/seampact/hook.go	Decision	type	export	2	Decision is the answer of a hook that decides a right or a rule.
+sym	go/seampact/hook.go	IsDenial	function	export	2	IsDenial is true for what Decide, DecideField or Answered returned when the hook denied, and false when it failed: such an error stays a ...
+sym	go/seampact/hook.go	IsNil	function	export	3	IsNil also finds the nil pointer an interface holds.
 sym	go/seampact/hook.go	ResolvedScope	struct	export	2	ResolvedScope is a scope the app resolved.
 sym	go/seampact/hook.go	ScopeValue	function	export	3	ScopeValue is the value the app attached to a scope; it is false for another type than T.
 sym	go/seampact/hook.go	appCallError	struct	private	2	appCallError is a 500 too, for what the app gives besides its hooks: a store or an input rule.
@@ -192,7 +194,6 @@ sym	go/seampact/hook.go	hookError	struct	private	2	hookError is a 500, whatever 
 sym	go/seampact/hook.go	hookError.Error	method	export		
 sym	go/seampact/hook.go	hookError.Unwrap	method	export		
 sym	go/seampact/hook.go	isHidden	function	private	2	isHidden is true for an error whose declared code, if it wraps one, is not the client's to read.
-sym	go/seampact/hook.go	isNil	function	private	3	isNil also finds the nil pointer an interface holds.
 file	go/seampact/idempotency.go	
 sym	go/seampact/idempotency.go	Caller	struct	export	2	Caller is the authenticated caller of a request, so the keys of two callers never meet.
 sym	go/seampact/idempotency.go	Exchange.Claim	method	export	2	Claim takes the client's key for a request whose input is valid, before the app's input rules and the handler.

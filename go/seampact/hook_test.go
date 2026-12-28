@@ -19,7 +19,7 @@ func TestDecide(t *testing.T) {
 		t.Errorf("Allow alone gives %v, want none", err)
 	}
 
-	if err := Decide(Undecided, fmt.Errorf("closed: %w", denied), "tasks.locked"); !isDenial(err) {
+	if err := Decide(Undecided, fmt.Errorf("closed: %w", denied), "tasks.locked"); !isConflictReply(err) {
 		t.Errorf("a code of the requirement gives %v, want a denial", err)
 	}
 
@@ -57,7 +57,7 @@ func TestAnswered(t *testing.T) {
 		t.Errorf("got %v and %v, want the variant", answer, err)
 	}
 
-	if _, err := Answered((*staffCaller)(nil), denied, "tasks.locked"); !isDenial(err) {
+	if _, err := Answered((*staffCaller)(nil), denied, "tasks.locked"); !isConflictReply(err) {
 		t.Errorf("got %v, want a denial", err)
 	}
 
@@ -83,11 +83,62 @@ func TestAnswered(t *testing.T) {
 	}
 }
 
-func isDenial(err error) bool {
+func isConflictReply(err error) bool {
 	api, update := tasksAPI()
 	failure := api.failure(update, err)
 
 	return failure.reply.Status == 409 && failure.unexpected == nil
+}
+
+func TestIsDenial(t *testing.T) {
+	denied := lockedError{api: "tasks", code: "tasks.locked"}
+	_, answeredDenial := Answered[caller](nil, denied, "tasks.locked")
+	_, answeredTwice := Answered[caller](&staffCaller{id: "u_1"}, denied, "tasks.locked")
+
+	for _, test := range []struct {
+		name string
+		err  error
+		want bool
+	}{
+		{"an allowance", Decide(Allow, nil, "tasks.locked"), false},
+		{"a code of the requirement", Decide(Undecided, denied, "tasks.locked"), true},
+		{"a wrapped code of the requirement", Decide(Undecided, fmt.Errorf("closed: %w", denied), "tasks.locked"), true},
+		{"a code the requirement does not list", Decide(Undecided, denied, "tasks.notFound"), false},
+		{"an allowance and a denial", Decide(Allow, denied, "tasks.locked"), false},
+		{"no answer", Decide(Undecided, nil, "tasks.locked"), false},
+		{"an unknown error", Decide(Undecided, errDatabase, "tasks.locked"), false},
+		{"an unknown error that wraps a hook failure", fmt.Errorf("again: %w", Decide(Allow, denied, "tasks.locked")), false},
+		{"a denied member", DecideField("/digest", Undecided, denied, "tasks.locked"), true},
+		{"an allowed member", DecideField("/digest", Allow, nil, "tasks.locked"), false},
+		{"a member whose hook failed", DecideField("/digest", Allow, denied, "tasks.locked"), false},
+		{"a denied principal", answeredDenial, true},
+		{"a principal beside a denial", answeredTwice, false},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			if got := IsDenial(test.err); got != test.want {
+				t.Errorf("got %t for %v, want %t", got, test.err, test.want)
+			}
+		})
+	}
+}
+
+func TestIsNil(t *testing.T) {
+	for _, test := range []struct {
+		name  string
+		value any
+		want  bool
+	}{
+		{"nothing", nil, true},
+		{"a nil pointer in an interface", caller((*staffCaller)(nil)), true},
+		{"a pointer", &staffCaller{id: "u_1"}, false},
+		{"a value", staffCaller{}, false},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			if got := IsNil(test.value); got != test.want {
+				t.Errorf("got %t, want %t", got, test.want)
+			}
+		})
+	}
 }
 
 // assertHookError wants the api's 500, and the app's own error inside what is reported.
