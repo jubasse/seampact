@@ -1,5 +1,6 @@
-//! Compiled by `schemas_module.rs` beside the generated module: the access hooks of an app, and what the boundary makes
-//! of their answers. A denial is answered as the same code of a handler is (`outcomes.rs`).
+//! Compiled by `schemas_module.rs` beside the generated module: the access hooks of an app, what the boundary makes
+//! of their answers, and the context a handler receives. A denial is answered as the same code of a handler is
+//! (`outcomes.rs`).
 
 use std::error::Error;
 use std::future::Future;
@@ -15,6 +16,9 @@ use generated_schemas::access::hooks::{
     RightRolesDenial, RightTasksReadDenial, RightTasksSeeEffortDenial, RightTasksUpdateDenial,
     RightVisitsDenial, RuleRecentAuthDenial, RuleThrottleDenial, ScopeChannelDenial, StripeDenial,
     TasksHooks, UserDenial,
+};
+use generated_schemas::access::operations::{
+    CreateTaskContext, DeleteDraftContext, HealthContext,
 };
 use generated_schemas::access::schemas::{
     ApiForbiddenParams, ApiRateLimitedParams, ReauthIntent, RecentAuthParams, Role, RolesParams,
@@ -312,6 +316,25 @@ fn a_scope_is_the_app_s_value_or_its_denial() -> TestResult {
         None,
         r#"{"code":"api.not_found"}"#,
     )
+}
+
+#[test]
+fn a_context_holds_the_caller_and_the_scopes_of_its_operation() -> TestResult {
+    let scoped: CreateTaskContext<Channel> = CreateTaskContext {
+        principal: user("ada"),
+        channel_scope: Channel {
+            owner: "ada".to_owned(),
+        },
+    };
+    let unscoped = DeleteDraftContext {
+        principal: user("ada"),
+    };
+    let HealthContext {} = HealthContext {};
+
+    assert_eq!(scoped.principal.user_id, scoped.channel_scope.owner);
+    assert_eq!(unscoped.principal.user_id, "ada");
+
+    Ok(())
 }
 
 #[test]

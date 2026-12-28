@@ -66,7 +66,7 @@ sym	crates/family-rust/src/lib.rs	schemas_module	module	private
 sym	crates/family-rust/src/lib.rs	validate_module	module	private		
 file	crates/family-rust/src/module_lints.rs	The lints a generated module allows, whatever its framework.
 sym	crates/family-rust/src/module_lints.rs	MODULE_LINTS	constant	pub		The first lines of the `mod.rs` of an api.
-file	crates/family-rust/src/operations_module.rs	The `operations` module: the input of each operation, a struct per part of the request its handler reads, and what the handler answers.
+file	crates/family-rust/src/operations_module.rs	The `operations` module: the input of each operation, a struct per part of the request its handler reads, what the boundary established a...
 sym	crates/family-rust/src/operations_module.rs	InputPart	struct	private		A part of a request beside its body: what the contract declares, and what the handler reads of it.
 sym	crates/family-rust/src/operations_module.rs	OperationsModule	struct	private	2	
 sym	crates/family-rust/src/operations_module.rs	OperationsModule.input	method	private	5	
@@ -76,6 +76,7 @@ sym	crates/family-rust/src/operations_module.rs	OperationsModule.refuse_stripped
 sym	crates/family-rust/src/operations_module.rs	RUNTIME_IMPORT	constant	private		No type of an operation has one of these names, which end with none of their roles.
 sym	crates/family-rust/src/operations_module.rs	SCHEMAS_IMPORT	constant	private		
 sym	crates/family-rust/src/operations_module.rs	STRUCT_DERIVES	constant	private		
+sym	crates/family-rust/src/operations_module.rs	context	module	private		
 sym	crates/family-rust/src/operations_module.rs	errors	module	pub(crate)		
 sym	crates/family-rust/src/operations_module.rs	operations_module	function	pub		The text of the `operations` module of `ir`, in the order of its operations.
 sym	crates/family-rust/src/operations_module.rs	plain_field	function	private	4	

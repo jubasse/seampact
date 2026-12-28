@@ -1,4 +1,7 @@
 dir	crates/family-rust/src/operations_module		
+file	crates/family-rust/src/operations_module/context.rs	The context of each operation: the caller and the resolved scopes, as its handler receives them.
+sym	crates/family-rust/src/operations_module/context.rs	OperationsModule.context	method	pub(super)	3	The struct of the context of `operation`, empty for a public operation without a scope.
+sym	crates/family-rust/src/operations_module/context.rs	write_fields	function	private	3	
 file	crates/family-rust/src/operations_module/errors.rs	The errors of an api and of its operations: a constant per code, then an enum per operation, which its handler answers with.
 sym	crates/family-rust/src/operations_module/errors.rs	DISPLAY_SIGNATURE	constant	private		
 sym	crates/family-rust/src/operations_module/errors.rs	DeclaredError	struct	pub(crate)		An error the handler of an operation, or a hook, answers with.

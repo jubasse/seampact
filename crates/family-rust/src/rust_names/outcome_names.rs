@@ -1,4 +1,4 @@
-//! The Rust names of what an operation answers: its successes and its errors.
+//! The Rust names of what the handler of an operation receives and answers: its context, successes and errors.
 
 use indexmap::IndexMap;
 use seampact_code_model::split_wire_name;
@@ -13,9 +13,11 @@ use super::Scope;
 /// The field of a response that holds its body.
 pub(crate) const BODY_FIELD: &str = "body";
 
-/// The types of what the handler of one operation answers.
+/// The types of what the handler of one operation receives and answers.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OperationOutcomeNames {
+    /// The struct of the caller and of the resolved scopes.
+    pub context: String,
     /// The enum of the successes.
     pub result: String,
     /// The successes the handler answers, by status.
@@ -45,6 +47,8 @@ pub(super) fn operation_outcome_names(
 ) -> Result<Option<OperationOutcomeNames>, TargetFailure> {
     let segments = &operation.name.segments;
     let name_at = at.below(&["name"]);
+    let context_segments = [segments.as_slice(), &["context".to_owned()]].concat();
+    let context = types.type_name(&context_segments, Role::Schema, name_at.clone(), refusals);
     let result_segments = [segments.as_slice(), &["result".to_owned()]].concat();
     let result = types.type_name(&result_segments, Role::Schema, name_at.clone(), refusals);
     let mut responses = IndexMap::new();
@@ -78,11 +82,12 @@ pub(super) fn operation_outcome_names(
     let errors = types.type_name(segments, Role::Errors, name_at, refusals);
     let error_variants = error_variants(operation, at, refusals)?;
 
-    let (Some(result), Some(errors)) = (result, errors) else {
+    let (Some(context), Some(result), Some(errors)) = (context, result, errors) else {
         return Ok(None);
     };
 
     Ok(Some(OperationOutcomeNames {
+        context,
         result,
         responses,
         errors,
