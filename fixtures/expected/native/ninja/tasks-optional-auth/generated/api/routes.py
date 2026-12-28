@@ -3,8 +3,6 @@
 
 import typing as _typing
 
-import seampact.codegen.runtime.wire_values as _wire_values
-
 
 class TasksOptionalAuthRouteNames:
     """The route name of each operation, under the NinjaAPI's urls_namespace: reverse "<namespace>:<name>"."""
