@@ -77,6 +77,7 @@ proofs:
     tests:
       - 'core: crates/compiler/tests/imported_relays.rs#a_relay_of_an_imported_api_compiles_to_the_ir_of_a_relay_inside_the_workspace'
       - 'core: crates/pass-tree-shared/tests/names.rs#a_relay_route_is_named_by_its_route_name_or_its_operation_id'
+      - 'core: crates/compiler/tests/imported_relays.rs#a_renamed_relay_route_is_paired_with_its_target_by_relays'
       - 'core: crates/compiler/tests/imported_relays.rs#an_imported_operation_holding_an_unknown_member_is_refused_once_naming_it'
       - 'core: fixtures/expected/rules/tree-relay-declaration/diagnostics.json#seampact/tree/relay-declaration'
       - 'core: fixtures/expected/rules/tree-relay-name/diagnostics.json#seampact/tree/relay-name'
