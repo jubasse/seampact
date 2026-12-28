@@ -49,6 +49,7 @@ sym	crates/family-rust/src/operations_module.rs	STRUCT_DERIVES	constant	private
 sym	crates/family-rust/src/operations_module.rs	errors	module	private		
 sym	crates/family-rust/src/operations_module.rs	operations_module	function	pub		The text of the `operations` module of `ir`, in the order of its operations.
 sym	crates/family-rust/src/operations_module.rs	plain_field	function	private	4	
+sym	crates/family-rust/src/operations_module.rs	replies	module	private		
 sym	crates/family-rust/src/operations_module.rs	results	module	private		
 file	crates/family-rust/src/portable_pattern.rs	A normalised pattern of the contract in the syntax of the `regex` crate.
 sym	crates/family-rust/src/portable_pattern.rs	CLASS_OPERATORS	constant	private		The characters that a class of the `regex` crate reads as a nested class or a set operation, unlike ECMAScript.
@@ -112,7 +113,7 @@ sym	crates/family-rust/src/rust_types.rs	RustTypes.plain_type	method	pub(crate)	
 sym	crates/family-rust/src/rust_types.rs	RustTypes.schema_type	method	pub(crate)	2	The type of the schema `id`.
 sym	crates/family-rust/src/rust_types.rs	RustTypes.type_text	method	pub		The type of `type_use`, an `Option` when it may be `null`.
 sym	crates/family-rust/src/rust_types.rs	SCHEMAS_PATH	constant	private		The module of the schemas, as the other generated files name it.
-sym	crates/family-rust/src/rust_types.rs	TEXT	constant	private		
+sym	crates/family-rust/src/rust_types.rs	TEXT	constant	pub(crate)		
 sym	crates/family-rust/src/rust_types.rs	WIDE_FORMATS	constant	private		The number formats a contract sends as text, which `i64` and `String` alone would write wrong or leave unchecked.
 sym	crates/family-rust/src/rust_types.rs	scalar_type	function	private	2	
 file	crates/family-rust/src/rust_writer.rs	The text of a Rust file, laid out as `rustfmt` leaves it under its default configuration.

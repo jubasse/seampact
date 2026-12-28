@@ -17,24 +17,24 @@ const RESULT_DERIVES: &str = "#[derive(Clone, Debug, PartialEq)]";
 const JSON_SUFFIX: &str = "+json";
 
 /// The body of a success.
-enum SuccessBody {
+pub(super) enum SuccessBody {
     Empty,
     /// JSON of that Rust type.
     Json(String),
 }
 
 /// A success the handler answers.
-struct Success<'run> {
-    response: &'run Response,
-    names: &'run ResponseNames,
-    body: SuccessBody,
-    headers: Vec<AnsweredHeader<'run>>,
+pub(super) struct Success<'run> {
+    pub(super) response: &'run Response,
+    pub(super) names: &'run ResponseNames,
+    pub(super) body: SuccessBody,
+    pub(super) headers: Vec<AnsweredHeader<'run>>,
 }
 
 /// A header the handler answers.
-struct AnsweredHeader<'run> {
-    header: &'run ResponseHeader,
-    field: &'run str,
+pub(super) struct AnsweredHeader<'run> {
+    pub(super) header: &'run ResponseHeader,
+    pub(super) field: &'run str,
 }
 
 impl OperationsModule<'_> {
@@ -73,6 +73,7 @@ impl OperationsModule<'_> {
             });
 
         self.body_conversion(&names.result, &successes);
+        self.reply_conversion(&names.result, &successes);
     }
 
     /// What `response` holds; none for a form that is refused.
@@ -282,7 +283,7 @@ fn is_written_as_text(type_use: &TypeUse) -> bool {
 }
 
 /// The type of a header that is written as text; text for one that is refused.
-fn header_type(type_use: &TypeUse) -> &'static str {
+pub(super) fn header_type(type_use: &TypeUse) -> &'static str {
     match type_use {
         TypeUse::Scalar(scalar) => match scalar.r#type {
             ScalarType::Integer => "i64",

@@ -271,6 +271,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | An integer past 2^53 - 1 that is no multiple of its step | `maximum` or `minimum` alone | that rule, then `multipleOf` |
 | A required enum member left out | the rule `required` | `enum`, zod's own wording |
 | Several unknown keys in one object | in alphabetical order | in the order sent |
+| The keys of a `table` answer | in alphabetical order, from a `BTreeMap` | in the order of the handler |
 | A text where a list with `minItems` goes | the rule `type` | `type`, then `minLength` when the text has fewer characters |
 
 - Two answers follow Node where PHP differs. A path parameter that holds `;`, or decodes to `.` or `..`, is served; PHP answers 404. A body both over the limit and of another media type is a 415; PHP and Python answer 413.

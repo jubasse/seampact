@@ -23,6 +23,14 @@ const RUNTIME_LOCK_FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust
 const WIRE_NAMES_TEST: &str = include_str!("compiled/wire_names.rs");
 const READERS_TEST: &str = include_str!("compiled/readers.rs");
 const REQUESTS_TEST: &str = include_str!("compiled/requests.rs");
+const OUTCOMES_TEST: &str = include_str!("compiled/outcomes.rs");
+/// Appended to the `operations` module of the contract with every form, whose conversions are not public.
+const OUTCOMES_MODULE: &str = "
+#[cfg(test)]
+mod outcomes_test {
+    include!(\"outcomes.rs\");
+}
+";
 /// Appended to the `validate` module of the contract with every form, whose functions are not public.
 const REQUESTS_MODULE: &str = "
 #[cfg(test)]
@@ -674,7 +682,11 @@ fn crate_with(every_form: &Modules, agreed: &Modules, table_rows: &str) -> TestR
     )?;
     fs::write(root.join("src/main.rs"), APP)?;
     fs::write(root.join("src/schemas.rs"), &every_form.schemas)?;
-    fs::write(root.join("src/operations.rs"), &every_form.operations)?;
+    fs::write(
+        root.join("src/operations.rs"),
+        format!("{}{OUTCOMES_MODULE}", every_form.operations),
+    )?;
+    fs::write(root.join("src/outcomes.rs"), OUTCOMES_TEST)?;
     fs::write(
         root.join("src/validate.rs"),
         format!("{}{REQUESTS_MODULE}", every_form.validation),

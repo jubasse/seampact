@@ -2,6 +2,7 @@
 //! the handler answers.
 
 mod errors;
+mod replies;
 mod results;
 
 use seampact_code_model::is_nullable;
@@ -15,8 +16,10 @@ use crate::rust_types::RustTypes;
 use crate::rust_writer::RustWriter;
 
 /// No type of an operation has one of these names, which end with none of their roles.
-const RUNTIME_IMPORT: &str =
-    "use ::seampact_runtime::{DelayHeader, DelayUnit, ErrorContract, Failure};";
+const RUNTIME_IMPORT: &str = "\
+use ::seampact_runtime::{
+    DelayHeader, DelayUnit, EmptyResponse, ErrorContract, Failure, Headers, JsonResponse, Reply,
+};";
 const SCHEMAS_IMPORT: &str = "use super::schemas;";
 const STRUCT_DERIVES: StructDerives = StructDerives {
     plain: "#[derive(Clone, Debug, PartialEq)]",

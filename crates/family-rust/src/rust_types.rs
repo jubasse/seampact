@@ -15,7 +15,7 @@ use crate::rust_names::RustNames;
 
 /// The module of the schemas, as the other generated files name it.
 const SCHEMAS_PATH: &str = "schemas::";
-const TEXT: &str = "String";
+pub(crate) const TEXT: &str = "String";
 const OPAQUE: &str = "::serde_json::Value";
 /// The number formats a contract sends as text, which `i64` and `String` alone would write wrong or leave unchecked.
 const WIDE_FORMATS: [&str; 2] = ["int64", "decimal"];
