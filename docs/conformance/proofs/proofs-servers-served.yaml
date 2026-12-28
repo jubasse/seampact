@@ -47,6 +47,7 @@ proofs:
     tests:
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks/cli/01-transcript.json#hookCheck'
       - 'nextjs: scripts/consumers/targets/nextjs/src/next-routes.mts#hooks: tasksHooks()'
+      - 'nextjs: packages/runtime/server-runtime/src/next.test.ts#the Next.js route handler refuses to start with an authenticate hook missing'
       - "api-platform: php/api-platform/tests/GoldenTest.php#testTheGeneratedTreeIsTheCommittedGolden"
       - "api-platform: php/symfony/tests/HookCheckWarmerTest.php#testAWrongTypedIdempotencyStoreIsListedWithTheOtherProblems"
   - id: CHK-154
