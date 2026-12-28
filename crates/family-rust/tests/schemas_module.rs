@@ -993,6 +993,9 @@ fn an_error_no_module_can_describe_is_refused_by_name() -> TestResult {
         reject_stripped_fields(document)?;
         answer_every_written_form(document)?;
 
+        // Only an IR of a later revision holds a nature this generator does not know.
+        *json_at_mut(document, "/errors/api.rate_limited/nature")? = json!("zzz");
+
         for error in json_at_mut(operation_mut(document, "createTask")?, "/errors")?
             .as_array_mut()
             .ok_or("the errors are no list")?
@@ -1020,6 +1023,7 @@ fn an_error_no_module_can_describe_is_refused_by_name() -> TestResult {
     assert_eq!(
         found,
         [
+            ("ir.value.unknown", "/errors/api.rate_limited/nature"),
             ("error.code.undeclared", "/operations/2/errors/4"),
             (
                 "ir.value.unknown",

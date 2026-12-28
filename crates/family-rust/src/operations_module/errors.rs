@@ -1,7 +1,7 @@
 //! The errors of an api and of its operations: a constant per code, then an enum per operation, which its handler
 //! answers with.
 
-use seampact_ir::{ErrorDecl, Operation, RetryHeader, RetryUnit, Schema};
+use seampact_ir::{ErrorDecl, NatureBase, Operation, RetryHeader, RetryUnit, Schema};
 use seampact_plan::refuse_undeclared_error_code;
 use seampact_target::IrLocation;
 
@@ -66,6 +66,12 @@ impl OperationsModule<'_> {
     }
 
     fn error_constant(&mut self, constant: &str, code: &str, declaration: &ErrorDecl) {
+        if let NatureBase::Unknown(unknown) = &declaration.nature {
+            let nature_at = IrLocation::error_location(code).below(&["nature"]);
+
+            self.refusals.unknown_value(&nature_at, unknown.as_str());
+        }
+
         let arguments = [
             string_literal(code),
             declaration.http.status.to_string(),
