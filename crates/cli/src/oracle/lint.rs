@@ -19,9 +19,7 @@ pub(crate) fn lint_answer(fixture: &Fixture, api: &str) -> SubjectAnswer<JsonVal
 }
 
 /// The text of the IR of each api of `fixture` that compiles to one.
-pub(crate) fn compiled_irs_answer(
-    fixture: &Fixture,
-) -> SubjectAnswer<BTreeMap<String, String>> {
+pub(crate) fn compiled_irs_answer(fixture: &Fixture) -> SubjectAnswer<BTreeMap<String, String>> {
     match compiled_irs(fixture) {
         Ok(irs) => SubjectAnswer::Ported(irs),
         Err(message) => SubjectAnswer::InternalError { message },

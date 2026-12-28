@@ -159,9 +159,7 @@ fn bless_run(
         bless::BlessEnding::Settled { .. } => OracleEnding::Passed,
         bless::BlessEnding::NotPassing
         | bless::BlessEnding::Looped { .. }
-        | bless::BlessEnding::NotSettled { .. } => {
-            OracleEnding::Failed
-        }
+        | bless::BlessEnding::NotSettled { .. } => OracleEnding::Failed,
     })
 }
 
