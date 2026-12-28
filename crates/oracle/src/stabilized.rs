@@ -7,8 +7,9 @@ use camino::Utf8Path;
 use indexmap::IndexMap;
 use serde_json::Value;
 
-use crate::generated_compare::{file_tokens, is_token_compared, manifest_directory};
+use crate::generated_manifest::manifest_directory;
 use crate::generator_version::RUST_VERSION;
+use crate::source_tokens::{file_tokens, has_tokens};
 use crate::{ROOT_TOKEN, sha256_hex};
 
 /// What the version of this workspace is written as.
@@ -45,7 +46,7 @@ pub(crate) fn stabilized_text(path: &str, text: &str, root: Option<&Utf8Path>) -
     };
     let named = with_named_version_token(&rooted);
 
-    if !is_token_compared(path) {
+    if !has_tokens(path) {
         return named;
     }
 

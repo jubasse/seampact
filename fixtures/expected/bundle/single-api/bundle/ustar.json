@@ -13,13 +13,15 @@
   },
   {
     "path": "seampact-bundle.json",
+    "size": 716,
     "mode": 420,
     "uid": 0,
     "gid": 0,
     "mtime": 0,
     "type": "0",
     "uname": "",
-    "gname": ""
+    "gname": "",
+    "sha256": "15928a8f2977a88bfc7fc67a068688b2502a03aaa20dda6add1d0b68e395faba"
   },
   {
     "path": "sources/api.yaml",

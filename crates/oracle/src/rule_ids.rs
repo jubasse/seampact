@@ -1,11 +1,12 @@
 //! The rule ids the stages declare, held against the keys of `fixtures/expected/rule-coverage.json`.
 
+use std::collections::HashSet;
+
 use camino::Utf8Path;
 use indexmap::{IndexMap, IndexSet};
 use seampact_diagnostics::RuleId;
 use seampact_js::cmp_utf16;
 use seampact_json::{JsonObject, JsonValue, indented_json};
-use serde_json::Value;
 
 use crate::OracleError;
 use crate::fixtures::read_text;
@@ -15,6 +16,9 @@ const RULE_MEMBER: &str = "rule";
 
 /// The rule coverage file, relative to the repository root.
 pub const RULE_COVERAGE_FILE: &str = "fixtures/expected/rule-coverage.json";
+
+/// The fixtures `rule-coverage.json` lists for each rule id.
+type ListedFixtures = IndexMap<String, Vec<String>>;
 
 /// The rule ids one stage declares: its `RULES` constant.
 #[derive(Debug, Clone, Copy)]
@@ -109,6 +113,11 @@ impl ObservedRuleIds {
         }
     }
 
+    /// Whether a fixture reported `rule_id`.
+    pub(crate) fn holds(&self, rule_id: &str) -> bool {
+        self.fixtures_by_rule_id.contains_key(rule_id)
+    }
+
     /// Every id the registry declares, with the fixtures that reported it, none when uncovered.
     pub(crate) fn coverage(&self, registry: &RuleIdRegistry) -> BlessedRuleCoverage {
         let mut rule_ids: Vec<&str> = registry
@@ -147,6 +156,87 @@ impl ObservedRuleIds {
             problems,
         }
     }
+
+    /// One line per rule id, declared and listed, whose listed fixtures are not the ones
+    /// observed; one line when the file differs from what a bless writes in any other way.
+    ///
+    /// Every selected fixture must have been compiled. The ids declared or listed only are left
+    /// to [`rule_id_check`].
+    pub(crate) fn coverage_differences(
+        &self,
+        repository_root: &Utf8Path,
+        registry: &RuleIdRegistry,
+    ) -> Result<Vec<String>, OracleError> {
+        let path = repository_root.join(RULE_COVERAGE_FILE);
+        let text = read_text(&path)?;
+        let listed = listed_fixtures(&path, &text)?;
+        let coverage = self.coverage(registry);
+        let mut differences = Vec::new();
+
+        for (rule_id, listed_for_rule) in &listed {
+            if !coverage.rule_ids.contains(rule_id) {
+                continue;
+            }
+
+            let observed: Vec<&String> = self
+                .fixtures_by_rule_id
+                .get(rule_id)
+                .into_iter()
+                .flatten()
+                .collect();
+
+            if listed_for_rule.iter().ne(observed.iter().copied()) {
+                differences.push(format!(
+                    "rule id {rule_id}: {RULE_COVERAGE_FILE} lists the fixtures {listed_for_rule:?}, \
+                     the run observed {observed:?}: bless the whole run"
+                ));
+            }
+        }
+
+        let same_rule_ids = listed.len() == coverage.rule_ids.len()
+            && listed
+                .keys()
+                .all(|rule_id| coverage.rule_ids.contains(rule_id));
+
+        if differences.is_empty() && same_rule_ids && text != coverage.text {
+            differences.push(format!(
+                "{RULE_COVERAGE_FILE} is not written as a bless writes it: bless the whole run"
+            ));
+        }
+
+        Ok(differences)
+    }
+
+    /// Whether `compiled_fixtures` report other rule ids than the coverage file lists for them.
+    pub(crate) fn changes_coverage_of(
+        &self,
+        repository_root: &Utf8Path,
+        compiled_fixtures: &HashSet<&str>,
+    ) -> Result<bool, OracleError> {
+        let path = repository_root.join(RULE_COVERAGE_FILE);
+        let listed = listed_fixtures(&path, &read_text(&path)?)?;
+
+        let listed_reports: HashSet<(&str, &str)> = listed
+            .iter()
+            .flat_map(|(rule_id, fixtures)| {
+                fixtures
+                    .iter()
+                    .map(|fixture| (rule_id.as_str(), fixture.as_str()))
+            })
+            .filter(|(_, fixture)| compiled_fixtures.contains(fixture))
+            .collect();
+        let observed_reports: HashSet<(&str, &str)> = self
+            .fixtures_by_rule_id
+            .iter()
+            .flat_map(|(rule_id, fixtures)| {
+                fixtures
+                    .iter()
+                    .map(|fixture| (rule_id.as_str(), fixture.as_str()))
+            })
+            .collect();
+
+        Ok(listed_reports != observed_reports)
+    }
 }
 
 /// Holds the registry against the keys of `rule-coverage.json`.
@@ -165,24 +255,20 @@ pub fn check_rule_ids(
 
 fn coverage_keys(repository_root: &Utf8Path) -> Result<IndexSet<String>, OracleError> {
     let path = repository_root.join(RULE_COVERAGE_FILE);
-    let coverage: Value =
-        serde_json::from_str(&read_text(&path)?).map_err(|source| OracleError::Json {
-            path: path.clone(),
-            source,
-        })?;
-
-    let Value::Object(members) = coverage else {
-        return Err(OracleError::Shape {
-            path,
-            problem: "the rule coverage is an object of rule ids".to_owned(),
-        });
-    };
-
-    let mut rule_ids: Vec<String> = members.into_iter().map(|(rule_id, _)| rule_id).collect();
+    let listed = listed_fixtures(&path, &read_text(&path)?)?;
+    let mut rule_ids: Vec<String> = listed.into_keys().collect();
 
     rule_ids.sort_by(|left, right| cmp_utf16(left, right));
 
     Ok(rule_ids.into_iter().collect())
+}
+
+/// Reads `text`, the coverage file at `path`.
+fn listed_fixtures(path: &Utf8Path, text: &str) -> Result<ListedFixtures, OracleError> {
+    serde_json::from_str(text).map_err(|source| OracleError::Json {
+        path: path.to_owned(),
+        source,
+    })
 }
 
 /// Holds the registry against a set of coverage keys.

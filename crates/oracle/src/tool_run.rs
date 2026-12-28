@@ -1,25 +1,24 @@
 //! One tool run: every selected tool case run by a [`ToolSubject`] and compared with its expected
-//! files under the intended differences, one tally per tool.
+//! files, one tally per tool.
 
 use std::num::NonZeroUsize;
 
 use camino::{Utf8Path, Utf8PathBuf};
 use seampact_json::JsonValue;
 
-use crate::differences::{DIFFERENCES_FILE, read_differences};
 use crate::expected::files_below;
 use crate::job_threads::run_in_job_order;
-use crate::matcher::DifferenceLedger;
+use crate::missing_pack::missing_pack_problem;
 use crate::tool_discovery::{ToolCaseKind, ToolCasePath, discover_tool_cases};
 use crate::tool_job::{ToolJob, ToolWork};
 use crate::tool_outputs::{
-    CaseOutcome, NamedOutput, OutputFormat, api_output_file, blessed_outputs, compare_outputs,
-    expected_output, json_output, output_file,
+    CaseOutcome, NamedOutput, OutputFormat, blessed_outputs, compare_outputs, expected_output,
+    json_output,
 };
 use crate::tool_settlement::ToolSettlement;
 use crate::{
-    BundleAnswer, EXPECTED_DIRECTORY, ExpectedFilesUse, FIXTURES_DIRECTORY, Fixture, FixtureGlob,
-    OpenApiAnswer, OracleError, OutputKind, SubjectAnswer, Tool, ToolSubject, ToolTally,
+    BundleAnswer, DIAGNOSTICS_FILE, EXPECTED_DIRECTORY, ExpectedFilesUse, FIXTURES_DIRECTORY,
+    Fixture, FixtureGlob, OpenApiAnswer, OracleError, SubjectAnswer, Tool, ToolSubject, ToolTally,
     ToolVerdict, discover_fixtures, read_bundle_case, read_diff_case, read_merge_case,
 };
 
@@ -46,7 +45,7 @@ const CONVERTED_IR_FILE: &str = "ir.json";
 /// The expected file of the global diff table case, under `fixtures/expected/`.
 const DIFF_TABLE_FILE: &str = "diff-table.json";
 
-/// How the verdict and `differences.yaml` name the global diff table case, which has no path.
+/// How the verdict names the global diff table case, which has no path.
 const DIFF_TABLE_CASE: &str = "diff-table";
 
 /// Runs every selected tool case of the repository at `repository_root` with `subject`.
@@ -66,7 +65,6 @@ pub fn run_tools(
     subject: &dyn ToolSubject,
     thread_cap: NonZeroUsize,
 ) -> Result<ToolVerdict, OracleError> {
-    let differences = read_differences(repository_root, &repository_root.join(DIFFERENCES_FILE))?;
     let cases = discover_tool_cases(repository_root)?;
     let tools: Vec<Tool> = Tool::ALL
         .into_iter()
@@ -92,8 +90,7 @@ pub fn run_tools(
         |job| job.run(&context),
     )?;
 
-    let ledger = DifferenceLedger::new(differences.differences);
-    let mut settlement = ToolSettlement::new(ledger, selection.expected_files);
+    let mut settlement = ToolSettlement::new(selection.expected_files);
     let mut tallies = Vec::with_capacity(tools.len());
     let mut outcomes = jobs.iter().zip(outcomes).peekable();
 
@@ -157,7 +154,7 @@ impl ToolRun<'_> {
                 self.plan_recorded(tool, cases)
             }
             Tool::Cli => {
-                self.refuse_unplanned_recorded_calls(cases)?;
+                self.check_recorded_calls(cases)?;
 
                 Ok(self.plan_cases(tool, cases, ToolCaseKind::Cli, &ToolWork::Cli))
             }
@@ -279,13 +276,24 @@ impl ToolRun<'_> {
             }
             SubjectAnswer::InternalError { message } => return Err(unplanned(message)),
         };
+        let expected_diagnostics = self
+            .expected_directory(&fixture.path)
+            .join(DIAGNOSTICS_FILE);
+
+        if let Some(problem) =
+            missing_pack_problem(&fixture.path, &compiled.diagnostics, &expected_diagnostics)?
+        {
+            return Err(unplanned(problem));
+        }
+
         let gone = expected
             .into_iter()
-            .filter(|api| !compiled.contains_key(api))
+            .filter(|api| !compiled.irs.contains_key(api))
             .collect();
 
         Ok(PlannedApis {
             apis: compiled
+                .irs
                 .into_iter()
                 .map(|(api, ir)| (api, Some(ir)))
                 .collect(),
@@ -429,18 +437,12 @@ impl ToolRun<'_> {
             .iter()
             .filter(|name| Utf8Path::new(name.as_str()).extension() == Some(YAML_EXTENSION))
         {
-            expected.extend(expected_output(
-                &directory,
-                name,
-                api_output_file(OutputKind::Openapi, api),
-                OutputFormat::Yaml,
-            )?);
+            expected.extend(expected_output(&directory, name, OutputFormat::Lines)?);
         }
 
         expected.extend(expected_output(
             &directory,
             &refusals_name,
-            api_output_file(OutputKind::OpenapiRefusals, api),
             OutputFormat::Json,
         )?);
 
@@ -449,16 +451,13 @@ impl ToolRun<'_> {
                 .into_iter()
                 .map(|(document, text)| NamedOutput {
                     name: format!("openapi/{api}/{document}.yaml"),
-                    file: api_output_file(OutputKind::Openapi, api),
-                    format: OutputFormat::Yaml,
+                    format: OutputFormat::Lines,
                     text,
                 })
                 .collect(),
-            OpenApiAnswer::Refusals(refusals) => vec![json_output(
-                refusals_name.clone(),
-                api_output_file(OutputKind::OpenapiRefusals, api),
-                &refusals,
-            )],
+            OpenApiAnswer::Refusals(refusals) => {
+                vec![json_output(refusals_name.clone(), &refusals)]
+            }
         };
 
         self.outcome(
@@ -479,13 +478,11 @@ impl ToolRun<'_> {
         expected.extend(expected_output(
             &directory,
             merged_name,
-            output_file(OutputKind::Openapi),
-            OutputFormat::Yaml,
+            OutputFormat::Lines,
         )?);
         expected.extend(expected_output(
             &directory,
             refusals_name,
-            output_file(OutputKind::OpenapiRefusals),
             OutputFormat::Json,
         )?);
 
@@ -494,16 +491,13 @@ impl ToolRun<'_> {
                 .into_iter()
                 .map(|(_, text)| NamedOutput {
                     name: merged_name.to_owned(),
-                    file: output_file(OutputKind::Openapi),
-                    format: OutputFormat::Yaml,
+                    format: OutputFormat::Lines,
                     text,
                 })
                 .collect(),
-            OpenApiAnswer::Refusals(refusals) => vec![json_output(
-                refusals_name.to_owned(),
-                output_file(OutputKind::OpenapiRefusals),
-                &refusals,
-            )],
+            OpenApiAnswer::Refusals(refusals) => {
+                vec![json_output(refusals_name.to_owned(), &refusals)]
+            }
         };
 
         self.outcome(
@@ -554,11 +548,9 @@ impl ToolRun<'_> {
     ) -> Result<CaseOutcome, OracleError> {
         let directory = self.expected_directory(&fixture.path);
         let name = format!("lint/{api}.json");
-        let file = api_output_file(OutputKind::Lint, api);
-        let expected: Vec<NamedOutput> =
-            expected_output(&directory, &name, file.clone(), OutputFormat::Json)?
-                .into_iter()
-                .collect();
+        let expected: Vec<NamedOutput> = expected_output(&directory, &name, OutputFormat::Json)?
+            .into_iter()
+            .collect();
 
         // An api the linter reports nothing for has no file.
         let actual_of = |diagnostics: JsonValue| {
@@ -568,7 +560,7 @@ impl ToolRun<'_> {
                 return Vec::new();
             }
 
-            vec![json_output(name.clone(), file.clone(), &diagnostics)]
+            vec![json_output(name.clone(), &diagnostics)]
         };
 
         self.outcome(
@@ -594,22 +586,11 @@ impl ToolRun<'_> {
 
     pub(crate) fn diff_table_case(&self) -> Result<CaseOutcome, OracleError> {
         let directory = self.repository_root.join(EXPECTED_DIRECTORY);
-        let file = output_file(OutputKind::DiffTable);
-        let expected: Vec<NamedOutput> = expected_output(
-            &directory,
-            DIFF_TABLE_FILE,
-            file.clone(),
-            OutputFormat::Json,
-        )?
-        .into_iter()
-        .collect();
-        let actual_of = |table: JsonValue| {
-            vec![json_output(
-                DIFF_TABLE_FILE.to_owned(),
-                file.clone(),
-                &table,
-            )]
-        };
+        let expected: Vec<NamedOutput> =
+            expected_output(&directory, DIFF_TABLE_FILE, OutputFormat::Json)?
+                .into_iter()
+                .collect();
+        let actual_of = |table: JsonValue| vec![json_output(DIFF_TABLE_FILE.to_owned(), &table)];
 
         self.outcome(&directory, self.subject.diff_table(), expected, actual_of)
     }
@@ -617,33 +598,24 @@ impl ToolRun<'_> {
     pub(crate) fn diff_case(&self, case: &str) -> Result<CaseOutcome, OracleError> {
         let diff_case = read_diff_case(self.repository_root, case)?;
         let directory = self.expected_directory(case);
-        let result_file = output_file(OutputKind::DiffResult);
-        let report_file = output_file(OutputKind::DiffReport);
         let mut expected = Vec::new();
 
         expected.extend(expected_output(
             &directory,
             "diff/result.json",
-            result_file.clone(),
             OutputFormat::Json,
         )?);
         expected.extend(expected_output(
             &directory,
             "diff/report.txt",
-            report_file.clone(),
             OutputFormat::Lines,
         )?);
 
         let actual_of = |answer: crate::DiffAnswer| {
             vec![
-                json_output(
-                    "diff/result.json".to_owned(),
-                    result_file.clone(),
-                    &answer.result,
-                ),
+                json_output("diff/result.json".to_owned(), &answer.result),
                 NamedOutput {
                     name: "diff/report.txt".to_owned(),
-                    file: report_file.clone(),
                     format: OutputFormat::Lines,
                     text: answer.report,
                 },
@@ -663,13 +635,8 @@ impl ToolRun<'_> {
         let directory = self.expected_directory(case);
         let mut expected = Vec::new();
 
-        for (name, output, format) in BUNDLE_OUTPUTS {
-            expected.extend(expected_output(
-                &directory,
-                name,
-                output_file(output),
-                format,
-            )?);
+        for (name, format) in BUNDLE_OUTPUTS {
+            expected.extend(expected_output(&directory, name, format)?);
         }
 
         let actual_of = |answer: BundleAnswer| match answer {
@@ -679,34 +646,22 @@ impl ToolRun<'_> {
                 integrity,
                 ustar,
             } => vec![
-                json_output(
-                    "bundle/files.json".to_owned(),
-                    output_file(OutputKind::BundleFiles),
-                    &files,
-                ),
+                json_output("bundle/files.json".to_owned(), &files),
                 NamedOutput {
                     name: "bundle/manifest.json".to_owned(),
-                    file: output_file(OutputKind::BundleManifest),
-                    format: OutputFormat::Manifest,
+                    format: OutputFormat::Lines,
                     text: manifest,
                 },
                 NamedOutput {
                     name: "bundle/integrity.txt".to_owned(),
-                    file: output_file(OutputKind::BundleIntegrity),
                     format: OutputFormat::Lines,
                     text: format!("{integrity}\n"),
                 },
-                json_output(
-                    "bundle/ustar.json".to_owned(),
-                    output_file(OutputKind::BundleUstar),
-                    &ustar,
-                ),
+                json_output("bundle/ustar.json".to_owned(), &ustar),
             ],
-            BundleAnswer::Refused(refusals) => vec![json_output(
-                "bundle/refusals.json".to_owned(),
-                output_file(OutputKind::BundleRefusals),
-                &refusals,
-            )],
+            BundleAnswer::Refused(refusals) => {
+                vec![json_output("bundle/refusals.json".to_owned(), &refusals)]
+            }
         };
 
         self.outcome(
@@ -718,33 +673,13 @@ impl ToolRun<'_> {
     }
 }
 
-/// The expected files of a bundle case, each with its output and format.
-const BUNDLE_OUTPUTS: [(&str, OutputKind, OutputFormat); 5] = [
-    (
-        "bundle/files.json",
-        OutputKind::BundleFiles,
-        OutputFormat::Json,
-    ),
-    (
-        "bundle/manifest.json",
-        OutputKind::BundleManifest,
-        OutputFormat::Manifest,
-    ),
-    (
-        "bundle/integrity.txt",
-        OutputKind::BundleIntegrity,
-        OutputFormat::Lines,
-    ),
-    (
-        "bundle/ustar.json",
-        OutputKind::BundleUstar,
-        OutputFormat::Json,
-    ),
-    (
-        "bundle/refusals.json",
-        OutputKind::BundleRefusals,
-        OutputFormat::Json,
-    ),
+/// The expected files of a bundle case, each with its format.
+const BUNDLE_OUTPUTS: [(&str, OutputFormat); 5] = [
+    ("bundle/files.json", OutputFormat::Json),
+    ("bundle/manifest.json", OutputFormat::Lines),
+    ("bundle/integrity.txt", OutputFormat::Lines),
+    ("bundle/ustar.json", OutputFormat::Json),
+    ("bundle/refusals.json", OutputFormat::Json),
 ];
 
 /// The JSON file at `path`, `None` when absent.

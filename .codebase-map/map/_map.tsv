@@ -185,11 +185,11 @@ doc	CONTRIBUTING.md	##	Release
 doc	CONTRIBUTING.md	##	CI		xtask
 doc	CONTRIBUTING.md	##	Dependencies		
 file	PORTING.md	The rulebook every port lane follows.
-doc	PORTING.md	#	Porting rules: TypeScript to Rust (2.0.0)		bundle-fetch format generate js json xtask
+doc	PORTING.md	#	Porting rules: TypeScript to Rust (2.0.0)		bundle-fetch format generate js json oracle xtask
 doc	PORTING.md	##	1. Shape of a port		xtask
 doc	PORTING.md	##	2. Where JavaScript and Rust differ		js json
 doc	PORTING.md	##	3. Errors and diagnostics		
-doc	PORTING.md	##	4. The oracle loop		generate xtask
+doc	PORTING.md	##	4. The oracle loop		generate oracle xtask
 doc	PORTING.md	##	5. No shortcuts		
 doc	PORTING.md	##	6. Tests		
 doc	PORTING.md	##	7. Cargo and git in a lane		

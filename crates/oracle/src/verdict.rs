@@ -5,10 +5,9 @@ use std::fmt;
 use crate::BlessedFile;
 use crate::compare::{Mismatch, mismatch_context};
 use crate::failing_files::FailingFiles;
-use crate::matcher::MatchOutcome;
 use crate::{RuleIdCheck, StagePorting};
 
-/// The first mismatch no difference accepts, with the lines around it.
+/// The first mismatch of a run, with the lines around it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FirstFailure {
     /// The fixture path under `fixtures/`.
@@ -31,26 +30,16 @@ impl FirstFailure {
         fixture: &str,
         file: &str,
         mismatch: &Mismatch,
-        outcome: &MatchOutcome,
         (expected_text, actual_text): (Option<&str>, Option<&str>),
     ) -> Self {
         let (expected_context, actual_context) =
             mismatch_context(expected_text, actual_text, mismatch);
 
-        let summary = match outcome {
-            MatchOutcome::Ambiguous(entry_ids) => format!(
-                "{}; matched by more than one difference: {}",
-                mismatch.summary(),
-                entry_ids.join(", ")
-            ),
-            MatchOutcome::Accepted | MatchOutcome::Unmatched => mismatch.summary(),
-        };
-
         Self {
             fixture: fixture.to_owned(),
             file: file.to_owned(),
             pointer: mismatch.pointer.clone(),
-            summary,
+            summary: mismatch.summary(),
             expected_context,
             actual_context,
         }
@@ -75,16 +64,18 @@ pub struct Verdict {
     pub fixtures: usize,
     /// The fixtures whose every compared file matches.
     pub matching: usize,
-    /// The fixtures with a mismatch no difference accepts.
+    /// The fixtures with a mismatch.
     pub differing: usize,
     /// The fixtures with no file compared: every answer was not ported.
     pub not_ported: usize,
-    /// The first mismatch no difference accepts.
+    /// The first mismatch.
     pub first_failure: Option<FirstFailure>,
-    /// Every file with a mismatch no difference accepts, each with its first mismatch.
+    /// Every file with a mismatch, each with its first one.
     pub failing_files: FailingFiles,
-    /// The problems that fail the run besides mismatches: stale differences, the tree.
+    /// The problems that fail the run besides mismatches.
     pub problems: Vec<String>,
+    /// What the run asks the reader to do next, without failing it.
+    pub notes: Vec<String>,
     /// The rule ids of the subject's stages against the coverage keys.
     pub rule_ids: Option<RuleIdCheck>,
     /// The schema service replay, when the selection includes `tree.schemas`.
@@ -146,8 +137,8 @@ impl fmt::Display for Verdict {
             }
         }
 
-        for problem in &self.problems {
-            write!(formatter, "\noracle: {problem}")?;
+        for line in self.problems.iter().chain(&self.notes) {
+            write!(formatter, "\noracle: {line}")?;
         }
 
         if let Some(failure) = &self.first_failure {

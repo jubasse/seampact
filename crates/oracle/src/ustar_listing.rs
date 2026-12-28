@@ -6,7 +6,11 @@ use std::io::Read as _;
 use flate2::read::GzDecoder;
 use serde_json::{Map, Value};
 
-use crate::{BUNDLE_MANIFEST_FILE, sha256_hex};
+use crate::sha256_hex;
+use crate::stabilized::stabilized_bytes;
+
+/// The bundle manifest of an archive, listed by its stable bytes.
+const BUNDLE_MANIFEST_FILE: &str = "seampact-bundle.json";
 
 /// The size of a ustar header and of the blocks the content is padded to.
 const BLOCK: usize = 512;
@@ -39,8 +43,8 @@ pub fn gunzipped_ustar_entries(archive: &[u8]) -> Result<Value, String> {
 }
 
 /// The entries of the uncompressed ustar archive `archive`, in archive order:
-/// `{ "path", "size", "mode", "uid", "gid", "mtime", "type", "uname", "gname", "sha256" }`, the
-/// size and hash left out for the bundle manifest, whose bytes change with the compiler member.
+/// `{ "path", "size", "mode", "uid", "gid", "mtime", "type", "uname", "gname", "sha256" }`. The
+/// bundle manifest names the compiler's version, so its size and hash are those of its stable bytes.
 ///
 /// The listing stops at the first all-zero header or at a header past the end, and a content
 /// running past the end is hashed as far as it goes, as the TypeScript reads it.
@@ -71,15 +75,17 @@ pub fn ustar_entries(archive: &[u8]) -> Value {
             .saturating_add(content_size)
             .min(archive.len());
         let content = archive.get(content_start..content_end).unwrap_or_default();
-        let is_manifest = path == BUNDLE_MANIFEST_FILE;
+        let stable_manifest = (path == BUNDLE_MANIFEST_FILE)
+            .then(|| stabilized_bytes(BUNDLE_MANIFEST_FILE, content, None));
+        let listed_size = stable_manifest
+            .as_ref()
+            .map_or(size, |stable| Value::from(stable.len()));
+        let listed_content = stable_manifest.as_deref().unwrap_or(content);
 
         let mut entry = Map::new();
 
         entry.insert("path".to_owned(), Value::String(path));
-
-        if !is_manifest {
-            entry.insert("size".to_owned(), size);
-        }
+        entry.insert("size".to_owned(), listed_size);
 
         entry.insert("mode".to_owned(), octal_field(header, MODE_FIELD));
         entry.insert("uid".to_owned(), octal_field(header, UID_FIELD));
@@ -98,9 +104,10 @@ pub fn ustar_entries(archive: &[u8]) -> Value {
             Value::String(text_field(header, GNAME_FIELD)),
         );
 
-        if !is_manifest {
-            entry.insert("sha256".to_owned(), Value::String(sha256_hex(content)));
-        }
+        entry.insert(
+            "sha256".to_owned(),
+            Value::String(sha256_hex(listed_content)),
+        );
 
         entries.push(Value::Object(entry));
         offset = content_start.saturating_add(content_size.div_ceil(BLOCK).saturating_mul(BLOCK));
@@ -140,6 +147,7 @@ fn octal_field(header: &[u8], field: (usize, usize)) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::generator_version::RUST_VERSION;
 
     fn header(name: &str, size: usize, type_flag: u8) -> Vec<u8> {
         let mut block = vec![0_u8; BLOCK];
@@ -155,16 +163,27 @@ mod tests {
         block
     }
 
-    #[test]
-    fn entries_follow_archive_order_and_skip_the_manifest_size_and_hash() {
+    fn archive_with_manifest(manifest: &str) -> Vec<u8> {
         let mut archive = header("sources/api.yaml", 3, b'0');
 
         archive.extend_from_slice(b"abc");
         archive.resize(2 * BLOCK, 0);
-        archive.extend(header(BUNDLE_MANIFEST_FILE, 2, b'0'));
-        archive.extend_from_slice(b"{}");
+        archive.extend(header(BUNDLE_MANIFEST_FILE, manifest.len(), b'0'));
+        archive.extend_from_slice(manifest.as_bytes());
         archive.resize(4 * BLOCK, 0);
         archive.resize(6 * BLOCK, 0);
+
+        archive
+    }
+
+    fn manifest_compiled_by(version: &str) -> String {
+        format!(r#"{{ "compiler": {{ "name": "seampact", "version": "{version}" }} }}"#)
+    }
+
+    #[test]
+    fn entries_follow_archive_order_and_hash_the_stable_bytes_of_the_manifest() {
+        let archive = archive_with_manifest(&manifest_compiled_by(RUST_VERSION));
+        let stable_manifest = manifest_compiled_by("<version>");
 
         let entries = ustar_entries(&archive);
 
@@ -174,12 +193,21 @@ mod tests {
                 "type": "0", "uname": "", "gname": "", "sha256": sha256_hex(b"abc")
             },
             {
-                "path": "seampact-bundle.json", "mode": 420, "uid": 0, "gid": 0, "mtime": 0,
-                "type": "0", "uname": "", "gname": ""
+                "path": "seampact-bundle.json", "size": stable_manifest.len(), "mode": 420,
+                "uid": 0, "gid": 0, "mtime": 0, "type": "0", "uname": "", "gname": "",
+                "sha256": sha256_hex(stable_manifest.as_bytes())
             }
         ]);
 
         assert_eq!(entries, expected);
+    }
+
+    #[test]
+    fn a_changed_manifest_changes_the_listing() {
+        let listed = ustar_entries(&archive_with_manifest(&manifest_compiled_by(RUST_VERSION)));
+        let changed = ustar_entries(&archive_with_manifest(&manifest_compiled_by("9.9.9")));
+
+        assert_ne!(listed, changed);
     }
 
     #[test]

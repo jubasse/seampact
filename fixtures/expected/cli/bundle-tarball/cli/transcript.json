@@ -4,7 +4,7 @@
   "stderr": "",
   "written": {
     "notes.tgz": {
-      "sha256": "bb9b4eb4dda4fcbfcea0f4c060b4b21d72a84d3e6dd003829220132e33117a33",
+      "sha256": "f21360bf21eef8dd0ac8917b3327e779e2fe81660168cd80631ecb41e4a4dd8d",
       "ustar": [
         {
           "path": "ir/notes.json",
@@ -20,13 +20,15 @@
         },
         {
           "path": "seampact-bundle.json",
+          "size": 708,
           "mode": 420,
           "uid": 0,
           "gid": 0,
           "mtime": 0,
           "type": "0",
           "uname": "",
-          "gname": ""
+          "gname": "",
+          "sha256": "6f1fee904c9cc42ca70b009ac5ed510c8b5ef285db23c97655567c003ef35afe"
         },
         {
           "path": "sources/api.yaml",

@@ -1,48 +1,33 @@
-//! The settlement of tool case outcomes, one after the other in case order: counts, the ledger of
-//! intended differences and the verdict's failures.
+//! The settlement of tool case outcomes, one after the other in case order: counts and the
+//! verdict's failures.
 
-use crate::differences::DIFFERENCES_FILE;
-use crate::matcher::{ComparedFile, DifferenceLedger, MatchOutcome};
 use crate::tool_outputs::CaseOutcome;
 use crate::{ExpectedFilesUse, FirstFailure, ToolTally, ToolVerdict};
 
-/// The ledger and the verdict that settled outcomes go into.
+/// The verdict that settled outcomes go into.
 pub(crate) struct ToolSettlement {
-    ledger: DifferenceLedger,
     verdict: ToolVerdict,
     expected_files: ExpectedFilesUse,
 }
 
 impl ToolSettlement {
-    pub(crate) fn new(ledger: DifferenceLedger, expected_files: ExpectedFilesUse) -> Self {
+    pub(crate) fn new(expected_files: ExpectedFilesUse) -> Self {
         Self {
-            ledger,
             verdict: ToolVerdict::default(),
             expected_files,
         }
     }
 
-    /// The verdict with `tallies`, and a problem for each difference that matched no mismatch; a
-    /// bless run compares nothing, so no difference is looked for.
+    /// The verdict with `tallies`.
     pub(crate) fn into_verdict(self, tallies: Vec<ToolTally>) -> ToolVerdict {
         let mut verdict = self.verdict;
 
         verdict.tallies = tallies;
 
-        if self.expected_files == ExpectedFilesUse::Compare {
-            verdict
-                .problems
-                .extend(self.ledger.stale_ids().into_iter().map(|id| {
-                    format!(
-                        "difference {id} matched no mismatch: delete it from {DIFFERENCES_FILE}"
-                    )
-                }));
-        }
-
         verdict
     }
 
-    /// Counts one case and takes its mismatches into the ledger; the first failing one is named.
+    /// Counts one case and its mismatches; the first failing one is named.
     pub(crate) fn settle(&mut self, tally: &mut ToolTally, case: &str, outcome: CaseOutcome) {
         tally.cases += 1;
 
@@ -80,28 +65,14 @@ impl ToolSettlement {
         let mut has_failure = false;
 
         for output in &outputs {
-            let compared = ComparedFile {
-                fixture: case,
-                file: &output.file,
-            };
-
-            self.ledger.record_compared(compared);
-
             for mismatch in &output.mismatches {
-                let match_outcome = self.ledger.take(compared, mismatch);
-
-                if match_outcome == MatchOutcome::Accepted {
-                    continue;
-                }
-
                 has_failure = true;
 
                 let texts = (
                     output.expected_text.as_deref(),
                     output.actual_text.as_deref(),
                 );
-                let failure =
-                    || FirstFailure::new(case, &output.name, mismatch, &match_outcome, texts);
+                let failure = || FirstFailure::new(case, &output.name, mismatch, texts);
 
                 self.verdict
                     .failing_files

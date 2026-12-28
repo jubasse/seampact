@@ -39,7 +39,7 @@ pub(crate) enum ToolWork {
 #[derive(Debug, Clone)]
 pub(crate) struct ToolJob {
     pub(crate) tool: Tool,
-    /// How the verdict and `differences.yaml` name the case.
+    /// How the verdict names the case.
     pub(crate) case: String,
     work: ToolWork,
 }

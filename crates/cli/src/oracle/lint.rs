@@ -8,7 +8,7 @@ use seampact_diagnostics::diagnostic_list_json;
 use seampact_json::JsonValue;
 use seampact_lint::{RunLintInput, run_lint};
 use seampact_load::{FsReader, LoadOptions};
-use seampact_oracle::{Fixture, SubjectAnswer};
+use seampact_oracle::{CompiledIrs, Fixture, SubjectAnswer};
 
 /// Compiles `fixture` and lints its api `api`.
 pub(crate) fn lint_answer(fixture: &Fixture, api: &str) -> SubjectAnswer<JsonValue> {
@@ -18,18 +18,21 @@ pub(crate) fn lint_answer(fixture: &Fixture, api: &str) -> SubjectAnswer<JsonVal
     }
 }
 
-/// The text of the IR of each api of `fixture` that compiles to one.
-pub(crate) fn compiled_irs_answer(fixture: &Fixture) -> SubjectAnswer<BTreeMap<String, String>> {
+/// The text of the IR of each api of `fixture` that compiles to one, and what compiling it
+/// reported.
+pub(crate) fn compiled_irs_answer(fixture: &Fixture) -> SubjectAnswer<CompiledIrs> {
     match compiled_irs(fixture) {
         Ok(irs) => SubjectAnswer::Ported(irs),
         Err(message) => SubjectAnswer::InternalError { message },
     }
 }
 
-fn compiled_irs(fixture: &Fixture) -> Result<BTreeMap<String, String>, String> {
+fn compiled_irs(fixture: &Fixture) -> Result<CompiledIrs, String> {
+    let result = compiled_fixture(fixture)?;
+    let diagnostics = diagnostic_list_json(&result.diagnostics);
     let mut irs = BTreeMap::new();
 
-    for compiled in compiled_fixture(fixture)?.apis {
+    for compiled in result.apis {
         if let Some(ir) = &compiled.ir {
             let text = ir.canonical_text().map_err(|error| error.to_string())?;
 
@@ -37,7 +40,7 @@ fn compiled_irs(fixture: &Fixture) -> Result<BTreeMap<String, String>, String> {
         }
     }
 
-    Ok(irs)
+    Ok(CompiledIrs { irs, diagnostics })
 }
 
 fn compiled_fixture(fixture: &Fixture) -> Result<PipelineResult, String> {

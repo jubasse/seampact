@@ -7,28 +7,22 @@ use serde_json::Value;
 
 use crate::compare::{Mismatch, MismatchKind, only_in_one, text_mismatches};
 use crate::stabilized::stabilized_text;
-use crate::tool_compare::{line_mismatches, manifest_mismatches, unparsable, yaml_mismatches};
-use crate::yaml_value::yaml_to_json;
-use crate::{BlessedFile, OracleError, OutputFile, OutputKind};
+use crate::tool_compare::{line_mismatches, unparsable};
+use crate::{BlessedFile, OracleError};
 
-/// How a tool output file is compared.
+/// How the mismatches of a tool output file are named; every format compares exactly.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum OutputFormat {
-    /// JSON values, member order included.
+    /// JSON values, by their pointer.
     Json,
-    /// OpenAPI YAML, parsed.
-    Yaml,
-    /// Text, line by line.
+    /// Any other text, line by line.
     Lines,
-    /// A bundle manifest, `/compiler` set to `null`, then line by line.
-    Manifest,
 }
 
 /// One tool output file: its name under the case's expected directory and its text.
 #[derive(Debug, Clone)]
 pub(crate) struct NamedOutput {
     pub(crate) name: String,
-    pub(crate) file: OutputFile,
     pub(crate) format: OutputFormat,
     pub(crate) text: String,
 }
@@ -37,7 +31,6 @@ pub(crate) struct NamedOutput {
 #[derive(Debug, Clone)]
 pub(crate) struct ComparedOutput {
     pub(crate) name: String,
-    pub(crate) file: OutputFile,
     pub(crate) mismatches: Vec<Mismatch>,
     pub(crate) expected_text: Option<String>,
     pub(crate) actual_text: Option<String>,
@@ -53,24 +46,6 @@ pub(crate) enum CaseOutcome {
     Blessed(Vec<BlessedFile>),
 }
 
-/// The [`OutputFile`] of an output with no api.
-pub(crate) const fn output_file(output: OutputKind) -> OutputFile {
-    OutputFile {
-        output,
-        api: None,
-        half: None,
-    }
-}
-
-/// The [`OutputFile`] of an output of `api`.
-pub(crate) fn api_output_file(output: OutputKind, api: &str) -> OutputFile {
-    OutputFile {
-        output,
-        api: Some(api.to_owned()),
-        half: None,
-    }
-}
-
 /// The file `name` below `case_directory`, when it exists.
 ///
 /// # Errors
@@ -79,7 +54,6 @@ pub(crate) fn api_output_file(output: OutputKind, api: &str) -> OutputFile {
 pub(crate) fn expected_output(
     case_directory: &Utf8Path,
     name: &str,
-    file: OutputFile,
     format: OutputFormat,
 ) -> Result<Option<NamedOutput>, OracleError> {
     let path = case_directory.join(name);
@@ -95,17 +69,15 @@ pub(crate) fn expected_output(
 
     Ok(Some(NamedOutput {
         name: name.to_owned(),
-        file,
         format,
         text,
     }))
 }
 
 /// A JSON output the subject gave, written as the oracle writes JSON files.
-pub(crate) fn json_output(name: String, file: OutputFile, value: &JsonValue) -> NamedOutput {
+pub(crate) fn json_output(name: String, value: &JsonValue) -> NamedOutput {
     NamedOutput {
         name,
-        file,
         format: OutputFormat::Json,
         text: indented_json(value),
     }
@@ -147,7 +119,6 @@ pub(crate) fn compare_outputs(
 
         compared.push(ComparedOutput {
             name: expected_output.name,
-            file: expected_output.file,
             mismatches,
             expected_text: Some(expected_output.text),
             actual_text: actual_output.map(|output| output.text),
@@ -162,7 +133,6 @@ pub(crate) fn compare_outputs(
 
         compared.push(ComparedOutput {
             name,
-            file: actual_output.file,
             mismatches: vec![mismatch],
             expected_text: None,
             actual_text: Some(actual_output.text),
@@ -224,17 +194,14 @@ fn file_mismatches(
         OutputFormat::Json => {
             text_mismatches(expected_text, actual_text).map_err(|error| error.to_string())
         }
-        OutputFormat::Yaml => yaml_mismatches(expected_text, actual_text),
         OutputFormat::Lines => Ok(line_mismatches(expected_text, actual_text)),
-        OutputFormat::Manifest => manifest_mismatches(expected_text, actual_text),
     }
 }
 
 fn whole_value(format: OutputFormat, text: &str) -> Result<Value, String> {
     match format {
         OutputFormat::Json => serde_json::from_str(text).map_err(|error| error.to_string()),
-        OutputFormat::Yaml => yaml_to_json(text),
-        OutputFormat::Lines | OutputFormat::Manifest => Ok(Value::String(text.to_owned())),
+        OutputFormat::Lines => Ok(Value::String(text.to_owned())),
     }
 }
 
@@ -247,7 +214,6 @@ mod tests {
     fn lines(name: &str, text: &str) -> NamedOutput {
         NamedOutput {
             name: name.to_owned(),
-            file: output_file(OutputKind::DiffReport),
             format: OutputFormat::Lines,
             text: text.to_owned(),
         }

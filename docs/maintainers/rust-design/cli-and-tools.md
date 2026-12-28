@@ -1,5 +1,7 @@
 # Rust design: OpenAPI, diff, lint, bundles and the CLI
 
+> The TypeScript writer of the expected outputs (`scripts/oracle/cli.ts`, its recorders) and `differences.yaml` named below are gone: the oracle compares exactly and `cargo xtask oracle --bless` writes the expected files ([oracle README](../../../crates/oracle/README.md)).
+
 Layer 3.2 of the 2.0.0 port ([rust-rewrite.md](../rust-rewrite.md), "Order"): the OpenAPI emitter (`packages/core/openapi`), the diff (`diff`), lint (`lint`), bundles (`compiler/src/bundle`, `spec/src/bundle`) and the CLI (`cli`) with the `codegen-core` pieces they import. It applies [PORTING.md](../../../PORTING.md) and reuses the shapes of the [passes](passes.md) note (sections 2, 6 and 7 above all). A lane uses these shapes as given; a gap goes to the lead. Evidence for the choices that depend on Rust or crate behaviour is in "Spike evidence".
 
 ## 1. Scope

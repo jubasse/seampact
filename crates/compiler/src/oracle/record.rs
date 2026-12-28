@@ -255,21 +255,13 @@ mod tests {
             write(&root.join("fixtures").join(NEW_FIXTURE).join(file), &text);
         }
 
-        for copied in [
-            "scripts/oracle/differences.schema.json",
-            "fixtures/expected/rule-coverage.json",
-        ] {
-            let text = fs::read_to_string(real_root().join(copied)).unwrap();
+        let rule_coverage = "fixtures/expected/rule-coverage.json";
+        let coverage_text = fs::read_to_string(real_root().join(rule_coverage)).unwrap();
 
-            write(&root.join(copied), &text);
-        }
+        write(&root.join(rule_coverage), &coverage_text);
         write(
             &root.join("scripts/oracle/excluded.json"),
             r#"{ "fixtures": {}, "halves": {} }"#,
-        );
-        write(
-            &root.join("fixtures/expected/differences.yaml"),
-            "version: 1\ndifferences: []\n",
         );
 
         Repository {

@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -15,9 +15,7 @@ const CASES = [
   "native-laravel-routes-file",
 ];
 const CASES_ROOT = "fixtures/cli";
-const CONFIG_FILE = "seampact.config.yaml";
 const OUT_DIRECTORY = "app/Generated";
-const RENAMED_TARGET = "seampact/laravel";
 const TARGET = "laravel";
 
 function run(
@@ -35,10 +33,6 @@ function checkCase(name: string, seampact: string, pint: string): boolean {
 
   try {
     cpSync(join(CASES_ROOT, name, "tree"), root, { recursive: true });
-
-    const config = readFileSync(join(root, CONFIG_FILE), "utf8");
-
-    writeFileSync(join(root, CONFIG_FILE), config.replaceAll(RENAMED_TARGET, TARGET));
 
     const generated = run(seampact, ["generate"], root);
 

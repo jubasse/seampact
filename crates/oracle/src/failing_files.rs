@@ -58,6 +58,15 @@ impl FailingFiles {
         });
     }
 
+    /// Whether `file` of `fixture` already failed.
+    pub(crate) fn holds(&self, fixture: &str, file: &str) -> bool {
+        self.files
+            .iter()
+            .rev()
+            .take_while(|failing| failing.first.fixture == fixture)
+            .any(|failing| failing.first.file == file)
+    }
+
     /// The failing files, in run order.
     #[must_use]
     pub fn files(&self) -> &[FailingFile] {

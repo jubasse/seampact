@@ -8,11 +8,13 @@ use std::cell::RefCell;
 use std::sync::Mutex;
 use std::time::Duration;
 
+use camino::Utf8PathBuf;
+use seampact_diagnostics::RuleId;
 use seampact_json::JsonValue;
 use seampact_oracle::{
     ApiRecord, BlessSession, BlessSummary, Compilation, CompiledApi, ExpectedFilesUse, Fixture,
     FixtureGlob, HalfInput, HalfOutput, OracleSubject, RecordedCall, RuleIdRegistry, Selection,
-    SubjectAnswer, run_oracle,
+    StagePorting, StageRuleIds, SubjectAnswer, run_oracle,
 };
 use support::{
     ExpectedFilesSubject, SCRATCH_FIXTURE, repository_root, scratch_repository, unchanged,
@@ -637,4 +639,228 @@ fn a_blessed_run_fails_on_a_fixture_that_is_not_ported() {
             "cannot bless one (halves): it is not ported"
         ]
     );
+}
+
+/// A compiler whose machine lacks a pack: the fixture stops at the load stage.
+struct MissingPack;
+
+impl OracleSubject for MissingPack {
+    fn compile(&self, _fixture: &Fixture) -> SubjectAnswer<Compilation> {
+        let diagnostics =
+            serde_json::from_str(r#"[{ "rule": "seampact/load/pack-not-found" }]"#).unwrap();
+
+        SubjectAnswer::Ported(Compilation {
+            diagnostics,
+            apis: Vec::new(),
+        })
+    }
+
+    fn run_half(
+        &self,
+        _fixture: &Fixture,
+        _api: &str,
+        _half: &str,
+        _input: &HalfInput<'_>,
+        _calls: &[RecordedCall],
+    ) -> SubjectAnswer<HalfOutput> {
+        SubjectAnswer::NotPorted
+    }
+
+    fn replay_schema_calls(
+        &self,
+        _fixture: &Fixture,
+        _api: &str,
+        _input: &HalfInput<'_>,
+        _calls: &[RecordedCall],
+    ) -> SubjectAnswer<Vec<Option<JsonValue>>> {
+        SubjectAnswer::NotPorted
+    }
+
+    fn record_halves(&self, _fixture: &Fixture) -> SubjectAnswer<Vec<ApiRecord>> {
+        SubjectAnswer::Ported(Vec::new())
+    }
+
+    fn rule_id_registry(&self) -> RuleIdRegistry {
+        RuleIdRegistry::empty()
+    }
+}
+
+#[test]
+fn a_blessed_run_fails_on_a_pack_that_is_not_installed() {
+    let root = scratch_repository("bless-pack-not-found", &[("diagnostics.json", "[]\n")]);
+
+    let verdict = run_oracle(&root, &blessing_selection(), &MissingPack).unwrap();
+
+    assert!(!verdict.passed(), "{verdict}");
+    assert!(
+        verdict
+            .problems
+            .iter()
+            .any(|problem| problem.contains("pnpm install")),
+        "{verdict}"
+    );
+}
+
+const EMPTY_PATH_RULE: &str = "seampact/load/path-empty";
+
+const ESCAPING_PATH_RULE: &str = "seampact/load/path-escape";
+
+/// A compiler declaring two rules and reporting `rule` on its one fixture.
+struct ReportsRule {
+    rule: &'static str,
+}
+
+impl OracleSubject for ReportsRule {
+    fn compile(&self, _fixture: &Fixture) -> SubjectAnswer<Compilation> {
+        SubjectAnswer::Ported(Compilation {
+            diagnostics: serde_json::from_str(&reported(self.rule)).unwrap(),
+            apis: Vec::new(),
+        })
+    }
+
+    fn run_half(
+        &self,
+        _fixture: &Fixture,
+        _api: &str,
+        _half: &str,
+        _input: &HalfInput<'_>,
+        _calls: &[RecordedCall],
+    ) -> SubjectAnswer<HalfOutput> {
+        SubjectAnswer::NotPorted
+    }
+
+    fn replay_schema_calls(
+        &self,
+        _fixture: &Fixture,
+        _api: &str,
+        _input: &HalfInput<'_>,
+        _calls: &[RecordedCall],
+    ) -> SubjectAnswer<Vec<Option<JsonValue>>> {
+        SubjectAnswer::NotPorted
+    }
+
+    fn record_halves(&self, _fixture: &Fixture) -> SubjectAnswer<Vec<ApiRecord>> {
+        SubjectAnswer::Ported(Vec::new())
+    }
+
+    fn rule_id_registry(&self) -> RuleIdRegistry {
+        const RULES: &[RuleId] = &[
+            RuleId::from_static(EMPTY_PATH_RULE),
+            RuleId::from_static(ESCAPING_PATH_RULE),
+        ];
+
+        RuleIdRegistry {
+            stages: vec![StageRuleIds {
+                stage: "load",
+                rule_ids: RULES,
+            }],
+            porting: StagePorting::Partial,
+        }
+    }
+}
+
+/// The diagnostics text of a fixture reporting `rule`.
+fn reported(rule: &str) -> String {
+    format!("[\n  {{\n    \"rule\": \"{rule}\"\n  }}\n]\n")
+}
+
+/// The coverage file as a bless writes it, each rule with the fixtures listed.
+fn coverage_text(empty_path: &str, escaping_path: &str) -> String {
+    format!(
+        "{{\n  \"{EMPTY_PATH_RULE}\": {empty_path},\n  \"{ESCAPING_PATH_RULE}\": {escaping_path}\n}}\n"
+    )
+}
+
+/// A scratch repository whose fixture reports the empty path rule, under `coverage`.
+fn coverage_repository(name: &str, coverage: &str) -> Utf8PathBuf {
+    let root = scratch_repository(name, &[("diagnostics.json", &reported(EMPTY_PATH_RULE))]);
+
+    std::fs::write(root.join("fixtures/expected/rule-coverage.json"), coverage).unwrap();
+
+    root
+}
+
+#[test]
+fn a_whole_comparison_holds_each_rule_id_to_the_fixtures_reporting_it() {
+    let subject = ReportsRule {
+        rule: EMPTY_PATH_RULE,
+    };
+    let listed = "[\n    \"one\"\n  ]";
+
+    let root = coverage_repository("coverage-exact", &coverage_text(listed, "[]"));
+    let verdict = run_oracle(&root, &Selection::default(), &subject).unwrap();
+
+    assert!(verdict.passed(), "{verdict}");
+
+    for (name, coverage, rule) in [
+        (
+            "coverage-uncovered",
+            coverage_text("[]", "[]"),
+            EMPTY_PATH_RULE,
+        ),
+        (
+            "coverage-lost",
+            coverage_text(listed, listed),
+            ESCAPING_PATH_RULE,
+        ),
+    ] {
+        let root = coverage_repository(name, &coverage);
+        let verdict = run_oracle(&root, &Selection::default(), &subject).unwrap();
+
+        assert!(!verdict.passed(), "{name}: {verdict}");
+        assert_eq!(verdict.problems.len(), 1, "{name}: {verdict}");
+        assert!(verdict.problems[0].contains(rule), "{name}: {verdict}");
+    }
+
+    let root = coverage_repository(
+        "coverage-layout",
+        &coverage_text(listed, "[]").replace('\n', ""),
+    );
+    let verdict = run_oracle(&root, &Selection::default(), &subject).unwrap();
+
+    assert!(!verdict.passed(), "{verdict}");
+}
+
+#[test]
+fn a_globbed_bless_changing_the_rule_ids_asks_for_a_whole_bless() {
+    let coverage = coverage_text("[\n    \"one\"\n  ]", "[]");
+    let selection = Selection {
+        fixture_glob: Some(FixtureGlob::new("one")),
+        ..blessing_selection()
+    };
+
+    for (name, rule, expected_notes) in [
+        ("coverage-kept", EMPTY_PATH_RULE, 0),
+        ("coverage-changed", ESCAPING_PATH_RULE, 1),
+    ] {
+        let root = coverage_repository(name, &coverage);
+        let verdict = run_oracle(&root, &selection, &ReportsRule { rule }).unwrap();
+
+        assert!(verdict.passed(), "{name}: {verdict}");
+        assert_eq!(verdict.notes.len(), expected_notes, "{name}: {verdict}");
+        assert_eq!(
+            verdict.to_string().contains("needs a whole bless"),
+            expected_notes > 0,
+            "{name}: {verdict}"
+        );
+    }
+}
+
+#[test]
+fn an_expected_directory_no_fixture_owns_fails_a_whole_comparison() {
+    for entry in ["halves", "schema-calls", "ir", "source-map"] {
+        let root = scratch_repository(&format!("unowned-{entry}"), &[("diagnostics.json", "[]\n")]);
+        let unowned_entry = root.join("fixtures/expected/gone").join(entry);
+
+        std::fs::create_dir_all(&unowned_entry).unwrap();
+        std::fs::write(unowned_entry.join("tasks.json"), "{}\n").unwrap();
+
+        let verdict = run_oracle(&root, &Selection::default(), &NothingPorted).unwrap();
+
+        assert_eq!(
+            verdict.problems,
+            ["expected/gone belongs to no compiled fixture: delete it"],
+            "{entry}"
+        );
+    }
 }

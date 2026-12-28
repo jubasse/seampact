@@ -1,18 +1,14 @@
 //! The tool subject the oracle runs beside the compiler.
 
-use std::collections::BTreeMap;
-
 use camino::Utf8Path;
 use seampact_json::JsonValue;
 use seampact_oracle::{
-    BundleAnswer, BundleCase, CliCase, CliCommand, DiffAnswer, DiffCase, Fixture, MergeCase,
-    OpenApiAnswer, RecordedAnswer, RecordedToolCall, RecordedUnit, RuleIdRegistry, StagePorting,
-    StageRuleIds, SubjectAnswer, ToolSubject, Transcript,
+    BundleAnswer, BundleCase, CliCase, CliCommand, CompiledIrs, DiffAnswer, DiffCase, Fixture,
+    MergeCase, OpenApiAnswer, RecordedAnswer, RecordedToolCall, RecordedUnit, RuleIdRegistry,
+    StagePorting, StageRuleIds, SubjectAnswer, ToolSubject, Transcript,
 };
 
-use seampact_target::FIRST_PARTY_TARGETS;
-
-use crate::oracle::{bundle, cli_case, diff, generator_registry, lint, openapi, recorded};
+use crate::oracle::{bundle, cli_case, diff, lint, openapi, recorded};
 
 /// The tools of layer 3.2, each case run through the entry functions of the port.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -31,7 +27,7 @@ impl ToolSubject for CliToolSubject {
         lint::lint_answer(fixture, api)
     }
 
-    fn compiled_irs(&self, fixture: &Fixture) -> SubjectAnswer<BTreeMap<String, String>> {
+    fn compiled_irs(&self, fixture: &Fixture) -> SubjectAnswer<CompiledIrs> {
         lint::compiled_irs_answer(fixture)
     }
 
@@ -63,22 +59,6 @@ impl ToolSubject for CliToolSubject {
         root: &Utf8Path,
     ) -> SubjectAnswer<Transcript> {
         cli_case::cli_answer(case, command, root)
-    }
-
-    fn target_short_id(&self, package_name: &str) -> Option<String> {
-        generator_registry::short_id_of_package(package_name)
-    }
-
-    fn first_party_packages(&self) -> Vec<(String, String)> {
-        FIRST_PARTY_TARGETS
-            .iter()
-            .flat_map(|target| {
-                target
-                    .legacy_names
-                    .iter()
-                    .map(|name| ((*name).to_owned(), target.id.as_str().to_owned()))
-            })
-            .collect()
     }
 
     fn rule_id_registry(&self) -> RuleIdRegistry {

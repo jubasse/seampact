@@ -1,7 +1,7 @@
 {
-  "exit": 1,
-  "stdout": "",
-  "stderr": "config.target.native: entry 'api': The target 'seampact/symfony' is a native target: the runner of its ecosystem (Gradle, Maven, Composer or pip) generates it, not the Node CLI. Fix: Run that runner to generate it; the Node CLI only compiles the contract for it (`seampact compile`).\n",
+  "exit": 0,
+  "stdout": "check: the generated files and documents match the committed ones.\n",
+  "stderr": "",
   "written": {},
   "removed": []
 }

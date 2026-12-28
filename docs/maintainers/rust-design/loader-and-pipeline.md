@@ -1,5 +1,7 @@
 # Rust design: the loader and the pass pipeline
 
+> The TypeScript writer of the expected outputs (`scripts/oracle/cli.ts`, its recorders) and `differences.yaml` named below are gone: the oracle compares exactly and `cargo xtask oracle --bless` writes the expected files ([oracle README](../../../crates/oracle/README.md)).
+
 The first port layer of 2.0.0: the load stage (`packages/core/compiler/src/load/`), the pass pipeline (`pipeline/`) and the derivation table it reads (`derivations/`). It applies [PORTING.md](../../../PORTING.md) and [ADR 0006](../../adr/0006-compiler-pass-pipeline.md) on top of the [IR and authoring types](ir-and-authoring-types.md) and the [spans and diagnostics](spans-and-diagnostics.md) notes. A port lane uses these shapes as given; a gap goes to the lead, not into a local variant. The evidence for each choice that depends on a crate is in "Spike evidence".
 
 ## 1. Crates
