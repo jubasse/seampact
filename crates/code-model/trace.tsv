@@ -90,6 +90,3 @@ src/printer.rs#colon_header	python/codegen/src/seampact/codegen/printer.py#brack
 src/language_rules.rs#fits	python/codegen/src/seampact/codegen/printer.py#fits
 src/languages/python/python_imports.rs#python_local_imports	python/codegen/src/seampact/codegen/source_lines.py#with_local_imports
 src/languages/python/python_imports.rs#member_rank	python/codegen/src/seampact/codegen/source_lines.py#_member_order
-src/asked_requirements.rs#unauthenticated_codes	packages/core/codegen-core/src/node-server/server-types.ts#unauthenticatedCodes
-src/asked_requirements.rs#requirement_names	packages/core/codegen-core/src/node-server/server-types.ts#requirementNames
-src/asked_requirements.rs#asked_requirements	packages/core/codegen-core/src/node-server/asked-requirements.ts#askedRequirements
