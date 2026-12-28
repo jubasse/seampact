@@ -334,3 +334,34 @@ fn an_imported_public_operation_is_read_from_its_ir_by_the_link_pass() -> Result
 
     Ok(())
 }
+
+#[test]
+fn a_renamed_relay_route_is_paired_with_its_target_by_relays() -> Result<(), Box<dyn Error>> {
+    let routes = "      addTask: { relays: tasks.createTask, operationId: addTask }\n";
+    let tasks: Value = serde_json::from_str(TASKS_IR)?;
+    let result = compile_service(routes, imported_tasks(|_| Ok(()))?)?;
+
+    assert_eq!(located(&result), Vec::new());
+
+    let api = result.apis.first().ok_or("the run has no api")?;
+    let ir = serde_json::to_value(api.ir.as_ref().ok_or("the api has no IR")?)?;
+    let mut tasks_ir = tasks.clone();
+    let public = operation(&mut tasks_ir, "createTask")?.clone();
+    let mut service_ir = ir.clone();
+    let relayed = operation(&mut service_ir, "addTask")?;
+
+    assert_eq!(relayed["method"], public["method"]);
+    assert_eq!(relayed["input"]["schema"], public["input"]["schema"]);
+
+    let catalogues = "errors:\n  service.invalid: { status: 400, nature: refused, params: { issues: Issues } }\n\n\
+        conventions:\n  errors:\n    derived:\n      schemaInvalid:\n        code: service.invalid\n        \
+        params: { issues: { $each: $issues, $as: { pointer: $item.pointer, rule: $item.rule } } }\n\n";
+    let result = compile_service_with(catalogues, routes, imported_tasks(|_| Ok(()))?)?;
+
+    assert_eq!(located(&result), refused("link/relay-superset", "addTask"));
+    assert!(message_of(&result).contains(
+        "The relay route tasksService.addTask does not answer the code 'api.schema_invalid', which tasks.createTask answers for the role 'schemaInvalid'."
+    ));
+
+    Ok(())
+}

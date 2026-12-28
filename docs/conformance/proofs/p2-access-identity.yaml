@@ -31,6 +31,7 @@ proofs:
       - fixtures/passes/access-identity/routes/operations.json
     tests:
       - 'core: fixtures/expected/rules/validate-reason-required/diagnostics.json#needs a reason'
+      - 'core: crates/validate/tests/validate_fixtures.rs#every_fixture_gives_its_expected_diagnostic_or_none'
   - id: CHK-017
     fixtures:
       - fixtures/reference/tasks-service/api.yaml

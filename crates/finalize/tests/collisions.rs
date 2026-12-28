@@ -54,6 +54,13 @@ fn an_error_code_equal_to_a_schema_id_collides_at_the_code() -> TestResult {
 
     assert_eq!(collision.origin.pointer, "/errors/Task");
     assert_eq!(collision.fix, "Rename the code.");
+    assert!(
+        collision
+            .message
+            .starts_with("The error code 'Task' equals the id of the schema 'Task'"),
+        "{}",
+        collision.message
+    );
 
     Ok(())
 }

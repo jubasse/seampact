@@ -71,6 +71,7 @@ proofs:
       - 'core: fixtures/expected/passes/derive-errors/operations/halves/shop/06-derive.errors.json#tasks.locked'
       - 'core: fixtures/expected/passes/derive-errors/registry/ir/shop.json#conventions.every'
       - 'core: fixtures/expected/converted/derive.errors/registry/an-attachment-s-example-is-checked-against-the/diagnostics.json#seampact/derive/error-example'
+      - 'core: fixtures/expected/converted/derive.errors/registry/a-node-declaration-that-differs-from-another/diagnostics.json#seampact/derive/error-redefined'
   - id: CHK-116
     fixtures:
       - fixtures/passes/derive-errors/operations/api.yaml

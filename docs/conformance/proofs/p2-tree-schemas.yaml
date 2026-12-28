@@ -61,7 +61,8 @@ proofs:
     tests:
       - 'core: fixtures/expected/converted/tree.schemas/schemas/undefined-6/halves/t/01-tree.schemas.json#"money"'
       - 'core: fixtures/expected/converted/tree.schemas/schemas/a-named-format-beside-a-type-is-refused/diagnostics.json#seampact/tree/format-type'
-      - 'core: fixtures/expected/passes/tree-schemas/catalogues/halves/shop/01-tree.schemas.json#"sku"'
+      - 'core: fixtures/expected/converted/tree.schemas/schemas/a-scalar-named-uuid-is-refused-the-fix-naming/diagnostics.json#seampact/tree/scalar-name'
+      - 'core: fixtures/expected/converted/tree.schemas/schemas/a-format-email-is-refused-format-type/diagnostics.json#seampact/tree/format-type'
   - id: CHK-051
     fixtures: [fixtures/passes/tree-schemas/catalogues, fixtures/passes/tree-schemas/refused]
     tests:
@@ -75,7 +76,8 @@ proofs:
     tests:
       - 'core: fixtures/expected/passes/tree-schemas/catalogues/halves/shop/01-tree.schemas.json#ArchiveOrderOutput'
       - 'core: fixtures/expected/converted/tree.schemas/schemas/undefined-7/halves/t/01-tree.schemas.json#OrderExtrasValue'
-      - 'core: fixtures/expected/converted/tree.schemas/routes/an-inline-route-schema-takes-its-operation-s/halves/t/01-tree.schemas.json#AssignTaskResponse202'
+      - 'core: crates/code-model/src/identifier_names.rs#a_member_takes_its_code_name_segments_before_the_wire_name'
+      - 'core: crates/naming/tests/naming.rs#options_seam_suffixes_escape_and_enum_case'
       - 'core: fixtures/expected/converted/tree.schemas/code-params/a-default-code-declared-with-params-on-a-tree/halves/t/01-tree.schemas.json#TasksLockedParams'
       - 'core: fixtures/expected/converted/tree.schemas/code-params/equal-params-on-two-nodes-or-on-a-node-and-in/halves/t/01-tree.schemas.json#TasksLockedParams'
       - 'core: fixtures/expected/converted/tree.schemas/code-params/different-params-of-one-code-are-left-to-the/diagnostics.json#seampact/derive/error-redefined'

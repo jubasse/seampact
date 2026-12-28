@@ -27,7 +27,7 @@ proofs:
       - 'core: fixtures/expected/converted/cli/generate-refusals/documents-default-server/cli/01-transcript.json#openapi/tasks.public.yaml'
       - 'core: fixtures/expected/converted/cli/runtime-versions/number-version/cli-config/04-planAppDocuments.json#"documents": []'
       - 'core: fixtures/expected/cli/family-fetch-tasks/cli/01-transcript.json#src/__generated__/client/tasks/client.ts'
-      - 'core: fixtures/expected/converted/cli/check-command/openapi-edited/cli/03-transcript.json#openapi.document.edited'
+      - 'core: fixtures/expected/converted/cli/check-command/openapi-edited/cli/02-transcript.json#check.openapi.drift'
       - 'core: fixtures/expected/cli/generate-root-checks-warning/cli/02-transcript.json#warning: check.openapi.drift'
       - 'core: crates/openapi/src/drift.rs#a_one_byte_change_names_its_line_with_both_texts'
   - id: CHK-077
@@ -35,10 +35,12 @@ proofs:
     tests:
       - 'core: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
       - 'core: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
+      - 'core: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
   - id: CHK-095
     fixtures: [fixtures/passes/access-rights/crud-rights]
     tests:
       - 'core: fixtures/expected/passes/access-rights/crud-rights/ir/tasks.json#pack:crud-rights'
+      - 'core: fixtures/expected/golden/pack-crud-rights/contract/ir/tasks.json#"drafts.delete": {'
       - 'core: fixtures/expected/converted/access.rights/packs/the-same-contract-without-the-crud-rights-pack/halves/tasks/04-access.rights.json#"rights"'
   - id: CHK-101
     fixtures: [fixtures/bundle-channels]
@@ -107,6 +109,7 @@ proofs:
       - 'core: crates/lint/src/resolve.rs#a_rule_reports_at_its_default_severity_unless_the_contract_sets_it'
       - 'core: crates/cli/tests/command_lines.rs#lint_says_nothing_about_a_rule_the_contract_disables'
       - 'core: crates/lint/src/resolve.rs#an_allow_covers_its_own_place_and_a_subtree_allow_the_places_below'
+      - 'core: fixtures/expected/converted/tree.nodes/api/api-conventions-lint-packs-and-services-with/halves/billing/02-tree.nodes.json#"subtree": true'
       - 'core: crates/lint/tests/core_rules.rs#an_allow_on_a_catalogue_entry_silences_the_finding_on_it'
       - 'core: crates/lint/tests/core_rules.rs#an_allow_a_disabled_rule_and_a_pack_severity_leave_one_error'
       - 'core: crates/lint/tests/core_rules.rs#the_core_rules_are_the_grammar_table_less_the_reserved_ids'
@@ -125,6 +128,8 @@ proofs:
       - 'core: fixtures/expected/converted/cli/native-docs/off-by-default/cli/transcript.json#openapi document ''tasks.full'': written'
       - 'core: fixtures/expected/converted/cli/native-docs/framework-docs-off/cli/transcript.json#config.frameworkDocs.unsupported'
       - 'core: fixtures/expected/converted/cli/native-docs/framework-docs-not-server/cli/transcript.json#config.key.unsupported'
+      - 'core: fixtures/expected/cli/family-hono-tasks-paging/cli/01-transcript.json#openapi document ''tasksPaging'': written'
+      - 'core: crates/cli-config/tests/read_app_config.rs#framework_docs_off_conflicts_with_native_docs'
   - id: CHK-171
     fixtures: [fixtures/reference]
     tests:
@@ -135,6 +140,7 @@ proofs:
       - 'core: crates/openapi/src/merged_document.rs#two_apis_answering_one_method_and_path_clash_even_when_identical'
       - 'core: crates/cli-config/tests/merged_document_plan.rs#a_merged_document_takes_server_entries_and_openapi_only_apps_and_no_client_app'
       - 'core: fixtures/expected/cli/generate-root-merged/cli/01-transcript.json#openapi document ''all'': written'
+      - 'core: fixtures/expected/openapi-merge/two-apis/openapi-merge/merged.yaml#operationId: Service.getTask'
   - id: CHK-175
     fixtures: [fixtures/golden]
     tests:
@@ -142,6 +148,7 @@ proofs:
       - 'core: fixtures/expected/converted/diff/classification/classifies-operation-removed-removed-at-none/diff/report.txt#operation.removed'
       - 'core: fixtures/expected/converted/diff/classification/classifies-enum-value-added-at-output-when-output/diff/report.txt#enum.value added'
       - 'core: fixtures/expected/converted/diff/response-rows/classifies-responseheader-removed-required-at-outp/diff/report.txt#diff.policy.breaking'
+      - 'core: fixtures/expected/diff-table.json#"afterRefusesUnknownKeys"'
   - id: CHK-177
     fixtures: [fixtures/golden]
     tests:
