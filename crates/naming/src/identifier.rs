@@ -3,7 +3,7 @@
 
 use crate::{
     error::NamingError,
-    reserved::{Language, is_reserved},
+    reserved::{Language, is_reserved, spell_initialism},
     roles::{Name, Role, Suffixes, assert_name, assert_segments, suffix_words},
 };
 
@@ -69,6 +69,8 @@ pub struct CanonicalIdOptions {
 const DEFAULT_ESCAPE_TEXT: &str = "_";
 const DIGIT_PREFIX: &str = "_";
 const PYTHON_MEMBER_DIGIT_PREFIX: &str = "field_";
+/// Go exports a name by its first letter, so `_` would hide it.
+const GO_DIGIT_PREFIX: &str = "X";
 
 /// The style of `role` in `language` (ADR 0007 section 4 table), or `None` when the language has
 /// no identifier for it: TypeScript enums are string literal unions.
@@ -80,10 +82,11 @@ pub const fn style_of(role: Role, language: Language) -> Option<Style> {
             Language::TypeScript | Language::Kotlin | Language::Java | Language::Php => {
                 Some(Style::Camel)
             }
+            Language::Go => Some(Style::Pascal),
         },
         Role::EnumMember => match language {
             Language::TypeScript => None,
-            Language::Php | Language::Rust => Some(Style::Pascal),
+            Language::Php | Language::Rust | Language::Go => Some(Style::Pascal),
             Language::Kotlin | Language::Java | Language::Python => Some(Style::UpperSnake),
         },
         Role::Schema
@@ -143,10 +146,13 @@ fn join(words: &[String], style: Style) -> String {
     out
 }
 
-// Pydantic keeps a `_` name as a private attribute, so a Python member takes `field_`.
+// Pydantic keeps a `_` name as a private attribute, so a Python member takes `field_`. A Go enum member never starts a
+// name: its constant is the type's identifier, then this one.
 fn digit_prefix(role: Role, language: Language) -> &'static str {
     match (role, language) {
         (Role::Member, Language::Python) => PYTHON_MEMBER_DIGIT_PREFIX,
+        (Role::EnumMember, Language::Go) => "",
+        (_, Language::Go) => GO_DIGIT_PREFIX,
         _ => DIGIT_PREFIX,
     }
 }
@@ -180,8 +186,9 @@ fn escape_of(options: &IdentifierOptions) -> Result<Escape, NamingError> {
 /// The identifier of `name` in `language`.
 ///
 /// The segments and the suffix words are joined in the style of the role, a leading `_` is added
-/// when the first word starts with a digit (`field_` for a Python member), then the escape (a trailing `_` by default) when the
-/// result is a reserved word, or, by role, a shadowed name. `None` when the language has no
+/// when the first word starts with a digit (`field_` for a Python member, `X` in Go), then the escape (a trailing `_` by
+/// default) when the result is a reserved word, or, by role, a shadowed name. A Go enum member is the end of a name: the
+/// constant is its type's identifier, then this one. `None` when the language has no
 /// identifier for the role (an enum member in TypeScript).
 ///
 /// # Errors
@@ -216,7 +223,11 @@ pub fn identifier(
         });
     }
 
-    let mut out = join(&words, style);
+    let spelled_words = words
+        .iter()
+        .map(|word| spell_initialism(word, language))
+        .collect::<Result<Vec<_>, _>>()?;
+    let mut out = join(&spelled_words, style);
 
     if is_digit(out.chars().next()) {
         out = format!("{}{out}", digit_prefix(name.role, language));

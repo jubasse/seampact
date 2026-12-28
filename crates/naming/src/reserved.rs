@@ -32,16 +32,19 @@ pub enum Language {
     Python,
     /// Rust, whose list holds the type names of the prelude and no weak keyword.
     Rust,
+    /// Go, whose list also holds the initialisms its names write in one case (`TaskID`).
+    Go,
 }
 
 /// Every language, in the order the vectors name them.
-pub const LANGUAGES: [Language; 6] = [
+pub const LANGUAGES: [Language; 7] = [
     Language::TypeScript,
     Language::Kotlin,
     Language::Java,
     Language::Php,
     Language::Python,
     Language::Rust,
+    Language::Go,
 ];
 
 impl Language {
@@ -55,6 +58,7 @@ impl Language {
             Self::Php => "php",
             Self::Python => "python",
             Self::Rust => "rust",
+            Self::Go => "go",
         }
     }
 }
@@ -81,6 +85,8 @@ struct RawList {
     types: Vec<String>,
     members: Vec<String>,
     enum_members: Vec<String>,
+    #[serde(default)]
+    initialisms: Vec<String>,
 }
 
 struct Lists {
@@ -89,6 +95,8 @@ struct Lists {
     types: HashSet<String>,
     members: HashSet<String>,
     enum_members: HashSet<String>,
+    /// The spelling of each initialism, by its lower-case form.
+    initialisms: HashMap<String, String>,
 }
 
 type ListsByLanguage = HashMap<Language, Lists>;
@@ -120,6 +128,11 @@ fn read_lists() -> Result<ListsByLanguage, NamingError> {
                 types: raw.types.into_iter().collect(),
                 members: raw.members.into_iter().collect(),
                 enum_members: raw.enum_members.into_iter().collect(),
+                initialisms: raw
+                    .initialisms
+                    .into_iter()
+                    .map(|initialism| (initialism.to_lowercase(), initialism))
+                    .collect(),
             },
         );
     }
@@ -157,6 +170,24 @@ pub fn assert_language(language: &str) -> Result<Language, NamingError> {
         .copied()
         .find(|known| known.as_str() == language)
         .ok_or_else(|| NamingError::UnknownLanguage(language.to_owned()))
+}
+
+/// `word`, a segment, with the initialism it is or starts with before a final number spelled as `language` spells it
+/// (`id2` gives `ID2` in Go); the word itself in every other case.
+pub(crate) fn spell_initialism(word: &str, language: Language) -> Result<String, NamingError> {
+    let initialisms = &list_of(language)?.initialisms;
+
+    if let Some(initialism) = initialisms.get(word) {
+        return Ok(initialism.clone());
+    }
+
+    let letters = word.trim_end_matches(|character: char| character.is_ascii_digit());
+    let number = word.strip_prefix(letters).unwrap_or_default();
+
+    Ok(initialisms.get(letters).map_or_else(
+        || word.to_owned(),
+        |initialism| format!("{initialism}{number}"),
+    ))
 }
 
 /// Whether `identifier`, the final identifier of a name with `role`, collides in `language`.

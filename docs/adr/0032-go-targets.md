@@ -425,7 +425,7 @@ ADR 0007 gains a Go column, additive as its section 5 allows:
 
 - Types, operations and members are Pascal case; an enum constant is its type then its value (`TaskStateOpen`). Initialisms keep one case (`TaskID`, `APIForbiddenError`), from a list frozen with the vectors: a later addition would rename generated code.
 - A leading digit takes `X` (`X404GoneError`), not `_`: a name starting with `_` is not exported.
-- `Error`, `String`, `GoString`, `LogValue` and `ContractError` are escaped as members (`Error_`), since a field and a method cannot share a name.
+- `Error`, `String`, `GoString`, `LogValue` and `ContractError` are escaped as members (`Error_`), since a field and a method cannot share a name. So are `Format`, `MarshalJSONTo` and `UnmarshalJSONFrom`, which generated types also carry, and the methods whose signature `go vet` checks, such as `ReadByte`.
 - Two identifiers of one Go package, struct or interface that are equal after casing, initialisms and the `X` prefix are refused by `generate` (`name.collision`), naming both.
 
 The printer emits gofmt's output and only the imports a file uses. CI runs `gofmt -l`, `go vet` and golangci-lint on the goldens with `linters.exclusions.generated: disable`, since golangci-lint skips generated files by default.
