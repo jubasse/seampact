@@ -88,6 +88,7 @@ sym	crates/family-rust/src/rust_writer.rs	LastItem	enum	private		What follows th
 sym	crates/family-rust/src/rust_writer.rs	RustWriter	struct	pub		Writes a Rust file line by line, at the current depth.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.array	method	private	9	Writes the borrowed array `items`, then a comma.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.attribute	method	pub	3	Writes the attribute `#[name(arguments)]`; nothing without arguments.
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.binding	method	pub(crate)		Writes `let name = value;`, the value on its own line when both do not fit on one.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.blank_line	method	pub		Writes an empty line, unless the file has no text yet.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.block	method	pub		Writes `header {`, then `body` one level deeper, then `}`; `header {}` for an empty body.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.block_with_end	method	pub(crate)	2	Writes a block that ends with `end` instead of `}`.
@@ -97,6 +98,7 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.field	method	pub	2	Writes t
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.filled_lines	method	private	2	Writes `items` with a comma after each, as many to a line as fit.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.finish	method	pub		The text of the file.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	private	4	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.head_and_content	method	private	3	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.indented	method	pub		Writes `body` one level deeper.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.line	method	pub	10	Writes one line.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.lines	method	pub	2	Writes each of `lines`.

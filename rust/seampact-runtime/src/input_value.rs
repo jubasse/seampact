@@ -228,6 +228,24 @@ impl<'walk> InputValue<'walk> {
         self
     }
 
+    /// What `wrap` makes of the value `read` converts, in a frame of its own.
+    ///
+    /// Each arm of a union reads its variant through it: inlined, the temporaries of every variant would take stack
+    /// under each nested value.
+    ///
+    /// # Errors
+    ///
+    /// That of `read`.
+    #[inline(never)]
+    pub fn read_apart<T, Wrapped>(
+        &self,
+        issues: &mut Issues,
+        read: impl FnOnce(&InputValue<'_>, &mut Issues) -> Result<T, Invalid>,
+        wrap: impl FnOnce(T) -> Wrapped,
+    ) -> Result<Wrapped, Invalid> {
+        read(self, issues).map(wrap)
+    }
+
     /// The value `read` converts; none when it is `null`.
     ///
     /// # Errors

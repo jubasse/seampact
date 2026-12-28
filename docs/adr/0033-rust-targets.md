@@ -254,7 +254,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 - The async orchestration is generated per operation in `router.rs`: 34 lines on axum and 38 on actix-web for one `PATCH`.
 - The value checks of step 6 (types, lengths, patterns, formats, unions) are generated into `validate.rs`; the runtime holds the list of issues they fill.
 - Patterns run on the `regex` crate, behind the `Pattern` of `seampact-runtime`, so the app adds no dependency; the generator compiles each one with the same crate and refuses by name one it cannot: [ADR 0003 section 9](0003-schema-language/09-portable-regular-expressions.md) keeps only patterns a linear engine reads.
-- The decoder stops at 128 levels, `serde_json`'s own default: the typed readers recurse over the value, and on a wide recursive schema each level takes some kilobytes of a 2 MB worker stack.
+- The decoder stops at 64 levels, the default of .NET's `System.Text.Json`: the typed readers recurse over the value, and the deepest body of a wide recursive schema must read within 1 MB of a worker's stack.
 - The decoder refuses a duplicate member as a malformed body, as the Go targets do; `serde_json::Value` alone keeps the last.
 - The decoder follows the PHP and Python servers where Node accepts more. A client sees these differences; "400" is the invalid-request error of step 1:
 
@@ -264,7 +264,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | A body that is not UTF-8 | 400 | the invalid bytes become U+FFFD |
 | A lone surrogate escape in a body (`"\ud800"`) | 400, as on Go | accepted |
 | A member twice in one object of a body | 400 | the last one counts |
-| A body nested deeper than 128 levels | 400 | no limit |
+| A body nested deeper than 64 levels | 400 | no limit |
 | A number past every double in a body (`1e400`) | 400, before authentication | an issue of step 6, after it |
 | `Content-Encoding: br` | 415 | decoded, where the platform has a decoder |
 | A required enum member left out | the rule `required` | `enum`, zod's own wording |

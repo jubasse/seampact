@@ -215,18 +215,27 @@ impl RustWriter {
         self.struct_field(&format!("pub {name}"), type_text);
     }
 
+    /// Writes `let name = value;`, the value on its own line when both do not fit on one.
+    pub(crate) fn binding(&mut self, name: &str, value: &str) {
+        self.head_and_content(&format!("let {name} ="), value, ";");
+    }
+
     /// Writes `name: content,`, the content on its own line when both do not fit on one.
     fn struct_field(&mut self, name: &str, content: &str) {
-        let field = format!("{name}: {content},");
+        self.head_and_content(&format!("{name}:"), content, ",");
+    }
 
-        if self.fits(&field) {
-            self.line(&field);
+    fn head_and_content(&mut self, head: &str, content: &str, end: &str) {
+        let line = format!("{head} {content}{end}");
+
+        if self.fits(&line) {
+            self.line(&line);
 
             return;
         }
 
-        self.line(&format!("{name}:"));
-        self.indented(|inner| inner.line(&format!("{content},")));
+        self.line(head);
+        self.indented(|inner| inner.line(&format!("{content}{end}")));
     }
 
     /// The text of the file.

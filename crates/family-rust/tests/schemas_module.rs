@@ -141,6 +141,14 @@ fn document_everything(document: &mut Value) -> TestResult {
     Ok(())
 }
 
+/// A tag whose variant name breaks the call that reads it over several lines.
+const LONG_VARIANT_TAG: &str = "notice.of.a.folder.whose.name.is.too.long.here.now.a";
+/// The words of a type name too long to stay beside the equals sign that names its reader.
+const LONG_TYPE_SEGMENTS: [&str; 15] = [
+    "notice", "of", "a", "folder", "whose", "name", "is", "too", "long", "here", "now", "a", "for",
+    "one", "lines",
+];
+
 /// Adds a folder that holds a folder, by itself and through a union: neither has a size without a box.
 fn add_folders_and_notices(document: &mut Value) -> TestResult {
     let required = json!({});
@@ -159,6 +167,7 @@ fn add_folders_and_notices(document: &mut Value) -> TestResult {
         ],
     )?;
     add_object(document, "NoticeEmpty", &["notice", "empty"], &[])?;
+    add_object(document, "NoticeLong", &LONG_TYPE_SEGMENTS, &[])?;
     add_object(
         document,
         "NoticeMoved",
@@ -176,6 +185,7 @@ fn add_folders_and_notices(document: &mut Value) -> TestResult {
                 { "tag": "empty", "schema": "NoticeEmpty" },
                 { "tag": "folder.moved", "schema": "NoticeMoved" },
                 { "tag": "large", "schema": "NoticeLarge" },
+                { "tag": LONG_VARIANT_TAG, "schema": "NoticeLong" },
             ],
         }),
     )?;

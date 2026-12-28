@@ -244,12 +244,16 @@ impl ValidateModule<'_> {
                     let arm = format!("{} =>", string_literal(&variant.tag));
 
                     arms.block(&arm, |arm| {
-                        arm.line(&format!(
-                            "let variant = schemas::{}::from_input(&tagged, issues)?;",
-                            variant.export_name
-                        ));
+                        let read = format!("schemas::{}::from_input", variant.export_name);
+                        let arguments = [
+                            "issues".to_owned(),
+                            "read".to_owned(),
+                            format!("Self::{name}"),
+                        ];
+
+                        arm.binding("read", &read);
                         arm.blank_line();
-                        arm.line(&format!("Ok(Self::{name}(variant))"));
+                        arm.call("tagged.read_apart(", &arguments, ")");
                     });
                 }
 

@@ -8,10 +8,15 @@ use seampact_ir::ContractIr;
 use seampact_target_testing::{TestResult, json_at_mut};
 use serde_json::{Value, json};
 
-use super::{add_object, property, reference, text};
+use super::{add_object, add_schema, property, reference, text};
 
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures");
 const DEEP_TEXT_MEMBERS: usize = 120;
+const DEEP_VARIANTS: [(&str, &str); 3] = [
+    ("one", "DeepNoticeOne"),
+    ("two", "DeepNoticeTwo"),
+    ("three", "DeepNoticeThree"),
+];
 
 /// The schemas the table names and the readers do not run, with why.
 const LEFT_OUT_SCHEMAS: &[(&str, &str)] = &[
@@ -96,18 +101,46 @@ fn add_edges(document: &mut Value) -> TestResult {
     )
 }
 
+/// The optional text members that make a schema wide.
+fn wide_members() -> Vec<Value> {
+    let optional = json!({ "optional": true });
+
+    (0..DEEP_TEXT_MEMBERS)
+        .map(|index| property(&format!("text{index}"), &text(), &optional))
+        .collect()
+}
+
 /// Adds `Deep`, a wide schema that holds itself and a list of itself: no reader takes more stack for each level.
 fn add_deep(document: &mut Value) -> TestResult {
     let optional = json!({ "optional": true });
     let kids = json!({ "kind": "array", "items": reference("Deep") });
-    let mut properties: Vec<Value> = (0..DEEP_TEXT_MEMBERS)
-        .map(|index| property(&format!("text{index}"), &text(), &optional))
-        .collect();
+    let mut properties = wide_members();
 
     properties.push(property("next", &reference("Deep"), &optional));
     properties.push(property("kids", &kids, &optional));
 
     add_object(document, "Deep", &["deep"], &properties)
+}
+
+/// Adds `DeepNotice`, a union of wide variants that each hold the union.
+fn add_deep_notice(document: &mut Value) -> TestResult {
+    let optional = json!({ "optional": true });
+    let mut properties = wide_members();
+
+    properties.push(property("next", &reference("DeepNotice"), &optional));
+
+    for (tag, schema) in DEEP_VARIANTS {
+        add_object(document, schema, &["deep", "notice", tag], &properties)?;
+    }
+
+    let variants = DEEP_VARIANTS.map(|(tag, schema)| json!({ "tag": tag, "schema": schema }));
+    let union = json!({
+        "kind": "union",
+        "tag": { "in": "body", "property": "kind" },
+        "variants": variants,
+    });
+
+    add_schema(document, "DeepNotice", &["deep", "notice"], &union)
 }
 
 fn remove_what_is_left_out(document: &mut Value) -> TestResult {
@@ -140,6 +173,7 @@ pub fn agreement_ir() -> TestResult<ContractIr> {
     add_listed(&mut document)?;
     add_edges(&mut document)?;
     add_deep(&mut document)?;
+    add_deep_notice(&mut document)?;
 
     Ok(ContractIr::from_json_text(&document.to_string())?)
 }

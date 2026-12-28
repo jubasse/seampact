@@ -215,6 +215,7 @@ sym	rust/seampact-runtime/src/input_value.rs	InputValue.nullable	method	pub		The
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.number	method	pub	2	The value when it is a number.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.object	method	pub	6	The members of the value, when it is an object.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.one_of	method	pub		The value of an enum that `read` finds for the text sent.
+sym	rust/seampact-runtime/src/input_value.rs	InputValue.read_apart	method	pub		What `wrap` makes of the value `read` converts, in a frame of its own.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.refuse	method	pub		Reports that the value breaks a rule of the contract, and that it has no conversion.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.refuse_tag	method	pub	3	Reports that the member `name` tells no variant of the union.
 sym	rust/seampact-runtime/src/input_value.rs	InputValue.tag	method	pub	4	The text of the member `name`, which tells the variant of a union.
@@ -420,7 +421,7 @@ sym	rust/seampact-runtime/src/restricted_field.rs	OperationContract.check_restri
 sym	rust/seampact-runtime/src/restricted_field.rs	OperationContract.with_field_pointer	method	private	2	
 sym	rust/seampact-runtime/src/restricted_field.rs	merged	function	private	2	The parameters of a denial, joined by those the contract's template writes, which win.
 file	rust/seampact-runtime/src/strict_json.rs	A request body read as JSON, stricter than `serde_json` alone.
-sym	rust/seampact-runtime/src/strict_json.rs	MAX_DEPTH	constant	private		The deepest nesting read, `serde_json`'s own default: every later step recurses over the value, and the typed readers of a wide recursive...
+sym	rust/seampact-runtime/src/strict_json.rs	MAX_DEPTH	constant	private		The deepest nesting read, the default of .NET's `System.Text.Json`: every later step recurses over the value, and the typed readers of a ...
 sym	rust/seampact-runtime/src/strict_json.rs	MalformedJson	struct	pub(crate)		A body that is not one JSON document.
 sym	rust/seampact-runtime/src/strict_json.rs	NUMBER_TOKEN	constant	private		The member under which `serde_json` hands a number over when its `arbitrary_precision` is on.
 sym	rust/seampact-runtime/src/strict_json.rs	NumberForm	enum	private	2	How `serde_json` hands a number to a visitor.

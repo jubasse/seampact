@@ -58,15 +58,15 @@ fn assert_refused<T>(body: &str, read: Reader<T>, expected: &[(&str, &'static st
 }
 
 /// The deepest nesting of arrays and objects a body may have.
-const DEEPEST_BODY: usize = 128;
-/// The stack of a worker thread of tokio, and of a thread of std.
-const WORKER_STACK: usize = 2 * 1024 * 1024;
+const DEEPEST_BODY: usize = 64;
+/// Half the stack of a worker thread of tokio, which leaves the rest to the app and its framework.
+const READING_STACK: usize = 1024 * 1024;
 
-/// Decodes, reads and drops a body on a thread with the stack of a worker.
-fn answer_on_a_worker(body: String) -> Answer {
+/// Decodes, reads and drops a body on a thread with that stack.
+fn answer_within_the_reading_stack<T: 'static>(body: String, read: Reader<T>) -> Answer {
     std::thread::Builder::new()
-        .stack_size(WORKER_STACK)
-        .spawn(move || answer(&body, schemas::Deep::from_input))
+        .stack_size(READING_STACK)
+        .spawn(move || answer(&body, read))
         .unwrap()
         .join()
         .unwrap()
@@ -81,22 +81,59 @@ fn nested(levels: usize, opening: &str, innermost: &str, closing: &str) -> Strin
 }
 
 #[test]
-fn the_deepest_body_of_a_wide_recursive_member_is_read_on_a_worker_stack() {
+fn the_deepest_body_of_a_wide_recursive_member_is_read_within_a_megabyte() {
+    let read = schemas::Deep::from_input;
     let deepest = nested(DEEPEST_BODY, r#"{"next":"#, "{}", "}");
     let too_deep = nested(DEEPEST_BODY + 1, r#"{"next":"#, "{}", "}");
 
-    assert_eq!(answer_on_a_worker(deepest), Answer::Converted);
-    assert_eq!(answer_on_a_worker(too_deep), Answer::Undecoded);
+    assert_eq!(
+        answer_within_the_reading_stack(deepest, read),
+        Answer::Converted
+    );
+    assert_eq!(
+        answer_within_the_reading_stack(too_deep, read),
+        Answer::Undecoded
+    );
 }
 
 #[test]
-fn the_deepest_body_of_a_wide_list_of_itself_is_read_on_a_worker_stack() {
+fn the_deepest_body_of_a_wide_list_of_itself_is_read_within_a_megabyte() {
+    let read = schemas::Deep::from_input;
     // An object and its list are two levels.
     let deepest = nested(DEEPEST_BODY / 2, r#"{"kids":["#, r#"{"kids":[]}"#, "]}");
     let too_deep = nested(DEEPEST_BODY / 2, r#"{"kids":["#, r#"{"kids":[{}]}"#, "]}");
 
-    assert_eq!(answer_on_a_worker(deepest), Answer::Converted);
-    assert_eq!(answer_on_a_worker(too_deep), Answer::Undecoded);
+    assert_eq!(
+        answer_within_the_reading_stack(deepest, read),
+        Answer::Converted
+    );
+    assert_eq!(
+        answer_within_the_reading_stack(too_deep, read),
+        Answer::Undecoded
+    );
+}
+
+#[test]
+fn the_deepest_body_of_a_union_of_wide_variants_is_read_within_a_megabyte() {
+    let read = schemas::DeepNotice::from_input;
+
+    for tag in ["one", "two", "three"] {
+        let opening = format!(r#"{{"kind":"{tag}","next":"#);
+        let innermost = format!(r#"{{"kind":"{tag}"}}"#);
+        let deepest = nested(DEEPEST_BODY, &opening, &innermost, "}");
+        let too_deep = nested(DEEPEST_BODY + 1, &opening, &innermost, "}");
+
+        assert_eq!(
+            answer_within_the_reading_stack(deepest, read),
+            Answer::Converted,
+            "variant {tag}"
+        );
+        assert_eq!(
+            answer_within_the_reading_stack(too_deep, read),
+            Answer::Undecoded,
+            "variant {tag}"
+        );
+    }
 }
 
 // The expected rules and pointers are those zod 4.6.7 and `inputIssues` of the Node servers gave for the same
