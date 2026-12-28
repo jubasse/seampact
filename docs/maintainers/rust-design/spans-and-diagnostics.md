@@ -1,5 +1,7 @@
 # Rust design: spans and diagnostics
 
+> The TypeScript writer of the expected outputs (`scripts/oracle/cli.ts`, its recorders) and `differences.yaml` named below are gone: the oracle compares exactly and `cargo xtask oracle --bless` writes the expected files ([oracle README](../../../crates/oracle/README.md)).
+
 How every 2.0.0 layer records where a value came from and reports a problem about it. It applies [PORTING.md](../../../PORTING.md) sections 2 and 3 to the TypeScript `packages/core/compiler/src/diagnostics/` and to the positions the loader writes (`load/source.ts`, `siteOf` over the `yaml` package's `LineCounter`). The [IR and authoring types](ir-and-authoring-types.md) note uses these types in its locations side table (its section 7). A port lane uses them as given; a gap goes to the lead.
 
 ## 1. Crates

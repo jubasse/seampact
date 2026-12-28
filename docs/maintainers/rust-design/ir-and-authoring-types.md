@@ -1,5 +1,7 @@
 # Rust design: the IR and authoring types
 
+> The TypeScript writer of the expected outputs (`scripts/oracle/cli.ts`, its recorders) and `differences.yaml` named below are gone: the oracle compares exactly and `cargo xtask oracle --bless` writes the expected files ([oracle README](../../../crates/oracle/README.md)).
+
 The data every 2.0.0 port lane builds on: the IR types, the opaque JSON value, numbers, and what the loader hands to the passes. It applies [PORTING.md](../../../PORTING.md) and [ADR 0031](../../adr/0031-rust-core.md) to the IR of [ADR 0004](../../adr/0004-ir-shape.md) and the pass halves of [ADR 0006](../../adr/0006-compiler-pass-pipeline.md). A port lane uses these shapes as given; a gap goes to the lead, not into a local variant.
 
 The IR JSON Schema (`packages/core/spec/schemas/ir/`) stays the source of the IR. The Rust types are written by hand from it and held to it by tests (section 8). Each decision below gives its reason; the evidence comes from a throwaway spike run on every expected output of `fixtures/expected/`.

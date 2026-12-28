@@ -1,5 +1,7 @@
 # Rust design: the generator infrastructure, generate and check
 
+> The TypeScript writer of the expected outputs (`scripts/oracle/cli.ts`, its recorders) and `differences.yaml` named below are gone: the oracle compares exactly and `cargo xtask oracle --bless` writes the expected files ([oracle README](../../../crates/oracle/README.md)).
+
 Layer 3.3 of the 2.0.0 port ([rust-rewrite.md](../rust-rewrite.md), "Order"): the generator contract, the target registry and short ids, the writer and its manifest version 2, the formatting of generated TypeScript, the run planning, and `seampact generate` and `seampact check`. It applies [PORTING.md](../../../PORTING.md) and reuses the shapes of the [passes](passes.md) and [cli and tools](cli-and-tools.md) notes (`NotPortedYet`, brief conventions, the oracle's tool cases). A lane uses these shapes as given; a gap goes to the lead. Evidence for the choices that depend on Rust or crate behaviour is in "Spike evidence".
 
 Two crates are easy to confuse: `seampact-generate` (this layer) is the run planning of `generate` and `check`, what to generate for which entry and api and where to write it; `seampact-plan` is the shared per-operation planning of rust-rewrite.md "Generators" (kept and refused forms, routes, headers, paging, validation rules), designed in the 3.4 note with the first family and built before the second.

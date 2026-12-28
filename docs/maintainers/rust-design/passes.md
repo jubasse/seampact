@@ -1,5 +1,7 @@
 # Rust design: the pass halves
 
+> The TypeScript writer of the expected outputs (`scripts/oracle/cli.ts`, its recorders) and `differences.yaml` named below are gone: the oracle compares exactly and `cargo xtask oracle --bless` writes the expected files ([oracle README](../../../crates/oracle/README.md)).
+
 The second port layer of 2.0.0: the six pass halves of [ADR 0006](../../adr/0006-compiler-pass-pipeline.md) (`packages/core/compiler/src/passes/`), link, and the two stages every compile reaches before them: validate (`validate/`) and the relay order (`workspace/order.ts`). It builds on the [loader and pipeline](loader-and-pipeline.md) note (sections 5, 8 and 9 above all) and applies [PORTING.md](../../../PORTING.md). A lane uses these shapes as given; a gap goes to the lead. Evidence for the choices that depend on Rust behaviour is in "Spike evidence".
 
 ## 1. Crates

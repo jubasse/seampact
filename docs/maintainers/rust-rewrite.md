@@ -58,7 +58,7 @@ For maintainers and contributors. This page covers why seampact's compiler and g
 
 ## How the port is checked
 
-- **The TypeScript compiler is the oracle.** `node scripts/oracle/cli.ts write` compiles every fixture and writes its expected diagnostics, IR, source map and per-half deltas under `fixtures/expected/`, and from layer 3.2 the OpenAPI, lint, diff, bundle and CLI outputs of their cases; `check` compares, `coverage` lists the diagnostic rules no fixture triggers ([tool README](../../scripts/oracle/README.md)). A data-driven Rust harness runs one test per fixture against them, with no Node.js in the gate. The corpus then stays as the Rust regression suite.
+- **The TypeScript compiler was the oracle.** It wrote the expected outputs under `fixtures/expected/`: diagnostics, IR, source map, per-half deltas and, from layer 3.2, the OpenAPI, lint, diff, bundle and CLI outputs. A data-driven Rust harness compares against them exactly, with no Node.js in the gate, and `cargo xtask oracle --bless` now writes them from the Rust outputs ([oracle README](../../crates/oracle/README.md)). The corpus stays as the Rust regression suite.
 - **The pipeline can be dumped after each pass half**, so the halves port and check in parallel.
 - **Generated code is compared token by token** (whitespace aside) during the port. The formatting change lands once per language family, after parity.
 - **A refusal parity harness** compares the (code, pointer) refusals of the old generators across families, over the golden IRs.
@@ -83,7 +83,7 @@ For maintainers and contributors. This page covers why seampact's compiler and g
 
 ## Order
 
-1. **Before the first port PR:** the scope ADR (ADR 0031), the rulebook and the agents' Rust skills, a formatter spike, the oracle tooling (expected outputs, pass-half dumps, the expected-differences format), and four small proofs of concept: oracle strength, a two-agent stress test of the rulebook, model choice and restart against repair, and how many lanes build at once on one machine.
+1. **Before the first port PR:** the scope ADR (ADR 0031), the rulebook and the agents' Rust skills, a formatter spike, the oracle tooling (expected outputs, pass-half dumps, the expected-differences format, since removed), and four small proofs of concept: oracle strength, a two-agent stress test of the rulebook, model choice and restart against repair, and how many lanes build at once on one machine.
 2. **Seams:** the workspace skeleton and lints, source spans and diagnostics, the IR and authoring types, the canonical JSON writer. The generator writer is the seam of layer 3.3 ([generators](rust-design/generators.md), section 6).
 3. **Layers:**
    1. the loader and the passes, which are the critical path;

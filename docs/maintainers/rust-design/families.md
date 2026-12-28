@@ -1,5 +1,7 @@
 # Rust design: the generator families and the shared planning
 
+> The TypeScript writer of the expected outputs (`scripts/oracle/cli.ts`, its recorders) and `differences.yaml` named below are gone: the oracle compares exactly and `cargo xtask oracle --bless` writes the expected files ([oracle README](../../../crates/oracle/README.md)).
+
 Layer 3.4 of the 2.0.0 port ([rust-rewrite.md](../rust-rewrite.md), "Order"): every first-party generator, the shared planning crate `seampact-plan`, and how families share code so that a new framework or language does not mean a new generator. It implements the contract of the [generators](generators.md) note, sections 2 and 3, and reuses the brief and coverage conventions of the [passes](passes.md) note, sections 6 and 7. A lane uses these shapes as given; a gap goes to the lead. Evidence for the choices that depend on Rust or crate behaviour is in "Spike evidence". Line counts are TypeScript function lines from the tables of `families/` unless a row says otherwise.
 
 ## 1. Scope

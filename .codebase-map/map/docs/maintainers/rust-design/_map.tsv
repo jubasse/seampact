@@ -1,5 +1,5 @@
 dir	docs/maintainers/rust-design		
-file	docs/maintainers/rust-design/cli-and-tools.md	Layer 3.2 of the 2.0.0 port ([rust-rewrite.md](../rust-rewrite.md), "Order"): the OpenAPI emitter (packages/core/openapi), the diff (diff...
+file	docs/maintainers/rust-design/cli-and-tools.md	> The TypeScript writer of the expected outputs (scripts/oracle/cli.ts, its recorders) and differences.yaml named below are gone: the ora...
 doc	docs/maintainers/rust-design/cli-and-tools.md	#	Rust design: OpenAPI, diff, lint, bundles and the CLI		@seampact/compiler @seampact/openapi authoring bundle bundle-fetch cli-config codegen-core diagnostics diff-table editor-schemas format generate ir ir-check js json load naming oracle pipeline seampact-cli seampact-diff seampact-lint seampact-openapi span spec target templates writer xtask
 doc	docs/maintainers/rust-design/cli-and-tools.md	##	1. Scope		bundle cli-config format generate seampact-cli writer
 doc	docs/maintainers/rust-design/cli-and-tools.md	##	2. Crates		@seampact/compiler authoring bundle bundle-fetch cli-config codegen-core diagnostics diff-table editor-schemas generate ir ir-check js json load naming pipeline seampact-cli seampact-diff seampact-lint seampact-openapi span target
@@ -25,7 +25,7 @@ doc	docs/maintainers/rust-design/code-model.md	##	2. Crate edges		cli-config cod
 doc	docs/maintainers/rust-design/code-model.md	##	3. The code model		code-model family-python gen-spring-boot naming target
 doc	docs/maintainers/rust-design/code-model.md	##	4. Native plan parts		
 doc	docs/maintainers/rust-design/code-model.md	##	5. The native table and the brief cut		code-model family-django family-php family-python gen-api-platform gen-drf gen-fastapi gen-laravel gen-ninja gen-spring-boot gen-symfony plan target
-file	docs/maintainers/rust-design/families.md	Layer 3.4 of the 2.0.0 port ([rust-rewrite.md](../rust-rewrite.md), "Order"): every first-party generator, the shared planning crate seam...
+file	docs/maintainers/rust-design/families.md	> The TypeScript writer of the expected outputs (scripts/oracle/cli.ts, its recorders) and differences.yaml named below are gone: the ora...
 doc	docs/maintainers/rust-design/families.md	#	Rust design: the generator families and the shared planning		cli-config code-model codegen-axios codegen-class-validator codegen-core codegen-fetch codegen-ts codegen-zod family-django family-fetch-client family-front-queries family-node-server family-php family-python family-typescript family-validators format gen-adonis gen-angular gen-api-platform gen-class-validator gen-drf gen-fastapi gen-fastify gen-fetch gen-laravel gen-msw gen-nestjs gen-nextjs gen-ninja gen-react gen-spring-boot gen-symfony gen-ts gen-vue gen-yup gen-zod generate generators ir js json naming oracle plan seampact-cli server-runtime target writer xtask
 doc	docs/maintainers/rust-design/families.md	##	1. Scope		code-model codegen-ts family-django family-fetch-client family-front-queries family-node-server family-php family-python family-typescript family-validators format gen-adonis gen-angular gen-api-platform gen-class-validator gen-drf gen-fastapi gen-fastify gen-fetch gen-laravel gen-msw gen-nestjs gen-nextjs gen-ninja gen-react gen-spring-boot gen-symfony gen-ts gen-vue gen-yup gen-zod plan server-runtime
 doc	docs/maintainers/rust-design/families.md	##	2. `seampact-plan`		codegen-class-validator codegen-core family-fetch-client family-front-queries family-node-server family-validators generate plan target
@@ -39,7 +39,7 @@ doc	docs/maintainers/rust-design/families.md	##	8. Seam PRs, coverage tables and
 doc	docs/maintainers/rust-design/families.md	##	9. Wave plan		
 doc	docs/maintainers/rust-design/families.md	##	10. PORTING.md and docs		plan
 doc	docs/maintainers/rust-design/families.md	##	Spike evidence		ir json target
-file	docs/maintainers/rust-design/generators.md	Layer 3.3 of the 2.0.0 port ([rust-rewrite.md](../rust-rewrite.md), "Order"): the generator contract, the target registry and short ids, ...
+file	docs/maintainers/rust-design/generators.md	> The TypeScript writer of the expected outputs (scripts/oracle/cli.ts, its recorders) and differences.yaml named below are gone: the ora...
 doc	docs/maintainers/rust-design/generators.md	#	Rust design: the generator infrastructure, generate and check		authoring bundle bundle-fetch bundle-source cli-config codegen-axios codegen-core codegen-fetch codegen-hono codegen-ts diagnostics editor-schemas family-node-server finalize format gen-probe generate generators hooks ir js json load naming oracle pass-access-identity pass-derive-wire paths pipeline plan seampact-cli seampact-compiler seampact-openapi server-runtime span target validate writer xtask
 doc	docs/maintainers/rust-design/generators.md	##	1. Scope		codegen-axios codegen-fetch format plan
 doc	docs/maintainers/rust-design/generators.md	##	2. Checking generate and check before the families		codegen-core codegen-hono codegen-ts format gen-probe generate generators hooks oracle plan seampact-cli server-runtime target
@@ -63,8 +63,8 @@ doc	docs/maintainers/rust-design/generators.md	##	9. Wave plan
 doc	docs/maintainers/rust-design/generators.md	###	What the 3.4 note decides		
 doc	docs/maintainers/rust-design/generators.md	##	10. PORTING.md and docs		format generate oracle plan
 doc	docs/maintainers/rust-design/generators.md	##	Spike evidence		format seampact-cli seampact-openapi
-file	docs/maintainers/rust-design/ir-and-authoring-types.md	The data every 2.0.0 port lane builds on: the IR types, the opaque JSON value, numbers, and what the loader hands to the passes.
-doc	docs/maintainers/rust-design/ir-and-authoring-types.md	#	Rust design: the IR and authoring types		@seampact/compiler authoring ir ir-check js json spec
+file	docs/maintainers/rust-design/ir-and-authoring-types.md	> The TypeScript writer of the expected outputs (scripts/oracle/cli.ts, its recorders) and differences.yaml named below are gone: the ora...
+doc	docs/maintainers/rust-design/ir-and-authoring-types.md	#	Rust design: the IR and authoring types		@seampact/compiler authoring ir ir-check js json oracle spec xtask
 doc	docs/maintainers/rust-design/ir-and-authoring-types.md	##	1. Crates		authoring ir ir-check js json
 doc	docs/maintainers/rust-design/ir-and-authoring-types.md	##	2. Shapes		
 doc	docs/maintainers/rust-design/ir-and-authoring-types.md	###	Open enums and unions: one type family		
@@ -77,7 +77,7 @@ doc	docs/maintainers/rust-design/ir-and-authoring-types.md	##	7. Authoring types
 doc	docs/maintainers/rust-design/ir-and-authoring-types.md	##	8. Holding the types to the schemas		ir spec
 doc	docs/maintainers/rust-design/ir-and-authoring-types.md	##	9. Out of scope		ir ir-check
 doc	docs/maintainers/rust-design/ir-and-authoring-types.md	##	Spike evidence		
-file	docs/maintainers/rust-design/loader-and-pipeline.md	The first port layer of 2.0.0: the load stage (packages/core/compiler/src/load/), the pass pipeline (pipeline/) and the derivation table ...
+file	docs/maintainers/rust-design/loader-and-pipeline.md	> The TypeScript writer of the expected outputs (scripts/oracle/cli.ts, its recorders) and differences.yaml named below are gone: the ora...
 doc	docs/maintainers/rust-design/loader-and-pipeline.md	#	Rust design: the loader and the pass pipeline		@seampact/compiler authoring diagnostics finalize ir js json load oracle pipeline seampact-compiler span xtask
 doc	docs/maintainers/rust-design/loader-and-pipeline.md	##	1. Crates		authoring diagnostics ir js json load oracle pipeline seampact-compiler span xtask
 doc	docs/maintainers/rust-design/loader-and-pipeline.md	##	2. The loader: inputs, outputs, flow		authoring
@@ -91,7 +91,7 @@ doc	docs/maintainers/rust-design/loader-and-pipeline.md	##	8. The compiler entry
 doc	docs/maintainers/rust-design/loader-and-pipeline.md	##	9. Wave plan		load oracle pipeline seampact-compiler xtask
 doc	docs/maintainers/rust-design/loader-and-pipeline.md	##	10. Out of scope and differences to record		
 doc	docs/maintainers/rust-design/loader-and-pipeline.md	##	Spike evidence		
-file	docs/maintainers/rust-design/passes.md	The second port layer of 2.0.0: the six pass halves of [ADR 0006](../../adr/0006-compiler-pass-pipeline.md) (packages/core/compiler/src/p...
+file	docs/maintainers/rust-design/passes.md	> The TypeScript writer of the expected outputs (scripts/oracle/cli.ts, its recorders) and differences.yaml named below are gone: the ora...
 doc	docs/maintainers/rust-design/passes.md	#	Rust design: the pass halves		@seampact/compiler authoring diagnostics ir js json load naming oracle pass-access-identity pass-access-rights pass-derive-errors pass-derive-wire pass-link pass-tree-nodes pass-tree-schemas pass-tree-shared pipeline seampact-compiler spec templates validate xtask
 doc	docs/maintainers/rust-design/passes.md	##	1. Crates		authoring diagnostics ir js json load naming pass-access-identity pass-access-rights pass-derive-errors pass-derive-wire pass-link pass-tree-nodes pass-tree-schemas pass-tree-shared pipeline seampact-compiler spec templates validate
 doc	docs/maintainers/rust-design/passes.md	##	2. NotPortedYet		pipeline xtask
@@ -107,8 +107,8 @@ doc	docs/maintainers/rust-design/passes.md	###	Skeleton conventions
 doc	docs/maintainers/rust-design/passes.md	##	8. Wave plan		pass-tree-shared
 doc	docs/maintainers/rust-design/passes.md	##	9. Tests		ir
 doc	docs/maintainers/rust-design/passes.md	##	Spike evidence		
-file	docs/maintainers/rust-design/spans-and-diagnostics.md	How every 2.0.0 layer records where a value came from and reports a problem about it.
-doc	docs/maintainers/rust-design/spans-and-diagnostics.md	#	Rust design: spans and diagnostics		@seampact/compiler diagnostics ir js json span xtask
+file	docs/maintainers/rust-design/spans-and-diagnostics.md	> The TypeScript writer of the expected outputs (scripts/oracle/cli.ts, its recorders) and differences.yaml named below are gone: the ora...
+doc	docs/maintainers/rust-design/spans-and-diagnostics.md	#	Rust design: spans and diagnostics		@seampact/compiler diagnostics ir js json oracle span xtask
 doc	docs/maintainers/rust-design/spans-and-diagnostics.md	##	1. Crates		diagnostics ir js json span
 doc	docs/maintainers/rust-design/spans-and-diagnostics.md	##	2. Spans and the file table		
 doc	docs/maintainers/rust-design/spans-and-diagnostics.md	##	3. The diagnostic		diagnostics span
