@@ -59,6 +59,7 @@ fn assert_refused<T>(body: &str, read: Reader<T>, expected: &[(&str, &'static st
 
 // The expected rules and pointers are those zod 4.6.7 and `inputIssues` of the Node servers gave for the same
 // bodies; the union of `Notice`, which the Node validators do not write, was read by a discriminated union of zod.
+// Those of `Edges` alone follow the same rules without such a run.
 #[test]
 fn a_list_and_its_items_are_checked_as_behind_node() {
     let listed = schemas::Listed::from_input;
