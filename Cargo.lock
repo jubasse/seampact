@@ -2040,6 +2040,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-family-go"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "seampact-code-model",
+ "seampact-ir",
+]
+
+[[package]]
 name = "seampact-family-node-server"
 version = "2.0.0-alpha.1"
 dependencies = [

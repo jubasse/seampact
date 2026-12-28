@@ -1,0 +1,69 @@
+dir	crates/family-go/src		The Go server library the echo and gin targets share: the...
+file	crates/family-go/src/aligned_rows.rs	Rows of text in columns, as `gofmt` aligns the fields of a struct, constants and keyed values.
+sym	crates/family-go/src/aligned_rows.rs	Row	typedef	pub(crate)		The cells of one line.
+sym	crates/family-go/src/aligned_rows.rs	aligned_rows	function	pub(crate)		The line of each of `rows`: a cell is as wide as the widest of its column among the consecutive rows that have another cell after it.
+sym	crates/family-go/src/aligned_rows.rs	pad_column	function	private	2	
+file	crates/family-go/src/doc_comment.rs	The doc comment of a contract's docs, as `gofmt` leaves it.
+sym	crates/family-go/src/doc_comment.rs	BUILD_CONSTRAINT	constant	private		What starts a build constraint in the old form.
+sym	crates/family-go/src/doc_comment.rs	CODE_INDENT	constant	private		The indentation Markdown reads as a code block.
+sym	crates/family-go/src/doc_comment.rs	DEPRECATED_LINE	constant	private		
+sym	crates/family-go/src/doc_comment.rs	DEPRECATION_NOTICE	constant	private		What starts the paragraph that makes `staticcheck` report each use, those of the generated code included.
+sym	crates/family-go/src/doc_comment.rs	MAX_HEADING_LEVEL	constant	private		The deepest level of a heading.
+sym	crates/family-go/src/doc_comment.rs	MIN_FENCE	constant	private		The fewest characters of a code fence.
+sym	crates/family-go/src/doc_comment.rs	NEVER_IN_A_TITLE	constant	private		The characters no title holds for `go/doc/comment` (`isOldHeading`).
+sym	crates/family-go/src/doc_comment.rs	TAB	constant	private		
+sym	crates/family-go/src/doc_comment.rs	code_lines	function	private	2	
+sym	crates/family-go/src/doc_comment.rs	list_line	function	private	3	
+sym	crates/family-go/src/doc_comment.rs	list_lines	function	private	2	The lines of a list.
+sym	crates/family-go/src/doc_comment.rs	paragraph_lines	function	private	2	
+sym	crates/family-go/src/doc_comment.rs	plain_text	function	private	6	`text` without what `gofmt` would write in another way: doubled quotes, which it turns into curly ones, and the definition of a link, whi...
+sym	crates/family-go/src/doc_comment.rs	reads_as_title	function	private	2	Whether `go/doc/comment` reads a paragraph of this one line, between two others, as a heading.
+sym	crates/family-go/src/doc_comment.rs	visible	function	private	2	`line` with its tabs as spaces, and each character that does not show, or that Go refuses, as its escape.
+sym	crates/family-go/src/doc_comment.rs	without_build_constraint	function	private	2	`line` with the start of a build constraint quoted: `gofmt` moves such a line to the top of the file, wherever it is.
+sym	crates/family-go/src/doc_comment.rs	without_empty_code	function	private	2	`blocks` without the empty code blocks.
+sym	crates/family-go/src/doc_comment.rs	without_lists_beside_code	function	private	2	`blocks` with each list beside a code block as a paragraph: Go reads the two as one block.
+file	crates/family-go/src/go_file.rs	A Go file: its package and its imports, around its declarations.
+sym	crates/family-go/src/go_file.rs	GoImports	struct	pub		The packages a file imports.
+sym	crates/family-go/src/go_file.rs	GoImports.declaration	method	private	2	The import declaration, the standard library first; none without import.
+sym	crates/family-go/src/go_file.rs	GoImports.module	method	pub	2	Imports the package `path` of a module: a runtime, a framework or the app itself, whose path may look like one of the standard library.
+sym	crates/family-go/src/go_file.rs	GoImports.standard	method	pub	3	Imports the package `path` of the standard library.
+sym	crates/family-go/src/go_file.rs	go_file	function	pub		The file of `package` that holds `declarations`, below the package's `comment` in the one file that carries it.
+file	crates/family-go/src/go_literal.rs	Go string literals and struct tags.
+sym	crates/family-go/src/go_literal.rs	string_literal	function	pub		`text` as a Go string literal, on one line.
+file	crates/family-go/src/go_value.rs	The composite values and calls of a Go file, laid out as `gofmt` leaves them.
+sym	crates/family-go/src/go_value.rs	KEY_LENGTH_RATIO	constant	private		How many times longer or shorter than the keys above it a key may be, before `gofmt` starts new columns.
+sym	crates/family-go/src/go_value.rs	SHORT_KEY	constant	private		The longest key `gofmt` aligns whatever the keys above it (`smallSize` of `go/printer`).
+sym	crates/family-go/src/go_value.rs	aligned_runs	function	private	2	The rows of `entries`, cut where `gofmt` starts new columns.
+sym	crates/family-go/src/go_value.rs	continues_columns	function	private	2	Whether `gofmt` aligns a key of `length` bytes with those above it: both short, or of similar lengths.
+sym	crates/family-go/src/go_value.rs	float	function	private	5	`length` as a float; the largest 32-bit one for a key no file holds.
+sym	crates/family-go/src/go_value.rs	indented_text	function	pub(crate)	2	`text` with each of its lines `depth` levels deeper; an empty line stays empty.
+sym	crates/family-go/src/go_value.rs	keyed_value	function	pub		`type_text{key: value, ...}` with one entry per line; `type_text{}` without any.
+sym	crates/family-go/src/go_value.rs	logarithm	function	private	3	The logarithm of `length` in base two, as roughly as `go/printer` takes it (`log2ish`).
+sym	crates/family-go/src/go_value.rs	one_line_value	function	pub		`type_text{key: value, ...}` on one line.
+sym	crates/family-go/src/go_value.rs	one_per_line	function	pub	2	The items of a list (`[]string{` to `}`) or the arguments of a call (`f(` to `)`), one per line; nothing between `opening` and `closing` ...
+sym	crates/family-go/src/go_value.rs	power_of_two	function	private	2	Two to the power of `exponent`, as roughly as `go/printer` takes it (`exp2ish`).
+file	crates/family-go/src/go_writer.rs	The declarations of a Go file, laid out as `gofmt` and `gofumpt` leave them.
+sym	crates/family-go/src/go_writer.rs	GoConstant	struct	pub		A constant of a group.
+sym	crates/family-go/src/go_writer.rs	GoField	struct	pub		A field of a struct.
+sym	crates/family-go/src/go_writer.rs	GoWriter	struct	pub		Writes Go declarations line by line, at the current depth.
+sym	crates/family-go/src/go_writer.rs	GoWriter.blank_line	method	pub		Writes an empty line, unless the text or the block is empty or already ends with one.
+sym	crates/family-go/src/go_writer.rs	GoWriter.block	method	pub	2	Writes `header {`, then `body` one level deeper, then `}`; `header {}` for an empty body.
+sym	crates/family-go/src/go_writer.rs	GoWriter.case	method	pub	2	Writes a case of a `switch` from its `label` (`case value` or `default`).
+sym	crates/family-go/src/go_writer.rs	GoWriter.constants	method	pub	2	Writes a group of constants; nothing without any.
+sym	crates/family-go/src/go_writer.rs	GoWriter.finish	method	pub		The text written so far.
+sym	crates/family-go/src/go_writer.rs	GoWriter.line	method	pub	5	Writes `line`, or each line of a value of several lines.
+sym	crates/family-go/src/go_writer.rs	GoWriter.lines	method	pub	5	Writes each of `lines`.
+sym	crates/family-go/src/go_writer.rs	GoWriter.new	method	pub		An empty text.
+sym	crates/family-go/src/go_writer.rs	GoWriter.structure	method	pub		Writes the struct type `name`, without its comment.
+sym	crates/family-go/src/go_writer.rs	GoWriter.switch	method	pub	2	Writes the `header` of a `switch`, whose `cases` stand at its own depth.
+sym	crates/family-go/src/go_writer.rs	constant_rows	function	private	2	
+sym	crates/family-go/src/go_writer.rs	field_rows	function	private	2	
+sym	crates/family-go/src/go_writer.rs	rows_below_comment	function	private	3	
+sym	crates/family-go/src/go_writer.rs	written_at	function	private	4	What `body` writes at `depth`.
+file	crates/family-go/src/lib.rs	The Go server library the echo and gin targets share: the names of an api's package, its types, and the layout of the source it writes.
+sym	crates/family-go/src/lib.rs	aligned_rows	module	private		
+sym	crates/family-go/src/lib.rs	doc_comment	module	private		
+sym	crates/family-go/src/lib.rs	go_file	module	private		
+sym	crates/family-go/src/lib.rs	go_literal	module	private		
+sym	crates/family-go/src/lib.rs	go_value	module	private		
+sym	crates/family-go/src/lib.rs	go_writer	module	private		

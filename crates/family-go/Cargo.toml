@@ -1,0 +1,15 @@
+[package]
+name = "seampact-family-go"
+description = "The Go server library the echo and gin targets share: the names of an api's package, its types, and the layout of the source it writes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+seampact-code-model.workspace = true
+seampact-ir.workspace = true
+
+[lints]
+workspace = true

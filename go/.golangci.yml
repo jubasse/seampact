@@ -28,6 +28,11 @@ linters:
       default-signifies-exhaustive: true
   exclusions:
     generated: disable
+    rules:
+      # A generated name that would clash with a method ends with an underscore.
+      - path: (^|/)generated/
+        linters: [revive]
+        text: "^var-naming: don't use underscores in Go names"
 issues:
   max-issues-per-linter: 0
   max-same-issues: 0

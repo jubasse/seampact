@@ -412,6 +412,11 @@ pub const ROWS: &[Row] = &[
     ),
     crates(&["crates/gen-spring-boot/"], CLI_CASES, &[Family::Spring]),
     crates(&["crates/family-rust/"], CLI_CASES, &[]),
+    // It writes the packages of `go/familytest`, which the Go checks compile and run.
+    Row {
+        runtimes: &[Runtime::Go],
+        ..crates(&["crates/family-go/"], CLI_CASES, &[])
+    },
     apps_only(&["jvm/"], &[Family::Spring]),
     crates(
         &[
