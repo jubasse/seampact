@@ -1,5 +1,24 @@
 dir	crates/family-rust/src		The Rust server library the axum and actix-web targets sh...
+file	crates/family-rust/src/doc_comment.rs	The doc comment of a contract's docs, safe for `rustdoc`, clippy and the compiler.
+sym	crates/family-rust/src/doc_comment.rs	CodeBlock	struct	private		An open code block: its fence, and the indentation its lines share.
+sym	crates/family-rust/src/doc_comment.rs	FENCE_LANGUAGE	constant	private		The language of every code block: without one, `cargo test` compiles it as Rust.
+sym	crates/family-rust/src/doc_comment.rs	MAX_INDENT	constant	private		The deepest indentation Markdown does not read as a code block.
+sym	crates/family-rust/src/doc_comment.rs	MIN_FENCE	constant	private		The fewest characters of a code fence.
+sym	crates/family-rust/src/doc_comment.rs	MarkdownLines	struct	private	2	
+sym	crates/family-rust/src/doc_comment.rs	MarkdownLines.finish	method	private	2	
+sym	crates/family-rust/src/doc_comment.rs	MarkdownLines.read	method	private	4	
+sym	crates/family-rust/src/doc_comment.rs	MarkdownLines.read_text	method	private	2	
+sym	crates/family-rust/src/doc_comment.rs	TAB	constant	private		
+sym	crates/family-rust/src/doc_comment.rs	URL_SCHEMES	constant	private		
+sym	crates/family-rust/src/doc_comment.rs	code_span	function	private	2	The code span `text` starts with, up to a run of as many backticks.
+sym	crates/family-rust/src/doc_comment.rs	doc_comment	function	pub(crate)		The `///` lines of `docs`; none without text.
+sym	crates/family-rust/src/doc_comment.rs	escaped	function	private	2	`text` with each URL a link, and without any other link or HTML; a code span is left as it is.
+sym	crates/family-rust/src/doc_comment.rs	is_list_item	function	private	2	
+sym	crates/family-rust/src/doc_comment.rs	opening_fence	function	private	2	The fence `content` opens a code block with.
+sym	crates/family-rust/src/doc_comment.rs	url	function	private	4	The URL `text` starts with, without the punctuation that ends its sentence.
+sym	crates/family-rust/src/doc_comment.rs	visible	function	private	2	`line` with its tabs as spaces, and each character that does not show as its escape: the compiler refuses one that changes the direction ...
 file	crates/family-rust/src/lib.rs	The Rust server library the axum and actix-web targets share: the names of an api's module, its types, and the layout of the source it wr...
+sym	crates/family-rust/src/lib.rs	doc_comment	module	private		
 sym	crates/family-rust/src/lib.rs	module_lints	module	private		
 sym	crates/family-rust/src/lib.rs	rust_names	module	private		
 sym	crates/family-rust/src/lib.rs	rust_types	module	private		
@@ -51,6 +70,7 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.finish	method	pub		The text
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	private	3	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.indented	method	pub		Writes `body` one level deeper.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.line	method	pub	7	Writes one line.
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.lines	method	pub	2	Writes each of `lines`.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.list	method	private	4	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.new	method	pub		An empty file.
 sym	crates/family-rust/src/rust_writer.rs	string_literal	function	pub		`text` as a Rust string literal.

@@ -9,6 +9,7 @@ use seampact_ir::{
 use seampact_plan::server_forms::{Delivery, REDACTED, Refusals, is_sensitive};
 use seampact_target::IrLocation;
 
+use crate::doc_comment::doc_comment;
 use crate::rust_names::RustNames;
 use crate::rust_types::RustTypes;
 use crate::rust_writer::{RustWriter, string_literal};
@@ -74,6 +75,7 @@ struct SchemasModule<'run> {
 
 /// A field of a generated struct.
 struct StructField<'run> {
+    doc: Vec<String>,
     name: &'run str,
     type_text: String,
     attributes: Vec<String>,
@@ -89,6 +91,7 @@ impl SchemasModule<'_> {
         let variants = self.names.enum_variants.get(enum_id);
 
         self.writer.blank_line();
+        self.writer.lines(&doc_comment(&enumeration.docs));
         self.writer.line(ENUM_DERIVES);
         self.writer.block(&format!("pub enum {type_name}"), |body| {
             for value in &enumeration.values {
@@ -129,6 +132,7 @@ impl SchemasModule<'_> {
         };
 
         self.writer.blank_line();
+        self.writer.lines(&doc_comment(&union.docs));
         self.writer.line(TYPE_DERIVES);
         self.writer
             .attribute("serde", &[format!("tag = {}", string_literal(property))]);
@@ -137,6 +141,7 @@ impl SchemasModule<'_> {
                 let value_type = self.names.schema_types.get(variant.schema.as_str());
 
                 if let (Some(name), Some(value_type)) = (variants.get(&variant.tag), value_type) {
+                    body.lines(&variant.docs.as_ref().map(doc_comment).unwrap_or_default());
                     body.attribute("serde", &rename(&variant.tag, name));
                     body.line(&format!("{name}({value_type}),"));
                 }
@@ -159,6 +164,7 @@ impl SchemasModule<'_> {
         let is_redacted = fields.iter().any(|field| field.is_sensitive);
 
         self.writer.blank_line();
+        self.writer.lines(&doc_comment(&object.docs));
         self.writer.line(if is_redacted {
             REDACTED_TYPE_DERIVES
         } else {
@@ -167,6 +173,7 @@ impl SchemasModule<'_> {
         self.writer
             .block(&format!("pub struct {type_name}"), |body| {
                 for field in &fields {
+                    body.lines(&field.doc);
                     body.attribute("serde", &field.attributes);
                     body.field(field.name, &field.type_text);
                 }
@@ -224,6 +231,7 @@ impl<'run> SchemasModule<'run> {
         };
 
         Some(StructField {
+            doc: doc_comment(&property.docs),
             name,
             type_text,
             attributes,

@@ -140,7 +140,8 @@ file	crates/code-model/src/doc_comments.rs	The `PHPDoc` text of the contract's d
 sym	crates/code-model/src/doc_comments.rs	COMMENT_CLOSE	constant	private		
 sym	crates/code-model/src/doc_comments.rs	COMMENT_CLOSE_DEFANGED	constant	private		
 sym	crates/code-model/src/doc_comments.rs	PARAGRAPH_BREAK	constant	private		
-sym	crates/code-model/src/doc_comments.rs	doc_comment_of	function	pub		The summary of `docs`, then its description after a blank line; `fallback` when it has neither.
+sym	crates/code-model/src/doc_comments.rs	doc_comment_of	function	pub		The text of `docs`, or `fallback` when it has none.
+sym	crates/code-model/src/doc_comments.rs	doc_text	function	pub		The summary of `docs`, then its description after a blank line; `None` when both are blank.
 file	crates/code-model/src/expression_builders.rs	The small expressions every language's builders are written from: member reads, calls, instance creations and named arguments.
 sym	crates/code-model/src/expression_builders.rs	call_on	function	pub		`target.method(arguments)`.
 sym	crates/code-model/src/expression_builders.rs	function_call	function	pub		`function(arguments)`.

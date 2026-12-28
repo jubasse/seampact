@@ -6,22 +6,24 @@ const COMMENT_CLOSE: &str = "*/";
 const COMMENT_CLOSE_DEFANGED: &str = "* /";
 const PARAGRAPH_BREAK: &str = "\n\n";
 
-/// The summary of `docs`, then its description after a blank line; `fallback` when it has
-/// neither. A comment end inside the text is defanged, so it cannot close the `PHPDoc` early.
+/// The summary of `docs`, then its description after a blank line; `None` when both are blank.
 #[must_use]
-pub fn doc_comment_of(docs: Option<&Docs>, fallback: &str) -> String {
-    let parts: Vec<&str> = docs
+pub fn doc_text(docs: &Docs) -> Option<String> {
+    let parts: Vec<&str> = [docs.summary.as_deref(), docs.description.as_deref()]
         .into_iter()
-        .flat_map(|docs| [docs.summary.as_deref(), docs.description.as_deref()])
         .flatten()
         .filter(|text| !text.trim().is_empty())
         .collect();
 
-    let text = if parts.is_empty() {
-        fallback.to_owned()
-    } else {
-        parts.join(PARAGRAPH_BREAK)
-    };
+    (!parts.is_empty()).then(|| parts.join(PARAGRAPH_BREAK))
+}
+
+/// The text of `docs`, or `fallback` when it has none. A comment end inside the text is defanged, so it cannot close the `PHPDoc` early.
+#[must_use]
+pub fn doc_comment_of(docs: Option<&Docs>, fallback: &str) -> String {
+    let text = docs
+        .and_then(doc_text)
+        .unwrap_or_else(|| fallback.to_owned());
 
     text.replace(COMMENT_CLOSE, COMMENT_CLOSE_DEFANGED)
 }

@@ -39,6 +39,13 @@ impl RustWriter {
         self.text.push('\n');
     }
 
+    /// Writes each of `lines`.
+    pub fn lines(&mut self, lines: &[String]) {
+        for line in lines {
+            self.line(line);
+        }
+    }
+
     /// Writes an empty line, unless the file has no text yet.
     pub fn blank_line(&mut self) {
         if !self.text.is_empty() {

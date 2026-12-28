@@ -101,6 +101,34 @@ fn add_enum(document: &mut Value, id: &str, segments: &[&str], values: &[&str]) 
     Ok(())
 }
 
+/// Writes docs that `rustdoc`, clippy and the compiler would each read as something else, on every type and member.
+fn document_everything(document: &mut Value) -> TestResult {
+    let docs = json!({
+        "summary": "An [unknown item], <b>html</b> and https://example.test/docs.",
+        "description": "- a list\nthat goes on\n\n\tan indented line\n\n```\nnot rust\n```\n\nA \u{202e}turn.",
+    });
+
+    for collection in ["/schemas", "/enums"] {
+        let declarations = json_at_mut(document, collection)?
+            .as_object_mut()
+            .ok_or("the declarations are no object")?;
+
+        for declaration in declarations.values_mut() {
+            declaration["docs"] = docs.clone();
+
+            for members in ["properties", "variants"] {
+                let members = declaration.get_mut(members).and_then(Value::as_array_mut);
+
+                for member in members.into_iter().flatten() {
+                    member["docs"] = docs.clone();
+                }
+            }
+        }
+    }
+
+    Ok(())
+}
+
 /// The reference contract, with the forms it does not hold.
 fn contract_with_every_form() -> TestResult<ContractIr> {
     let required = json!({});
@@ -205,7 +233,9 @@ fn contract_with_every_form() -> TestResult<ContractIr> {
                 ),
                 property("aMemberOfOrdinaryLength", &text(), &optional),
             ],
-        )
+        )?;
+
+        document_everything(document)
     })
 }
 
@@ -250,6 +280,16 @@ fn crate_with(schemas: &str) -> TestResult<PathBuf> {
     Ok(root)
 }
 
+/// `cargo doc` of the crate, where a warning is an error.
+fn cargo_doc(root: &Path) -> std::io::Result<Output> {
+    Command::new("cargo")
+        .args(["doc", "--no-deps", "--lib"])
+        .current_dir(root)
+        .env("CARGO_TARGET_DIR", root.join("target"))
+        .env("RUSTDOCFLAGS", "-D warnings")
+        .output()
+}
+
 fn cargo(root: &Path, arguments: &[&str]) -> std::io::Result<Output> {
     Command::new("cargo")
         .args(arguments)
@@ -276,6 +316,7 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
     let lints = ["clippy", "--all-targets", "--", "-D", "warnings"];
 
     assert_succeeds("cargo clippy", &cargo(&root, &lints)?);
+    assert_succeeds("cargo doc", &cargo_doc(&root)?);
     assert_succeeds("cargo test", &cargo(&root, &["test"])?);
 
     Ok(())
