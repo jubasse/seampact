@@ -23,7 +23,11 @@ function apiWithIdentityRoute(): ContractApi {
 }
 
 test("the Next.js route handler refuses to start with an authenticate hook missing", () => {
-  const boundary = createNextBoundary(apiWithIdentityRoute(), { responses: "strict" }, {});
+  const boundary = createNextBoundary(
+    apiWithIdentityRoute(),
+    { responses: "strict", bodyValidation: true },
+    {},
+  );
 
   expect(() => boundary.routeHandler({ hooks: {}, handlers: {} })).toThrow(
     /cannot start:\n- operation 'listTasks': no authenticate hook for the identity 'member'/,
