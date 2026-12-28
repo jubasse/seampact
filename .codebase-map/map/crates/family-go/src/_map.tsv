@@ -107,6 +107,7 @@ sym	crates/family-go/src/lib.rs	go_types	module	private
 sym	crates/family-go/src/lib.rs	go_value	module	private		
 sym	crates/family-go/src/lib.rs	go_writer	module	private		
 sym	crates/family-go/src/lib.rs	name_scope	module	private		
+sym	crates/family-go/src/lib.rs	redaction	module	private		
 sym	crates/family-go/src/lib.rs	schemas_module	module	private		
 file	crates/family-go/src/name_scope.rs	The names one Go package or struct already holds.
 sym	crates/family-go/src/name_scope.rs	COLLISION_CODE	constant	private		The refusal code of two items of one scope that give one Go name.
@@ -118,8 +119,25 @@ sym	crates/family-go/src/name_scope.rs	Owner	struct	private	2
 sym	crates/family-go/src/name_scope.rs	go_identifier	function	private	3	
 sym	crates/family-go/src/name_scope.rs	planned_identifier	function	pub(crate)		The Go identifier of a name the contract plans; none when it is refused.
 sym	crates/family-go/src/name_scope.rs	wire_identifier	function	pub(crate)		The Go identifier of the item of `kind` the contract calls `wire_name`; none when it has no word, which is refused.
+file	crates/family-go/src/redaction.rs	What a generated type prints and logs in place of a sensitive value: the types that reach one, and their methods.
+sym	crates/family-go/src/redaction.rs	FORMAT_PACKAGE	constant	private		
+sym	crates/family-go/src/redaction.rs	LOG_PACKAGE	constant	private		
+sym	crates/family-go/src/redaction.rs	MemberDisplay	enum	pub(crate)		How a member shows in the text and in the log of the struct that has it.
+sym	crates/family-go/src/redaction.rs	PrintedMember	struct	pub(crate)		A member of a struct, as the struct prints it.
+sym	crates/family-go/src/redaction.rs	SensitiveSchemas	struct	pub(crate)		The schemas of an api that hold a sensitive value, at any depth.
+sym	crates/family-go/src/redaction.rs	SensitiveSchemas.contains	method	pub(crate)	2	
+sym	crates/family-go/src/redaction.rs	SensitiveSchemas.display_of	method	pub(crate)		How `property`, of the Go type `type_text`, shows.
+sym	crates/family-go/src/redaction.rs	SensitiveSchemas.is_held_by	method	private	2	
+sym	crates/family-go/src/redaction.rs	SensitiveSchemas.is_reached_by	method	private	4	
+sym	crates/family-go/src/redaction.rs	SensitiveSchemas.of	method	pub(crate)	10	The schemas of `ir` that lead to a sensitive value, by themselves or through others.
+sym	crates/family-go/src/redaction.rs	TEXT_PACKAGE	constant	private		
+sym	crates/family-go/src/redaction.rs	log_attribute	function	private	2	
+sym	crates/family-go/src/redaction.rs	printed_text	function	private	2	The expression of the text `Type{Name:value Secret:[redacted]}`.
+sym	crates/family-go/src/redaction.rs	text_attribute	function	private	4	
+sym	crates/family-go/src/redaction.rs	write_redacted_methods	function	pub(crate)		Writes the methods through which `fmt` and `slog` show the struct `type_name` without its sensitive values.
 file	crates/family-go/src/schemas_module.rs	The file of the package `schemas`: a string type per contract enum, a struct per object schema and a sealed interface per tagged union, w...
 sym	crates/family-go/src/schemas_module.rs	HIDDEN_FIELD_NAME	constant	private		The whole tag that hides a field from the JSON.
+sym	crates/family-go/src/schemas_module.rs	INLINED_LOG_KEY	constant	private		The key under which `slog` writes the members of a group beside the others, as the JSON of a variant does.
 sym	crates/family-go/src/schemas_module.rs	JSON_KEY	constant	private		
 sym	crates/family-go/src/schemas_module.rs	JSON_PACKAGE	constant	private		
 sym	crates/family-go/src/schemas_module.rs	NAME_CODE	constant	private		
@@ -128,10 +146,11 @@ sym	crates/family-go/src/schemas_module.rs	PACKAGE_LINE	constant	private
 sym	crates/family-go/src/schemas_module.rs	SCHEMAS_PACKAGE	constant	private		
 sym	crates/family-go/src/schemas_module.rs	SchemasModule	struct	private	2	
 sym	crates/family-go/src/schemas_module.rs	SchemasModule.enumeration	method	private	4	
-sym	crates/family-go/src/schemas_module.rs	SchemasModule.field	method	private	3	
+sym	crates/family-go/src/schemas_module.rs	SchemasModule.field	method	private	4	
 sym	crates/family-go/src/schemas_module.rs	SchemasModule.object	method	private	3	
 sym	crates/family-go/src/schemas_module.rs	SchemasModule.refuse_unwritable_name	method	private	3	
 sym	crates/family-go/src/schemas_module.rs	SchemasModule.union	method	private	4	
+sym	crates/family-go/src/schemas_module.rs	WRAPPED_FIELD	constant	private		The field of a variant's wrapper that holds its schema.
 sym	crates/family-go/src/schemas_module.rs	Wrapper	struct	private		A variant of a union, as its wrapper is written.
 sym	crates/family-go/src/schemas_module.rs	listed	function	private	2	The names of `wrappers`, as a sentence lists them.
 sym	crates/family-go/src/schemas_module.rs	schema_sentence	function	private	3	

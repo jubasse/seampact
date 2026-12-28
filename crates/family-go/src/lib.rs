@@ -10,6 +10,7 @@ mod go_types;
 mod go_value;
 mod go_writer;
 mod name_scope;
+mod redaction;
 mod schemas_module;
 
 pub use doc_comment::{declaration_comment, doc_comment};

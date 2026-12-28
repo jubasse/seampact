@@ -242,7 +242,7 @@ A required member is a plain field; an optional or a nullable one is a pointer; 
 - An optional date-time has the tag option `omitempty`, every other optional member `omitzero`, which would leave out a pointer to `0001-01-01T00:00:00Z`.
 - A deprecated declaration or member ends its comment with "Deprecated.", as in Rust, not with a `Deprecated: ` paragraph, which `staticcheck` would report inside the generated code.
 
-The redacted values are those of ADR 0023 [Redaction](0023-laravel-target/09-redaction.md). Every generated type that reaches one, through any depth, prints it `[redacted]` through `String`, `GoString` and `LogValue`: operation inputs, results and hook requests included, since slog's JSON handler marshals a nested value without calling its `LogValue`. `json.Marshal` does not redact, nor does that handler on an app struct that holds such a value, and the guide says so.
+The redacted values are those of ADR 0023 [Redaction](0023-laravel-target/09-redaction.md). Every generated type that reaches one, through any depth, prints it `[redacted]` through `Format`, `String`, `GoString` and `LogValue`: operation inputs, results and hook requests included, since slog's JSON handler marshals a nested value without calling its `LogValue`. `json.Marshal` does not redact, nor does that handler on an app struct that holds such a value, and the guide says so. `Format` is there because a verb such as `%d` does not ask for `String`. `LogValue` gives the members under their wire names, a variant's tag first; a list or a pointer that leads to a redacted value is logged as its text, since `slog` would ask no item of a list and report a panic for a nil pointer.
 
 ### Errors
 

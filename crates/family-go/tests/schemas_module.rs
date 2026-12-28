@@ -197,6 +197,135 @@ fn contract_with_every_presence() -> TestResult<ContractIr> {
     })
 }
 
+/// A contract whose types reach a sensitive value in each way a type can, and one type that reaches none.
+fn contract_with_secrets() -> TestResult<ContractIr> {
+    let required = json!({});
+    let sensitive = json!({ "sensitive": true });
+    let sensitive_text = with_members(text(), &sensitive);
+    let opaque = json!({
+        "kind": "opaque",
+        "reason": "Kept as the sender wrote it.",
+        "origin": { "layer": "api", "pointer": "/schemas" },
+    });
+    let hidden: Vec<Value> = [
+        ("Text", text()),
+        ("Count", scalar("integer")),
+        ("Level", json!({ "kind": "enum", "enum": "Level" })),
+        ("Labels", list(&text())),
+        ("Payload", opaque),
+        ("Plain", reference("Plain")),
+    ]
+    .iter()
+    .flat_map(|(kind, type_use)| every_presence(kind, type_use))
+    .map(|member| with_members(member, &sensitive))
+    .collect();
+    let key = reference("Key");
+
+    reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/schemas")? = json!({});
+        *json_at_mut(document, "/enums")? = json!({});
+
+        add_enum(document, "Level", &["level"], &["high"])?;
+        add_object(
+            document,
+            "Plain",
+            &["plain"],
+            &[
+                property("name", &text(), &required),
+                property("size", &scalar("integer"), &json!({ "optional": true })),
+            ],
+        )?;
+        add_object(
+            document,
+            "Key",
+            &["key"],
+            &[
+                property("name", &text(), &required),
+                property("secret_text", &text(), &sensitive),
+            ],
+        )?;
+        add_object(document, "Hidden", &["hidden"], &hidden)?;
+        add_object(
+            document,
+            "Codes",
+            &["codes"],
+            &[
+                property("codes", &list(&sensitive_text), &required),
+                property("rows", &list(&list(&sensitive_text)), &required),
+            ],
+        )?;
+        add_object(
+            document,
+            "Ring",
+            &["ring"],
+            &[
+                &every_presence("Key", &key)[..],
+                &every_presence("Keys", &list(&key)),
+                &[
+                    property("rows", &list(&list(&key)), &required),
+                    property("holes", &list(&nullable(key.clone())), &required),
+                    property("plain", &reference("Plain"), &required),
+                ],
+            ]
+            .concat(),
+        )?;
+        add_object(
+            document,
+            "Safe",
+            &["safe"],
+            &[property("ring", &reference("Ring"), &required)],
+        )?;
+        add_schema(
+            document,
+            "Access",
+            &["access"],
+            &json!({
+                "kind": "union",
+                "tag": { "in": "body", "property": "kind" },
+                "variants": [
+                    { "tag": "by_key", "schema": "Key" },
+                    { "tag": "open", "schema": "Plain" },
+                ],
+            }),
+        )?;
+        add_object(
+            document,
+            "Door",
+            &["door"],
+            &[
+                &every_presence("Access", &reference("Access"))[..],
+                &[property("list", &list(&reference("Access")), &required)],
+            ]
+            .concat(),
+        )?;
+        add_object(
+            document,
+            "Agent",
+            &["agent"],
+            &[
+                property("key", &key, &required),
+                property("chief", &reference("Agent"), &json!({ "nullable": true })),
+                property("team", &reference("Team"), &required),
+            ],
+        )?;
+        add_object(
+            document,
+            "Team",
+            &["team"],
+            &[property("agents", &list(&reference("Agent")), &required)],
+        )
+    })
+}
+
+#[test]
+fn the_committed_schemas_have_every_secret() -> TestResult {
+    let (file, refusals) = printed_schemas(&contract_with_secrets()?)?;
+
+    assert_eq!(refusals, []);
+
+    familytest::assert_committed("secrets/schemas/schemas.go", &file)
+}
+
 #[test]
 fn the_committed_schemas_have_every_form() -> TestResult {
     let mut ir = contract_with_every_form()?;

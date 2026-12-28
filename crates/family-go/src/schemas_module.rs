@@ -16,6 +16,7 @@ use crate::go_names::GoNames;
 use crate::go_types::{GoTypes, JSON_TEXT_PACKAGE};
 use crate::go_value::{indented_text, one_line_value};
 use crate::go_writer::{GoConstant, GoField, GoWriter};
+use crate::redaction::{MemberDisplay, PrintedMember, SensitiveSchemas, write_redacted_methods};
 
 const SCHEMAS_PACKAGE: &str = "schemas";
 const PACKAGE_LINE: &str = "// Package schemas holds the types of the contract's schemas.";
@@ -25,6 +26,10 @@ const JSON_KEY: &str = "json";
 const NEVER_IN_A_JSON_NAME: [char; 5] = [',', '\\', '\'', '"', '`'];
 /// The whole tag that hides a field from the JSON.
 const HIDDEN_FIELD_NAME: &str = "-";
+/// The field of a variant's wrapper that holds its schema.
+const WRAPPED_FIELD: &str = "Value";
+/// The key under which `slog` writes the members of a group beside the others, as the JSON of a variant does.
+const INLINED_LOG_KEY: &str = "";
 const NAME_CODE: &str = "member.name.unsupported";
 
 /// The file of the package `schemas` of `ir`: its enums, then its schemas, each kind in the order of its ids.
@@ -35,6 +40,7 @@ pub fn schemas_module(ir: &ContractIr, names: &GoNames, refusals: &mut Refusals)
     let mut module = SchemasModule {
         names,
         types: GoTypes::new(ir, names),
+        sensitive: SensitiveSchemas::of(ir),
         refusals,
         imports: GoImports::default(),
         writer: GoWriter::new(),
@@ -81,6 +87,7 @@ pub fn schemas_module(ir: &ContractIr, names: &GoNames, refusals: &mut Refusals)
 struct SchemasModule<'run> {
     names: &'run GoNames,
     types: GoTypes<'run>,
+    sensitive: SensitiveSchemas<'run>,
     refusals: &'run mut Refusals,
     imports: GoImports,
     writer: GoWriter,
@@ -126,14 +133,14 @@ impl SchemasModule<'_> {
     }
 
     fn object(&mut self, schema_id: &SchemaId, object: &ObjectSchema, at: &IrLocation) {
-        let fields: Vec<GoField> = object
+        let (fields, printed): (Vec<GoField>, Vec<PrintedMember>) = object
             .properties
             .iter()
             .enumerate()
             .filter_map(|(index, property)| {
                 self.field(schema_id, property, &at.below_index("properties", index))
             })
-            .collect();
+            .unzip();
         let Some(type_name) = self.names.schema_types.get(schema_id.as_str()) else {
             return;
         };
@@ -145,6 +152,16 @@ impl SchemasModule<'_> {
             object.deprecated,
         ));
         self.writer.structure(type_name, &fields);
+
+        if self.sensitive.contains(schema_id.as_str()) {
+            write_redacted_methods(
+                &mut self.writer,
+                &mut self.imports,
+                type_name,
+                None,
+                &printed,
+            );
+        }
     }
 
     fn field(
@@ -152,7 +169,7 @@ impl SchemasModule<'_> {
         schema_id: &SchemaId,
         property: &Property,
         at: &IrLocation,
-    ) -> Option<GoField> {
+    ) -> Option<(GoField, PrintedMember)> {
         if property.default.is_some() {
             self.refusals.waiting(
                 "member.default",
@@ -181,12 +198,19 @@ impl SchemasModule<'_> {
             .flatten()
             .collect();
 
-        Some(GoField {
+        let printed = PrintedMember {
+            field: name.clone(),
+            log_key: property.name.clone(),
+            display: self.sensitive.display_of(property, &member.type_text),
+        };
+        let field = GoField {
             comment: doc_comment(&property.docs, Some(property.deprecated)),
             name: Some(name.clone()),
             type_text: member.type_text,
             tag: Some(struct_tag(&[(JSON_KEY, &tag.join(","))])),
-        })
+        };
+
+        Some((field, printed))
     }
 
     fn union(&mut self, schema_id: &SchemaId, union: &UnionSchema, at: &IrLocation) {
@@ -260,6 +284,20 @@ impl SchemasModule<'_> {
 
         for wrapper in &wrappers {
             write_wrapper(&mut self.writer, type_name, &marker, tag_name, wrapper);
+
+            if self.sensitive.contains(wrapper.variant.schema.as_str()) {
+                write_redacted_methods(
+                    &mut self.writer,
+                    &mut self.imports,
+                    wrapper.name,
+                    Some((tag_name, &wrapper.variant.tag)),
+                    &[PrintedMember {
+                        field: WRAPPED_FIELD.to_owned(),
+                        log_key: INLINED_LOG_KEY.to_owned(),
+                        display: MemberDisplay::Value,
+                    }],
+                );
+            }
         }
     }
 
@@ -316,7 +354,7 @@ fn write_wrapper(
     );
     let value_field = GoField {
         comment: Vec::new(),
-        name: Some("Value".to_owned()),
+        name: Some(WRAPPED_FIELD.to_owned()),
         type_text: value_type.clone(),
         tag: None,
     };

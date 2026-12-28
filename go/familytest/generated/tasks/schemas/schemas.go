@@ -6,6 +6,9 @@ package schemas
 import (
 	"encoding/json/jsontext"
 	"encoding/json/v2"
+	"fmt"
+	"io"
+	"log/slog"
 	"time"
 
 	"github.com/jubasse/seampact/go/seampact/v2"
@@ -1585,6 +1588,33 @@ type Vault struct {
 	//
 	// A \u202eturn.
 	ASensitiveMemberWhoseNameIsLongEnoughToBreakACall *string `json:"aSensitiveMemberWhoseNameIsLongEnoughToBreakACall,omitzero"`
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (v Vault) String() string {
+	return fmt.Sprintf(
+		"Vault{Owner:%+v StreamKey:[redacted] ASensitiveMemberWhoseNameIsLongEnoughToBreakACall:[redacted]}",
+		v.Owner,
+	)
+}
+
+// GoString is the text of String.
+func (v Vault) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v Vault) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (v Vault) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.Any("owner", v.Owner),
+		slog.String("streamKey", "[redacted]"),
+		slog.String("aSensitiveMemberWhoseNameIsLongEnoughToBreakACall", "[redacted]"),
+	)
 }
 
 // WebhookCaller is the schema WebhookCaller of the contract.
