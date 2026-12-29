@@ -513,7 +513,10 @@ fn printed_reads(ir: &ContractIr, directory: &str) -> TestResult<(String, Vec<Re
             continue;
         }
 
-        let name = &names.schema_types[schema_id.as_str()];
+        let name = names
+            .schema_types
+            .get(schema_id.as_str())
+            .ok_or("a schema without a name")?;
         let function = reads.schema(schema_id)?;
 
         writer.blank_line();
@@ -549,6 +552,52 @@ fn the_committed_reads_go_through_every_form() -> TestResult {
 
         familytest::assert_committed(&format!("{directory}/operations/reads.go"), &file)?;
     }
+
+    Ok(())
+}
+
+#[test]
+fn a_rule_go_cannot_check_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/operations")? = json!([]);
+        *json_at_mut(document, "/schemas")? = json!({});
+
+        let pattern = json!({ "normalized": "^a{1001}$", "source": "^a{1001}$" });
+        let long_code = with_members(text(), &json!({ "refinements": { "pattern": pattern } }));
+        let long_time = with_members(
+            text(),
+            &json!({ "format": "date-time", "refinements": { "minLength": 30 } }),
+        );
+
+        add_object(
+            document,
+            "Item",
+            &["item"],
+            &[
+                property("codes", &list(&long_code), &json!({})),
+                property("time", &long_time, &json!({})),
+            ],
+        )
+    })?;
+    let (_, refusals) = printed_reads(&ir, "tasks")?;
+    let refused: Vec<(String, String)> = refusals
+        .into_iter()
+        .map(|refusal| (refusal.code, refusal.member.unwrap_or_default()))
+        .collect();
+
+    assert_eq!(
+        refused,
+        places(&[
+            (
+                "scalar.pattern.unsupported",
+                "/schemas/Item/properties/0/type/items/refinements/pattern"
+            ),
+            (
+                "format.dateTime.refinements.unsupported",
+                "/schemas/Item/properties/1/type/refinements"
+            ),
+        ])
+    );
 
     Ok(())
 }

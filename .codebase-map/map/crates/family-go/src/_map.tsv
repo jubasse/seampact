@@ -121,6 +121,8 @@ sym	crates/family-go/src/go_names.rs	go_names	function	pub		The names of `ir`'s 
 sym	crates/family-go/src/go_names.rs	object_fields	function	private	2	
 sym	crates/family-go/src/go_names.rs	union_variants	function	private	4	
 file	crates/family-go/src/go_pattern.rs	A normalised pattern of the contract in the syntax of Go's `regexp`, with the limits of that package.
+sym	crates/family-go/src/go_pattern.rs	Count	struct	private	2	How many times a value is repeated.
+sym	crates/family-go/src/go_pattern.rs	Count.limited	method	private	2	The count `regexp` limits.
 sym	crates/family-go/src/go_pattern.rs	MAX_GROUP_DEPTH	constant	private		The groups within each other that `regexp` always reads: it allows 1000 levels, and a group takes at most four.
 sym	crates/family-go/src/go_pattern.rs	MAX_REPEAT	constant	private		The most times `regexp` repeats a value, repetitions within each other multiplied.
 sym	crates/family-go/src/go_pattern.rs	MAX_SIZE	constant	private		The most instructions `regexp` compiles a pattern to: 128 MiB of 40 bytes each.
@@ -132,9 +134,9 @@ sym	crates/family-go/src/go_pattern.rs	Weight.repeated	method	private	2
 sym	crates/family-go/src/go_pattern.rs	copy_character	function	private	2	Copies `character` with the escape or the class it starts.
 sym	crates/family-go/src/go_pattern.rs	copy_class	function	private	2	
 sym	crates/family-go/src/go_pattern.rs	copy_escape	function	private	3	Copies an escape after its backslash.
-sym	crates/family-go/src/go_pattern.rs	copy_group_kind	function	private	2	Copies what follows the parenthesis of a group: nothing, or `?:`.
+sym	crates/family-go/src/go_pattern.rs	copy_group_kind	function	private	2	Copies what follows the parenthesis of a group, nothing or `?:`; gives what the group itself weighs.
 sym	crates/family-go/src/go_pattern.rs	go_pattern	function	pub(crate)		`normalized` for `regexp`, or why that package cannot compile it.
-sym	crates/family-go/src/go_pattern.rs	repetition	function	private	3	Reads a repetition after its brace: its text, and the count `regexp` limits.
+sym	crates/family-go/src/go_pattern.rs	repetition	function	private	3	Reads a repetition after its brace: its text and its count.
 file	crates/family-go/src/go_types.rs	The Go type of each use of a contract's types.
 sym	crates/family-go/src/go_types.rs	ENDLESS_CODE	constant	private		The refusal code of an object no finite JSON can write.
 sym	crates/family-go/src/go_types.rs	GoTypes	struct	pub		The types of an api, as the generated files name them.

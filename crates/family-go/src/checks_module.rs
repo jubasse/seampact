@@ -269,7 +269,7 @@ impl<'run> ReadFunctions<'run> {
             .writer
             .line(&format!("object, isObject := {CURSOR}.Object()"));
         output.writer.block("if !isObject", |refused| {
-            refused.line(&format!("return {VALUE}"))
+            refused.line(&format!("return {VALUE}"));
         });
 
         for (index, (field, member)) in plan.fields.iter().zip(&members).enumerate() {
@@ -502,7 +502,7 @@ impl<'run> ReadFunctions<'run> {
         writer.block(&format!("for {index}, {item} := range {items}"), |each| {
             if allows_null {
                 each.block(&format!("if !{item}.IsNull()"), |value| {
-                    value.line(assignment)
+                    value.line(assignment);
                 });
             } else {
                 each.line(assignment);

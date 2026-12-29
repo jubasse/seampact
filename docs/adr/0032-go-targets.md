@@ -464,6 +464,8 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | both | two identifiers equal in one package, struct or interface ("Names and format") | `name.collision` | rename one |
 | both | a member or a union tag whose wire name holds a comma, a quote, a backtick or a backslash, or is `-`: `encoding/json/v2` cannot read it in a tag | `member.name.unsupported` | rename the member |
 | both | an object that leads back to itself through required members alone: no JSON satisfies it | `schema.recursion.endless` | make one optional, nullable or a list |
+| both | a pattern past a limit of `regexp`, which would panic at the app's start: more than 1000 repetitions, those within each other multiplied (`(?:a{32}){32}`), more than 250 groups within each other, or a program of more than 128 MiB | `scalar.pattern.unsupported` | repeat less |
+| both | a length or a pattern on a `date-time`, which is a `time.Time` | `format.dateTime.refinements.unsupported` | the format alone |
 | both | `catchAll`: the wrappers take its place | `options.catchAll.unsupported` | install or leave out the wrapper |
 | both | `artefacts.bootCheck.hooks` other than `error`: the compiler already refuses a missing hook | `artefacts.bootCheck.hooks.unsupported` | remove the key |
 | both | `hooks: vendored` | `options.hooks.unsupported` | the published core |
