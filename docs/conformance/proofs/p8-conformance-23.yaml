@@ -11,24 +11,22 @@ proofs:
       - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARightCarriesItsGeneratedParamsRecord'
       - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARuleCarriesItsGeneratedParamsRecord'
       - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARightWithoutParamsCarriesNone'
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootAccessRefusalsTest.kt#bindsTheParamsRecordOfEachAskedRightThatDeclaresParams'
       - 'laravel: php/laravel/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARightCarriesItsGeneratedParamsClass'
       - 'laravel: php/laravel/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARuleCarriesItsGeneratedParamsClass'
       - 'laravel: php/laravel/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARightWithoutParamsCarriesNone'
-      - 'laravel: php/codegen/tests/KeptFormsTest.php#testTheParamsSchemaOfEveryAskedRightAndRuleIsCollected'
+      - 'laravel: crates/plan/src/server_forms/reader/tests.rs#the_params_schema_of_every_asked_right_and_rule_is_collected'
       - 'symfony: php/symfony/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARightCarriesItsGeneratedParamsClass'
       - 'symfony: php/symfony/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARuleCarriesItsGeneratedParamsClass'
       - 'symfony: php/symfony/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARightWithoutParamsCarriesNone'
-      - 'symfony: php/codegen/tests/KeptFormsTest.php#testTheParamsSchemaOfEveryAskedRightAndRuleIsCollected'
+      - 'symfony: crates/plan/src/server_forms/reader/tests.rs#the_params_schema_of_every_asked_right_and_rule_is_collected'
   - id: CHK-090
     refusals:
-      - 'laravel: php/laravel/tests/LaravelRefusalsTest.php#testARightsCustomMetadataIsRefusedByNameNotDropped'
-      - 'laravel: php/codegen/tests/KeptFormsTest.php#testTheExtensionValuesOfAnAskedRightRuleOrScopeAreRefusedOnceByName'
+      - 'laravel: crates/plan/src/server_forms/reader/tests.rs#the_extension_values_of_an_asked_right_rule_or_scope_are_refused_once_by_name'
   - id: CHK-158
     fixtures: [fixtures/golden/reference]
     tests:
       - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/AbsentVersusNullTest.kt#anOptionalAndNullableMemberIsAFieldOfItsValueType'
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/AbsentVersusNullTest.kt#anOptionalMemberThatIsNotNullableStaysAnOptional'
+      - 'spring-boot: crates/gen-spring-boot/tests/schema_types.rs#every_kept_object_schema_prints_as_its_oracle_record'
       - 'spring-boot: jvm/seampact-spring-runtime/src/test/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapperTest.java#readsAbsentNullAndAValueAsThreeStates'
       - 'spring-boot: jvm/seampact-spring-runtime/src/test/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapperTest.java#readsTheValueWithItsDeclaredType'
   - id: CHK-159
