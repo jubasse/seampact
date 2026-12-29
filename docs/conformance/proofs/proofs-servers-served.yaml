@@ -7,7 +7,7 @@ proofs:
     tests:
       - 'nextjs: scripts/consumers/targets/nestjs/src/contract-exception-types.mts#api.unknown'
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks/cli/01-transcript.json#export const ErrorCode'
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testTheGeneratedTreeIsTheCommittedGolden"
+      - 'api-platform: fixtures/expected/native/api-platform/tasks/app/Generated/Api/.seampact-manifest.json#ApiRateLimitedParams.php'
       - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
   - id: CHK-061
     tests:
@@ -26,14 +26,14 @@ proofs:
       - 'nextjs: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
       - 'nextjs: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - 'nextjs: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
-      - "api-platform: php/ir/tests/IrReaderTest.php#testRefusesOtherVersion"
-      - "api-platform: php/ir/tests/IrReaderTest.php#testRefusesOtherRevision"
+      - 'api-platform: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'api-platform: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
   - id: CHK-078
     tests:
       - 'nextjs: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
       - 'nextjs: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
-      - "api-platform: php/ir/tests/IrReaderTest.php#testDropsUnknownMembersOnly"
-      - "api-platform: php/ir/tests/IrReaderTest.php#testRefusesUnknownKind"
+      - 'api-platform: crates/ir/tests/round_trip.rs#the_unknown_member_example_differs_by_its_dropped_unknown_members_only'
+      - 'api-platform: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
   - id: CHK-086
     tests:
       - 'nextjs: scripts/consumers/targets/server-types/src/contract-types.mts#paramsAreTheRights'
@@ -49,7 +49,9 @@ proofs:
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks/cli/01-transcript.json#hookCheck'
       - 'nextjs: scripts/consumers/targets/nextjs/src/next-routes.mts#hooks: tasksHooks()'
       - 'nextjs: packages/runtime/server-runtime/src/next.test.ts#the Next.js route handler refuses to start with an authenticate hook missing'
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testTheGeneratedTreeIsTheCommittedGolden"
+      - 'api-platform: fixtures/expected/native/api-platform/tasks/app/Generated/Api/.seampact-manifest.json#UserAuthenticateHook.php'
+      - 'api-platform: fixtures/expected/native/api-platform/tasks/app/Generated/Api/.seampact-manifest.json#Decider.php'
+      - 'api-platform: fixtures/expected/native/api-platform/tasks/app/Generated/Api/.seampact-manifest.json#ScopeResolver.php'
       - "api-platform: php/symfony/tests/HookCheckWarmerTest.php#testAWrongTypedIdempotencyStoreIsListedWithTheOtherProblems"
   - id: CHK-154
     tests:
@@ -62,6 +64,7 @@ proofs:
   - id: CHK-103
     tests:
       - "api-platform: php/api-platform/tests/GoldenTest.php#testASecondRunUnderAnotherTimeZoneWritesTheSameTree"
+      - 'api-platform: fixtures/expected/cli/native-api-platform-tasks/cli/02-transcript.json#match the committed ones'
       - "nextjs: scripts/determinism/generation-matrix.test.ts#generation determinism nextjs generates the same bytes on every run, under another TZ and LANG, and from the included form"
   - id: CHK-155
     tests:
@@ -103,9 +106,9 @@ proofs:
     tests:
       - "api-platform: ci: api-platform.yml#e2e"
       - "api-platform: ci: p6-php-core.yml#local-yaml"
-      - "api-platform: php/ir/tests/Bundle/BundleVectorsTest.php#testExtractsTheValidArchiveIntoAPrivateDirectoryThatVerifies"
-      - "api-platform: php/ir/tests/Binary/BinaryPinTest.php#testAStubWithAWrongHashNeverStarts"
-      - "api-platform: php/ir/tests/Binary/BinaryStubRunTest.php#testRunsTheCopyAndReadsTheIrOfEachApi"
+      - 'api-platform: crates/bundle/tests/build.rs#an_extracted_tarball_verifies_against_the_pin_of_its_contents'
+      - 'api-platform: php/compiler/tests/Binary/BinaryPinTest.php#testAStubWithAWrongHashNeverStarts'
+      - 'api-platform: php/compiler/tests/LauncherTest.php#testRunsThePrivateCopyInAnOwnerOnlyCacheWhateverTheUmask'
   - id: CHK-085
     fixtures: [fixtures/golden/reference]
     tests:
