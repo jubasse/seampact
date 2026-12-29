@@ -7,6 +7,7 @@
 //! The feature `validator` adds `violations_from`, for input rules written with that crate. It needs Rust 1.88.
 
 mod body_proofs;
+mod boot_check;
 mod canonical_json;
 mod content_coding;
 mod decision_request;
@@ -48,6 +49,7 @@ mod version_header;
 mod violation;
 
 pub use body_proofs::BodyProofs;
+pub use boot_check::{BootCheck, BootError, UrlForm};
 pub use decision_request::{FieldDirection, Purpose, ThrottleBucket};
 pub use digest::{
     IdempotencyKeyParts, idempotency_key, request_fingerprint, strong_etag, throttle_key,

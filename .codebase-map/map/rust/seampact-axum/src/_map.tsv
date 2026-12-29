@@ -1,9 +1,30 @@
 dir	rust/seampact-axum/src		The steps the seampact axum target runs between axum and ...
+file	rust/seampact-axum/src/hook_request.rs	The request as the app's hooks see it.
+sym	rust/seampact-axum/src/hook_request.rs	HookRequest	struct	pub		The request a hook is asked about: all of it but its body.
+sym	rust/seampact-axum/src/hook_request.rs	HookRequest.extensions	method	pub		What the layers of the app left on the request.
+sym	rust/seampact-axum/src/hook_request.rs	HookRequest.fmt	method	public	3	
+sym	rust/seampact-axum/src/hook_request.rs	HookRequest.headers	method	pub		The header fields.
+sym	rust/seampact-axum/src/hook_request.rs	HookRequest.method	method	pub	3	The method.
+sym	rust/seampact-axum/src/hook_request.rs	HookRequest.new	method	pub		The view of a request.
+sym	rust/seampact-axum/src/hook_request.rs	HookRequest.uri	method	pub		The path and the query as the client sent them.
 file	rust/seampact-axum/src/lib.rs	The steps the seampact axum target runs between axum and an app's handlers.
 sym	rust/seampact-axum/src/lib.rs	VERSION	constant	pub		This crate's version.
+sym	rust/seampact-axum/src/lib.rs	hook_request	module	private		
+sym	rust/seampact-axum/src/lib.rs	options	module	private		
 sym	rust/seampact-axum/src/lib.rs	panic	module	private		
 sym	rust/seampact-axum/src/lib.rs	reply	module	private		
 sym	rust/seampact-axum/src/lib.rs	request	module	private		
+sym	rust/seampact-axum/src/lib.rs	store_spawner	module	private		
+file	rust/seampact-axum/src/options.rs	What an app sets on its generated router.
+sym	rust/seampact-axum/src/options.rs	ClientAddress	typedef	private		
+sym	rust/seampact-axum/src/options.rs	Options	struct	pub		The options of a generated router.
+sym	rust/seampact-axum/src/options.rs	Options.boot_check	method	pub		Starts the boot check of an api with the versions of both crates and these options.
+sym	rust/seampact-axum/src/options.rs	Options.client_address	method	pub	5	The address of the client of a request; none when nothing tells it.
+sym	rust/seampact-axum/src/options.rs	Options.fmt	method	public	3	
+sym	rust/seampact-axum/src/options.rs	Options.new	method	pub		The defaults.
+sym	rust/seampact-axum/src/options.rs	Options.with_client_address	method	pub		How to find the address of the client, which a throttle counts by.
+sym	rust/seampact-axum/src/options.rs	Options.with_public_origin	method	pub		The origin clients call, such as `https://api.example.com`, for a contract that writes absolute URLs.
+sym	rust/seampact-axum/src/options.rs	peer_address	function	private	2	The address without its port, which changes with each connection.
 file	rust/seampact-axum/src/panic.rs	A panic of the app's code, as a failure of its request.
 sym	rust/seampact-axum/src/panic.rs	catch_panic	function	pub		Awaits a step of the app, such as its handler or a hook, and turns a panic into the api's 500.
 sym	rust/seampact-axum/src/panic.rs	panicked	function	private	2	
@@ -22,3 +43,5 @@ sym	rust/seampact-axum/src/request.rs	open_request	function	pub		Decodes all tha
 sym	rust/seampact-axum/src/request.rs	read_body	function	pub		Reads the body, never past the contract's limit, and completes the request with it.
 sym	rust/seampact-axum/src/request.rs	read_refusal	function	private	2	Any other error than a limit is a client that left or that cut its chunks badly.
 sym	rust/seampact-axum/src/request.rs	request_headers	function	pub		The header fields of a request, their values as the bytes received.
+file	rust/seampact-axum/src/store_spawner.rs	Where the calls to the idempotency store run.
+sym	rust/seampact-axum/src/store_spawner.rs	store_spawner	function	pub		Starts the calls to the app's idempotency store on the tokio runtime that serves the request.
