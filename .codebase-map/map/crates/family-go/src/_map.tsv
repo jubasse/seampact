@@ -33,6 +33,39 @@ sym	crates/family-go/src/check_functions.rs	leads_back	function	private	2	Whethe
 sym	crates/family-go/src/check_functions.rs	leads_to_a_check	function	private	3	
 sym	crates/family-go/src/check_functions.rs	refusal	function	private	3	The return of an error that ends the pointer with `reason`.
 sym	crates/family-go/src/check_functions.rs	write_depth_limit	function	private	2	Writes what the functions that count their depth share.
+file	crates/family-go/src/checks_module.rs	The functions that check the values of a request and convert them, one per schema and enum.
+sym	crates/family-go/src/checks_module.rs	CURSOR	constant	private		The parameter of each function: the value as it was sent, with its place.
+sym	crates/family-go/src/checks_module.rs	MEMBER	constant	private		The variable that holds a member of an object as it was sent.
+sym	crates/family-go/src/checks_module.rs	Output	struct	private		Where the statements of a function go, with what they need around them.
+sym	crates/family-go/src/checks_module.rs	PATTERN_REFUSED_CODE	constant	private		
+sym	crates/family-go/src/checks_module.rs	REGEXP_PACKAGE	constant	private		
+sym	crates/family-go/src/checks_module.rs	ReadFunctions	struct	pub		Writes the functions that check a value of a request against its schema and convert it, in one walk.
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.assign	method	private	2	Writes the statements that check `sent`, which is not `null`, and keep it in `target`.
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.declared	method	private	2	The schema or the enum `type_use` names.
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.enumeration	method	private	2	
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.is_variant	method	private	2	
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.list	method	private	4	Writes the loop that reads the items of a list; gives the variable that holds them.
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.member	method	private	5	
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.object	method	private	7	
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.pattern	method	private	4	
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.rule	method	private	10	The variable of the rule `check`; none when every value keeps it, or for a pattern refused here.
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.scalar	method	private	3	
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.schema	method	pub	6	The name of the function that reads the schema `schema_id`, written by [`Self::write_functions`].
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.try_new	method	pub		The functions of a package that imports `schemas` from `schemas_path`.
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.union	method	private	6	Writes the choice of the variant by the tag of the object.
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.value	method	private	13	The expression that checks `sent` and converts it, below the statements it needs first.
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.write_function	method	private	2	
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.write_functions	method	pub	2	Writes the functions asked for so far with those they call, below the variables of their rules.
+sym	crates/family-go/src/checks_module.rs	Sent	struct	private		A value under check.
+sym	crates/family-go/src/checks_module.rs	VERB	constant	private		The first word of each function's name.
+sym	crates/family-go/src/checks_module.rs	WRITTEN_FORMS	constant	private		The forms the shared plan refuses for the other validators targets, and that the types of this library hold.
+sym	crates/family-go/src/checks_module.rs	is_date_time	function	private	2	
+sym	crates/family-go/src/checks_module.rs	layout	function	private	2	The planned names, in the input direction alone: the functions of this file read requests.
+sym	crates/family-go/src/checks_module.rs	nested	function	private	3	The variable `name` of a list inside `depth` others.
+sym	crates/family-go/src/checks_module.rs	refuse_length	function	private	2	Writes the refusal of a list by its length.
+sym	crates/family-go/src/checks_module.rs	unknown_refusal	function	private	2	The call that refuses the members of `object` beside `known`, and beside the tag of the union for a variant.
+sym	crates/family-go/src/checks_module.rs	unlike_its_schema	function	private	10	
+sym	crates/family-go/src/checks_module.rs	without_null	function	private	3	The plan of a value once `null` is told apart, and whether `null` is allowed.
 file	crates/family-go/src/clone_functions.rs	The functions that copy a value of the package `schemas` in depth, so that a rule of the app cannot change the input its handler receives.
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions	struct	pub		The unexported `clone<Type>` functions of a package beside `schemas`: those its copies call, and no other.
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copied	method	private	8	The expression that copies the value at `place`; none for a list whose items need a copy too.
@@ -87,16 +120,33 @@ sym	crates/family-go/src/go_names.rs	enum_constants	function	private	4
 sym	crates/family-go/src/go_names.rs	go_names	function	pub		The names of `ir`'s schemas and enums.
 sym	crates/family-go/src/go_names.rs	object_fields	function	private	2	
 sym	crates/family-go/src/go_names.rs	union_variants	function	private	4	
+file	crates/family-go/src/go_pattern.rs	A normalised pattern of the contract in the syntax of Go's `regexp`, with the limits of that package.
+sym	crates/family-go/src/go_pattern.rs	MAX_GROUP_DEPTH	constant	private		The groups within each other that `regexp` always reads: it allows 1000 levels, and a group takes at most four.
+sym	crates/family-go/src/go_pattern.rs	MAX_REPEAT	constant	private		The most times `regexp` repeats a value, repetitions within each other multiplied.
+sym	crates/family-go/src/go_pattern.rs	MAX_SIZE	constant	private		The most instructions `regexp` compiles a pattern to: 128 MiB of 40 bytes each.
+sym	crates/family-go/src/go_pattern.rs	Weight	struct	private		A sequence of values, or one of them: what `regexp` counts in it.
+sym	crates/family-go/src/go_pattern.rs	Weight.EMPTY	constant	private		
+sym	crates/family-go/src/go_pattern.rs	Weight.ONE	constant	private		
+sym	crates/family-go/src/go_pattern.rs	Weight.beside	method	private		
+sym	crates/family-go/src/go_pattern.rs	Weight.repeated	method	private	2	
+sym	crates/family-go/src/go_pattern.rs	copy_character	function	private	2	Copies `character` with the escape or the class it starts.
+sym	crates/family-go/src/go_pattern.rs	copy_class	function	private	2	
+sym	crates/family-go/src/go_pattern.rs	copy_escape	function	private	3	Copies an escape after its backslash.
+sym	crates/family-go/src/go_pattern.rs	copy_group_kind	function	private	2	Copies what follows the parenthesis of a group: nothing, or `?:`.
+sym	crates/family-go/src/go_pattern.rs	go_pattern	function	pub(crate)		`normalized` for `regexp`, or why that package cannot compile it.
+sym	crates/family-go/src/go_pattern.rs	repetition	function	private	3	Reads a repetition after its brace: its text, and the count `regexp` limits.
 file	crates/family-go/src/go_types.rs	The Go type of each use of a contract's types.
 sym	crates/family-go/src/go_types.rs	ENDLESS_CODE	constant	private		The refusal code of an object no finite JSON can write.
 sym	crates/family-go/src/go_types.rs	GoTypes	struct	pub		The types of an api, as the generated files name them.
+sym	crates/family-go/src/go_types.rs	GoTypes.beside_schemas	method	pub		The types of `ir`, under `names`, as a package that imports `schemas` from `schemas_path` names them.
 sym	crates/family-go/src/go_types.rs	GoTypes.item_shape	method	pub(crate)	2	How a list or a variable holds a value of `type_use`.
 sym	crates/family-go/src/go_types.rs	GoTypes.leads_back	method	private	3	Whether the member's own value leads back to `owner`, the object that has it, through the members `follows` keeps.
 sym	crates/family-go/src/go_types.rs	GoTypes.member_shape	method	pub(crate)	2	How a field holds the member `property` of the object `owner`.
 sym	crates/family-go/src/go_types.rs	GoTypes.member_type	method	pub(crate)		The type of the member `property` of the object `owner`, according to its presence.
 sym	crates/family-go/src/go_types.rs	GoTypes.new	method	pub		The types of `ir`, under `names`, as the package `schemas` names them.
 sym	crates/family-go/src/go_types.rs	GoTypes.nil_of	method	private	3	
-sym	crates/family-go/src/go_types.rs	GoTypes.plain_type	method	private	3	The type of `type_use` when it is not `null`.
+sym	crates/family-go/src/go_types.rs	GoTypes.of_schemas	method	private		The type `name` of the package `schemas`, as the file names it.
+sym	crates/family-go/src/go_types.rs	GoTypes.plain_type	method	pub(crate)	3	The type of `type_use` when it is not `null`.
 sym	crates/family-go/src/go_types.rs	GoTypes.schema	method	private	7	
 sym	crates/family-go/src/go_types.rs	GoTypes.schema_type	method	pub(crate)		The type of the schema `id`.
 sym	crates/family-go/src/go_types.rs	GoTypes.type_text	method	pub	2	The type of `type_use`, a pointer when it may be `null` and has no nil of its own.
@@ -106,7 +156,7 @@ sym	crates/family-go/src/go_types.rs	Nil	enum	private		What the zero value of a 
 sym	crates/family-go/src/go_types.rs	OPAQUE	constant	private		
 sym	crates/family-go/src/go_types.rs	Presence	enum	private	17	
 sym	crates/family-go/src/go_types.rs	Presence.holds_its_value	method	private	2	Whether the struct holds the value of such a member itself, not a pointer to it.
-sym	crates/family-go/src/go_types.rs	Presence.of	method	private	22	
+sym	crates/family-go/src/go_types.rs	Presence.of	method	private	25	
 sym	crates/family-go/src/go_types.rs	RUNTIME_PACKAGE	constant	pub		The import path of the runtime every generated package calls.
 sym	crates/family-go/src/go_types.rs	Shape	enum	pub(crate)		How Go holds a value of a contract's type.
 sym	crates/family-go/src/go_types.rs	TEXT	constant	private		
@@ -149,11 +199,13 @@ sym	crates/family-go/src/go_writer.rs	written_at	function	private	4	What `body` 
 file	crates/family-go/src/lib.rs	The Go server library the echo and gin targets share: the names of an api's package, its types, and the layout of the source it writes.
 sym	crates/family-go/src/lib.rs	aligned_rows	module	private		
 sym	crates/family-go/src/lib.rs	check_functions	module	private		
+sym	crates/family-go/src/lib.rs	checks_module	module	private		
 sym	crates/family-go/src/lib.rs	clone_functions	module	private		
 sym	crates/family-go/src/lib.rs	doc_comment	module	private		
 sym	crates/family-go/src/lib.rs	go_file	module	private		
 sym	crates/family-go/src/lib.rs	go_literal	module	private		
 sym	crates/family-go/src/lib.rs	go_names	module	private		
+sym	crates/family-go/src/lib.rs	go_pattern	module	private		
 sym	crates/family-go/src/lib.rs	go_types	module	private		
 sym	crates/family-go/src/lib.rs	go_value	module	private		
 sym	crates/family-go/src/lib.rs	go_writer	module	private		

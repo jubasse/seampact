@@ -1,17 +1,17 @@
 //! The `validate` module: for each schema and enum of a request or of a principal, the function that checks a value and
 //! converts it, and for each operation the one that validates its whole request.
 
-mod checked_types;
 mod operation_readers;
 
 use indexmap::IndexMap;
+use seampact_code_model::CheckedTypes;
 use seampact_diagnostics::InternalError;
 use seampact_ir::{ContractIr, KnownSchemaRef, ObjectSchema, SchemaId, TypeUse};
 use seampact_plan::SchemaDirection;
 use seampact_plan::server_forms::{OPERATION_FIX, Refusals};
 use seampact_plan::validators::{
     FieldPlan, ObjectPlan, ScalarBase, ScalarCheck, ScalarPlan, StringFormat, TypePlan, UnionPlan,
-    UnknownKeys, ValidatorsLayout, plan_validators_with_written_forms,
+    UnknownKeys, ValidatorsLayout, bound_literal, plan_validators_with_written_forms,
 };
 use seampact_target::{IrLocation, NotGeneratedForm, TargetFailure};
 
@@ -20,7 +20,6 @@ use crate::reader_text::{Reader, ReaderCall};
 use crate::rust_names::RustNames;
 use crate::rust_types::RustTypes;
 use crate::rust_writer::{INDENT, LINE_WIDTH, RustWriter, one_line_fields, string_literal};
-use crate::validate_module::checked_types::CheckedTypes;
 
 /// The forms the shared plan refuses for the other validators targets, and that the types of this library hold.
 const WRITTEN_FORMS: &[NotGeneratedForm] = &[
@@ -46,8 +45,6 @@ const READER_SIGNATURE: &str = "pub(super) fn from_input(value: &InputValue<'_>,
 const READER_NAMES: [&str; 4] = ["value", "issues", "object", "request"];
 /// The columns a statement of a reader starts at.
 const STATEMENT_INDENT: usize = 2 * INDENT.len();
-/// 2^53, just past the integers the runtime reads.
-const PAST_EVERY_INTEGER: f64 = 9_007_199_254_740_992.0;
 
 /// The text of the `validate` module of `ir`: its enums, its objects, its unions, then its operations.
 ///
@@ -419,18 +416,22 @@ impl ValidateModule<'_> {
             ScalarCheck::Pattern { normalized, .. } => self
                 .pattern_constant(normalized, at)
                 .map(|constant| format!("{constant}.is_match(text)")),
-            ScalarCheck::Minimum { literal } => {
-                Some(format!("number >= {}", bound(literal, base, f64::ceil)?))
-            }
-            ScalarCheck::Maximum { literal } => {
-                Some(format!("number <= {}", bound(literal, base, f64::floor)?))
-            }
-            ScalarCheck::ExclusiveMinimum { literal } => {
-                Some(format!("number > {}", bound(literal, base, f64::floor)?))
-            }
-            ScalarCheck::ExclusiveMaximum { literal } => {
-                Some(format!("number < {}", bound(literal, base, f64::ceil)?))
-            }
+            ScalarCheck::Minimum { literal } => Some(format!(
+                "number >= {}",
+                bound_literal(literal, base, f64::ceil)?
+            )),
+            ScalarCheck::Maximum { literal } => Some(format!(
+                "number <= {}",
+                bound_literal(literal, base, f64::floor)?
+            )),
+            ScalarCheck::ExclusiveMinimum { literal } => Some(format!(
+                "number > {}",
+                bound_literal(literal, base, f64::floor)?
+            )),
+            ScalarCheck::ExclusiveMaximum { literal } => Some(format!(
+                "number < {}",
+                bound_literal(literal, base, f64::ceil)?
+            )),
             ScalarCheck::MultipleOf { integer_step, .. } => match integer_step.parse::<i64>() {
                 // Every integer is a multiple of 1.
                 Ok(1) => None,
@@ -591,30 +592,6 @@ fn item_range(min_items: Option<i64>, max_items: Option<i64>) -> String {
         .unwrap_or_default();
 
     format!("{least}..{most}")
-}
-
-/// A bound of the contract as a literal of the type of the value.
-///
-/// An integer compares with an integer: `round` gives the one that keeps the same values.
-fn bound(
-    written: &str,
-    base: ScalarBase,
-    round: impl FnOnce(f64) -> f64,
-) -> Result<String, InternalError> {
-    let bound: f64 = written.parse().map_err(|_| {
-        InternalError::new(format!(
-            "the bound '{written}' of the contract is no number"
-        ))
-    })?;
-
-    if base != ScalarBase::Integer {
-        return Ok(format!("{bound:?}"));
-    }
-
-    // No integer read reaches 2^53. Adding 0 removes the sign of a negative zero.
-    let whole = round(bound).clamp(-PAST_EVERY_INTEGER, PAST_EVERY_INTEGER) + 0.0;
-
-    Ok(format!("{whole:.0}"))
 }
 
 fn known_name<'names, Name>(

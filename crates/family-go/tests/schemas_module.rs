@@ -3,15 +3,17 @@
 
 mod familytest;
 
+use seampact_code_model::CheckedTypes;
 use seampact_family_go::{
-    CheckFunctions, CloneFunctions, GoImports, GoWriter, Place, go_file, go_names, schemas_module,
+    CheckFunctions, CloneFunctions, GoImports, GoWriter, Place, ReadFunctions, go_file, go_names,
+    schemas_module,
 };
 use seampact_ir::{ContractIr, Schema, TypeUse};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
 use seampact_target_testing::{
-    TestResult, add_enum, add_object, add_schema, contract_with_every_form, json_at_mut, property,
-    reference, reference_ir_with, text, with_members,
+    TestResult, add_enum, add_object, add_schema, agreement, contract_with_every_form, json_at_mut,
+    property, reference, reference_ir_with, text, with_members,
 };
 use serde_json::{Value, json};
 
@@ -207,6 +209,7 @@ fn contract_with_every_presence() -> TestResult<ContractIr> {
     .collect();
 
     reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/operations")? = json!([]);
         *json_at_mut(document, "/schemas")? = json!({});
         *json_at_mut(document, "/enums")? = json!({});
 
@@ -397,8 +400,8 @@ fn the_committed_schemas_have_every_secret() -> TestResult {
     familytest::assert_committed("secrets/schemas/schemas.go", &file)
 }
 
-#[test]
-fn the_committed_schemas_have_every_form() -> TestResult {
+/// The contract with every form, without the name no `json` tag can write.
+fn contract_with_every_written_form() -> TestResult<ContractIr> {
     let mut ir = contract_with_every_form()?;
     let presence = ir.schemas.get_mut("Presence");
 
@@ -410,7 +413,12 @@ fn the_committed_schemas_have_every_form() -> TestResult {
         }
     }
 
-    let (file, refusals) = printed_schemas(&ir)?;
+    Ok(ir)
+}
+
+#[test]
+fn the_committed_schemas_have_every_form() -> TestResult {
+    let (file, refusals) = printed_schemas(&contract_with_every_written_form()?)?;
 
     assert_eq!(refusals, []);
 
@@ -483,6 +491,75 @@ fn the_committed_walks_go_through_every_presence() -> TestResult {
     let file = printed_walks(&contract_with_every_presence()?, "presences")?;
 
     familytest::assert_committed("presences/operations/walks.go", &file)
+}
+
+/// A package beside the committed `schemas` of `directory`, with one exported function per schema a request of `ir`
+/// holds, which calls the unexported one.
+fn printed_reads(ir: &ContractIr, directory: &str) -> TestResult<(String, Vec<Refusal>)> {
+    let schemas_path = format!("{GENERATED_PACKAGES}/{directory}/schemas");
+    let checked = CheckedTypes::new(ir);
+    let mut refusals = Refusals::new(TargetId::new("echo"));
+    let names = go_names(ir, &mut refusals)?;
+    let mut reads = ReadFunctions::try_new(ir, &names, &schemas_path, &mut refusals)?;
+    let mut imports = GoImports::default();
+    let mut writer = GoWriter::new();
+
+    if !refusals.is_empty() {
+        return Ok((String::new(), refusals.into_refusals()));
+    }
+
+    for (schema_id, _) in &ir.schemas {
+        if !checked.has_schema(schema_id) {
+            continue;
+        }
+
+        let name = &names.schema_types[schema_id.as_str()];
+        let function = reads.schema(schema_id)?;
+
+        writer.blank_line();
+        writer.line(&format!("// Read{name} reads a {name}."));
+        writer.block(
+            &format!("func Read{name}(at seampact.Cursor) schemas.{name}"),
+            |body| body.line(&format!("return {function}(at)")),
+        );
+    }
+
+    reads.write_functions(&mut imports, &mut refusals, &mut writer)?;
+
+    let file = go_file(
+        "operations",
+        &["// Package operations reads the values of the package schemas.".to_owned()],
+        &imports,
+        writer,
+    );
+
+    Ok((file, refusals.into_refusals()))
+}
+
+#[test]
+fn the_committed_reads_go_through_every_form() -> TestResult {
+    for (directory, ir) in [
+        ("tasks", contract_with_every_written_form()?),
+        ("presences", contract_with_every_presence()?),
+        ("agreement", agreement::agreement_ir()?),
+    ] {
+        let (file, refusals) = printed_reads(&ir, directory)?;
+
+        assert_eq!(refusals, [], "{directory}");
+
+        familytest::assert_committed(&format!("{directory}/operations/reads.go"), &file)?;
+    }
+
+    Ok(())
+}
+
+#[test]
+fn the_committed_schemas_have_the_agreement_contract() -> TestResult {
+    let (file, refusals) = printed_schemas(&agreement::agreement_ir()?)?;
+
+    assert_eq!(refusals, []);
+
+    familytest::assert_committed("agreement/schemas/schemas.go", &file)
 }
 
 #[test]

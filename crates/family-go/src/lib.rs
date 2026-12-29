@@ -3,11 +3,13 @@
 
 mod aligned_rows;
 mod check_functions;
+mod checks_module;
 mod clone_functions;
 mod doc_comment;
 mod go_file;
 mod go_literal;
 mod go_names;
+mod go_pattern;
 mod go_types;
 mod go_value;
 mod go_writer;
@@ -18,6 +20,7 @@ mod schemas_module;
 mod value_walk;
 
 pub use check_functions::CheckFunctions;
+pub use checks_module::ReadFunctions;
 pub use clone_functions::CloneFunctions;
 pub use doc_comment::{declaration_comment, doc_comment};
 pub use go_file::{GoImports, go_file};

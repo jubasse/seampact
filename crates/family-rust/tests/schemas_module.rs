@@ -5,8 +5,6 @@
 //! and the `hooks` module of the reference contract its access hooks (`compiled/hooks.rs`), whose principals its
 //! `validate` module checks (`compiled/principals.rs`).
 
-mod agreement;
-
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -19,9 +17,10 @@ use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
 use seampact_target_testing::{
-    TestResult, add_declaration, add_enum, add_object, add_schema, answer_every_written_form,
-    contract_with_every_form_and_length, json_at_mut, operation_mut, property, push, reference,
-    reference_ir, reference_ir_with, reject_stripped_fields, text, with_members,
+    TestResult, add_declaration, add_enum, add_object, add_schema, agreement,
+    answer_every_written_form, contract_with_every_form_and_length, json_at_mut, operation_mut,
+    property, push, reference, reference_ir, reference_ir_with, reject_stripped_fields, text,
+    with_members,
 };
 use serde_json::{Value, json};
 

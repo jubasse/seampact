@@ -13,6 +13,7 @@ use seampact_target::IrLocation;
 
 use crate::go_file::GoImports;
 use crate::go_names::GoNames;
+use crate::schemas_module::SCHEMAS_PACKAGE;
 
 /// The import path of the runtime every generated package calls.
 pub const RUNTIME_PACKAGE: &str = "github.com/jubasse/seampact/go/seampact/v2";
@@ -31,6 +32,8 @@ const ENDLESS_CODE: &str = "schema.recursion.endless";
 pub struct GoTypes<'run> {
     ir: &'run ContractIr,
     names: &'run GoNames,
+    /// The import path of the package `schemas`, for a file of another package.
+    schemas_path: Option<&'run str>,
 }
 
 /// What the zero value of a Go type can stand for.
@@ -70,7 +73,25 @@ impl<'run> GoTypes<'run> {
     /// The types of `ir`, under `names`, as the package `schemas` names them.
     #[must_use]
     pub const fn new(ir: &'run ContractIr, names: &'run GoNames) -> Self {
-        Self { ir, names }
+        Self {
+            ir,
+            names,
+            schemas_path: None,
+        }
+    }
+
+    /// The types of `ir`, under `names`, as a package that imports `schemas` from `schemas_path` names them.
+    #[must_use]
+    pub const fn beside_schemas(
+        ir: &'run ContractIr,
+        names: &'run GoNames,
+        schemas_path: &'run str,
+    ) -> Self {
+        Self {
+            ir,
+            names,
+            schemas_path: Some(schemas_path),
+        }
     }
 
     /// The type of `type_use`, a pointer when it may be `null` and has no nil of its own.
@@ -184,8 +205,19 @@ impl<'run> GoTypes<'run> {
         named(self.names.schema_types.get(id))
     }
 
+    /// The type `name` of the package `schemas`, as the file names it.
+    fn of_schemas(self, name: String, imports: &mut GoImports) -> String {
+        let Some(schemas_path) = self.schemas_path else {
+            return name;
+        };
+
+        imports.module(schemas_path);
+
+        format!("{SCHEMAS_PACKAGE}.{name}")
+    }
+
     /// The type of `type_use` when it is not `null`.
-    fn plain_type(
+    pub(crate) fn plain_type(
         self,
         type_use: &TypeUse,
         at: &IrLocation,
@@ -213,10 +245,12 @@ impl<'run> GoTypes<'run> {
                     );
                 }
 
-                named(self.names.enum_types.get(id))
+                self.of_schemas(named(self.names.enum_types.get(id)), imports)
             }
             KnownTypeUseRef::Ref(reference) => {
-                self.schema_type(reference.schema.as_str(), at, refusals)
+                let name = self.schema_type(reference.schema.as_str(), at, refusals);
+
+                self.of_schemas(name, imports)
             }
             KnownTypeUseRef::Array(array) => {
                 let items = self.type_text(&array.items, &at.below(&["items"]), imports, refusals);

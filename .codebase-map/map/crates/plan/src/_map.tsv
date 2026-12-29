@@ -207,6 +207,7 @@ file	crates/plan/src/type_script_identifier.rs	The TypeScript identifier of a de
 sym	crates/plan/src/type_script_identifier.rs	internal_naming_error	function	pub	2	The internal failure of a naming error.
 sym	crates/plan/src/type_script_identifier.rs	type_script_identifier	function	pub		The TypeScript identifier of a derived type name.
 file	crates/plan/src/validators.rs	The validation rules: what every validator library checks, whatever its syntax.
+sym	crates/plan/src/validators.rs	bound_literal	module	private		
 sym	crates/plan/src/validators.rs	integer_step	module	pub(crate)		
 sym	crates/plan/src/validators.rs	layout	module	private		
 sym	crates/plan/src/validators.rs	operation_input_plan	module	private		

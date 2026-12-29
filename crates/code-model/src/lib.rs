@@ -8,6 +8,7 @@ mod api_declarations;
 mod api_interface;
 mod api_layout;
 mod asked_requirements;
+mod checked_types;
 mod class_file;
 mod contract_class;
 mod contract_facts;
@@ -38,6 +39,7 @@ pub use asked_requirements::{
     api_unauthenticated_codes, asked_requirements, requirement_declarations, requirement_names,
     unauthenticated_codes,
 };
+pub use checked_types::CheckedTypes;
 pub use class_file::{PhpClassFile, short_name_of};
 pub use contract_class::{BoundaryNames, ContractClassInput, contract_class_declaration};
 pub use contract_facts::{

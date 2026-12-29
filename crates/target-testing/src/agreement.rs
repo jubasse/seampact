@@ -1,14 +1,14 @@
-//! The agreement contract as far as the Rust types hold it, and the rows of its table that its readers then run.
+//! The agreement contract as far as the types of the Rust and Go servers hold it, and the rows of its table that the
+//! Rust readers then run.
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::fs;
 
 use seampact_ir::ContractIr;
-use seampact_target_testing::{TestResult, json_at_mut};
 use serde_json::{Value, json};
 
-use super::{add_object, add_schema, property, reference, text};
+use crate::{TestResult, add_object, add_schema, json_at_mut, property, reference, text};
 
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures");
 const DEEP_TEXT_MEMBERS: usize = 120;
@@ -171,7 +171,11 @@ fn remove_what_is_left_out(document: &mut Value) -> TestResult {
     Ok(())
 }
 
-/// The golden IR of the agreement contract without its operations and what the Rust types do not hold.
+/// The golden IR of the agreement contract without its operations and what those types do not hold.
+///
+/// # Errors
+///
+/// When the golden IR cannot be read or no longer holds what is removed from it.
 pub fn agreement_ir() -> TestResult<ContractIr> {
     let recorded = fs::read_to_string(format!("{FIXTURES}/golden/agreement/agreement.ir.json"))?;
     let mut document: Value = serde_json::from_str(&recorded)?;
@@ -187,9 +191,13 @@ pub fn agreement_ir() -> TestResult<ContractIr> {
 }
 
 /// The rows of the table as one test of the generated crate, and how many it runs and leaves out.
+#[derive(Debug, Clone)]
 pub struct TableRows {
+    /// The test, in Rust.
     pub source: String,
+    /// How many rows it runs.
     pub run: usize,
+    /// How many it leaves out, by reason.
     pub left_out: BTreeMap<&'static str, usize>,
 }
 
@@ -232,6 +240,11 @@ fn comparison(row: &Value) -> TestResult<String> {
     ))
 }
 
+/// The rows of the agreement table for the Rust readers.
+///
+/// # Errors
+///
+/// When the table cannot be read.
 pub fn table_rows() -> TestResult<TableRows> {
     let table = fs::read_to_string(format!("{FIXTURES}/validator-agreement/table.json"))?;
     let table: Value = serde_json::from_str(&table)?;

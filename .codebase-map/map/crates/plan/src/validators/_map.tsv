@@ -1,4 +1,7 @@
 dir	crates/plan/src/validators		
+file	crates/plan/src/validators/bound_literal.rs	A bound of the contract as the literal a compiled target compares with.
+sym	crates/plan/src/validators/bound_literal.rs	PAST_EVERY_INTEGER	constant	private		2^53, just past the integers a server reads.
+sym	crates/plan/src/validators/bound_literal.rs	bound_literal	function	pub		The bound `written` in the contract as a literal of the type of the value, for a language that writes a double as Rust and Go do.
 file	crates/plan/src/validators/integer_step.rs	The exact integer step of a decimal `multipleOf`.
 sym	crates/plan/src/validators/integer_step.rs	DecimalParts	struct	pub(crate)		The pieces of a decimal literal: the digits before and after the point, and the exponent.
 sym	crates/plan/src/validators/integer_step.rs	MAX_STEP_SCALE	constant	private		The largest power of ten, as a digit count, the step is scaled by: past it the TypeScript's `BigInt` throws too, long before the power fi...

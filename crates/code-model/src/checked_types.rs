@@ -2,18 +2,22 @@
 
 use std::collections::HashSet;
 
-use seampact_code_model::{access_identity, principal_schema};
 use seampact_ir::{ContractIr, Direction, KnownSchemaRef, SchemaId, TypeUse};
+
+use crate::contract_facts::{access_identity, principal_schema};
 
 /// The types of the requests, and those the principal of a caller holds: the app's hook answers it, so the boundary
 /// checks it as it checks an input.
-pub(super) struct CheckedTypes<'run> {
+#[derive(Debug, Clone)]
+pub struct CheckedTypes<'run> {
     schemas: HashSet<&'run str>,
     enums: HashSet<&'run str>,
 }
 
 impl<'run> CheckedTypes<'run> {
-    pub(super) fn new(ir: &'run ContractIr) -> Self {
+    /// The types of `ir` the boundary checks.
+    #[must_use]
+    pub fn new(ir: &'run ContractIr) -> Self {
         let mut checked = Self {
             schemas: HashSet::new(),
             enums: HashSet::new(),
@@ -27,7 +31,7 @@ impl<'run> CheckedTypes<'run> {
                 Ok(KnownSchemaRef::Object(object)) => &object.directions,
                 Ok(KnownSchemaRef::Map(map)) => &map.directions,
                 Ok(KnownSchemaRef::Union(union)) => &union.directions,
-                // `schemas_module` refuses it.
+                // The module of the types refuses it.
                 Err(_) => continue,
             };
 
@@ -45,17 +49,21 @@ impl<'run> CheckedTypes<'run> {
         checked
     }
 
-    pub(super) fn has_schema(&self, schema_id: &SchemaId) -> bool {
+    /// Whether the boundary checks the values of the schema `schema_id`.
+    #[must_use]
+    pub fn has_schema(&self, schema_id: &SchemaId) -> bool {
         self.schemas.contains(schema_id.as_str())
     }
 
-    pub(super) fn has_enum(&self, enum_id: &str) -> bool {
+    /// Whether the boundary checks the values of the enum `enum_id`.
+    #[must_use]
+    pub fn has_enum(&self, enum_id: &str) -> bool {
         self.enums.contains(enum_id)
     }
 
     /// Adds what the principal of each identity an operation asks holds, itself included.
     fn add_principals(&mut self, ir: &'run ContractIr) {
-        // `hooks_module` refuses a principal of several variants, which has no schema here.
+        // The module of the hooks refuses a principal of several variants, which has no schema here.
         let mut pending: Vec<&str> = ir
             .operations
             .iter()
@@ -81,7 +89,7 @@ impl<'run> CheckedTypes<'run> {
                 Some(Ok(KnownSchemaRef::Union(union))) => {
                     pending.extend(union.variants.iter().map(|variant| variant.schema.as_str()));
                 }
-                // `schemas_module` refuses both.
+                // The module of the types refuses both.
                 Some(Err(_)) | None => {}
             }
         }

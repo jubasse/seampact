@@ -1,4 +1,22 @@
 dir	crates/target-testing/src		Test helpers the generator targets share, a dev-dependenc...
+file	crates/target-testing/src/agreement.rs	The agreement contract as far as the types of the Rust and Go servers hold it, and the rows of its table that the Rust readers then run.
+sym	crates/target-testing/src/agreement.rs	DEEP_TEXT_MEMBERS	constant	private		
+sym	crates/target-testing/src/agreement.rs	DEEP_VARIANTS	constant	private		
+sym	crates/target-testing/src/agreement.rs	FIXTURES	constant	private		
+sym	crates/target-testing/src/agreement.rs	LEFT_OUT_CHILDREN	constant	private		The schemas that go with those, which no row names.
+sym	crates/target-testing/src/agreement.rs	LEFT_OUT_MEMBERS	constant	private		The members removed from a schema whose other rows run, with why.
+sym	crates/target-testing/src/agreement.rs	LEFT_OUT_SCHEMAS	constant	private		The schemas the table names and the readers do not run, with why.
+sym	crates/target-testing/src/agreement.rs	TableRows	struct	pub		The rows of the table as one test of the generated crate, and how many it runs and leaves out.
+sym	crates/target-testing/src/agreement.rs	add_deep	function	private		Adds `Deep`, a wide schema that holds itself and a list of itself: no reader takes more stack for each level.
+sym	crates/target-testing/src/agreement.rs	add_deep_notice	function	private		Adds `DeepNotice`, a union of wide variants that each hold the union.
+sym	crates/target-testing/src/agreement.rs	add_edges	function	private		Adds `Edges`, whose members reach what no schema of the contract does: a bound between two integers, a step past every integer, a list in...
+sym	crates/target-testing/src/agreement.rs	add_listed	function	private		Adds `Listed`, a list with bounds and lists of checked and nested values, which the contract lacks.
+sym	crates/target-testing/src/agreement.rs	agreement_ir	function	pub		The golden IR of the agreement contract without its operations and what those types do not hold.
+sym	crates/target-testing/src/agreement.rs	comparison	function	private		The call that compares the answer to the body of `row` with what the table expects.
+sym	crates/target-testing/src/agreement.rs	left_out_reason	function	private		Why the readers do not run `row`; none when they do.
+sym	crates/target-testing/src/agreement.rs	remove_what_is_left_out	function	private		
+sym	crates/target-testing/src/agreement.rs	table_rows	function	pub		The rows of the agreement table for the Rust readers.
+sym	crates/target-testing/src/agreement.rs	wide_members	function	private		The optional text members that make a schema wide.
 file	crates/target-testing/src/every_form.rs	The reference contract with every form a server module writes, and the edits of an IR document it is made with.
 sym	crates/target-testing/src/every_form.rs	LONGEST_ERROR_CODE	constant	private		Past the length at which each statement about an error breaks.
 sym	crates/target-testing/src/every_form.rs	LONGEST_OPERATION_NAME	constant	private		Past the length at which each statement of a reader breaks.
@@ -36,6 +54,7 @@ file	crates/target-testing/src/lib.rs	Test helpers the generator targets share, 
 sym	crates/target-testing/src/lib.rs	GOLDEN_DIRECTORY	constant	private		The directory of the golden fixtures, each set holding one `<api>.ir.json` per contract.
 sym	crates/target-testing/src/lib.rs	REFERENCE_IR_DIRECTORY	constant	private		The directory of the reference contracts' recorded IR, one `<api>.json` each.
 sym	crates/target-testing/src/lib.rs	TestResult	typedef	pub		The result of a test or a test helper: any failure ends the test with its message.
+sym	crates/target-testing/src/lib.rs	agreement	module	pub		
 sym	crates/target-testing/src/lib.rs	client_link	function	pub		A link to the fetch client written at `../client`, in the `error_style` (`result` or `throw`).
 sym	crates/target-testing/src/lib.rs	every_form	module	private		
 sym	crates/target-testing/src/lib.rs	file_text	function	pub		The contents of the generated file at `path`.

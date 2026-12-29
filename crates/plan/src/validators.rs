@@ -4,6 +4,7 @@
 //! and operation input validators through [`plan_validators`], or one of its three variants, and
 //! renders the plan in its own library.
 
+mod bound_literal;
 pub(crate) mod integer_step;
 mod layout;
 mod operation_input_plan;
@@ -15,6 +16,7 @@ mod union_plan;
 mod validators_plan;
 mod wire_name_check;
 
+pub use bound_literal::bound_literal;
 pub use layout::ValidatorsLayout;
 pub use operation_input_plan::{BodyPlan, OperationInputPlan};
 pub use prototype_wire_name::refuse_prototype_wire_name;

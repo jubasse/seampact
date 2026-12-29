@@ -1,6 +1,7 @@
 //! Test helpers the generator targets share, a dev-dependency only: the reference IR with one
 //! edit, the golden IRs, JSON pointers into them, links, and the refusals and files a target answers.
 
+pub mod agreement;
 mod every_form;
 
 use std::error::Error;
