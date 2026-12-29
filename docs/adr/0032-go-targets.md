@@ -207,17 +207,17 @@ type CreateTaskInput struct {
 	Scopes    CreateTaskScopes
 }
 
-type CreateTaskResult interface{ createTaskResult() seampact.Reply }
+type CreateTaskResult interface{ createTaskResult() (seampact.Reply, error) }
 
 type CreateTaskResponse201 struct{ Body schemas.Task }
 
-func (r CreateTaskResponse201) createTaskResult() seampact.Reply {
-	return seampact.Reply{Status: 201, Body: r.Body}
+func (r CreateTaskResponse201) createTaskResult() (seampact.Reply, error) {
+	return seampact.Reply{Status: 201, Body: r.Body}, r.check()
 }
 ```
 
 - The principal and the scopes are fields, not context values: the compiler checks them. The principal is a pointer on an optional-auth route (the interface itself when it has `variants`), nil for an anonymous caller.
-- The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). Its unexported method returns the reply, so a pointer works; a nil pointer is a nil result. A nil result without an error is a 500.
+- The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). Its unexported method returns the reply, with the error of a value the contract does not allow, which is a 500, so a pointer works; a nil pointer is a nil result. A nil result without an error is a 500.
 - Record loaders ([ADR 0012](0012-access-hooks/01-one-neutral-typed-hook-per.md)) wait, as on the other servers: a handler loads its own record. `generate` cannot see what an app registers at run time, so a later release adds them through an entry key that names the resource types; an app without that key sees no change in its generated code.
 - `ctx` is the context of the framework's request, never the gin context. It is read again before each rule, the handler and the claim, whose context the later store calls keep: a value that app middleware or a hook puts there, with `c.SetRequest(...)` on echo or `c.Request = ...` on gin, reaches them.
 
@@ -242,7 +242,7 @@ A required member is a plain field; an optional or a nullable one is a pointer; 
 - An optional date-time has the tag option `omitempty`, every other optional member `omitzero`, which would leave out a pointer to `0001-01-01T00:00:00Z`.
 - A deprecated declaration or member ends its comment with "Deprecated.", as in Rust, not with a `Deprecated: ` paragraph, which `staticcheck` would report inside the generated code.
 
-The redacted values are those of ADR 0023 [Redaction](0023-laravel-target/09-redaction.md). Every generated type that reaches one, through any depth, prints it `[redacted]` through `Format`, `String`, `GoString` and `LogValue`: operation inputs, results and hook requests included, since slog's JSON handler marshals a nested value without calling its `LogValue`. `json.Marshal` does not redact, nor does that handler on an app struct that holds such a value, and the guide says so. `Format` is there because a verb such as `%d` does not ask for `String`. `LogValue` gives the members under their wire names, a variant's tag first; a list or a pointer that leads to a redacted value is logged as its text, since `slog` would ask no item of a list and report a panic for a nil pointer.
+The redacted values are those of ADR 0023 [Redaction](0023-laravel-target/09-redaction.md). Every generated type that reaches one, through any depth, prints it `[redacted]` through `Format`, `String`, `GoString` and `LogValue`: operation inputs, results and hook requests included, since slog's JSON handler marshals a nested value without calling its `LogValue`. In an operation input, the principal, the scopes and a signed body are `[redacted]` as a whole, and an error whose parameters reach a redacted value prints its code alone; under `%#v` or `%d`, `fmt` still shows such a value behind an unexported field, that of an error wrapped with `%w` included, since it calls no method there. `json.Marshal` does not redact, nor does that handler on an app struct that holds such a value, and the guide says so. `Format` is there because a verb such as `%d` does not ask for `String`. `LogValue` gives the members under their wire names, a variant's tag first; a list or a pointer that leads to a redacted value is logged as its text, since `slog` would ask no item of a list and report a panic for a nil pointer.
 
 ### Errors
 

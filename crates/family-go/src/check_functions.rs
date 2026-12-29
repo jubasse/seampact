@@ -92,6 +92,48 @@ impl<'run> CheckFunctions<'run> {
         });
     }
 
+    /// Writes the statements of [`Self::check`] for a list of `items` that no type use of the contract holds, as the
+    /// body of a reply.
+    pub(crate) fn check_items(
+        &mut self,
+        place: &Place,
+        items: &'run TypeUse,
+        context: &str,
+        imports: &mut GoImports,
+        writer: &mut GoWriter,
+    ) {
+        if !leads_to_a_check(&self.walk.reached, items) {
+            return;
+        }
+
+        let pointer = Pointer {
+            text: context.to_owned(),
+            indexes: Vec::new(),
+            counting: Counting::None,
+        };
+
+        apart(writer, |statements| {
+            self.check_each(place, items, &pointer, imports, statements);
+        });
+    }
+
+    fn check_each(
+        &mut self,
+        place: &Place,
+        items: &'run TypeUse,
+        pointer: &Pointer,
+        imports: &mut GoImports,
+        writer: &mut GoWriter,
+    ) {
+        let shape = self.walk.types.item_shape(items);
+        let item = pointer.item(place);
+
+        writer.block(
+            &format!("for {} := range {}", place.index(), place.text()),
+            |body| self.check_held(&place.item(), shape, items, &item, imports, body),
+        );
+    }
+
     /// Writes the functions the statements so far call, and those these functions call.
     pub fn write_functions(&mut self, imports: &mut GoImports, writer: &mut GoWriter) {
         let mut counts_depth = false;
@@ -270,15 +312,7 @@ impl<'run> CheckFunctions<'run> {
     ) {
         let walked = match type_use {
             TypeUse::Array(array) => {
-                let shape = self.walk.types.item_shape(&array.items);
-                let item = pointer.item(place);
-
-                writer.block(
-                    &format!("for {} := range {}", place.index(), place.text()),
-                    |body| {
-                        self.check_held(&place.item(), shape, &array.items, &item, imports, body);
-                    },
-                );
+                self.check_each(place, &array.items, pointer, imports, writer);
 
                 return;
             }

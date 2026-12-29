@@ -55,20 +55,32 @@ impl<'run> SensitiveSchemas<'run> {
 
     /// How `property`, of the Go type `type_text`, shows.
     pub(crate) fn display_of(&self, property: &Property, type_text: &str) -> MemberDisplay {
-        if property.sensitive || is_sensitive(&property.r#type) {
+        if property.sensitive {
             return MemberDisplay::Redacted;
         }
 
-        let is_list = matches!(property.r#type, TypeUse::Array(_));
+        self.display_of_use(&property.r#type, type_text)
+    }
 
-        if (is_list || type_text.starts_with('*')) && self.is_reached_by(&property.r#type) {
+    /// How a value of `type_use`, of the Go type `type_text`, shows.
+    pub(crate) fn display_of_use(&self, type_use: &TypeUse, type_text: &str) -> MemberDisplay {
+        if is_sensitive(type_use) {
+            return MemberDisplay::Redacted;
+        }
+
+        let is_collection = matches!(type_use, TypeUse::Array(_))
+            || type_text.starts_with("map[")
+            || type_text.starts_with("[]");
+
+        if (is_collection || type_text.starts_with('*')) && self.is_reached_by(type_use) {
             return MemberDisplay::Text;
         }
 
         MemberDisplay::Value
     }
 
-    fn is_reached_by(&self, type_use: &TypeUse) -> bool {
+    /// Whether a value of `type_use` is sensitive, or holds a sensitive one.
+    pub(crate) fn is_reached_by(&self, type_use: &TypeUse) -> bool {
         leads_to_a_sensitive_value(&self.reached, type_use)
     }
 }

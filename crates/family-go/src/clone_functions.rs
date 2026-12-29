@@ -48,6 +48,20 @@ impl<'run> CloneFunctions<'run> {
         });
     }
 
+    /// Writes the statements that replace the member at `place` with a copy, as [`Self::copy`] does for a value.
+    pub(crate) fn copy_member(
+        &mut self,
+        place: &Place,
+        shape: Shape,
+        type_use: &'run TypeUse,
+        imports: &mut GoImports,
+        writer: &mut GoWriter,
+    ) {
+        apart(writer, |statements| {
+            self.copy_held(place, shape, type_use, imports, statements);
+        });
+    }
+
     /// Writes the functions the statements so far call, and those these functions call.
     pub fn write_functions(&mut self, imports: &mut GoImports, writer: &mut GoWriter) {
         while let Some(walked) = self.walk.next_function() {

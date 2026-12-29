@@ -1,0 +1,328 @@
+//! The Go names of the types of an api's operations and errors, in the package its server is written to.
+
+use indexmap::IndexMap;
+use seampact_code_model::split_wire_name;
+use seampact_ir::{ContractIr, Operation, Param, Response};
+use seampact_naming::Role;
+use seampact_plan::is_answered_by_boundary;
+use seampact_plan::server_forms::{Refusals, handler_headers};
+use seampact_target::{IrLocation, TargetFailure};
+
+use crate::name_scope::{NameScope, status_identifier, wire_identifier};
+
+const PARAMETER_KIND: &str = "parameter";
+const SCOPE_KIND: &str = "scope";
+const HEADER_KIND: &str = "response header";
+const ERROR_KIND: &str = "error type";
+/// The field of a response that holds its body.
+pub(crate) const BODY_FIELD: &str = "Body";
+
+/// The types of one operation.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct OperationNames {
+    /// The whole input of its handler.
+    pub input: String,
+    /// The path parameters; none without any.
+    pub path: Option<MemberNames>,
+    /// The query parameters; none without any.
+    pub query: Option<MemberNames>,
+    /// The headers its handler reads, those the boundary consumes left out; none without any.
+    pub headers: Option<MemberNames>,
+    /// The resolved scopes; none without any.
+    pub scopes: Option<MemberNames>,
+    /// The sealed interface of its successes.
+    pub result: String,
+    /// The successes its handler answers, by status.
+    pub responses: IndexMap<i64, ResponseNames>,
+}
+
+/// A struct and its fields.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MemberNames {
+    /// The type.
+    pub type_name: String,
+    /// The field of each member, by wire name or by scope id.
+    pub fields: IndexMap<String, String>,
+}
+
+/// The struct of one success.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ResponseNames {
+    /// The type.
+    pub type_name: String,
+    /// The field of each header the handler answers, by wire name.
+    pub headers: IndexMap<String, String>,
+}
+
+/// The types of the operations of `ir`, taken from `server`, the scope of their package. An operation with a refused
+/// name is left out.
+pub(crate) fn operation_names(
+    ir: &ContractIr,
+    server: &mut NameScope,
+    refusals: &mut Refusals,
+) -> Result<IndexMap<String, OperationNames>, TargetFailure> {
+    let mut names = IndexMap::new();
+
+    for (index, operation) in ir.operations.iter().enumerate() {
+        let mut types = OperationTypes {
+            operation,
+            at: IrLocation::operation_location(index, operation.id.clone()),
+            server,
+            refusals,
+        };
+
+        if let Some(operation_names) = types.names()? {
+            names.insert(operation.id.to_string(), operation_names);
+        }
+    }
+
+    Ok(names)
+}
+
+/// The type of each error code of `ir`, taken from `server`.
+pub(crate) fn error_types(
+    ir: &ContractIr,
+    server: &mut NameScope,
+    refusals: &mut Refusals,
+) -> Result<IndexMap<String, String>, TargetFailure> {
+    let mut types = IndexMap::new();
+
+    for code in ir.errors.keys() {
+        let code = code.as_str();
+        let at = IrLocation::error_location(code);
+        let segments = split_wire_name(code)?;
+        let written = wire_identifier(ERROR_KIND, code, segments, Role::Error, &at, refusals)?;
+
+        if let Some(type_name) = written {
+            server.take(ERROR_KIND, &type_name, at, refusals);
+            types.insert(code.to_owned(), type_name);
+        }
+    }
+
+    Ok(types)
+}
+
+/// The place of `param`, one of the parameters `declared` at `at`.
+pub(crate) fn param_location(declared: &[Param], param: &Param, at: &IrLocation) -> IrLocation {
+    declared
+        .iter()
+        .position(|candidate| std::ptr::eq(candidate, param))
+        .map_or_else(|| at.clone(), |index| at.at_index(index))
+}
+
+struct OperationTypes<'run> {
+    operation: &'run Operation,
+    at: IrLocation,
+    server: &'run mut NameScope,
+    refusals: &'run mut Refusals,
+}
+
+impl OperationTypes<'_> {
+    fn names(&mut self) -> Result<Option<OperationNames>, TargetFailure> {
+        let operation = self.operation;
+        let params = &operation.params;
+        let input = self.operation_type("input type", &[], Role::Input)?;
+        let path = params.path.iter().collect();
+        let path = self.params_type("path type", Role::Path, "path", &params.path, path)?;
+        let query = params.query.iter().collect();
+        let query = self.params_type("query type", Role::Query, "query", &params.query, query)?;
+        let headers = self.params_type(
+            "headers type",
+            Role::Headers,
+            "header",
+            &params.header,
+            handler_headers(operation),
+        )?;
+        let scopes = self.scopes_type()?;
+        let result = self.operation_type("result type", &["result"], Role::Schema)?;
+        let responses = self.responses()?;
+
+        let (Some(input), Some(result)) = (input, result) else {
+            return Ok(None);
+        };
+
+        Ok(Some(OperationNames {
+            input,
+            path,
+            query,
+            headers,
+            scopes,
+            result,
+            responses,
+        }))
+    }
+
+    /// The type named after the operation, then `words`, then the suffix of `role`.
+    fn operation_type(
+        &mut self,
+        kind: &'static str,
+        words: &[&str],
+        role: Role,
+    ) -> Result<Option<String>, TargetFailure> {
+        let at = self.at.below(&["name"]);
+
+        self.type_at(kind, words, role, None, at)
+    }
+
+    fn type_at(
+        &mut self,
+        kind: &'static str,
+        words: &[&str],
+        role: Role,
+        status: Option<i64>,
+        at: IrLocation,
+    ) -> Result<Option<String>, TargetFailure> {
+        let mut segments = self.operation.name.segments.clone();
+
+        // Without a word of its own, the operation is refused rather than named after `words`.
+        if !segments.is_empty() {
+            segments.extend(words.iter().map(|word| (*word).to_owned()));
+        }
+
+        let id = self.operation.id.as_str();
+        let written = status_identifier(kind, id, segments, role, status, &at, self.refusals)?;
+
+        if let Some(type_name) = &written {
+            self.server.take(kind, type_name, at, self.refusals);
+        }
+
+        Ok(written)
+    }
+
+    fn params_type(
+        &mut self,
+        kind: &'static str,
+        role: Role,
+        list: &str,
+        declared: &[Param],
+        read: Vec<&Param>,
+    ) -> Result<Option<MemberNames>, TargetFailure> {
+        let at = self.at.below(&["params", list]);
+        let members = read
+            .into_iter()
+            .map(|param| (param.name.as_str(), param_location(declared, param, &at)))
+            .collect();
+
+        self.member_type(kind, &[], role, PARAMETER_KIND, members)
+    }
+
+    fn scopes_type(&mut self) -> Result<Option<MemberNames>, TargetFailure> {
+        let at = self.at.below(&["scopes"]);
+        let scopes = &self.operation.scopes;
+        let members = scopes
+            .iter()
+            .enumerate()
+            .map(|(index, scope)| (scope.scope.as_str(), at.at_index(index)))
+            .collect();
+
+        self.member_type(
+            "scopes type",
+            &["scopes"],
+            Role::Schema,
+            SCOPE_KIND,
+            members,
+        )
+    }
+
+    /// A struct with a field per name of `members`, each of `member_kind`; none without a member.
+    fn member_type(
+        &mut self,
+        kind: &'static str,
+        words: &[&str],
+        role: Role,
+        member_kind: &'static str,
+        members: Vec<(&str, IrLocation)>,
+    ) -> Result<Option<MemberNames>, TargetFailure> {
+        if members.is_empty() {
+            return Ok(None);
+        }
+
+        let mut fields = FieldNames::default();
+
+        for (member, at) in members {
+            fields.add(member_kind, member, at, self.refusals)?;
+        }
+
+        let type_name = self.operation_type(kind, words, role)?;
+
+        Ok(type_name.map(|type_name| MemberNames {
+            type_name,
+            fields: fields.written,
+        }))
+    }
+
+    fn responses(&mut self) -> Result<IndexMap<i64, ResponseNames>, TargetFailure> {
+        let mut responses = IndexMap::new();
+
+        for (index, response) in self.operation.responses.iter().enumerate() {
+            if is_answered_by_boundary(response) {
+                continue;
+            }
+
+            let at = self.at.below_index("responses", index);
+            let headers = self.header_fields(response, &at)?;
+            let status = response.status;
+            let type_name = self.type_at("response type", &[], Role::Response, Some(status), at)?;
+
+            if let Some(type_name) = type_name {
+                responses.insert(status, ResponseNames { type_name, headers });
+            }
+        }
+
+        Ok(responses)
+    }
+
+    /// The headers the handler answers, those the boundary writes itself left out.
+    fn header_fields(
+        &mut self,
+        response: &Response,
+        at: &IrLocation,
+    ) -> Result<IndexMap<String, String>, TargetFailure> {
+        let mut fields = FieldNames::default();
+
+        if response.body.is_some() {
+            let body_at = at.below(&["body"]);
+
+            fields
+                .scope
+                .take("response body", BODY_FIELD, body_at, self.refusals);
+        }
+
+        for (index, header) in response.headers.iter().enumerate() {
+            if header.derived_from.is_none() {
+                let place = at.below_index("headers", index);
+
+                fields.add(HEADER_KIND, &header.name, place, self.refusals)?;
+            }
+        }
+
+        Ok(fields.written)
+    }
+}
+
+/// The fields of one struct, by wire name.
+#[derive(Default)]
+struct FieldNames {
+    scope: NameScope,
+    written: IndexMap<String, String>,
+}
+
+impl FieldNames {
+    fn add(
+        &mut self,
+        kind: &'static str,
+        wire_name: &str,
+        at: IrLocation,
+        refusals: &mut Refusals,
+    ) -> Result<(), TargetFailure> {
+        let segments = split_wire_name(wire_name)?;
+        let written = wire_identifier(kind, wire_name, segments, Role::Member, &at, refusals)?;
+
+        if let Some(field) = written {
+            self.scope.take(kind, &field, at, refusals);
+            self.written.insert(wire_name.to_owned(), field);
+        }
+
+        Ok(())
+    }
+}

@@ -179,7 +179,7 @@ impl SchemasModule<'_> {
             );
         }
 
-        self.refuse_unwritable_name(&property.name, &at.below(&["name"]));
+        refuse_unwritable_name(&property.name, &at.below(&["name"]), self.refusals);
 
         let member = self.types.member_type(
             schema_id,
@@ -193,11 +193,6 @@ impl SchemasModule<'_> {
             .fields
             .get(schema_id.as_str())?
             .get(&property.name)?;
-        let tag: Vec<&str> = [Some(property.name.as_str()), member.absent_option]
-            .into_iter()
-            .flatten()
-            .collect();
-
         let printed = PrintedMember {
             field: name.clone(),
             log_key: property.name.clone(),
@@ -207,7 +202,7 @@ impl SchemasModule<'_> {
             comment: doc_comment(&property.docs, Some(property.deprecated)),
             name: Some(name.clone()),
             type_text: member.type_text,
-            tag: Some(struct_tag(&[(JSON_KEY, &tag.join(","))])),
+            tag: Some(json_tag(&property.name, member.absent_option)),
         };
 
         Some((field, printed))
@@ -234,7 +229,7 @@ impl SchemasModule<'_> {
             }
         };
 
-        self.refuse_unwritable_name(tag_name, &at.below(&["tag", "property"]));
+        refuse_unwritable_name(tag_name, &at.below(&["tag", "property"]), self.refusals);
 
         let id = schema_id.as_str();
         let (Some(type_name), Some(names)) = (
@@ -300,19 +295,27 @@ impl SchemasModule<'_> {
             }
         }
     }
+}
 
-    fn refuse_unwritable_name(&mut self, name: &str, at: &IrLocation) {
-        if !name.is_empty() && name != HIDDEN_FIELD_NAME && !name.contains(NEVER_IN_A_JSON_NAME) {
-            return;
-        }
+/// The tag of a field `name` on the wire, with the option that leaves it out when absent.
+pub(crate) fn json_tag(name: &str, absent_option: Option<&str>) -> String {
+    let options: Vec<&str> = [Some(name), absent_option].into_iter().flatten().collect();
 
-        self.refusals.add(
-            NAME_CODE,
-            format!("Go cannot write the member name {name:?} in a `json` tag."),
-            "Rename the member without comma, quote, backtick or backslash; `-` alone is no name either.",
-            at,
-        );
+    struct_tag(&[(JSON_KEY, &options.join(","))])
+}
+
+/// Refuses a wire name that no `json` tag can hold.
+pub(crate) fn refuse_unwritable_name(name: &str, at: &IrLocation, refusals: &mut Refusals) {
+    if !name.is_empty() && name != HIDDEN_FIELD_NAME && !name.contains(NEVER_IN_A_JSON_NAME) {
+        return;
     }
+
+    refusals.add(
+        NAME_CODE,
+        format!("Go cannot write the member name {name:?} in a `json` tag."),
+        "Rename the member without comma, quote, backtick or backslash; `-` alone is no name either.",
+        at,
+    );
 }
 
 fn schema_sentence(type_name: &str, schema_id: &SchemaId) -> String {

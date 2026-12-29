@@ -4,8 +4,8 @@ use std::collections::HashSet;
 
 use seampact_code_model::is_nullable;
 use seampact_ir::{
-    ContractIr, KnownSchemaRef, KnownTypeUseRef, Property, ScalarType, ScalarTypeUse, SchemaId,
-    TypeUse,
+    ContractIr, KnownSchemaRef, KnownTypeUseRef, Param, Property, ScalarType, ScalarTypeUse,
+    SchemaId, TypeUse,
 };
 use seampact_plan::refusal_code::{ENUM_UNDECLARED, SCHEMA_UNDECLARED};
 use seampact_plan::server_forms::{Delivery, FORMAT_DATE_TIME, Refusals};
@@ -140,41 +140,56 @@ impl<'run> GoTypes<'run> {
             );
         }
 
-        if matches!(shape, Shape::Optional | Shape::OptionalPointer) {
-            imports.module(RUNTIME_PACKAGE);
-        }
+        held_type(&plain, shape, presence, imports)
+    }
 
-        MemberType {
-            type_text: match shape {
-                Shape::Value | Shape::NilValue => plain.clone(),
-                Shape::Pointer => format!("*{plain}"),
-                Shape::Optional => format!("seampact.Optional[{plain}]"),
-                Shape::OptionalPointer => format!("seampact.Optional[*{plain}]"),
-            },
-            absent_option: match presence {
-                Presence::Required | Presence::Nullable => None,
-                // `omitzero` asks the time itself, and would leave out a pointer to the first instant of the year 1.
-                Presence::Optional if plain == TIME => Some("omitempty"),
-                Presence::Optional | Presence::OptionalNullable => Some("omitzero"),
-            },
-        }
+    /// The type of the parameter `param`, according to its presence.
+    pub(crate) fn param_type(
+        self,
+        param: &Param,
+        at: &IrLocation,
+        imports: &mut GoImports,
+        refusals: &mut Refusals,
+    ) -> MemberType {
+        let plain = self.plain_type(&param.r#type, at, imports, refusals);
+
+        held_type(
+            &plain,
+            self.param_shape(param),
+            Presence::of_param(param),
+            imports,
+        )
+    }
+
+    /// How a field holds the parameter `param`.
+    pub(crate) fn param_shape(self, param: &Param) -> Shape {
+        self.shape_under(Presence::of_param(param), &param.r#type, || false)
     }
 
     /// How a field holds the member `property` of the object `owner`.
     pub(crate) fn member_shape(self, owner: &SchemaId, property: &Property) -> Shape {
-        let nil = self.nil_of(&property.r#type);
+        self.shape_under(Presence::of(property), &property.r#type, || {
+            self.leads_back(property, owner, Presence::holds_its_value)
+        })
+    }
 
-        match Presence::of(property) {
+    /// How a field holds a value of `type_use` under `presence`; `is_endless` tells whether it leads back to its
+    /// struct.
+    fn shape_under(
+        self,
+        presence: Presence,
+        type_use: &TypeUse,
+        is_endless: impl FnOnce() -> bool,
+    ) -> Shape {
+        let nil = self.nil_of(type_use);
+
+        match presence {
             Presence::Required => Shape::Value,
             Presence::Nullable if nil == Nil::AbsentOrNull => Shape::NilValue,
             Presence::Optional if nil != Nil::Never => Shape::NilValue,
             Presence::Nullable | Presence::Optional => Shape::Pointer,
             // A struct cannot hold itself: the pointer gives it a size.
-            Presence::OptionalNullable
-                if self.leads_back(property, owner, Presence::holds_its_value) =>
-            {
-                Shape::OptionalPointer
-            }
+            Presence::OptionalNullable if is_endless() => Shape::OptionalPointer,
             Presence::OptionalNullable => Shape::Optional,
         }
     }
@@ -331,9 +346,18 @@ enum Presence {
 
 impl Presence {
     fn of(property: &Property) -> Self {
-        let is_nullable = property.nullable || is_nullable(&property.r#type);
+        Self::new(
+            property.optional,
+            property.nullable || is_nullable(&property.r#type),
+        )
+    }
 
-        match (property.optional, is_nullable) {
+    fn of_param(param: &Param) -> Self {
+        Self::new(!param.required, is_nullable(&param.r#type))
+    }
+
+    const fn new(is_optional: bool, is_nullable: bool) -> Self {
+        match (is_optional, is_nullable) {
             (false, false) => Self::Required,
             (true, false) => Self::Optional,
             (false, true) => Self::Nullable,
@@ -344,6 +368,28 @@ impl Presence {
     /// Whether the struct holds the value of such a member itself, not a pointer to it.
     fn holds_its_value(self) -> bool {
         matches!(self, Self::Required | Self::OptionalNullable)
+    }
+}
+
+/// The type of a field that holds a value of the type `plain` as `shape`.
+fn held_type(plain: &str, shape: Shape, presence: Presence, imports: &mut GoImports) -> MemberType {
+    if matches!(shape, Shape::Optional | Shape::OptionalPointer) {
+        imports.module(RUNTIME_PACKAGE);
+    }
+
+    MemberType {
+        type_text: match shape {
+            Shape::Value | Shape::NilValue => plain.to_owned(),
+            Shape::Pointer => format!("*{plain}"),
+            Shape::Optional => format!("seampact.Optional[{plain}]"),
+            Shape::OptionalPointer => format!("seampact.Optional[*{plain}]"),
+        },
+        absent_option: match presence {
+            Presence::Required | Presence::Nullable => None,
+            // `omitzero` asks the time itself, and would leave out a pointer to the first instant of the year 1.
+            Presence::Optional if plain == TIME => Some("omitempty"),
+            Presence::Optional | Presence::OptionalNullable => Some("omitzero"),
+        },
     }
 }
 

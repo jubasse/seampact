@@ -9,6 +9,7 @@ use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
 
 use crate::name_scope::{NameScope, planned_identifier, wire_identifier};
+use crate::operation_names::{OperationNames, error_types, operation_names};
 
 const TYPE_KIND: &str = "type";
 const MEMBER_KIND: &str = "member";
@@ -30,9 +31,13 @@ pub struct GoNames {
     pub enum_constants: IndexMap<String, IndexMap<String, String>>,
     /// The wrapper of each variant of each union schema, by schema id then tag.
     pub union_variants: IndexMap<String, IndexMap<String, String>>,
+    /// The types of each operation, by operation id.
+    pub operations: IndexMap<String, OperationNames>,
+    /// The type of each error, by code.
+    pub error_types: IndexMap<String, String>,
 }
 
-/// The names of `ir`'s schemas and enums.
+/// The names of `ir`'s schemas, enums, operations and errors.
 ///
 /// Two names of one package or of one struct that are equal once written in Go are refused as `name.collision`, naming
 /// both.
@@ -92,6 +97,11 @@ pub fn go_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<GoNames, Tar
         names.enum_constants.insert(enum_id.to_string(), constants);
         names.enum_types.insert(enum_id.to_string(), type_name);
     }
+
+    let mut server = NameScope::default();
+
+    names.operations = operation_names(ir, &mut server, refusals)?;
+    names.error_types = error_types(ir, &mut server, refusals)?;
 
     Ok(names)
 }

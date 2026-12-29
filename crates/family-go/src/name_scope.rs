@@ -42,7 +42,9 @@ impl NameScope {
                 COLLISION_CODE,
                 format!(
                     "The {} at {} and the {kind} at {} both give the Go name '{written}'.",
-                    earlier.kind, earlier.at.member, at.member
+                    earlier.kind,
+                    place_text(&earlier.at),
+                    place_text(&at)
                 ),
                 "Rename one of them in the contract, or give one a `codeName`.",
                 &at,
@@ -52,6 +54,14 @@ impl NameScope {
         }
 
         self.taken.insert(written.to_owned(), Owner { kind, at });
+    }
+}
+
+/// The place `at`, with its operation, since each operation has its own `/name`.
+fn place_text(at: &IrLocation) -> String {
+    match &at.operation {
+        Some(operation) => format!("{} of the operation '{operation}'", at.member),
+        None => at.member.clone(),
     }
 }
 
@@ -90,6 +100,19 @@ pub(crate) fn wire_identifier(
     at: &IrLocation,
     refusals: &mut Refusals,
 ) -> Result<Option<String>, TargetFailure> {
+    status_identifier(kind, wire_name, segments, role, None, at, refusals)
+}
+
+/// [`wire_identifier`], for a name that ends with the `status` of a response.
+pub(crate) fn status_identifier(
+    kind: &str,
+    wire_name: &str,
+    segments: Vec<String>,
+    role: Role,
+    status: Option<i64>,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> Result<Option<String>, TargetFailure> {
     if segments.is_empty() {
         refusals.inconsistent(
             NO_SEGMENT_CODE,
@@ -100,7 +123,7 @@ pub(crate) fn wire_identifier(
         return Ok(None);
     }
 
-    let written = go_identifier(segments, role, None)
+    let written = go_identifier(segments, role, status)
         .map_err(|error| InternalError::new(error.to_string()))?;
 
     Ok(written)
