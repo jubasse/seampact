@@ -7,24 +7,24 @@ proofs:
     refusals:
       - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_principal_with_variants_is_refused_on_every_node_server'
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#access_forms_that_one_zero_refuses_are_refused_by_name_on_every_target'
   - id: CHK-006
     refusals:
       - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_principal_with_variants_is_refused_on_every_node_server'
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#access_forms_that_one_zero_refuses_are_refused_by_name_on_every_target'
   - id: CHK-013
     refusals:
       - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_response_identity_header_is_refused_on_every_node_server'
-      - 'api-platform: php/codegen/tests/HandlerFormsTest.php#testAnIdentityHeaderWrittenOnAResponseIsRefusedByNameAtItsDeclaration'
+      - 'api-platform: crates/plan/src/server_forms/handler_forms.rs#an_identity_header_written_on_a_response_is_refused_by_name_at_its_declaration'
   - id: CHK-019
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#principalRequires.unsupported'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#a_form_absent_from_the_reference_waits_for_a_consumer_after_one_zero_on_every_target'
   - id: CHK-020
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#bindings.unsupported'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#access_forms_that_one_zero_refuses_are_refused_by_name_on_every_target'
   - id: CHK-022
     refusals:
       - 'nextjs: crates/gen-ts/tests/generated_types.rs#a_response_header_the_route_writes_itself_is_refused_by_name'
@@ -32,42 +32,41 @@ proofs:
   - id: CHK-024
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#schema.union.unsupported'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAUnionIsRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#an_open_enum_a_union_a_map_and_kept_unknown_keys_are_refused_by_name'
   - id: CHK-027
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#degradable.unsupported'
       - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testADegradableOperationIsRefusedByName'
   - id: CHK-032
     refusals:
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheCompletePageFactOfAChangesFeedIsRefusedByName'
+      - 'api-platform: crates/code-model/tests/api_declarations.rs#a_page_fact_the_generator_does_not_know_is_waiting'
   - id: CHK-033
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-bodies/cli/01-transcript.json#paging.sortKey.restricted.unsupported'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testASortKeyRestrictedByARightIsRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/restricted_sort_keys.rs#a_sort_key_a_right_restricts_is_refused_by_name_at_its_right'
   - id: CHK-094
     refusals:
       - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_scope_resolved_by_the_application_is_refused_on_every_node_server'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#access_forms_that_one_zero_refuses_are_refused_by_name_on_every_target'
   - id: CHK-128
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-split-sort/cli/01-transcript.json#paging.sort.style.unsupported'
   - id: CHK-129
     refusals:
       - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAPageBodyWritingSlotsThePageReplyDoesNotFillIsRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#a_target_that_does_not_write_the_record_wire_refuses_its_media_envelope_and_page_slots'
   - id: CHK-130
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-absolute-urls/cli/01-transcript.json#wire.urls.absolute.unsupported'
   - id: CHK-131
     refusals:
       - 'nextjs: crates/family-node-server/src/route_table/tests.rs#a_signature_the_runtime_cannot_verify_is_refused_and_written_null'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testASignatureVerifiedByTheApplicationIsRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#a_signature_verified_by_the_application_is_refused_by_name_on_every_target'
   - id: CHK-132
     refusals:
       - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_query_api_key_scheme_is_refused_on_every_node_server'
       - 'nextjs: crates/generators/tests/node_server_refusals.rs#an_http_basic_scheme_is_refused_on_every_node_server'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAQueryApiKeySchemeIsRefusedByName'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testTheAccessFormsOneZeroLeavesOutAreRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#a_query_or_basic_credential_scheme_is_refused_by_name'
   - id: CHK-133
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks-optional-auth/cli/01-transcript.json#access.optional.unsupported'
@@ -82,11 +81,11 @@ proofs:
   - id: CHK-152
     refusals:
       - 'nextjs: crates/family-node-server/src/route_entry/tests.rs#serves_five_response_shapes_and_refuses_the_others_by_name'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAFileDownloadIsRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
   - id: CHK-153
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-bodies/cli/01-transcript.json#response.shape.unsupported'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testARedirectResponseIsRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
   - id: CHK-160
     refusals:
       - 'nextjs: crates/family-node-server/src/param_rules/tests.rs#refuses_a_list_sent_as_brackets_and_a_style_other_than_form'
@@ -94,7 +93,7 @@ proofs:
   - id: CHK-163
     refusals:
       - 'nextjs: crates/generators/tests/node_server_refusals.rs#native_access_hooks_are_refused_by_name_on_every_node_server'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testNativeAccessIsRefusedByName'
+      - 'api-platform: crates/family-php/src/artefact_switches.rs#native_access_waits_for_its_own_release_or_its_delivery'
   - id: CHK-187
     refusals:
       - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_field_right_below_the_top_level_is_refused_on_every_node_server'
@@ -102,7 +101,7 @@ proofs:
   - id: CHK-188
     refusals:
       - 'nextjs: crates/family-node-server/src/route_entry/tests.rs#a_scope_is_read_from_the_path_and_any_other_source_is_refused'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAScopeIdReadFromAQueryIsRefusedByName'
+      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#a_scope_id_read_from_a_source_other_than_the_path_is_refused_by_name_at_its_source'
   - id: CHK-189
     refusals:
       - 'nextjs: crates/family-node-server/src/route_entry/tests.rs#idempotency_the_boundary_does_not_enforce_is_refused_but_still_written'
