@@ -1,4 +1,5 @@
 dir	crates/family-rust/src		The Rust server library the axum and actix-web targets sh...
+sub	crates/family-rust/src/contract_module	
 sub	crates/family-rust/src/hooks_module	
 sub	crates/family-rust/src/operations_module	
 sub	crates/family-rust/src/rust_names	
@@ -14,6 +15,29 @@ sym	crates/family-rust/src/access_types.rs	Presence.wrap	method	pub(crate)		`typ
 sym	crates/family-rust/src/access_types.rs	PrincipalType	struct	pub(crate)		The caller of some operations.
 sym	crates/family-rust/src/access_types.rs	ScopeUse	struct	pub(crate)		A scope some operations resolve.
 sym	crates/family-rust/src/access_types.rs	scope_ids	function	pub(crate)		The scopes `operation` resolves, in its order.
+file	crates/family-rust/src/contract_module.rs	The `contract` module: what the contract says of the api and of each operation, as the tables the runtime's steps read.
+sym	crates/family-rust/src/contract_module.rs	Addition	struct	private	2	A call `value.method(argument)`, which adds to a table's value.
+sym	crates/family-rust/src/contract_module.rs	Addition.call	method	private	9	
+sym	crates/family-rust/src/contract_module.rs	ContractModule	struct	private	2	
+sym	crates/family-rust/src/contract_module.rs	ContractModule.api	method	private	9	
+sym	crates/family-rust/src/contract_module.rs	ContractModule.codes_of_role	method	private	3	The codes the operations answer `role` with, in the order first met.
+sym	crates/family-rust/src/contract_module.rs	ContractModule.declared_format	method	private	2	
+sym	crates/family-rust/src/contract_module.rs	ContractModule.error_format	method	private	2	Writes the format of the api's errors.
+sym	crates/family-rust/src/contract_module.rs	ContractModule.operation	method	private	15	
+sym	crates/family-rust/src/contract_module.rs	ContractModule.refusal_entries	method	private	2	The codes of the refusals the boundary gives by itself.
+sym	crates/family-rust/src/contract_module.rs	ContractModule.table	method	private	9	Writes `table`, its value made in steps when it has additions.
+sym	crates/family-rust/src/contract_module.rs	ContractModule.version_header	method	private	2	The header the version of a write comes in, in lower case.
+sym	crates/family-rust/src/contract_module.rs	ContractModule.with_role_params	method	private	2	`refusal` with the template the contract gives `role` on that error.
+sym	crates/family-rust/src/contract_module.rs	IMPORTS	constant	private		No table has one of these names, which are not in capitals.
+sym	crates/family-rust/src/contract_module.rs	Table	struct	private		A `static` of the module.
+sym	crates/family-rust/src/contract_module.rs	access	module	private		
+sym	crates/family-rust/src/contract_module.rs	contract_module	function	pub		The text of the `contract` module of `ir`, whose paths are under `mount`: a table for the api, then those of each operation, the most spe...
+sym	crates/family-rust/src/contract_module.rs	described_error	function	private	2	The error of `constant` as its operation answers it, with the header of its delay.
+sym	crates/family-rust/src/contract_module.rs	error_constant	function	private	3	The constant of an error, which the `operations` module writes.
+sym	crates/family-rust/src/contract_module.rs	refusal_role	function	private	3	The runtime's name of `role`; none for one a handler or a hook answers, or that a server never does.
+sym	crates/family-rust/src/contract_module.rs	requests	module	private		
+sym	crates/family-rust/src/contract_module.rs	roles_of	function	private	3	The roles of `error` on its operation: those it binds, else the one its declaration has.
+sym	crates/family-rust/src/contract_module.rs	templates	module	private		
 file	crates/family-rust/src/doc_comment.rs	The doc comment of a contract's docs, safe for `rustdoc`, clippy and the compiler.
 sym	crates/family-rust/src/doc_comment.rs	CodeBlock	struct	private		An open code block: its fence, and the indentation its lines share.
 sym	crates/family-rust/src/doc_comment.rs	DEPRECATED_LINE	constant	private		
@@ -48,6 +72,7 @@ sym	crates/family-rust/src/hooks_module.rs	hooks_trait	function	private	3
 sym	crates/family-rust/src/hooks_module.rs	requests	module	private		
 file	crates/family-rust/src/lib.rs	The Rust server library the axum and actix-web targets share: the names of an api's module, its types, and the layout of the source it wr...
 sym	crates/family-rust/src/lib.rs	access_types	module	private		
+sym	crates/family-rust/src/lib.rs	contract_module	module	private		
 sym	crates/family-rust/src/lib.rs	doc_comment	module	private		
 sym	crates/family-rust/src/lib.rs	hooks_module	module	private		
 sym	crates/family-rust/src/lib.rs	module_lints	module	private		
@@ -129,12 +154,14 @@ sym	crates/family-rust/src/rust_expression.rs	Expression.borrowed	method	pub(cra
 sym	crates/family-rust/src/rust_expression.rs	Expression.borrowed_array	method	pub(crate)		
 sym	crates/family-rust/src/rust_expression.rs	Expression.broken	method	private		The brackets that open on the first line when the value takes several, those that close them, and the values between.
 sym	crates/family-rust/src/rust_expression.rs	Expression.call	method	pub(crate)	3	The call of `function`.
+sym	crates/family-rust/src/rust_expression.rs	Expression.holds_a_lone_group	method	private		
 sym	crates/family-rust/src/rust_expression.rs	Expression.one_line	method	private		The value on one line; none when it has a group too wide for one.
 sym	crates/family-rust/src/rust_expression.rs	Expression.text	method	pub(crate)		
 sym	crates/family-rust/src/rust_expression.rs	Expression.tuple	method	pub(crate)	2	
-sym	crates/family-rust/src/rust_expression.rs	Expression.write	method	private	2	
+sym	crates/family-rust/src/rust_expression.rs	Expression.write	method	private	3	
 sym	crates/family-rust/src/rust_expression.rs	Expression.write_after	method	pub(crate)		Writes `head value;`, the value on the line below when it does not fit beside `head`.
 sym	crates/family-rust/src/rust_expression.rs	Expression.write_broken	method	private	3	
+sym	crates/family-rust/src/rust_expression.rs	Expression.write_last	method	pub(crate)		Writes the value alone, as the last one of a block.
 sym	crates/family-rust/src/rust_expression.rs	GroupKind	enum	pub(crate)	2	The brackets of a group.
 sym	crates/family-rust/src/rust_expression.rs	GroupKind.closing	method	private		
 file	crates/family-rust/src/rust_names.rs	The Rust names of one api: a type per schema and per enum, a field per member of an object, and a variant per value of an enum and per va...
@@ -204,10 +231,11 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.call	method	pub	3	Writes a 
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.call_after	method	pub(crate)		Writes `head`, then a call, on the line below when its opening does not fit beside `head`.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.call_of_array	method	pub(crate)		Writes a call whose only argument is the array `items`, borrowed.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.call_with_array	method	pub(crate)		Writes a call whose first argument is the array `items`, borrowed, and whose second is `last`.
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.declaration	method	pub(crate)		Writes a `static` the modules beside this one read: `write_value` gets what stands before the value.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.field	method	pub	2	Writes the public field `name` of a struct.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.filled_lines	method	private	2	Writes `items` with a comma after each, as many to a line as fit.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.finish	method	pub		The text of the file.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub(crate)	7	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub(crate)	8	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.generic_block	method	pub(crate)		Writes the block of an item with type parameters.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.head_and_content	method	private	3	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.indented	method	pub		Writes `body` one level deeper.

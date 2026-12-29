@@ -3,7 +3,8 @@
 //! answers whole requests (`compiled/requests.rs`), and that of the agreement contract its table (`compiled/readers.rs`),
 //! both as the Node validators do. Its `rules` module takes the rules of an app (`compiled/rules.rs`),
 //! and the `hooks` module of the reference contract its access hooks (`compiled/hooks.rs`), whose principals its
-//! `validate` module checks (`compiled/principals.rs`).
+//! `validate` module checks (`compiled/principals.rs`), and its `contract` module the tables its requests and refusals
+//! are read by (`compiled/contract.rs`).
 
 use std::fmt::Write as _;
 use std::fs;
@@ -11,8 +12,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 use seampact_family_rust::{
-    MODULE_LINTS, hooks_module, operations_module, rules_module, rust_names, schemas_module,
-    validate_module,
+    MODULE_LINTS, contract_module, hooks_module, operations_module, rules_module, rust_names,
+    schemas_module, validate_module,
 };
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
@@ -35,6 +36,9 @@ const OUTCOMES_TEST: &str = include_str!("compiled/outcomes.rs");
 const RULES_TEST: &str = include_str!("compiled/rules.rs");
 const PRINCIPALS_TEST: &str = include_str!("compiled/principals.rs");
 const HOOKS_TEST: &str = include_str!("compiled/hooks.rs");
+const CONTRACT_TEST: &str = include_str!("compiled/contract.rs");
+/// Where a service serves its api, before the paths of the contract.
+const MOUNT: &str = "/tasks-service";
 /// The view of a request a framework's crate gives the hooks, which a small crate stands for here.
 const REQUEST_VIEW: &str = "::framework_view::HookRequest";
 const FRAMEWORK_VIEW: &str = "\
@@ -153,6 +157,14 @@ fn printed_hooks(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
     Ok((text, refusals.into_refusals()))
 }
 
+fn printed_contract(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+    let text = contract_module(ir, &names, MOUNT, &mut refusals);
+
+    Ok((text, refusals.into_refusals()))
+}
+
 /// The `validate` module of `ir`, whose readers the test of the crate reaches through `read_body`.
 fn printed_validation(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
     let mut refusals = Refusals::new(TargetId::new("axum"));
@@ -180,6 +192,23 @@ fn refused_by_both_modules(ir: &ContractIr) -> TestResult<Vec<(String, String)>>
             )
         })
         .collect())
+}
+
+/// Writes the tables of the two contracts that have operations, with the test of those of the second.
+fn write_tables(root: &Path, every_form: &ContractIr, with_guest: &ContractIr) -> TestResult {
+    for (file, ir) in [
+        ("src/contract.rs", every_form),
+        ("src/access/contract.rs", with_guest),
+    ] {
+        let (tables, refusals) = printed_contract(ir)?;
+
+        assert_eq!(refusals, []);
+        fs::write(root.join(file), tables)?;
+    }
+
+    fs::write(root.join("src/access/contract_test.rs"), CONTRACT_TEST)?;
+
+    Ok(())
 }
 
 fn assert_succeeds(what: &str, output: &Output) {
@@ -262,7 +291,7 @@ fn crate_with(
     fs::write(
         root.join("src/lib.rs"),
         format!(
-            "{MODULE_LINTS}\npub mod access;\nmod agreement;\npub mod hooks;\npub mod operations;\npub mod rules;\npub mod schemas;\nmod validate;\n"
+            "{MODULE_LINTS}\npub mod access;\nmod agreement;\nmod contract;\npub mod hooks;\npub mod operations;\npub mod rules;\npub mod schemas;\nmod validate;\n"
         ),
     )?;
     fs::write(root.join("src/main.rs"), APP)?;
@@ -282,7 +311,7 @@ fn crate_with(
     fs::write(root.join("src/hooks.rs"), &every_form.hooks)?;
     fs::write(
         root.join("src/access/mod.rs"),
-        "pub mod hooks;\npub mod operations;\n#[cfg(test)]\nmod principals;\npub mod schemas;\nmod validate;\n",
+        "mod contract;\n#[cfg(test)]\nmod contract_test;\npub mod hooks;\npub mod operations;\n#[cfg(test)]\nmod principals;\npub mod schemas;\nmod validate;\n",
     )?;
     fs::write(root.join("src/access/hooks.rs"), &with_guest.hooks)?;
     fs::write(
@@ -332,11 +361,16 @@ fn cargo(root: &Path, arguments: &[&str]) -> std::io::Result<Output> {
 
 #[test]
 fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
-    let every_form = printed_modules(&contract_with_every_form_and_length()?)?;
+    let every_form_ir = contract_with_every_form_and_length()?;
+    let with_guest_ir = contract_with_a_guest()?;
+    let every_form = printed_modules(&every_form_ir)?;
     let agreed = printed_modules(&agreement::agreement_ir()?)?;
-    let with_guest = printed_modules(&contract_with_a_guest()?)?;
+    let with_guest = printed_modules(&with_guest_ir)?;
     let table_rows = table_test(&agreement::table_rows()?.run)?;
     let root = crate_with(&every_form, &agreed, &with_guest, &table_rows)?;
+
+    write_tables(&root, &every_form_ir, &with_guest_ir)?;
+
     let formatting = Command::new("rustfmt")
         .args([
             "--edition",
@@ -346,7 +380,9 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
             "src/operations.rs",
             "src/rules.rs",
             "src/hooks.rs",
+            "src/access/contract.rs",
             "src/access/hooks.rs",
+            "src/contract.rs",
             "src/access/validate.rs",
             "src/validate.rs",
             "src/agreement/rules.rs",
@@ -1197,6 +1233,96 @@ fn a_hook_no_module_writes_is_refused_by_name() -> TestResult {
             "/operations/14/requires/0/subject/source"
         )
     );
+
+    Ok(())
+}
+
+/// The codes and places of the refusals of the `contract` module after `edit`.
+fn refused_tables(
+    edit: impl FnOnce(&mut Value) -> TestResult,
+) -> TestResult<Vec<(String, String)>> {
+    let (_, refusals) = printed_contract(&reference_ir_with("tasks", edit)?)?;
+
+    Ok(refusals
+        .into_iter()
+        .map(|refusal| {
+            (
+                refusal.code.as_str().to_owned(),
+                refusal.member.unwrap_or_default(),
+            )
+        })
+        .collect())
+}
+
+/// Replaces the member of `updateTask` at `pointer`, below the place of the operation.
+fn update_task_with(pointer: &'static str, value: Value) -> impl FnOnce(&mut Value) -> TestResult {
+    move |document| {
+        *json_at_mut(operation_mut(document, "updateTask")?, pointer)? = value;
+
+        Ok(())
+    }
+}
+
+/// The place of `member` of `updateTask`, the last operation of the reference contract.
+fn at_update_task(member: &str) -> String {
+    format!("/operations/16{member}")
+}
+
+#[test]
+fn a_table_no_step_can_read_is_refused_by_name() -> TestResult {
+    let integer = json!({ "kind": "scalar", "type": "integer", "refinements": {} });
+
+    assert_eq!(
+        refused_tables(update_task_with("/params/header/2/type", integer))?,
+        refusal(
+            "idempotency.header.type.unsupported",
+            &at_update_task("/idempotency/header")
+        )
+    );
+
+    for (path, code) in [
+        (
+            "/v1/tasks/{taskId}:archive",
+            "path.segment.mixed.unsupported",
+        ),
+        ("/v1/a b", "path.segment.encoded.unsupported"),
+        ("/v1/a}b", "path.segment.literal.unsupported"),
+    ] {
+        assert_eq!(
+            refused_tables(update_task_with("/path", json!(path)))?,
+            refusal(code, &at_update_task("/path")),
+            "path {path}"
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
+fn the_tables_of_the_most_specific_path_come_first() -> TestResult {
+    let (contract, refusals) = printed_contract(&reference_ir("tasks")?)?;
+    let place = |table: &str| {
+        contract
+            .find(&format!("static {table}:"))
+            .ok_or_else(|| format!("no table {table}"))
+    };
+
+    assert_eq!(refusals, []);
+    assert!(place("GET_TASKS_BATCH_REQUEST")? < place("GET_TASK_REQUEST")?);
+    assert!(!contract.contains("static HEALTH_IDENTITY"));
+    assert!(!contract.contains("static GET_TASK_IDEMPOTENCY"));
+
+    Ok(())
+}
+
+#[test]
+fn the_version_of_a_write_is_read_from_its_header() -> TestResult {
+    let version = json!({ "in": "header", "name": "If-Match" });
+    let ir = reference_ir_with("tasks", update_task_with("/concurrency/version", version))?;
+    let (contract, refusals) = printed_contract(&ir)?;
+
+    assert_eq!(refusals, []);
+    assert!(contract.contains("operation.with_version_header(\"if-match\")"));
 
     Ok(())
 }

@@ -1,0 +1,34 @@
+dir	crates/family-rust/src/contract_module		
+file	crates/family-rust/src/contract_module/access.rs	Who calls an operation, and how its retries are kept safe.
+sym	crates/family-rust/src/contract_module/access.rs	ContractModule.credential_source	method	private	2	
+sym	crates/family-rust/src/contract_module/access.rs	ContractModule.csrf_header	method	private	2	
+sym	crates/family-rust/src/contract_module/access.rs	ContractModule.idempotency	method	pub(super)		Writes how the retries of `operation` are kept safe, if they are.
+sym	crates/family-rust/src/contract_module/access.rs	ContractModule.identity	method	pub(super)	2	Writes the identity `operation` authenticates, if any.
+sym	crates/family-rust/src/contract_module/access.rs	ContractModule.refuse_key_header	method	private	2	Refuses the header of a key the runtime could not read as one text: it would run every retry again.
+sym	crates/family-rust/src/contract_module/access.rs	source	function	private	4	
+file	crates/family-rust/src/contract_module/requests.rs	The request of an operation: its path, how each of its parameters decodes, and its body.
+sym	crates/family-rust/src/contract_module/requests.rs	BOOLEAN_DECODING	constant	private		
+sym	crates/family-rust/src/contract_module/requests.rs	ContractModule.body	method	private	4	
+sym	crates/family-rust/src/contract_module/requests.rs	ContractModule.path_segment	method	private	2	
+sym	crates/family-rust/src/contract_module/requests.rs	ContractModule.path_template	method	private	2	
+sym	crates/family-rust/src/contract_module/requests.rs	ContractModule.query_rule	method	private	2	How the query parameter `param`, found at `at`, is read.
+sym	crates/family-rust/src/contract_module/requests.rs	ContractModule.refuse_segments	method	pub(super)		Refuses the path segments no request can be matched with.
+sym	crates/family-rust/src/contract_module/requests.rs	ContractModule.request	method	pub(super)	4	Writes how the request of `operation` is read.
+sym	crates/family-rust/src/contract_module/requests.rs	FORM_STYLE	constant	private		
+sym	crates/family-rust/src/contract_module/requests.rs	NUMBER_DECODING	constant	private		
+sym	crates/family-rust/src/contract_module/requests.rs	PATH_FORMS	constant	private		A segment that mixes a parameter and text has no form in the runtime.
+sym	crates/family-rust/src/contract_module/requests.rs	PATH_SYNTAX	constant	private		What a path cannot hold as text: a parameter's braces, or what ends a path.
+sym	crates/family-rust/src/contract_module/requests.rs	TEXT_DECODING	constant	private		
+sym	crates/family-rust/src/contract_module/requests.rs	is_one_text	function	pub(super)		Whether a value of `type_use` is one text, sent as it is.
+sym	crates/family-rust/src/contract_module/requests.rs	one	function	private	8	
+sym	crates/family-rust/src/contract_module/requests.rs	rule	function	private	5	
+sym	crates/family-rust/src/contract_module/requests.rs	scalar_decoding	function	private	5	A type that is not a scalar stays text, which the validation reads.
+file	crates/family-rust/src/contract_module/templates.rs	The wire templates of the contract as the runtime's constructors write them.
+sym	crates/family-rust/src/contract_module/templates.rs	REFUSED_TEMPLATE	constant	private		Stands for a template that was refused.
+sym	crates/family-rust/src/contract_module/templates.rs	group_key	function	private	2	
+sym	crates/family-rust/src/contract_module/templates.rs	literal_expression	function	private	2	
+sym	crates/family-rust/src/contract_module/templates.rs	object_expression	function	private	2	
+sym	crates/family-rust/src/contract_module/templates.rs	slot_path	function	private	5	
+sym	crates/family-rust/src/contract_module/templates.rs	template_expression	function	pub(super)		The value of type `Template` that writes what `template`, found at `at`, says.
+sym	crates/family-rust/src/contract_module/templates.rs	text_parts	function	private	3	
+sym	crates/family-rust/src/contract_module/templates.rs	text_value	function	pub(super)	9	`text` as a literal.

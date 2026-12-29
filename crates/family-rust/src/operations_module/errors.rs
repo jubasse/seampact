@@ -330,17 +330,22 @@ fn delay_text<'run>(
     unit_at: &IrLocation,
     refusals: &mut Refusals,
 ) -> Option<DelayText<'run>> {
-    let unit = match &header.unit {
-        RetryUnit::S => "DelayUnit::Seconds",
-        RetryUnit::Ms => "DelayUnit::Milliseconds",
-        RetryUnit::Unknown(unknown) => {
-            refusals.unknown_value(unit_at, unknown.as_str());
+    let Some(unit) = delay_unit(&header.unit) else {
+        refusals.unknown_value(unit_at, header.unit.as_str());
 
-            return None;
-        }
+        return None;
     };
 
     Some(DelayText { header, unit })
+}
+
+/// The unit as the runtime names it; none for one this library does not know.
+pub(crate) const fn delay_unit(unit: &RetryUnit) -> Option<&'static str> {
+    match unit {
+        RetryUnit::S => Some("DelayUnit::Seconds"),
+        RetryUnit::Ms => Some("DelayUnit::Milliseconds"),
+        RetryUnit::Unknown(_) => None,
+    }
 }
 
 /// Writes the conversion of the enum `type_name` to a failure. `internal_arm` is the arm of the variant of an error the

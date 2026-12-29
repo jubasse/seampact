@@ -91,6 +91,26 @@ impl RustWriter {
         self.line(end);
     }
 
+    /// Writes a `static` the modules beside this one read: `write_value` gets what stands before the value.
+    pub(crate) fn declaration(
+        &mut self,
+        name: &str,
+        type_name: &str,
+        write_value: impl FnOnce(&mut Self, &str),
+    ) {
+        let head = format!("pub(super) static {name}: {type_name} =");
+
+        if self.fits(&head) {
+            write_value(self, &head);
+
+            return;
+        }
+
+        // `rustfmt` moves the type below the name, and the lines of the value keep their place.
+        self.line(&format!("pub(super) static {name}:"));
+        write_value(self, &format!("    {type_name} ="));
+    }
+
     /// Writes `body` one level deeper.
     pub fn indented(&mut self, body: impl FnOnce(&mut Self)) {
         self.depth += 1;

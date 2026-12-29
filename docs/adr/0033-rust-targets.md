@@ -61,6 +61,7 @@ src/generated/tasks/
   schemas.rs    the contract's schemas and enums
   operations.rs operation inputs, contexts, results and errors
   validate.rs   step 6, one function per operation
+  contract.rs   the tables the runtime reads: the api, then each operation, its request, identity and idempotency
   handlers.rs   one trait per resource
   hooks.rs      the hook trait
   rules.rs      the input rules trait and the wire-name table
@@ -78,6 +79,7 @@ The samples come from `updateTask` of the reference contract (`PATCH /v1/channel
 #![allow(clippy::wrong_self_convention)]
 #![allow(dead_code, unused_imports)]
 
+mod contract;
 pub mod handlers;
 pub mod operations;
 pub mod schemas;

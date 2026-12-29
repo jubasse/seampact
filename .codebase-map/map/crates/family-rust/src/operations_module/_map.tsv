@@ -23,6 +23,7 @@ sym	crates/family-rust/src/operations_module/errors.rs	SOURCE_SIGNATURE	constant
 sym	crates/family-rust/src/operations_module/errors.rs	delay_constant	function	private	2	Writes the constant of an error on an operation that repeats its delay in a header.
 sym	crates/family-rust/src/operations_module/errors.rs	delay_constant_name	function	private	2	The name of the constant an enum holds for an error with a delay.
 sym	crates/family-rust/src/operations_module/errors.rs	delay_text	function	private	2	The header `header` as the runtime describes it; none for a unit this library does not know, refused at `unit_at`.
+sym	crates/family-rust/src/operations_module/errors.rs	delay_unit	function	pub(crate)	2	The unit as the runtime names it; none for one this library does not know.
 sym	crates/family-rust/src/operations_module/errors.rs	error_conversion	function	pub(crate)	2	Writes the conversion of the enum `type_name` to a failure.
 sym	crates/family-rust/src/operations_module/errors.rs	error_variants	function	pub(crate)	3	Writes a variant per error.
 file	crates/family-rust/src/operations_module/replies.rs	What the boundary makes of an operation's success: the reply of its status, its body and its headers.

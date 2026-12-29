@@ -2,6 +2,7 @@
 //! types, and the layout of the source it writes.
 
 mod access_types;
+mod contract_module;
 mod doc_comment;
 mod hooks_module;
 mod module_lints;
@@ -17,6 +18,7 @@ mod rust_writer;
 mod schemas_module;
 mod validate_module;
 
+pub use contract_module::contract_module;
 pub use hooks_module::hooks_module;
 pub use module_lints::MODULE_LINTS;
 pub use operations_module::operations_module;
