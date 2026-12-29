@@ -115,7 +115,7 @@ const refusedForm = (form: string, targets: readonly string[]): ItemDeferred => 
   reason: `1.0 refuses ${form} by name at generation on ${targets.join(", ")}`,
 });
 
-// Laravel writes the record wire (`$collection` and the item ids), so it serves what the others refuse.
+// Laravel writes the JSON:API record slots (`$collection` and the item ids); it refuses `$resource`, as the others.
 const SERVERS_WITHOUT_RECORD_WIRE = SERVERS_WITH_TESTED_REFUSALS.filter(
   (target) => target !== "laravel",
 );
