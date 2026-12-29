@@ -7,12 +7,12 @@ lane: p8-conformance-18
 proofs:
   - id: CHK-163
     refusals:
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptionsTest.kt#refusesTheEntryMembersLaterReleasesServe'
-      - 'laravel: php/laravel/tests/LaravelRefusalsTest.php#testTheFullReferenceIsServedAndNativeAccessWaitsForAConsumer'
-      - 'symfony: php/symfony/tests/SymfonyRefusalsTest.php#testNativeAccessWaitsForAnAppThatNeedsIt'
-      - 'fastapi: python/fastapi/fastapi_tests/test_generator.py#test_artefacts_the_target_does_not_take_yet_are_refused_by_name'
-      - 'drf: python/drf/drf_tests/test_drf_generator.py#test_options_and_artefacts_the_target_does_not_take_are_refused_by_name'
-      - 'ninja: python/ninja/ninja_tests/test_generator.py#test_artefacts_the_target_does_not_take_are_refused_by_name'
+      - 'spring-boot: crates/plan/src/server_forms/hook_artefact_refusals.rs#native_access_is_refused_by_name_and_hooks_are_not'
+      - 'laravel: crates/family-php/src/artefact_switches.rs#native_access_waits_for_its_own_release_or_its_delivery'
+      - 'symfony: crates/family-php/src/artefact_switches.rs#native_access_waits_for_its_own_release_or_its_delivery'
+      - 'fastapi: crates/plan/src/server_forms/hook_artefact_refusals.rs#native_access_is_refused_by_name_and_hooks_are_not'
+      - 'drf: crates/family-django/tests/options.rs#native_access_and_hooks_warn_wait_for_a_consumer'
+      - 'ninja: crates/family-django/tests/options.rs#native_access_and_hooks_warn_wait_for_a_consumer'
       - 'nestjs: crates/generators/tests/node_server_refusals.rs#native_access_hooks_are_refused_by_name_on_every_node_server'
       - 'fastify: crates/generators/tests/node_server_refusals.rs#native_access_hooks_are_refused_by_name_on_every_node_server'
       - 'express: crates/generators/tests/node_server_refusals.rs#native_access_hooks_are_refused_by_name_on_every_node_server'
