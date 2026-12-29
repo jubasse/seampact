@@ -5,12 +5,13 @@ mod familytest;
 
 use seampact_code_model::CheckedTypes;
 use seampact_family_go::{
-    CheckFunctions, CloneFunctions, GoImports, GoWriter, Place, ReadFunctions, go_file, go_names,
-    schemas_module,
+    CheckFunctions, CloneFunctions, GoField, GoImports, GoWriter, Place, RUNTIME_PACKAGE,
+    ReadFunctions, go_file, go_names, one_per_line, schemas_module, string_literal,
 };
 use seampact_ir::{ContractIr, Schema, TypeUse};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
+use seampact_target_testing::agreement::TableRow;
 use seampact_target_testing::{
     TestResult, add_enum, add_object, add_schema, agreement, contract_with_every_form, json_at_mut,
     property, reference, reference_ir_with, text, with_members,
@@ -554,6 +555,71 @@ fn the_committed_reads_go_through_every_form() -> TestResult {
     }
 
     Ok(())
+}
+
+/// The rows of the agreement table, each with the function that reads its body.
+fn printed_table_rows(rows: &[TableRow]) -> String {
+    let mut imports = GoImports::default();
+    let mut writer = GoWriter::new();
+
+    imports.module(RUNTIME_PACKAGE);
+    imports.module(&format!("{GENERATED_PACKAGES}/agreement/operations"));
+
+    writer
+        .line("// Row is a body, the function that reads it, and whether every server accepts it.");
+    writer.structure(
+        "Row",
+        &[
+            ("ID", "string"),
+            ("Read", "func(at seampact.Cursor) any"),
+            ("Body", "string"),
+            ("IsAccepted", "bool"),
+        ]
+        .map(|(name, type_text)| GoField {
+            comment: Vec::new(),
+            name: Some(name.to_owned()),
+            type_text: type_text.to_owned(),
+            tag: None,
+        }),
+    );
+    writer.blank_line();
+    writer.block(
+        "func reading[T any](read func(at seampact.Cursor) T) func(at seampact.Cursor) any",
+        |body| body.line("return func(at seampact.Cursor) any { return read(at) }"),
+    );
+    writer.blank_line();
+    writer.line("// Rows are the rows of the agreement table a Go server answers.");
+
+    let rows: Vec<String> = rows
+        .iter()
+        .map(|row| {
+            format!(
+                "{{{}, reading(operations.Read{}), {}, {}}}",
+                string_literal(&row.id),
+                row.schema,
+                string_literal(&row.body),
+                row.is_accepted
+            )
+        })
+        .collect();
+
+    writer.line(&format!(
+        "var Rows = {}",
+        one_per_line("[]Row{", &rows, "}")
+    ));
+
+    go_file("table", &[], &imports, writer)
+}
+
+#[test]
+fn the_table_rows_run_but_for_those_of_forms_no_app_needs_yet() -> TestResult {
+    let rows = agreement::table_rows()?;
+
+    // The same rows as the Rust servers.
+    assert_eq!(rows.run.len(), 145);
+    assert_eq!(rows.left_out.values().sum::<usize>(), 84);
+
+    familytest::assert_committed("agreement/table/rows.go", &printed_table_rows(&rows.run))
 }
 
 #[test]

@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	agreement "github.com/jubasse/seampact/go/familytest/generated/agreement/operations"
+	"github.com/jubasse/seampact/go/familytest/generated/agreement/table"
 	presences "github.com/jubasse/seampact/go/familytest/generated/presences/operations"
 	"github.com/jubasse/seampact/go/familytest/generated/presences/schemas"
 	"github.com/jubasse/seampact/go/seampact/v2"
@@ -125,6 +126,20 @@ func expectIssues[T any](t *testing.T, read func(seampact.Cursor) T, body string
 }
 
 // The rules, the pointers and the order below are those the Node servers gave for the same bodies.
+
+// The table is the one every server answers alike.
+func TestReads_AgreementTable(t *testing.T) {
+	for _, row := range table.Rows {
+		want := http.StatusBadRequest
+		if row.IsAccepted {
+			want = http.StatusOK
+		}
+
+		if response := sendBody(t, row.Read, row.Body); response.Status != want {
+			t.Errorf("row %s, body %s\nanswered %d %s, want %d", row.ID, row.Body, response.Status, response.Body, want)
+		}
+	}
+}
 
 func TestReads_List(t *testing.T) {
 	listed := agreement.ReadListed

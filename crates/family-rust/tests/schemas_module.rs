@@ -5,6 +5,7 @@
 //! and the `hooks` module of the reference contract its access hooks (`compiled/hooks.rs`), whose principals its
 //! `validate` module checks (`compiled/principals.rs`).
 
+use std::fmt::Write as _;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -16,6 +17,7 @@ use seampact_family_rust::{
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
+use seampact_target_testing::agreement::TableRow;
 use seampact_target_testing::{
     TestResult, add_declaration, add_enum, add_object, add_schema, agreement,
     answer_every_written_form, contract_with_every_form_and_length, json_at_mut, operation_mut,
@@ -333,7 +335,7 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
     let every_form = printed_modules(&contract_with_every_form_and_length()?)?;
     let agreed = printed_modules(&agreement::agreement_ir()?)?;
     let with_guest = printed_modules(&contract_with_a_guest()?)?;
-    let table_rows = agreement::table_rows()?.source;
+    let table_rows = table_test(&agreement::table_rows()?.run)?;
     let root = crate_with(&every_form, &agreed, &with_guest, &table_rows)?;
     let formatting = Command::new("rustfmt")
         .args([
@@ -365,11 +367,31 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
     Ok(())
 }
 
+/// The rows of the agreement table as one test of the generated crate.
+fn table_test(rows: &[TableRow]) -> TestResult<String> {
+    let mut calls = String::new();
+
+    for row in rows {
+        writeln!(
+            calls,
+            "    compare({:?}, answer({:?}, schemas::{}::from_input), {}, &mut otherwise);",
+            row.id, row.body, row.schema, row.is_accepted
+        )?;
+    }
+
+    Ok(format!(
+        "fn compare(row: &'static str, answer: Answer, accepted: bool, otherwise: &mut Vec<&'static str>) {{\n    \
+         if (answer == Answer::Converted) != accepted {{\n        otherwise.push(row);\n    }}\n}}\n\n\
+         #[test]\nfn the_rows_of_the_table_are_answered_as_expected() {{\n    let mut otherwise = Vec::new();\n\n\
+         {calls}\n    assert_eq!(otherwise, Vec::<&str>::new());\n}}\n"
+    ))
+}
+
 #[test]
 fn the_table_rows_run_but_for_those_of_forms_no_app_needs_yet() -> TestResult {
     let rows = agreement::table_rows()?;
 
-    assert_eq!(rows.run, 145);
+    assert_eq!(rows.run.len(), 145);
     assert_eq!(
         rows.left_out.into_iter().collect::<Vec<_>>(),
         [
@@ -381,7 +403,7 @@ fn the_table_rows_run_but_for_those_of_forms_no_app_needs_yet() -> TestResult {
             ("format uri-reference", 5),
             ("map", 5),
             ("narrowed enum", 3),
-            ("output direction, which serde writes", 15),
+            ("output direction, which the types of the server write", 15),
             ("root list, which has no type in `schemas`", 6),
             ("unknown keys ignored", 7),
             ("unknown keys kept", 4),

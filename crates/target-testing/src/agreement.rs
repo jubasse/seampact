@@ -1,8 +1,7 @@
-//! The agreement contract as far as the types of the Rust and Go servers hold it, and the rows of its table that the
-//! Rust readers then run.
+//! The agreement contract as far as the types of the Rust and Go servers hold it, and the rows of its table that
+//! their readers then run.
 
 use std::collections::BTreeMap;
-use std::fmt::Write as _;
 use std::fs;
 
 use seampact_ir::ContractIr;
@@ -198,21 +197,32 @@ pub fn agreement_ir() -> TestResult<ContractIr> {
     Ok(ContractIr::from_json_text(&document.to_string())?)
 }
 
-/// The rows of the table as one test of the generated crate, and how many it runs and leaves out.
+/// A row of the table the readers run.
+#[derive(Debug, Clone)]
+pub struct TableRow {
+    /// Its name in the table.
+    pub id: String,
+    /// The schema that reads its body.
+    pub schema: String,
+    /// The JSON sent, as text.
+    pub body: String,
+    /// Whether every server accepts it.
+    pub is_accepted: bool,
+}
+
+/// The rows of the table the readers run, and how many they leave out.
 #[derive(Debug, Clone)]
 pub struct TableRows {
-    /// The test, in Rust.
-    pub source: String,
-    /// How many rows it runs.
-    pub run: usize,
-    /// How many it leaves out, by reason.
+    /// The rows, in the order of the table.
+    pub run: Vec<TableRow>,
+    /// How many are left out, by reason.
     pub left_out: BTreeMap<&'static str, usize>,
 }
 
 /// Why the readers do not run `row`; none when they do.
 fn left_out_reason(row: &Value) -> Option<&'static str> {
     if row["direction"] != "input" {
-        return Some("output direction, which serde writes");
+        return Some("output direction, which the types of the server write");
     }
 
     let of_the_schema = LEFT_OUT_SCHEMAS
@@ -230,25 +240,29 @@ fn left_out_reason(row: &Value) -> Option<&'static str> {
     })
 }
 
-/// The call that compares the answer to the body of `row` with what the table expects.
-fn comparison(row: &Value) -> TestResult<String> {
-    let id = row["id"].as_str().ok_or("a row without an id")?;
-    let schema = row["schema"].as_str().ok_or("a row without a schema")?;
-    let body = match row["payloadText"].as_str() {
-        Some(written) => written.to_owned(),
-        None => row
-            .get("payload")
-            .ok_or("a row without a payload")?
-            .to_string(),
-    };
-    let accepted = row["expected"] == "accept";
+impl TableRow {
+    fn from_table(row: &Value) -> TestResult<Self> {
+        let body = match row["payloadText"].as_str() {
+            Some(written) => written.to_owned(),
+            None => row
+                .get("payload")
+                .ok_or("a row without a payload")?
+                .to_string(),
+        };
 
-    Ok(format!(
-        "    compare({id:?}, answer({body:?}, schemas::{schema}::from_input), {accepted}, &mut otherwise);\n"
-    ))
+        Ok(Self {
+            id: row["id"].as_str().ok_or("a row without an id")?.to_owned(),
+            schema: row["schema"]
+                .as_str()
+                .ok_or("a row without a schema")?
+                .to_owned(),
+            body,
+            is_accepted: row["expected"] == "accept",
+        })
+    }
 }
 
-/// The rows of the agreement table for the Rust readers.
+/// The rows of the agreement table for the readers of a server.
 ///
 /// # Errors
 ///
@@ -260,31 +274,15 @@ pub fn table_rows() -> TestResult<TableRows> {
         .get("rows")
         .and_then(Value::as_array)
         .ok_or("the table has no rows")?;
-    let mut calls = String::new();
-    let mut run = 0;
+    let mut run = Vec::new();
     let mut left_out = BTreeMap::new();
 
     for row in rows {
-        if let Some(reason) = left_out_reason(row) {
-            *left_out.entry(reason).or_insert(0) += 1;
-
-            continue;
+        match left_out_reason(row) {
+            Some(reason) => *left_out.entry(reason).or_insert(0) += 1,
+            None => run.push(TableRow::from_table(row)?),
         }
-
-        write!(calls, "{}", comparison(row)?)?;
-        run += 1;
     }
 
-    let source = format!(
-        "fn compare(row: &'static str, answer: Answer, accepted: bool, otherwise: &mut Vec<&'static str>) {{\n    \
-         if (answer == Answer::Converted) != accepted {{\n        otherwise.push(row);\n    }}\n}}\n\n\
-         #[test]\nfn the_rows_of_the_table_are_answered_as_expected() {{\n    let mut otherwise = Vec::new();\n\n\
-         {calls}\n    assert_eq!(otherwise, Vec::<&str>::new());\n}}\n"
-    );
-
-    Ok(TableRows {
-        source,
-        run,
-        left_out,
-    })
+    Ok(TableRows { run, left_out })
 }
