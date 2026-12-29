@@ -1,0 +1,24 @@
+dir	rust/seampact-axum/src		The steps the seampact axum target runs between axum and ...
+file	rust/seampact-axum/src/lib.rs	The steps the seampact axum target runs between axum and an app's handlers.
+sym	rust/seampact-axum/src/lib.rs	VERSION	constant	pub		This crate's version.
+sym	rust/seampact-axum/src/lib.rs	panic	module	private		
+sym	rust/seampact-axum/src/lib.rs	reply	module	private		
+sym	rust/seampact-axum/src/lib.rs	request	module	private		
+file	rust/seampact-axum/src/panic.rs	A panic of the app's code, as a failure of its request.
+sym	rust/seampact-axum/src/panic.rs	catch_panic	function	pub		Awaits a step of the app, such as its handler or a hook, and turns a panic into the api's 500.
+sym	rust/seampact-axum/src/panic.rs	panicked	function	private	2	
+file	rust/seampact-axum/src/reply.rs	A reply of the runtime, as axum sends it.
+sym	rust/seampact-axum/src/reply.rs	header_map	function	private	2	
+sym	rust/seampact-axum/src/reply.rs	into_response	function	pub		The response of axum with the same status, header fields and body.
+sym	rust/seampact-axum/src/reply.rs	report	function	private	2	
+sym	rust/seampact-axum/src/reply.rs	respond	function	pub		The response that ends a request: its reply, or the one the contract gives its failure.
+sym	rust/seampact-axum/src/reply.rs	unexpected_error	function	private	3	
+sym	rust/seampact-axum/src/reply.rs	unsendable_header	function	private	3	Names the header without its value, which may be a credential.
+file	rust/seampact-axum/src/request.rs	A request of axum, as the runtime reads it.
+sym	rust/seampact-axum/src/request.rs	UNREADABLE_RULE	constant	private		The rule a body that ends too early breaks, as on every seampact server.
+sym	rust/seampact-axum/src/request.rs	is_over_limit	function	private	2	The limit of `to_bytes` is the direct source of its error, the one of a layer of the app a deeper one.
+sym	rust/seampact-axum/src/request.rs	nested_router	function	private	2	
+sym	rust/seampact-axum/src/request.rs	open_request	function	pub		Decodes all that comes before the body, from the path and the query as the client sent them.
+sym	rust/seampact-axum/src/request.rs	read_body	function	pub		Reads the body, never past the contract's limit, and completes the request with it.
+sym	rust/seampact-axum/src/request.rs	read_refusal	function	private	2	Any other error than a limit is a client that left or that cut its chunks badly.
+sym	rust/seampact-axum/src/request.rs	request_headers	function	pub		The header fields of a request, their values as the bytes received.

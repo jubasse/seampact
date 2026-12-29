@@ -1,0 +1,24 @@
+[package]
+name = "seampact-axum"
+description = "The steps the seampact axum target runs between axum and an app's handlers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum.workspace = true
+futures-util.workspace = true
+http-body-util.workspace = true
+seampact-runtime.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+axum = { workspace = true, features = ["http1"] }
+serde_json.workspace = true
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+
+[lints]
+workspace = true
