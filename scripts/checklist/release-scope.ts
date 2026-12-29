@@ -115,6 +115,11 @@ const refusedForm = (form: string, targets: readonly string[]): ItemDeferred => 
   reason: `1.0 refuses ${form} by name at generation on ${targets.join(", ")}`,
 });
 
+// Laravel writes the record wire (`$collection` and the item ids), so it serves what the others refuse.
+const SERVERS_WITHOUT_RECORD_WIRE = SERVERS_WITH_TESTED_REFUSALS.filter(
+  (target) => target !== "laravel",
+);
+
 const refusedOnEveryServer = (form: string): ItemDeferred => ({
   targets: SERVERS_WITH_TESTED_REFUSALS,
   refusedOn: SERVERS_WITH_TESTED_REFUSALS,
@@ -173,9 +178,12 @@ export const ITEMS_DEFERRED: ReadonlyMap<string, ItemDeferred> = indexItemsDefer
   ],
   [
     "CHK-129",
-    refusedOnEveryServer(
-      "a page or an item that writes the `$collection`, `$resource` or item id slots (JSON:API, HAL, JSON-LD)",
-    ),
+    {
+      targets: SERVERS_WITHOUT_RECORD_WIRE,
+      refusedOn: SERVERS_WITHOUT_RECORD_WIRE,
+      reason:
+        "1.0 refuses a page or an item that writes the `$collection`, `$resource` or item id slots (JSON:API, HAL, JSON-LD) by name at generation; Laravel writes the JSON:API record slots",
+    },
   ],
   ["CHK-131", refusedOnEveryServer("a signature scheme verified by the application")],
   ["CHK-132", refusedOnEveryServer("query API key and HTTP Basic schemes")],

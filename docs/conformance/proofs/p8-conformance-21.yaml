@@ -26,6 +26,8 @@ proofs:
       - 'fetch: crates/generators/tests/validator_and_client_refusals.rs#every_http_client_refuses_the_hal_member_templates_of_a_success_body'
       - 'axios: crates/generators/tests/validator_and_client_refusals.rs#every_http_client_refuses_the_hal_member_templates_of_a_success_body'
   - id: CHK-129
+    tests:
+      - 'laravel: crates/cli/tests/pack_jsonapi_golden.rs#the_jsonapi_pack_generates_for_laravel_with_record_slots_and_page_links'
     refusals:
       - 'nestjs: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'
       - 'fastify: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'
@@ -33,7 +35,6 @@ proofs:
       - 'adonis: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'
       - 'hono: crates/generators/tests/node_server_refusals.rs#a_page_body_the_boundary_does_not_render_is_refused_on_every_node_server'
       - 'spring-boot: crates/plan/src/server_forms/reader/tests.rs#a_target_that_does_not_write_the_record_wire_refuses_its_media_envelope_and_page_slots'
-      - 'laravel: php/codegen/tests/KeptFormsTest.php#testAPageBodyWritingSlotsThePageReplyDoesNotFillIsRefusedByName'
       - 'symfony: crates/plan/src/server_forms/reader/tests.rs#a_target_that_does_not_write_the_record_wire_refuses_its_media_envelope_and_page_slots'
       - 'fastapi: crates/plan/src/server_forms/reader/tests.rs#a_target_that_does_not_write_the_record_wire_refuses_its_media_envelope_and_page_slots'
       - 'drf: crates/plan/src/server_forms/reader/tests.rs#a_page_body_writing_slots_the_page_reply_does_not_fill_is_refused_by_name'

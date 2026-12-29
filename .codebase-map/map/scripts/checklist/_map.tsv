@@ -103,6 +103,7 @@ sym	scripts/checklist/release-scope.ts	PHP_AND_PYTHON_SERVERS	constant	private
 sym	scripts/checklist/release-scope.ts	PYTHON_SERVERS	constant	private		
 sym	scripts/checklist/release-scope.ts	RELEASE_SCOPE_FILE	constant	export		
 sym	scripts/checklist/release-scope.ts	SCALE_CAPACITY	constant	private		
+sym	scripts/checklist/release-scope.ts	SERVERS_WITHOUT_RECORD_WIRE	constant	private		Laravel writes the record wire (`$collection` and the item ids), so it serves what the others refuse.
 sym	scripts/checklist/release-scope.ts	SERVERS_WITH_TESTED_REFUSALS	constant	export		
 sym	scripts/checklist/release-scope.ts	UNKNOWN_KEYS_POLICIES	constant	private		
 sym	scripts/checklist/release-scope.ts	VALIDATORS	constant	private		
