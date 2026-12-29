@@ -12,8 +12,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 use seampact_family_rust::{
-    MODULE_LINTS, contract_module, hooks_module, operations_module, rules_module, rust_names,
-    schemas_module, validate_module,
+    MODULE_LINTS, contract_module, handlers_module, hooks_module, operations_module, rules_module,
+    rust_names, schemas_module, validate_module,
 };
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
@@ -35,6 +35,7 @@ const REQUESTS_TEST: &str = include_str!("compiled/requests.rs");
 const OUTCOMES_TEST: &str = include_str!("compiled/outcomes.rs");
 const RULES_TEST: &str = include_str!("compiled/rules.rs");
 const PRINCIPALS_TEST: &str = include_str!("compiled/principals.rs");
+const HANDLERS_TEST: &str = include_str!("compiled/handlers.rs");
 const HOOKS_TEST: &str = include_str!("compiled/hooks.rs");
 const CONTRACT_TEST: &str = include_str!("compiled/contract.rs");
 /// Where a service serves its api, before the paths of the contract.
@@ -227,6 +228,7 @@ struct Modules {
     validation: String,
     rules: String,
     hooks: String,
+    handlers: String,
 }
 
 fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
@@ -247,7 +249,11 @@ fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
     assert_eq!(refusals, []);
 
     let mut refusals = Refusals::new(TargetId::new("axum"));
-    let rules = rules_module(ir, &rust_names(ir, &mut refusals)?);
+    let names = rust_names(ir, &mut refusals)?;
+    let rules = rules_module(ir, &names);
+    let handlers = handlers_module(ir, &names);
+
+    assert_eq!(refusals.into_refusals(), []);
 
     Ok(Modules {
         schemas,
@@ -255,6 +261,7 @@ fn printed_modules(ir: &ContractIr) -> TestResult<Modules> {
         validation,
         rules,
         hooks,
+        handlers,
     })
 }
 
@@ -291,7 +298,7 @@ fn crate_with(
     fs::write(
         root.join("src/lib.rs"),
         format!(
-            "{MODULE_LINTS}\npub mod access;\nmod agreement;\nmod contract;\npub mod hooks;\npub mod operations;\npub mod rules;\npub mod schemas;\nmod validate;\n"
+            "{MODULE_LINTS}\npub mod access;\nmod agreement;\nmod contract;\npub mod handlers;\npub mod hooks;\npub mod operations;\npub mod rules;\npub mod schemas;\nmod validate;\n"
         ),
     )?;
     fs::write(root.join("src/main.rs"), APP)?;
@@ -311,9 +318,12 @@ fn crate_with(
     fs::write(root.join("src/hooks.rs"), &every_form.hooks)?;
     fs::write(
         root.join("src/access/mod.rs"),
-        "mod contract;\n#[cfg(test)]\nmod contract_test;\npub mod hooks;\npub mod operations;\n#[cfg(test)]\nmod principals;\npub mod schemas;\nmod validate;\n",
+        "mod contract;\n#[cfg(test)]\nmod contract_test;\npub mod handlers;\npub mod hooks;\npub mod operations;\n#[cfg(test)]\nmod principals;\npub mod schemas;\nmod validate;\n",
     )?;
+    fs::write(root.join("src/handlers.rs"), &every_form.handlers)?;
     fs::write(root.join("src/access/hooks.rs"), &with_guest.hooks)?;
+    fs::write(root.join("src/access/handlers.rs"), &with_guest.handlers)?;
+    fs::write(root.join("tests/handlers.rs"), HANDLERS_TEST)?;
     fs::write(
         root.join("src/access/operations.rs"),
         &with_guest.operations,
@@ -379,7 +389,9 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
             "src/schemas.rs",
             "src/operations.rs",
             "src/rules.rs",
+            "src/handlers.rs",
             "src/hooks.rs",
+            "src/access/handlers.rs",
             "src/access/contract.rs",
             "src/access/hooks.rs",
             "src/contract.rs",
@@ -1323,6 +1335,81 @@ fn the_version_of_a_write_is_read_from_its_header() -> TestResult {
 
     assert_eq!(refusals, []);
     assert!(contract.contains("operation.with_version_header(\"if-match\")"));
+
+    Ok(())
+}
+
+fn printed_handlers(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+    let text = handlers_module(ir, &names);
+
+    Ok((text, refusals.into_refusals()))
+}
+
+#[test]
+fn an_app_writes_its_handlers_in_one_trait_per_resource() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        *json_at_mut(operation_mut(document, "updateTask")?, "/docs")? =
+            json!({ "summary": "Changes a task." });
+
+        operation_mut(document, "updateTask")?["deprecated"] = json!({ "since": "2026-01-01", "sunset": "2027-01-01", "origin": { "layer": "api", "pointer": "" } });
+
+        Ok(())
+    })?;
+    let (handlers, refusals) = printed_handlers(&ir)?;
+    let traits: Vec<&str> = handlers
+        .lines()
+        .filter_map(|line| line.strip_prefix("pub trait ")?.split(':').next())
+        .collect();
+
+    assert_eq!(refusals, []);
+    assert_eq!(
+        traits,
+        [
+            "TasksEndpoints",
+            "DraftsEndpoints",
+            "ChannelsEndpoints",
+            "PreferencesEndpoints",
+            "AppEndpoints",
+            "HooksEndpoints",
+        ]
+    );
+    assert!(
+        handlers.contains(
+            "    /// Answers `updateTask`.
+    ///
+    /// Changes a task.
+    ///
+    /// Deprecated.
+    fn update_task(
+        &self,
+        context: operations::UpdateTaskContext<Self::ChannelScope>,
+        input: operations::UpdateTaskInput,
+    ) -> impl Future<Output = Result<operations::UpdateTaskResult, operations::UpdateTaskErrors>> + Send;
+"
+        ),
+        "{handlers}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn two_resources_with_one_handler_trait_are_refused() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        operation_mut(document, "health")?["resource"] = json!({ "type": "get2" });
+        operation_mut(document, "getDraft")?["resource"] = json!({ "type": "get-2" });
+
+        Ok(())
+    })?;
+    let (_, refusals) = printed_handlers(&ir)?;
+    let codes: Vec<&str> = refusals
+        .iter()
+        .map(|refusal| refusal.code.as_str())
+        .collect();
+
+    assert_eq!(codes, ["name.collision"]);
 
     Ok(())
 }

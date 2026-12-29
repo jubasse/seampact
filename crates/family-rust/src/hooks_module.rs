@@ -277,32 +277,5 @@ fn hook_method(body: &mut RustWriter, hook: &Hook<'_>) {
         );
     });
 
-    let answer = format!("{}<{}>", hook.answer, hook.answer_arguments.join(", "));
-    let output = format!(") -> impl Future<Output = {answer}");
-    let ending = format!("{output}>");
-
-    // `rustfmt` does not count the bound that follows.
-    if body.fits(&ending) {
-        body.line(&format!("{ending} + Send;"));
-
-        return;
-    }
-
-    // Nor the last bracket, but it then moves the bound.
-    if body.fits(&output) {
-        body.line(&ending);
-        body.line("+ Send;");
-
-        return;
-    }
-
-    body.line(") -> impl Future<");
-    body.indented(|output| {
-        output.type_arguments(
-            &format!("Output = {}<", hook.answer),
-            &hook.answer_arguments,
-            ">,",
-        );
-    });
-    body.line("> + Send;");
+    body.future_answer(hook.answer, &hook.answer_arguments);
 }

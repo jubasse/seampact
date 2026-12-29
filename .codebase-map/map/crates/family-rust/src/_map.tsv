@@ -56,6 +56,11 @@ sym	crates/family-rust/src/doc_comment.rs	escaped	function	private	2	`text` with
 sym	crates/family-rust/src/doc_comment.rs	is_list_item	function	private	2	
 sym	crates/family-rust/src/doc_comment.rs	url	function	private	4	The URL `text` starts with, without the punctuation that ends its sentence.
 sym	crates/family-rust/src/doc_comment.rs	visible	function	private	2	`line` with its tabs as spaces, and each character that does not show as its escape: the compiler refuses one that changes the direction ...
+file	crates/family-rust/src/handlers_module.rs	The `handlers` module: a trait per resource, with the method the app writes for each of its operations.
+sym	crates/family-rust/src/handlers_module.rs	IMPORTS	constant	private		`Future` is imported for an app whose edition has it in no prelude.
+sym	crates/family-rust/src/handlers_module.rs	endpoints_trait	function	private	2	
+sym	crates/family-rust/src/handlers_module.rs	handler_method	function	private	2	
+sym	crates/family-rust/src/handlers_module.rs	handlers_module	function	pub		The text of the `handlers` module of `ir`: a trait per resource, or per surface for what belongs to none.
 file	crates/family-rust/src/hooks_module.rs	The `hooks` module: the trait of the app's access hooks, with what each hook is asked and what it denies with.
 sym	crates/family-rust/src/hooks_module.rs	Hook	struct	private		One hook of the api.
 sym	crates/family-rust/src/hooks_module.rs	HooksModule	struct	private	2	
@@ -74,6 +79,7 @@ file	crates/family-rust/src/lib.rs	The Rust server library the axum and actix-we
 sym	crates/family-rust/src/lib.rs	access_types	module	private		
 sym	crates/family-rust/src/lib.rs	contract_module	module	private		
 sym	crates/family-rust/src/lib.rs	doc_comment	module	private		
+sym	crates/family-rust/src/lib.rs	handlers_module	module	private		
 sym	crates/family-rust/src/lib.rs	hooks_module	module	private		
 sym	crates/family-rust/src/lib.rs	module_lints	module	private		
 sym	crates/family-rust/src/lib.rs	operations_module	module	private		
@@ -178,6 +184,7 @@ sym	crates/family-rust/src/rust_names.rs	Scope.planned_name	method	private	4
 sym	crates/family-rust/src/rust_names.rs	Scope.role_name	method	private	3	
 sym	crates/family-rust/src/rust_names.rs	Scope.take	method	private	3	
 sym	crates/family-rust/src/rust_names.rs	Scope.type_name	method	private	11	The name of a type of the operation whose name has these `segments`.
+sym	crates/family-rust/src/rust_names.rs	endpoints_names	module	private		
 sym	crates/family-rust/src/rust_names.rs	enum_variants	function	private	4	
 sym	crates/family-rust/src/rust_names.rs	hook_names	module	private		
 sym	crates/family-rust/src/rust_names.rs	object_fields	function	private	2	
@@ -235,7 +242,8 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.declaration	method	pub(crat
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.field	method	pub	2	Writes the public field `name` of a struct.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.filled_lines	method	private	2	Writes `items` with a comma after each, as many to a line as fit.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.finish	method	pub		The text of the file.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub(crate)	8	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub(crate)	10	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.future_answer	method	pub(crate)		Writes the end of a method of a trait, from its closing parenthesis: a future of `answer<arguments>`.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.generic_block	method	pub(crate)		Writes the block of an item with type parameters.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.head_and_content	method	private	3	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.indented	method	pub		Writes `body` one level deeper.

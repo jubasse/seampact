@@ -1,4 +1,7 @@
 dir	crates/family-rust/src/rust_names		
+file	crates/family-rust/src/rust_names/endpoints_names.rs	The Rust names of the handler traits of an api: one per resource, and one per surface for what belongs to none.
+sym	crates/family-rust/src/rust_names/endpoints_names.rs	EndpointsNames	struct	pub		The trait of the handlers of one resource.
+sym	crates/family-rust/src/rust_names/endpoints_names.rs	endpoints_names	function	pub(super)		
 file	crates/family-rust/src/rust_names/hook_names.rs	The Rust names of the hooks of an api: a method per identity, right, rule and scope its operations use.
 sym	crates/family-rust/src/rust_names/hook_names.rs	HookMethodNames	struct	pub	5	The names of one hook.
 sym	crates/family-rust/src/rust_names/hook_names.rs	HookNames	struct	pub		The names of the `hooks` module of an api.

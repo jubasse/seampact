@@ -193,6 +193,8 @@ pub fn router<S, A, H, R, I>(
 ) -> Result<Router<S>, BootError>
 ```
 
+An operation without a resource is in the trait of its surface (`AppEndpoints`), as on the other servers.
+
 On actix-web the traits drop `Send`, `Sync` and `+ Send`, while the boxed errors keep theirs; `schemas.rs`, `operations.rs` and `validate.rs` are the same text. The app writes `async fn` in its `impl` on both.
 
 ### Names and types

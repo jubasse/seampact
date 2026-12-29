@@ -143,6 +143,36 @@ impl RustWriter {
         self.list(opening, arguments, closing, LINE_WIDTH, LastItem::WithComma);
     }
 
+    /// Writes the end of a method of a trait, from its closing parenthesis: a future of `answer<arguments>`.
+    pub(crate) fn future_answer(&mut self, answer: &str, arguments: &[String]) {
+        let output = format!(
+            ") -> impl Future<Output = {answer}<{}>",
+            arguments.join(", ")
+        );
+        let ending = format!("{output}>");
+
+        // `rustfmt` does not count the bound that follows.
+        if self.fits(&ending) {
+            self.line(&format!("{ending} + Send;"));
+
+            return;
+        }
+
+        // Nor the last bracket, but it then moves the bound.
+        if self.fits(&output) {
+            self.line(&ending);
+            self.line("+ Send;");
+
+            return;
+        }
+
+        self.line(") -> impl Future<");
+        self.indented(|inner| {
+            inner.type_arguments(&format!("Output = {answer}<"), arguments, ">,");
+        });
+        self.line("> + Send;");
+    }
+
     /// Writes the block of an item with type parameters. `body` writes something.
     pub(crate) fn generic_block(
         &mut self,

@@ -4,6 +4,7 @@
 mod access_types;
 mod contract_module;
 mod doc_comment;
+mod handlers_module;
 mod hooks_module;
 mod module_lints;
 mod operations_module;
@@ -19,13 +20,14 @@ mod schemas_module;
 mod validate_module;
 
 pub use contract_module::contract_module;
+pub use handlers_module::handlers_module;
 pub use hooks_module::hooks_module;
 pub use module_lints::MODULE_LINTS;
 pub use operations_module::operations_module;
 pub use rules_module::rules_module;
 pub use rust_names::{
-    HookMethodNames, HookNames, InputPartNames, OperationInputNames, OperationOutcomeNames,
-    ResponseNames, RustNames, ScopeValueNames, rust_names,
+    EndpointsNames, HookMethodNames, HookNames, InputPartNames, OperationInputNames,
+    OperationOutcomeNames, ResponseNames, RustNames, ScopeValueNames, rust_names,
 };
 pub use rust_types::RustTypes;
 pub use rust_writer::{RustWriter, string_literal};
