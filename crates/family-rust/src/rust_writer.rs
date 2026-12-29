@@ -143,6 +143,17 @@ impl RustWriter {
         self.list(opening, arguments, closing, LINE_WIDTH, LastItem::WithComma);
     }
 
+    /// Writes the signature of a function, whose `opening` ends with its parenthesis and whose `closing` starts with it.
+    pub fn signature(&mut self, opening: &str, parameters: &[String], closing: &str) {
+        self.list(
+            opening,
+            parameters,
+            closing,
+            LINE_WIDTH,
+            LastItem::WithComma,
+        );
+    }
+
     /// Writes the end of a method of a trait, from its closing parenthesis: a future of `answer<arguments>`.
     pub(crate) fn future_answer(&mut self, answer: &str, arguments: &[String]) {
         let output = format!(
@@ -195,13 +206,7 @@ impl RustWriter {
     }
 
     /// Writes `head`, then a call, on the line below when its opening does not fit beside `head`.
-    pub(crate) fn call_after(
-        &mut self,
-        head: &str,
-        opening: &str,
-        arguments: &[String],
-        closing: &str,
-    ) {
+    pub fn call_after(&mut self, head: &str, opening: &str, arguments: &[String], closing: &str) {
         let written = arguments.join(", ");
         let is_one_line = written.chars().count() <= call_width(arguments);
         let beside_head = if is_one_line {
@@ -370,7 +375,7 @@ impl RustWriter {
     }
 
     /// Writes `let name = value;`, the value on its own line when both do not fit on one.
-    pub(crate) fn binding(&mut self, name: &str, value: &str) {
+    pub fn binding(&mut self, name: &str, value: &str) {
         self.head_and_content(&format!("let {name} ="), value, ";");
     }
 
@@ -431,7 +436,9 @@ impl RustWriter {
         self.line(closing);
     }
 
-    pub(crate) fn fits(&self, line: &str) -> bool {
+    /// Whether `line` fits at the current depth.
+    #[must_use]
+    pub fn fits(&self, line: &str) -> bool {
         self.depth * INDENT.len() + line.chars().count() <= LINE_WIDTH
     }
 }

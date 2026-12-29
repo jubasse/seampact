@@ -3,9 +3,11 @@
 
 pub mod agreement;
 mod every_form;
+mod rust_crate;
 
 use std::error::Error;
 
+pub use rust_crate::{assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file};
 use seampact_ir::{ContractIr, Operation};
 use seampact_target::{Generated, Link, Refusal, TargetFailure};
 use serde_json::{Value, json};

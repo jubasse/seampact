@@ -1,0 +1,212 @@
+//! What the router needs of one operation, and the refusal of the forms it does not serve yet.
+
+use seampact_code_model::principal_schema;
+use seampact_family_rust::{HookMethodNames, OperationOutcomeNames, RustNames, takes_input_rules};
+use seampact_ir::{Access, ContractIr, HttpMethod, Identity, IdentityId, Operation};
+use seampact_plan::server_forms::{OPERATION_FIX, Refusals};
+use seampact_target::IrLocation;
+
+/// The release of the target that serves the operations of a whole api.
+const CORE_RELEASE: &str = "axum-2";
+/// The release of the target that serves the other forms.
+const LAST_RELEASE: &str = "axum-3";
+
+/// One operation, by the names its route calls.
+pub(super) struct PlannedRoute<'run> {
+    pub(super) id: &'run str,
+    /// The path as the contract writes it.
+    pub(super) path: &'run str,
+    /// The function of `axum::routing`, and the method of its `MethodRouter`.
+    pub(super) method: &'static str,
+    /// The function of the operation in every module.
+    pub(super) function: &'run str,
+    /// The start of the names of its tables.
+    pub(super) table_prefix: String,
+    pub(super) endpoints_trait: &'run str,
+    pub(super) outcomes: &'run OperationOutcomeNames,
+    pub(super) caller: Caller<'run>,
+    pub(super) takes_input_rules: bool,
+}
+
+/// Who may call an operation.
+pub(super) enum Caller<'run> {
+    Anyone,
+    Authenticated {
+        hook: &'run HookMethodNames,
+        /// The type of the principal.
+        principal: &'run str,
+        proof: Proof,
+    },
+}
+
+/// What an authenticate hook judges.
+pub(super) enum Proof {
+    Credentials,
+    /// The bytes of the body, which a signature vouches for.
+    RawBody,
+}
+
+/// The route of `operation`, none when a form or a name of it is refused.
+pub(super) fn planned_route<'run>(
+    ir: &'run ContractIr,
+    names: &'run RustNames,
+    operation: &'run Operation,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> Option<PlannedRoute<'run>> {
+    let is_served = refuse_waiting_forms(operation, at, refusals);
+    let method = routing_method(operation, at, refusals);
+
+    if !is_served {
+        return None;
+    }
+
+    // A name `RustNames` lacks was refused there.
+    let id = operation.id.as_str();
+    let endpoints = names
+        .endpoints
+        .iter()
+        .find(|endpoints| endpoints.operations.contains(id))?;
+
+    Some(PlannedRoute {
+        id,
+        path: &operation.path,
+        method: method?,
+        function: names.operation_functions.get(id)?,
+        table_prefix: names.table_prefix(id)?,
+        endpoints_trait: &endpoints.trait_name,
+        outcomes: names.operation_outcomes.get(id)?,
+        caller: planned_caller(ir, names, operation)?,
+        takes_input_rules: takes_input_rules(operation),
+    })
+}
+
+/// Refuses the forms of `operation` the router has no step for, and answers whether it has none.
+fn refuse_waiting_forms(operation: &Operation, at: &IrLocation, refusals: &mut Refusals) -> bool {
+    let forms = [
+        (
+            matches!(operation.access, Access::Optional(_)),
+            "access.optional",
+            "An identity a request may leave out",
+            "access",
+            CORE_RELEASE,
+        ),
+        (
+            !operation.principal_requires.is_empty(),
+            "access.principalRequires",
+            "A requirement on the principal",
+            "principalRequires",
+            CORE_RELEASE,
+        ),
+        (
+            !operation.scopes.is_empty(),
+            "access.scopes",
+            "An operation inside a scope",
+            "scopes",
+            CORE_RELEASE,
+        ),
+        (
+            !operation.requires.is_empty(),
+            "access.requires",
+            "An operation that asks a right or a rule",
+            "requires",
+            CORE_RELEASE,
+        ),
+        (
+            operation.idempotency.is_some(),
+            "idempotency",
+            "An operation whose retries are safe",
+            "idempotency",
+            CORE_RELEASE,
+        ),
+        (
+            operation.concurrency.is_some(),
+            "concurrency",
+            "A write that names the version it changes",
+            "concurrency",
+            CORE_RELEASE,
+        ),
+        (
+            !operation.field_rights.is_empty(),
+            "fieldRights",
+            "A member that asks a right",
+            "fieldRights",
+            LAST_RELEASE,
+        ),
+        (
+            operation.paging.is_some(),
+            "paging",
+            "Paging",
+            "paging",
+            LAST_RELEASE,
+        ),
+        (
+            operation.relays.is_some(),
+            "relays",
+            "An operation that relays another api",
+            "relays",
+            LAST_RELEASE,
+        ),
+    ];
+    let mut is_served = true;
+
+    for (is_present, form, description, member, release) in forms {
+        if is_present {
+            refusals.waiting_for_release(
+                form,
+                description,
+                &at.below(&[member]),
+                release,
+                OPERATION_FIX,
+            );
+            is_served = false;
+        }
+    }
+
+    is_served
+}
+
+/// The name axum gives the method of `operation`. Its `get` answers `HEAD` too.
+fn routing_method(
+    operation: &Operation,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> Option<&'static str> {
+    match &operation.method {
+        HttpMethod::Get => Some("get"),
+        HttpMethod::Post => Some("post"),
+        HttpMethod::Put => Some("put"),
+        HttpMethod::Patch => Some("patch"),
+        HttpMethod::Delete => Some("delete"),
+        HttpMethod::Unknown(unknown) => {
+            refusals.unknown_value(&at.below(&["method"]), unknown.as_str());
+
+            None
+        }
+    }
+}
+
+/// Who calls `operation`, none for an access or an identity the `contract` module refuses.
+fn planned_caller<'run>(
+    ir: &'run ContractIr,
+    names: &'run RustNames,
+    operation: &'run Operation,
+) -> Option<Caller<'run>> {
+    let identity: &IdentityId = match &operation.access {
+        Access::Public(_) => return Some(Caller::Anyone),
+        Access::Identity(access) => &access.identity,
+        Access::Optional(_) | Access::Unknown(_) => return None,
+    };
+    let proof = match ir.identities.get(identity.as_str())? {
+        Identity::Credential(_) => Proof::Credentials,
+        Identity::Signed(_) => Proof::RawBody,
+        Identity::Unknown(_) => return None,
+    };
+    let schema = principal_schema(ir, identity)?;
+
+    Some(Caller::Authenticated {
+        hook: names.hooks.identities.get(identity.as_str())?,
+        principal: names.schema_types.get(schema.as_str())?,
+        proof,
+    })
+}

@@ -1,0 +1,22 @@
+dir	crates/gen-axum/src		The `axum` target: per api one module of the app, whose t...
+sub	crates/gen-axum/src/router_module	
+file	crates/gen-axum/src/lib.rs	The `axum` target: per api one module of the app, whose types, traits and tables `seampact-family-rust` writes and whose router this crat...
+sym	crates/gen-axum/src/lib.rs	router_module	module	private		
+file	crates/gen-axum/src/router_module.rs	The `router` module: the axum router of an api, with the steps around each of its handlers.
+sym	crates/gen-axum/src/router_module.rs	AXUM_SYNTAX	variable	private		axum panics on a static segment that starts with `:` or `*`.
+sym	crates/gen-axum/src/router_module.rs	Bounds	struct	private	2	The traits of what the app gives, as the module names them.
+sym	crates/gen-axum/src/router_module.rs	Bounds.write	method	private	2	Writes the bounds of the three parameters, inside a `where`.
+sym	crates/gen-axum/src/router_module.rs	CHAIN_WIDTH	constant	private		The widest chain of three calls or more `rustfmt` keeps on one line (`chain_width`).
+sym	crates/gen-axum/src/router_module.rs	CRATE_IMPORTS	constant	private		
+sym	crates/gen-axum/src/router_module.rs	REQUEST_VIEW	constant	pub		The type through which a hook sees the request, as the `hooks` module names it.
+sym	crates/gen-axum/src/router_module.rs	ROUTER_DOC	constant	private		
+sym	crates/gen-axum/src/router_module.rs	SERVER_PATH	constant	private		How the routes name one of their functions.
+sym	crates/gen-axum/src/router_module.rs	planned_route	module	private		
+sym	crates/gen-axum/src/router_module.rs	positional_path	function	private	2	`path` with its parameters named `{p1}`, `{p2}`.
+sym	crates/gen-axum/src/router_module.rs	route_steps	module	private		
+sym	crates/gen-axum/src/router_module.rs	router_module	function	pub		The text of the `router` module of `ir`, whose paths are under `mount`: a constructor that takes the app's handlers, hooks and input rule...
+sym	crates/gen-axum/src/router_module.rs	routes_by_shape	function	private	2	The routes of each path, its parameters named by their place, the most specific path first.
+sym	crates/gen-axum/src/router_module.rs	write_constructor	function	private	2	
+sym	crates/gen-axum/src/router_module.rs	write_imports	function	private	2	
+sym	crates/gen-axum/src/router_module.rs	write_method_router	function	private	2	
+sym	crates/gen-axum/src/router_module.rs	write_route	function	private	2	Writes `.route(path, get(..).post(..))`.

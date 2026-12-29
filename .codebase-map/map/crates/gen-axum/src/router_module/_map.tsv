@@ -1,0 +1,16 @@
+dir	crates/gen-axum/src/router_module		
+file	crates/gen-axum/src/router_module/planned_route.rs	What the router needs of one operation, and the refusal of the forms it does not serve yet.
+sym	crates/gen-axum/src/router_module/planned_route.rs	CORE_RELEASE	constant	private		The release of the target that serves the operations of a whole api.
+sym	crates/gen-axum/src/router_module/planned_route.rs	Caller	enum	pub(super)	2	Who may call an operation.
+sym	crates/gen-axum/src/router_module/planned_route.rs	LAST_RELEASE	constant	private		The release of the target that serves the other forms.
+sym	crates/gen-axum/src/router_module/planned_route.rs	PlannedRoute	struct	pub(super)		One operation, by the names its route calls.
+sym	crates/gen-axum/src/router_module/planned_route.rs	Proof	enum	pub(super)	2	What an authenticate hook judges.
+sym	crates/gen-axum/src/router_module/planned_route.rs	planned_caller	function	private	2	Who calls `operation`, none for an access or an identity the `contract` module refuses.
+sym	crates/gen-axum/src/router_module/planned_route.rs	planned_route	function	pub(super)		The route of `operation`, none when a form or a name of it is refused.
+sym	crates/gen-axum/src/router_module/planned_route.rs	refuse_waiting_forms	function	private	2	Refuses the forms of `operation` the router has no step for, and answers whether it has none.
+sym	crates/gen-axum/src/router_module/planned_route.rs	routing_method	function	private	2	The name axum gives the method of `operation`.
+file	crates/gen-axum/src/router_module/route_steps.rs	The function of one route: the steps from the request to the handler, and from its answer to the reply.
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_authentication	function	private	2	
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_context	function	private	2	Writes what the handler is told of the call.
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_route_steps	function	pub(super)		Writes the function of `route`.
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_steps	function	private	2	

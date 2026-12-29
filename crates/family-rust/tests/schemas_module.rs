@@ -9,7 +9,6 @@
 use std::fmt::Write as _;
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Output};
 
 use seampact_family_rust::{
     MODULE_LINTS, contract_module, handlers_module, hooks_module, operations_module, rules_module,
@@ -21,14 +20,13 @@ use seampact_target::{Refusal, TargetId};
 use seampact_target_testing::agreement::TableRow;
 use seampact_target_testing::{
     TestResult, add_declaration, add_enum, add_object, add_schema, agreement,
-    answer_every_written_form, contract_with_every_form_and_length, json_at_mut, operation_mut,
-    property, push, reference, reference_ir, reference_ir_with, reject_stripped_fields, text,
-    with_members,
+    answer_every_written_form, assert_succeeds, cargo, cargo_doc, check_format,
+    contract_with_every_form_and_length, copy_rust_lock_file, json_at_mut, operation_mut, property,
+    push, reference, reference_ir, reference_ir_with, reject_stripped_fields, text, with_members,
 };
 use serde_json::{Value, json};
 
 const RUNTIME_CRATE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/seampact-runtime");
-const RUNTIME_LOCK_FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/Cargo.lock");
 const WIRE_NAMES_TEST: &str = include_str!("compiled/wire_names.rs");
 const READERS_TEST: &str = include_str!("compiled/readers.rs");
 const REQUESTS_TEST: &str = include_str!("compiled/requests.rs");
@@ -212,15 +210,6 @@ fn write_tables(root: &Path, every_form: &ContractIr, with_guest: &ContractIr) -
     Ok(())
 }
 
-fn assert_succeeds(what: &str, output: &Output) {
-    assert!(
-        output.status.success(),
-        "{what} failed:\n{}{}",
-        String::from_utf8_lossy(&output.stdout),
-        String::from_utf8_lossy(&output.stderr)
-    );
-}
-
 /// The modules generated from a contract.
 struct Modules {
     schemas: String,
@@ -294,7 +283,7 @@ fn crate_with(
     )?;
     fs::write(root.join("framework-view/src/lib.rs"), FRAMEWORK_VIEW)?;
     fs::write(root.join("Cargo.toml"), manifest)?;
-    fs::copy(RUNTIME_LOCK_FILE, root.join("Cargo.lock"))?;
+    copy_rust_lock_file(&root)?;
     fs::write(
         root.join("src/lib.rs"),
         format!(
@@ -350,25 +339,6 @@ fn crate_with(
     Ok(root)
 }
 
-/// `cargo doc` of the crate, where a warning is an error.
-fn cargo_doc(root: &Path) -> std::io::Result<Output> {
-    Command::new("cargo")
-        .args(["doc", "--no-deps", "--lib"])
-        .current_dir(root)
-        .env("CARGO_TARGET_DIR", root.join("target"))
-        .env("RUSTDOCFLAGS", "-D warnings")
-        .output()
-}
-
-fn cargo(root: &Path, arguments: &[&str]) -> std::io::Result<Output> {
-    Command::new("cargo")
-        .args(arguments)
-        .current_dir(root)
-        .env("CARGO_TARGET_DIR", root.join("target"))
-        .env_remove("RUSTFLAGS")
-        .output()
-}
-
 #[test]
 fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
     let every_form_ir = contract_with_every_form_and_length()?;
@@ -381,11 +351,9 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
 
     write_tables(&root, &every_form_ir, &with_guest_ir)?;
 
-    let formatting = Command::new("rustfmt")
-        .args([
-            "--edition",
-            "2024",
-            "--check",
+    let formatting = check_format(
+        &root,
+        &[
             "src/schemas.rs",
             "src/operations.rs",
             "src/rules.rs",
@@ -400,9 +368,8 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
             "src/agreement/rules.rs",
             "src/agreement/schemas.rs",
             "src/agreement/validate.rs",
-        ])
-        .current_dir(&root)
-        .output()?;
+        ],
+    )?;
 
     assert_succeeds("rustfmt --check", &formatting);
 

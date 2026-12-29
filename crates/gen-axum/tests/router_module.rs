@@ -1,0 +1,252 @@
+//! The router of the reference contract's operations that are public or ask one identity: `rustfmt` leaves it as it is,
+//! clippy accepts it, and it serves requests (`compiled/served.rs`). The other forms are refused by name.
+
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use seampact_family_rust::{
+    MODULE_LINTS, contract_module, handlers_module, hooks_module, operations_module, rules_module,
+    rust_names, schemas_module, validate_module,
+};
+use seampact_gen_axum::{REQUEST_VIEW, router_module};
+use seampact_ir::ContractIr;
+use seampact_plan::server_forms::Refusals;
+use seampact_target::TargetId;
+use seampact_target_testing::{
+    TestResult, assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file, json_at_mut,
+    reference_ir, reference_ir_with,
+};
+use serde_json::{Value, json};
+
+const RUST_WORKSPACE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust");
+const SERVED_TEST: &str = include_str!("compiled/served.rs");
+/// Where the service serves its api, before the paths of the contract.
+const MOUNT: &str = "/tasks-service";
+const SERVED_OPERATIONS: [&str; 4] = ["health", "getDraft", "getPreferences", "payments"];
+/// Past the length at which each call that names an operation breaks.
+const LONGEST_OPERATION_NAME: usize = 60;
+
+/// A copy of `operation` under the name `id`.
+fn renamed(operation: &Value, id: &str, method: &str, path: &str) -> TestResult<Value> {
+    let mut copy = operation.clone();
+
+    *json_at_mut(&mut copy, "/id")? = json!(id);
+    *json_at_mut(&mut copy, "/name/segments")? = json!([id]);
+    *json_at_mut(&mut copy, "/method")? = json!(method);
+    *json_at_mut(&mut copy, "/path")? = json!(path);
+
+    Ok(copy)
+}
+
+/// The operations of `document`.
+fn operations_of(document: &mut Value) -> TestResult<&mut Vec<Value>> {
+    json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or_else(|| "the operations are no list".into())
+}
+
+fn has_id(operation: &Value, id: &str) -> bool {
+    operation.get("id").is_some_and(|value| value == id)
+}
+
+/// The operations the router serves, and three more: `into` on the path of `getDraft` under another parameter name,
+/// `clone` on that of `health`, and one with a long name.
+fn served_ir() -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        let operations = operations_of(document)?;
+
+        operations.retain(|operation| {
+            SERVED_OPERATIONS
+                .iter()
+                .any(|served| has_id(operation, served))
+        });
+
+        let named = |id: &str| {
+            operations
+                .iter()
+                .find(|operation| has_id(operation, id))
+                .cloned()
+                .ok_or_else(|| format!("no operation {id}"))
+        };
+        let health = named("health")?;
+        let get_draft = named("getDraft")?;
+        let mut into = renamed(&get_draft, "into", "put", "/v1/me/drafts/{draft}")?;
+        let long_name = "l".repeat(LONGEST_OPERATION_NAME);
+
+        *json_at_mut(&mut into, "/params/path/0/name")? = json!("draft");
+        operations.push(into);
+        operations.push(renamed(&health, "clone", "post", "/v1/health")?);
+        operations.push(renamed(
+            &get_draft,
+            &long_name,
+            "get",
+            "/v1/me/drafts/{draftId}/copy",
+        )?);
+
+        Ok(())
+    })
+}
+
+/// Writes the crate that holds the modules of `ir` in `tasks`, under the lock file of the runtime crates.
+fn served_crate(ir: &ContractIr) -> TestResult<PathBuf> {
+    let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("served-crate");
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+    let modules = [
+        ("schemas", schemas_module(ir, &names, &mut refusals)),
+        ("operations", operations_module(ir, &names, &mut refusals)),
+        ("validate", validate_module(ir, &names, &mut refusals)?),
+        ("rules", rules_module(ir, &names)),
+        ("handlers", handlers_module(ir, &names)),
+        (
+            "hooks",
+            hooks_module(ir, &names, REQUEST_VIEW, &mut refusals),
+        ),
+        (
+            "contract",
+            contract_module(ir, &names, MOUNT, &mut refusals),
+        ),
+        ("router", router_module(ir, &names, MOUNT, &mut refusals)),
+    ];
+
+    assert_eq!(refusals.into_refusals(), []);
+
+    let manifest = format!(
+        "[package]\nname = \"served-api\"\nversion = \"0.0.0\"\nedition = \"2024\"\n\n\
+         [dependencies]\naxum = {{ version = \"0.8\", default-features = false, features = [\"tokio\"] }}\n\
+         seampact-axum = {{ path = \"{RUST_WORKSPACE}/seampact-axum\" }}\n\
+         seampact-runtime = {{ path = \"{RUST_WORKSPACE}/seampact-runtime\" }}\n\
+         serde = {{ version = \"1\", features = [\"derive\"] }}\nserde_json = \"1\"\n\n\
+         [dev-dependencies]\ntokio = {{ version = \"1\", features = [\"macros\", \"rt\"] }}\n\
+         tower = {{ version = \"0.5\", features = [\"util\"] }}\n\n[workspace]\n"
+    );
+
+    fs::create_dir_all(root.join("src/tasks"))?;
+    fs::create_dir_all(root.join("tests"))?;
+    fs::write(root.join("Cargo.toml"), manifest)?;
+    copy_rust_lock_file(&root)?;
+    fs::write(root.join("src/lib.rs"), "pub mod tasks;\n")?;
+    fs::write(
+        root.join("src/tasks/mod.rs"),
+        format!(
+            "{MODULE_LINTS}\nmod contract;\npub mod handlers;\npub mod hooks;\npub mod operations;\npub mod router;\n\
+             pub mod rules;\npub mod schemas;\nmod validate;\n"
+        ),
+    )?;
+
+    for (name, text) in modules {
+        fs::write(root.join(format!("src/tasks/{name}.rs")), text)?;
+    }
+
+    fs::write(root.join("tests/served.rs"), SERVED_TEST)?;
+
+    Ok(root)
+}
+
+#[test]
+fn the_router_compiles_and_serves_requests() -> TestResult {
+    let root = served_crate(&served_ir()?)?;
+
+    assert_succeeds(
+        "rustfmt --check",
+        &check_format(&root, &["src/tasks/router.rs"])?,
+    );
+    assert_succeeds(
+        "cargo clippy",
+        &cargo(&root, &["clippy", "--all-targets", "--", "-D", "warnings"])?,
+    );
+    assert_succeeds("cargo doc", &cargo_doc(&root)?);
+    assert_succeeds("cargo test", &cargo(&root, &["test"])?);
+
+    Ok(())
+}
+
+/// The codes and members the router of `ir` refuses on `operation`.
+fn refused_on(ir: &ContractIr, operation: &str) -> TestResult<Vec<(String, String)>> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+
+    router_module(ir, &names, MOUNT, &mut refusals);
+
+    Ok(refusals
+        .into_refusals()
+        .into_iter()
+        .filter(|refusal| {
+            refusal
+                .operation
+                .as_ref()
+                .is_some_and(|id| id.as_str() == operation)
+        })
+        .map(|refusal| {
+            (
+                refusal.code.as_str().to_owned(),
+                refusal.member.unwrap_or_default(),
+            )
+        })
+        .collect())
+}
+
+#[test]
+fn a_form_without_its_step_is_refused_by_name() -> TestResult {
+    let ir = reference_ir("tasks")?;
+
+    for (operation, expected) in [
+        (
+            "updateTask",
+            &[
+                "access.scopes",
+                "access.requires",
+                "idempotency",
+                "concurrency",
+                "fieldRights",
+            ][..],
+        ),
+        ("listChannels", &["paging"]),
+        ("getDraft", &[]),
+    ] {
+        let codes: Vec<String> = refused_on(&ir, operation)?
+            .into_iter()
+            .map(|(code, _)| code)
+            .collect();
+        let expected: Vec<String> = expected
+            .iter()
+            .map(|form| format!("{form}.unsupported"))
+            .collect();
+
+        assert_eq!(codes, expected, "of {operation}");
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_segment_axum_reads_as_syntax_and_an_unknown_method_are_refused() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let operations = operations_of(document)?;
+
+        for operation in operations {
+            if has_id(operation, "getDraft") {
+                *json_at_mut(operation, "/path")? = json!("/v1/:drafts/{draftId}");
+            } else if has_id(operation, "health") {
+                *json_at_mut(operation, "/method")? = json!("trace");
+            }
+        }
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        refused_on(&ir, "getDraft")?
+            .into_iter()
+            .map(|(code, _)| code)
+            .collect::<Vec<_>>(),
+        ["path.segment.literal.unsupported"]
+    );
+
+    let refused = refused_on(&ir, "health")?;
+
+    assert_eq!(refused.len(), 1, "{refused:?}");
+    assert!(refused[0].1.ends_with("method"), "{refused:?}");
+
+    Ok(())
+}

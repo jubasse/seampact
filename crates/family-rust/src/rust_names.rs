@@ -61,6 +61,18 @@ pub struct RustNames {
     pub endpoints: Vec<EndpointsNames>,
 }
 
+impl RustNames {
+    /// The start of the names of the `contract` tables of `operation_id`: `UPDATE_TASK` for `UPDATE_TASK_REQUEST`.
+    ///
+    /// None for an operation whose name was refused.
+    #[must_use]
+    pub fn table_prefix(&self, operation_id: &str) -> Option<String> {
+        self.operation_functions
+            .get(operation_id)
+            .map(|function| function.trim_end_matches('_').to_uppercase())
+    }
+}
+
 /// The types of the input of one operation. A part without a member has none.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OperationInputNames {

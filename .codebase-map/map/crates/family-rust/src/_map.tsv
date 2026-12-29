@@ -152,7 +152,7 @@ sym	crates/family-rust/src/rules_module.rs	object_shape	function	private	3
 sym	crates/family-rust/src/rules_module.rs	part_entry	function	private	3	
 sym	crates/family-rust/src/rules_module.rs	rule_method	function	private	2	Writes the method that holds the app's rules on one operation.
 sym	crates/family-rust/src/rules_module.rs	rules_module	function	pub		The text of the `rules` module of `ir`: a method and a table of names per operation that takes an input.
-sym	crates/family-rust/src/rules_module.rs	takes_rules	function	private	2	Whether the handler of `operation` reads something a rule can refuse.
+sym	crates/family-rust/src/rules_module.rs	takes_input_rules	function	pub	2	Whether the handler of `operation` reads something a rule can refuse, so the trait has a method for it.
 sym	crates/family-rust/src/rules_module.rs	wire_member	function	private	3	
 file	crates/family-rust/src/rust_expression.rs	A nested value of a generated `static`, laid out as `rustfmt` leaves it under its default configuration.
 sym	crates/family-rust/src/rust_expression.rs	Expression	enum	pub(crate)		A value made of calls, tuples and arrays.
@@ -177,6 +177,7 @@ sym	crates/family-rust/src/rust_names.rs	InputPartNames	struct	pub	4	The type of
 sym	crates/family-rust/src/rust_names.rs	NO_SEGMENT_CODE	constant	private		The refusal code of a name with no word to write an identifier from.
 sym	crates/family-rust/src/rust_names.rs	OperationInputNames	struct	pub	2	The types of the input of one operation.
 sym	crates/family-rust/src/rust_names.rs	RustNames	struct	pub		The names of an api's generated modules.
+sym	crates/family-rust/src/rust_names.rs	RustNames.table_prefix	method	pub		The start of the names of the `contract` tables of `operation_id`: `UPDATE_TASK` for `UPDATE_TASK_REQUEST`.
 sym	crates/family-rust/src/rust_names.rs	Scope	struct	private	10	The Rust names one module, struct or enum already holds, each with its place in the contract.
 sym	crates/family-rust/src/rust_names.rs	Scope.member_name	method	private	5	
 sym	crates/family-rust/src/rust_names.rs	Scope.new	method	private	15	
@@ -230,27 +231,28 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.arm	method	pub(crate)	2	Wri
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.array	method	private	13	Writes the borrowed array `items`, then a comma.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.array_items	method	private	3	Writes the items of an array that takes several lines: several to a line when each is short.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.attribute	method	pub	3	Writes the attribute `#[name(arguments)]`; nothing without arguments.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.binding	method	pub(crate)		Writes `let name = value;`, the value on its own line when both do not fit on one.
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.binding	method	pub		Writes `let name = value;`, the value on its own line when both do not fit on one.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.blank_line	method	pub		Writes an empty line, unless the file has no text yet.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.block	method	pub		Writes `header {`, then `body` one level deeper, then `}`; `header {}` for an empty body.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.block_with_end	method	pub(crate)	2	Writes a block that ends with `end` instead of `}`.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.call	method	pub	3	Writes a call, whose `opening` ends with its parenthesis and whose `closing` starts with it.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.call_after	method	pub(crate)		Writes `head`, then a call, on the line below when its opening does not fit beside `head`.
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.call_after	method	pub		Writes `head`, then a call, on the line below when its opening does not fit beside `head`.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.call_of_array	method	pub(crate)		Writes a call whose only argument is the array `items`, borrowed.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.call_with_array	method	pub(crate)		Writes a call whose first argument is the array `items`, borrowed, and whose second is `last`.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.declaration	method	pub(crate)		Writes a `static` the modules beside this one read: `write_value` gets what stands before the value.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.field	method	pub	2	Writes the public field `name` of a struct.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.filled_lines	method	private	2	Writes `items` with a comma after each, as many to a line as fit.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.finish	method	pub		The text of the file.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub(crate)	10	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub	11	Whether `line` fits at the current depth.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.future_answer	method	pub(crate)		Writes the end of a method of a trait, from its closing parenthesis: a future of `answer<arguments>`.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.generic_block	method	pub(crate)		Writes the block of an item with type parameters.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.head_and_content	method	private	3	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.indented	method	pub		Writes `body` one level deeper.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.line	method	pub	10	Writes one line.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.lines	method	pub	2	Writes each of `lines`.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.list	method	private	5	
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.list	method	private	6	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.new	method	pub		An empty file.
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.signature	method	pub	2	Writes the signature of a function, whose `opening` ends with its parenthesis and whose `closing` starts with it.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.struct_field	method	private	3	Writes `name: content,`, the content on its own line when both do not fit on one.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.struct_value	method	pub(crate)		Writes a struct value of `fields`, between `opening` and `closing`.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.type_arguments	method	pub(crate)		Writes a type and its arguments, whose `opening` ends with `<` and whose `closing` starts with `>`.

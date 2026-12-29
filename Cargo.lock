@@ -2226,6 +2226,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "seampact-gen-axum"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "indexmap",
+ "seampact-code-model",
+ "seampact-family-rust",
+ "seampact-ir",
+ "seampact-plan",
+ "seampact-target",
+ "seampact-target-testing",
+ "serde_json",
+]
+
+[[package]]
 name = "seampact-gen-class-validator"
 version = "2.0.0-alpha.1"
 dependencies = [

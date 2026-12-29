@@ -24,7 +24,7 @@ pub use handlers_module::handlers_module;
 pub use hooks_module::hooks_module;
 pub use module_lints::MODULE_LINTS;
 pub use operations_module::operations_module;
-pub use rules_module::rules_module;
+pub use rules_module::{rules_module, takes_input_rules};
 pub use rust_names::{
     EndpointsNames, HookMethodNames, HookNames, InputPartNames, OperationInputNames,
     OperationOutcomeNames, ResponseNames, RustNames, ScopeValueNames, rust_names,

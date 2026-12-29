@@ -1,0 +1,318 @@
+//! The `router` module: the axum router of an api, with the steps around each of its handlers.
+
+mod planned_route;
+mod route_steps;
+
+use indexmap::{IndexMap, IndexSet};
+use seampact_family_rust::{RustNames, RustWriter, string_literal};
+use seampact_ir::{ContractIr, Operation};
+use seampact_plan::routes::{
+    RefusedSegment, RouterSyntax, compare_route_specificity, is_whole_placeholder,
+    refuse_router_segments,
+};
+use seampact_plan::server_forms::Refusals;
+use seampact_target::{GENERATOR_VERSION, IrLocation};
+
+use planned_route::{PlannedRoute, planned_route};
+use route_steps::write_route_steps;
+
+/// The type through which a hook sees the request, as the `hooks` module names it.
+pub const REQUEST_VIEW: &str = "::seampact_axum::HookRequest";
+
+/// axum panics on a static segment that starts with `:` or `*`. The `contract` module refuses the other segments no
+/// router reads.
+static AXUM_SYNTAX: RouterSyntax = RouterSyntax {
+    refused_segments: &[RefusedSegment::Literal],
+};
+
+const CRATE_IMPORTS: &str = "\
+use ::seampact_axum::{
+    BootError, HookRequest, Options, catch_panic, read_request, request_headers, respond,
+};
+use ::seampact_runtime::{Failure, UrlForm};
+
+use super::{contract, handlers, hooks, operations, rules, schemas, validate};
+
+/// What the app gives the router, behind the one pointer its routes share.
+struct Server<A, H, R> {
+    api: A,
+    hooks: H,
+    rules: R,
+}
+";
+
+const ROUTER_DOC: &str = "\
+/// The router of the api, which the app adds to its own with `Router::merge`.
+///
+/// # Errors
+///
+/// What keeps the api from starting, such as an option that is not usable.";
+
+/// How the routes name one of their functions.
+const SERVER_PATH: &str = "Server::<A, H, R>";
+/// The widest chain of three calls or more `rustfmt` keeps on one line (`chain_width`).
+const CHAIN_WIDTH: usize = 60;
+
+/// The text of the `router` module of `ir`, whose paths are under `mount`: a constructor that takes the app's
+/// handlers, hooks and input rules, and one route per path shape.
+///
+/// Two paths that differ only by the names of their parameters have one shape, since axum refuses two routes for it.
+/// A form this target does not serve yet is refused through `refusals`; the text is then not complete.
+pub fn router_module(
+    ir: &ContractIr,
+    names: &RustNames,
+    mount: &str,
+    refusals: &mut Refusals,
+) -> String {
+    refusals.add_at_free_places(refuse_router_segments(ir, &AXUM_SYNTAX));
+
+    let mut operations: Vec<(usize, &Operation)> = ir.operations.iter().enumerate().collect();
+
+    operations.sort_by(|(_, left), (_, right)| compare_route_specificity(&left.path, &right.path));
+
+    let routes: Vec<PlannedRoute<'_>> = operations
+        .into_iter()
+        .filter_map(|(index, operation)| {
+            let at = IrLocation::operation_location(index, operation.id.clone());
+
+            planned_route(ir, names, operation, &at, refusals)
+        })
+        .collect();
+    let mut writer = RustWriter::new();
+
+    // A name `RustNames` lacks was refused there.
+    let (Some(hooks_trait), Some(rules_trait)) =
+        (&names.hooks.hooks_trait, &names.input_rules_trait)
+    else {
+        return writer.finish();
+    };
+
+    write_imports(&mut writer, &routes);
+
+    let handler_traits: Vec<String> = names
+        .endpoints
+        .iter()
+        .map(|endpoints| format!("handlers::{}", endpoints.trait_name))
+        .collect();
+    let bounds = Bounds {
+        handler_traits,
+        hooks_trait: format!("hooks::{hooks_trait}"),
+        rules_trait: format!("rules::{rules_trait}"),
+    };
+
+    writer.blank_line();
+    write_constructor(&mut writer, &bounds, &routes, mount);
+    writer.blank_line();
+    writer.line("impl<A, H, R> Server<A, H, R>");
+    writer.line("where");
+    writer.indented(|clause| bounds.write(clause));
+    writer.line("{");
+    writer.indented(|body| {
+        for (index, route) in routes.iter().enumerate() {
+            if index > 0 {
+                body.blank_line();
+            }
+
+            write_route_steps(body, route, &bounds);
+        }
+    });
+    writer.line("}");
+
+    writer.finish()
+}
+
+/// The traits of what the app gives, as the module names them.
+struct Bounds {
+    handler_traits: Vec<String>,
+    hooks_trait: String,
+    rules_trait: String,
+}
+
+impl Bounds {
+    /// Writes the bounds of the three parameters, inside a `where`.
+    fn write(&self, clause: &mut RustWriter) {
+        let on_one_line = format!("A: {},", self.handler_traits.join(" + "));
+
+        if clause.fits(&on_one_line) {
+            clause.line(&on_one_line);
+        } else {
+            let one_per_line = format!("A: {},", self.handler_traits.join("\n+ "));
+
+            for (index, line) in one_per_line.lines().enumerate() {
+                if index == 0 {
+                    clause.line(line);
+                } else {
+                    clause.indented(|others| others.line(line));
+                }
+            }
+        }
+
+        clause.line(&format!("H: {},", self.hooks_trait));
+        clause.line(&format!("R: {},", self.rules_trait));
+    }
+}
+
+fn write_imports(writer: &mut RustWriter, routes: &[PlannedRoute<'_>]) {
+    let mut methods: Vec<&str> = routes
+        .iter()
+        .map(|route| route.method)
+        .collect::<IndexSet<_>>()
+        .into_iter()
+        .collect();
+
+    methods.sort_unstable();
+
+    let routing = match methods.as_slice() {
+        [method] => (*method).to_owned(),
+        several => format!("{{{}}}", several.join(", ")),
+    };
+
+    writer.line("use ::std::sync::Arc;");
+    writer.blank_line();
+    writer.line("use ::axum::Router;");
+    writer.line("use ::axum::extract::{Request, State};");
+    writer.line("use ::axum::response::Response;");
+    writer.line(&format!("use ::axum::routing::{routing};"));
+
+    for line in CRATE_IMPORTS.lines() {
+        writer.line(line);
+    }
+}
+
+fn write_constructor(
+    writer: &mut RustWriter,
+    bounds: &Bounds,
+    routes: &[PlannedRoute<'_>],
+    mount: &str,
+) {
+    for line in ROUTER_DOC.lines() {
+        writer.line(line);
+    }
+
+    writer.signature(
+        "pub fn router<S, A, H, R>(",
+        &["api: A", "hooks: H", "rules: R", "options: Options"].map(str::to_owned),
+        ") -> Result<Router<S>, BootError>",
+    );
+    writer.line("where");
+    writer.indented(|clause| {
+        clause.line("S: Clone + Send + Sync + 'static,");
+        bounds.write(clause);
+    });
+    writer.line("{");
+    writer.indented(|body| {
+        let version = string_literal(GENERATOR_VERSION);
+
+        body.line("options");
+        body.indented(|steps| {
+            steps.line(&format!(
+                ".boot_check(&contract::API, {version}, UrlForm::Relative)"
+            ));
+            steps.line(".finish()?;");
+        });
+        body.blank_line();
+        body.line("let server = Arc::new(Server { api, hooks, rules });");
+        body.line("let router = Router::new()");
+        body.indented(|chain| {
+            for (path, routes) in routes_by_shape(routes, mount) {
+                write_route(chain, &path, &routes);
+            }
+
+            chain.line(".with_state(server);");
+        });
+        body.blank_line();
+        body.line("Ok(router)");
+    });
+    writer.line("}");
+}
+
+/// The routes of each path, its parameters named by their place, the most specific path first.
+fn routes_by_shape<'routes, 'run>(
+    routes: &'routes [PlannedRoute<'run>],
+    mount: &str,
+) -> IndexMap<String, Vec<&'routes PlannedRoute<'run>>> {
+    let mut shapes: IndexMap<String, Vec<&PlannedRoute<'run>>> = IndexMap::new();
+
+    for route in routes {
+        let path = positional_path(&format!("{mount}{}", route.path));
+
+        shapes.entry(path).or_default().push(route);
+    }
+
+    shapes
+}
+
+/// `path` with its parameters named `{p1}`, `{p2}`.
+fn positional_path(path: &str) -> String {
+    let mut parameters = 0;
+    let segments: Vec<String> = path
+        .split('/')
+        .map(|segment| {
+            if !is_whole_placeholder(segment) {
+                return segment.to_owned();
+            }
+
+            parameters += 1;
+
+            format!("{{p{parameters}}}")
+        })
+        .collect();
+
+    segments.join("/")
+}
+
+/// Writes `.route(path, get(..).post(..))`.
+fn write_route(writer: &mut RustWriter, path: &str, routes: &[&PlannedRoute<'_>]) {
+    let path = string_literal(path);
+    let handlers: Vec<(&str, String)> = routes
+        .iter()
+        .map(|route| (route.method, format!("{SERVER_PATH}::{}", route.function)))
+        .collect();
+
+    if let [(method, handler)] = handlers.as_slice() {
+        let service = format!("{method}({handler})");
+
+        if path.len() + ", ".len() + service.len() <= CHAIN_WIDTH {
+            writer.call(".route(", &[path, service], ")");
+
+            return;
+        }
+    }
+
+    writer.line(".route(");
+    writer.indented(|arguments| {
+        arguments.line(&format!("{path},"));
+        write_method_router(arguments, &handlers);
+    });
+    writer.line(")");
+}
+
+fn write_method_router(writer: &mut RustWriter, handlers: &[(&str, String)]) {
+    let calls: Vec<String> = handlers
+        .iter()
+        .map(|(method, handler)| format!("{method}({handler})"))
+        .collect();
+    let on_one_line = format!("{},", calls.join("."));
+    let is_narrow = calls.len() <= 2 || on_one_line.len() <= CHAIN_WIDTH;
+
+    if is_narrow && writer.fits(&on_one_line) {
+        writer.line(&on_one_line);
+
+        return;
+    }
+
+    for (index, (method, handler)) in handlers.iter().enumerate() {
+        let closing = if index + 1 == handlers.len() {
+            "),"
+        } else {
+            ")"
+        };
+        let argument = std::slice::from_ref(handler);
+
+        if index == 0 {
+            writer.call(&format!("{method}("), argument, closing);
+        } else {
+            writer.indented(|chain| chain.call(&format!(".{method}("), argument, closing));
+        }
+    }
+}

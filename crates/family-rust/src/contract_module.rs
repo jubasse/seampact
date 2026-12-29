@@ -73,9 +73,7 @@ pub fn contract_module(
         let at = IrLocation::operation_location(index, operation.id.clone());
 
         // A name `RustNames` lacks was refused there.
-        if let Some(function) = names.operation_functions.get(operation.id.as_str()) {
-            let prefix = function.trim_end_matches('_').to_uppercase();
-
+        if let Some(prefix) = names.table_prefix(operation.id.as_str()) {
             module.operation(operation, &prefix, &at);
             module.request(operation, &prefix, &at);
             module.identity(operation, &prefix, &at);
