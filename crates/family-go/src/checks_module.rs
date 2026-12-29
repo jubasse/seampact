@@ -546,17 +546,16 @@ impl<'run> ReadFunctions<'run> {
         output: &mut Output<'_>,
     ) -> Result<Option<String>, InternalError> {
         let (constructor, argument) = match check {
-            // The method that reads a date-time checks it.
-            ScalarCheck::Format {
-                format: StringFormat::DateTime,
-                ..
-            } => return Ok(None),
             ScalarCheck::Format {
                 format: StringFormat::Uuid,
                 ..
             } => ("UUID", String::new()),
-            // Every length is at least 0.
-            ScalarCheck::MinLength { limit: 0, .. } => return Ok(None),
+            // The method that reads a date-time checks its format, and every length is at least 0.
+            ScalarCheck::Format {
+                format: StringFormat::DateTime,
+                ..
+            }
+            | ScalarCheck::MinLength { limit: 0, .. } => return Ok(None),
             ScalarCheck::MinLength { limit, .. } => ("MinLength", limit.to_string()),
             ScalarCheck::MaxLength { limit, .. } => ("MaxLength", limit.to_string()),
             ScalarCheck::Pattern { normalized, .. } => {
