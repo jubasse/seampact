@@ -39,8 +39,8 @@ Three crates on crates.io, at the generators' version ([ADR 0025](0025-runtime-p
 
 | Crate | Holds | Imports |
 |---|---|---|
-| `seampact-runtime` | neutral request and reply types (method, status, headers as bytes); the raw-path match, body decoding, issues, reply and error rendering; the hook result types, the idempotency store trait and its claim guard; the version constant | `serde`, `serde_json`, `flate2`, `getrandom`, `percent-encoding`, `regex`, `sha2`, `tracing`; `validator` behind the feature of that name. No framework, no `http`, no tokio |
-| `seampact-axum` | the body read, the conversion of requests and replies, the panic catch, the guard's spawner, `Options` | `seampact-runtime`, `axum` 0.8, `tokio` (`rt`), `futures-util` |
+| `seampact-runtime` | neutral request and reply types (method, status, headers as bytes); the raw-path match, body decoding, issues, reply and error rendering; the hook result types, the idempotency store trait and its claim guard; the boot check of the versions and the public origin, with `BootError`; the version constant | `serde`, `serde_json`, `flate2`, `getrandom`, `percent-encoding`, `regex`, `sha2`, `tracing`; `validator` behind the feature of that name. No framework, no `http`, no tokio |
+| `seampact-axum` | the body read, the conversion of requests and replies, the panic catch, the guard's spawner, `Options` | `seampact-runtime`, `axum` 0.8, `tokio` (`rt`), `futures-util`, `http-body-util` for the limit error of `to_bytes` |
 | `seampact-actix-web` | the same for actix-web | `seampact-runtime`, `actix-web` 4.18.2 or later without its default features, `futures-util` |
 
 - The steps in `seampact-runtime` are synchronous, and nothing there asks app code for `Send`. The one exception is the idempotency store: the trait is `Send + Sync` with `Send` futures, which both frameworks accept and real stores satisfy.
@@ -428,6 +428,8 @@ Each lane is one PR, in this order.
 | axum-3 | paging, throttle, cache and version headers, field rights, signed routes, relays, absolute URLs, a signed-webhook helper | the suite over every operation, with an empty refusal list; the redaction test |
 | actix-1 | first the fallible constructor with per-worker state, then `seampact-actix-web` and the actix-web target | a compiled app holding an `Rc` per worker and one store for all; the golden on 1.89 with tokio 1.54 |
 | actix-2 | the sample app, `docs/backend/actix-web.md`, the workflow | the suite over every operation; the `OPERATIONS` test; the shutdown test |
+
+The core of `seampact-axum` (body read, conversions, panic catch, spawner, `Options`) comes with axum-1, since the router cannot run without it.
 
 The hooks of axum-1 already take the throttle bucket type of the runtime; the throttling itself comes with axum-3.
 
