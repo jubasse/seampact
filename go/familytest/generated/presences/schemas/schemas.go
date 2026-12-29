@@ -22,6 +22,41 @@ const (
 	LevelXID        Level = "x_id"
 )
 
+// Branch is the schema Branch of the contract. It is sealed: BranchTreeVariant or BranchItemVariant.
+type Branch interface {
+	isBranch()
+}
+
+// BranchTreeVariant is the variant "tree" of Branch.
+type BranchTreeVariant struct {
+	Value Tree
+}
+
+func (BranchTreeVariant) isBranch() {}
+
+// MarshalJSONTo writes the members of the value after the tag of the variant.
+func (v BranchTreeVariant) MarshalJSONTo(encoder *jsontext.Encoder) error {
+	return json.MarshalEncode(encoder, struct {
+		Tag   string `json:"kind"`
+		Value Tree   `json:",embed"`
+	}{Tag: "tree", Value: v.Value})
+}
+
+// BranchItemVariant is the variant "item" of Branch.
+type BranchItemVariant struct {
+	Value Item
+}
+
+func (BranchItemVariant) isBranch() {}
+
+// MarshalJSONTo writes the members of the value after the tag of the variant.
+func (v BranchItemVariant) MarshalJSONTo(encoder *jsontext.Encoder) error {
+	return json.MarshalEncode(encoder, struct {
+		Tag   string `json:"kind"`
+		Value Item   `json:",embed"`
+	}{Tag: "item", Value: v.Value})
+}
+
 // Choice is the schema Choice of the contract. It is sealed: ChoiceItemVariant, ChoiceNothingAtAllVariant or ChoiceFolderVariant.
 type Choice interface {
 	isChoice()
@@ -100,6 +135,19 @@ type Folder struct {
 	Next     *Folder                    `json:"next"`
 }
 
+// Forest is the schema Forest of the contract.
+type Forest struct {
+	Trees []Tree `json:"trees"`
+}
+
+// Grid is the schema Grid of the contract.
+type Grid struct {
+	Rows    [][]Level   `json:"rows"`
+	Holes   []*[]*Level `json:"holes"`
+	Choices []Choice    `json:"choices"`
+	X50     *Level      `json:"50%/~,omitzero"`
+}
+
 // Item is the schema Item of the contract.
 type Item struct {
 	ID string `json:"id"`
@@ -171,4 +219,11 @@ type Rows struct {
 	OptionalRows [][]string                    `json:"optionalRows,omitzero"`
 	NullableRows *[][]string                   `json:"nullableRows"`
 	EitherRows   seampact.Optional[[][]string] `json:"eitherRows,omitzero"`
+}
+
+// Tree is the schema Tree of the contract.
+type Tree struct {
+	Level    Level    `json:"level"`
+	Branches []Branch `json:"branches"`
+	Next     *Tree    `json:"next"`
 }

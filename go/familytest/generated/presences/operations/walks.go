@@ -4,17 +4,44 @@
 package operations
 
 import (
+	"errors"
+	"fmt"
 	"slices"
 
 	"github.com/jubasse/seampact/go/familytest/generated/presences/schemas"
 	"github.com/jubasse/seampact/go/seampact/v2"
 )
 
+// CloneBranch copies a Branch.
+func CloneBranch(value schemas.Branch) schemas.Branch {
+	value = cloneBranch(value)
+
+	return value
+}
+
+// CheckBranch checks a Branch.
+func CheckBranch(value schemas.Branch) error {
+	if err := checkBranch(value, 1); err != nil {
+		return fmt.Errorf("100%% at #%w", err)
+	}
+
+	return nil
+}
+
 // CloneChoice copies a Choice.
 func CloneChoice(value schemas.Choice) schemas.Choice {
 	value = cloneChoice(value)
 
 	return value
+}
+
+// CheckChoice checks a Choice.
+func CheckChoice(value schemas.Choice) error {
+	if err := checkChoice(value); err != nil {
+		return fmt.Errorf("100%% at #%w", err)
+	}
+
+	return nil
 }
 
 // CloneChoices copies a Choices.
@@ -24,9 +51,23 @@ func CloneChoices(value schemas.Choices) schemas.Choices {
 	return value
 }
 
+// CheckChoices checks a Choices.
+func CheckChoices(value schemas.Choices) error {
+	if err := checkChoices(value); err != nil {
+		return fmt.Errorf("100%% at #%w", err)
+	}
+
+	return nil
+}
+
 // CloneEmpty copies a Empty.
 func CloneEmpty(value schemas.Empty) schemas.Empty {
 	return value
+}
+
+// CheckEmpty checks a Empty.
+func CheckEmpty(value schemas.Empty) error {
+	return nil
 }
 
 // CloneFile copies a File.
@@ -36,6 +77,11 @@ func CloneFile(value schemas.File) schemas.File {
 	return value
 }
 
+// CheckFile checks a File.
+func CheckFile(value schemas.File) error {
+	return nil
+}
+
 // CloneFolder copies a Folder.
 func CloneFolder(value schemas.Folder) schemas.Folder {
 	value = cloneFolder(value)
@@ -43,9 +89,51 @@ func CloneFolder(value schemas.Folder) schemas.Folder {
 	return value
 }
 
+// CheckFolder checks a Folder.
+func CheckFolder(value schemas.Folder) error {
+	return nil
+}
+
+// CloneForest copies a Forest.
+func CloneForest(value schemas.Forest) schemas.Forest {
+	value = cloneForest(value)
+
+	return value
+}
+
+// CheckForest checks a Forest.
+func CheckForest(value schemas.Forest) error {
+	if err := checkForest(value); err != nil {
+		return fmt.Errorf("100%% at #%w", err)
+	}
+
+	return nil
+}
+
+// CloneGrid copies a Grid.
+func CloneGrid(value schemas.Grid) schemas.Grid {
+	value = cloneGrid(value)
+
+	return value
+}
+
+// CheckGrid checks a Grid.
+func CheckGrid(value schemas.Grid) error {
+	if err := checkGrid(value); err != nil {
+		return fmt.Errorf("100%% at #%w", err)
+	}
+
+	return nil
+}
+
 // CloneItem copies a Item.
 func CloneItem(value schemas.Item) schemas.Item {
 	return value
+}
+
+// CheckItem checks a Item.
+func CheckItem(value schemas.Item) error {
+	return nil
 }
 
 // CloneLists copies a Lists.
@@ -55,9 +143,19 @@ func CloneLists(value schemas.Lists) schemas.Lists {
 	return value
 }
 
+// CheckLists checks a Lists.
+func CheckLists(value schemas.Lists) error {
+	return nil
+}
+
 // CloneNames copies a Names.
 func CloneNames(value schemas.Names) schemas.Names {
 	return value
+}
+
+// CheckNames checks a Names.
+func CheckNames(value schemas.Names) error {
+	return nil
 }
 
 // ClonePresences copies a Presences.
@@ -67,11 +165,53 @@ func ClonePresences(value schemas.Presences) schemas.Presences {
 	return value
 }
 
+// CheckPresences checks a Presences.
+func CheckPresences(value schemas.Presences) error {
+	if err := checkPresences(value); err != nil {
+		return fmt.Errorf("100%% at #%w", err)
+	}
+
+	return nil
+}
+
 // CloneRows copies a Rows.
 func CloneRows(value schemas.Rows) schemas.Rows {
 	value = cloneRows(value)
 
 	return value
+}
+
+// CheckRows checks a Rows.
+func CheckRows(value schemas.Rows) error {
+	return nil
+}
+
+// CloneTree copies a Tree.
+func CloneTree(value schemas.Tree) schemas.Tree {
+	value = cloneTree(value)
+
+	return value
+}
+
+// CheckTree checks a Tree.
+func CheckTree(value schemas.Tree) error {
+	if err := checkTree(value, 1); err != nil {
+		return fmt.Errorf("100%% at #%w", err)
+	}
+
+	return nil
+}
+
+// cloneBranch copies value in depth: no change of the copy reaches it.
+func cloneBranch(value schemas.Branch) schemas.Branch {
+	switch variant := value.(type) {
+	case schemas.BranchTreeVariant:
+		variant.Value = cloneTree(variant.Value)
+
+		return variant
+	default:
+		return value
+	}
 }
 
 // cloneChoice copies value in depth: no change of the copy reaches it.
@@ -136,6 +276,48 @@ func cloneFolder(value schemas.Folder) schemas.Folder {
 
 	if value.Next != nil {
 		value.Next = new(cloneFolder(*value.Next))
+	}
+
+	return value
+}
+
+// cloneForest copies value in depth: no change of the copy reaches it.
+func cloneForest(value schemas.Forest) schemas.Forest {
+	value.Trees = slices.Clone(value.Trees)
+	for index := range value.Trees {
+		value.Trees[index] = cloneTree(value.Trees[index])
+	}
+
+	return value
+}
+
+// cloneGrid copies value in depth: no change of the copy reaches it.
+func cloneGrid(value schemas.Grid) schemas.Grid {
+	value.Rows = slices.Clone(value.Rows)
+	for index := range value.Rows {
+		value.Rows[index] = slices.Clone(value.Rows[index])
+	}
+
+	value.Holes = slices.Clone(value.Holes)
+	for index := range value.Holes {
+		if value.Holes[index] != nil {
+			value.Holes[index] = new(*value.Holes[index])
+			*value.Holes[index] = slices.Clone(*value.Holes[index])
+			for index2 := range *value.Holes[index] {
+				if (*value.Holes[index])[index2] != nil {
+					(*value.Holes[index])[index2] = new(*(*value.Holes[index])[index2])
+				}
+			}
+		}
+	}
+
+	value.Choices = slices.Clone(value.Choices)
+	for index := range value.Choices {
+		value.Choices[index] = cloneChoice(value.Choices[index])
+	}
+
+	if value.X50 != nil {
+		value.X50 = new(*value.X50)
 	}
 
 	return value
@@ -287,4 +469,225 @@ func cloneRows(value schemas.Rows) schemas.Rows {
 	}
 
 	return value
+}
+
+// cloneTree copies value in depth: no change of the copy reaches it.
+func cloneTree(value schemas.Tree) schemas.Tree {
+	value.Branches = slices.Clone(value.Branches)
+	for index := range value.Branches {
+		value.Branches[index] = cloneBranch(value.Branches[index])
+	}
+
+	if value.Next != nil {
+		value.Next = new(cloneTree(*value.Next))
+	}
+
+	return value
+}
+
+// checkBranch refuses what the contract does not allow in value.
+func checkBranch(value schemas.Branch, depth int) error {
+	switch variant := value.(type) {
+	case schemas.BranchTreeVariant:
+		return checkTree(variant.Value, depth)
+	case *schemas.BranchTreeVariant:
+		if variant != nil {
+			return checkTree(variant.Value, depth)
+		}
+	case schemas.BranchItemVariant:
+		return nil
+	case *schemas.BranchItemVariant:
+		if variant != nil {
+			return nil
+		}
+	}
+
+	return errors.New(": the value is not a variant of the union Branch")
+}
+
+// checkChoice refuses what the contract does not allow in value.
+func checkChoice(value schemas.Choice) error {
+	switch variant := value.(type) {
+	case schemas.ChoiceItemVariant:
+		return nil
+	case *schemas.ChoiceItemVariant:
+		if variant != nil {
+			return nil
+		}
+	case schemas.ChoiceNothingAtAllVariant:
+		return nil
+	case *schemas.ChoiceNothingAtAllVariant:
+		if variant != nil {
+			return nil
+		}
+	case schemas.ChoiceFolderVariant:
+		return nil
+	case *schemas.ChoiceFolderVariant:
+		if variant != nil {
+			return nil
+		}
+	}
+
+	return errors.New(": the value is not a variant of the union Choice")
+}
+
+// checkChoices refuses what the contract does not allow in value.
+func checkChoices(value schemas.Choices) error {
+	if err := checkChoice(value.RequiredChoice); err != nil {
+		return fmt.Errorf("/requiredChoice%w", err)
+	}
+
+	if value.OptionalChoice != nil {
+		if err := checkChoice(value.OptionalChoice); err != nil {
+			return fmt.Errorf("/optionalChoice%w", err)
+		}
+	}
+
+	if value.NullableChoice != nil {
+		if err := checkChoice(value.NullableChoice); err != nil {
+			return fmt.Errorf("/nullableChoice%w", err)
+		}
+	}
+
+	if held, ok := value.EitherChoice.Get(); ok && held != nil {
+		if err := checkChoice(held); err != nil {
+			return fmt.Errorf("/eitherChoice%w", err)
+		}
+	}
+
+	for index := range value.List {
+		if value.List[index] != nil {
+			if err := checkChoice(value.List[index]); err != nil {
+				return fmt.Errorf("/list/%d%w", index, err)
+			}
+		}
+	}
+
+	return nil
+}
+
+// checkForest refuses what the contract does not allow in value.
+func checkForest(value schemas.Forest) error {
+	for index := range value.Trees {
+		if err := checkTree(value.Trees[index], 1); err != nil {
+			return fmt.Errorf("/trees/%d%w", index, err)
+		}
+	}
+
+	return nil
+}
+
+// checkGrid refuses what the contract does not allow in value.
+func checkGrid(value schemas.Grid) error {
+	for index := range value.Rows {
+		for index2 := range value.Rows[index] {
+			if err := checkLevel(value.Rows[index][index2]); err != nil {
+				return fmt.Errorf("/rows/%d/%d%w", index, index2, err)
+			}
+		}
+	}
+
+	for index := range value.Holes {
+		if value.Holes[index] != nil {
+			for index2 := range *value.Holes[index] {
+				if (*value.Holes[index])[index2] != nil {
+					if err := checkLevel(*(*value.Holes[index])[index2]); err != nil {
+						return fmt.Errorf("/holes/%d/%d%w", index, index2, err)
+					}
+				}
+			}
+		}
+	}
+
+	for index := range value.Choices {
+		if err := checkChoice(value.Choices[index]); err != nil {
+			return fmt.Errorf("/choices/%d%w", index, err)
+		}
+	}
+
+	if value.X50 != nil {
+		if err := checkLevel(*value.X50); err != nil {
+			return fmt.Errorf("/50%%~1~0%w", err)
+		}
+	}
+
+	return nil
+}
+
+// checkPresences refuses what the contract does not allow in value.
+func checkPresences(value schemas.Presences) error {
+	if err := checkLevel(value.RequiredLevel); err != nil {
+		return fmt.Errorf("/requiredLevel%w", err)
+	}
+
+	if value.OptionalLevel != nil {
+		if err := checkLevel(*value.OptionalLevel); err != nil {
+			return fmt.Errorf("/optionalLevel%w", err)
+		}
+	}
+
+	if value.NullableLevel != nil {
+		if err := checkLevel(*value.NullableLevel); err != nil {
+			return fmt.Errorf("/nullableLevel%w", err)
+		}
+	}
+
+	if held, ok := value.EitherLevel.Get(); ok {
+		if err := checkLevel(held); err != nil {
+			return fmt.Errorf("/eitherLevel%w", err)
+		}
+	}
+
+	return nil
+}
+
+// checkTree refuses what the contract does not allow in value.
+func checkTree(value schemas.Tree, depth int) error {
+	if depth > maxNestingDepth {
+		return errNestedTooDeep
+	}
+
+	if err := checkLevel(value.Level); err != nil {
+		return fmt.Errorf("/level%w", err)
+	}
+
+	for index := range value.Branches {
+		if err := checkBranch(value.Branches[index], depth+1); err != nil {
+			return belowPointer(fmt.Sprintf("/branches/%d", index), err)
+		}
+	}
+
+	if value.Next != nil {
+		if err := checkTree(*value.Next, depth+1); err != nil {
+			return belowPointer("/next", err)
+		}
+	}
+
+	return nil
+}
+
+// checkLevel refuses what the contract does not allow in value.
+func checkLevel(value schemas.Level) error {
+	switch value {
+	case schemas.Level2, schemas.LevelHigh, schemas.LevelInProgress, schemas.LevelXID:
+		return nil
+	}
+
+	return errors.New(": the value is not in the enum Level")
+}
+
+// maxNestingDepth is the depth past which encoding/json refuses to write a value.
+const maxNestingDepth = 10000
+
+// errNestedTooDeep refuses a value before its check exhausts the stack, which ends the process.
+var errNestedTooDeep = errors.New(": the value nests more than 10000 levels, or holds itself")
+
+// belowPointer adds the step that led to err, except to errNestedTooDeep, whose pointer would have
+// thousands of steps.
+func belowPointer(pointer string, err error) error {
+	if errors.Is(err, errNestedTooDeep) {
+		return err
+	}
+
+	return fmt.Errorf("%s%w", pointer, err)
 }

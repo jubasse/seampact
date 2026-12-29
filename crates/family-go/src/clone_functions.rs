@@ -9,7 +9,7 @@ use crate::go_types::{GoTypes, RUNTIME_PACKAGE, Shape};
 use crate::go_writer::GoWriter;
 use crate::reached_schemas::ReachedSchemas;
 use crate::schemas_module::WRAPPED_FIELD;
-use crate::value_walk::{Place, VALUE, ValueWalk, apart};
+use crate::value_walk::{Place, VALUE, ValueWalk, WalkedType, apart};
 
 const VERB: &str = "clone";
 const LISTS_PACKAGE: &str = "slices";
@@ -50,11 +50,14 @@ impl<'run> CloneFunctions<'run> {
 
     /// Writes the functions the statements so far call, and those these functions call.
     pub fn write_functions(&mut self, imports: &mut GoImports, writer: &mut GoWriter) {
-        while let Some(id) = self.walk.next_function() {
-            let type_name = self.walk.type_name(id);
+        while let Some(walked) = self.walk.next_function() {
+            let type_name = self.walk.type_name(walked);
             let go_type = self.walk.schemas_name(type_name, imports);
-            let function = self.walk.function_name(id);
-            let schema = self.walk.schema(id);
+            let function = self.walk.function_name(walked);
+            let schema = match walked {
+                WalkedType::Schema(id) => self.walk.schema(id),
+                WalkedType::Enum(_) => None,
+            };
 
             writer.blank_line();
             writer.line(&format!(
@@ -65,7 +68,7 @@ impl<'run> CloneFunctions<'run> {
                 |body| match schema {
                     Some(KnownSchemaRef::Object(object)) => self.object(object, imports, body),
                     Some(KnownSchemaRef::Union(union)) => self.union(union, imports, body),
-                    // A map is refused where the schemas are written.
+                    // A map is refused where the schemas are written, and an enum is copied by an assignment.
                     Some(KnownSchemaRef::Map(_)) | None => body.line(&format!("return {VALUE}")),
                 },
             );
@@ -98,7 +101,7 @@ impl<'run> CloneFunctions<'run> {
                     continue;
                 }
 
-                let clone = self.walk.function(schema_id);
+                let clone = self.walk.function(WalkedType::Schema(schema_id));
 
                 cases.case(&format!("case {wrapper}"), |case| {
                     case.line(&format!(
@@ -228,7 +231,9 @@ impl<'run> CloneFunctions<'run> {
             }
             TypeUse::Opaque(_) => Some(format!("{}.Clone()", place.operand())),
             TypeUse::Ref(reference) if self.walk.reached.contains(reference.schema.as_str()) => {
-                let clone = self.walk.function(reference.schema.as_str());
+                let clone = self
+                    .walk
+                    .function(WalkedType::Schema(reference.schema.as_str()));
 
                 Some(format!("{clone}({text})"))
             }

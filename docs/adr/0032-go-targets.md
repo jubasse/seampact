@@ -347,7 +347,7 @@ The reply to an invalid request stops at 100 issues, or once their pointers hold
 
 No outgoing check is installed. ADR 0016 needs one because app filters may answer on a contract route; here, once the boundary's handler has started, only a hook can write besides it, which is reported ("The check order"). The targets thus have no `responses` nor `bodyValidation` option. A middleware that rewrites a reply afterwards is not checked, and the guide says so.
 
-Go compiles a literal that omits a required field. So the generated encoder refuses, as an unexpected error, an enum value the contract does not list and a nil union that is required. A forgotten string, number or date-time still leaves as its zero value: the guide says so and names the `exhaustruct` linter.
+Go compiles a literal that omits a required field. So the generated encoder refuses, as an unexpected error, an enum value the contract does not list and a nil union that is required. For a type that leads back to itself, it also stops past the 10,000 levels `encoding/json` writes, so a value that holds itself is a 500 too, not a stack overflow that ends the process. A forgotten string, number or date-time still leaves as its zero value: the guide says so and names the `exhaustruct` linter.
 
 The wrappers give the framework's own 404 and 405 the api's format, as the `notFound` 404 of ADR 0016, on paths under the api's base paths only. The contract has no 405. A base path that another api of the app also claims is left to `next`. The wrappers are opt-in: without them the framework's body answers. On gin, a 405 exists only when the app sets `HandleMethodNotAllowed`.
 

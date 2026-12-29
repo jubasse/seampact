@@ -79,9 +79,20 @@ pub(crate) struct Held {
     pub(crate) place: Place,
 }
 
+/// A type of the package `schemas` that has a function in a walk.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub(crate) enum WalkedType<'run> {
+    /// The schema with this id.
+    Schema(&'run str),
+    /// The enum with this id.
+    Enum(&'run str),
+}
+
 /// A member of an object, as a walk meets it.
 #[derive(Debug, Clone)]
 pub(crate) struct WalkedMember<'run> {
+    /// The member's name in the JSON.
+    pub(crate) name: &'run str,
     pub(crate) place: Place,
     pub(crate) shape: Shape,
     pub(crate) type_use: &'run TypeUse,
@@ -99,8 +110,8 @@ pub(crate) struct ValueWalk<'run> {
     verb: &'static str,
     /// The import path of the package `schemas`.
     schemas_path: &'run str,
-    /// The ids of the schemas whose function was asked for.
-    functions: IndexSet<&'run str>,
+    /// The types whose function was asked for.
+    functions: IndexSet<WalkedType<'run>>,
     written: usize,
 }
 
@@ -124,15 +135,15 @@ impl<'run> ValueWalk<'run> {
         }
     }
 
-    /// The name of the function of the schema `id`, which is written later.
-    pub(crate) fn function(&mut self, id: &'run str) -> String {
-        self.functions.insert(id);
+    /// The name of the function of `walked`, which is written later.
+    pub(crate) fn function(&mut self, walked: WalkedType<'run>) -> String {
+        self.functions.insert(walked);
 
-        self.function_name(id)
+        self.function_name(walked)
     }
 
-    /// The next schema whose function was asked for and is not written yet.
-    pub(crate) fn next_function(&mut self) -> Option<&'run str> {
+    /// The next type whose function was asked for and is not written yet.
+    pub(crate) fn next_function(&mut self) -> Option<WalkedType<'run>> {
         let next = self.functions.get_index(self.written).copied()?;
 
         self.written += 1;
@@ -140,13 +151,18 @@ impl<'run> ValueWalk<'run> {
         Some(next)
     }
 
-    pub(crate) fn function_name(&self, id: &str) -> String {
-        format!("{}{}", self.verb, self.type_name(id))
+    pub(crate) fn function_name(&self, walked: WalkedType<'_>) -> String {
+        format!("{}{}", self.verb, self.type_name(walked))
     }
 
-    /// The type of the schema `id` in the package `schemas`. One without a name was refused there, so no file is written.
-    pub(crate) fn type_name(&self, id: &str) -> &'run str {
-        self.names.schema_types.get(id).map_or("", String::as_str)
+    /// The name of `walked` in the package `schemas`. One without a name was refused there, so no file is written.
+    pub(crate) fn type_name(&self, walked: WalkedType<'_>) -> &'run str {
+        let name = match walked {
+            WalkedType::Schema(id) => self.names.schema_types.get(id),
+            WalkedType::Enum(id) => self.names.enum_types.get(id),
+        };
+
+        name.map_or("", String::as_str)
     }
 
     /// `name` of the package `schemas`, as another package writes it.
@@ -175,6 +191,7 @@ impl<'run> ValueWalk<'run> {
             .iter()
             .filter_map(|property| {
                 Some(WalkedMember {
+                    name: &property.name,
                     place: Place::new(&format!("{VALUE}.{}", fields.get(&property.name)?)),
                     shape: self.types.member_shape(schema_id, property),
                     type_use: &property.r#type,

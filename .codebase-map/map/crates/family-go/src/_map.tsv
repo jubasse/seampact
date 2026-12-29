@@ -3,9 +3,39 @@ file	crates/family-go/src/aligned_rows.rs	Rows of text in columns, as `gofmt` al
 sym	crates/family-go/src/aligned_rows.rs	Row	typedef	pub(crate)		The cells of one line.
 sym	crates/family-go/src/aligned_rows.rs	aligned_rows	function	pub(crate)		The line of each of `rows`: a cell is as wide as the widest of its column among the consecutive rows that have another cell after it.
 sym	crates/family-go/src/aligned_rows.rs	pad_column	function	private	2	
+file	crates/family-go/src/check_functions.rs	The functions that refuse a value of the package `schemas` that Go compiles and the contract does not allow: an enum value it does not li...
+sym	crates/family-go/src/check_functions.rs	CheckFunctions	struct	pub		The unexported `check<Type>` functions of a package beside `schemas`: those its checks call, and no other.
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.call	method	private	7	The call of the function of `walked` for `argument`, at `depth` when it counts it.
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.check	method	pub	6	Writes the statements that return an error when the value of `type_use` at `place` holds one the contract does not allow; none when Go's ...
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.check_held	method	private	3	
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.check_value	method	private	3	Writes the check of a value that is there.
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.counting	method	private	16	
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.enumeration	method	private	2	
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.new	method	pub		The functions of a package that imports `schemas` from `schemas_path`.
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.object	method	private	3	
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.union	method	private	3	
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.write_function	method	private	2	
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.write_functions	method	pub		Writes the functions the statements so far call, and those these functions call.
+sym	crates/family-go/src/check_functions.rs	Counting	enum	private	2	Whether a check is written in a function that counts its depth.
+sym	crates/family-go/src/check_functions.rs	ERRORS_PACKAGE	constant	private		
+sym	crates/family-go/src/check_functions.rs	FORMAT_PACKAGE	constant	private		
+sym	crates/family-go/src/check_functions.rs	MAX_NESTING_DEPTH	constant	private		`maxNestingDepth` of Go's `encoding/json/jsontext`: the objects and lists around a value its encoder still writes.
+sym	crates/family-go/src/check_functions.rs	Pointer	struct	private		Where a check is written, as the error of a refused value names it.
+sym	crates/family-go/src/check_functions.rs	Pointer.formatted	method	private	3	The call of `function` of `fmt` with this pointer, then `verb` for `last`.
+sym	crates/family-go/src/check_functions.rs	Pointer.item	method	private	4	The pointer of an item of the list at `place`.
+sym	crates/family-go/src/check_functions.rs	Pointer.return_below_depth	method	private	2	The return in a function that counts its depth: the error of the limit gets no pointer.
+sym	crates/family-go/src/check_functions.rs	Pointer.return_wrapped	method	private	2	
+sym	crates/family-go/src/check_functions.rs	VERB	constant	private		
+sym	crates/family-go/src/check_functions.rs	held_schema	function	private	2	
+sym	crates/family-go/src/check_functions.rs	held_schemas	function	private	3	The schemas a value of the schema `id` holds directly or in a list.
+sym	crates/family-go/src/check_functions.rs	holds_a_check	function	private	2	Whether Go's type of `schema` holds a value the contract does not allow.
+sym	crates/family-go/src/check_functions.rs	leads_back	function	private	2	Whether a value of the schema `id` may hold another one of it, by any way.
+sym	crates/family-go/src/check_functions.rs	leads_to_a_check	function	private	3	
+sym	crates/family-go/src/check_functions.rs	refusal	function	private	3	The return of an error that ends the pointer with `reason`.
+sym	crates/family-go/src/check_functions.rs	write_depth_limit	function	private	2	Writes what the functions that count their depth share.
 file	crates/family-go/src/clone_functions.rs	The functions that copy a value of the package `schemas` in depth, so that a rule of the app cannot change the input its handler receives.
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions	struct	pub		The unexported `clone<Type>` functions of a package beside `schemas`: those its copies call, and no other.
-sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copied	method	private	7	The expression that copies the value at `place`; none for a list whose items need a copy too.
+sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copied	method	private	8	The expression that copies the value at `place`; none for a list whose items need a copy too.
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copy	method	pub	3	Writes the statements that replace the value of `type_use` at `place` with a copy; none when an assignment already copies it.
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copy_held	method	private	3	
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copy_present	method	private	2	Writes the copy of `held`, the value behind the pointer or the option at `place`.
@@ -118,6 +148,7 @@ sym	crates/family-go/src/go_writer.rs	rows_below_comment	function	private	3
 sym	crates/family-go/src/go_writer.rs	written_at	function	private	4	What `body` writes at `depth`.
 file	crates/family-go/src/lib.rs	The Go server library the echo and gin targets share: the names of an api's package, its types, and the layout of the source it writes.
 sym	crates/family-go/src/lib.rs	aligned_rows	module	private		
+sym	crates/family-go/src/lib.rs	check_functions	module	private		
 sym	crates/family-go/src/lib.rs	clone_functions	module	private		
 sym	crates/family-go/src/lib.rs	doc_comment	module	private		
 sym	crates/family-go/src/lib.rs	go_file	module	private		
@@ -195,16 +226,17 @@ sym	crates/family-go/src/value_walk.rs	Place.operand	method	pub(crate)	2	The pla
 sym	crates/family-go/src/value_walk.rs	Place.text	method	pub(crate)	5	
 sym	crates/family-go/src/value_walk.rs	VALUE	constant	pub(crate)		The parameter of a function of a walk.
 sym	crates/family-go/src/value_walk.rs	ValueWalk	struct	pub(crate)		The types one kind of function goes through, and the functions asked for so far.
-sym	crates/family-go/src/value_walk.rs	ValueWalk.function	method	pub(crate)	8	The name of the function of the schema `id`, which is written later.
+sym	crates/family-go/src/value_walk.rs	ValueWalk.function	method	pub(crate)	9	The name of the function of `walked`, which is written later.
 sym	crates/family-go/src/value_walk.rs	ValueWalk.function_name	method	pub(crate)	2	
 sym	crates/family-go/src/value_walk.rs	ValueWalk.held	method	pub(crate)	3	What `place` holds under `shape`.
 sym	crates/family-go/src/value_walk.rs	ValueWalk.is_union	method	private	4	
 sym	crates/family-go/src/value_walk.rs	ValueWalk.members	method	pub(crate)	2	The members of `object`, held by the parameter of its function.
 sym	crates/family-go/src/value_walk.rs	ValueWalk.new	method	pub(crate)	2	
-sym	crates/family-go/src/value_walk.rs	ValueWalk.next_function	method	pub(crate)		The next schema whose function was asked for and is not written yet.
-sym	crates/family-go/src/value_walk.rs	ValueWalk.schema	method	pub(crate)	4	
+sym	crates/family-go/src/value_walk.rs	ValueWalk.next_function	method	pub(crate)		The next type whose function was asked for and is not written yet.
+sym	crates/family-go/src/value_walk.rs	ValueWalk.schema	method	pub(crate)	2	
 sym	crates/family-go/src/value_walk.rs	ValueWalk.schemas_name	method	pub(crate)		`name` of the package `schemas`, as another package writes it.
-sym	crates/family-go/src/value_walk.rs	ValueWalk.type_name	method	pub(crate)	2	The type of the schema `id` in the package `schemas`.
+sym	crates/family-go/src/value_walk.rs	ValueWalk.type_name	method	pub(crate)	2	The name of `walked` in the package `schemas`.
 sym	crates/family-go/src/value_walk.rs	ValueWalk.variants	method	pub(crate)		The wrapper of each variant of `union`, with the id of the schema it wraps.
 sym	crates/family-go/src/value_walk.rs	WalkedMember	struct	pub(crate)		A member of an object, as a walk meets it.
+sym	crates/family-go/src/value_walk.rs	WalkedType	enum	pub(crate)		A type of the package `schemas` that has a function in a walk.
 sym	crates/family-go/src/value_walk.rs	apart	function	pub(crate)		Writes `statements` between blank lines when they take several lines.

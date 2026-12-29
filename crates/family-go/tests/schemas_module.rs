@@ -4,7 +4,7 @@
 mod familytest;
 
 use seampact_family_go::{
-    CloneFunctions, GoImports, GoWriter, Place, go_file, go_names, schemas_module,
+    CheckFunctions, CloneFunctions, GoImports, GoWriter, Place, go_file, go_names, schemas_module,
 };
 use seampact_ir::{ContractIr, Schema, TypeUse};
 use seampact_plan::server_forms::Refusals;
@@ -128,6 +128,57 @@ fn add_folders(document: &mut Value) -> TestResult {
     )
 }
 
+/// Adds the values Go compiles and the contract refuses, in lists and in a tree that leads back to itself.
+fn add_checked(document: &mut Value) -> TestResult {
+    let required = json!({});
+    let level = json!({ "kind": "enum", "enum": "Level" });
+
+    add_object(
+        document,
+        "Grid",
+        &["grid"],
+        &[
+            property("rows", &list(&list(&level)), &required),
+            property(
+                "holes",
+                &list(&nullable(list(&nullable(level.clone())))),
+                &required,
+            ),
+            property("choices", &list(&reference("Choice")), &required),
+            property("50%/~", &level, &json!({ "optional": true })),
+        ],
+    )?;
+    add_object(
+        document,
+        "Tree",
+        &["tree"],
+        &[
+            property("level", &level, &required),
+            property("branches", &list(&reference("Branch")), &required),
+            property("next", &reference("Tree"), &json!({ "nullable": true })),
+        ],
+    )?;
+    add_schema(
+        document,
+        "Branch",
+        &["branch"],
+        &json!({
+            "kind": "union",
+            "tag": { "in": "body", "property": "kind" },
+            "variants": [
+                { "tag": "tree", "schema": "Tree" },
+                { "tag": "item", "schema": "Item" },
+            ],
+        }),
+    )?;
+    add_object(
+        document,
+        "Forest",
+        &["forest"],
+        &[property("trees", &list(&reference("Tree")), &required)],
+    )
+}
+
 /// A contract that holds only the schemas and enums of this test.
 fn contract_with_every_presence() -> TestResult<ContractIr> {
     let required = json!({});
@@ -205,7 +256,8 @@ fn contract_with_every_presence() -> TestResult<ContractIr> {
             &every_presence("Rows", &list(&list(&text()))),
         )?;
         add_choices(document)?;
-        add_folders(document)
+        add_folders(document)?;
+        add_checked(document)
     })
 }
 
@@ -374,12 +426,13 @@ fn the_committed_schemas_have_every_presence() -> TestResult {
     familytest::assert_committed("presences/schemas/schemas.go", &file)
 }
 
-/// A package beside the committed `schemas` of `directory`, with one exported function per object and union of `ir`:
+/// A package beside the committed `schemas` of `directory`, with two exported functions per object and union of `ir`:
 /// the tests of `go/familytest` call it, and it calls the unexported ones.
 fn printed_walks(ir: &ContractIr, directory: &str) -> TestResult<String> {
     let schemas_path = format!("{GENERATED_PACKAGES}/{directory}/schemas");
     let names = go_names(ir, &mut Refusals::new(TargetId::new("echo")))?;
     let mut clones = CloneFunctions::new(ir, &names, &schemas_path);
+    let mut checks = CheckFunctions::new(ir, &names, &schemas_path);
     let mut imports = GoImports::default();
     let mut writer = GoWriter::new();
     let value = Place::new("value");
@@ -402,9 +455,20 @@ fn printed_walks(ir: &ContractIr, directory: &str) -> TestResult<String> {
                 body.line("return value");
             },
         );
+        writer.blank_line();
+        writer.line(&format!("// Check{name} checks a {name}."));
+        writer.block(
+            &format!("func Check{name}(value schemas.{name}) error"),
+            |body| {
+                checks.check(&value, type_use, "100% at #", &mut imports, body);
+                body.blank_line();
+                body.line("return nil");
+            },
+        );
     }
 
     clones.write_functions(&mut imports, &mut writer);
+    checks.write_functions(&mut imports, &mut writer);
 
     Ok(go_file(
         "operations",

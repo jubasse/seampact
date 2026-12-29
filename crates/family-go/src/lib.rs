@@ -2,6 +2,7 @@
 //! and the layout of the source it writes.
 
 mod aligned_rows;
+mod check_functions;
 mod clone_functions;
 mod doc_comment;
 mod go_file;
@@ -16,6 +17,7 @@ mod redaction;
 mod schemas_module;
 mod value_walk;
 
+pub use check_functions::CheckFunctions;
 pub use clone_functions::CloneFunctions;
 pub use doc_comment::{declaration_comment, doc_comment};
 pub use go_file::{GoImports, go_file};
