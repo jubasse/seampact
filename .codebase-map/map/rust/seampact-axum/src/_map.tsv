@@ -26,7 +26,7 @@ sym	rust/seampact-axum/src/options.rs	Options.with_client_address	method	pub		Ho
 sym	rust/seampact-axum/src/options.rs	Options.with_public_origin	method	pub		The origin clients call, such as `https://api.example.com`, for a contract that writes absolute URLs.
 sym	rust/seampact-axum/src/options.rs	peer_address	function	private	2	The address without its port, which changes with each connection.
 file	rust/seampact-axum/src/panic.rs	A panic of the app's code, as a failure of its request.
-sym	rust/seampact-axum/src/panic.rs	catch_panic	function	pub		Awaits a step of the app, such as its handler or a hook, and turns a panic into the api's 500.
+sym	rust/seampact-axum/src/panic.rs	catch_panic	function	pub		Awaits the steps of a route, and turns a panic of the app's code into the api's 500.
 sym	rust/seampact-axum/src/panic.rs	panicked	function	private	2	
 file	rust/seampact-axum/src/reply.rs	A reply of the runtime, as axum sends it.
 sym	rust/seampact-axum/src/reply.rs	header_map	function	private	2	
@@ -39,9 +39,10 @@ file	rust/seampact-axum/src/request.rs	A request of axum, as the runtime reads i
 sym	rust/seampact-axum/src/request.rs	UNREADABLE_RULE	constant	private		The rule a body that ends too early breaks, as on every seampact server.
 sym	rust/seampact-axum/src/request.rs	is_over_limit	function	private	2	The limit of `to_bytes` is the direct source of its error, the one of a layer of the app a deeper one.
 sym	rust/seampact-axum/src/request.rs	nested_router	function	private	2	
-sym	rust/seampact-axum/src/request.rs	open_request	function	pub		Decodes all that comes before the body, from the path and the query as the client sent them.
-sym	rust/seampact-axum/src/request.rs	read_body	function	pub		Reads the body, never past the contract's limit, and completes the request with it.
+sym	rust/seampact-axum/src/request.rs	open_request	function	private	2	
+sym	rust/seampact-axum/src/request.rs	read_body	function	private	2	
 sym	rust/seampact-axum/src/request.rs	read_refusal	function	private	2	Any other error than a limit is a client that left or that cut its chunks badly.
+sym	rust/seampact-axum/src/request.rs	read_request	function	pub		Decodes a request, its path and query as the client sent them, its body never read past the contract's limit.
 sym	rust/seampact-axum/src/request.rs	request_headers	function	pub		The header fields of a request, their values as the bytes received.
 file	rust/seampact-axum/src/store_spawner.rs	Where the calls to the idempotency store run.
 sym	rust/seampact-axum/src/store_spawner.rs	store_spawner	function	pub		Starts the calls to the app's idempotency store on the tokio runtime that serves the request.

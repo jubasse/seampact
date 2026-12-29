@@ -25,15 +25,28 @@ pub fn request_headers(fields: &HeaderMap) -> Headers {
         .collect()
 }
 
-/// Decodes all that comes before the body, from the path and the query as the client sent them.
+/// Decodes a request, its path and query as the client sent them, its body never read past the contract's limit.
 ///
-/// The headers are those [`request_headers`] gives for the same request.
+/// The headers are those [`request_headers`] gives for the same request. A body the operation does not declare is not
+/// read, nor is one whose declared length is over the limit.
 ///
 /// # Errors
 ///
-/// The refusal of the request, a body whose declared length is over the limit included. Under `Router::nest`, which
-/// cuts the path, an unexpected failure that says to use `merge`.
-pub fn open_request(
+/// The refusal of the request: the 413 of a body over the limit, before or after it is decompressed, and the refusal
+/// of one that cannot be decoded or whose client left before its end included. Under `Router::nest`, which cuts the
+/// path, an unexpected failure that says to use `merge`.
+pub async fn read_request(
+    contract: &RequestContract,
+    parts: &Parts,
+    headers: &Headers,
+    body: Body,
+) -> Result<DecodedRequest, Failure> {
+    let head = open_request(contract, parts, headers)?;
+
+    read_body(head, body).await
+}
+
+fn open_request(
     contract: &RequestContract,
     parts: &Parts,
     headers: &Headers,
@@ -56,15 +69,7 @@ fn nested_router(prefix: &str) -> Failure {
     ))
 }
 
-/// Reads the body, never past the contract's limit, and completes the request with it.
-///
-/// A body the operation does not declare is not read.
-///
-/// # Errors
-///
-/// The 413 of a body over the limit, before or after it is decompressed, and the refusal of one that cannot be
-/// decoded or whose client left before its end.
-pub async fn read_body(head: RequestHead, body: Body) -> Result<DecodedRequest, Failure> {
+async fn read_body(head: RequestHead, body: Body) -> Result<DecodedRequest, Failure> {
     let Some(limit_bytes) = head.body_limit_bytes() else {
         return head.decode_body(&[]).map_err(Failure::from);
     };

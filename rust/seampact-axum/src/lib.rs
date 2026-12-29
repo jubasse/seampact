@@ -15,7 +15,7 @@ pub use hook_request::HookRequest;
 pub use options::Options;
 pub use panic::catch_panic;
 pub use reply::{into_response, respond};
-pub use request::{open_request, read_body, request_headers};
+pub use request::{read_request, request_headers};
 /// What a generated router returns when its api cannot start.
 pub use seampact_runtime::BootError;
 pub use store_spawner::store_spawner;

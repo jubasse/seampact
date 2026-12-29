@@ -13,8 +13,7 @@ use axum::extract::{Request, State};
 use axum::response::Response;
 use http_body_util::Limited;
 use seampact_axum::{
-    HookRequest, Options, catch_panic, open_request, read_body, request_headers, respond,
-    store_spawner,
+    HookRequest, Options, catch_panic, read_request, request_headers, respond, store_spawner,
 };
 use seampact_runtime::{
     AbsentMember, ApiContract, BodyContract, BoxError, ClaimId, Claimed, ErrorContract,
@@ -135,8 +134,7 @@ async fn serve(State(app): State<App>, request: Request) -> Response {
     let (parts, body) = request.into_parts();
     let outcome = catch_panic(async {
         let headers = request_headers(&parts.headers);
-        let head = open_request(&REQUEST, &parts, &headers)?;
-        let request = read_body(head, body).await?;
+        let request = read_request(&REQUEST, &parts, &headers, body).await?;
         let claimed = IDEMPOTENCY
             .claim(&request, None, Arc::clone(&app.store), store_spawner()?)
             .await?;
@@ -156,8 +154,7 @@ async fn serve(State(app): State<App>, request: Request) -> Response {
 
         Ok(reply)
     })
-    .await
-    .and_then(convert::identity);
+    .await;
 
     if let Err(failure) = &outcome {
         app.store.tell(&failure.to_string());
@@ -326,10 +323,10 @@ async fn the_limit_of_a_layer_of_the_app_is_a_limit_too() -> TestResult {
         .header("transfer-encoding", "chunked")
         .body(())?
         .into_parts();
-    let head = open_request(&REQUEST, &parts, &request_headers(&parts.headers))?;
+    let headers = request_headers(&parts.headers);
     let body = Body::new(Limited::new(Body::from("[1,2,3]"), 4));
 
-    let refusal = read_body(head, body)
+    let refusal = read_request(&REQUEST, &parts, &headers, body)
         .await
         .expect_err("a body cut at 4 bytes");
     assert_eq!(LABEL_TASK.failure_reply(refusal).reply.status(), 413);
