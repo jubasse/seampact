@@ -18,7 +18,7 @@ use crate::go_value::{indented_text, one_line_value};
 use crate::go_writer::{GoConstant, GoField, GoWriter};
 use crate::redaction::{MemberDisplay, PrintedMember, SensitiveSchemas, write_redacted_methods};
 
-const SCHEMAS_PACKAGE: &str = "schemas";
+pub(crate) const SCHEMAS_PACKAGE: &str = "schemas";
 const PACKAGE_LINE: &str = "// Package schemas holds the types of the contract's schemas.";
 const JSON_PACKAGE: &str = "encoding/json/v2";
 const JSON_KEY: &str = "json";
@@ -27,7 +27,7 @@ const NEVER_IN_A_JSON_NAME: [char; 5] = [',', '\\', '\'', '"', '`'];
 /// The whole tag that hides a field from the JSON.
 const HIDDEN_FIELD_NAME: &str = "-";
 /// The field of a variant's wrapper that holds its schema.
-const WRAPPED_FIELD: &str = "Value";
+pub(crate) const WRAPPED_FIELD: &str = "Value";
 /// The key under which `slog` writes the members of a group beside the others, as the JSON of a variant does.
 const INLINED_LOG_KEY: &str = "";
 const NAME_CODE: &str = "member.name.unsupported";

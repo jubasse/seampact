@@ -2,6 +2,7 @@
 //! and the layout of the source it writes.
 
 mod aligned_rows;
+mod clone_functions;
 mod doc_comment;
 mod go_file;
 mod go_literal;
@@ -10,9 +11,12 @@ mod go_types;
 mod go_value;
 mod go_writer;
 mod name_scope;
+mod reached_schemas;
 mod redaction;
 mod schemas_module;
+mod value_walk;
 
+pub use clone_functions::CloneFunctions;
 pub use doc_comment::{declaration_comment, doc_comment};
 pub use go_file::{GoImports, go_file};
 pub use go_literal::{string_literal, struct_tag};
@@ -21,3 +25,4 @@ pub use go_types::{GoTypes, RUNTIME_PACKAGE};
 pub use go_value::{keyed_value, one_line_value, one_per_line};
 pub use go_writer::{GoConstant, GoField, GoWriter};
 pub use schemas_module::schemas_module;
+pub use value_walk::Place;

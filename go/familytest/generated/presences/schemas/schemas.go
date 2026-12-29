@@ -22,7 +22,7 @@ const (
 	LevelXID        Level = "x_id"
 )
 
-// Choice is the schema Choice of the contract. It is sealed: ChoiceItemVariant or ChoiceNothingAtAllVariant.
+// Choice is the schema Choice of the contract. It is sealed: ChoiceItemVariant, ChoiceNothingAtAllVariant or ChoiceFolderVariant.
 type Choice interface {
 	isChoice()
 }
@@ -57,6 +57,21 @@ func (v ChoiceNothingAtAllVariant) MarshalJSONTo(encoder *jsontext.Encoder) erro
 		Tag   string `json:"kind"`
 		Value Empty  `json:",embed"`
 	}{Tag: "nothing.at_all", Value: v.Value})
+}
+
+// ChoiceFolderVariant is the variant "folder" of Choice.
+type ChoiceFolderVariant struct {
+	Value Folder
+}
+
+func (ChoiceFolderVariant) isChoice() {}
+
+// MarshalJSONTo writes the members of the value after the tag of the variant.
+func (v ChoiceFolderVariant) MarshalJSONTo(encoder *jsontext.Encoder) error {
+	return json.MarshalEncode(encoder, struct {
+		Tag   string `json:"kind"`
+		Value Folder `json:",embed"`
+	}{Tag: "folder", Value: v.Value})
 }
 
 // Choices is the schema Choices of the contract.
@@ -148,4 +163,12 @@ type Presences struct {
 	OptionalPayload jsontext.Value                    `json:"optionalPayload,omitzero"`
 	NullablePayload jsontext.Value                    `json:"nullablePayload"`
 	EitherPayload   seampact.Optional[jsontext.Value] `json:"eitherPayload,omitzero"`
+}
+
+// Rows is the schema Rows of the contract.
+type Rows struct {
+	RequiredRows [][]string                    `json:"requiredRows"`
+	OptionalRows [][]string                    `json:"optionalRows,omitzero"`
+	NullableRows *[][]string                   `json:"nullableRows"`
+	EitherRows   seampact.Optional[[][]string] `json:"eitherRows,omitzero"`
 }

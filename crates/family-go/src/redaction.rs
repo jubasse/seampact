@@ -1,7 +1,5 @@
 //! What a generated type prints and logs in place of a sensitive value: the types that reach one, and their methods.
 
-use std::collections::HashSet;
-
 use seampact_ir::{ContractIr, KnownSchemaRef, Property, Schema, TypeUse};
 use seampact_plan::server_forms::{REDACTED, is_sensitive};
 
@@ -9,6 +7,7 @@ use crate::go_file::GoImports;
 use crate::go_literal::string_literal;
 use crate::go_value::one_per_line;
 use crate::go_writer::GoWriter;
+use crate::reached_schemas::ReachedSchemas;
 
 const FORMAT_PACKAGE: &str = "fmt";
 const TEXT_PACKAGE: &str = "io";
@@ -17,7 +16,7 @@ const LOG_PACKAGE: &str = "log/slog";
 /// The schemas of an api that hold a sensitive value, at any depth.
 #[derive(Debug, Clone)]
 pub(crate) struct SensitiveSchemas<'run> {
-    ids: HashSet<&'run str>,
+    reached: ReachedSchemas<'run>,
 }
 
 /// How a member shows in the text and in the log of the struct that has it.
@@ -45,29 +44,13 @@ pub(crate) struct PrintedMember {
 impl<'run> SensitiveSchemas<'run> {
     /// The schemas of `ir` that lead to a sensitive value, by themselves or through others.
     pub(crate) fn of(ir: &'run ContractIr) -> Self {
-        let mut found = Self {
-            ids: HashSet::new(),
-        };
-
-        // A schema may lead back to itself: each round adds those that hold one of the rounds before.
-        loop {
-            let added: Vec<&str> = ir
-                .schemas
-                .iter()
-                .filter(|(id, schema)| !found.contains(id.as_str()) && found.is_held_by(schema))
-                .map(|(id, _)| id.as_str())
-                .collect();
-
-            if added.is_empty() {
-                return found;
-            }
-
-            found.ids.extend(added);
+        Self {
+            reached: ReachedSchemas::of(ir, holds_a_sensitive_value),
         }
     }
 
     pub(crate) fn contains(&self, schema_id: &str) -> bool {
-        self.ids.contains(schema_id)
+        self.reached.contains(schema_id)
     }
 
     /// How `property`, of the Go type `type_text`, shows.
@@ -85,32 +68,35 @@ impl<'run> SensitiveSchemas<'run> {
         MemberDisplay::Value
     }
 
-    fn is_held_by(&self, schema: &Schema) -> bool {
-        match KnownSchemaRef::try_from(schema) {
-            Ok(KnownSchemaRef::Object(object)) => object
-                .properties
-                .iter()
-                .any(|property| property.sensitive || self.is_reached_by(&property.r#type)),
-            Ok(KnownSchemaRef::Union(union)) => union
-                .variants
-                .iter()
-                .any(|variant| self.contains(variant.schema.as_str())),
-            Ok(KnownSchemaRef::Map(map)) => map
-                .keys
-                .iter()
-                .chain([&map.values])
-                .any(|type_use| self.is_reached_by(type_use)),
-            // The kind is refused where the schema is written.
-            Err(_) => false,
-        }
-    }
-
     fn is_reached_by(&self, type_use: &TypeUse) -> bool {
-        match type_use {
-            TypeUse::Ref(reference) => self.contains(reference.schema.as_str()),
-            TypeUse::Array(array) => self.is_reached_by(&array.items),
-            _ => is_sensitive(type_use),
-        }
+        leads_to_a_sensitive_value(&self.reached, type_use)
+    }
+}
+
+fn holds_a_sensitive_value(reached: &ReachedSchemas<'_>, schema: &Schema) -> bool {
+    match KnownSchemaRef::try_from(schema) {
+        Ok(KnownSchemaRef::Object(object)) => object.properties.iter().any(|property| {
+            property.sensitive || leads_to_a_sensitive_value(reached, &property.r#type)
+        }),
+        Ok(KnownSchemaRef::Union(union)) => union
+            .variants
+            .iter()
+            .any(|variant| reached.contains(variant.schema.as_str())),
+        Ok(KnownSchemaRef::Map(map)) => map
+            .keys
+            .iter()
+            .chain([&map.values])
+            .any(|type_use| leads_to_a_sensitive_value(reached, type_use)),
+        // The kind is refused where the schema is written.
+        Err(_) => false,
+    }
+}
+
+fn leads_to_a_sensitive_value(reached: &ReachedSchemas<'_>, type_use: &TypeUse) -> bool {
+    match type_use {
+        TypeUse::Ref(reference) => reached.contains(reference.schema.as_str()),
+        TypeUse::Array(array) => leads_to_a_sensitive_value(reached, &array.items),
+        _ => is_sensitive(type_use),
     }
 }
 
@@ -213,6 +199,7 @@ fn text_attribute(key: &str, value: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+    use seampact_ir::SchemaId;
     use seampact_target_testing::{
         TestResult, add_object, add_schema, json_at_mut, property, reference, reference_ir_with,
         text, with_members,
@@ -243,7 +230,13 @@ mod tests {
             add_object(document, "Holder", &["holder"], &[to_map("ByValue")])?;
             add_object(document, "Other", &["other"], &[to_map("Plain")])
         })?;
-        let mut found: Vec<&str> = SensitiveSchemas::of(&ir).ids.into_iter().collect();
+        let sensitive = SensitiveSchemas::of(&ir);
+        let mut found: Vec<&str> = ir
+            .schemas
+            .keys()
+            .map(SchemaId::as_str)
+            .filter(|id| sensitive.contains(id))
+            .collect();
 
         found.sort_unstable();
 

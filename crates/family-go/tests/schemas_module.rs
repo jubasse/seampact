@@ -3,8 +3,10 @@
 
 mod familytest;
 
-use seampact_family_go::{go_names, schemas_module};
-use seampact_ir::{ContractIr, Schema};
+use seampact_family_go::{
+    CloneFunctions, GoImports, GoWriter, Place, go_file, go_names, schemas_module,
+};
+use seampact_ir::{ContractIr, Schema, TypeUse};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
 use seampact_target_testing::{
@@ -15,6 +17,9 @@ use serde_json::{Value, json};
 
 /// The member of the contract with every form that no `json` tag can name.
 const UNWRITABLE_NAME: &str = "nick\"name";
+
+/// The import path of the committed packages.
+const GENERATED_PACKAGES: &str = "github.com/jubasse/seampact/go/familytest/generated";
 
 fn printed_schemas(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
     let mut refusals = Refusals::new(TargetId::new("echo"));
@@ -78,6 +83,7 @@ fn add_choices(document: &mut Value) -> TestResult {
             "variants": [
                 { "tag": "item", "schema": "Item", "docs": { "summary": "One item." } },
                 { "tag": "nothing.at_all", "schema": "Empty" },
+                { "tag": "folder", "schema": "Folder" },
             ],
         }),
     )?;
@@ -191,6 +197,12 @@ fn contract_with_every_presence() -> TestResult<ContractIr> {
                 property("404", &text(), &required),
                 property("task_id", &text(), &required),
             ],
+        )?;
+        add_object(
+            document,
+            "Rows",
+            &["rows"],
+            &every_presence("Rows", &list(&list(&text()))),
         )?;
         add_choices(document)?;
         add_folders(document)
@@ -360,6 +372,53 @@ fn the_committed_schemas_have_every_presence() -> TestResult {
     assert_eq!(refusals, []);
 
     familytest::assert_committed("presences/schemas/schemas.go", &file)
+}
+
+/// A package beside the committed `schemas` of `directory`, with one exported function per object and union of `ir`:
+/// the tests of `go/familytest` call it, and it calls the unexported ones.
+fn printed_walks(ir: &ContractIr, directory: &str) -> TestResult<String> {
+    let schemas_path = format!("{GENERATED_PACKAGES}/{directory}/schemas");
+    let names = go_names(ir, &mut Refusals::new(TargetId::new("echo")))?;
+    let mut clones = CloneFunctions::new(ir, &names, &schemas_path);
+    let mut imports = GoImports::default();
+    let mut writer = GoWriter::new();
+    let value = Place::new("value");
+    let uses: Vec<(&String, TypeUse)> = names
+        .schema_types
+        .iter()
+        .map(|(id, name)| Ok((name, serde_json::from_value(reference(id))?)))
+        .collect::<TestResult<_>>()?;
+
+    imports.module(&schemas_path);
+
+    for (name, type_use) in &uses {
+        writer.blank_line();
+        writer.line(&format!("// Clone{name} copies a {name}."));
+        writer.block(
+            &format!("func Clone{name}(value schemas.{name}) schemas.{name}"),
+            |body| {
+                clones.copy(&value, type_use, &mut imports, body);
+                body.blank_line();
+                body.line("return value");
+            },
+        );
+    }
+
+    clones.write_functions(&mut imports, &mut writer);
+
+    Ok(go_file(
+        "operations",
+        &["// Package operations walks the values of the package schemas.".to_owned()],
+        &imports,
+        writer,
+    ))
+}
+
+#[test]
+fn the_committed_walks_go_through_every_presence() -> TestResult {
+    let file = printed_walks(&contract_with_every_presence()?, "presences")?;
+
+    familytest::assert_committed("presences/operations/walks.go", &file)
 }
 
 #[test]

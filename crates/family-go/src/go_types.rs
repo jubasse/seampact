@@ -44,6 +44,21 @@ enum Nil {
     AbsentOrNull,
 }
 
+/// How Go holds a value of a contract's type.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Shape {
+    /// The value itself, always there.
+    Value,
+    /// The value itself, whose nil stands for an absent value or for `null`.
+    NilValue,
+    /// A pointer, nil when the value is absent or `null`.
+    Pointer,
+    /// A `seampact.Optional`.
+    Optional,
+    /// A `seampact.Optional` of a pointer.
+    OptionalPointer,
+}
+
 /// The type of a member and the option of its `json` tag that leaves it out when absent.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct MemberType {
@@ -71,7 +86,7 @@ impl<'run> GoTypes<'run> {
     ) -> String {
         let plain = self.plain_type(type_use, at, imports, refusals);
 
-        if is_nullable(type_use) && self.nil_of(type_use) != Nil::AbsentOrNull {
+        if self.item_shape(type_use) == Shape::Pointer {
             return format!("*{plain}");
         }
 
@@ -88,59 +103,71 @@ impl<'run> GoTypes<'run> {
         refusals: &mut Refusals,
     ) -> MemberType {
         let plain = self.plain_type(&property.r#type, at, imports, refusals);
+        let shape = self.member_shape(owner, property);
+        let presence = Presence::of(property);
+
+        if presence == Presence::Required
+            && self.leads_back(property, owner, |presence| presence == Presence::Required)
+        {
+            refusals.add(
+                ENDLESS_CODE,
+                "The member leads back to its own object through required members alone, so \
+                 no JSON satisfies it and Go has no type for it."
+                    .to_owned(),
+                "Make one of these members optional, nullable or a list.",
+                at,
+            );
+        }
+
+        if matches!(shape, Shape::Optional | Shape::OptionalPointer) {
+            imports.module(RUNTIME_PACKAGE);
+        }
+
+        MemberType {
+            type_text: match shape {
+                Shape::Value | Shape::NilValue => plain.clone(),
+                Shape::Pointer => format!("*{plain}"),
+                Shape::Optional => format!("seampact.Optional[{plain}]"),
+                Shape::OptionalPointer => format!("seampact.Optional[*{plain}]"),
+            },
+            absent_option: match presence {
+                Presence::Required | Presence::Nullable => None,
+                // `omitzero` asks the time itself, and would leave out a pointer to the first instant of the year 1.
+                Presence::Optional if plain == TIME => Some("omitempty"),
+                Presence::Optional | Presence::OptionalNullable => Some("omitzero"),
+            },
+        }
+    }
+
+    /// How a field holds the member `property` of the object `owner`.
+    pub(crate) fn member_shape(self, owner: &SchemaId, property: &Property) -> Shape {
         let nil = self.nil_of(&property.r#type);
-        let pointer = format!("*{plain}");
 
         match Presence::of(property) {
-            Presence::Required => {
-                if self.leads_back(property, owner, |presence| presence == Presence::Required) {
-                    refusals.add(
-                        ENDLESS_CODE,
-                        "The member leads back to its own object through required members alone, so \
-                         no JSON satisfies it and Go has no type for it."
-                            .to_owned(),
-                        "Make one of these members optional, nullable or a list.",
-                        at,
-                    );
-                }
-
-                MemberType {
-                    type_text: plain,
-                    absent_option: None,
-                }
+            Presence::Required => Shape::Value,
+            Presence::Nullable if nil == Nil::AbsentOrNull => Shape::NilValue,
+            Presence::Optional if nil != Nil::Never => Shape::NilValue,
+            Presence::Nullable | Presence::Optional => Shape::Pointer,
+            // A struct cannot hold itself: the pointer gives it a size.
+            Presence::OptionalNullable
+                if self.leads_back(property, owner, Presence::holds_its_value) =>
+            {
+                Shape::OptionalPointer
             }
-            Presence::Nullable => MemberType {
-                type_text: if nil == Nil::AbsentOrNull {
-                    plain
-                } else {
-                    pointer
-                },
-                absent_option: None,
-            },
-            // `omitzero` asks the time itself, and would leave out a pointer to the first instant of the year 1.
-            Presence::Optional if plain == TIME => MemberType {
-                type_text: pointer,
-                absent_option: Some("omitempty"),
-            },
-            Presence::Optional => MemberType {
-                type_text: if nil == Nil::Never { pointer } else { plain },
-                absent_option: Some("omitzero"),
-            },
-            Presence::OptionalNullable => {
-                imports.module(RUNTIME_PACKAGE);
+            Presence::OptionalNullable => Shape::Optional,
+        }
+    }
 
-                // A struct cannot hold itself: the pointer gives it a size.
-                let value = if self.leads_back(property, owner, Presence::holds_its_value) {
-                    pointer
-                } else {
-                    plain
-                };
+    /// How a list or a variable holds a value of `type_use`.
+    pub(crate) fn item_shape(self, type_use: &TypeUse) -> Shape {
+        if !is_nullable(type_use) {
+            return Shape::Value;
+        }
 
-                MemberType {
-                    type_text: format!("seampact.Optional[{value}]"),
-                    absent_option: Some("omitzero"),
-                }
-            }
+        if self.nil_of(type_use) == Nil::AbsentOrNull {
+            Shape::NilValue
+        } else {
+            Shape::Pointer
         }
     }
 
