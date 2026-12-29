@@ -33,10 +33,8 @@ sym	go/seampact/check.go	Date	function	export	2	Date is the date format: a day o
 sym	go/seampact/check.go	ExclusiveMaximum	function	export	2	ExclusiveMaximum is an upper bound the value may not equal.
 sym	go/seampact/check.go	ExclusiveMinimum	function	export	2	ExclusiveMinimum is a lower bound the value may not equal.
 sym	go/seampact/check.go	Format	function	export	2	Format is a format of the contract that a pattern describes whole.
-sym	go/seampact/check.go	MaxItems	function	export	2	MaxItems is the greatest length of a list.
 sym	go/seampact/check.go	MaxLength	function	export	2	MaxLength counts code points, as JSON Schema does.
 sym	go/seampact/check.go	Maximum	function	export	2	Maximum is an inclusive upper bound.
-sym	go/seampact/check.go	MinItems	function	export	2	MinItems is the least length of a list.
 sym	go/seampact/check.go	MinLength	function	export	2	MinLength counts code points, as JSON Schema does.
 sym	go/seampact/check.go	Minimum	function	export	2	Minimum is an inclusive lower bound.
 sym	go/seampact/check.go	MultipleOf	function	export	2	MultipleOf compares exact decimals, so 0.3 is a multiple of 0.1.
@@ -76,12 +74,13 @@ sym	go/seampact/credentials.go	cookie	function	private	8	cookie is the first of 
 file	go/seampact/cursor.go	
 sym	go/seampact/cursor.go	Cursor	struct	export	2	Cursor is a value of a request, its place, and where its issues go.
 sym	go/seampact/cursor.go	Cursor.Boolean	method	export	2	Boolean reads a boolean.
-sym	go/seampact/cursor.go	Cursor.DateTime	method	export	2	DateTime reads an RFC 3339 date-time, with its offset.
+sym	go/seampact/cursor.go	Cursor.DateTime	method	export	2	DateTime reads an RFC 3339 date-time, with its offset; the checks read its text.
+sym	go/seampact/cursor.go	Cursor.Enum	method	export	2	Enum reads a value of an enum.
 sym	go/seampact/cursor.go	Cursor.Int64	method	export	3	Int64 reads an int64 the contract sends as a JSON number.
 sym	go/seampact/cursor.go	Cursor.Int64Text	method	export	2	Int64Text reads an int64 the contract sends as a string of digits.
 sym	go/seampact/cursor.go	Cursor.Integer	method	export	2	Integer reads a whole number in the range a double holds exactly.
 sym	go/seampact/cursor.go	Cursor.IsNull	method	export	2	IsNull tells a JSON null.
-sym	go/seampact/cursor.go	Cursor.Items	method	export	2	Items reads a list; the checks read its length.
+sym	go/seampact/cursor.go	Cursor.Items	method	export	2	Items reads a list.
 sym	go/seampact/cursor.go	Cursor.JSON	method	export	3	JSON is the value as it was sent, for a member the contract leaves opaque.
 sym	go/seampact/cursor.go	Cursor.Number	method	export	2	Number reads a number as the nearest double.
 sym	go/seampact/cursor.go	Cursor.Object	method	export	2	Object reads an object; it is false for another value.
@@ -91,9 +90,11 @@ sym	go/seampact/cursor.go	Cursor.item	method	private	3
 sym	go/seampact/cursor.go	Cursor.member	method	private	3	member and item share their parent, which outlives the call.
 sym	go/seampact/cursor.go	Cursor.pointer	method	private		
 sym	go/seampact/cursor.go	Cursor.step	method	private	2	step is the place of the value in its parent.
+sym	go/seampact/cursor.go	Cursor.unsafeInteger	method	private	3	unsafeInteger refuses a number past the safe range and reads the nearest one inside it in its place, so the bounds of the contract are st...
 sym	go/seampact/cursor.go	ObjectCursor	struct	export	5	ObjectCursor is an object under check.
 sym	go/seampact/cursor.go	ObjectCursor.Members	method	export	2	Members gives every member in the order sent, for a map.
 sym	go/seampact/cursor.go	ObjectCursor.Optional	method	export	2	Optional reads a member; it is false when the member is absent.
+sym	go/seampact/cursor.go	ObjectCursor.RefuseMember	method	export	3	RefuseMember records the rule the absence of a member breaks.
 sym	go/seampact/cursor.go	ObjectCursor.RefuseUnknown	method	export	2	RefuseUnknown refuses each member the contract does not name.
 sym	go/seampact/cursor.go	ObjectCursor.Required	method	export	2	Required reads a member and refuses its absence.
 file	go/seampact/decimal.go	

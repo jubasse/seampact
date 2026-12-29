@@ -97,7 +97,7 @@ func readBranch(at seampact.Cursor) schemas.Branch {
 
 	tag, isPresent := object.Optional("kind")
 	if !isPresent {
-		at.Refuse("oneOf")
+		object.RefuseMember("kind", "oneOf")
 
 		return nil
 	}
@@ -125,7 +125,7 @@ func readChoice(at seampact.Cursor) schemas.Choice {
 
 	tag, isPresent := object.Optional("kind")
 	if !isPresent {
-		at.Refuse("oneOf")
+		object.RefuseMember("kind", "oneOf")
 
 		return nil
 	}
@@ -880,5 +880,5 @@ func readTree(at seampact.Cursor, tag ...string) schemas.Tree {
 
 // readLevel checks a Level of a request and converts it.
 func readLevel(at seampact.Cursor) schemas.Level {
-	return schemas.Level(at.Text(enumLevel))
+	return schemas.Level(at.Enum(enumLevel))
 }

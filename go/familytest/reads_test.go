@@ -131,6 +131,7 @@ func TestReads_List(t *testing.T) {
 
 	expectIssues(t, listed, `{}`, [2]string{"/names", "required"})
 	expectIssues(t, listed, `{"names":1}`, [2]string{"/names", "type"})
+	expectIssues(t, listed, `{"names":"a"}`, [2]string{"/names", "type"})
 	expectIssues(t, listed, `{"names":["ab"]}`, [2]string{"/names", "minItems"})
 	expectIssues(t, listed, `{"names":["ab","cd","ef","gh"]}`, [2]string{"/names", "maxItems"})
 	expectIssues(t, listed, `{"names":["ab","c"]}`, [2]string{"/names/1", "minLength"})
@@ -161,7 +162,25 @@ func TestReads_ScalarRules(t *testing.T) {
 		[2]string{"/aboveZero", "exclusiveMinimum"}, [2]string{"/belowHundred", "exclusiveMaximum"},
 		[2]string{"/step", "multipleOf"})
 	expectIssues(t, agreement.ReadMember, `{"role":"admin"}`, [2]string{"/role", "enum"})
+	expectIssues(t, agreement.ReadMember, `{"role":1}`, [2]string{"/role", "enum"})
+	expectIssues(t, agreement.ReadMember, `{"role":null}`, [2]string{"/role", "enum"})
 	expectIssues(t, agreement.ReadPoint, `[1]`, [2]string{"", "type"})
+}
+
+func TestReads_IntegerPastTheSafeRange(t *testing.T) {
+	bounds := agreement.ReadBounds
+
+	expectIssues(t, bounds, `{"step":9007199254740992}`, [2]string{"/step", "maximum"})
+	expectIssues(t, bounds, `{"step":-9007199254740992}`, [2]string{"/step", "minimum"})
+}
+
+func TestReads_DateTimeRefinements(t *testing.T) {
+	edges := agreement.ReadEdges
+
+	expectRead(t, edges, `{"until":"2026-01-01T00:00:00Z"}`)
+	expectIssues(t, edges, `{"until":"2026-01-01T00:00:00.5+01:00"}`,
+		[2]string{"/until", "maxLength"}, [2]string{"/until", "pattern"})
+	expectIssues(t, edges, `{"until":"nope"}`, [2]string{"/until", "format"}, [2]string{"/until", "pattern"})
 }
 
 func TestReads_Edges(t *testing.T) {
@@ -182,6 +201,7 @@ func TestReads_Edges(t *testing.T) {
 func TestReads_UnionTag(t *testing.T) {
 	notice := agreement.ReadNotice
 
+	expectIssues(t, notice, `{"taskId":"x"}`, [2]string{"/kind", "oneOf"})
 	expectIssues(t, notice, `{"kind":"archived"}`, [2]string{"/kind", "oneOf"})
 	expectIssues(t, notice, `{"kind":1}`, [2]string{"/kind", "oneOf"})
 	expectIssues(t, notice, `[1]`, [2]string{"", "type"})

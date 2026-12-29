@@ -564,19 +564,12 @@ fn a_rule_go_cannot_check_is_refused_by_name() -> TestResult {
 
         let pattern = json!({ "normalized": "^a{1001}$", "source": "^a{1001}$" });
         let long_code = with_members(text(), &json!({ "refinements": { "pattern": pattern } }));
-        let long_time = with_members(
-            text(),
-            &json!({ "format": "date-time", "refinements": { "minLength": 30 } }),
-        );
 
         add_object(
             document,
             "Item",
             &["item"],
-            &[
-                property("codes", &list(&long_code), &json!({})),
-                property("time", &long_time, &json!({})),
-            ],
+            &[property("codes", &list(&long_code), &json!({}))],
         )
     })?;
     let (_, refusals) = printed_reads(&ir, "tasks")?;
@@ -587,16 +580,10 @@ fn a_rule_go_cannot_check_is_refused_by_name() -> TestResult {
 
     assert_eq!(
         refused,
-        places(&[
-            (
-                "scalar.pattern.unsupported",
-                "/schemas/Item/properties/0/type/items/refinements/pattern"
-            ),
-            (
-                "format.dateTime.refinements.unsupported",
-                "/schemas/Item/properties/1/type/refinements"
-            ),
-        ])
+        places(&[(
+            "scalar.pattern.unsupported",
+            "/schemas/Item/properties/0/type/items/refinements/pattern"
+        ),])
     );
 
     Ok(())

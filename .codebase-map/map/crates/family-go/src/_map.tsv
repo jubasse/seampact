@@ -48,7 +48,7 @@ sym	crates/family-go/src/checks_module.rs	ReadFunctions.list	method	private	4	Wr
 sym	crates/family-go/src/checks_module.rs	ReadFunctions.member	method	private	5	
 sym	crates/family-go/src/checks_module.rs	ReadFunctions.object	method	private	7	
 sym	crates/family-go/src/checks_module.rs	ReadFunctions.pattern	method	private	4	
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.rule	method	private	10	The variable of the rule `check`; none when every value keeps it, or for a pattern refused here.
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.rule	method	private	9	The variable of the rule `check`; none when every value keeps it, or for a pattern refused here.
 sym	crates/family-go/src/checks_module.rs	ReadFunctions.scalar	method	private	3	
 sym	crates/family-go/src/checks_module.rs	ReadFunctions.schema	method	pub	6	The name of the function that reads the schema `schema_id`, written by [`Self::write_functions`].
 sym	crates/family-go/src/checks_module.rs	ReadFunctions.try_new	method	pub		The functions of a package that imports `schemas` from `schemas_path`.

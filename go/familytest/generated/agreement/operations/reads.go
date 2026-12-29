@@ -188,21 +188,25 @@ var ruleMinLength1 = seampact.MinLength(1)
 
 var ruleUUID = seampact.UUID()
 
+var ruleMaxLength20 = seampact.MaxLength(20)
+
+var rulePattern1 = seampact.Pattern(regexp.MustCompile("Z$"))
+
 var ruleMaxLength3 = seampact.MaxLength(3)
 
 var ruleMinLength2 = seampact.MinLength(2)
 
-var rulePattern1 = seampact.Pattern(regexp.MustCompile("^[a-z]+$"))
+var rulePattern2 = seampact.Pattern(regexp.MustCompile("^[a-z]+$"))
 
-var rulePattern2 = seampact.Pattern(regexp.MustCompile("^a[^\\x{000A}\\x{000D}\\x{0085}\\x{2028}-\\x{2029}]b$"))
+var rulePattern3 = seampact.Pattern(regexp.MustCompile("^a[^\\x{000A}\\x{000D}\\x{0085}\\x{2028}-\\x{2029}]b$"))
 
-var rulePattern3 = seampact.Pattern(regexp.MustCompile("^a[\\x{0009}-\\x{000D} ]b$"))
+var rulePattern4 = seampact.Pattern(regexp.MustCompile("^a[\\x{0009}-\\x{000D} ]b$"))
 
-var rulePattern4 = seampact.Pattern(regexp.MustCompile("^abc$"))
+var rulePattern5 = seampact.Pattern(regexp.MustCompile("^abc$"))
 
-var rulePattern5 = seampact.Pattern(regexp.MustCompile("^[\\-az]+$"))
+var rulePattern6 = seampact.Pattern(regexp.MustCompile("^[\\-az]+$"))
 
-var rulePattern6 = seampact.Pattern(regexp.MustCompile("^a\\{2\\}$"))
+var rulePattern7 = seampact.Pattern(regexp.MustCompile("^a\\{2\\}$"))
 
 var ruleMinimum0 = seampact.Minimum[int64](0)
 
@@ -811,7 +815,7 @@ func readDeepNotice(at seampact.Cursor) schemas.DeepNotice {
 
 	tag, isPresent := object.Optional("kind")
 	if !isPresent {
-		at.Refuse("oneOf")
+		object.RefuseMember("kind", "oneOf")
 
 		return nil
 	}
@@ -2397,7 +2401,11 @@ func readEdges(at seampact.Cursor) schemas.Edges {
 		value.Since = new(member.DateTime())
 	}
 
-	object.RefuseUnknown("atLeastHalf", "atMostLessHalf", "step", "grid", "value", "issues", "object", "isUuid", "isDateTime", "buildValue", "owner", "since")
+	if member, isPresent := object.Optional("until"); isPresent {
+		value.Until = new(member.DateTime(ruleMaxLength20, rulePattern1))
+	}
+
+	object.RefuseUnknown("atLeastHalf", "atMostLessHalf", "step", "grid", "value", "issues", "object", "isUuid", "isDateTime", "buildValue", "owner", "since", "until")
 
 	return value
 }
@@ -2515,7 +2523,7 @@ func readListed(at seampact.Cursor) schemas.Listed {
 	}
 
 	if member, isPresent := object.Optional("code"); isPresent {
-		value.Code = new(member.Text(rulePattern1))
+		value.Code = new(member.Text(rulePattern2))
 	}
 
 	if member, isPresent := object.Optional("child"); isPresent {
@@ -2565,7 +2573,7 @@ func readNotice(at seampact.Cursor) schemas.Notice {
 
 	tag, isPresent := object.Optional("kind")
 	if !isPresent {
-		at.Refuse("oneOf")
+		object.RefuseMember("kind", "oneOf")
 
 		return nil
 	}
@@ -2719,23 +2727,23 @@ func readPatterns(at seampact.Cursor) schemas.Patterns {
 	}
 
 	if member, isPresent := object.Optional("dot"); isPresent {
-		value.Dot = new(member.Text(rulePattern2))
+		value.Dot = new(member.Text(rulePattern3))
 	}
 
 	if member, isPresent := object.Optional("space"); isPresent {
-		value.Space = new(member.Text(rulePattern3))
+		value.Space = new(member.Text(rulePattern4))
 	}
 
 	if member, isPresent := object.Optional("end"); isPresent {
-		value.End = new(member.Text(rulePattern4))
+		value.End = new(member.Text(rulePattern5))
 	}
 
 	if member, isPresent := object.Optional("dash"); isPresent {
-		value.Dash = new(member.Text(rulePattern5))
+		value.Dash = new(member.Text(rulePattern6))
 	}
 
 	if member, isPresent := object.Optional("brace"); isPresent {
-		value.Brace = new(member.Text(rulePattern6))
+		value.Brace = new(member.Text(rulePattern7))
 	}
 
 	object.RefuseUnknown("dot", "space", "end", "dash", "brace")
@@ -2919,5 +2927,5 @@ func readSubtreeKeys(at seampact.Cursor) schemas.SubtreeKeys {
 
 // readRole checks a Role of a request and converts it.
 func readRole(at seampact.Cursor) schemas.Role {
-	return schemas.Role(at.Text(enumRole))
+	return schemas.Role(at.Enum(enumRole))
 }

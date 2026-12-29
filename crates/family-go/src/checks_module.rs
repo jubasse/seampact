@@ -245,7 +245,7 @@ impl<'run> ReadFunctions<'run> {
             .insert(rule.clone(), one_per_line("seampact.OneOf(", &values, ")"));
         output
             .writer
-            .line(&format!("return {go_type}({CURSOR}.Text({rule}))"));
+            .line(&format!("return {go_type}({CURSOR}.Enum({rule}))"));
 
         Ok(())
     }
@@ -520,19 +520,6 @@ impl<'run> ReadFunctions<'run> {
         at: &IrLocation,
         output: &mut Output<'_>,
     ) -> Result<String, InternalError> {
-        if is_date_time(scalar) {
-            if scalar.checks.len() > 1 {
-                output.refusals.waiting(
-                    "format.dateTime.refinements",
-                    "A rule on the text of a date-time",
-                    &at.below(&["refinements"]),
-                    Delivery::AfterOneZero,
-                );
-            }
-
-            return Ok(format!("{cursor}.DateTime()"));
-        }
-
         let mut rules = Vec::with_capacity(scalar.checks.len());
 
         for check in &scalar.checks {
@@ -540,6 +527,7 @@ impl<'run> ReadFunctions<'run> {
         }
 
         let method = match scalar.base {
+            _ if is_date_time(scalar) => "DateTime",
             ScalarBase::String => "Text",
             ScalarBase::Integer => "Integer",
             ScalarBase::Number => "Number",
@@ -558,7 +546,15 @@ impl<'run> ReadFunctions<'run> {
         output: &mut Output<'_>,
     ) -> Result<Option<String>, InternalError> {
         let (constructor, argument) = match check {
-            ScalarCheck::Format { .. } => ("UUID", String::new()),
+            // The method that reads a date-time checks it.
+            ScalarCheck::Format {
+                format: StringFormat::DateTime,
+                ..
+            } => return Ok(None),
+            ScalarCheck::Format {
+                format: StringFormat::Uuid,
+                ..
+            } => ("UUID", String::new()),
             // Every length is at least 0.
             ScalarCheck::MinLength { limit: 0, .. } => return Ok(None),
             ScalarCheck::MinLength { limit, .. } => ("MinLength", limit.to_string()),
@@ -696,7 +692,7 @@ impl<'run> ReadFunctions<'run> {
         writer.blank_line();
         writer.line(&format!("tag, isPresent := object.Optional({tag})"));
         writer.block("if !isPresent", |refused| {
-            refused.line(&format!("{CURSOR}.Refuse(\"oneOf\")"));
+            refused.line(&format!("object.RefuseMember({tag}, \"oneOf\")"));
             refused.blank_line();
             refused.line("return nil");
         });

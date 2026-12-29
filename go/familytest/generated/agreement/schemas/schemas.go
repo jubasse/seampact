@@ -620,6 +620,7 @@ type Edges struct {
 	BuildValue     *bool      `json:"buildValue,omitzero"`
 	Owner          *string    `json:"owner,omitzero"`
 	Since          *time.Time `json:"since,omitempty"`
+	Until          *time.Time `json:"until,omitempty"`
 }
 
 // Envelope is the schema Envelope of the contract.

@@ -66,12 +66,12 @@ func OneOf[T comparable](values ...T) Check[T] {
 
 // Minimum is an inclusive lower bound.
 func Minimum[T int64 | float64](bound T) Check[T] {
-	return Check[T]{"minimum", func(number T) bool { return cmp.Compare(number, bound) >= 0 }}
+	return Check[T]{ruleMinimum, func(number T) bool { return cmp.Compare(number, bound) >= 0 }}
 }
 
 // Maximum is an inclusive upper bound.
 func Maximum[T int64 | float64](bound T) Check[T] {
-	return Check[T]{"maximum", func(number T) bool { return cmp.Compare(number, bound) <= 0 }}
+	return Check[T]{ruleMaximum, func(number T) bool { return cmp.Compare(number, bound) <= 0 }}
 }
 
 // ExclusiveMinimum is a lower bound the value may not equal.
@@ -94,7 +94,7 @@ func MultipleOf[T int64 | float64](divisor string) Check[T] {
 
 	shortDivisor, isShort := decimalOf(exactDivisor)
 
-	return Check[T]{"multipleOf", func(number T) bool {
+	return Check[T]{ruleMultipleOf, func(number T) bool {
 		if short, fits := shortDecimal(number); isShort && fits {
 			return short.isMultipleOf(shortDivisor)
 		}
@@ -117,16 +117,6 @@ func isExactMultiple[T int64 | float64](number T, divisor *big.Rat) bool {
 	exact, isNumber := new(big.Rat).SetString(fmt.Sprintf("%v", number))
 
 	return isNumber && exact.Quo(exact, divisor).IsInt()
-}
-
-// MinItems is the least length of a list.
-func MinItems(minimum int) Check[int] {
-	return Check[int]{"minItems", func(length int) bool { return length >= minimum }}
-}
-
-// MaxItems is the greatest length of a list.
-func MaxItems(maximum int) Check[int] {
-	return Check[int]{"maxItems", func(length int) bool { return length <= maximum }}
 }
 
 var (

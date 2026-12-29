@@ -439,7 +439,7 @@ func readNotice(at seampact.Cursor) schemas.Notice {
 
 	tag, isPresent := object.Optional("kind")
 	if !isPresent {
-		at.Refuse("oneOf")
+		object.RefuseMember("kind", "oneOf")
 
 		return nil
 	}
@@ -855,15 +855,15 @@ func readWebhookCaller(at seampact.Cursor) schemas.WebhookCaller {
 
 // readReauthIntent checks a ReauthIntent of a request and converts it.
 func readReauthIntent(at seampact.Cursor) schemas.ReauthIntent {
-	return schemas.ReauthIntent(at.Text(enumReauthIntent))
+	return schemas.ReauthIntent(at.Enum(enumReauthIntent))
 }
 
 // readRole checks a Role of a request and converts it.
 func readRole(at seampact.Cursor) schemas.Role {
-	return schemas.Role(at.Text(enumRole))
+	return schemas.Role(at.Enum(enumRole))
 }
 
 // readTaskState checks a TaskState of a request and converts it.
 func readTaskState(at seampact.Cursor) schemas.TaskState {
-	return schemas.TaskState(at.Text(enumTaskState))
+	return schemas.TaskState(at.Enum(enumTaskState))
 }
