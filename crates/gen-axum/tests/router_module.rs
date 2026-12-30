@@ -1,0 +1,775 @@
+//! The router of the reference contracts' operations that are public or ask one identity, which a request may leave out,
+//! some inside a scope: `rustfmt` leaves it as it is, clippy accepts it, and it serves requests (`compiled/served.rs`,
+//! `compiled/guests.rs`, `compiled/guarded.rs`).
+//! The other forms are refused by name.
+
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use seampact_family_rust::{UnknownPaths, rust_names};
+use seampact_gen_axum::{AXUM, router_module};
+use seampact_ir::ContractIr;
+use seampact_json::JsonValue;
+use seampact_plan::server_forms::Refusals;
+use seampact_target::{ArtefactSet, GenerateRequest, Generated, Generator, Refusal, TargetId};
+use seampact_target_testing::{
+    TestResult, assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file, json_at_mut,
+    reference_ir, reference_ir_with,
+};
+use serde_json::{Value, json};
+
+const RUST_WORKSPACE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust");
+const SERVED_TEST: &str = include_str!("compiled/served.rs");
+const GUESTS_TEST: &str = include_str!("compiled/guests.rs");
+const GUARDED_TEST: &str = include_str!("compiled/guarded.rs");
+/// Where the service serves its api, before the paths of the contract.
+const MOUNT: &str = "/tasks-service";
+const SERVED_OPERATIONS: [&str; 4] = ["health", "getDraft", "getPreferences", "payments"];
+/// Those inside a scope; all but the first ask a right or a rule, and the last two another right for a member.
+const GUARDED_OPERATIONS: [&str; 5] = [
+    "getChannel",
+    "assignTask",
+    "purgeTask",
+    "createTask",
+    "updateTask",
+];
+/// Past the length at which each call that names an operation breaks.
+const LONGEST_OPERATION_NAME: usize = 60;
+
+/// A copy of `operation` under the name `id`.
+fn renamed(operation: &Value, id: &str, method: &str, path: &str) -> TestResult<Value> {
+    let mut copy = operation.clone();
+
+    *json_at_mut(&mut copy, "/id")? = json!(id);
+    *json_at_mut(&mut copy, "/name/segments")? = json!([id]);
+    *json_at_mut(&mut copy, "/method")? = json!(method);
+    *json_at_mut(&mut copy, "/path")? = json!(path);
+
+    Ok(copy)
+}
+
+/// The operations of `document`.
+fn operations_of(document: &mut Value) -> TestResult<&mut Vec<Value>> {
+    json_at_mut(document, "/operations")?
+        .as_array_mut()
+        .ok_or_else(|| "the operations are no list".into())
+}
+
+fn has_id(operation: &Value, id: &str) -> bool {
+    operation.get("id").is_some_and(|value| value == id)
+}
+
+/// A copy of the operation `id` of `operations`.
+fn operation_named(operations: &[Value], id: &str) -> TestResult<Value> {
+    operations
+        .iter()
+        .find(|operation| has_id(operation, id))
+        .cloned()
+        .ok_or_else(|| format!("no operation {id}").into())
+}
+
+/// The operations the router serves, and three more: `into` on the path of `getDraft` under another parameter name,
+/// `clone` on that of `health`, and one with a long name.
+fn served_ir() -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        let operations = operations_of(document)?;
+
+        operations.retain(|operation| {
+            SERVED_OPERATIONS
+                .iter()
+                .any(|served| has_id(operation, served))
+        });
+
+        for operation in operations.iter_mut() {
+            if let Some(members) = operation.as_object_mut() {
+                members.remove("cache");
+            }
+        }
+
+        let health = operation_named(operations, "health")?;
+        let get_draft = operation_named(operations, "getDraft")?;
+        let mut into = renamed(&get_draft, "into", "put", "/v1/me/drafts/{draft}")?;
+        let long_name = "l".repeat(LONGEST_OPERATION_NAME);
+
+        *json_at_mut(&mut into, "/params/path/0/name")? = json!("draft");
+        operations.push(into);
+        operations.push(renamed(&health, "clone", "post", "/v1/health")?);
+        operations.push(renamed(
+            &get_draft,
+            &long_name,
+            "get",
+            "/v1/me/drafts/{draftId}/copy",
+        )?);
+
+        Ok(())
+    })
+}
+
+/// Takes from `operation` the forms the router refuses, so that its requirements are served.
+fn without_waiting_forms(operation: &mut Value) -> TestResult {
+    for (list, is_served) in [
+        (
+            "/fieldRights",
+            (|right| right["direction"] == "input") as fn(&Value) -> bool,
+        ),
+        ("/requires", |requirement| {
+            requirement.get("bucket").is_none()
+        }),
+    ] {
+        json_at_mut(operation, list)?
+            .as_array_mut()
+            .ok_or("no list")?
+            .retain(is_served);
+    }
+
+    Ok(())
+}
+
+/// Adds `wipe`, which asks the rule of `purgeTask` then the right of `assignTask`, and `amend`, which
+/// asks the right of `updateTask` of the caller's own id, then that of `createTask` on `/title` after its own on
+/// `/effort`.
+fn add_requirement_copies(operations: &mut Vec<Value>) -> TestResult {
+    let editor = json_at_mut(
+        &mut operation_named(operations, "assignTask")?,
+        "/requires/0",
+    )?
+    .clone();
+    let mut purge = renamed(
+        &operation_named(operations, "purgeTask")?,
+        "wipe",
+        "post",
+        "/v1/channels/{channelId}/tasks/{taskId}/wipe",
+    )?;
+    let mut update = renamed(
+        &operation_named(operations, "updateTask")?,
+        "amend",
+        "patch",
+        "/v1/channels/{channelId}/tasks/{taskId}/amend",
+    )?;
+
+    if let Some(requires) = json_at_mut(&mut purge, "/requires")?.as_array_mut() {
+        requires.push(editor);
+    }
+
+    *json_at_mut(&mut update, "/requires/0/subject/source")? =
+        json!({ "in": "principal", "name": "userId" });
+
+    let mut title_right = json_at_mut(
+        &mut operation_named(operations, "createTask")?,
+        "/fieldRights/0",
+    )?
+    .clone();
+
+    *json_at_mut(&mut title_right, "/pointer")? = json!("/title");
+    *json_at_mut(&mut title_right, "/schema")? = json!("UpdateTask");
+    json_at_mut(&mut update, "/fieldRights")?
+        .as_array_mut()
+        .ok_or("no list")?
+        .push(title_right);
+    operations.extend([purge, update]);
+
+    Ok(())
+}
+
+/// Adds two copies of `createTask` outside its scope, which ask nothing: `announce`, a public one, and one with a long
+/// name whose caller may be a guest.
+fn add_guest_copies(operations: &mut Vec<Value>) -> TestResult {
+    let create_task = operation_named(operations, "createTask")?;
+    let origin = json!({ "layer": "api", "pointer": "" });
+
+    for (id, path, access) in [
+        (
+            "announce".to_owned(),
+            "/v1/announcements",
+            json!({ "kind": "public", "reason": "Guests too.", "origin": origin }),
+        ),
+        (
+            "m".repeat(LONGEST_OPERATION_NAME),
+            "/v1/suggestions",
+            json!({
+                "kind": "optional", "identity": "user", "onRefused": "reject", "reason": "Guests too.",
+                "schemes": ["bearer"], "origin": origin
+            }),
+        ),
+    ] {
+        let mut copy = renamed(&create_task, &id, "post", path)?;
+
+        *json_at_mut(&mut copy, "/access")? = access;
+
+        for list in ["/params/path", "/scopes", "/requires", "/fieldRights"] {
+            *json_at_mut(&mut copy, list)? = json!([]);
+        }
+
+        operations.push(copy);
+    }
+
+    Ok(())
+}
+
+/// Adds `revise`, a copy of `updateTask` whose version is in the `If-Match` header, as that of `updateNote` is, and which
+/// is deprecated as `legacyNote` is, with the headers of its success; its successor is `updateTask`.
+fn add_versioned_copy(document: &mut Value) -> TestResult {
+    let mut notes = Value::Null;
+
+    reference_ir_with("tasksResponses", |responses| {
+        notes = responses.clone();
+
+        Ok(())
+    })?;
+
+    let mut update_note = operation_named(operations_of(&mut notes)?, "updateNote")?;
+    let operations = operations_of(document)?;
+    let mut revise = renamed(
+        &operation_named(operations, "updateTask")?,
+        "revise",
+        "patch",
+        "/v1/channels/{channelId}/tasks/{taskId}/revise",
+    )?;
+
+    *json_at_mut(&mut revise, "/concurrency")? =
+        json_at_mut(&mut update_note, "/concurrency")?.clone();
+
+    *json_at_mut(&mut revise, "/concurrency/field")? = json!("version");
+
+    let mut legacy_note = operation_named(operations_of(&mut notes)?, "legacyNote")?;
+    let derived_headers = json_at_mut(&mut legacy_note, "/responses/0/headers")?
+        .as_array()
+        .ok_or("no list")?
+        .clone();
+
+    revise.as_object_mut().ok_or("no operation")?.insert(
+        "deprecated".to_owned(),
+        json_at_mut(&mut legacy_note, "/deprecated")?.clone(),
+    );
+    *json_at_mut(&mut revise, "/deprecated/successor/api")? = json!("tasks");
+    *json_at_mut(&mut revise, "/deprecated/successor/id")? = json!("updateTask");
+    json_at_mut(&mut revise, "/responses/0/headers")?
+        .as_array_mut()
+        .ok_or("no list")?
+        .extend(derived_headers);
+
+    for (list, key, names) in [
+        ("/params/header", "name", &["If-Match"][..]),
+        (
+            "/errors",
+            "code",
+            &["api.precondition_failed", "api.precondition_required"],
+        ),
+    ] {
+        let declared = update_note.pointer(list).and_then(Value::as_array);
+        let copied = declared
+            .into_iter()
+            .flatten()
+            .filter(|item| names.iter().any(|name| item[key] == *name))
+            .cloned();
+
+        json_at_mut(&mut revise, list)?
+            .as_array_mut()
+            .ok_or("no list")?
+            .extend(copied);
+    }
+
+    operations.push(revise);
+
+    let errors = json_at_mut(document, "/errors")?
+        .as_object_mut()
+        .ok_or("the errors are no object")?;
+
+    for code in ["api.precondition_failed", "api.precondition_required"] {
+        let error = json_at_mut(&mut notes, &format!("/errors/{code}"))?;
+
+        errors.insert(code.to_owned(), error.clone());
+    }
+
+    Ok(())
+}
+
+/// Exempts `purgeTask` from idempotency, so that its route claims no key.
+fn exempt_purge_from_idempotency(operations: &mut [Value]) -> TestResult {
+    let purge = operations
+        .iter_mut()
+        .find(|operation| has_id(operation, "purgeTask"))
+        .and_then(Value::as_object_mut)
+        .ok_or("no operation purgeTask")?;
+
+    purge.insert(
+        "idempotency".to_owned(),
+        json!({
+            "kind": "exempt",
+            "reason": "Purging twice is harmless.",
+            "origin": { "layer": "api", "pointer": "" }
+        }),
+    );
+
+    Ok(())
+}
+
+/// The operations inside a scope with the copies of `add_requirement_copies`, `add_guest_copies` and
+/// `add_versioned_copy`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
+fn guarded_ir() -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        let mut workspace = json_at_mut(document, "/scopes/channel")?.clone();
+
+        *json_at_mut(&mut workspace, "/id")? = json!("workspace");
+
+        if let Some(scopes) = json_at_mut(document, "/scopes")?.as_object_mut() {
+            scopes.insert("workspace".to_owned(), workspace);
+        }
+
+        let operations = operations_of(document)?;
+
+        operations.retain(|operation| {
+            GUARDED_OPERATIONS
+                .iter()
+                .any(|guarded| has_id(operation, guarded))
+        });
+
+        for operation in operations.iter_mut() {
+            without_waiting_forms(operation)?;
+        }
+
+        add_requirement_copies(operations)?;
+        add_guest_copies(operations)?;
+        exempt_purge_from_idempotency(operations)?;
+
+        let mut nested = renamed(
+            &operation_named(operations, "getChannel")?,
+            &"l".repeat(LONGEST_OPERATION_NAME),
+            "get",
+            "/v1/workspaces/{workspaceId}/channels/{channelId}",
+        )?;
+
+        for (list, name, value) in [
+            ("/params/path", "/name", "workspaceId"),
+            ("/scopes", "/scope", "workspace"),
+        ] {
+            let mut outer = json_at_mut(&mut nested, &format!("{list}/0"))?.clone();
+
+            *json_at_mut(&mut outer, name)? = json!(value);
+
+            if let Some(source) = outer.pointer_mut("/source/name") {
+                *source = json!("workspaceId");
+            }
+
+            if let Some(items) = json_at_mut(&mut nested, list)?.as_array_mut() {
+                items.insert(0, outer);
+            }
+        }
+
+        operations.push(nested);
+
+        add_versioned_copy(document)
+    })
+}
+
+/// What the target generates for `ir`, served under `mount`.
+fn generate(ir: &ContractIr, mount: &str, options: Option<&JsonValue>) -> TestResult<Generated> {
+    let defaults = ArtefactSet::new(["bootCheck".to_owned(), "accessHooks".to_owned()]);
+    let generated = Generator::generate(
+        &AXUM,
+        &GenerateRequest::new(ir)
+            .with_options(options)
+            .with_mount(Some(mount))
+            .with_artefacts(&defaults),
+    )?;
+
+    Ok(generated)
+}
+
+/// Writes the files the target generates for `ir`, served under `mount`, in the directory `api`.
+fn write_api(api: &Path, ir: &ContractIr, mount: &str, options: Option<&JsonValue>) -> TestResult {
+    fs::create_dir_all(api)?;
+
+    for file in generate(ir, mount, options)?.files {
+        fs::write(api.join(file.path), file.contents)?;
+    }
+
+    Ok(())
+}
+
+/// Writes the crate that serves three apis, under the lock file of the runtime crates.
+fn served_crate() -> TestResult<PathBuf> {
+    let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("served-crate");
+
+    let manifest = format!(
+        "[package]\nname = \"served-api\"\nversion = \"0.0.0\"\nedition = \"2024\"\n\n\
+         [dependencies]\naxum = {{ version = \"0.8\", default-features = false, features = [\"tokio\"] }}\n\
+         seampact-axum = {{ path = \"{RUST_WORKSPACE}/seampact-axum\" }}\n\
+         seampact-runtime = {{ path = \"{RUST_WORKSPACE}/seampact-runtime\" }}\n\
+         serde = {{ version = \"1\", features = [\"derive\"] }}\nserde_json = \"1\"\n\n\
+         [dev-dependencies]\ntokio = {{ version = \"1\", features = [\"macros\", \"rt\", \"sync\"] }}\n\
+         tower = {{ version = \"0.5\", features = [\"util\"] }}\n\n[workspace]\n"
+    );
+
+    write_api(&root.join("src/tasks"), &served_ir()?, MOUNT, None)?;
+    write_api(
+        &root.join("src/welcome"),
+        &reference_ir("tasksOptionalAuth")?,
+        "",
+        None,
+    )?;
+    let left_to_app = JsonValue::try_from(json!({ "catchAll": false }))?;
+
+    write_api(
+        &root.join("src/guarded"),
+        &guarded_ir()?,
+        "",
+        Some(&left_to_app),
+    )?;
+    fs::create_dir_all(root.join("tests"))?;
+    fs::write(root.join("Cargo.toml"), manifest)?;
+    copy_rust_lock_file(&root)?;
+    fs::write(
+        root.join("src/lib.rs"),
+        "pub mod guarded;\npub mod tasks;\npub mod welcome;\n",
+    )?;
+    fs::write(root.join("tests/served.rs"), SERVED_TEST)?;
+    fs::write(root.join("tests/guests.rs"), GUESTS_TEST)?;
+    fs::write(root.join("tests/guarded.rs"), GUARDED_TEST)?;
+
+    Ok(root)
+}
+
+#[test]
+fn the_router_compiles_and_serves_requests() -> TestResult {
+    let root = served_crate()?;
+
+    assert_succeeds(
+        "rustfmt --check",
+        &check_format(
+            &root,
+            &[
+                "src/tasks/mod.rs",
+                "src/welcome/mod.rs",
+                "src/guarded/mod.rs",
+                "src/tasks/router.rs",
+                "src/welcome/router.rs",
+                "src/guarded/router.rs",
+                "src/guarded/contract.rs",
+                "src/guarded/operations.rs",
+                "src/guarded/validate.rs",
+            ],
+        )?,
+    );
+    assert_succeeds(
+        "cargo clippy",
+        &cargo(&root, &["clippy", "--all-targets", "--", "-D", "warnings"])?,
+    );
+    assert_succeeds("cargo doc", &cargo_doc(&root)?);
+    assert_succeeds("cargo test", &cargo(&root, &["test"])?);
+
+    Ok(())
+}
+
+/// What the router of `ir` refuses.
+fn router_refusals(ir: &ContractIr) -> TestResult<Vec<Refusal>> {
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let names = rust_names(ir, &mut refusals)?;
+
+    router_module(
+        ir,
+        &names,
+        MOUNT,
+        UnknownPaths::AnsweredByApi,
+        &mut refusals,
+    );
+
+    Ok(refusals.into_refusals())
+}
+
+/// The codes and members the router of `ir` refuses on `operation`.
+fn refused_on(ir: &ContractIr, operation: &str) -> TestResult<Vec<(String, String)>> {
+    Ok(router_refusals(ir)?
+        .into_iter()
+        .filter(|refusal| {
+            refusal
+                .operation
+                .as_ref()
+                .is_some_and(|id| id.as_str() == operation)
+        })
+        .map(|refusal| {
+            (
+                refusal.code.as_str().to_owned(),
+                refusal.member.unwrap_or_default(),
+            )
+        })
+        .collect())
+}
+
+#[test]
+fn a_form_without_its_step_is_refused_by_name() -> TestResult {
+    let ir = reference_ir("tasks")?;
+
+    for (operation, expected) in [
+        ("updateTask", &["fieldRights"][..]),
+        ("createTask", &["fieldRights", "access.requires.bucket"]),
+        ("listChannels", &["paging"]),
+        ("getDraft", &[]),
+    ] {
+        let codes: Vec<String> = refused_on(&ir, operation)?
+            .into_iter()
+            .map(|(code, _)| code)
+            .collect();
+        let expected: Vec<String> = expected
+            .iter()
+            .map(|form| format!("{form}.unsupported"))
+            .collect();
+
+        assert_eq!(codes, expected, "of {operation}");
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_refusal_says_a_later_release_generates_the_form_and_names_none() -> TestResult {
+    let messages: Vec<String> = router_refusals(&reference_ir("tasks")?)?
+        .into_iter()
+        .map(|refusal| refusal.message)
+        .collect();
+
+    assert!(
+        messages
+            .iter()
+            .any(|message| message.ends_with("yet: a later release of the target generates it.")),
+        "{messages:?}"
+    );
+    assert!(
+        !messages.iter().any(|message| message.contains("axum-")),
+        "{messages:?}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_rule_proof_outside_the_body_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/rules/recentAuth/proof/in")? = json!("header");
+
+        let operations = operations_of(document)?;
+        let mut purge = operation_named(operations, "purgeTask")?;
+
+        without_waiting_forms(&mut purge)?;
+        // The compiler puts a header proof among the headers, so the operation has no body.
+        purge.as_object_mut().ok_or("no operation")?.remove("input");
+        *operations = vec![purge];
+
+        Ok(())
+    })?;
+    let codes: Vec<String> = router_refusals(&ir)?
+        .into_iter()
+        .map(|refusal| refusal.code.as_str().to_owned())
+        .collect();
+
+    assert_eq!(codes, ["rule.proof.placement.unsupported"]);
+
+    Ok(())
+}
+
+/// The `hooks` module of the signed operation `payments`, whose signature scheme has `tolerance_ms`.
+fn signed_hooks(tolerance_ms: u64) -> TestResult<String> {
+    let ir = reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/schemes/stripeSignature/signature/toleranceMs")? =
+            json!(tolerance_ms);
+        operations_of(document)?.retain(|operation| has_id(operation, "payments"));
+
+        Ok(())
+    })?;
+    generate(&ir, MOUNT, None)?
+        .files
+        .into_iter()
+        .find(|file| file.path.as_str() == "hooks.rs")
+        .map(|file| file.contents)
+        .ok_or_else(|| "no hooks.rs".into())
+}
+
+#[test]
+fn the_hook_of_a_signed_identity_says_which_signature_the_app_checks() -> TestResult {
+    for tolerance_ms in [300_000, 60_000] {
+        let hooks = signed_hooks(tolerance_ms)?;
+        let expected = format!(
+            "the signature of header `stripe-signature`, encoded in hex, with a timestamp tolerance of {tolerance_ms} ms."
+        );
+
+        assert!(hooks.contains(&expected), "{hooks}");
+    }
+
+    Ok(())
+}
+
+/// The `tasks` contract whose only operation is `updateTask`, without the forms the router refuses, after `change`.
+fn update_task_ir(change: impl FnOnce(&mut Value) -> TestResult) -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        let operations = operations_of(document)?;
+        let mut update_task = operation_named(operations, "updateTask")?;
+
+        without_waiting_forms(&mut update_task)?;
+        change(&mut update_task)?;
+        *operations = vec![update_task];
+
+        Ok(())
+    })
+}
+
+#[test]
+fn a_member_the_router_has_no_step_for_is_refused_by_name() -> TestResult {
+    let origin = json!({ "layer": "api", "pointer": "" });
+    let source = json!({ "in": "path", "name": "taskId" });
+    let cache = json!({ "family": "never", "anonymous": "private", "vary": [], "etag": false,
+        "perCallerKind": [], "noStore": true, "origin": origin });
+
+    for (member, value, form) in [
+        (
+            "principalRequires",
+            json!([{ "field": "userId", "origin": origin }]),
+            "principalRequires",
+        ),
+        (
+            "bindings",
+            json!([{ "from": source, "to": source, "origin": origin }]),
+            "bindings",
+        ),
+        ("upstream", json!(["billing"]), "upstream"),
+        ("features", json!(["search"]), "features"),
+        (
+            "degradable",
+            json!({ "paths": ["/title"], "header": "X-Degraded", "origin": origin }),
+            "degradable",
+        ),
+        ("filteredBy", json!("tasks.read"), "filteredBy"),
+        ("cache", cache, "cache"),
+        ("budgetMs", json!(500), "deadline"),
+        ("deadlineHeader", json!("X-Deadline"), "deadline"),
+    ] {
+        let ir = update_task_ir(|operation| {
+            operation[member] = value;
+
+            Ok(())
+        })?;
+
+        assert_eq!(
+            refused_on(&ir, "updateTask")?,
+            [(
+                format!("{form}.unsupported"),
+                format!("/operations/0/{member}")
+            )],
+            "{member}"
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_restricted_member_the_router_cannot_look_for_is_refused() -> TestResult {
+    for (member, value, code) in [
+        ("pointer", "/steps/*/effort", "fieldRight.pointer.items"),
+        ("direction", "output", "fieldRights"),
+    ] {
+        let ir = update_task_ir(|operation| {
+            *json_at_mut(operation, &format!("/fieldRights/0/{member}"))? = json!(value);
+
+            Ok(())
+        })?;
+        let codes: Vec<String> = refused_on(&ir, "updateTask")?
+            .into_iter()
+            .map(|(code, _)| code)
+            .collect();
+
+        assert_eq!(codes, [format!("{code}.unsupported")], "{member} {value}");
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_right_whose_subject_the_router_cannot_read_is_refused() -> TestResult {
+    let refused = [(
+        "right.subject.source.unsupported".to_owned(),
+        "/operations/0/requires/0/subject/source/in".to_owned(),
+    )];
+
+    for (place, name) in [
+        ("query", "taskId"),
+        ("header", "X-Task"),
+        ("body", "taskId"),
+        ("holderField", "taskId"),
+        ("principal", "nickname"),
+        ("scope", "workspace"),
+        ("path", "otherId"),
+    ] {
+        let ir = update_task_ir(|operation| {
+            *json_at_mut(operation, "/requires/0/subject/source")? =
+                json!({ "in": place, "name": name });
+
+            Ok(())
+        })?;
+
+        assert_eq!(refused_on(&ir, "updateTask")?, refused, "from {place}");
+    }
+
+    let of_a_guest = update_task_ir(|operation| {
+        *json_at_mut(operation, "/requires/0/subject/source")? =
+            json!({ "in": "principal", "name": "userId" });
+        *json_at_mut(operation, "/access")? = json!({ "kind": "optional", "identity": "user", "onRefused": "anonymous", "reason": "Guests too.", "schemes": ["bearer"],
+                "origin": { "layer": "api", "pointer": "" } });
+
+        Ok(())
+    })?;
+
+    assert_eq!(refused_on(&of_a_guest, "updateTask")?, refused);
+
+    Ok(())
+}
+
+#[test]
+fn a_signature_a_request_may_leave_out_is_refused() -> TestResult {
+    let ir = reference_ir_with("tasksOptionalAuth", |document| {
+        *json_at_mut(document, "/operations/0/access/identity")? = json!("stripe");
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        refused_on(&ir, "greeting")?,
+        [(
+            "access.optional.signed.unsupported".to_owned(),
+            "/operations/0/access".to_owned()
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_segment_axum_reads_as_syntax_and_an_unknown_method_are_refused() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let operations = operations_of(document)?;
+
+        for operation in operations {
+            if has_id(operation, "getDraft") {
+                *json_at_mut(operation, "/path")? = json!("/v1/:drafts/{draftId}");
+            } else if has_id(operation, "health") {
+                *json_at_mut(operation, "/method")? = json!("trace");
+            }
+        }
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        refused_on(&ir, "getDraft")?
+            .into_iter()
+            .map(|(code, _)| code)
+            .collect::<Vec<_>>(),
+        ["path.segment.literal.unsupported"]
+    );
+
+    let refused = refused_on(&ir, "health")?;
+
+    assert_eq!(refused.len(), 1, "{refused:?}");
+    assert!(refused[0].1.ends_with("method"), "{refused:?}");
+
+    Ok(())
+}

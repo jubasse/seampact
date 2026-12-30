@@ -326,3 +326,17 @@ fn a_hook_that_denies_or_cannot_tell_lets_no_one_in() {
     assert_eq!(status(decision.into_result()), Some(500));
     assert_eq!(status(resolution.into_result()), Some(500));
 }
+
+#[test]
+fn a_denied_credential_is_a_guest_only_where_the_route_takes_one() {
+    let authenticated: Authentication<&str, UserDenial> = Authentication::Authenticated("u_1");
+    let denied: Authentication<&str, UserDenial> = Authentication::Denied(UserDenial::Banned);
+    let internal: Authentication<&str, UserDenial> = Authentication::Internal("down".into());
+
+    assert_eq!(
+        authenticated.into_caller_or_guest().expect("a caller"),
+        Some("u_1")
+    );
+    assert_eq!(denied.into_caller_or_guest().expect("a guest"), None);
+    assert_eq!(status(internal.into_caller_or_guest()), Some(500));
+}

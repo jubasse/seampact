@@ -2,6 +2,15 @@ dir	crates/family-rust/src/operations_module
 file	crates/family-rust/src/operations_module/context.rs	The context of each operation: the caller and the resolved scopes, as its handler receives them.
 sym	crates/family-rust/src/operations_module/context.rs	OperationsModule.context	method	pub(super)	3	The struct of the context of `operation`, empty for a public operation without a scope.
 sym	crates/family-rust/src/operations_module/context.rs	write_fields	function	private	3	
+file	crates/family-rust/src/operations_module/derived_headers.rs	The headers the boundary writes on a success by itself: the entity tag of a versioned item, and those of a deprecated operation.
+sym	crates/family-rust/src/operations_module/derived_headers.rs	DerivedHeader	struct	pub(super)		A header the boundary writes on a success.
+sym	crates/family-rust/src/operations_module/derived_headers.rs	DerivedHeader.append	method	pub(super)		Writes the statements that add the header to `headers`.
+sym	crates/family-rust/src/operations_module/derived_headers.rs	DerivedHeader.is_entity_tag	method	private		
+sym	crates/family-rust/src/operations_module/derived_headers.rs	DerivedHeader.reads_path	method	pub(super)		
+sym	crates/family-rust/src/operations_module/derived_headers.rs	DerivedValue	enum	private	2	
+sym	crates/family-rust/src/operations_module/derived_headers.rs	OperationsModule.derived_header	method	private	2	
+sym	crates/family-rust/src/operations_module/derived_headers.rs	OperationsModule.derived_headers	method	pub(super)		The headers the boundary writes on `response`, in the order Node sends them: the entity tag first.
+sym	crates/family-rust/src/operations_module/derived_headers.rs	OperationsModule.item_field	method	private	2	The Rust field of the member `property` of the item `response` answers.
 file	crates/family-rust/src/operations_module/errors.rs	The errors of an api and of its operations: a constant per code, then an enum per operation, which its handler answers with.
 sym	crates/family-rust/src/operations_module/errors.rs	DISPLAY_SIGNATURE	constant	private		
 sym	crates/family-rust/src/operations_module/errors.rs	DeclaredError	struct	pub(crate)		An error the handler of an operation, or a hook, answers with.
@@ -23,6 +32,7 @@ sym	crates/family-rust/src/operations_module/errors.rs	SOURCE_SIGNATURE	constant
 sym	crates/family-rust/src/operations_module/errors.rs	delay_constant	function	private	2	Writes the constant of an error on an operation that repeats its delay in a header.
 sym	crates/family-rust/src/operations_module/errors.rs	delay_constant_name	function	private	2	The name of the constant an enum holds for an error with a delay.
 sym	crates/family-rust/src/operations_module/errors.rs	delay_text	function	private	2	The header `header` as the runtime describes it; none for a unit this library does not know, refused at `unit_at`.
+sym	crates/family-rust/src/operations_module/errors.rs	delay_unit	function	pub(crate)	2	The unit as the runtime names it; none for one this library does not know.
 sym	crates/family-rust/src/operations_module/errors.rs	error_conversion	function	pub(crate)	2	Writes the conversion of the enum `type_name` to a failure.
 sym	crates/family-rust/src/operations_module/errors.rs	error_variants	function	pub(crate)	3	Writes a variant per error.
 file	crates/family-rust/src/operations_module/replies.rs	What the boundary makes of an operation's success: the reply of its status, its body and its headers.

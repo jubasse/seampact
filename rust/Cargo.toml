@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["seampact-runtime"]
+members = ["seampact-axum", "seampact-runtime"]
 
 [workspace.package]
 version = "2.0.0-alpha.1"
@@ -11,9 +11,15 @@ repository = "https://github.com/jubasse/seampact"
 publish = false
 
 [workspace.dependencies]
+seampact-runtime = { path = "seampact-runtime", version = "2.0.0-alpha.1" }
+# The app picks the HTTP versions; `tokio` brings the address of the peer.
+axum = { version = "0.8.9", default-features = false, features = ["tokio"] }
 flate2 = "1.1.11"
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
 # The version rand 0.9 brings into an app's tree.
 getrandom = { version = "0.3.4", features = ["std"] }
+# Its error is how axum's `to_bytes` says a body is over the limit.
+http-body-util = "0.1.5"
 percent-encoding = "2.3.2"
 # Re-exported: the generated validation compiles the patterns of a contract with it.
 regex = "1.13.2"
@@ -24,6 +30,7 @@ serde = { version = "1.0.229", default-features = false, features = ["std"] }
 serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
 # 0.11 declares Rust 1.88.
 sha2 = { version = "0.10.9", default-features = false }
+tokio = { version = "1.44.2", default-features = false, features = ["rt"] }
 # Without `attributes`, whose macro crate brings syn.
 tracing = { version = "0.1.45", default-features = false, features = ["std"] }
 # Behind the feature of that name: it declares Rust 1.88, and its version is part of the runtime's API.

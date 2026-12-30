@@ -39,8 +39,8 @@ Three crates on crates.io, at the generators' version ([ADR 0025](0025-runtime-p
 
 | Crate | Holds | Imports |
 |---|---|---|
-| `seampact-runtime` | neutral request and reply types (method, status, headers as bytes); the raw-path match, body decoding, issues, reply and error rendering; the hook result types, the idempotency store trait and its claim guard; the version constant | `serde`, `serde_json`, `flate2`, `getrandom`, `percent-encoding`, `regex`, `sha2`, `tracing`; `validator` behind the feature of that name. No framework, no `http`, no tokio |
-| `seampact-axum` | the body read, the conversion of requests and replies, the panic catch, the guard's spawner, `Options` | `seampact-runtime`, `axum` 0.8, `tokio` (`rt`), `futures-util` |
+| `seampact-runtime` | neutral request and reply types (method, status, headers as bytes); the raw-path match, body decoding, issues, reply and error rendering; the hook result types, the idempotency store trait and its claim guard; the boot check of the versions and the public origin, with `BootError`; the version constant | `serde`, `serde_json`, `flate2`, `getrandom`, `percent-encoding`, `regex`, `sha2`, `tracing`; `validator` behind the feature of that name. No framework, no `http`, no tokio |
+| `seampact-axum` | the body read, the conversion of requests and replies, the panic catch, the guard's spawner, `Options` | `seampact-runtime`, `axum` 0.8, `tokio` (`rt`), `futures-util`, `http-body-util` for the limit error of `to_bytes` |
 | `seampact-actix-web` | the same for actix-web | `seampact-runtime`, `actix-web` 4.18.2 or later without its default features, `futures-util` |
 
 - The steps in `seampact-runtime` are synchronous, and nothing there asks app code for `Send`. The one exception is the idempotency store: the trait is `Send + Sync` with `Send` futures, which both frameworks accept and real stores satisfy.
@@ -61,6 +61,7 @@ src/generated/tasks/
   schemas.rs    the contract's schemas and enums
   operations.rs operation inputs, contexts, results and errors
   validate.rs   step 6, one function per operation
+  contract.rs   the tables the runtime reads: the api, then each operation, its request, identity and idempotency
   handlers.rs   one trait per resource
   hooks.rs      the hook trait
   rules.rs      the input rules trait and the wire-name table
@@ -78,6 +79,7 @@ The samples come from `updateTask` of the reference contract (`PATCH /v1/channel
 #![allow(clippy::wrong_self_convention)]
 #![allow(dead_code, unused_imports)]
 
+mod contract;
 pub mod handlers;
 pub mod operations;
 pub mod schemas;
@@ -191,6 +193,8 @@ pub fn router<S, A, H, R, I>(
 ) -> Result<Router<S>, BootError>
 ```
 
+An operation without a resource is in the trait of its surface (`AppEndpoints`), as on the other servers.
+
 On actix-web the traits drop `Send`, `Sync` and `+ Send`, while the boxed errors keep theirs; `schemas.rs`, `operations.rs` and `validate.rs` are the same text. The app writes `async fn` in its `impl` on both.
 
 ### Names and types
@@ -202,7 +206,7 @@ On actix-web the traits drop `Send`, `Sync` and `+ Send`, while the boxed errors
 - An operation's input holds the parts of the request its handler reads. The headers the boundary consumes (credentials, CSRF token) and the proof fields of a body are checked and are in no struct. The body of a signed request is printed as `[redacted]`.
 - Dates, UUIDs and decimals are strings the boundary has already checked. Rejected for now: `time` or `chrono`, since choosing one would impose it.
 - A type that holds a sensitive value gets a written `Debug` that prints `[redacted]`, the list being ADR 0023's [Redaction](0023-laravel-target/09-redaction.md). Serializing it still shows the value.
-- Every operation returns its generated `UpdateTaskResult`, an enum with one variant per success status, even with a single one. Each variant holds a struct with the body and the declared response headers; those the boundary writes itself, such as `Idempotency-Replayed`, are not among them. `From<Task>` is generated when the only success is a body without headers, so a handler writes `Ok(task.into())`. An undeclared status or code cannot be written. The error enums implement `Error` by hand, so the app needs no `thiserror`.
+- Every operation returns its generated `UpdateTaskResult`, an enum with one variant per success status, even with a single one. Each variant holds a struct with the body and the declared response headers; those the boundary writes itself, such as `Idempotency-Replayed`, are not among them. It writes the `ETag` of an item versioned by `If-Match` from the item's version, a version no entity tag can hold being the 500, and the `Deprecation`, `Sunset` and successor `Link` of a deprecated operation; an error carries none of them, and a replayed reply those of the first. `From<Task>` is generated when the only success is a body without headers, so a handler writes `Ok(task.into())`. An undeclared status or code cannot be written. The error enums implement `Error` by hand, so the app needs no `thiserror`.
 - The app implements `From<AppError> for UpdateTaskErrors` to use `?`. `Internal` answers the api's 500 and calls the `on_unexpected_error` hook. `actix_web::Error` is not `Send`, so an actix-web app maps it first.
 - The principal is the generated struct of the contract (`UserPrincipal`): the boundary validates it and reads its members for scopes and the idempotency key (ADR 0012). `validate.rs` holds the readers of what it reaches; a principal that breaks its schema is the api's 500, reported with the pointers of the issues and never a value, and one that keeps it is serialized once. The value of a resolved scope is an associated type, so the app's own. Record loaders wait, as on the other servers and for the reason ADR 0032 gives: a later release adds them through an entry key that names the resource types.
 
@@ -224,7 +228,7 @@ let app = Router::new().merge(tasks).layer(TraceLayer::new_for_http());
 
 - The generated router holds its own state, so it merges into an app router of any state type. The app owns `main`, the listener and the layers.
 - Routes are grouped by path shape, not by path text, and registered with positional names (`{p1}`), as on Hono. The boundary reads the values from the raw path, so the names are internal. Two contract paths that differ only in parameter names would otherwise panic axum at start.
-- One `route` per path shape, with the methods it serves and a method fallback that answers the path's `notFound` 404. axum adds `Allow` to that reply. An app route with the same path and method panics at start, and so does one of the same shape under other parameter names.
+- One `route` per path shape, with the methods it serves and a method fallback that answers the path's `notFound` 404. axum adds `Allow` to that reply. An app route with the same path and method panics at start, and so does one of the same shape under other parameter names. Two generated routers that serve different methods of one path shape, from two entries or two apis, panic at `Router::merge` too ("Cannot merge two `MethodRouter`s that both have a fallback"): keep one entry per path.
 - `merge`, never `nest`. Under a nest the generated route finds axum's `NestedPath` and answers the api's 500, with the fix in the log: write the prefix in the entry's `mount`.
 - The base-path 404 is a function the app calls from its own fallback, `not_served(&Uri) -> Option<Response>`. Rejected: a generated fallback, since merging two routers that both have one panics; a generated `/v1/{*rest}` route, since matchit refuses it beside any route with a parameter at that position. Without the call, an unknown path gets the app's 404.
 
@@ -349,7 +353,7 @@ The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationE
 
 ### The boot check
 
-A missing operation, hook or store is a compile error. `router(..)` and `TasksRoutes::new(..)` check the rest and return a `BootError` that lists every problem: the runtime and adapter versions, a decider that refuses its static params, and a missing or malformed public origin under absolute URLs.
+A missing operation, hook or store is a compile error. `router(..)` and `TasksRoutes::new(..)` check the rest and return a `BootError` that lists every problem: the runtime and adapter versions, and a missing or malformed public origin under absolute URLs. The parameters the contract gives where it asks a right or a rule are not read at start: the first request that needs them reads them, and parameters off their schema answer the api's 500, with the reason in the log.
 
 axum lists no routes and actix-web's listing is experimental, documented as not for production, so there is no framework-route check. As [ADR 0030](0030-nextjs-target.md) "The boot check" states for Next.js, the `axum` target and the `actix-web` target are each a named exception to CHK-062 (its framework-route part) and CHK-063, which says nothing of another Rust target.
 
@@ -387,21 +391,27 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 |---|---|---|
 | `generate`, axum and actix-web | `frameworkRoutes` on the entry (`frameworkRoutes.unsupported`), or `artefacts.bootCheck.frameworkRoutes` other than `false` (`artefacts.bootCheck.frameworkRoutes.unsupported`) | remove it; test `OPERATIONS` on actix-web |
 | `generate` | `artefacts.bootCheck.hooks` at `warn` or `off` (`artefacts.bootCheck.hooks.<level>.unsupported`) | remove it: a missing hook does not compile |
+| `generate` | `bootCheck: false` (`artefacts.bootCheck.unsupported`), until an app needs it | remove it |
 | `generate` | `responses`, `bodyValidation`, `frameworkEtag`, the naming options, `handlers` other than `perResource` (`options.<name>.unsupported`) | remove the option |
 | `generate` | a link on the entry (`link.kind.not-consumed`) | remove it: the target writes its own types and checks |
 | `generate` | a literal segment with `{` or `}` (`path.segment.literal.unsupported`), or one a client sends percent-encoded (`path.segment.encoded.unsupported`) | rename the segment |
 | `generate` | a segment that mixes a parameter and text (`path.segment.mixed.unsupported`): matchit 0.8.4 has no suffix, and actix-web is held to the same rule so that one contract serves both | `/{id}/archive` instead of `/{id}:archive` |
 | `generate`, actix-web | more than 16 parameters in one path (`path.parameters.tooMany.unsupported`), where actix-web panics | shorten the path |
 | `generate`, actix-web | two entries with equal or nested base paths that both keep `catchAll: true` (`path.base.shared.unsupported`) | set `catchAll: false` on one |
+| `generate` | a rule proof read from a header (`rule.proof.placement.unsupported`): no route reads one, until a contract needs it | declare the proof in the body, or remove the operation from `operations` |
 | `generate` | an input field right whose policy is `strip` (`fieldRight.inputPolicy.strip.unsupported`), until the first beta | set the policy to `reject`, or remove the operation from `operations` |
 | `generate` | a sort key restricted by a right (`paging.sortKey.right.unsupported`) | leave the key out of `sortable`, or remove the operation from `operations` |
 | `generate` | a right, rule or scope asked by callers of two principal schemas (`right.principals.unsupported`, `rule.principals.unsupported`, `scope.principals.unsupported`): a hook takes one caller type | give the identities one principal schema, or remove the operation from `operations` |
-| `generate` | a right on a scope asked of another value than the resolved scope, or whose subject comes from the host, the subdomain, the client address or a resolver (`right.subject.source.unsupported`): the request of the hook holds the resolved scope, never an id | ask it of the resolved scope, or remove the operation from `operations` |
+| `generate` | a right on a scope asked of another value than the resolved scope, or whose subject comes from the host, the subdomain, the client address or a resolver (`right.subject.source.unsupported`): the request of the hook holds the resolved scope, never an id. The same code refuses a right an operation requires whose subject is not a path parameter, the id of a scope or a member the principal always has: the query, the headers and the body are read after the hooks, and a guest has no principal | ask it of the resolved scope or of a path parameter, or remove the operation from `operations` |
 | `generate` | a denial whose delay header differs between the operations that ask one right or rule (`denial.retryHeader.unsupported`) | declare one header |
 | `generate` | two items of one module, struct or trait equal after casing and the trailing `_` (`name.collision`) | rename one |
-| `generate` | an operation with principal bindings (step 8 of the check order) or principal requirements (step 3), as every server target does until a contract needs them | remove them, or the operation from `operations` |
+| `generate` | an operation with principal bindings (step 8 of the check order) or principal requirements (step 3), an upstream call, a feature other than `relationships`, or a `degradable` read (`principalRequires`, `bindings`, `upstream`, `features`, `degradable`, then `.unsupported`), as every server target does until a contract needs them | remove them, or the operation from `operations` |
+| `generate` | `filteredBy` (`filteredBy.unsupported`), or a deadline budget, `budgetMs` or `deadlineHeader` (`deadline.unsupported`), until an app needs it | remove it, or the operation from `operations` |
+| `generate` | `cache`, its `ETag` and the `no-store` of a sensitive response included (`cache.unsupported`), until axum-3 | remove it, or the operation from `operations` |
+| `generate` | a right on a member of each item of a list or a map of the request (`fieldRight.pointer.items.unsupported`), until axum-3 | ask it of the list itself, or remove the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |
 | the generated route, on the request | a nest or a scope around the contract routes | set the entry's `mount` |
+| until the first beta | the parsed fields of a signature (timestamp, signatures) and the key, format, algorithm and payload of its scheme, which the authenticate hook of a signed identity does not get yet: it gets the raw body, and the comment of `raw_body` names the signature header, the encoding and the tolerance | parse and check the signature in the hook |
 | waits for an app that needs it | form, multipart, download and redirect bodies; native access (`artefacts.accessHooks: false`); native OpenAPI annotations; `time` and `chrono` types; every IR form absent from the reference contract | |
 
 A principal is held to the formats a request is: a format no reader checks in a request (`email`, `uri`, `date`) is refused in a principal too, by the same code (`scalar.format.unsupported`).
@@ -426,6 +436,8 @@ Each lane is one PR, in this order.
 | axum-3 | paging, throttle, cache and version headers, field rights, signed routes, relays, absolute URLs, a signed-webhook helper | the suite over every operation, with an empty refusal list; the redaction test |
 | actix-1 | first the fallible constructor with per-worker state, then `seampact-actix-web` and the actix-web target | a compiled app holding an `Rc` per worker and one store for all; the golden on 1.89 with tokio 1.54 |
 | actix-2 | the sample app, `docs/backend/actix-web.md`, the workflow | the suite over every operation; the `OPERATIONS` test; the shutdown test |
+
+The core of `seampact-axum` (body read, conversions, panic catch, spawner, `Options`) comes with axum-1, since the router cannot run without it.
 
 The hooks of axum-1 already take the throttle bucket type of the runtime; the throttling itself comes with axum-3.
 

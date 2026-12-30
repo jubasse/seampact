@@ -3,6 +3,7 @@
 mod denials;
 mod requests;
 
+use indexmap::IndexMap;
 use seampact_code_model::{
     RequirementMember, RequirementName, identity_of, requirement_declarations,
 };
@@ -15,7 +16,7 @@ use crate::doc_comment::doc_comment;
 use crate::rust_names::{HookMethodNames, RustNames};
 use crate::rust_types::RustTypes;
 use crate::rust_writer::RustWriter;
-use requests::HookRequestText;
+pub use requests::{HookRequest, HookRequestField, HookValue};
 
 /// `Future` is imported for an app whose edition has it in no prelude.
 const IMPORTS: &str = "\
@@ -42,14 +43,7 @@ pub fn hooks_module(
     request_view: &str,
     refusals: &mut Refusals,
 ) -> String {
-    let mut module = HooksModule {
-        ir,
-        names,
-        access: AccessTypes::new(ir, names),
-        types: RustTypes::beside_schemas(ir, names),
-        request_view,
-        refusals,
-    };
+    let mut module = HooksModule::new(ir, names, request_view, refusals);
     let hooks = module.hooks();
     let mut writer = RustWriter::new();
 
@@ -68,6 +62,20 @@ pub fn hooks_module(
     writer.finish()
 }
 
+/// What each hook of `ir` is asked with, by the name of its struct. The arguments are those of [`hooks_module`].
+pub fn hook_requests(
+    ir: &ContractIr,
+    names: &RustNames,
+    request_view: &str,
+    refusals: &mut Refusals,
+) -> IndexMap<String, HookRequest> {
+    HooksModule::new(ir, names, request_view, refusals)
+        .hooks()
+        .into_iter()
+        .map(|hook| (hook.names.request.clone(), hook.request))
+        .collect()
+}
+
 /// One hook of the api.
 struct Hook<'run> {
     names: &'run HookMethodNames,
@@ -76,7 +84,7 @@ struct Hook<'run> {
     /// What it speaks of, such as "the right `roles`".
     subject: String,
     docs: &'run Docs,
-    request: HookRequestText,
+    request: HookRequest,
     /// The type of its answer, whose arguments are `answer_arguments`.
     answer: &'static str,
     answer_arguments: Vec<String>,
@@ -95,6 +103,22 @@ struct HooksModule<'run> {
 }
 
 impl<'run> HooksModule<'run> {
+    const fn new(
+        ir: &'run ContractIr,
+        names: &'run RustNames,
+        request_view: &'run str,
+        refusals: &'run mut Refusals,
+    ) -> Self {
+        Self {
+            ir,
+            names,
+            access: AccessTypes::new(ir, names),
+            types: RustTypes::beside_schemas(ir, names),
+            request_view,
+            refusals,
+        }
+    }
+
     fn hooks(&mut self) -> Vec<Hook<'run>> {
         let mut hooks = self.identity_hooks();
 
@@ -277,32 +301,5 @@ fn hook_method(body: &mut RustWriter, hook: &Hook<'_>) {
         );
     });
 
-    let answer = format!("{}<{}>", hook.answer, hook.answer_arguments.join(", "));
-    let output = format!(") -> impl Future<Output = {answer}");
-    let ending = format!("{output}>");
-
-    // `rustfmt` does not count the bound that follows.
-    if body.fits(&ending) {
-        body.line(&format!("{ending} + Send;"));
-
-        return;
-    }
-
-    // Nor the last bracket, but it then moves the bound.
-    if body.fits(&output) {
-        body.line(&ending);
-        body.line("+ Send;");
-
-        return;
-    }
-
-    body.line(") -> impl Future<");
-    body.indented(|output| {
-        output.type_arguments(
-            &format!("Output = {}<", hook.answer),
-            &hook.answer_arguments,
-            ">,",
-        );
-    });
-    body.line("> + Send;");
+    body.future_answer(hook.answer, &hook.answer_arguments);
 }

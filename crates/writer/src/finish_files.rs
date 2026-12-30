@@ -24,7 +24,7 @@ enum Finishing {
 }
 
 /// The extensions the writer knows, in the order a refusal names them.
-const FINISHING_BY_EXTENSION: [(&str, Finishing); 14] = [
+const FINISHING_BY_EXTENSION: [(&str, Finishing); 15] = [
     (".ts", Finishing::FormattedSource(SourceKind::TypeScript)),
     (".tsx", Finishing::FormattedSource(SourceKind::TypeScript)),
     (".js", Finishing::FormattedSource(SourceKind::JavaScript)),
@@ -34,6 +34,7 @@ const FINISHING_BY_EXTENSION: [(&str, Finishing); 14] = [
     (".php", Finishing::Php),
     (".java", Finishing::LineComment("//")),
     (".kt", Finishing::LineComment("//")),
+    (".rs", Finishing::LineComment("//")),
     (".py", Finishing::LineComment("#")),
     (".pyi", Finishing::LineComment("#")),
     (".toml", Finishing::LineComment("#")),

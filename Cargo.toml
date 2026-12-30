@@ -40,6 +40,7 @@ seampact-format = { path = "crates/format", version = "=2.0.0-alpha.1" }
 seampact-gen-adonis = { path = "crates/gen-adonis", version = "=2.0.0-alpha.1" }
 seampact-gen-angular = { path = "crates/gen-angular", version = "=2.0.0-alpha.1" }
 seampact-gen-api-platform = { path = "crates/gen-api-platform", version = "=2.0.0-alpha.1" }
+seampact-gen-axum = { path = "crates/gen-axum", version = "=2.0.0-alpha.1" }
 seampact-gen-class-validator = { path = "crates/gen-class-validator", version = "=2.0.0-alpha.1" }
 seampact-gen-fetch = { path = "crates/gen-fetch", version = "=2.0.0-alpha.1" }
 seampact-gen-drf = { path = "crates/gen-drf", version = "=2.0.0-alpha.1" }

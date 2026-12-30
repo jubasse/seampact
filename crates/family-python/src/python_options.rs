@@ -18,14 +18,10 @@ use seampact_target::{IrLocation, Refusal, TargetId, refusal_code as target_refu
 
 use crate::class_parts::python_repr;
 
-/// The refusal code of a naming option, which a Python target does not take.
-pub const OPTIONS_NAMING_UNSUPPORTED: &str = "options.naming.unsupported";
+pub use seampact_plan::refusal_code::{OPTIONS_HANDLERS_UNSUPPORTED, OPTIONS_NAMING_UNSUPPORTED};
 
 /// The refusal code of the `layout` option, which a Python target does not take.
 pub const OPTIONS_LAYOUT_UNSUPPORTED: &str = "options.layout.unsupported";
-
-/// The refusal code of a `handlers` option other than `perResource`.
-pub const OPTIONS_HANDLERS_UNSUPPORTED: &str = "options.handlers.unsupported";
 
 /// The refusal code of an `indent` option other than four spaces.
 pub const OPTIONS_INDENT_UNSUPPORTED: &str = "options.indent.unsupported";

@@ -411,7 +411,7 @@ pub const ROWS: &[Row] = &[
         &[Family::Fastapi],
     ),
     crates(&["crates/gen-spring-boot/"], CLI_CASES, &[Family::Spring]),
-    crates(&["crates/family-rust/"], CLI_CASES, &[]),
+    crates(&["crates/family-rust/", "crates/gen-axum/"], CLI_CASES, &[]),
     // It writes the packages of `go/familytest`, which the Go checks compile and run.
     Row {
         runtimes: &[Runtime::Go],

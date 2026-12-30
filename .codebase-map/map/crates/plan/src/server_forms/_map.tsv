@@ -13,12 +13,19 @@ sym	crates/plan/src/server_forms/handler_forms.rs	IDENTITY_HEADERS_FORM	constant
 sym	crates/plan/src/server_forms/handler_forms.rs	IDENTITY_RESPONSE_HEADER_FORM	constant	private		The form of the refusal of an identity header written on a response.
 sym	crates/plan/src/server_forms/handler_forms.rs	handler_form_warnings	function	pub		One warning per operation whose identity declares request headers.
 sym	crates/plan/src/server_forms/handler_forms.rs	refuse_response_headers	function	pub(super)		Refuses by name each identity header an operation would write on its responses, at the header's declaration.
-file	crates/plan/src/server_forms/hook_artefact_refusals.rs	The refusals of the hook artefact switches a native server target does not generate yet: native access (`accessHooks: false`) and `bootCh...
+file	crates/plan/src/server_forms/hook_artefact_refusals.rs	The refusals of the boot check and hook artefact switches a native server target does not generate yet: native access (`accessHooks: fals...
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	ARTEFACTS_KEY	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	BOOT_CHECK_OFF_DESCRIPTION	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	BOOT_CHECK_OFF_FORM	constant	private		
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_KEY	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_OFF_DESCRIPTION	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_OFF_FORM	constant	private		
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_WARN_DESCRIPTION	constant	private		
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_WARN_FORM	constant	private		
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	NATIVE_ACCESS_FORM	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_boot_check_off	function	pub		Refuses `bootCheck: false` as a form that waits for a consumer.
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_hooks_level	function	private	3	
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_hooks_off	function	pub		Refuses `bootCheck.hooks: off` as a form that waits for a consumer.
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_hooks_warn	function	pub		Refuses `bootCheck.hooks: warn` as a form that waits for a consumer.
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_native_access	function	pub		Refuses native access, `accessHooks: false`, as a form that waits for a consumer; the target words the switch in `description`.
 file	crates/plan/src/server_forms/integer_step.rs	The exact integer step of a `multipleOf` on an integer, as a 64-bit integer (`IntegerStep.php`).
@@ -54,6 +61,9 @@ sym	crates/plan/src/server_forms/member_route.rs	MemberRoute	struct	pub(super)	2
 sym	crates/plan/src/server_forms/member_route.rs	RouteCandidate	struct	pub(super)		One operation of the contract, as the member route search reads it.
 sym	crates/plan/src/server_forms/member_route.rs	find_member_route	function	pub(super)		The first route of resource `resource_type` through its id placeholder whose parent path `own_path` is, or starts with followed by `/`.
 sym	crates/plan/src/server_forms/member_route.rs	member_route_below	function	private	2	
+file	crates/plan/src/server_forms/operation_member_refusals.rs	The members of one operation a native target refuses by name: those a release of the target still lists, and those no reference contract ...
+sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_after_one_zero_members	function	pub		Refuses each member of `operation` no boundary runtime of the reference contract runs, and answers whether it refused none.
+sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_waiting_members	function	pub		Refuses each member of `operation` whose form `releases` lists, and answers whether it refused none.
 file	crates/plan/src/server_forms/param_location.rs	The place of a parameter a plan has taken out of the list that declares it.
 sym	crates/plan/src/server_forms/param_location.rs	param_location	function	pub		The place of `param`, one of the parameters `declared` at `at`.
 file	crates/plan/src/server_forms/pending_form.rs	A form a native target does not generate yet, when it arrives, and its refusal.
@@ -76,7 +86,6 @@ sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_operation	method
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_operation_errors	method	private	2	
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_params	method	private	2	
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_responses	method	private	2	
-sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_waiting_members	method	private	2	
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.record_response_headers	method	private	2	A later response of the same status replaces the earlier entries, in the same place.
 sym	crates/plan/src/server_forms/reader.rs	ParamPart	enum	private		Which parameters of an operation a read covers.
 sym	crates/plan/src/server_forms/reader.rs	ParamPart.as_str	method	private		
@@ -123,12 +132,12 @@ sym	crates/plan/src/server_forms/reply_refusals.rs	refuse_unwritten_media	functi
 sym	crates/plan/src/server_forms/reply_refusals.rs	refuse_unwritten_shape	function	pub		Refuses the shape of `response`, which is at `at`, when no reply writes it: a page, a file, a redirect, or a shape this revision does not...
 file	crates/plan/src/server_forms/response_header_entries.rs	The response headers the boundary writes from a response's own IR headers (`ResponseHeaderEntries.php`, ADR 0004 section 7): the deprecat...
 sym	crates/plan/src/server_forms/response_header_entries.rs	ETAG_WITHOUT_WRITE_FORM	constant	private		The form of the refusal of an `ETag` no `If-Match` write of this api versions.
-sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries	struct	pub(super)	2	The reader of the response headers of an IR, which refuses by name a header it cannot write.
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries	struct	pub	2	The reader of the response headers of an IR, which refuses by name a header it cannot write.
 sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.deprecation_entry	method	private	2	
 sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.entity_tag_entry	method	private	2	The `ETag` of an item versioned by `If-Match`, from the item property the version is compared with.
 sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.entry	method	private	3	None for a header another member writes, or one refused here.
-sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.new	method	pub(super)		
-sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.of	method	pub(super)	6	The entries of one response, each a header the boundary writes, in the response's order; a header it cannot write is refused by name at `...
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.new	method	pub		The reader of the headers of `ir`, whose refusals go to `refusals`.
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.of	method	pub	7	The entries of one response, each a header the boundary writes, in the response's order; a header it cannot write is refused by name at `...
 sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.successor_link_entry	method	private	2	
 sym	crates/plan/src/server_forms/response_header_entries.rs	SUCCESSOR_OTHER_API_FORM	constant	private		The form of the refusal of a successor link to an operation of another api.
 sym	crates/plan/src/server_forms/response_header_entries.rs	deprecation_value_of	function	private	2	RFC 9745: `@` and the unix seconds of the day at 00:00:00 UTC; `None` for a text that is no calendar date.

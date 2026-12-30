@@ -50,7 +50,7 @@ impl OperationContract {
         }
     }
 
-    /// Writes the version over the header's own text, once the input is validated and before the idempotency claim.
+    /// Writes the version over the header's own text, before the input is read and the idempotency claim is made.
     ///
     /// The fingerprint of the request is then the same for `"7"` and `W/"7"`, as on every seampact server.
     ///

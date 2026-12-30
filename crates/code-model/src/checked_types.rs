@@ -2,12 +2,12 @@
 
 use std::collections::HashSet;
 
-use seampact_ir::{ContractIr, Direction, KnownSchemaRef, SchemaId, TypeUse};
+use seampact_ir::{ContractIr, Direction, KnownSchemaRef, Requirement, SchemaId, TypeUse};
 
 use crate::contract_facts::{access_identity, principal_schema};
 
-/// The types of the requests, and those the principal of a caller holds: the app's hook answers it, so the boundary
-/// checks it as it checks an input.
+/// The types of the requests, and two more the generated readers convert: the principals, which the app's hook answers,
+/// and the parameters the contract gives a right or a rule.
 #[derive(Debug, Clone)]
 pub struct CheckedTypes<'run> {
     schemas: HashSet<&'run str>,
@@ -24,7 +24,7 @@ impl<'run> CheckedTypes<'run> {
         };
 
         // First: the walk stops at a schema already added.
-        checked.add_principals(ir);
+        checked.add_read_beside_requests(ir);
 
         for (schema_id, schema) in &ir.schemas {
             let directions = match KnownSchemaRef::try_from(schema) {
@@ -61,16 +61,30 @@ impl<'run> CheckedTypes<'run> {
         self.enums.contains(enum_id)
     }
 
-    /// Adds what the principal of each identity an operation asks holds, itself included.
-    fn add_principals(&mut self, ir: &'run ContractIr) {
+    /// Adds what the principals and the parameters of requirements the operations ask hold, themselves included.
+    fn add_read_beside_requests(&mut self, ir: &'run ContractIr) {
         // The module of the hooks refuses a principal of several variants, which has no schema here.
-        let mut pending: Vec<&str> = ir
+        let principals = ir
             .operations
             .iter()
             .filter_map(access_identity)
             .filter_map(|access| principal_schema(ir, access.identity))
-            .map(SchemaId::as_str)
-            .collect();
+            .map(SchemaId::as_str);
+        let params = ir
+            .operations
+            .iter()
+            .flat_map(|operation| &operation.requires)
+            .filter_map(|requirement| params_schema(ir, requirement));
+        let member_params = ir
+            .operations
+            .iter()
+            .flat_map(|operation| &operation.field_rights)
+            .filter(|field_right| {
+                field_right.direction == Direction::Input && field_right.params.is_some()
+            })
+            .filter_map(|field_right| ir.rights.get(field_right.right.as_str())?.params.as_ref())
+            .map(SchemaId::as_str);
+        let mut pending: Vec<&str> = principals.chain(params).chain(member_params).collect();
 
         while let Some(schema_id) = pending.pop() {
             if !self.schemas.insert(schema_id) {
@@ -109,4 +123,22 @@ impl<'run> CheckedTypes<'run> {
             _ => None,
         }
     }
+}
+
+/// The schema of the parameters `requirement` gives, if any.
+fn params_schema<'run>(ir: &'run ContractIr, requirement: &Requirement) -> Option<&'run str> {
+    let schema = match requirement {
+        Requirement::Right(asked) => {
+            asked.params.as_ref()?;
+            ir.rights.get(asked.right.as_str())?.params.as_ref()
+        }
+        Requirement::Rule(asked) => {
+            asked.params.as_ref()?;
+            ir.rules.get(asked.rule.as_str())?.params.as_ref()
+        }
+        // `hooks_module` refuses it.
+        Requirement::Unknown(_) => None,
+    };
+
+    schema.map(SchemaId::as_str)
 }

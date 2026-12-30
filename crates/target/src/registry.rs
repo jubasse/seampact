@@ -18,11 +18,13 @@ const fn first_party(id: &'static str, legacy_names: &'static [&'static str]) ->
     }
 }
 
-/// Every first-party target of ADR 0031 "Target ids": the 16 TypeScript targets, then the PHP,
-/// JVM and Python generators; a short id with no generator yet answers `config.target.not-built`.
+/// Every first-party target of ADR 0031 "Target ids": the TypeScript targets and `axum`, then the
+/// PHP, JVM and Python generators; a short id with no generator yet answers
+/// `config.target.not-built`.
 pub const FIRST_PARTY_TARGETS: &[FirstPartyTarget] = &[
     first_party("adonis", &["@seampact/codegen-adonis"]),
     first_party("angular", &["@seampact/codegen-angular"]),
+    first_party("axum", &[]),
     first_party("axios", &["@seampact/codegen-axios"]),
     first_party("class-validator", &["@seampact/codegen-class-validator"]),
     first_party("express", &["@seampact/codegen-express"]),
@@ -216,7 +218,11 @@ mod tests {
 
     #[test]
     fn every_first_party_id_is_the_package_name_without_its_prefix() {
-        for target in FIRST_PARTY_TARGETS {
+        // A target added after 1.x had no package name.
+        for target in FIRST_PARTY_TARGETS
+            .iter()
+            .filter(|target| !target.legacy_names.is_empty())
+        {
             let id = target.id.as_str();
             let derived = target.legacy_names.iter().any(|name| {
                 let unscoped = name.rsplit(['/', ':']).next().unwrap_or(name);

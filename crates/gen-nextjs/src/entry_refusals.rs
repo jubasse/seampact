@@ -4,7 +4,7 @@
 
 use seampact_family_node_server::PlacementEntry;
 use seampact_plan::mounted_base_paths;
-use seampact_target::{FrameworkRouteCheck, Refusal, RouteCheckOrigin};
+use seampact_target::{AskedRouteCheck, Refusal};
 
 use crate::refusal_code;
 
@@ -21,30 +21,23 @@ pub fn next_entry_refusals(entry: &PlacementEntry<'_>) -> Vec<Refusal> {
 }
 
 fn framework_route_refusals(entry: &PlacementEntry<'_>) -> Vec<Refusal> {
-    let FrameworkRouteCheck::On {
-        allowed, origin, ..
-    } = entry.framework_routes
-    else {
+    let Some(asked) = entry.framework_routes.asked_by_entry() else {
         return Vec::new();
     };
-
-    if !allowed.is_empty() {
-        return vec![Refusal::new(
+    let refusal = match asked {
+        AskedRouteCheck::AllowList => Refusal::new(
             refusal_code::FRAMEWORK_ROUTES_UNSUPPORTED,
             "The entry allow-lists 'frameworkRoutes', but no check reads a Next.js app's routes: Next.js gives a route handler no list of them.",
             "Remove 'frameworkRoutes' and keep the app's own route files and rewrites outside the api's base paths.",
-        )];
-    }
+        ),
+        AskedRouteCheck::Switch => Refusal::new(
+            refusal_code::BOOT_CHECK_FRAMEWORK_ROUTES_UNSUPPORTED,
+            "The entry sets 'artefacts.bootCheck.frameworkRoutes', but Next.js has no framework-route boot check: no check reads the app's routes.",
+            "Set 'artefacts.bootCheck.frameworkRoutes' to false or remove it.",
+        ),
+    };
 
-    if *origin != RouteCheckOrigin::Written {
-        return Vec::new();
-    }
-
-    vec![Refusal::new(
-        refusal_code::BOOT_CHECK_FRAMEWORK_ROUTES_UNSUPPORTED,
-        "The entry sets 'artefacts.bootCheck.frameworkRoutes', but Next.js has no framework-route boot check: no check reads the app's routes.",
-        "Set 'artefacts.bootCheck.frameworkRoutes' to false or remove it.",
-    )]
+    vec![refusal]
 }
 
 fn empty_base_path_refusals(entry: &PlacementEntry<'_>) -> Vec<Refusal> {

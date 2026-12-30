@@ -1,8 +1,8 @@
 //! The literal refusal codes of the Python library, one `const` each, and their list.
 //!
 //! The codes of a form not generated yet and of an unknown value are `seampact_target`'s and
-//! `seampact_plan`'s; `options.handlers.unsupported`, `options.layout.unsupported` and
-//! `options.naming.unsupported` are the PHP library's list, the same literal on both languages.
+//! `seampact_plan`'s; `options.layout.unsupported` is in the PHP library's list, the
+//! same literal on both languages; `options.handlers.unsupported` and `options.naming.unsupported` in the plan's.
 
 pub use crate::matrix_row::MATRIX_ROW_MISSING;
 pub use crate::python_options::{

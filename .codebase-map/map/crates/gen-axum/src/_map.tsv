@@ -1,0 +1,50 @@
+dir	crates/gen-axum/src		The `axum` target: per api one module of the app, whose t...
+sub	crates/gen-axum/src/router_module	
+file	crates/gen-axum/src/generate.rs	The files of one api: the modules of `seampact-family-rust`, the router of this crate and the `mod.rs` that names them.
+sym	crates/gen-axum/src/generate.rs	MODULE_DECLARATIONS	constant	private		
+sym	crates/gen-axum/src/generate.rs	generate_axum	function	pub(crate)		Writes the files of the entry, sorted by path.
+file	crates/gen-axum/src/lib.rs	The `axum` target: per api one module of the app, whose types, traits and tables `seampact-family-rust` writes and whose router this crat...
+sym	crates/gen-axum/src/lib.rs	generate	module	private		
+sym	crates/gen-axum/src/lib.rs	router_module	module	private		
+sym	crates/gen-axum/src/lib.rs	target	module	private	2	
+file	crates/gen-axum/src/router_module.rs	The `router` module: the axum router of an api, with the steps around each of its handlers.
+sym	crates/gen-axum/src/router_module.rs	AXUM_SYNTAX	variable	private		axum panics on a static segment that starts with `:` or `*`.
+sym	crates/gen-axum/src/router_module.rs	BOUND_INDENT	constant	private		How far a bound that takes its own line is from its parameter.
+sym	crates/gen-axum/src/router_module.rs	Bounds	struct	private	2	The traits of what the app gives, as the module names them.
+sym	crates/gen-axum/src/router_module.rs	Bounds.type_parameters	method	private	2	The type parameters of what the app gives.
+sym	crates/gen-axum/src/router_module.rs	Bounds.write	method	private	2	Writes the bounds of these parameters, inside a `where`.
+sym	crates/gen-axum/src/router_module.rs	Bounds.write_handlers_below	method	private	2	Writes the bounds of the handlers, one to a line.
+sym	crates/gen-axum/src/router_module.rs	CHAIN_WIDTH	constant	private		The widest chain of three calls or more `rustfmt` keeps on one line (`chain_width`).
+sym	crates/gen-axum/src/router_module.rs	CRATE_IMPORTS	constant	private		
+sym	crates/gen-axum/src/router_module.rs	ERRORS_DOC	constant	private		
+sym	crates/gen-axum/src/router_module.rs	HandlerBound	struct	private	3	The bound of one trait of handlers, whose values of the scopes are those of the hooks.
+sym	crates/gen-axum/src/router_module.rs	HandlerBound.new	method	private	3	
+sym	crates/gen-axum/src/router_module.rs	HandlerBound.on_one_line	method	private		
+sym	crates/gen-axum/src/router_module.rs	NOT_SERVED	constant	private		
+sym	crates/gen-axum/src/router_module.rs	REQUEST_VIEW	constant	pub		The type through which a hook sees the request, as the `hooks` module names it.
+sym	crates/gen-axum/src/router_module.rs	ROUTER_DOC	constant	private		
+sym	crates/gen-axum/src/router_module.rs	STORE_DOC	constant	private		
+sym	crates/gen-axum/src/router_module.rs	access_steps	module	private		
+sym	crates/gen-axum/src/router_module.rs	planned_route	module	private		
+sym	crates/gen-axum/src/router_module.rs	positional_path	function	private	2	`path` with its parameters named `{p1}`, `{p2}`.
+sym	crates/gen-axum/src/router_module.rs	route_steps	module	private		
+sym	crates/gen-axum/src/router_module.rs	router_module	function	pub		The text of the `router` module of `ir`, whose paths are under `mount`: a constructor that takes the app's handlers, hooks and input rule...
+sym	crates/gen-axum/src/router_module.rs	routes_by_shape	function	private	2	The routes of each path, its parameters named by their place, the most specific path first.
+sym	crates/gen-axum/src/router_module.rs	write_constructor	function	private	2	
+sym	crates/gen-axum/src/router_module.rs	write_imports	function	private	2	
+sym	crates/gen-axum/src/router_module.rs	write_method_router	function	private	2	Writes the router of the path of `first`, with a method for each of `handlers`.
+sym	crates/gen-axum/src/router_module.rs	write_route	function	private	2	Writes `.route(path, method_router(..).get(..).post(..))`.
+sym	crates/gen-axum/src/router_module.rs	write_server	function	private	2	
+file	crates/gen-axum/src/target.rs	The `axum` target as the registry holds it.
+sym	crates/gen-axum/src/target.rs	AXUM	variable	pub		The instance the registry holds.
+sym	crates/gen-axum/src/target.rs	AXUM_ARTEFACTS	constant	private		
+sym	crates/gen-axum/src/target.rs	AXUM_BOOT_CHECKS	constant	private		
+sym	crates/gen-axum/src/target.rs	AXUM_ID	constant	pub(crate)		The target's short id.
+sym	crates/gen-axum/src/target.rs	AXUM_METADATA	variable	private		
+sym	crates/gen-axum/src/target.rs	AxumServer	struct	pub		The `axum` target: it reads the IR alone and writes one module per api.
+sym	crates/gen-axum/src/target.rs	AxumServer.Options	typedef	public		
+sym	crates/gen-axum/src/target.rs	AxumServer.generate	method	public	2	
+sym	crates/gen-axum/src/target.rs	AxumServer.metadata	method	public		
+sym	crates/gen-axum/src/target.rs	AxumServer.parse_options	method	public		
+sym	crates/gen-axum/src/target.rs	FRAMEWORK_DOCS_OFF_FIX	constant	private		
+sym	crates/gen-axum/src/target.rs	KINDS	constant	private		The declaration kinds the target reads.

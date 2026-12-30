@@ -38,7 +38,7 @@ src/server_forms/reader/format.rs#read_page_headers	php/codegen/src/KeptForms.ph
 src/server_forms/template_slots.rs#is_scalar_template	php/codegen/src/KeptForms.php#KeptForms.isScalarTemplate
 src/server_forms/template_slots.rs#template_slots	php/codegen/src/KeptForms.php#KeptForms.templateSlots
 src/server_forms/reader/access.rs#read_signature_scheme	php/codegen/src/KeptForms.php#KeptForms.readSignatureScheme
-src/server_forms/reader.rs#read_waiting_members	php/codegen/src/KeptForms.php#KeptForms.readWaitingMembers
+src/server_forms/operation_member_refusals.rs#refuse_waiting_members	php/codegen/src/KeptForms.php#KeptForms.readWaitingMembers
 src/server_forms/reader/access.rs#read_requirements	php/codegen/src/KeptForms.php#KeptForms.readRequirements
 src/server_forms/reader/access.rs#read_access_declarations	php/codegen/src/KeptForms.php#KeptForms.readAccessDeclarations
 src/server_forms/reader/access.rs#read_requirement_declaration	php/codegen/src/KeptForms.php#KeptForms.readRequirementDeclaration

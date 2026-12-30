@@ -140,6 +140,36 @@ fn a_task_update_is_refused_for_each_faulty_part() -> Result<(), Box<dyn Error>>
 }
 
 #[test]
+fn a_hook_s_proof_and_subject_are_read_without_the_rest_of_the_request()
+-> Result<(), Box<dyn Error>> {
+    let read_proof = operations::PurgeTaskInput::read_proof_to_decide_rule_recent_auth;
+    let read_subject = operations::UpdateTaskPath::read_task_id;
+    let with_body = |body: Value| {
+        request(
+            &WRITE_TASK,
+            (&task_path("one", ID), "other=1"),
+            &[],
+            Some(body),
+        )
+    };
+    let sent = with_body(json!({ "other": 1, "reauthToken": "fresh" }))?;
+
+    assert_eq!(read_proof(&sent), Ok("fresh".to_owned()));
+    assert_eq!(read_subject(&sent), Ok(ID.to_owned()));
+    assert_refused(
+        read_proof(&with_body(json!({ "other": 1 }))?),
+        &[(Body, "/reauthToken", "required")],
+    );
+    assert_refused(
+        read_proof(&with_body(json!({ "reauthToken": "" }))?),
+        &[(Body, "/reauthToken", "minLength")],
+    );
+    assert_refused(read_proof(&with_body(json!([]))?), &[(Body, "", "type")]);
+
+    Ok(())
+}
+
+#[test]
 fn a_task_purge_checks_the_proof_beside_the_members_of_its_body() -> Result<(), Box<dyn Error>> {
     let body = json!({ "other": 1, "reauthToken": "", "title": "", "effort": -1 });
     let all = request(

@@ -15,8 +15,7 @@ use indexmap::{IndexMap, IndexSet};
 use seampact_diagnostics::InternalError;
 use seampact_ir::{
     ContractIr, Direction, EnumId, ErrorCode, FormatId, HttpMethod, IdentityId, Operation,
-    OperationId, Param, RELATIONSHIPS_FEATURE, ResponseShape, SchemaId, UnknownQuery, UrlForm,
-    ValueSourceIn,
+    OperationId, Param, ResponseShape, SchemaId, UnknownQuery, UrlForm, ValueSourceIn,
 };
 use seampact_target::{IrLocation, TargetFailure, TargetId};
 
@@ -26,7 +25,7 @@ use crate::server_forms::response_header_entries::ResponseHeaderEntries;
 use crate::server_forms::{
     ABSOLUTE_URLS_FIX, Delivery, EXTENSION_KEYS_FIX, FormRelease, KeptForms, KeptFormsRequest,
     KeptOperation, OPERATION_FIX, PendingForm, Refusals, ResponseHeaderEntry, StatusHeaders,
-    arrival_of, handler_headers,
+    arrival_of, handler_headers, refuse_after_one_zero_members, refuse_waiting_members,
 };
 
 /// Which parameters of an operation a read covers.
@@ -196,7 +195,7 @@ impl<'run> KeptFormsReader<'run> {
         self.read_format(&operation.format);
         self.read_page_templates(operation)?;
         self.read_member_url_slots(operation, at)?;
-        self.read_waiting_members(operation, at);
+        refuse_waiting_members(self.releases, operation, at, &mut self.refusals);
         self.read_requirements(operation, at);
         self.read_access_declarations(operation);
         self.read_after_one_zero_members(operation, at);
@@ -313,101 +312,10 @@ impl<'run> KeptFormsReader<'run> {
         Ok(())
     }
 
-    fn read_waiting_members(&mut self, operation: &Operation, at: &IrLocation) {
-        let deadline_member = if operation.budget_ms.is_some() {
-            "budgetMs"
-        } else {
-            "deadlineHeader"
-        };
-        let waiting = [
-            (
-                PendingForm::Paging,
-                "paging",
-                operation.paging.is_some(),
-                "Paging",
-                "paging",
-            ),
-            (
-                PendingForm::Idempotency,
-                "idempotency",
-                operation.idempotency.is_some(),
-                "Idempotency",
-                "idempotency",
-            ),
-            (
-                PendingForm::Cache,
-                "cache",
-                operation.cache.is_some(),
-                "Cache and ETag headers",
-                "cache",
-            ),
-            (
-                PendingForm::Deadline,
-                "deadline",
-                operation.budget_ms.is_some() || operation.deadline_header.is_some(),
-                "A deadline budget",
-                deadline_member,
-            ),
-            (
-                PendingForm::Relays,
-                "relays",
-                operation.relays.is_some(),
-                "A relayed operation",
-                "relays",
-            ),
-        ];
-
-        for (form, code, present, description, member) in waiting {
-            if present {
-                self.pending(form, code, description, &at.below(&[member]));
-            }
-        }
-    }
-
     // Forms no boundary runtime of the reference contract runs, refused by name as on the Node
     // and Spring targets.
     fn read_after_one_zero_members(&mut self, operation: &Operation, at: &IrLocation) {
-        let members = [
-            (
-                "principalRequires",
-                !operation.principal_requires.is_empty(),
-                "A principal requirement",
-            ),
-            (
-                "bindings",
-                !operation.bindings.is_empty(),
-                "A principal binding",
-            ),
-            (
-                "upstream",
-                !operation.upstream.is_empty(),
-                "An upstream service call",
-            ),
-            (
-                "features",
-                operation
-                    .features
-                    .iter()
-                    .any(|feature| feature.as_str() != RELATIONSHIPS_FEATURE),
-                "An operation feature",
-            ),
-            (
-                "degradable",
-                operation.degradable.is_some(),
-                "A degradable operation",
-            ),
-        ];
-
-        for (member, present, description) in members {
-            if present {
-                self.refusals.waiting(
-                    member,
-                    description,
-                    &at.below(&[member]),
-                    Delivery::AfterOneZero,
-                );
-            }
-        }
+        refuse_after_one_zero_members(operation, at, &mut self.refusals);
 
         for (index, field_right) in operation.field_rights.iter().enumerate() {
             if field_right.direction != Direction::Output

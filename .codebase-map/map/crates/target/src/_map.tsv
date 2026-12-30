@@ -86,10 +86,12 @@ file	crates/target/src/framework_docs.rs	What an entry asks of its framework's o
 sym	crates/target/src/framework_docs.rs	FrameworkDocs	enum	pub		The entry's `frameworkDocs`: keep the framework's own document, or switch it off.
 sym	crates/target/src/framework_docs.rs	FrameworkDocs.as_str	method	pub		The switch as the app config writes it.
 file	crates/target/src/framework_route_check.rs	The boot checks a server target generates and an app config entry tunes (ADR 0012).
+sym	crates/target/src/framework_route_check.rs	AskedRouteCheck	enum	pub		The key by which an entry asks for a framework-route check.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteAllowance	struct	pub		One `frameworkRoutes` entry: a path or a pattern, an optional method, and why it is allowed.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck	enum	pub		The framework-route check as the entry asks it.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck.DEFAULT	constant	pub		The check of an entry that writes neither key: on, nothing allowed, over the contract.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck.allowed_routes	method	pub		The routes the check lets through outside the contract; none when the check is off.
+sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck.asked_by_entry	method	pub		What the entry wrote about the check, for a target that reads no app route; none when it wrote nothing or switched the check off.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck.serialize	method	public		
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheckJson	enum	private		The TypeScript's shape: `{ "status": "on", "allowed", "scope", "written"?: true }` or `{ "status": "off" }`.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteScope	enum	pub		Which app routes the check reads.
@@ -359,6 +361,7 @@ file	crates/target/src/no_options.rs	The options of a target that takes none yet
 sym	crates/target/src/no_options.rs	NoOptions	struct	pub	2	The options of a target that takes none: naming and style options wait.
 sym	crates/target/src/no_options.rs	not_an_object_refusal	function	private	2	
 sym	crates/target/src/no_options.rs	parse_no_options	function	pub	2	Reads the raw `options` of a target that takes none; absent options read as `{}`.
+sym	crates/target/src/no_options.rs	parse_option_object	function	pub	2	Reads the raw `options` as an object whose keys the target reads itself; absent options read as `{}`.
 sym	crates/target/src/no_options.rs	unknown_option_refusal	function	pub(crate)	2	The refusal of one key of a target that takes no option.
 sym	crates/target/src/no_options.rs	value_kind	function	private	2	The words of JavaScript's `typeof`, with `null` and arrays named as the TypeScript names them.
 file	crates/target/src/not_generated_fixes.rs	The fix and the troubleshooting section of each form a target refuses as not generated yet, so that every refusal says what to change on ...
@@ -414,7 +417,7 @@ sym	crates/target/src/refusal_code.rs	WRITER_MANIFEST_OTHER_OWNER	constant	pub		
 sym	crates/target/src/refusal_code.rs	WRITER_PATH_OUTSIDE	constant	pub		A generated path that leaves the output directory.
 file	crates/target/src/registry.rs	The generators of a build and the lookup of a `use` string.
 sym	crates/target/src/registry.rs	EXEC_USE	constant	pub		The `use` string of an entry run by the external generator protocol.
-sym	crates/target/src/registry.rs	FIRST_PARTY_TARGETS	constant	pub		Every first-party target of ADR 0031 "Target ids": the 16 TypeScript targets, then the PHP, JVM and Python generators; a short id with no...
+sym	crates/target/src/registry.rs	FIRST_PARTY_TARGETS	constant	pub		Every first-party target of ADR 0031 "Target ids": the TypeScript targets and `axum`, then the PHP, JVM and Python generators; a short id...
 sym	crates/target/src/registry.rs	FirstPartyTarget	struct	pub		A first-party short id and its 1.x `use` strings, whether or not this build has its generator.
 sym	crates/target/src/registry.rs	Registry	struct	pub		The generators of a build, scanned by short id; nothing runs before a lookup.
 sym	crates/target/src/registry.rs	Registry.fmt	method	public	2	

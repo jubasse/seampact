@@ -101,10 +101,8 @@ sym	crates/family-php/src/refusal_code.rs	ALL	constant	pub		Every code of this m
 sym	crates/family-php/src/refusal_code.rs	ARTEFACTS_ACCESS_HOOKS_UNSUPPORTED	constant	pub		The `accessHooks` switch waits for the target's boundary or native access release.
 sym	crates/family-php/src/refusal_code.rs	ARTEFACTS_BOOT_CHECK_HOOKS_WARN_UNSUPPORTED	constant	pub		`bootCheck.hooks: warn` waits for a consumer.
 sym	crates/family-php/src/refusal_code.rs	ARTEFACTS_BOOT_CHECK_UNSUPPORTED	constant	pub		The `bootCheck` switch waits for the target's boundary release.
-sym	crates/family-php/src/refusal_code.rs	OPTIONS_HANDLERS_UNSUPPORTED	constant	pub		The `handlers` option is something else than `perResource`.
 sym	crates/family-php/src/refusal_code.rs	OPTIONS_INDENT_INVALID	constant	pub		The `indent` option is not a number of spaces from 1 to 8.
 sym	crates/family-php/src/refusal_code.rs	OPTIONS_LAYOUT_UNSUPPORTED	constant	pub		The `layout` option is set; a PHP target takes no other layout than one file per class.
-sym	crates/family-php/src/refusal_code.rs	OPTIONS_NAMING_UNSUPPORTED	constant	pub		A naming option of ADR 0007 is set; a PHP target names with the defaults.
 sym	crates/family-php/src/refusal_code.rs	PATTERN_DELIMITER_UNSUPPORTED	constant	pub		A pattern that holds every PCRE delimiter the target uses.
 file	crates/family-php/src/runtime_classes.rs	The runtime classes generated PHP code imports from the installed packages (ADR 0025 "The runtime packages"): a target's own runtime firs...
 sym	crates/family-php/src/runtime_classes.rs	API_PLATFORM_RUNTIME	constant	pub		The runtime classes of `seampact/api-platform`.

@@ -1,8 +1,11 @@
 //! The readers of the `operations` types, and the function that validates the whole request of an operation.
 
+use indexmap::{IndexMap, IndexSet};
 use seampact_code_model::is_nullable;
 use seampact_diagnostics::InternalError;
-use seampact_ir::{Operation, OperationInput, Param};
+use seampact_ir::{
+    ContractIr, Direction, Operation, OperationInput, Param, Requirement, ValueSourceIn,
+};
 use seampact_plan::paging::{PagingEntry, paging_entry};
 use seampact_plan::validators::{BodyPlan, ObjectPlan, OperationInputPlan, UnknownKeys};
 use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
@@ -13,6 +16,7 @@ use super::{
 };
 use crate::reader_text::ReaderCall;
 use crate::rust_names::InputPartNames;
+use crate::rust_types::RustTypes;
 use crate::rust_writer::{INDENT, LINE_WIDTH, RustWriter, string_literal};
 
 const FROM_REQUEST: &str =
@@ -76,6 +80,10 @@ impl<'run> ValidateModule<'run> {
             };
 
             parts.push(self.part(&part, input.path.as_ref())?);
+
+            if let Some(names) = &input.path {
+                self.path_member_readers(operation, &part, names)?;
+            }
         }
 
         let query = RequestPart {
@@ -112,6 +120,17 @@ impl<'run> ValidateModule<'run> {
         let paging = self.paging(operation, &at);
 
         self.input_reader(&input.input, &parts, body.as_ref(), paging.as_ref());
+
+        if let (Some(body), Some(declared)) = (&plan.body, &operation.input) {
+            self.proof_readers(
+                operation,
+                body,
+                declared,
+                &at.below(&["input"]),
+                &input.input,
+            )?;
+        }
+
         self.operation_function(function, &input.input);
 
         Ok(())
@@ -166,6 +185,56 @@ impl<'run> ValidateModule<'run> {
         })
     }
 
+    /// Writes, for each path parameter a hook of `operation` is asked with, the function that reads it alone: a hook
+    /// is asked before the rest of the request is validated.
+    fn path_member_readers(
+        &mut self,
+        operation: &'run Operation,
+        part: &RequestPart<'run>,
+        names: &'run InputPartNames,
+    ) -> Result<(), InternalError> {
+        let asked = path_params_of_hooks(operation);
+        let mut readers = Vec::with_capacity(asked.len());
+
+        for (index, (plan, param)) in part.plan.fields.iter().zip(part.declared).enumerate() {
+            if !asked.contains(param.name.as_str()) {
+                continue;
+            }
+
+            let Some(reader) = names.reader_of(&param.name) else {
+                continue;
+            };
+            let place = part.at.at_index(index).below(&["type"]);
+            let call = self.member_call(plan, &param.r#type, false, &place)?;
+            let type_text = RustTypes::beside_schemas(self.ir, self.names).plain_type(
+                &param.r#type,
+                &place,
+                self.refusals,
+            );
+
+            readers.push((reader, type_text, call));
+        }
+
+        if readers.is_empty() {
+            return Ok(());
+        }
+
+        self.impl_of(&names.type_name, |methods| {
+            for (index, (reader, type_text, call)) in readers.iter().enumerate() {
+                if index > 0 {
+                    methods.blank_line();
+                }
+
+                write_lone_reader(methods, reader, type_text, |body| {
+                    body.line(&object_of("path"));
+                    body.lines(&call.bound_to("let value =", STATEMENT_INDENT));
+                });
+            }
+        });
+
+        Ok(())
+    }
+
     fn body(
         &mut self,
         plan: &BodyPlan,
@@ -199,6 +268,72 @@ impl<'run> ValidateModule<'run> {
             proof_keys: keys_of(&plan.proof_fields),
             proof_checks,
         })
+    }
+
+    /// Writes, for each rule of `operation` with a proof, the function that reads the proof alone: the rule is asked
+    /// before the body is validated.
+    fn proof_readers(
+        &mut self,
+        operation: &'run Operation,
+        plan: &BodyPlan,
+        declared: &OperationInput,
+        at: &IrLocation,
+        type_name: &str,
+    ) -> Result<(), InternalError> {
+        let rules = rules_with_proofs(self.ir, operation);
+        let proofs = declared.proofs.as_deref().unwrap_or_default();
+        let mut readers = Vec::with_capacity(rules.len());
+
+        for (rule, proof_name) in rules {
+            let declared_proof = plan
+                .proof_fields
+                .iter()
+                .zip(proofs)
+                .enumerate()
+                .find(|(_, (_, proof))| proof.name == proof_name);
+            let (Some(hook), Some((index, (field, proof)))) =
+                (self.names.hooks.rules.get(rule), declared_proof)
+            else {
+                continue;
+            };
+            let place = at.below_index("proofs", index).below(&["schema"]);
+            let call = self.member_call(field, &proof.schema, false, &place)?;
+            let plain_type = RustTypes::beside_schemas(self.ir, self.names).plain_type(
+                &proof.schema,
+                &place,
+                self.refusals,
+            );
+            let type_text = if is_nullable(&proof.schema) {
+                format!("Option<{plain_type}>")
+            } else {
+                plain_type
+            };
+
+            readers.push((hook.proof_reader(), type_text, call));
+        }
+
+        if readers.is_empty() {
+            return Ok(());
+        }
+
+        self.impl_of(type_name, |methods| {
+            for (index, (reader, type_text, call)) in readers.iter().enumerate() {
+                if index > 0 {
+                    methods.blank_line();
+                }
+
+                write_lone_reader(methods, reader, type_text, |body| {
+                    body.blank_line();
+                    body.line("let Ok(object) = InputValue::body(request).object(issues) else {");
+                    body.indented(|refusal| refusal.line("return Err(found);"));
+                    body.line("};");
+                    body.blank_line();
+                    body.lines(&call.bound_to("let value =", STATEMENT_INDENT));
+                });
+            }
+        });
+
+        Ok(())
     }
 
     /// The proofs are read from the members of the body: a `null` body would be accepted without them.
@@ -293,6 +428,76 @@ impl<'run> ValidateModule<'run> {
         self.writer
             .block(&format!("impl operations::{type_name}"), methods);
     }
+}
+
+/// Writes the function `name`, which reads one value of a request alone, of the type `type_text`: `read` binds `value`.
+fn write_lone_reader(
+    methods: &mut RustWriter,
+    name: &str,
+    type_text: &str,
+    read: impl FnOnce(&mut RustWriter),
+) {
+    methods.signature(
+        &format!("pub(super) fn {name}("),
+        &[REQUEST_PARAMETER.to_owned()],
+        &format!(") -> Result<{type_text}, Issues> {{"),
+    );
+    methods.indented(|body| {
+        body.line("let mut found = Issues::new();");
+        body.line("let issues = &mut found;");
+        read(body);
+        body.blank_line();
+        body.line("found.into_result(value)");
+    });
+    methods.line("}");
+}
+
+/// The rules `operation` asks with a proof, each once, with the name of the proof.
+fn rules_with_proofs<'run>(
+    ir: &'run ContractIr,
+    operation: &'run Operation,
+) -> IndexMap<&'run str, &'run str> {
+    operation
+        .requires
+        .iter()
+        .filter_map(|requirement| {
+            let Requirement::Rule(asked) = requirement else {
+                return None;
+            };
+            let rule = asked.rule.as_str();
+            let proof = ir.rules.get(rule)?.proof.as_ref()?;
+
+            Some((rule, proof.name.as_str()))
+        })
+        .collect()
+}
+
+/// The path parameters the hooks of `operation` are asked with: the ids of its scopes, and the subjects of its rights,
+/// those on a member of the request included.
+fn path_params_of_hooks(operation: &Operation) -> IndexSet<&str> {
+    let subjects = operation.requires.iter().filter_map(|requirement| {
+        let Requirement::Right(asked) = requirement else {
+            return None;
+        };
+
+        asked.subject.as_ref().map(|subject| &subject.source)
+    });
+    let member_subjects = operation
+        .field_rights
+        .iter()
+        .filter(|field_right| field_right.direction == Direction::Input)
+        .filter_map(|field_right| field_right.subject.as_ref())
+        .map(|subject| &subject.source);
+
+    operation
+        .scopes
+        .iter()
+        .map(|scope| &scope.source)
+        .chain(subjects)
+        .chain(member_subjects)
+        .filter(|source| source.r#in == ValueSourceIn::Path)
+        .filter_map(|source| source.name.as_deref())
+        .collect()
 }
 
 /// Writes the statements that read the parts in the order of their issues: those of the two cursors come last.

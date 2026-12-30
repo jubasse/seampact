@@ -55,8 +55,8 @@ pub use descriptors::{
 };
 pub use framework_docs::FrameworkDocs;
 pub use framework_route_check::{
-    FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope, HookBootCheck, NO_MOUNT,
-    RouteCheckOrigin, TunableBootCheck,
+    AskedRouteCheck, FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope,
+    HookBootCheck, NO_MOUNT, RouteCheckOrigin, TunableBootCheck,
 };
 pub use generate_warning::{GenerateWarning, warn_left_to_handler};
 pub use generator::{
@@ -82,7 +82,7 @@ pub use metadata::{
 };
 pub use native_docs_document::NativeDocsDocument;
 pub use need_resolution::resolve_link_needs;
-pub use no_options::{NoOptions, parse_no_options};
+pub use no_options::{NoOptions, parse_no_options, parse_option_object};
 pub use not_generated_fixes::{
     GENERATE_TROUBLESHOOTING_URL, GenerateTroubleshootingSection, LINK_TROUBLESHOOTING_URL,
     NotGeneratedForm, troubleshooting_url,

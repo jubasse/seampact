@@ -101,6 +101,7 @@ sym	crates/plan/src/query_list_wire.rs	QueryListWire.as_str	method	pub		The form
 sym	crates/plan/src/query_list_wire.rs	query_list_wire_of	function	pub		The wire form of a query list sent as `wire` says.
 file	crates/plan/src/refusal_code.rs	The literal refusal codes the plan functions answer, one `const` each, and their list.
 sym	crates/plan/src/refusal_code.rs	ALL	constant	pub		Every literal code of the plan, in declaration order: the list each family's metadata names among its `shared` lists.
+sym	crates/plan/src/refusal_code.rs	BOOT_CHECK_FRAMEWORK_ROUTES_UNSUPPORTED	constant	pub		The entry writes `artefacts.bootCheck.frameworkRoutes`, which its target has no check for.
 sym	crates/plan/src/refusal_code.rs	BUCKET_UNDECLARED	constant	pub		A throttle bucket a rule requirement names that the IR does not declare.
 sym	crates/plan/src/refusal_code.rs	CONCURRENCY_ETAG_FIELD	constant	pub		An `ETag` derived from a resource whose `If-Match` writes compare different fields.
 sym	crates/plan/src/refusal_code.rs	ENUM_REF_UNRESOLVED	constant	pub		A reference to an enum the IR does not declare.
@@ -111,6 +112,7 @@ sym	crates/plan/src/refusal_code.rs	FORMAT_SELF_MEMBER_ROUTE	constant	pub		A for
 sym	crates/plan/src/refusal_code.rs	FORMAT_SUCCESS_SHAPE	constant	pub		A response whose shape has no success shape in its format.
 sym	crates/plan/src/refusal_code.rs	FORMAT_UNDECLARED	constant	pub		A format a native server target meets in the IR but the IR does not declare.
 sym	crates/plan/src/refusal_code.rs	FORMAT_UNRESOLVED	constant	pub		An operation whose format is not declared.
+sym	crates/plan/src/refusal_code.rs	FRAMEWORK_ROUTES_UNSUPPORTED	constant	pub		The entry allow-lists `frameworkRoutes`, which no check of its target reads.
 sym	crates/plan/src/refusal_code.rs	HEADER_NAME_DUPLICATE	constant	pub		Two headers of one operation whose names differ only by case.
 sym	crates/plan/src/refusal_code.rs	IDENTITY_UNDECLARED	constant	pub		An identity the access of an operation names that the IR does not declare.
 sym	crates/plan/src/refusal_code.rs	IR_DEPRECATION_HEADERS	constant	pub		A deprecation, sunset or successor link header whose operation lacks the deprecation member it is written from.
@@ -123,6 +125,8 @@ sym	crates/plan/src/refusal_code.rs	NAMES_COLLISION	constant	pub		A generated na
 sym	crates/plan/src/refusal_code.rs	OPTIONS_BODY_VALIDATION_INVALID	constant	pub		The `bodyValidation` option is not a boolean.
 sym	crates/plan/src/refusal_code.rs	OPTIONS_CATCH_ALL_INVALID	constant	pub		The `catchAll` option is not a boolean.
 sym	crates/plan/src/refusal_code.rs	OPTIONS_FRAMEWORK_ETAG_INVALID	constant	pub		The `frameworkEtag` option is not one of the modes.
+sym	crates/plan/src/refusal_code.rs	OPTIONS_HANDLERS_UNSUPPORTED	constant	pub		The `handlers` option of a native target is something else than `perResource`.
+sym	crates/plan/src/refusal_code.rs	OPTIONS_NAMING_UNSUPPORTED	constant	pub		A naming option of ADR 0007 is set on a native target, which names with the defaults.
 sym	crates/plan/src/refusal_code.rs	OPTIONS_RESPONSES_INVALID	constant	pub		The `responses` option is not one of the modes.
 sym	crates/plan/src/refusal_code.rs	OPTIONS_RULES_INVALID	constant	pub		The `rules` option is not one of the rule modes.
 sym	crates/plan/src/refusal_code.rs	PAGING_DEFAULT_LIMIT_MISSING	constant	pub		A page or offset list without a default limit.
@@ -160,6 +164,7 @@ sym	crates/plan/src/server_forms.rs	hook_artefact_refusals	module	private
 sym	crates/plan/src/server_forms.rs	integer_step	module	private		
 sym	crates/plan/src/server_forms.rs	kept_forms	module	private		
 sym	crates/plan/src/server_forms.rs	member_route	module	private		
+sym	crates/plan/src/server_forms.rs	operation_member_refusals	module	private		
 sym	crates/plan/src/server_forms.rs	param_location	module	private		
 sym	crates/plan/src/server_forms.rs	pending_form	module	private		
 sym	crates/plan/src/server_forms.rs	reader	module	private		

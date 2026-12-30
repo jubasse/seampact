@@ -171,9 +171,9 @@ fn an_unknown_extension_is_refused_naming_the_known_ones() {
         assert_eq!(problems[0].0, "file.extension.unsupported", "{path}");
         assert!(
             problems[0].1.contains(&format!("'{path}'"))
-                && problems[0]
-                    .1
-                    .ends_with(".json, .php, .java, .kt, .py, .pyi, .toml, .yaml, .properties)."),
+                && problems[0].1.ends_with(
+                    ".json, .php, .java, .kt, .rs, .py, .pyi, .toml, .yaml, .properties)."
+                ),
             "{path}: {}",
             problems[0].1
         );

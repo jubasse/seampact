@@ -8,16 +8,21 @@ sym	crates/family-rust/src/validate_module/operation_readers.rs	PartRead	enum	pr
 sym	crates/family-rust/src/validate_module/operation_readers.rs	REQUEST_PARAMETER	constant	private		
 sym	crates/family-rust/src/validate_module/operation_readers.rs	RequestPart	struct	private		A part of a request beside its body, whose members have names.
 sym	crates/family-rust/src/validate_module/operation_readers.rs	SHORT_ARGUMENT_WIDTH	constant	private		The widest arguments `rustfmt` leaves side by side once a call is broken (`short_array_element_width_threshold`).
-sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.body	method	private	15	
-sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.impl_of	method	private	3	
+sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.body	method	private	20	
+sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.impl_of	method	private	5	
 sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.input_reader	method	private	2	
 sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.operation	method	pub(super)	3	Writes the readers of the input of `operation`, then its function.
 sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.operation_function	method	private	2	
 sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.paging	method	private	5	The paging of a list, whose refusals the route table gives too.
-sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.part	method	private	11	
+sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.part	method	private	12	
+sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.path_member_readers	method	private	2	Writes, for each path parameter a hook of `operation` is asked with, the function that reads it alone: a hook is asked before the rest of...
+sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.proof_readers	method	private	2	Writes, for each rule of `operation` with a proof, the function that reads the proof alone: the rule is asked before the body is validated.
 sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.refuse_nullable_body_with_proofs	method	private	2	The proofs are read from the members of the body: a `null` body would be accepted without them.
-sym	crates/family-rust/src/validate_module/operation_readers.rs	object_of	function	private	5	
+sym	crates/family-rust/src/validate_module/operation_readers.rs	object_of	function	private	6	
+sym	crates/family-rust/src/validate_module/operation_readers.rs	path_params_of_hooks	function	private	2	The path parameters the hooks of `operation` are asked with: the ids of its scopes, and the subjects of its rights, those on a member of ...
+sym	crates/family-rust/src/validate_module/operation_readers.rs	rules_with_proofs	function	private	2	The rules `operation` asks with a proof, each once, with the name of the proof.
 sym	crates/family-rust/src/validate_module/operation_readers.rs	write_body_read	function	private	2	
 sym	crates/family-rust/src/validate_module/operation_readers.rs	write_broken_call	function	private	3	
 sym	crates/family-rust/src/validate_module/operation_readers.rs	write_input_reader	function	private	2	Writes the statements that read the parts in the order of their issues: those of the two cursors come last.
+sym	crates/family-rust/src/validate_module/operation_readers.rs	write_lone_reader	function	private	3	Writes the function `name`, which reads one value of a request alone, of the type `type_text`: `read` binds `value`.
 sym	crates/family-rust/src/validate_module/operation_readers.rs	write_part_read	function	private	3	Writes the statement that reads a type of the `operations` module into the variable `name`.

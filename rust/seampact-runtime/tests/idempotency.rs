@@ -391,6 +391,37 @@ fn a_replayed_refusal_is_not_marked() {
 }
 
 #[test]
+fn a_declared_error_of_the_handler_is_kept_and_an_unexpected_one_releases_the_claim() {
+    static FULL: ErrorContract = ErrorContract::new("api.full", 409, "full");
+
+    let app = App::default();
+    let request = request(Some("k1"), "Plan").unwrap();
+    let settle = |outcome| {
+        let guard = app.start(&request).expect("a request that runs");
+
+        app.run_with(guard.settle_outcome(&CREATE_TASK, outcome))
+            .expect("a settled claim")
+    };
+
+    let failure = settle(Err(Failure::unexpected("the disk is full"))).unwrap_err();
+
+    assert_eq!(app.store.calls(), [Call::Begin, Call::Abandon]);
+    assert_eq!(
+        CREATE_TASK
+            .failure_reply(failure)
+            .unexpected
+            .map(|cause| cause.to_string()),
+        Some("the disk is full".to_owned())
+    );
+
+    let refusal = settle(Err(Failure::declared(&FULL))).unwrap();
+
+    assert_eq!(refusal.status(), 409);
+    assert_eq!(app.store.records(), [Some(409)]);
+    assert_eq!(app.replay(&request).unwrap().body(), refusal.body());
+}
+
+#[test]
 fn a_key_in_use_is_refused_and_stays_its_owner_s() {
     let app = App::default();
     let first = request(Some("k1"), "Plan").unwrap();

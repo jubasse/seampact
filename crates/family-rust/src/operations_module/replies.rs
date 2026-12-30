@@ -3,6 +3,7 @@
 use seampact_plan::JSON_MEDIA_TYPE;
 
 use super::OperationsModule;
+use super::derived_headers::DerivedHeader;
 use super::results::{AnsweredHeader, Success, SuccessBody, header_type};
 use crate::rust_names::BODY_FIELD;
 use crate::rust_types::TEXT;
@@ -13,10 +14,14 @@ const NO_HEADERS: &str = "Headers::new()";
 impl OperationsModule<'_> {
     /// Writes the method that turns the enum `result` into a reply.
     pub(super) fn reply_conversion(&mut self, result: &str, successes: &[Success<'_>]) {
-        let has_body = successes
-            .iter()
-            .any(|success| matches!(success.body, SuccessBody::Json(_)));
-        let raw_path = if has_body { "raw_path" } else { "_raw_path" };
+        let reads_path = successes.iter().any(|success| {
+            matches!(success.body, SuccessBody::Json(_))
+                || success
+                    .derived_headers
+                    .iter()
+                    .any(DerivedHeader::reads_path)
+        });
+        let raw_path = if reads_path { "raw_path" } else { "_raw_path" };
         let signature =
             format!("pub(super) fn into_reply(self, {raw_path}: &str) -> Result<Reply, Failure>");
 
@@ -39,9 +44,10 @@ impl OperationsModule<'_> {
 fn reply_arm(arms: &mut RustWriter, success: &Success<'_>) {
     let variant = &success.names.variant;
     let status = success.response.status;
-    let has_headers = !success.headers.is_empty();
+    let has_headers = !success.headers.is_empty() || !success.derived_headers.is_empty();
+    let is_empty = matches!(success.body, SuccessBody::Empty);
 
-    if matches!(success.body, SuccessBody::Empty) && !has_headers {
+    if is_empty && !has_headers {
         arms.line(&format!(
             "Self::{variant}(_) => EmptyResponse::new({status}).reply({NO_HEADERS}),"
         ));
@@ -51,7 +57,13 @@ fn reply_arm(arms: &mut RustWriter, success: &Success<'_>) {
 
     let headers = if has_headers { "headers" } else { NO_HEADERS };
 
-    arms.block(&format!("Self::{variant}(response) =>"), |arm| {
+    let response = if is_empty && success.headers.is_empty() {
+        "_"
+    } else {
+        "response"
+    };
+
+    arms.block(&format!("Self::{variant}({response}) =>"), |arm| {
         match success.body {
             SuccessBody::Empty => {
                 arm.line(&format!("let contract = EmptyResponse::new({status});"));
@@ -74,6 +86,11 @@ fn reply_arm(arms: &mut RustWriter, success: &Success<'_>) {
         for header in &success.headers {
             arm.blank_line();
             append_header(arm, header);
+        }
+
+        for header in &success.derived_headers {
+            arm.blank_line();
+            header.append(arm);
         }
 
         arm.blank_line();

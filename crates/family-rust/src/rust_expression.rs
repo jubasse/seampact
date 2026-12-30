@@ -129,6 +129,10 @@ impl Expression {
         }
     }
 
+    fn holds_a_lone_group(&self) -> bool {
+        matches!(self, Self::Group { items, .. } if matches!(items.as_slice(), [Self::Group { .. }]))
+    }
+
     /// Writes `head value;`, the value on the line below when it does not fit beside `head`.
     pub(crate) fn write_after(&self, writer: &mut RustWriter, head: &str) {
         let one_line = self.one_line();
@@ -144,7 +148,14 @@ impl Expression {
         }
 
         let (opening, closing, _) = self.broken();
-        let is_below = one_line.is_some() || !writer.fits(&format!("{head} {opening}{closing}"));
+        // `rustfmt` counts the closing brackets of a lone group only.
+        let counted_closing = if self.holds_a_lone_group() {
+            closing.as_str()
+        } else {
+            ""
+        };
+        let first_line = format!("{head} {opening}{counted_closing}");
+        let is_below = one_line.is_some() || !writer.fits(&first_line);
 
         if is_below {
             writer.line(head);
@@ -152,6 +163,11 @@ impl Expression {
         } else {
             self.write_broken(writer, &format!("{head} "), ";");
         }
+    }
+
+    /// Writes the value alone, as the last one of a block.
+    pub(crate) fn write_last(&self, writer: &mut RustWriter) {
+        self.write(writer, "", "");
     }
 
     fn write(&self, writer: &mut RustWriter, before: &str, after: &str) {

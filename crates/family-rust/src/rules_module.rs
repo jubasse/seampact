@@ -53,7 +53,7 @@ pub fn rules_module(ir: &ContractIr, names: &RustNames) -> String {
         module.rules_trait(trait_name);
     }
 
-    for operation in ir.operations.iter().filter(|each| takes_rules(each)) {
+    for operation in ir.operations.iter().filter(|each| takes_input_rules(each)) {
         module.operation_names(operation);
     }
 
@@ -62,8 +62,9 @@ pub fn rules_module(ir: &ContractIr, names: &RustNames) -> String {
     module.writer.finish()
 }
 
-/// Whether the handler of `operation` reads something a rule can refuse.
-fn takes_rules(operation: &Operation) -> bool {
+/// Whether the handler of `operation` reads something a rule can refuse, so the trait has a method for it.
+#[must_use]
+pub fn takes_input_rules(operation: &Operation) -> bool {
     let params = &operation.params;
     let has_input = !params.path.is_empty()
         || !params.query.is_empty()
@@ -90,7 +91,7 @@ impl RulesModule<'_> {
         let (ir, names) = (self.ir, self.names);
 
         self.writer.block(&header, |body| {
-            for operation in ir.operations.iter().filter(|each| takes_rules(each)) {
+            for operation in ir.operations.iter().filter(|each| takes_input_rules(each)) {
                 let id = operation.id.as_str();
 
                 if let (Some(function), Some(input)) = (

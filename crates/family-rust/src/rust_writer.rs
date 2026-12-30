@@ -13,7 +13,7 @@ const ARRAY_WIDTH: usize = 60;
 /// The widest items of an array that `rustfmt` writes several to a line (`short_array_element_width_threshold`).
 const SHORT_ITEM_WIDTH: usize = 10;
 /// The widest fields of a struct value `rustfmt` keeps on one line (`struct_lit_width`).
-const STRUCT_VALUE_WIDTH: usize = 18;
+pub const STRUCT_VALUE_WIDTH: usize = 18;
 
 /// Writes a Rust file line by line, at the current depth.
 #[derive(Debug, Clone, Default)]
@@ -91,6 +91,50 @@ impl RustWriter {
         self.line(end);
     }
 
+    /// Writes a `static` the modules beside this one read: `write_value` gets what stands before the value.
+    pub(crate) fn declaration(
+        &mut self,
+        name: &str,
+        type_name: &str,
+        write_value: impl FnOnce(&mut Self, &str),
+    ) {
+        let head = format!("pub(super) static {name}: {type_name} =");
+
+        if self.fits(&head) {
+            write_value(self, &head);
+
+            return;
+        }
+
+        // `rustfmt` moves the type below the name, and the lines of the value keep their place.
+        self.line(&format!("pub(super) static {name}:"));
+        write_value(self, &format!("    {type_name} ="));
+    }
+
+    /// Writes a declaration of the type `type_name<argument>`, whose argument `rustfmt` moves to its own line first.
+    pub(crate) fn generic_declaration(
+        &mut self,
+        name: &str,
+        type_name: &str,
+        argument: &str,
+        write_value: impl FnOnce(&mut Self, &str),
+    ) {
+        let on_one_line = format!("{type_name}<{argument}>");
+        // `rustfmt` keeps one column free after the bracket.
+        let opening_and_column = format!("pub(super) static {name}: {type_name}< ");
+        let head = format!("pub(super) static {name}: {on_one_line} =");
+
+        if self.fits(&head) || !self.fits(&opening_and_column) {
+            self.declaration(name, &on_one_line, write_value);
+
+            return;
+        }
+
+        self.line(opening_and_column.trim_end());
+        self.indented(|below| below.line(&format!("{argument},")));
+        write_value(self, "> =");
+    }
+
     /// Writes `body` one level deeper.
     pub fn indented(&mut self, body: impl FnOnce(&mut Self)) {
         self.depth += 1;
@@ -123,6 +167,47 @@ impl RustWriter {
         self.list(opening, arguments, closing, LINE_WIDTH, LastItem::WithComma);
     }
 
+    /// Writes the signature of a function, whose `opening` ends with its parenthesis and whose `closing` starts with it.
+    pub fn signature(&mut self, opening: &str, parameters: &[String], closing: &str) {
+        self.list(
+            opening,
+            parameters,
+            closing,
+            LINE_WIDTH,
+            LastItem::WithComma,
+        );
+    }
+
+    /// Writes the end of a method of a trait, from its closing parenthesis: a future of `answer<arguments>`.
+    pub(crate) fn future_answer(&mut self, answer: &str, arguments: &[String]) {
+        let output = format!(
+            ") -> impl Future<Output = {answer}<{}>",
+            arguments.join(", ")
+        );
+        let ending = format!("{output}>");
+
+        // `rustfmt` does not count the bound that follows.
+        if self.fits(&ending) {
+            self.line(&format!("{ending} + Send;"));
+
+            return;
+        }
+
+        // Nor the last bracket, but it then moves the bound.
+        if self.fits(&output) {
+            self.line(&ending);
+            self.line("+ Send;");
+
+            return;
+        }
+
+        self.line(") -> impl Future<");
+        self.indented(|inner| {
+            inner.type_arguments(&format!("Output = {answer}<"), arguments, ">,");
+        });
+        self.line("> + Send;");
+    }
+
     /// Writes the block of an item with type parameters. `body` writes something.
     pub(crate) fn generic_block(
         &mut self,
@@ -145,13 +230,7 @@ impl RustWriter {
     }
 
     /// Writes `head`, then a call, on the line below when its opening does not fit beside `head`.
-    pub(crate) fn call_after(
-        &mut self,
-        head: &str,
-        opening: &str,
-        arguments: &[String],
-        closing: &str,
-    ) {
+    pub fn call_after(&mut self, head: &str, opening: &str, arguments: &[String], closing: &str) {
         let written = arguments.join(", ");
         let is_one_line = written.chars().count() <= call_width(arguments);
         let beside_head = if is_one_line {
@@ -168,6 +247,44 @@ impl RustWriter {
 
         self.line(head);
         self.indented(|inner| inner.call(opening, arguments, closing));
+    }
+
+    /// Writes `head`, then a call whose `opening` ends with its parenthesis and whose answer is awaited.
+    pub fn awaited_call_after(&mut self, head: &str, opening: &str, arguments: &[String]) {
+        let written = arguments.join(", ");
+        let call = format!("{opening}{written})");
+        let beside_head = format!("{head} {call}.await;");
+        let is_one_line = written.chars().count() <= call_width(arguments);
+
+        if is_one_line && self.fits(&beside_head) {
+            self.line(&beside_head);
+
+            return;
+        }
+
+        let mut fits_below = false;
+
+        // `rustfmt` keeps one column free after a call it separates from its `.await`.
+        self.indented(|inner| fits_below = is_one_line && inner.fits(&format!("{call};")));
+
+        if fits_below {
+            self.line(head);
+            self.indented(|inner| {
+                let on_one_line = format!("{call}.await;");
+
+                if inner.fits(&on_one_line) {
+                    inner.line(&on_one_line);
+                } else {
+                    inner.line(&call);
+                    inner.indented(|chain| chain.line(".await;"));
+                }
+            });
+
+            return;
+        }
+
+        self.call_after(head, opening, arguments, ")");
+        self.line(".await;");
     }
 
     /// Writes an arm of a `match` whose value is a call, in a block when both do not fit on one line.
@@ -320,12 +437,12 @@ impl RustWriter {
     }
 
     /// Writes `let name = value;`, the value on its own line when both do not fit on one.
-    pub(crate) fn binding(&mut self, name: &str, value: &str) {
+    pub fn binding(&mut self, name: &str, value: &str) {
         self.head_and_content(&format!("let {name} ="), value, ";");
     }
 
     /// Writes `name: content,`, the content on its own line when both do not fit on one.
-    fn struct_field(&mut self, name: &str, content: &str) {
+    pub fn struct_field(&mut self, name: &str, content: &str) {
         self.head_and_content(&format!("{name}:"), content, ",");
     }
 
@@ -381,7 +498,9 @@ impl RustWriter {
         self.line(closing);
     }
 
-    pub(crate) fn fits(&self, line: &str) -> bool {
+    /// Whether `line` fits at the current depth.
+    #[must_use]
+    pub fn fits(&self, line: &str) -> bool {
         self.depth * INDENT.len() + line.chars().count() <= LINE_WIDTH
     }
 }

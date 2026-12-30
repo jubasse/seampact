@@ -92,6 +92,13 @@ impl RawPathValues<'_> {
             })
             .collect()
     }
+
+    /// The decoded text of the parameter `name`, whatever its type.
+    pub(crate) fn text(&self, name: &str) -> Option<String> {
+        let (_, raw_value) = self.values.iter().find(|(rule, _)| rule.name == name)?;
+
+        decode_component(raw_value)
+    }
 }
 
 impl fmt::Debug for RawPathValues<'_> {

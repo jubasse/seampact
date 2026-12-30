@@ -68,7 +68,16 @@ sym	crates/target-testing/src/lib.rs	operation_named	function	pub		The operation
 sym	crates/target-testing/src/lib.rs	reference_ir	function	pub		The reference contract `api` (`tasks`, for example), as a decoded IR.
 sym	crates/target-testing/src/lib.rs	reference_ir_with	function	pub	2	The reference contract `api` (`tasks`, for example) after `edit`, as a decoded IR.
 sym	crates/target-testing/src/lib.rs	refusals_of	function	pub		The refusals of a target that refused the IR.
+sym	crates/target-testing/src/lib.rs	rust_crate	module	private		
 sym	crates/target-testing/src/lib.rs	schema_exports	function	pub		The schema entries of a link descriptor of `ir`: each schema's `<id>Input` and `<id>Output` exports of the module `schemas`.
 sym	crates/target-testing/src/lib.rs	types_link	function	pub		A types link for `ir`, one entry per operation except `without`, each with the references `operations/{input,output,errors}` and `<id>Inp...
 sym	crates/target-testing/src/lib.rs	validators_descriptor_json	function	pub		The descriptor of validators of `ir` in the `style` (`standard-schema`, for example), one input validator `<id>Input` of the module `oper...
 sym	crates/target-testing/src/lib.rs	validators_link	function	pub		A link to the validators of [`validators_descriptor_json`], written at `validators`.
+file	crates/target-testing/src/rust_crate.rs	The commands a test runs in the small crate it writes around generated Rust.
+sym	crates/target-testing/src/rust_crate.rs	RUST_LOCK_FILE	constant	private		The lock file of the runtime crates, so a generated module is tested with the versions they are.
+sym	crates/target-testing/src/rust_crate.rs	assert_succeeds	function	pub		Asserts that the command `what` succeeded, and shows what it printed otherwise.
+sym	crates/target-testing/src/rust_crate.rs	cargo	function	pub	2	Runs `cargo` in the crate at `root`, with its own target directory.
+sym	crates/target-testing/src/rust_crate.rs	cargo_command	function	private	3	
+sym	crates/target-testing/src/rust_crate.rs	cargo_doc	function	pub		`cargo doc` of the library of the crate at `root`, where a warning is an error.
+sym	crates/target-testing/src/rust_crate.rs	check_format	function	pub		`rustfmt --check` of `files` of the crate at `root`.
+sym	crates/target-testing/src/rust_crate.rs	copy_rust_lock_file	function	pub		Gives the crate at `root` the locked versions of the runtime crates.

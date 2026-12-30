@@ -3,7 +3,9 @@
 use std::fmt;
 use std::sync::Arc;
 
+use crate::failure::Failure;
 use crate::idempotency_store::{IdempotencyClaim, IdempotencyStore, StoredReply};
+use crate::operation::OperationContract;
 use crate::reply::{CLIENT_ERROR_STATUS, Reply, SERVER_ERROR_STATUS};
 use crate::task_spawner::{TaskEnd, TaskSpawner};
 
@@ -86,6 +88,38 @@ impl<Store: IdempotencyStore> IdempotencyGuard<Store> {
                  app's runtime outlives its requests."
             );
         }
+    }
+
+    /// Settles the claim with the outcome of the handler, and hands back what goes out.
+    ///
+    /// An error the `operation` declares comes back as its reply, since the store may keep it for a replay.
+    ///
+    /// # Errors
+    ///
+    /// The unexpected failure of the handler, once the claim is released.
+    pub async fn settle_outcome(
+        self,
+        operation: &OperationContract,
+        outcome: Result<Reply, Failure>,
+    ) -> Result<Reply, Failure> {
+        let reply = match outcome {
+            Ok(reply) => reply,
+            Err(failure) => {
+                let answer = operation.failure_reply(failure);
+
+                if let Some(cause) = answer.unexpected {
+                    self.release().await;
+
+                    return Err(Failure::unexpected(cause));
+                }
+
+                answer.reply
+            }
+        };
+
+        self.settle(&reply).await;
+
+        Ok(reply)
     }
 
     /// Releases the claim of a request that an input rule of the app refuses, before its reply goes out.

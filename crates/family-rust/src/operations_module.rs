@@ -2,17 +2,19 @@
 //! the boundary established about the call, and what the handler answers.
 
 mod context;
+mod derived_headers;
 pub(crate) mod errors;
 mod replies;
 mod results;
 
 use seampact_code_model::is_nullable;
 use seampact_ir::{ContractIr, InputPolicy, Operation, Param};
+use seampact_plan::headers::identity_response_header_refusals;
 use seampact_plan::server_forms::{
     Delivery, Refusals, handler_headers, is_sensitive, is_signed, param_location,
     refuse_restricted_sort_keys,
 };
-use seampact_target::IrLocation;
+use seampact_target::{IrLocation, TargetFailure};
 
 use crate::access_types::AccessTypes;
 use crate::rust_names::{InputPartNames, OperationInputNames, RustNames};
@@ -24,6 +26,7 @@ use crate::rust_writer::RustWriter;
 const RUNTIME_IMPORT: &str = "\
 use ::seampact_runtime::{
     DelayHeader, DelayUnit, EmptyResponse, ErrorContract, Failure, Headers, JsonResponse, Reply,
+    entity_tag, successor_link,
 };";
 const SCHEMAS_IMPORT: &str = "use super::schemas;";
 const STRUCT_DERIVES: StructDerives = StructDerives {
@@ -31,12 +34,23 @@ const STRUCT_DERIVES: StructDerives = StructDerives {
     redacted: "#[derive(Clone, PartialEq)]",
 };
 
-/// The text of the `operations` module of `ir`, in the order of its operations.
+/// The text of the `operations` module of `ir`, whose paths are under `mount`, in the order of its operations.
 ///
 /// A form this library does not write is refused through `refusals`.
-pub fn operations_module(ir: &ContractIr, names: &RustNames, refusals: &mut Refusals) -> String {
+///
+/// # Errors
+///
+/// [`TargetFailure::Internal`] for the date of a deprecation that is checked and still has no day.
+pub fn operations_module(
+    ir: &ContractIr,
+    names: &RustNames,
+    mount: &str,
+    refusals: &mut Refusals,
+) -> Result<String, TargetFailure> {
     let mut module = OperationsModule {
         ir,
+        names,
+        mount,
         access: AccessTypes::new(ir, names),
         types: RustTypes::beside_schemas(ir, names),
         refusals,
@@ -54,6 +68,9 @@ pub fn operations_module(ir: &ContractIr, names: &RustNames, refusals: &mut Refu
 
         module.refuse_stripped_fields(operation, &at);
         refuse_restricted_sort_keys(operation, &at, module.refusals);
+        module
+            .refusals
+            .add_at_free_places(identity_response_header_refusals(ir, operation));
 
         // A name `RustNames` lacks was refused there.
         if let Some(input) = names.operation_inputs.get(operation.id.as_str()) {
@@ -62,12 +79,12 @@ pub fn operations_module(ir: &ContractIr, names: &RustNames, refusals: &mut Refu
 
         if let Some(outcome) = names.operation_outcomes.get(operation.id.as_str()) {
             module.context(operation, outcome);
-            module.results(operation, outcome, &at);
+            module.results(operation, outcome, &at)?;
             module.errors(operation, names, outcome, &at);
         }
     }
 
-    module.writer.finish()
+    Ok(module.writer.finish())
 }
 
 /// A part of a request beside its body: what the contract declares, and what the handler reads of it.
@@ -81,6 +98,8 @@ struct InputPart<'run> {
 
 struct OperationsModule<'run> {
     ir: &'run ContractIr,
+    names: &'run RustNames,
+    mount: &'run str,
     access: AccessTypes<'run>,
     types: RustTypes<'run>,
     refusals: &'run mut Refusals,

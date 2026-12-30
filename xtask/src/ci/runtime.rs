@@ -54,7 +54,7 @@ const RUST_STEPS: [RuntimeStep; 11] = [
     cargo(
         "nextest run --workspace --all-features --features serde_json/arbitrary_precision,serde_json/preserve_order",
     ),
-    cargo("+1.85.0 build -p seampact-runtime --locked --target-dir target/msrv"),
+    cargo("+1.85.0 build -p seampact-runtime -p seampact-axum --locked --target-dir target/msrv"),
     cargo("+1.88.0 test -p seampact-runtime --all-features --locked --target-dir target/msrv188"),
     cargo("deny check"),
 ];
