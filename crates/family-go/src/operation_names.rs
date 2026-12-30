@@ -1,5 +1,7 @@
 //! The Go names of the types of an api's operations and errors, in the package its server is written to.
 
+use std::collections::HashSet;
+
 use indexmap::IndexMap;
 use seampact_code_model::{endpoints_owner, split_wire_name};
 use seampact_ir::{ContractIr, Operation, Param, Response};
@@ -16,6 +18,12 @@ const HEADER_KIND: &str = "response header";
 const ERROR_KIND: &str = "error type";
 const HANDLER_KIND: &str = "handler";
 const ENDPOINTS_KIND: &str = "endpoints interface";
+const OPERATION_ID_KIND: &str = "operation id constant";
+const INPUT_RULES_KIND: &str = "input rules type";
+/// The type of an operation id, which starts the name of each of its constants.
+pub(crate) const OPERATION_ID_TYPE: &str = "OperationID";
+/// The type of the app's rules, which ends the name of the struct of each operation.
+pub(crate) const INPUT_RULES_TYPE: &str = "InputRules";
 /// The refusal code of an operation whose resource and surface have no word to name an interface from.
 const NO_OWNER_SEGMENT_CODE: &str = "endpoints.owner.no-segment";
 /// The field of a response that holds its body.
@@ -26,6 +34,10 @@ pub(crate) const BODY_FIELD: &str = "Body";
 pub struct OperationNames {
     /// The method of its handler.
     pub method: String,
+    /// The constant of its id.
+    pub id_constant: String,
+    /// The struct of the app's rules of its input; none for a relay and without an input.
+    pub input_rules: Option<String>,
     /// The whole input of its handler.
     pub input: String,
     /// The path parameters; none without any.
@@ -82,7 +94,42 @@ pub(crate) fn operation_names(
         }
     }
 
+    take_method_names(ir, &names, server, refusals);
+
     Ok(names)
+}
+
+/// Takes the names built on a method. Two operations of one method are refused with their input types already.
+fn take_method_names(
+    ir: &ContractIr,
+    names: &IndexMap<String, OperationNames>,
+    server: &mut NameScope,
+    refusals: &mut Refusals,
+) {
+    let mut methods = HashSet::new();
+
+    for (index, operation) in ir.operations.iter().enumerate() {
+        let Some(operation_names) = names.get(operation.id.as_str()) else {
+            continue;
+        };
+
+        if !methods.insert(operation_names.method.as_str()) {
+            continue;
+        }
+
+        let at = IrLocation::operation_location(index, operation.id.clone()).below(&["name"]);
+
+        if let Some(rules) = &operation_names.input_rules {
+            server.take(INPUT_RULES_KIND, rules, at.clone(), refusals);
+        }
+
+        server.take(
+            OPERATION_ID_KIND,
+            &operation_names.id_constant,
+            at,
+            refusals,
+        );
+    }
 }
 
 /// The operations of each interface of handlers, by the name of the interface: one per resource, and one per surface for
@@ -192,7 +239,14 @@ impl OperationTypes<'_> {
             return Ok(None);
         };
 
+        let has_input =
+            path.is_some() || query.is_some() || headers.is_some() || operation.input.is_some();
+        let input_rules = (has_input && operation.relays.is_none())
+            .then(|| format!("{method}{INPUT_RULES_TYPE}"));
+
         Ok(Some(OperationNames {
+            id_constant: format!("{OPERATION_ID_TYPE}{method}"),
+            input_rules,
             method,
             input,
             path,

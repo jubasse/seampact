@@ -16,6 +16,29 @@ import (
 	"github.com/jubasse/seampact/go/seampact/v2"
 )
 
+// OperationID is the contract's id of an operation.
+type OperationID string
+
+const (
+	OperationIDArchiveTask       OperationID = "archiveTask"
+	OperationIDAssignTask        OperationID = "assignTask"
+	OperationIDCreateTask        OperationID = "createTask"
+	OperationIDDeleteDraft       OperationID = "deleteDraft"
+	OperationIDGetChannel        OperationID = "getChannel"
+	OperationIDGetDraft          OperationID = "getDraft"
+	OperationIDGetPreferences    OperationID = "getPreferences"
+	OperationIDGetTask           OperationID = "getTask"
+	OperationIDGetTasksBatch     OperationID = "getTasksBatch"
+	OperationIDHealth            OperationID = "health"
+	OperationIDListChannels      OperationID = "listChannels"
+	OperationIDListTasks         OperationID = "listTasks"
+	OperationIDPayments          OperationID = "payments"
+	OperationIDPurgeTask         OperationID = "purgeTask"
+	OperationIDSearchTasks       OperationID = "searchTasks"
+	OperationIDUpdatePreferences OperationID = "updatePreferences"
+	OperationIDUpdateTask        OperationID = "updateTask"
+)
+
 // ArchiveTaskPath holds the path parameters of archiveTask.
 type ArchiveTaskPath struct {
 	ChannelID string `json:"channelId"`

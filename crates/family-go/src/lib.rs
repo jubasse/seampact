@@ -21,6 +21,7 @@ mod operation_names;
 mod operations_module;
 mod reached_schemas;
 mod redaction;
+mod rules_module;
 mod schemas_module;
 mod value_walk;
 
@@ -39,5 +40,6 @@ pub use go_writer::{GoConstant, GoField, GoWriter};
 pub use handlers_module::handlers_module;
 pub use operation_names::{MemberNames, OperationNames, ResponseNames};
 pub use operations_module::{ServerPackage, operations_module};
+pub use rules_module::rules_module;
 pub use schemas_module::schemas_module;
 pub use value_walk::Place;

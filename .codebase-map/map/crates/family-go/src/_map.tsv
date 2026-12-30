@@ -269,6 +269,7 @@ sym	crates/family-go/src/lib.rs	operation_names	module	private
 sym	crates/family-go/src/lib.rs	operations_module	module	private		
 sym	crates/family-go/src/lib.rs	reached_schemas	module	private		
 sym	crates/family-go/src/lib.rs	redaction	module	private		
+sym	crates/family-go/src/lib.rs	rules_module	module	private		
 sym	crates/family-go/src/lib.rs	schemas_module	module	private		
 sym	crates/family-go/src/lib.rs	value_walk	module	private		
 file	crates/family-go/src/name_scope.rs	The names one Go package or struct already holds.
@@ -291,13 +292,17 @@ sym	crates/family-go/src/operation_names.rs	FieldNames	struct	private	3	The fiel
 sym	crates/family-go/src/operation_names.rs	FieldNames.add	method	private	3	
 sym	crates/family-go/src/operation_names.rs	HANDLER_KIND	constant	private		
 sym	crates/family-go/src/operation_names.rs	HEADER_KIND	constant	private		
+sym	crates/family-go/src/operation_names.rs	INPUT_RULES_KIND	constant	private		
+sym	crates/family-go/src/operation_names.rs	INPUT_RULES_TYPE	constant	pub(crate)		The type of the app's rules, which ends the name of the struct of each operation.
 sym	crates/family-go/src/operation_names.rs	MemberNames	struct	pub	5	A struct and its fields.
 sym	crates/family-go/src/operation_names.rs	NO_OWNER_SEGMENT_CODE	constant	private		The refusal code of an operation whose resource and surface have no word to name an interface from.
+sym	crates/family-go/src/operation_names.rs	OPERATION_ID_KIND	constant	private		
+sym	crates/family-go/src/operation_names.rs	OPERATION_ID_TYPE	constant	pub(crate)		The type of an operation id, which starts the name of each of its constants.
 sym	crates/family-go/src/operation_names.rs	OperationNames	struct	pub		The types of one operation.
 sym	crates/family-go/src/operation_names.rs	OperationTypes	struct	private	2	
 sym	crates/family-go/src/operation_names.rs	OperationTypes.header_fields	method	private	2	The headers the handler answers, those the boundary writes itself left out.
 sym	crates/family-go/src/operation_names.rs	OperationTypes.member_type	method	private	3	A struct with a field per name of `members`, each of `member_kind`; none without a member.
-sym	crates/family-go/src/operation_names.rs	OperationTypes.names	method	private	7	
+sym	crates/family-go/src/operation_names.rs	OperationTypes.names	method	private	11	
 sym	crates/family-go/src/operation_names.rs	OperationTypes.operation_type	method	private	3	The type named after the operation, then `words`, then the suffix of `role`.
 sym	crates/family-go/src/operation_names.rs	OperationTypes.params_type	method	private	4	
 sym	crates/family-go/src/operation_names.rs	OperationTypes.responses	method	private	4	
@@ -309,12 +314,14 @@ sym	crates/family-go/src/operation_names.rs	SCOPE_KIND	constant	private
 sym	crates/family-go/src/operation_names.rs	endpoints_interfaces	function	pub(crate)		The operations of each interface of handlers, by the name of the interface: one per resource, and one per surface for the operations with...
 sym	crates/family-go/src/operation_names.rs	error_types	function	pub(crate)		The type of each error code of `ir`, taken from `server`.
 sym	crates/family-go/src/operation_names.rs	operation_names	function	pub(crate)		The types of the operations of `ir`, taken from `server`, the scope of their package.
+sym	crates/family-go/src/operation_names.rs	take_method_names	function	private	2	Takes the names built on a method.
 file	crates/family-go/src/operations_module.rs	The file of what the handler of each operation receives and answers: its input, a struct per part of the request, and its successes behin...
 sym	crates/family-go/src/operations_module.rs	InputPart	struct	private		A part of a request beside its body: what the contract declares, and what the handler reads of it.
 sym	crates/family-go/src/operations_module.rs	OperationsModule	struct	private	2	
 sym	crates/family-go/src/operations_module.rs	OperationsModule.answered_member	method	private		A member that holds a value of `type_use`, as the Go type `type_text`.
 sym	crates/family-go/src/operations_module.rs	OperationsModule.body	method	private	3	
 sym	crates/family-go/src/operations_module.rs	OperationsModule.input	method	private	4	
+sym	crates/family-go/src/operations_module.rs	OperationsModule.operation_ids	method	private	2	Writes `OperationID` and the constant of each operation.
 sym	crates/family-go/src/operations_module.rs	OperationsModule.part	method	private	6	Writes the struct of `part`; its value is the member of the input that holds it.
 sym	crates/family-go/src/operations_module.rs	OperationsModule.principal	method	private	2	Who calls, a pointer where a caller without credentials is let in; none on a public operation.
 sym	crates/family-go/src/operations_module.rs	OperationsModule.scopes	method	private	4	
@@ -347,6 +354,10 @@ sym	crates/family-go/src/redaction.rs	log_attribute	function	private	2
 sym	crates/family-go/src/redaction.rs	printed_text	function	private	2	The expression of the text `Type{Name:value Secret:[redacted]}`.
 sym	crates/family-go/src/redaction.rs	text_attribute	function	private	4	
 sym	crates/family-go/src/redaction.rs	write_redacted_methods	function	pub(crate)		Writes the methods through which `fmt` and `slog` show the struct `type_name` without its sensitive values.
+file	crates/family-go/src/rules_module.rs	The file of the rules an app adds to the inputs: a struct per operation, with a function per part of its request.
+sym	crates/family-go/src/rules_module.rs	field	function	private	4	
+sym	crates/family-go/src/rules_module.rs	rule_fields	function	private	2	The function of each part of an operation's request, `body` the type of the body of one that has a body.
+sym	crates/family-go/src/rules_module.rs	rules_module	function	pub		The file `rules.go` of `package`, in the order of the contract's operations.
 file	crates/family-go/src/schemas_module.rs	The file of the package `schemas`: a string type per contract enum, a struct per object schema and a sealed interface per tagged union, w...
 sym	crates/family-go/src/schemas_module.rs	HIDDEN_FIELD_NAME	constant	private		The whole tag that hides a field from the JSON.
 sym	crates/family-go/src/schemas_module.rs	INLINED_LOG_KEY	constant	private		The key under which `slog` writes the members of a group beside the others, as the JSON of a variant does.

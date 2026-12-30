@@ -13,10 +13,11 @@ use seampact_target::IrLocation;
 use crate::check_functions::CheckFunctions;
 use crate::clone_functions::CloneFunctions;
 use crate::go_file::{GoImports, go_file};
+use crate::go_literal::string_literal;
 use crate::go_names::GoNames;
 use crate::go_types::{GoTypes, RUNTIME_PACKAGE};
-use crate::go_writer::{GoField, GoWriter};
-use crate::operation_names::{MemberNames, OperationNames};
+use crate::go_writer::{GoConstant, GoField, GoWriter};
+use crate::operation_names::{MemberNames, OPERATION_ID_TYPE, OperationNames};
 use crate::redaction::{MemberDisplay, PrintedMember, SensitiveSchemas, write_redacted_methods};
 use crate::schemas_module::{SCHEMAS_PACKAGE, json_tag, refuse_unwritable_name};
 use crate::value_walk::{Place, VALUE};
@@ -54,6 +55,8 @@ pub fn operations_module<'run>(
         imports: GoImports::default(),
         writer: GoWriter::new(),
     };
+
+    module.operation_ids(names);
 
     for (index, operation) in ir.operations.iter().enumerate() {
         let at = IrLocation::operation_location(index, operation.id.clone());
@@ -194,6 +197,35 @@ impl<'run> OperationsModule<'_, 'run> {
             )],
             members,
         );
+    }
+
+    /// Writes `OperationID` and the constant of each operation.
+    fn operation_ids(&mut self, names: &GoNames) {
+        let constants: Vec<GoConstant> = self
+            .ir
+            .operations
+            .iter()
+            .filter_map(|operation| {
+                let id = operation.id.as_str();
+                // A name `GoNames` lacks was refused there.
+                let operation_names = names.operations.get(id)?;
+
+                Some(GoConstant {
+                    comment: Vec::new(),
+                    name: operation_names.id_constant.clone(),
+                    type_text: OPERATION_ID_TYPE.to_owned(),
+                    value: string_literal(id),
+                })
+            })
+            .collect();
+
+        self.writer.line(&format!(
+            "// {OPERATION_ID_TYPE} is the contract's id of an operation."
+        ));
+        self.writer
+            .line(&format!("type {OPERATION_ID_TYPE} string"));
+        self.writer.blank_line();
+        self.writer.constants(&constants);
     }
 
     /// Writes the struct of `part`; its value is the member of the input that holds it.
