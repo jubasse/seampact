@@ -361,6 +361,7 @@ file	crates/target/src/no_options.rs	The options of a target that takes none yet
 sym	crates/target/src/no_options.rs	NoOptions	struct	pub	2	The options of a target that takes none: naming and style options wait.
 sym	crates/target/src/no_options.rs	not_an_object_refusal	function	private	2	
 sym	crates/target/src/no_options.rs	parse_no_options	function	pub	2	Reads the raw `options` of a target that takes none; absent options read as `{}`.
+sym	crates/target/src/no_options.rs	parse_option_object	function	pub	2	Reads the raw `options` as an object whose keys the target reads itself; absent options read as `{}`.
 sym	crates/target/src/no_options.rs	unknown_option_refusal	function	pub(crate)	2	The refusal of one key of a target that takes no option.
 sym	crates/target/src/no_options.rs	value_kind	function	private	2	The words of JavaScript's `typeof`, with `null` and arrays named as the TypeScript names them.
 file	crates/target/src/not_generated_fixes.rs	The fix and the troubleshooting section of each form a target refuses as not generated yet, so that every refusal says what to change on ...

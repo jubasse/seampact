@@ -6,14 +6,12 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use seampact_family_rust::{
-    MODULE_LINTS, contract_module, handlers_module, hooks_module, operations_module, rules_module,
-    rust_names, schemas_module, validate_module,
-};
-use seampact_gen_axum::{REQUEST_VIEW, router_module};
+use seampact_family_rust::{UnknownPaths, rust_names};
+use seampact_gen_axum::{AXUM, router_module};
 use seampact_ir::ContractIr;
+use seampact_json::JsonValue;
 use seampact_plan::server_forms::Refusals;
-use seampact_target::TargetId;
+use seampact_target::{ArtefactSet, GenerateRequest, Generator, TargetId};
 use seampact_target_testing::{
     TestResult, assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file, json_at_mut,
     reference_ir, reference_ir_with,
@@ -323,40 +321,21 @@ fn guarded_ir() -> TestResult<ContractIr> {
     })
 }
 
-/// Writes the modules of `ir`, served under `mount`, in the directory `api`.
-fn write_api(api: &Path, ir: &ContractIr, mount: &str) -> TestResult {
-    let mut refusals = Refusals::new(TargetId::new("axum"));
-    let names = rust_names(ir, &mut refusals)?;
-    let modules = [
-        ("schemas", schemas_module(ir, &names, &mut refusals)),
-        ("operations", operations_module(ir, &names, &mut refusals)),
-        ("validate", validate_module(ir, &names, &mut refusals)?),
-        ("rules", rules_module(ir, &names)),
-        ("handlers", handlers_module(ir, &names)),
-        (
-            "hooks",
-            hooks_module(ir, &names, REQUEST_VIEW, &mut refusals),
-        ),
-        (
-            "contract",
-            contract_module(ir, &names, mount, &mut refusals),
-        ),
-        ("router", router_module(ir, &names, mount, &mut refusals)),
-    ];
-
-    assert_eq!(refusals.into_refusals(), []);
-
-    fs::create_dir_all(api)?;
-    fs::write(
-        api.join("mod.rs"),
-        format!(
-            "{MODULE_LINTS}\nmod contract;\npub mod handlers;\npub mod hooks;\npub mod operations;\npub mod router;\n\
-             pub mod rules;\npub mod schemas;\nmod validate;\n"
-        ),
+/// Writes the files the target generates for `ir`, served under `mount`, in the directory `api`.
+fn write_api(api: &Path, ir: &ContractIr, mount: &str, options: Option<&JsonValue>) -> TestResult {
+    let defaults = ArtefactSet::new(["bootCheck".to_owned(), "accessHooks".to_owned()]);
+    let generated = Generator::generate(
+        &AXUM,
+        &GenerateRequest::new(ir)
+            .with_options(options)
+            .with_mount(Some(mount))
+            .with_artefacts(&defaults),
     )?;
 
-    for (name, text) in modules {
-        fs::write(api.join(format!("{name}.rs")), text)?;
+    fs::create_dir_all(api)?;
+
+    for file in generated.files {
+        fs::write(api.join(file.path), file.contents)?;
     }
 
     Ok(())
@@ -376,13 +355,21 @@ fn served_crate() -> TestResult<PathBuf> {
          tower = {{ version = \"0.5\", features = [\"util\"] }}\n\n[workspace]\n"
     );
 
-    write_api(&root.join("src/tasks"), &served_ir()?, MOUNT)?;
+    write_api(&root.join("src/tasks"), &served_ir()?, MOUNT, None)?;
     write_api(
         &root.join("src/welcome"),
         &reference_ir("tasksOptionalAuth")?,
         "",
+        None,
     )?;
-    write_api(&root.join("src/guarded"), &guarded_ir()?, "")?;
+    let left_to_app = JsonValue::try_from(json!({ "catchAll": false }))?;
+
+    write_api(
+        &root.join("src/guarded"),
+        &guarded_ir()?,
+        "",
+        Some(&left_to_app),
+    )?;
     fs::create_dir_all(root.join("tests"))?;
     fs::write(root.join("Cargo.toml"), manifest)?;
     copy_rust_lock_file(&root)?;
@@ -429,7 +416,13 @@ fn refused_on(ir: &ContractIr, operation: &str) -> TestResult<Vec<(String, Strin
     let mut refusals = Refusals::new(TargetId::new("axum"));
     let names = rust_names(ir, &mut refusals)?;
 
-    router_module(ir, &names, MOUNT, &mut refusals);
+    router_module(
+        ir,
+        &names,
+        MOUNT,
+        UnknownPaths::AnsweredByApi,
+        &mut refusals,
+    );
 
     Ok(refusals
         .into_refusals()

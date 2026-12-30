@@ -5,7 +5,9 @@ mod planned_route;
 mod route_steps;
 
 use indexmap::{IndexMap, IndexSet};
-use seampact_family_rust::{EndpointsNames, RustNames, RustWriter, hook_requests, string_literal};
+use seampact_family_rust::{
+    EndpointsNames, RustNames, RustWriter, UnknownPaths, hook_requests, string_literal,
+};
 use seampact_ir::{ContractIr, Operation};
 use seampact_plan::routes::{
     RefusedSegment, RouterSyntax, compare_route_specificity, is_whole_placeholder,
@@ -68,11 +70,13 @@ const CHAIN_WIDTH: usize = 60;
 /// handlers, hooks and input rules, and one route per path shape.
 ///
 /// Two paths that differ only by the names of their parameters have one shape, since axum refuses two routes for it.
+/// `unknown_paths` left to the app writes no `not_served`.
 /// A form this target does not serve yet is refused through `refusals`; the text is then not complete.
 pub fn router_module(
     ir: &ContractIr,
     names: &RustNames,
     mount: &str,
+    unknown_paths: UnknownPaths,
     refusals: &mut Refusals,
 ) -> String {
     refusals.add_at_free_places(refuse_router_segments(ir, &AXUM_SYNTAX));
@@ -99,7 +103,7 @@ pub fn router_module(
         return writer.finish();
     };
 
-    write_imports(&mut writer);
+    write_imports(&mut writer, unknown_paths);
 
     let bounds = Bounds {
         handler_traits: names
@@ -116,10 +120,13 @@ pub fn router_module(
     write_server(&mut writer, &bounds);
     writer.blank_line();
     write_constructor(&mut writer, &bounds, &routes, mount);
-    writer.blank_line();
 
-    for line in NOT_SERVED.lines() {
-        writer.line(line);
+    if unknown_paths == UnknownPaths::AnsweredByApi {
+        writer.blank_line();
+
+        for line in NOT_SERVED.lines() {
+            writer.line(line);
+        }
     }
 
     let parameters = bounds.type_parameters();
@@ -252,12 +259,16 @@ impl Bounds {
     }
 }
 
-fn write_imports(writer: &mut RustWriter) {
+fn write_imports(writer: &mut RustWriter, unknown_paths: UnknownPaths) {
     writer.line("use ::std::sync::Arc;");
     writer.blank_line();
     writer.line("use ::axum::Router;");
     writer.line("use ::axum::extract::{Request, State};");
-    writer.line("use ::axum::http::Uri;");
+
+    if unknown_paths == UnknownPaths::AnsweredByApi {
+        writer.line("use ::axum::http::Uri;");
+    }
+
     writer.line("use ::axum::response::Response;");
 
     for line in CRATE_IMPORTS.lines() {

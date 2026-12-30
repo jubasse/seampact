@@ -1,6 +1,6 @@
 //! The options of a target that takes none yet.
 
-use seampact_json::JsonValue;
+use seampact_json::{JsonObject, JsonValue};
 use serde::Deserialize;
 
 use crate::{IrLocation, Refusal, Refused, refusal_code};
@@ -20,13 +20,7 @@ pub struct NoOptions {}
 /// `options.invalid` at the root for options that are not an object, and one `options.unknown`
 /// at `/<key>` for each key, in the order JavaScript lists them.
 pub fn parse_no_options(raw: Option<&JsonValue>) -> Result<NoOptions, Refused> {
-    let Some(raw) = raw else {
-        return Ok(NoOptions {});
-    };
-
-    let JsonValue::Object(members) = raw else {
-        return Err(Refused(vec![not_an_object_refusal(raw)]));
-    };
+    let members = parse_option_object(raw)?;
 
     if members.is_empty() {
         return Ok(NoOptions {});
@@ -38,6 +32,20 @@ pub fn parse_no_options(raw: Option<&JsonValue>) -> Result<NoOptions, Refused> {
             .map(|key| unknown_option_refusal(key))
             .collect(),
     ))
+}
+
+/// Reads the raw `options` as an object whose keys the target reads itself; absent options read
+/// as `{}`.
+///
+/// # Errors
+///
+/// `options.invalid` at the root for options that are not an object.
+pub fn parse_option_object(raw: Option<&JsonValue>) -> Result<JsonObject, Refused> {
+    match raw {
+        None => Ok(JsonObject::default()),
+        Some(JsonValue::Object(members)) => Ok(members.clone()),
+        Some(other) => Err(Refused(vec![not_an_object_refusal(other)])),
+    }
 }
 
 /// The refusal of one key of a target that takes no option.

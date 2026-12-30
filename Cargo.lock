@@ -2233,6 +2233,7 @@ dependencies = [
  "seampact-code-model",
  "seampact-family-rust",
  "seampact-ir",
+ "seampact-json",
  "seampact-plan",
  "seampact-target",
  "seampact-target-testing",
