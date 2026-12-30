@@ -38,4 +38,3 @@ sym	crates/family-go/src/contract_tables/templates.rs	object_value	function	priv
 sym	crates/family-go/src/contract_tables/templates.rs	template_literal	function	pub(super)		The Go value of `template`; a form the runtime cannot write is refused.
 file	crates/family-go/src/contract_tables/version_headers.rs	The header an operation reads the version of what it writes from.
 sym	crates/family-go/src/contract_tables/version_headers.rs	ContractTables.version_header	method	pub(super)		The version header of `operation`; none for a version read elsewhere, or for an operation without one.
-sym	crates/family-go/src/contract_tables/version_headers.rs	IF_MATCH_HEADER	constant	private		The header whose version stands between quotes, as an entity tag.

@@ -43,13 +43,14 @@ sym	crates/plan/src/collected.rs	refusal_gate	function	pub		The plan when nothin
 file	crates/plan/src/guest_field_rights.rs	The `guest` mark of a route table's field rights: a server runtime hides every restricted output field without it from a caller that has ...
 sym	crates/plan/src/guest_field_rights.rs	is_guest_field_right	function	pub		Whether `field_right` is an output one of a right that is open to guests.
 sym	crates/plan/src/guest_field_rights.rs	mark_guest_field_rights	function	pub		Sets `guest` on the guest field rights of `view`, the IR's JSON of `operation`, for a route table that is a copy of it.
-file	crates/plan/src/headers.rs	The headers a server plans from the IR: an operation's identity headers, the header params an idempotency fingerprint digests and the res...
+file	crates/plan/src/headers.rs	The headers a server plans from the IR: an operation's identity headers, the header params an idempotency fingerprint digests, the respon...
 sym	crates/plan/src/headers.rs	deprecation_semantic	module	pub(crate)		
 sym	crates/plan/src/headers.rs	fingerprint_headers	module	private		
 sym	crates/plan/src/headers.rs	header_dates	module	pub(crate)		
 sym	crates/plan/src/headers.rs	identity_headers	module	private		
 sym	crates/plan/src/headers.rs	response_headers	module	private		
 sym	crates/plan/src/headers.rs	same_origin	module	pub(crate)		
+sym	crates/plan/src/headers.rs	version_header	module	private		
 file	crates/plan/src/inconsistent_ir.rs	The IR-consistency faults several families refuse, each with one code and one message.
 sym	crates/plan/src/inconsistent_ir.rs	refuse_duplicate_headers	function	pub		The refusals of the headers whose names repeat an earlier one without regard to case, each at its `name` below `location`, the headers list.
 sym	crates/plan/src/inconsistent_ir.rs	refuse_page_without_paging_style	function	pub		The refusal of a page response whose operation names no paging style the IR declares, at the response.

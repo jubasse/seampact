@@ -1,14 +1,12 @@
 //! The header an operation reads the version of what it writes from.
 
 use seampact_ir::{Operation, ValueSourceIn};
+use seampact_plan::headers::IF_MATCH_HEADER;
 use seampact_target::IrLocation;
 
 use super::{ContractTables, HeaderContract};
 use crate::go_literal::string_literal;
 use crate::go_value::keyed_value;
-
-/// The header whose version stands between quotes, as an entity tag.
-const IF_MATCH_HEADER: &str = "if-match";
 
 impl ContractTables<'_, '_> {
     /// The version header of `operation`; none for a version read elsewhere, or for an operation without one.
