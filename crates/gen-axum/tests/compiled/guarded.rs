@@ -1,4 +1,5 @@
-//! Compiled by `router_module.rs` beside the generated modules: an app whose hooks resolve scopes.
+//! Compiled by `router_module.rs` beside the generated modules: an app whose hooks resolve scopes and decide
+//! rights and rules.
 
 use std::error::Error;
 use std::sync::{Arc, Mutex};
@@ -7,22 +8,32 @@ use axum::Router;
 use axum::body::{Body, to_bytes};
 use axum::http::Request;
 use seampact_axum::Options;
-use seampact_runtime::{Authentication, ScopeResolution};
+use seampact_runtime::{Authentication, Decision, Purpose, ScopeResolution};
 use serde_json::{Value, json};
 use served_api::guarded::handlers::*;
 use served_api::guarded::hooks::*;
 use served_api::guarded::operations::*;
 use served_api::guarded::router::router;
 use served_api::guarded::rules::TasksInputRules;
-use served_api::guarded::schemas::{Channel, UserPrincipal};
+use served_api::guarded::schemas::{ApiForbiddenParams, Channel, Task, TaskState, UserPrincipal};
 use tower::ServiceExt;
 
 const CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-000000000001";
 const HIDDEN_CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-0000000000ff";
 /// The hook cannot tell what it is.
 const UNREADABLE_CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-0000000000ee";
+/// The caller may read it, and has no role in it.
+const READ_ONLY_CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-0000000000aa";
+/// The hook cannot tell the caller's roles in it.
+const ROLELESS_CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-0000000000bb";
+const TASK: &str = "/tasks/20000000-0000-4000-8000-000000000002";
+/// Another user's.
+const FOREIGN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000aa";
+const HIDDEN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000ff";
 const WORKSPACE: &str = "/v1/workspaces/30000000-0000-4000-8000-000000000001";
 const HIDDEN_WORKSPACE: &str = "/v1/workspaces/30000000-0000-4000-8000-0000000000ff";
+const READ_ONLY: &str = "the read-only channel";
+const ROLELESS: &str = "the roleless channel";
 const ADA: &str = "00000000-0000-4000-8000-000000000001";
 
 type TestResult = Result<(), Box<dyn Error>>;
@@ -75,6 +86,65 @@ impl ChannelsEndpoints for App {
             name: format!("{channel} of {workspace}"),
         }
         .into())
+    }
+}
+
+/// The task the handlers answer.
+fn task(task_id: String, title: String) -> Task {
+    Task {
+        task_id,
+        title,
+        state: TaskState::Open,
+        effort: None,
+        version: 2,
+        created_at: "2026-01-01T00:00:00Z".to_owned(),
+    }
+}
+
+impl TasksEndpoints for App {
+    type ChannelScope = Membership;
+
+    async fn assign_task(
+        &self,
+        context: AssignTaskContext<Membership>,
+        input: AssignTaskInput,
+    ) -> Result<AssignTaskResult, AssignTaskErrors> {
+        let assignee = input.body.user_id;
+        let channel = context.channel_scope.channel_name;
+
+        Ok(task(input.path.task_id, format!("for {assignee} in {channel}")).into())
+    }
+
+    async fn purge_task(
+        &self,
+        _: PurgeTaskContext<Membership>,
+        _: PurgeTaskInput,
+    ) -> Result<PurgeTaskResult, PurgeTaskErrors> {
+        Ok(PurgeTaskResult::Status204(PurgeTaskResponse204 {}))
+    }
+
+    async fn update_task(
+        &self,
+        _: UpdateTaskContext<Membership>,
+        input: UpdateTaskInput,
+    ) -> Result<UpdateTaskResult, UpdateTaskErrors> {
+        Ok(task(input.path.task_id, "updated".to_owned()).into())
+    }
+
+    async fn wipe(
+        &self,
+        _: WipeContext<Membership>,
+        _: WipeInput,
+    ) -> Result<WipeResult, WipeErrors> {
+        Ok(WipeResult::Status204(WipeResponse204 {}))
+    }
+
+    async fn amend(
+        &self,
+        _: AmendContext<Membership>,
+        input: AmendInput,
+    ) -> Result<AmendResult, AmendErrors> {
+        Ok(task(input.path.task_id, "amended".to_owned()).into())
     }
 }
 
@@ -148,9 +218,60 @@ impl TasksHooks for Hooks {
         match ending(request.id) {
             "ff" => ScopeResolution::Denied(ScopeChannelDenial::ApiNotFound),
             "ee" => ScopeResolution::Internal("the members are gone".into()),
+            "aa" => ScopeResolution::Resolved(Membership {
+                channel_name: READ_ONLY.to_owned(),
+            }),
+            "bb" => ScopeResolution::Resolved(Membership {
+                channel_name: ROLELESS.to_owned(),
+            }),
             _ => ScopeResolution::Resolved(Membership {
                 channel_name: "the channel".to_owned(),
             }),
+        }
+    }
+
+    async fn decide_right_roles(
+        &self,
+        request: DecideRightRoles<'_, Membership>,
+    ) -> Decision<RightRolesDenial> {
+        assert_eq!(request.purpose, Purpose::Route);
+        self.hear(format!("roles {:?}", request.params.allowed));
+
+        match request.channel_scope.channel_name.as_str() {
+            READ_ONLY => Decision::Deny(RightRolesDenial::ApiForbidden(ApiForbiddenParams {
+                pointer: None,
+            })),
+            ROLELESS => Decision::Internal("the roles are gone".into()),
+            _ => Decision::Allow,
+        }
+    }
+
+    async fn decide_rule_recent_auth(
+        &self,
+        request: DecideRuleRecentAuth<'_, Membership>,
+    ) -> Decision<RuleRecentAuthDenial> {
+        let intent = request.params.intent;
+
+        self.hear(format!("recentAuth {intent:?} {}", request.proof));
+
+        match request.proof {
+            "expired" => Decision::Deny(RuleRecentAuthDenial::ApiReauthenticationRequired),
+            _ => Decision::Allow,
+        }
+    }
+
+    async fn decide_right_tasks_update(
+        &self,
+        request: DecideRightTasksUpdate<'_, Membership>,
+    ) -> Decision<RightTasksUpdateDenial> {
+        self.hear(format!("update {}", request.subject_id));
+
+        match ending(request.subject_id) {
+            "aa" => Decision::Deny(RightTasksUpdateDenial::ApiForbidden(ApiForbiddenParams {
+                pointer: None,
+            })),
+            "ff" => Decision::Deny(RightTasksUpdateDenial::ApiNotFound),
+            _ => Decision::Allow,
         }
     }
 }
@@ -161,6 +282,7 @@ impl TasksInputRules for Rules {}
 
 struct Answer {
     status: u16,
+    /// Null when it is empty.
     body: Value,
     /// What the hooks that follow the authentication were asked.
     asked: Vec<String>,
@@ -185,10 +307,15 @@ async fn answer(method: &str, path: &str, body: Option<Value>) -> Result<Answer,
     let status = response.status().as_u16();
     let bytes = to_bytes(response.into_body(), usize::MAX).await?;
     let asked = asked.lock().map_err(|error| error.to_string())?.clone();
+    let body = if bytes.is_empty() {
+        Value::Null
+    } else {
+        serde_json::from_slice(&bytes)?
+    };
 
     Ok(Answer {
         status,
-        body: serde_json::from_slice(&bytes)?,
+        body,
         asked,
     })
 }
@@ -284,6 +411,137 @@ async fn the_outermost_scope_is_resolved_first_and_lent_to_the_next() -> TestRes
     );
     assert_refused(&hidden, 404, "api.not_found", None);
     assert_eq!(hidden.asked, ["workspace ff"]);
+
+    Ok(())
+}
+
+const CHANNEL_ASKED: &str = "false channel 01 for 01 in None";
+const ROLES_ASKED: &str = "roles [Owner, Editor]";
+
+/// The body of a change the contract takes.
+fn change() -> Option<Value> {
+    Some(json!({ "title": "Renamed", "expectedVersion": 1 }))
+}
+
+fn proof(token: &str) -> Option<Value> {
+    Some(json!({ "reauthToken": token }))
+}
+
+#[tokio::test]
+async fn an_allowed_right_lets_the_request_through() -> TestResult {
+    let body = Some(json!({ "userId": ADA }));
+    let assigned = answer("POST", &format!("{CHANNEL}{TASK}/assign"), body).await?;
+    let updated = answer("PATCH", &format!("{CHANNEL}{TASK}"), change()).await?;
+    let amended = answer("PATCH", &format!("{CHANNEL}{TASK}/amend"), change()).await?;
+
+    assert_eq!(assigned.status, 200, "{}", assigned.body);
+    assert_eq!(
+        assigned.body["title"],
+        format!("for {ADA} in the channel").as_str()
+    );
+    assert_eq!(assigned.asked, [CHANNEL_ASKED, ROLES_ASKED]);
+
+    assert_eq!(updated.status, 200, "{}", updated.body);
+    assert_eq!(
+        updated.asked,
+        [CHANNEL_ASKED, &TASK.replace("/tasks/", "update ")]
+    );
+
+    assert_eq!(amended.status, 200, "{}", amended.body);
+    assert_eq!(amended.asked, [CHANNEL_ASKED, &format!("update {ADA}")]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_denied_right_is_its_error_before_the_400_of_the_body() -> TestResult {
+    let body = || Some(json!({}));
+    let issue = json!({ "pointer": "/userId", "rule": "required" });
+    let allowed = answer("POST", &format!("{CHANNEL}{TASK}/assign"), body()).await?;
+    let read_only = answer("POST", &format!("{READ_ONLY_CHANNEL}{TASK}/assign"), body()).await?;
+    let foreign = answer("PATCH", &format!("{CHANNEL}{FOREIGN_TASK}"), body()).await?;
+    let hidden = answer("PATCH", &format!("{CHANNEL}{HIDDEN_TASK}"), body()).await?;
+
+    assert_refused(&allowed, 400, "api.schema_invalid", Some(issue));
+    assert_eq!(allowed.asked, [CHANNEL_ASKED, ROLES_ASKED]);
+    assert_refused(&read_only, 403, "api.forbidden", None);
+    assert_refused(&foreign, 403, "api.forbidden", None);
+    assert_refused(&hidden, 404, "api.not_found", None);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_wrong_path_subject_is_refused_before_its_hook() -> TestResult {
+    let answer = answer("PATCH", &format!("{CHANNEL}/tasks/first"), Some(json!({}))).await?;
+    let issue = json!({ "pointer": "/taskId", "rule": "format" });
+
+    assert_refused(&answer, 400, "api.schema_invalid", Some(issue));
+    assert_eq!(answer.asked, [CHANNEL_ASKED]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_rule_is_asked_with_the_proof_of_the_body() -> TestResult {
+    let path = format!("{CHANNEL}{TASK}/purge");
+    let allowed = answer("POST", &path, proof("fresh")).await?;
+    let with_extra = Some(json!({ "reauthToken": "expired", "extra": 1 }));
+    let denied = answer("POST", &path, with_extra).await?;
+
+    assert_eq!(allowed.status, 204, "{}", allowed.body);
+    assert_eq!(allowed.asked, [CHANNEL_ASKED, "recentAuth PurgeTask fresh"]);
+    assert_refused(&denied, 401, "api.reauthentication_required", None);
+    assert_eq!(
+        denied.asked,
+        [CHANNEL_ASKED, "recentAuth PurgeTask expired"]
+    );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn an_absent_or_wrong_proof_is_refused_before_its_hook() -> TestResult {
+    for (body, rule) in [
+        (json!({}), "required"),
+        (json!({ "reauthToken": 7 }), "type"),
+        (json!({ "reauthToken": "" }), "minLength"),
+    ] {
+        let answer = answer("POST", &format!("{CHANNEL}{TASK}/purge"), Some(body)).await?;
+        let issue = json!({ "pointer": "/reauthToken", "rule": rule });
+
+        assert_refused(&answer, 400, "api.schema_invalid", Some(issue));
+        assert_eq!(answer.asked, [CHANNEL_ASKED], "{rule}");
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn requirements_are_asked_in_their_order_until_the_first_denial() -> TestResult {
+    let read_only = format!("{READ_ONLY_CHANNEL}{TASK}/wipe");
+    let allowed = answer("POST", &format!("{CHANNEL}{TASK}/wipe"), proof("fresh")).await?;
+    let first_denied = answer("POST", &read_only, proof("expired")).await?;
+    let second_denied = answer("POST", &read_only, proof("fresh")).await?;
+    let fresh_asked = "recentAuth PurgeTask fresh";
+
+    assert_eq!(allowed.status, 204, "{}", allowed.body);
+    assert_eq!(allowed.asked, [CHANNEL_ASKED, fresh_asked, ROLES_ASKED]);
+    assert_refused(&first_denied, 401, "api.reauthentication_required", None);
+    assert_eq!(first_denied.asked[1..], ["recentAuth PurgeTask expired"]);
+    assert_refused(&second_denied, 403, "api.forbidden", None);
+    assert_eq!(second_denied.asked[1..], [fresh_asked, ROLES_ASKED]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_requirement_hook_that_fails_is_the_500() -> TestResult {
+    let body = Some(json!({ "userId": ADA }));
+    let answer = answer("POST", &format!("{ROLELESS_CHANNEL}{TASK}/assign"), body).await?;
+
+    assert_refused(&answer, 500, "api.internal", None);
+    assert!(!answer.body.to_string().contains("roles"));
 
     Ok(())
 }

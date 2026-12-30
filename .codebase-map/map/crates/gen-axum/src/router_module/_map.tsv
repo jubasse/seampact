@@ -1,17 +1,30 @@
 dir	crates/gen-axum/src/router_module		
-file	crates/gen-axum/src/router_module/access_steps.rs	The hooks a route asks between the authentication and the input: its scopes, the outermost first.
+file	crates/gen-axum/src/router_module/access_steps.rs	The hooks a route asks between the authentication and the input: its scopes, the outermost first, then its rights and rules in their decl...
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan	struct	pub(super)		What the steps of one operation are planned from.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.input_type	method	private	2	The type of the operation's whole input.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.is_asked_with	method	private	2	Whether the question to `hook` has the field `name`.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.new	method	pub(super)		
-sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.path_reader	method	private	2	The function that reads the path parameter `name` alone.
-sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.question	method	private	8	The fields of the question to `hook`, from `own`, the variables of this question alone, and those of the route.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.path_reader	method	private	3	The function that reads the path parameter `name` alone.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.principal_member	method	private	2	The member `name` of the principal; none when the caller may have no value for it.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.question	method	private	11	The fields of the question to `hook`, from `own`, the variables of this question alone, and those of the route.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.requirement	method	private	4	
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.requirements	method	pub(super)		The steps that ask the rights and rules of the operation, once its scopes are resolved; none when one is refused.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.right	method	private	3	
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.rule	method	private	2	
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.scope	method	private	3	
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.scopes	method	pub(super)	3	The steps that resolve the scopes of the operation; none for one refused elsewhere.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.subject	method	private	3	The id a right is asked of, from `source`, for the requirement at `at`; what it reads is added to `reads`.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessStep	struct	pub(super)		One hook, asked with what the steps before it gave.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessStep.write	method	pub(super)		
+sym	crates/gen-axum/src/router_module/access_steps.rs	PARAMS_FIELD	constant	private		
 sym	crates/gen-axum/src/router_module/access_steps.rs	PRINCIPAL_FIELD	constant	private		
+sym	crates/gen-axum/src/router_module/access_steps.rs	PROOF_FIELD	constant	private		
+sym	crates/gen-axum/src/router_module/access_steps.rs	PURPOSE_FIELD	constant	private		
 sym	crates/gen-axum/src/router_module/access_steps.rs	QUESTION_FIELD_MISSING	constant	private		
+sym	crates/gen-axum/src/router_module/access_steps.rs	ROUTE_PURPOSE	constant	private		The purpose of a right the operation itself asks.
 sym	crates/gen-axum/src/router_module/access_steps.rs	SHARED_FIELDS	constant	private		The fields of each question that are the same on every route.
-sym	crates/gen-axum/src/router_module/access_steps.rs	scope_id_local	function	private	2	The variable of a scope's id, beside `field`, the one of the app's value.
+sym	crates/gen-axum/src/router_module/access_steps.rs	SUBJECT_FIELD	constant	private		
+sym	crates/gen-axum/src/router_module/access_steps.rs	scope_id_local	function	private	3	The variable of a scope's id, beside `field`, the one of the app's value.
 file	crates/gen-axum/src/router_module/planned_route.rs	What the router needs of one operation, and the refusal of the forms it does not serve yet.
 sym	crates/gen-axum/src/router_module/planned_route.rs	CORE_RELEASE	constant	private		The release of the target that serves the operations of a whole api.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Caller	enum	pub(super)	2	Who may call an operation.

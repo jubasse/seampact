@@ -30,7 +30,7 @@ const CRATE_IMPORTS: &str = "\
 use ::seampact_axum::{
     BootError, HookRequest, Options, catch_panic, read_request, request_headers, respond,
 };
-use ::seampact_runtime::{Failure, UrlForm};
+use ::seampact_runtime::{Failure, Purpose, UrlForm};
 
 use super::{contract, handlers, hooks, operations, rules, schemas, validate};
 

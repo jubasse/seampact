@@ -1,9 +1,16 @@
-//! The hooks a route asks between the authentication and the input: its scopes, the outermost first.
+//! The hooks a route asks between the authentication and the input: its scopes, the outermost first, then its rights and
+//! rules in their declared order.
 
 use indexmap::IndexMap;
-use seampact_family_rust::{HookMethodNames, HookRequest, HookValue, RustNames, RustWriter};
-use seampact_ir::{Operation, OperationScope, ValueSourceIn};
-use seampact_plan::server_forms::Refusals;
+use seampact_code_model::{is_nullable, principal_schema};
+use seampact_family_rust::{
+    HookMethodNames, HookRequest, HookValue, RustNames, RustWriter, requirement_params_table,
+};
+use seampact_ir::{
+    Access, ContractIr, Operation, OperationScope, Requirement, RightRequirement, RuleRequirement,
+    Schema, ValueSource, ValueSourceIn,
+};
+use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::IrLocation;
 
 use super::Bounds;
@@ -13,11 +20,19 @@ use super::route_steps::write_question;
 /// The fields of each question that are the same on every route.
 const SHARED_FIELDS: [&str; 2] = ["operation", "request"];
 const PRINCIPAL_FIELD: &str = "principal";
+const SUBJECT_FIELD: &str = "subject_id";
+const PARAMS_FIELD: &str = "params";
+const PROOF_FIELD: &str = "proof";
+const PURPOSE_FIELD: &str = "purpose";
+/// The purpose of a right the operation itself asks.
+const ROUTE_PURPOSE: &str = "Purpose::Route";
 const QUESTION_FIELD_MISSING: &str = "hook.question.missing";
 
 /// One hook, asked with what the steps before it gave.
 pub(super) struct AccessStep<'run> {
     hook: &'run HookMethodNames,
+    /// The table of the parameters the contract gives where it asks.
+    params: Option<String>,
     /// The variables read from the request for the question, each with the function that reads it.
     reads: Vec<(String, String)>,
     /// The fields of the question, but for those every question has.
@@ -28,6 +43,7 @@ pub(super) struct AccessStep<'run> {
 
 /// What the steps of one operation are planned from.
 pub(super) struct AccessPlan<'run, 'plan> {
+    ir: &'run ContractIr,
     names: &'run RustNames,
     questions: &'plan IndexMap<String, HookRequest>,
     operation: &'run Operation,
@@ -38,6 +54,7 @@ pub(super) struct AccessPlan<'run, 'plan> {
 
 impl<'run, 'plan> AccessPlan<'run, 'plan> {
     pub(super) fn new(
+        ir: &'run ContractIr,
         names: &'run RustNames,
         questions: &'plan IndexMap<String, HookRequest>,
         operation: &'run Operation,
@@ -58,6 +75,7 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
         }
 
         Self {
+            ir,
             names,
             questions,
             operation,
@@ -109,10 +127,206 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
 
         Some(AccessStep {
             hook,
+            params: None,
             reads,
             fields,
             answer: Some(answer),
         })
+    }
+
+    /// The steps that ask the rights and rules of the operation, once its scopes are resolved; none when one is refused.
+    pub(super) fn requirements(&self, refusals: &mut Refusals) -> Option<Vec<AccessStep<'run>>> {
+        self.operation
+            .requires
+            .iter()
+            .enumerate()
+            .map(|(index, requirement)| match requirement {
+                Requirement::Right(right) => self.right(right, index, refusals),
+                Requirement::Rule(rule) => self.rule(rule, index, refusals),
+                // The `hooks` module refuses it.
+                Requirement::Unknown(_) => None,
+            })
+            .collect()
+    }
+
+    fn right(
+        &self,
+        right: &RightRequirement,
+        index: usize,
+        refusals: &mut Refusals,
+    ) -> Option<AccessStep<'run>> {
+        let hook = self.names.hooks.rights.get(right.right.as_str())?;
+        let at = self.at.below_index("requires", index);
+        let mut own = vec![(PURPOSE_FIELD, HookValue::Owned(ROUTE_PURPOSE.to_owned()))];
+        let mut reads = Vec::new();
+
+        if let Some(subject) = &right.subject
+            && self.is_asked_with(hook, SUBJECT_FIELD)
+        {
+            let value = self.subject(&subject.source, &at, &mut reads, refusals)?;
+
+            own.push((SUBJECT_FIELD, value));
+        }
+
+        self.requirement(hook, right.params.is_some(), index, own, reads, refusals)
+    }
+
+    fn rule(
+        &self,
+        rule: &RuleRequirement,
+        index: usize,
+        refusals: &mut Refusals,
+    ) -> Option<AccessStep<'run>> {
+        let id = rule.rule.as_str();
+        let hook = self.names.hooks.rules.get(id)?;
+        let mut own = Vec::new();
+        let mut reads = Vec::new();
+
+        if let Some(proof) = &self.ir.rules.get(id)?.proof
+            && let Some(input) = &self.operation.input
+            && let Some(declared) = input
+                .proofs
+                .iter()
+                .flatten()
+                .find(|declared| declared.name == proof.name)
+        {
+            let inputs = self.input_type()?;
+            let variable = PROOF_FIELD.to_owned();
+
+            reads.push((
+                variable.clone(),
+                format!("{inputs}::{}", hook.proof_reader()),
+            ));
+            own.push((
+                PROOF_FIELD,
+                if is_nullable(&declared.schema) {
+                    HookValue::Optional(variable)
+                } else {
+                    HookValue::Owned(variable)
+                },
+            ));
+        }
+
+        self.requirement(hook, rule.params.is_some(), index, own, reads, refusals)
+    }
+
+    fn requirement(
+        &self,
+        hook: &'run HookMethodNames,
+        has_params: bool,
+        index: usize,
+        mut own: Vec<(&str, HookValue)>,
+        reads: Vec<(String, String)>,
+        refusals: &mut Refusals,
+    ) -> Option<AccessStep<'run>> {
+        let params = if has_params {
+            let prefix = self.names.table_prefix(self.operation.id.as_str())?;
+
+            own.push((PARAMS_FIELD, HookValue::Borrowed(PARAMS_FIELD.to_owned())));
+
+            Some(requirement_params_table(&prefix, index))
+        } else {
+            None
+        };
+        let at = self.at.below_index("requires", index);
+        let fields = self.question(hook, &own, &at, refusals)?;
+
+        Some(AccessStep {
+            hook,
+            params,
+            reads,
+            fields,
+            answer: None,
+        })
+    }
+
+    /// The id a right is asked of, from `source`, for the requirement at `at`; what it reads is added to `reads`.
+    fn subject(
+        &self,
+        source: &ValueSource,
+        at: &IrLocation,
+        reads: &mut Vec<(String, String)>,
+        refusals: &mut Refusals,
+    ) -> Option<HookValue> {
+        let name = source.name.as_deref().unwrap_or_default();
+        let source_at = at.below(&["subject", "source", "in"]);
+        let value = match &source.r#in {
+            ValueSourceIn::Path => self.path_reader(name).map(|reader| {
+                reads.push((SUBJECT_FIELD.to_owned(), reader));
+
+                SUBJECT_FIELD.to_owned()
+            }),
+            ValueSourceIn::Scope => self
+                .names
+                .hooks
+                .scope_values
+                .get(name)
+                .filter(|value| self.locals.contains_key(&value.field))
+                .map(|value| scope_id_local(&value.field)),
+            ValueSourceIn::Principal => self.principal_member(name),
+            ValueSourceIn::Query
+            | ValueSourceIn::Header
+            | ValueSourceIn::Body
+            | ValueSourceIn::HolderField => None,
+            // The `hooks` module refuses them.
+            ValueSourceIn::Host
+            | ValueSourceIn::Subdomain
+            | ValueSourceIn::Address
+            | ValueSourceIn::Resolver
+            | ValueSourceIn::Unknown(_) => return None,
+        };
+
+        if value.is_none() {
+            refusals.waiting(
+                "right.subject.source",
+                &format!(
+                    "The subject of a right read from '{name}' of '{}'",
+                    source.r#in
+                ),
+                &source_at,
+                Delivery::Consumer,
+            );
+        }
+
+        value.map(HookValue::Owned)
+    }
+
+    /// The member `name` of the principal; none when the caller may have no value for it.
+    fn principal_member(&self, name: &str) -> Option<String> {
+        // The principal of an optional access may be absent.
+        let Access::Identity(access) = &self.operation.access else {
+            return None;
+        };
+        let id = principal_schema(self.ir, &access.identity)?.as_str();
+        let Some(Schema::Object(principal)) = self.ir.schemas.get(id) else {
+            return None;
+        };
+        let is_always_there = principal.properties.iter().any(|property| {
+            property.name == name
+                && !property.optional
+                && property.default.is_none()
+                && !is_nullable(&property.r#type)
+        });
+        let field = self.names.fields.get(id)?.get(name)?;
+
+        is_always_there.then(|| format!("{PRINCIPAL_FIELD}.{field}"))
+    }
+
+    /// Whether the question to `hook` has the field `name`.
+    fn is_asked_with(&self, hook: &HookMethodNames, name: &str) -> bool {
+        self.questions
+            .get(&hook.request)
+            .is_some_and(|question| question.fields().iter().any(|field| field.name() == name))
+    }
+
+    /// The type of the operation's whole input.
+    fn input_type(&self) -> Option<String> {
+        let inputs = self
+            .names
+            .operation_inputs
+            .get(self.operation.id.as_str())?;
+
+        Some(format!("operations::{}", inputs.input))
     }
 
     /// The function that reads the path parameter `name` alone.
@@ -175,6 +389,10 @@ fn scope_id_local(field: &str) -> String {
 
 impl AccessStep<'_> {
     pub(super) fn write(&self, steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds) {
+        if let Some(table) = &self.params {
+            steps.binding(PARAMS_FIELD, &format!("contract::{table}.get()?"));
+        }
+
         for (local, reader) in &self.reads {
             steps.call_after(
                 &format!("let {local} ="),

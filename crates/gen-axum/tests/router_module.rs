@@ -27,6 +27,8 @@ const GUARDED_TEST: &str = include_str!("compiled/guarded.rs");
 /// Where the service serves its api, before the paths of the contract.
 const MOUNT: &str = "/tasks-service";
 const SERVED_OPERATIONS: [&str; 4] = ["health", "getDraft", "getPreferences", "payments"];
+/// Those inside a scope; the last three ask a right or a rule.
+const GUARDED_OPERATIONS: [&str; 4] = ["getChannel", "assignTask", "purgeTask", "updateTask"];
 /// Past the length at which each call that names an operation breaks.
 const LONGEST_OPERATION_NAME: usize = 60;
 
@@ -53,6 +55,15 @@ fn has_id(operation: &Value, id: &str) -> bool {
     operation.get("id").is_some_and(|value| value == id)
 }
 
+/// A copy of the operation `id` of `operations`.
+fn operation_named(operations: &[Value], id: &str) -> TestResult<Value> {
+    operations
+        .iter()
+        .find(|operation| has_id(operation, id))
+        .cloned()
+        .ok_or_else(|| format!("no operation {id}").into())
+}
+
 /// The operations the router serves, and three more: `into` on the path of `getDraft` under another parameter name,
 /// `clone` on that of `health`, and one with a long name.
 fn served_ir() -> TestResult<ContractIr> {
@@ -65,15 +76,8 @@ fn served_ir() -> TestResult<ContractIr> {
                 .any(|served| has_id(operation, served))
         });
 
-        let named = |id: &str| {
-            operations
-                .iter()
-                .find(|operation| has_id(operation, id))
-                .cloned()
-                .ok_or_else(|| format!("no operation {id}"))
-        };
-        let health = named("health")?;
-        let get_draft = named("getDraft")?;
+        let health = operation_named(operations, "health")?;
+        let get_draft = operation_named(operations, "getDraft")?;
         let mut into = renamed(&get_draft, "into", "put", "/v1/me/drafts/{draft}")?;
         let long_name = "l".repeat(LONGEST_OPERATION_NAME);
 
@@ -91,7 +95,56 @@ fn served_ir() -> TestResult<ContractIr> {
     })
 }
 
-/// `getChannel`, and a copy of it with a long name whose channel is inside a second scope, the workspace.
+/// Takes from `operation` the forms the router refuses, so that its requirements are served.
+fn without_waiting_forms(operation: &mut Value) -> TestResult {
+    if let Some(members) = operation.as_object_mut() {
+        members.remove("idempotency");
+        members.remove("concurrency");
+    }
+
+    *json_at_mut(operation, "/fieldRights")? = json!([]);
+
+    if let Some(headers) = json_at_mut(operation, "/params/header")?.as_array_mut() {
+        headers.retain(|header| header["name"] != "Idempotency-Key");
+    }
+
+    Ok(())
+}
+
+/// Adds `wipe`, which asks the rule of `purgeTask` then the right of `assignTask`, and `amend`, which
+/// asks the right of `updateTask` of the caller's own id.
+fn add_requirement_copies(operations: &mut Vec<Value>) -> TestResult {
+    let editor = json_at_mut(
+        &mut operation_named(operations, "assignTask")?,
+        "/requires/0",
+    )?
+    .clone();
+    let mut purge = renamed(
+        &operation_named(operations, "purgeTask")?,
+        "wipe",
+        "post",
+        "/v1/channels/{channelId}/tasks/{taskId}/wipe",
+    )?;
+    let mut update = renamed(
+        &operation_named(operations, "updateTask")?,
+        "amend",
+        "patch",
+        "/v1/channels/{channelId}/tasks/{taskId}/amend",
+    )?;
+
+    if let Some(requires) = json_at_mut(&mut purge, "/requires")?.as_array_mut() {
+        requires.push(editor);
+    }
+
+    *json_at_mut(&mut update, "/requires/0/subject/source")? =
+        json!({ "in": "principal", "name": "userId" });
+    operations.extend([purge, update]);
+
+    Ok(())
+}
+
+/// The operations inside a scope with the copies of `add_requirement_copies`, and a copy of `getChannel` with a long name
+/// whose channel is inside a second scope, the workspace.
 fn guarded_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let mut workspace = json_at_mut(document, "/scopes/channel")?.clone();
@@ -104,13 +157,20 @@ fn guarded_ir() -> TestResult<ContractIr> {
 
         let operations = operations_of(document)?;
 
-        operations.retain(|operation| has_id(operation, "getChannel"));
+        operations.retain(|operation| {
+            GUARDED_OPERATIONS
+                .iter()
+                .any(|guarded| has_id(operation, guarded))
+        });
 
-        let Some(get_channel) = operations.first() else {
-            return Err("no operation getChannel".into());
-        };
+        for operation in operations.iter_mut() {
+            without_waiting_forms(operation)?;
+        }
+
+        add_requirement_copies(operations)?;
+
         let mut nested = renamed(
-            get_channel,
+            &operation_named(operations, "getChannel")?,
             &"l".repeat(LONGEST_OPERATION_NAME),
             "get",
             "/v1/workspaces/{workspaceId}/channels/{channelId}",
@@ -271,12 +331,11 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
     for (operation, expected) in [
         (
             "updateTask",
-            &[
-                "access.requires",
-                "idempotency",
-                "concurrency",
-                "fieldRights",
-            ][..],
+            &["idempotency", "concurrency", "fieldRights"][..],
+        ),
+        (
+            "createTask",
+            &["idempotency", "fieldRights", "access.requires.bucket"],
         ),
         ("listChannels", &["paging"]),
         ("getDraft", &[]),
@@ -292,6 +351,80 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
 
         assert_eq!(codes, expected, "of {operation}");
     }
+
+    Ok(())
+}
+
+/// The `tasks` contract whose only operation is `updateTask`, without the forms the router refuses, after `change`.
+fn update_task_ir(change: impl FnOnce(&mut Value) -> TestResult) -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        let operations = operations_of(document)?;
+        let mut update_task = operation_named(operations, "updateTask")?;
+
+        without_waiting_forms(&mut update_task)?;
+        change(&mut update_task)?;
+        *operations = vec![update_task];
+
+        Ok(())
+    })
+}
+
+#[test]
+fn a_requirement_on_the_principal_is_refused() -> TestResult {
+    let ir = update_task_ir(|operation| {
+        operation["principalRequires"] =
+            json!([{ "field": "userId", "origin": { "layer": "api", "pointer": "" } }]);
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        refused_on(&ir, "updateTask")?,
+        [(
+            "access.principalRequires.unsupported".to_owned(),
+            "/operations/0/principalRequires".to_owned()
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_right_whose_subject_the_router_cannot_read_is_refused() -> TestResult {
+    let refused = [(
+        "right.subject.source.unsupported".to_owned(),
+        "/operations/0/requires/0/subject/source/in".to_owned(),
+    )];
+
+    for (place, name) in [
+        ("query", "taskId"),
+        ("header", "X-Task"),
+        ("body", "taskId"),
+        ("holderField", "taskId"),
+        ("principal", "nickname"),
+        ("scope", "workspace"),
+        ("path", "otherId"),
+    ] {
+        let ir = update_task_ir(|operation| {
+            *json_at_mut(operation, "/requires/0/subject/source")? =
+                json!({ "in": place, "name": name });
+
+            Ok(())
+        })?;
+
+        assert_eq!(refused_on(&ir, "updateTask")?, refused, "from {place}");
+    }
+
+    let of_a_guest = update_task_ir(|operation| {
+        *json_at_mut(operation, "/requires/0/subject/source")? =
+            json!({ "in": "principal", "name": "userId" });
+        *json_at_mut(operation, "/access")? = json!({ "kind": "optional", "identity": "user", "onRefused": "anonymous", "reason": "Guests too.", "schemes": ["bearer"],
+                "origin": { "layer": "api", "pointer": "" } });
+
+        Ok(())
+    })?;
+
+    assert_eq!(refused_on(&of_a_guest, "updateTask")?, refused);
 
     Ok(())
 }

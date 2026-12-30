@@ -7,7 +7,7 @@ use seampact_family_rust::{
     takes_input_rules,
 };
 use seampact_ir::{
-    Access, ContractIr, HttpMethod, Identity, IdentityId, Operation, RefusedCredential,
+    Access, ContractIr, HttpMethod, Identity, IdentityId, Operation, RefusedCredential, Requirement,
 };
 use seampact_plan::server_forms::{OPERATION_FIX, Refusals, is_signed};
 use seampact_target::IrLocation;
@@ -92,8 +92,10 @@ pub(super) fn planned_route<'run>(
         .iter()
         .find(|endpoints| endpoints.operations.contains(id))?;
     let caller = planned_caller(ir, names, operation, at, refusals)?;
-    let mut access = AccessPlan::new(names, questions, operation, at, &caller);
-    let access_steps = access.scopes(refusals)?;
+    let mut access = AccessPlan::new(ir, names, questions, operation, at, &caller);
+    let mut access_steps = access.scopes(refusals)?;
+
+    access_steps.extend(access.requirements(refusals)?);
 
     Some(PlannedRoute {
         id,
@@ -146,13 +148,6 @@ fn refuse_waiting_forms(
             CORE_RELEASE,
         ),
         (
-            !operation.requires.is_empty(),
-            "access.requires",
-            "An operation that asks a right or a rule",
-            "requires",
-            CORE_RELEASE,
-        ),
-        (
             operation.idempotency.is_some(),
             "idempotency",
             "An operation whose retries are safe",
@@ -197,6 +192,19 @@ fn refuse_waiting_forms(
                 description,
                 &at.below(&[member]),
                 release,
+                OPERATION_FIX,
+            );
+            is_served = false;
+        }
+    }
+
+    for (index, requirement) in operation.requires.iter().enumerate() {
+        if matches!(requirement, Requirement::Rule(rule) if rule.bucket.is_some()) {
+            refusals.waiting_for_release(
+                "access.requires.bucket",
+                "A rule that counts the requests of a bucket",
+                &at.below_index("requires", index).below(&["bucket"]),
+                LAST_RELEASE,
                 OPERATION_FIX,
             );
             is_served = false;
