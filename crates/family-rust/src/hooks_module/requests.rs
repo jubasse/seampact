@@ -2,8 +2,8 @@
 
 use seampact_code_model::{RequirementName, is_nullable};
 use seampact_ir::{
-    FieldRight, Identity, Operation, Requirement, ResourceSubject, Right, RightSubject, Rule,
-    Schema, SchemaId, Scope, ScopeId, TypeUse, ValueSource, ValueSourceIn,
+    FieldRight, Identity, Operation, Requirement, Right, RightSubject, Rule, Schema, SchemaId,
+    Scope, ScopeId, TypeUse, ValueSource, ValueSourceIn,
 };
 use seampact_plan::server_forms::Delivery;
 use seampact_target::IrLocation;
@@ -15,21 +15,57 @@ use crate::rust_types::TEXT;
 use crate::rust_writer::RustWriter;
 
 /// The struct a hook is asked with.
-pub(super) struct HookRequestText {
+pub struct HookRequest {
     /// What it asks, for its comment.
     question: String,
-    fields: Vec<RequestField>,
+    fields: Vec<HookRequestField>,
     /// The type parameters: the app's value of each scope the struct holds.
     scope_values: Vec<String>,
 }
 
-struct RequestField {
+/// A field of what a hook is asked with.
+pub struct HookRequestField {
     comment: String,
     name: String,
+    /// The type of its value.
     type_text: String,
+    presence: Presence,
 }
 
-impl HookRequestText {
+impl HookRequestField {
+    /// The name of the field.
+    #[must_use]
+    pub fn name(&self) -> &str {
+        &self.name
+    }
+
+    /// The field's value, from the variable `local` of the operation's value; none for a field every operation fills,
+    /// without a local.
+    #[must_use]
+    pub fn value_of(&self, local: Option<&str>) -> Option<String> {
+        let value = local.map(|local| {
+            if self.type_text.starts_with('&') {
+                format!("&{local}")
+            } else {
+                local.to_owned()
+            }
+        });
+
+        match (self.presence, value) {
+            (Presence::Always, value) => value,
+            (Presence::Sometimes, Some(value)) => Some(format!("Some({value})")),
+            (Presence::Sometimes, None) => Some("None".to_owned()),
+        }
+    }
+}
+
+impl HookRequest {
+    /// The fields, in the order of the struct.
+    #[must_use]
+    pub fn fields(&self) -> &[HookRequestField] {
+        &self.fields
+    }
+
     /// The arguments of the type in the trait of the hooks.
     pub(super) fn arguments_in_trait(&self) -> Vec<String> {
         let values = self
@@ -54,17 +90,29 @@ impl HookRequestText {
             |body| {
                 for field in &self.fields {
                     body.line(&format!("/// {}", field.comment));
-                    body.field(&field.name, &field.type_text);
+                    body.field(&field.name, &field.presence.wrap(field.type_text.clone()));
                 }
             },
         );
     }
 
+    /// Adds a field every operation fills.
     fn add(&mut self, name: &str, type_text: impl Into<String>, comment: &str) {
-        self.fields.push(RequestField {
+        self.add_when(Presence::Always, name, type_text, comment);
+    }
+
+    fn add_when(
+        &mut self,
+        presence: Presence,
+        name: &str,
+        type_text: impl Into<String>,
+        comment: &str,
+    ) {
+        self.fields.push(HookRequestField {
             comment: comment.to_owned(),
             name: name.to_owned(),
             type_text: type_text.into(),
+            presence,
         });
     }
 
@@ -72,9 +120,10 @@ impl HookRequestText {
         for scope in scopes {
             let value = &scope.names.type_name;
 
-            self.add(
+            self.add_when(
+                scope.presence,
                 &scope.names.field,
-                scope.presence.wrap(format!("&'request {value}")),
+                format!("&'request {value}"),
                 match scope.presence {
                     Presence::Always => "The app's value of the scope.",
                     Presence::Sometimes => {
@@ -98,8 +147,8 @@ struct RightAsk<'run> {
 }
 
 impl<'run> HooksModule<'run> {
-    fn request(&self, question: String) -> HookRequestText {
-        let mut request = HookRequestText {
+    fn request(&self, question: String) -> HookRequest {
+        let mut request = HookRequest {
             question,
             fields: Vec::new(),
             scope_values: Vec::new(),
@@ -119,7 +168,7 @@ impl<'run> HooksModule<'run> {
         request
     }
 
-    pub(super) fn authenticate_request(&self, id: &str, identity: &Identity) -> HookRequestText {
+    pub(super) fn authenticate_request(&self, id: &str, identity: &Identity) -> HookRequest {
         let mut request = self.request(format!("Who calls under the identity `{id}`?"));
 
         if matches!(identity, Identity::Signed(_)) {
@@ -144,14 +193,14 @@ impl<'run> HooksModule<'run> {
         id: &str,
         scope: &Scope,
         operations: &[&'run Operation],
-    ) -> HookRequestText {
+    ) -> HookRequest {
         let at = IrLocation::root().below(&["scopes", id]);
         let mut request = self.request(format!("Which is the scope `{id}` of the path?"));
 
         self.refuse_scope_sources(id);
         request.add(
             "id",
-            self.borrowed(&scope.id_schema, Presence::Always, &at.below(&["idSchema"])),
+            self.borrowed(&scope.id_schema, &at.below(&["idSchema"])),
             "The id in the path, already checked.",
         );
         self.add_principal(&mut request, "scope", id, operations, &at);
@@ -192,7 +241,7 @@ impl<'run> HooksModule<'run> {
         &mut self,
         asked: &RequirementName<'run>,
         right: &'run Right,
-    ) -> HookRequestText {
+    ) -> HookRequest {
         let id = asked.name.as_str();
         let at = IrLocation::root().below(&["rights", id]);
         let asks = self.right_asks(id);
@@ -208,9 +257,16 @@ impl<'run> HooksModule<'run> {
             RightSubject::NoSubject(_) => {}
             RightSubject::Scope(subject) => self.refuse_other_scopes(&subject.scope, &asks),
             RightSubject::Resource(subject) => {
-                let type_text = self.subject_id(subject, &asks, &at);
+                let presence = self.subject_presence(&asks);
+                let type_text =
+                    self.borrowed(&subject.id_schema, &at.below(&["subject", "idSchema"]));
 
-                request.add("subject_id", type_text, "The id of the resource asked for.");
+                request.add_when(
+                    presence,
+                    "subject_id",
+                    type_text,
+                    "The id of the resource asked for.",
+                );
             }
             RightSubject::Unknown(unknown) => self
                 .refusals
@@ -231,7 +287,7 @@ impl<'run> HooksModule<'run> {
         &mut self,
         asked: &RequirementName<'run>,
         rule: &Rule,
-    ) -> HookRequestText {
+    ) -> HookRequest {
         let id = asked.name.as_str();
         let at = IrLocation::root().below(&["rules", id]);
         let has_params = Presence::always_if(
@@ -253,9 +309,10 @@ impl<'run> HooksModule<'run> {
             let schema_at = at.below(&["proof", "schema"]);
             let presence = Presence::always_if(!is_nullable(&proof.schema));
 
-            request.add(
+            request.add_when(
+                presence,
                 "proof",
-                self.borrowed(&proof.schema, presence, &schema_at),
+                self.borrowed(&proof.schema, &schema_at),
                 "The proof the caller sent, already checked against its own schema.",
             );
         }
@@ -275,7 +332,7 @@ impl<'run> HooksModule<'run> {
 
     fn add_principal(
         &mut self,
-        request: &mut HookRequestText,
+        request: &mut HookRequest,
         kind: &str,
         id: &str,
         operations: &[&Operation],
@@ -294,11 +351,10 @@ impl<'run> HooksModule<'run> {
             );
         }
 
-        let borrowed = format!("&'request {}", principal.type_text);
-
-        request.add(
+        request.add_when(
+            principal.presence,
             "principal",
-            principal.presence.wrap(borrowed),
+            format!("&'request {}", principal.type_text),
             match principal.presence {
                 Presence::Always => "The caller.",
                 Presence::Sometimes => "The caller, none for a guest.",
@@ -308,7 +364,7 @@ impl<'run> HooksModule<'run> {
 
     fn add_params(
         &mut self,
-        request: &mut HookRequestText,
+        request: &mut HookRequest,
         asked: &RequirementName<'_>,
         presence: Presence,
     ) {
@@ -317,15 +373,16 @@ impl<'run> HooksModule<'run> {
                 .types
                 .schema_type(&params.schema, &params.location, self.refusals);
 
-            request.add(
+            request.add_when(
+                presence,
                 "params",
-                presence.wrap(format!("&'request {type_text}")),
+                format!("&'request {type_text}"),
                 "The parameters the contract gives where it asks.",
             );
         }
     }
 
-    fn add_resolved_scopes(&self, request: &mut HookRequestText, operations: &[&Operation]) {
+    fn add_resolved_scopes(&self, request: &mut HookRequest, operations: &[&Operation]) {
         let resolved: Vec<Vec<&str>> = operations.iter().copied().map(scope_ids).collect();
 
         request.add_scopes(&self.access.scopes(&resolved));
@@ -384,23 +441,15 @@ impl<'run> HooksModule<'run> {
         }
     }
 
-    fn subject_id(
-        &mut self,
-        subject: &ResourceSubject,
-        asks: &[RightAsk<'_>],
-        at: &IrLocation,
-    ) -> String {
+    /// Whether each of `asks` has the id of its subject.
+    fn subject_presence(&mut self, asks: &[RightAsk<'_>]) -> Presence {
         let mut is_always_there = true;
 
         for ask in asks {
             is_always_there &= self.has_subject(ask);
         }
 
-        self.borrowed(
-            &subject.id_schema,
-            Presence::always_if(is_always_there),
-            &at.below(&["subject", "idSchema"]),
-        )
+        Presence::always_if(is_always_there)
     }
 
     /// Whether each request that brings `ask` has the id of its subject.
@@ -472,15 +521,14 @@ impl<'run> HooksModule<'run> {
     }
 
     /// The type of a value of `type_use` the request lends to a hook.
-    fn borrowed(&mut self, type_use: &TypeUse, presence: Presence, at: &IrLocation) -> String {
+    fn borrowed(&mut self, type_use: &TypeUse, at: &IrLocation) -> String {
         let plain = self.types.plain_type(type_use, at, self.refusals);
-        let borrowed = match plain.as_str() {
+
+        match plain.as_str() {
             TEXT => "&'request str".to_owned(),
             "i64" | "f64" | "bool" => plain,
             _ => format!("&'request {plain}"),
-        };
-
-        presence.wrap(borrowed)
+        }
     }
 }
 

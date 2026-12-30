@@ -1,12 +1,18 @@
 //! What the router needs of one operation, and the refusal of the forms it does not serve yet.
 
+use indexmap::IndexMap;
 use seampact_code_model::principal_schema;
-use seampact_family_rust::{HookMethodNames, OperationOutcomeNames, RustNames, takes_input_rules};
+use seampact_family_rust::{
+    HookMethodNames, HookRequest, OperationOutcomeNames, RustNames, ScopeValueNames,
+    takes_input_rules,
+};
 use seampact_ir::{
     Access, ContractIr, HttpMethod, Identity, IdentityId, Operation, RefusedCredential,
 };
 use seampact_plan::server_forms::{OPERATION_FIX, Refusals, is_signed};
 use seampact_target::IrLocation;
+
+use super::access_steps::{AccessPlan, AccessStep};
 
 /// The release of the target that serves the operations of a whole api.
 const CORE_RELEASE: &str = "axum-2";
@@ -27,6 +33,10 @@ pub(super) struct PlannedRoute<'run> {
     pub(super) endpoints_trait: &'run str,
     pub(super) outcomes: &'run OperationOutcomeNames,
     pub(super) caller: Caller<'run>,
+    /// The hooks asked after the authentication, in their order.
+    pub(super) access_steps: Vec<AccessStep<'run>>,
+    /// The variables of the app's values of its scopes, which the handler is given.
+    pub(super) scope_values: Vec<&'run str>,
     pub(super) takes_input_rules: bool,
 }
 
@@ -63,6 +73,7 @@ pub(super) enum Proof {
 pub(super) fn planned_route<'run>(
     ir: &'run ContractIr,
     names: &'run RustNames,
+    questions: &IndexMap<String, HookRequest>,
     operation: &'run Operation,
     at: &IrLocation,
     refusals: &mut Refusals,
@@ -80,6 +91,9 @@ pub(super) fn planned_route<'run>(
         .endpoints
         .iter()
         .find(|endpoints| endpoints.operations.contains(id))?;
+    let caller = planned_caller(ir, names, operation, at, refusals)?;
+    let mut access = AccessPlan::new(names, questions, operation, at, &caller);
+    let access_steps = access.scopes(refusals)?;
 
     Some(PlannedRoute {
         id,
@@ -89,9 +103,24 @@ pub(super) fn planned_route<'run>(
         table_prefix: names.table_prefix(id)?,
         endpoints_trait: &endpoints.trait_name,
         outcomes: names.operation_outcomes.get(id)?,
-        caller: planned_caller(ir, names, operation, at, refusals)?,
+        caller,
+        access_steps,
+        scope_values: scope_value_names(names, operation)
+            .map(|value| value.field.as_str())
+            .collect(),
         takes_input_rules: takes_input_rules(operation),
     })
+}
+
+/// The names of the app's value of each scope of `operation`, the outermost first.
+pub(super) fn scope_value_names<'run>(
+    names: &'run RustNames,
+    operation: &'run Operation,
+) -> impl Iterator<Item = &'run ScopeValueNames> {
+    operation
+        .scopes
+        .iter()
+        .filter_map(|scope| names.hooks.scope_values.get(scope.scope.as_str()))
 }
 
 /// Refuses the forms of `operation` the router has no step for, and answers whether it has none.
@@ -114,13 +143,6 @@ fn refuse_waiting_forms(
             "access.principalRequires",
             "A requirement on the principal",
             "principalRequires",
-            CORE_RELEASE,
-        ),
-        (
-            !operation.scopes.is_empty(),
-            "access.scopes",
-            "An operation inside a scope",
-            "scopes",
             CORE_RELEASE,
         ),
         (

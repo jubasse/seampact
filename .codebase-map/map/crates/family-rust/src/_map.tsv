@@ -63,15 +63,17 @@ sym	crates/family-rust/src/handlers_module.rs	handler_method	function	private	2
 sym	crates/family-rust/src/handlers_module.rs	handlers_module	function	pub		The text of the `handlers` module of `ir`: a trait per resource, or per surface for what belongs to none.
 file	crates/family-rust/src/hooks_module.rs	The `hooks` module: the trait of the app's access hooks, with what each hook is asked and what it denies with.
 sym	crates/family-rust/src/hooks_module.rs	Hook	struct	private		One hook of the api.
-sym	crates/family-rust/src/hooks_module.rs	HooksModule	struct	private	2	
-sym	crates/family-rust/src/hooks_module.rs	HooksModule.hooks	method	private	7	
+sym	crates/family-rust/src/hooks_module.rs	HooksModule	struct	private	3	
+sym	crates/family-rust/src/hooks_module.rs	HooksModule.hooks	method	private	8	
 sym	crates/family-rust/src/hooks_module.rs	HooksModule.identity_hooks	method	private	2	
+sym	crates/family-rust/src/hooks_module.rs	HooksModule.new	method	private	4	
 sym	crates/family-rust/src/hooks_module.rs	HooksModule.requirement_hook	method	private	2	
 sym	crates/family-rust/src/hooks_module.rs	HooksModule.scope_hooks	method	private	2	
 sym	crates/family-rust/src/hooks_module.rs	IMPORTS	constant	private		`Future` is imported for an app whose edition has it in no prelude.
 sym	crates/family-rust/src/hooks_module.rs	UNEXPECTED_ERROR_HOOK	constant	private		
 sym	crates/family-rust/src/hooks_module.rs	denials	module	private		
 sym	crates/family-rust/src/hooks_module.rs	hook_method	function	private	2	
+sym	crates/family-rust/src/hooks_module.rs	hook_requests	function	pub		What each hook of `ir` is asked with, by the name of its struct.
 sym	crates/family-rust/src/hooks_module.rs	hooks_module	function	pub		The text of the `hooks` module of `ir`: a method per identity, scope, right and rule its operations use.
 sym	crates/family-rust/src/hooks_module.rs	hooks_trait	function	private	3	
 sym	crates/family-rust/src/hooks_module.rs	requests	module	private		
@@ -174,6 +176,7 @@ file	crates/family-rust/src/rust_names.rs	The Rust names of one api: a type per 
 sym	crates/family-rust/src/rust_names.rs	COLLISION_CODE	constant	private		The refusal code of two items of one scope that give one Rust name.
 sym	crates/family-rust/src/rust_names.rs	INVALID_CODE	constant	private		The refusal code of a name ADR 0007 builds no identifier from.
 sym	crates/family-rust/src/rust_names.rs	InputPartNames	struct	pub	4	The type of one part of an input, and its members.
+sym	crates/family-rust/src/rust_names.rs	InputPartNames.reader_of	method	pub		The function of the type that reads the parameter `name` alone, which a hook is asked with.
 sym	crates/family-rust/src/rust_names.rs	NO_SEGMENT_CODE	constant	private		The refusal code of a name with no word to write an identifier from.
 sym	crates/family-rust/src/rust_names.rs	OperationInputNames	struct	pub	2	The types of the input of one operation.
 sym	crates/family-rust/src/rust_names.rs	RustNames	struct	pub		The names of an api's generated modules.
@@ -254,11 +257,11 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.lines	method	pub	2	Writes e
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.list	method	private	6	
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.new	method	pub		An empty file.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.signature	method	pub	2	Writes the signature of a function, whose `opening` ends with its parenthesis and whose `closing` starts with it.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.struct_field	method	private	3	Writes `name: content,`, the content on its own line when both do not fit on one.
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.struct_field	method	pub	3	Writes `name: content,`, the content on its own line when both do not fit on one.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.struct_value	method	pub(crate)		Writes a struct value of `fields`, between `opening` and `closing`.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.type_arguments	method	pub(crate)		Writes a type and its arguments, whose `opening` ends with `<` and whose `closing` starts with `>`.
 sym	crates/family-rust/src/rust_writer.rs	SHORT_ITEM_WIDTH	constant	private		The widest items of an array that `rustfmt` writes several to a line (`short_array_element_width_threshold`).
-sym	crates/family-rust/src/rust_writer.rs	STRUCT_VALUE_WIDTH	constant	private		The widest fields of a struct value `rustfmt` keeps on one line (`struct_lit_width`).
+sym	crates/family-rust/src/rust_writer.rs	STRUCT_VALUE_WIDTH	constant	pub		The widest fields of a struct value `rustfmt` keeps on one line (`struct_lit_width`).
 sym	crates/family-rust/src/rust_writer.rs	call_width	function	private	5	The widest `arguments` of a call on one line: a lone one stays beside its call as far as the line goes.
 sym	crates/family-rust/src/rust_writer.rs	one_line_fields	function	pub(crate)	2	The fields of a struct value as the one line `rustfmt` leaves them on; none when they are too wide for one.
 sym	crates/family-rust/src/rust_writer.rs	string_literal	function	pub		`text` as a Rust string literal.

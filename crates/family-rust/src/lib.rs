@@ -21,7 +21,7 @@ mod validate_module;
 
 pub use contract_module::contract_module;
 pub use handlers_module::handlers_module;
-pub use hooks_module::hooks_module;
+pub use hooks_module::{HookRequest, HookRequestField, hook_requests, hooks_module};
 pub use module_lints::MODULE_LINTS;
 pub use operations_module::operations_module;
 pub use rules_module::{rules_module, takes_input_rules};
@@ -30,6 +30,6 @@ pub use rust_names::{
     OperationOutcomeNames, ResponseNames, RustNames, ScopeValueNames, rust_names,
 };
 pub use rust_types::RustTypes;
-pub use rust_writer::{RustWriter, string_literal};
+pub use rust_writer::{RustWriter, STRUCT_VALUE_WIDTH, string_literal};
 pub use schemas_module::schemas_module;
 pub use validate_module::validate_module;

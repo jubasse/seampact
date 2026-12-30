@@ -1,5 +1,6 @@
-//! The router of the reference contracts' operations that are public or ask one identity, which a request may leave out:
-//! `rustfmt` leaves it as it is, clippy accepts it, and it serves requests (`compiled/served.rs`, `compiled/guests.rs`).
+//! The router of the reference contracts' operations that are public or ask one identity, which a request may leave out,
+//! some inside a scope: `rustfmt` leaves it as it is, clippy accepts it, and it serves requests (`compiled/served.rs`,
+//! `compiled/guests.rs`, `compiled/guarded.rs`).
 //! The other forms are refused by name.
 
 use std::fs;
@@ -22,6 +23,7 @@ use serde_json::{Value, json};
 const RUST_WORKSPACE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust");
 const SERVED_TEST: &str = include_str!("compiled/served.rs");
 const GUESTS_TEST: &str = include_str!("compiled/guests.rs");
+const GUARDED_TEST: &str = include_str!("compiled/guarded.rs");
 /// Where the service serves its api, before the paths of the contract.
 const MOUNT: &str = "/tasks-service";
 const SERVED_OPERATIONS: [&str; 4] = ["health", "getDraft", "getPreferences", "payments"];
@@ -89,6 +91,54 @@ fn served_ir() -> TestResult<ContractIr> {
     })
 }
 
+/// `getChannel`, and a copy of it with a long name whose channel is inside a second scope, the workspace.
+fn guarded_ir() -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        let mut workspace = json_at_mut(document, "/scopes/channel")?.clone();
+
+        *json_at_mut(&mut workspace, "/id")? = json!("workspace");
+
+        if let Some(scopes) = json_at_mut(document, "/scopes")?.as_object_mut() {
+            scopes.insert("workspace".to_owned(), workspace);
+        }
+
+        let operations = operations_of(document)?;
+
+        operations.retain(|operation| has_id(operation, "getChannel"));
+
+        let Some(get_channel) = operations.first() else {
+            return Err("no operation getChannel".into());
+        };
+        let mut nested = renamed(
+            get_channel,
+            &"l".repeat(LONGEST_OPERATION_NAME),
+            "get",
+            "/v1/workspaces/{workspaceId}/channels/{channelId}",
+        )?;
+
+        for (list, name, value) in [
+            ("/params/path", "/name", "workspaceId"),
+            ("/scopes", "/scope", "workspace"),
+        ] {
+            let mut outer = json_at_mut(&mut nested, &format!("{list}/0"))?.clone();
+
+            *json_at_mut(&mut outer, name)? = json!(value);
+
+            if let Some(source) = outer.pointer_mut("/source/name") {
+                *source = json!("workspaceId");
+            }
+
+            if let Some(items) = json_at_mut(&mut nested, list)?.as_array_mut() {
+                items.insert(0, outer);
+            }
+        }
+
+        operations.push(nested);
+
+        Ok(())
+    })
+}
+
 /// Writes the modules of `ir`, served under `mount`, in the directory `api`.
 fn write_api(api: &Path, ir: &ContractIr, mount: &str) -> TestResult {
     let mut refusals = Refusals::new(TargetId::new("axum"));
@@ -128,7 +178,7 @@ fn write_api(api: &Path, ir: &ContractIr, mount: &str) -> TestResult {
     Ok(())
 }
 
-/// Writes the crate that serves two apis, under the lock file of the runtime crates.
+/// Writes the crate that serves three apis, under the lock file of the runtime crates.
 fn served_crate() -> TestResult<PathBuf> {
     let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("served-crate");
 
@@ -148,15 +198,17 @@ fn served_crate() -> TestResult<PathBuf> {
         &reference_ir("tasksOptionalAuth")?,
         "",
     )?;
+    write_api(&root.join("src/guarded"), &guarded_ir()?, "")?;
     fs::create_dir_all(root.join("tests"))?;
     fs::write(root.join("Cargo.toml"), manifest)?;
     copy_rust_lock_file(&root)?;
     fs::write(
         root.join("src/lib.rs"),
-        "pub mod tasks;\npub mod welcome;\n",
+        "pub mod guarded;\npub mod tasks;\npub mod welcome;\n",
     )?;
     fs::write(root.join("tests/served.rs"), SERVED_TEST)?;
     fs::write(root.join("tests/guests.rs"), GUESTS_TEST)?;
+    fs::write(root.join("tests/guarded.rs"), GUARDED_TEST)?;
 
     Ok(root)
 }
@@ -167,7 +219,15 @@ fn the_router_compiles_and_serves_requests() -> TestResult {
 
     assert_succeeds(
         "rustfmt --check",
-        &check_format(&root, &["src/tasks/router.rs", "src/welcome/router.rs"])?,
+        &check_format(
+            &root,
+            &[
+                "src/tasks/router.rs",
+                "src/welcome/router.rs",
+                "src/guarded/router.rs",
+                "src/guarded/validate.rs",
+            ],
+        )?,
     );
     assert_succeeds(
         "cargo clippy",
@@ -212,7 +272,6 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
         (
             "updateTask",
             &[
-                "access.scopes",
                 "access.requires",
                 "idempotency",
                 "concurrency",

@@ -1,10 +1,11 @@
 //! The `router` module: the axum router of an api, with the steps around each of its handlers.
 
+mod access_steps;
 mod planned_route;
 mod route_steps;
 
 use indexmap::{IndexMap, IndexSet};
-use seampact_family_rust::{RustNames, RustWriter, string_literal};
+use seampact_family_rust::{EndpointsNames, RustNames, RustWriter, hook_requests, string_literal};
 use seampact_ir::{ContractIr, Operation};
 use seampact_plan::routes::{
     RefusedSegment, RouterSyntax, compare_route_specificity, is_whole_placeholder,
@@ -13,7 +14,7 @@ use seampact_plan::routes::{
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{GENERATOR_VERSION, IrLocation};
 
-use planned_route::{PlannedRoute, planned_route};
+use planned_route::{PlannedRoute, planned_route, scope_value_names};
 use route_steps::write_route_steps;
 
 /// The type through which a hook sees the request, as the `hooks` module names it.
@@ -48,6 +49,8 @@ const ROUTER_DOC: &str = "\
 ///
 /// What keeps the api from starting, such as an option that is not usable.";
 
+/// How far a bound that takes its own line is from its parameter.
+const BOUND_INDENT: &str = "    ";
 /// How the routes name one of their functions.
 const SERVER_PATH: &str = "Server::<A, H, R>";
 /// The widest chain of three calls or more `rustfmt` keeps on one line (`chain_width`).
@@ -70,12 +73,13 @@ pub fn router_module(
 
     operations.sort_by(|(_, left), (_, right)| compare_route_specificity(&left.path, &right.path));
 
+    let questions = hook_requests(ir, names, REQUEST_VIEW, refusals);
     let routes: Vec<PlannedRoute<'_>> = operations
         .into_iter()
         .filter_map(|(index, operation)| {
             let at = IrLocation::operation_location(index, operation.id.clone());
 
-            planned_route(ir, names, operation, &at, refusals)
+            planned_route(ir, names, &questions, operation, &at, refusals)
         })
         .collect();
     let mut writer = RustWriter::new();
@@ -89,13 +93,12 @@ pub fn router_module(
 
     write_imports(&mut writer, &routes);
 
-    let handler_traits: Vec<String> = names
-        .endpoints
-        .iter()
-        .map(|endpoints| format!("handlers::{}", endpoints.trait_name))
-        .collect();
     let bounds = Bounds {
-        handler_traits,
+        handler_traits: names
+            .endpoints
+            .iter()
+            .map(|endpoints| HandlerBound::new(ir, names, endpoints))
+            .collect(),
         hooks_trait: format!("hooks::{hooks_trait}"),
         rules_trait: format!("rules::{rules_trait}"),
     };
@@ -123,32 +126,95 @@ pub fn router_module(
 
 /// The traits of what the app gives, as the module names them.
 struct Bounds {
-    handler_traits: Vec<String>,
+    handler_traits: Vec<HandlerBound>,
     hooks_trait: String,
     rules_trait: String,
+}
+
+/// The bound of one trait of handlers, whose values of the scopes are those of the hooks.
+struct HandlerBound {
+    path: String,
+    /// The associated types of the trait, each bound to the one of the hooks.
+    scope_types: Vec<String>,
+}
+
+impl HandlerBound {
+    fn new(ir: &ContractIr, names: &RustNames, endpoints: &EndpointsNames) -> Self {
+        let scope_types: IndexSet<&str> = ir
+            .operations
+            .iter()
+            .filter(|operation| endpoints.operations.contains(operation.id.as_str()))
+            .flat_map(|operation| scope_value_names(names, operation))
+            .map(|value| value.type_name.as_str())
+            .collect();
+
+        Self {
+            path: format!("handlers::{}", endpoints.trait_name),
+            scope_types: scope_types
+                .into_iter()
+                .map(|name| format!("{name} = H::{name}"))
+                .collect(),
+        }
+    }
+
+    fn on_one_line(&self) -> String {
+        if self.scope_types.is_empty() {
+            return self.path.clone();
+        }
+
+        format!("{}<{}>", self.path, self.scope_types.join(", "))
+    }
 }
 
 impl Bounds {
     /// Writes the bounds of the three parameters, inside a `where`.
     fn write(&self, clause: &mut RustWriter) {
-        let on_one_line = format!("A: {},", self.handler_traits.join(" + "));
+        let traits: Vec<String> = self
+            .handler_traits
+            .iter()
+            .map(HandlerBound::on_one_line)
+            .collect();
+        let on_one_line = format!("A: {},", traits.join(" + "));
 
         if clause.fits(&on_one_line) {
             clause.line(&on_one_line);
         } else {
-            let one_per_line = format!("A: {},", self.handler_traits.join("\n+ "));
-
-            for (index, line) in one_per_line.lines().enumerate() {
-                if index == 0 {
-                    clause.line(line);
-                } else {
-                    clause.indented(|others| others.line(line));
-                }
-            }
+            self.write_handlers_below(clause);
         }
 
         clause.line(&format!("H: {},", self.hooks_trait));
         clause.line(&format!("R: {},", self.rules_trait));
+    }
+
+    /// Writes the bounds of the handlers, one to a line. `rustfmt` puts what follows a bound of several lines beside
+    /// its end, and shifts the arguments of the first bound too.
+    fn write_handlers_below(&self, clause: &mut RustWriter) {
+        let mut start = "A: ".to_owned();
+
+        for (index, bound) in self.handler_traits.iter().enumerate() {
+            let is_last = index + 1 == self.handler_traits.len();
+            let end = if is_last { "," } else { "" };
+            let on_one_line = format!("{start}{}{end}", bound.on_one_line());
+
+            if bound.scope_types.is_empty() || clause.fits(&on_one_line) {
+                clause.line(&on_one_line);
+                start = format!("{BOUND_INDENT}+ ");
+
+                continue;
+            }
+
+            clause.line(&format!("{start}{}<", bound.path));
+
+            for scope_type in &bound.scope_types {
+                clause.line(&format!("{BOUND_INDENT}{BOUND_INDENT}{scope_type},"));
+            }
+
+            start = format!("{BOUND_INDENT}> + ");
+
+            if is_last {
+                clause.line(&format!("{BOUND_INDENT}>,"));
+            }
+        }
     }
 }
 

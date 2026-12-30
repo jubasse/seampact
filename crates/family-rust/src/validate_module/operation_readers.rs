@@ -1,8 +1,9 @@
 //! The readers of the `operations` types, and the function that validates the whole request of an operation.
 
+use indexmap::IndexSet;
 use seampact_code_model::is_nullable;
 use seampact_diagnostics::InternalError;
-use seampact_ir::{Operation, OperationInput, Param};
+use seampact_ir::{Operation, OperationInput, Param, ValueSourceIn};
 use seampact_plan::paging::{PagingEntry, paging_entry};
 use seampact_plan::validators::{BodyPlan, ObjectPlan, OperationInputPlan, UnknownKeys};
 use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
@@ -13,6 +14,7 @@ use super::{
 };
 use crate::reader_text::ReaderCall;
 use crate::rust_names::InputPartNames;
+use crate::rust_types::RustTypes;
 use crate::rust_writer::{INDENT, LINE_WIDTH, RustWriter, string_literal};
 
 const FROM_REQUEST: &str =
@@ -76,6 +78,10 @@ impl<'run> ValidateModule<'run> {
             };
 
             parts.push(self.part(&part, input.path.as_ref())?);
+
+            if let Some(names) = &input.path {
+                self.path_member_readers(operation, &part, names)?;
+            }
         }
 
         let query = RequestPart {
@@ -164,6 +170,56 @@ impl<'run> ValidateModule<'run> {
             field,
             type_name: &names.type_name,
         })
+    }
+
+    /// Writes, for each path parameter a hook of `operation` is asked with, the function that reads it alone: a hook
+    /// is asked before the rest of the request is validated.
+    fn path_member_readers(
+        &mut self,
+        operation: &'run Operation,
+        part: &RequestPart<'run>,
+        names: &'run InputPartNames,
+    ) -> Result<(), InternalError> {
+        let asked = path_params_of_hooks(operation);
+        let mut readers = Vec::with_capacity(asked.len());
+
+        for (index, (plan, param)) in part.plan.fields.iter().zip(part.declared).enumerate() {
+            if !asked.contains(param.name.as_str()) {
+                continue;
+            }
+
+            let Some(reader) = names.reader_of(&param.name) else {
+                continue;
+            };
+            let place = part.at.at_index(index).below(&["type"]);
+            let call = self.member_call(plan, &param.r#type, false, &place)?;
+            let type_text = RustTypes::beside_schemas(self.ir, self.names).plain_type(
+                &param.r#type,
+                &place,
+                self.refusals,
+            );
+
+            readers.push((reader, type_text, call));
+        }
+
+        if readers.is_empty() {
+            return Ok(());
+        }
+
+        self.impl_of(&names.type_name, |methods| {
+            for (index, (reader, type_text, call)) in readers.iter().enumerate() {
+                if index > 0 {
+                    methods.blank_line();
+                }
+
+                write_lone_reader(methods, reader, type_text, |body| {
+                    body.line(&object_of("path"));
+                    body.lines(&call.bound_to("let value =", STATEMENT_INDENT));
+                });
+            }
+        });
+
+        Ok(())
     }
 
     fn body(
@@ -293,6 +349,39 @@ impl<'run> ValidateModule<'run> {
         self.writer
             .block(&format!("impl operations::{type_name}"), methods);
     }
+}
+
+/// Writes the function `name`, which reads one value of a request alone, of the type `type_text`: `read` binds `value`.
+fn write_lone_reader(
+    methods: &mut RustWriter,
+    name: &str,
+    type_text: &str,
+    read: impl FnOnce(&mut RustWriter),
+) {
+    methods.signature(
+        &format!("pub(super) fn {name}("),
+        &[REQUEST_PARAMETER.to_owned()],
+        &format!(") -> Result<{type_text}, Issues> {{"),
+    );
+    methods.indented(|body| {
+        body.line("let mut found = Issues::new();");
+        body.line("let issues = &mut found;");
+        read(body);
+        body.blank_line();
+        body.line("found.into_result(value)");
+    });
+    methods.line("}");
+}
+
+/// The path parameters the hooks of `operation` are asked with: the ids of its scopes.
+fn path_params_of_hooks(operation: &Operation) -> IndexSet<&str> {
+    operation
+        .scopes
+        .iter()
+        .map(|scope| &scope.source)
+        .filter(|source| source.r#in == ValueSourceIn::Path)
+        .filter_map(|source| source.name.as_deref())
+        .collect()
 }
 
 /// Writes the statements that read the parts in the order of their issues: those of the two cursors come last.

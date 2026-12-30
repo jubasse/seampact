@@ -99,6 +99,16 @@ pub struct InputPartNames {
     pub fields: IndexMap<String, String>,
 }
 
+impl InputPartNames {
+    /// The function of the type that reads the parameter `name` alone, which a hook is asked with.
+    #[must_use]
+    pub fn reader_of(&self, name: &str) -> Option<String> {
+        let field = self.fields.get(name)?;
+
+        Some(format!("read_{}", field.trim_start_matches("r#")))
+    }
+}
+
 /// The names of `ir`'s schemas, enums and operations.
 ///
 /// Two names of one scope that are equal once written in Rust are refused as `name.collision`, naming both.

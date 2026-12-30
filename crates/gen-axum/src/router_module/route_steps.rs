@@ -1,11 +1,9 @@
 //! The function of one route: the steps from the request to the handler, and from its answer to the reply.
 
-use seampact_family_rust::{HookMethodNames, RustWriter, string_literal};
+use seampact_family_rust::{HookMethodNames, RustWriter, STRUCT_VALUE_WIDTH, string_literal};
 
 use super::Bounds;
 use super::planned_route::{Caller, Guests, PlannedRoute, Proof};
-
-const CREDENTIALS_FIELD: &str = "credentials: &credentials,";
 
 /// Writes the function of `route`.
 ///
@@ -51,6 +49,10 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     steps.line("let headers = request_headers(&parts.headers);");
     steps.line("let request = read_request(expected, &parts, &headers, body).await?;");
 
+    if matches!(route.caller, Caller::Authenticated { .. }) || !route.access_steps.is_empty() {
+        steps.line("let hook_request = HookRequest::new(&parts);");
+    }
+
     if let Caller::Authenticated {
         hook,
         principal,
@@ -58,7 +60,6 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         guests,
     } = &route.caller
     {
-        steps.line("let hook_request = HookRequest::new(&parts);");
         steps.binding(
             "identity",
             &format!("&contract::{}_IDENTITY", route.table_prefix),
@@ -77,6 +78,10 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         }
     }
 
+    for step in &route.access_steps {
+        step.write(steps, route, bounds);
+    }
+
     steps.call_after(
         "let input =",
         &format!("validate::{function}("),
@@ -93,7 +98,7 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         steps.line("operation.check_violations(violations.map_err(Failure::unexpected)?)?;");
     }
 
-    write_context(steps, &route.outcomes.context, &route.caller);
+    write_context(steps, route);
     steps.awaited_call_after(
         "let answer =",
         &format!("handlers::{}::{function}(", route.endpoints_trait),
@@ -113,21 +118,48 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
 }
 
 /// Writes what the handler is told of the call.
-fn write_context(steps: &mut RustWriter, type_name: &str, caller: &Caller<'_>) {
-    let opening = format!("operations::{type_name} {{");
+fn write_context(steps: &mut RustWriter, route: &PlannedRoute<'_>) {
+    let opening = format!("operations::{} {{", route.outcomes.context);
+    let caller = match &route.caller {
+        Caller::Anyone => None,
+        Caller::Authenticated { .. } => Some("principal"),
+    };
+    let fields: Vec<&str> = caller
+        .into_iter()
+        .chain(route.scope_values.iter().copied())
+        .collect();
 
-    let Caller::Authenticated { .. } = caller else {
+    if fields.is_empty() {
         steps.binding("context", &format!("{opening}}}"));
 
         return;
-    };
-    let on_one_line = format!("{opening} principal }}");
+    }
+
+    let written = fields.join(", ");
+    let on_one_line = format!("{opening} {written} }}");
     let mut fits_below = false;
 
     steps.indented(|value| fits_below = value.fits(&format!("{on_one_line};")));
 
-    if fits_below {
+    if written.chars().count() <= STRUCT_VALUE_WIDTH && fits_below {
         steps.binding("context", &on_one_line);
+
+        return;
+    }
+
+    let write_fields = |value: &mut RustWriter| {
+        value.indented(|lines| {
+            for field in &fields {
+                lines.line(&format!("{field},"));
+            }
+        });
+        value.line("};");
+    };
+    let beside = format!("let context = {opening}");
+
+    if steps.fits(&beside) {
+        steps.line(&beside);
+        write_fields(steps);
 
         return;
     }
@@ -135,8 +167,7 @@ fn write_context(steps: &mut RustWriter, type_name: &str, caller: &Caller<'_>) {
     steps.line("let context =");
     steps.indented(|value| {
         value.line(&opening);
-        value.indented(|fields| fields.line("principal,"));
-        value.line("};");
+        write_fields(value);
     });
 }
 
@@ -157,7 +188,7 @@ fn write_optional_authentication(
     steps.line("let principal = match identity.credentials(&headers)? {");
     steps.indented(|arms| {
         arms.block("Some(credentials) =>", |caller| {
-            write_question(caller, route, bounds, hook, CREDENTIALS_FIELD);
+            write_question(caller, route, bounds, hook, &[credentials_field()]);
             caller.blank_line();
             caller.line(principal);
         });
@@ -179,27 +210,41 @@ fn write_authentication(
         Proof::Credentials => {
             steps.line("let credentials = identity.required_credentials(&headers)?;");
 
-            CREDENTIALS_FIELD
+            credentials_field()
         }
-        Proof::RawBody => "raw_body: request.raw_body().unwrap_or_default(),",
+        Proof::RawBody => (
+            "raw_body".to_owned(),
+            "request.raw_body().unwrap_or_default()".to_owned(),
+        ),
     };
 
-    write_question(steps, route, bounds, hook, proof_field);
+    write_question(steps, route, bounds, hook, &[proof_field]);
 }
 
-/// Writes the call of the authenticate hook `hook`.
-fn write_question(
+fn credentials_field() -> (String, String) {
+    ("credentials".to_owned(), "&credentials".to_owned())
+}
+
+/// Writes the call of `hook`, asked with the operation, the request and `own_fields`.
+pub(super) fn write_question(
     steps: &mut RustWriter,
     route: &PlannedRoute<'_>,
     bounds: &Bounds,
     hook: &HookMethodNames,
-    proof_field: &str,
+    own_fields: &[(String, String)],
 ) {
     steps.line(&format!("let question = hooks::{} {{", hook.request));
     steps.indented(|fields| {
         fields.line(&format!("operation: {},", string_literal(route.id)));
         fields.line("request: &hook_request,");
-        fields.line(proof_field);
+
+        for (name, value) in own_fields {
+            if name == value {
+                fields.line(&format!("{name},"));
+            } else {
+                fields.struct_field(name, value);
+            }
+        }
     });
     steps.line("};");
     steps.awaited_call_after(

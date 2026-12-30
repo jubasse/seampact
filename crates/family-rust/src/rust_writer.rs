@@ -13,7 +13,7 @@ const ARRAY_WIDTH: usize = 60;
 /// The widest items of an array that `rustfmt` writes several to a line (`short_array_element_width_threshold`).
 const SHORT_ITEM_WIDTH: usize = 10;
 /// The widest fields of a struct value `rustfmt` keeps on one line (`struct_lit_width`).
-const STRUCT_VALUE_WIDTH: usize = 18;
+pub const STRUCT_VALUE_WIDTH: usize = 18;
 
 /// Writes a Rust file line by line, at the current depth.
 #[derive(Debug, Clone, Default)]
@@ -418,7 +418,7 @@ impl RustWriter {
     }
 
     /// Writes `name: content,`, the content on its own line when both do not fit on one.
-    fn struct_field(&mut self, name: &str, content: &str) {
+    pub fn struct_field(&mut self, name: &str, content: &str) {
         self.head_and_content(&format!("{name}:"), content, ",");
     }
 
