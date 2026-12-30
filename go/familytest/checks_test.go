@@ -160,6 +160,17 @@ func TestCheck_NamesThePlaceInListsAndTrees(t *testing.T) {
 	expectRefusal(t, operations.CheckForest, schemas.Forest{Trees: []schemas.Tree{treeOf(2), {}}}, "/trees/1/level"+notListed)
 }
 
+func TestCheck_EntersARecursiveVariantFromAUnionOutsideItsCycle(t *testing.T) {
+	entryOf := func(tree schemas.Tree) schemas.Entry { return schemas.EntryTreeVariant{Value: tree} }
+	wrong := treeOf(2)
+	wrong.Next.Level = unlisted
+
+	expectRefusal(t, operations.CheckEntry, entryOf(wrong), "/next/level"+notListed)
+	expectRefusal(t, operations.CheckEntry, entryOf(treeInItself()), tooDeep)
+	expectRefusal(t, operations.CheckEntry, entryOf(treeOf(encoderDepth)), "")
+	expectRefusal(t, operations.CheckEntry, entryOf(treeOf(encoderDepth+1)), tooDeep)
+}
+
 func TestCheck_EndsOnAValueThatHoldsItself(t *testing.T) {
 	expectRefusal(t, operations.CheckTree, treeInItself(), tooDeep)
 	expectRefusal(t, operations.CheckTree, treeInItsBranches(), tooDeep)

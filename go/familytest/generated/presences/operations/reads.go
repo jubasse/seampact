@@ -31,6 +31,11 @@ func ReadEmpty(at seampact.Cursor) schemas.Empty {
 	return readEmpty(at)
 }
 
+// ReadEntry reads a Entry.
+func ReadEntry(at seampact.Cursor) schemas.Entry {
+	return readEntry(at)
+}
+
 // ReadFile reads a File.
 func ReadFile(at seampact.Cursor) schemas.File {
 	return readFile(at)
@@ -205,6 +210,34 @@ func readEmpty(at seampact.Cursor, beside ...string) schemas.Empty {
 	object.RefuseUnknown(beside...)
 
 	return value
+}
+
+// readEntry checks a Entry of a request and converts it.
+func readEntry(at seampact.Cursor) schemas.Entry {
+	object, isObject := at.Object()
+	if !isObject {
+		return nil
+	}
+
+	tag, isPresent := object.Optional("kind")
+	if !isPresent {
+		object.RefuseMember("kind", "oneOf")
+
+		return nil
+	}
+
+	if tag.JSON().Kind() == '"' {
+		switch tag.Text() {
+		case "tree":
+			return schemas.EntryTreeVariant{Value: readTree(at, "kind")}
+		case "item":
+			return schemas.EntryItemVariant{Value: readItem(at, "kind")}
+		}
+	}
+
+	tag.Refuse("oneOf")
+
+	return nil
 }
 
 // readFile checks a File of a request and converts it.

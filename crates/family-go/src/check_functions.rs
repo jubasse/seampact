@@ -176,7 +176,9 @@ impl<'run> CheckFunctions<'run> {
                     Some(KnownSchemaRef::Object(object)) => {
                         self.object(object, counting, imports, body);
                     }
-                    Some(KnownSchemaRef::Union(union)) => self.union(union, imports, body),
+                    Some(KnownSchemaRef::Union(union)) => {
+                        self.union(union, counting, imports, body);
+                    }
                     // A map is refused where the schemas are written.
                     Some(KnownSchemaRef::Map(_)) | None => body.line("return nil"),
                 },
@@ -245,18 +247,29 @@ impl<'run> CheckFunctions<'run> {
         body.line("return nil");
     }
 
-    fn union(&mut self, union: &'run UnionSchema, imports: &mut GoImports, body: &mut GoWriter) {
+    fn union(
+        &mut self,
+        union: &'run UnionSchema,
+        counting: Counting,
+        imports: &mut GoImports,
+        body: &mut GoWriter,
+    ) {
+        // A variant is in the same JSON object as its union, so it is no deeper. A union outside the cycle of its
+        // variant is where the count starts.
+        let variant_depth = match counting {
+            Counting::None => "1",
+            Counting::Depth => "depth",
+        };
         let variants = self.walk.variants(&union.id, union, imports);
         let type_name = self.walk.type_name(WalkedType::Schema(union.id.as_str()));
 
         body.switch(&format!("switch variant := {VALUE}.(type)"), |cases| {
             for (wrapper, schema_id) in variants {
-                // A variant is in the same JSON object as its union, so it is no deeper.
                 let checked = if self.walk.reached.contains(schema_id) {
                     self.call(
                         WalkedType::Schema(schema_id),
                         &format!("variant.{WRAPPED_FIELD}"),
-                        "depth",
+                        variant_depth,
                     )
                 } else {
                     "nil".to_owned()

@@ -13,11 +13,11 @@ sym	crates/family-go/src/check_functions.rs	CheckFunctions.check_each	method	pri
 sym	crates/family-go/src/check_functions.rs	CheckFunctions.check_held	method	private	4	
 sym	crates/family-go/src/check_functions.rs	CheckFunctions.check_items	method	pub(crate)		Writes the statements of [`Self::check`] for a list of `items` that no type use of the contract holds, as the body of a reply.
 sym	crates/family-go/src/check_functions.rs	CheckFunctions.check_value	method	private	3	Writes the check of a value that is there.
-sym	crates/family-go/src/check_functions.rs	CheckFunctions.counting	method	private	17	
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.counting	method	private	20	
 sym	crates/family-go/src/check_functions.rs	CheckFunctions.enumeration	method	private	2	
 sym	crates/family-go/src/check_functions.rs	CheckFunctions.new	method	pub		The functions of a package that imports `schemas` from `schemas_path`.
 sym	crates/family-go/src/check_functions.rs	CheckFunctions.object	method	private	3	
-sym	crates/family-go/src/check_functions.rs	CheckFunctions.union	method	private	3	
+sym	crates/family-go/src/check_functions.rs	CheckFunctions.union	method	private	4	
 sym	crates/family-go/src/check_functions.rs	CheckFunctions.write_function	method	private	2	
 sym	crates/family-go/src/check_functions.rs	CheckFunctions.write_functions	method	pub		Writes the functions the statements so far call, and those these functions call.
 sym	crates/family-go/src/check_functions.rs	Counting	enum	private	2	Whether a check is written in a function that counts its depth.

@@ -121,6 +121,41 @@ type Choices struct {
 // Empty is the schema Empty of the contract.
 type Empty struct{}
 
+// Entry is the schema Entry of the contract. It is sealed: EntryTreeVariant or EntryItemVariant.
+type Entry interface {
+	isEntry()
+}
+
+// EntryTreeVariant is the variant "tree" of Entry.
+type EntryTreeVariant struct {
+	Value Tree
+}
+
+func (EntryTreeVariant) isEntry() {}
+
+// MarshalJSONTo writes the members of the value after the tag of the variant.
+func (v EntryTreeVariant) MarshalJSONTo(encoder *jsontext.Encoder) error {
+	return json.MarshalEncode(encoder, struct {
+		Tag   string `json:"kind"`
+		Value Tree   `json:",embed"`
+	}{Tag: "tree", Value: v.Value})
+}
+
+// EntryItemVariant is the variant "item" of Entry.
+type EntryItemVariant struct {
+	Value Item
+}
+
+func (EntryItemVariant) isEntry() {}
+
+// MarshalJSONTo writes the members of the value after the tag of the variant.
+func (v EntryItemVariant) MarshalJSONTo(encoder *jsontext.Encoder) error {
+	return json.MarshalEncode(encoder, struct {
+		Tag   string `json:"kind"`
+		Value Item   `json:",embed"`
+	}{Tag: "item", Value: v.Value})
+}
+
 // File is the schema File of the contract.
 type File struct {
 	Folder Folder `json:"folder"`

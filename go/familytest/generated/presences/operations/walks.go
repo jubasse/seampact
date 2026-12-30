@@ -70,6 +70,22 @@ func CheckEmpty(value schemas.Empty) error {
 	return nil
 }
 
+// CloneEntry copies a Entry.
+func CloneEntry(value schemas.Entry) schemas.Entry {
+	value = cloneEntry(value)
+
+	return value
+}
+
+// CheckEntry checks a Entry.
+func CheckEntry(value schemas.Entry) error {
+	if err := checkEntry(value); err != nil {
+		return fmt.Errorf("100%% at #%w", err)
+	}
+
+	return nil
+}
+
 // CloneFile copies a File.
 func CloneFile(value schemas.File) schemas.File {
 	value = cloneFile(value)
@@ -250,6 +266,18 @@ func cloneChoices(value schemas.Choices) schemas.Choices {
 	}
 
 	return value
+}
+
+// cloneEntry copies value in depth: no change of the copy reaches it.
+func cloneEntry(value schemas.Entry) schemas.Entry {
+	switch variant := value.(type) {
+	case schemas.EntryTreeVariant:
+		variant.Value = cloneTree(variant.Value)
+
+		return variant
+	default:
+		return value
+	}
 }
 
 // cloneFile copies value in depth: no change of the copy reaches it.
@@ -564,6 +592,26 @@ func checkChoices(value schemas.Choices) error {
 	}
 
 	return nil
+}
+
+// checkEntry refuses what the contract does not allow in value.
+func checkEntry(value schemas.Entry) error {
+	switch variant := value.(type) {
+	case schemas.EntryTreeVariant:
+		return checkTree(variant.Value, 1)
+	case *schemas.EntryTreeVariant:
+		if variant != nil {
+			return checkTree(variant.Value, 1)
+		}
+	case schemas.EntryItemVariant:
+		return nil
+	case *schemas.EntryItemVariant:
+		if variant != nil {
+			return nil
+		}
+	}
+
+	return errors.New(": the value is not a variant of the union Entry")
 }
 
 // checkForest refuses what the contract does not allow in value.

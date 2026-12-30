@@ -174,6 +174,20 @@ fn add_checked(document: &mut Value) -> TestResult {
             ],
         }),
     )?;
+    // Nothing leads back to it, though one of its variants leads back to itself.
+    add_schema(
+        document,
+        "Entry",
+        &["entry"],
+        &json!({
+            "kind": "union",
+            "tag": { "in": "body", "property": "kind" },
+            "variants": [
+                { "tag": "tree", "schema": "Tree" },
+                { "tag": "item", "schema": "Item" },
+            ],
+        }),
+    )?;
     add_object(
         document,
         "Forest",
