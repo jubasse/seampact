@@ -99,7 +99,6 @@ fn served_ir() -> TestResult<ContractIr> {
 fn without_waiting_forms(operation: &mut Value) -> TestResult {
     if let Some(members) = operation.as_object_mut() {
         members.remove("idempotency");
-        members.remove("concurrency");
     }
 
     *json_at_mut(operation, "/fieldRights")? = json!([]);
@@ -143,7 +142,65 @@ fn add_requirement_copies(operations: &mut Vec<Value>) -> TestResult {
     Ok(())
 }
 
-/// The operations inside a scope with the copies of `add_requirement_copies`, and a copy of `getChannel` with a long name
+/// Adds `revise`, a copy of `updateTask` whose version is in the `If-Match` header, as that of `updateNote` is.
+fn add_versioned_copy(document: &mut Value) -> TestResult {
+    let mut notes = Value::Null;
+
+    reference_ir_with("tasksResponses", |responses| {
+        notes = responses.clone();
+
+        Ok(())
+    })?;
+
+    let mut update_note = operation_named(operations_of(&mut notes)?, "updateNote")?;
+    let operations = operations_of(document)?;
+    let mut revise = renamed(
+        &operation_named(operations, "updateTask")?,
+        "revise",
+        "patch",
+        "/v1/channels/{channelId}/tasks/{taskId}/revise",
+    )?;
+
+    *json_at_mut(&mut revise, "/concurrency")? =
+        json_at_mut(&mut update_note, "/concurrency")?.clone();
+
+    for (list, key, names) in [
+        ("/params/header", "name", &["If-Match"][..]),
+        (
+            "/errors",
+            "code",
+            &["api.precondition_failed", "api.precondition_required"],
+        ),
+    ] {
+        let declared = update_note.pointer(list).and_then(Value::as_array);
+        let copied = declared
+            .into_iter()
+            .flatten()
+            .filter(|item| names.iter().any(|name| item[key] == *name))
+            .cloned();
+
+        json_at_mut(&mut revise, list)?
+            .as_array_mut()
+            .ok_or("no list")?
+            .extend(copied);
+    }
+
+    operations.push(revise);
+
+    let errors = json_at_mut(document, "/errors")?
+        .as_object_mut()
+        .ok_or("the errors are no object")?;
+
+    for code in ["api.precondition_failed", "api.precondition_required"] {
+        let error = json_at_mut(&mut notes, &format!("/errors/{code}"))?;
+
+        errors.insert(code.to_owned(), error.clone());
+    }
+
+    Ok(())
+}
+
+/// The operations inside a scope with the copies of `add_requirement_copies` and `add_versioned_copy`, and a copy of `getChannel` with a long name
 /// whose channel is inside a second scope, the workspace.
 fn guarded_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
@@ -195,7 +252,7 @@ fn guarded_ir() -> TestResult<ContractIr> {
 
         operations.push(nested);
 
-        Ok(())
+        add_versioned_copy(document)
     })
 }
 
@@ -329,10 +386,7 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
     let ir = reference_ir("tasks")?;
 
     for (operation, expected) in [
-        (
-            "updateTask",
-            &["idempotency", "concurrency", "fieldRights"][..],
-        ),
+        ("updateTask", &["idempotency", "fieldRights"][..]),
         (
             "createTask",
             &["idempotency", "fieldRights", "access.requires.bucket"],

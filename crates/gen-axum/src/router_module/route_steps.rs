@@ -47,7 +47,14 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     let function = route.function;
 
     steps.line("let headers = request_headers(&parts.headers);");
-    steps.line("let request = read_request(expected, &parts, &headers, body).await?;");
+    steps.line(&format!(
+        "let {request} = read_request(expected, &parts, &headers, body).await?;",
+        request = if route.reads_version_header {
+            "mut request"
+        } else {
+            "request"
+        }
+    ));
 
     if matches!(route.caller, Caller::Authenticated { .. }) || !route.access_steps.is_empty() {
         steps.line("let hook_request = HookRequest::new(&parts);");
@@ -80,6 +87,14 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
 
     for step in &route.access_steps {
         step.write(steps, route, bounds);
+    }
+
+    if route.reads_version_header {
+        steps.block(
+            "if let Some(version) = operation.sent_version(&headers)?",
+            |sent| sent.line("operation.hand_over_version(&mut request, &version)?;"),
+        );
+        steps.blank_line();
     }
 
     steps.call_after(

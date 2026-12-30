@@ -131,6 +131,14 @@ impl TasksEndpoints for App {
         Ok(task(input.path.task_id, "updated".to_owned()).into())
     }
 
+    async fn revise(
+        &self,
+        _: ReviseContext<Membership>,
+        input: ReviseInput,
+    ) -> Result<ReviseResult, ReviseErrors> {
+        Ok(task(input.path.task_id, format!("over {}", input.headers.if_match)).into())
+    }
+
     async fn wipe(
         &self,
         _: WipeContext<Membership>,
@@ -290,6 +298,16 @@ struct Answer {
 
 /// The answer to one request of `ADA`, through an app of its own.
 async fn answer(method: &str, path: &str, body: Option<Value>) -> Result<Answer, Box<dyn Error>> {
+    answer_with(method, path, &[], body).await
+}
+
+/// The answer to one request of `ADA` with `headers`, through an app of its own.
+async fn answer_with(
+    method: &str,
+    path: &str,
+    headers: &[(&str, &str)],
+    body: Option<Value>,
+) -> Result<Answer, Box<dyn Error>> {
     let hooks = Hooks::default();
     let asked = Arc::clone(&hooks.asked);
     let app: Router = router(App, hooks, Rules, Options::new())?;
@@ -297,6 +315,10 @@ async fn answer(method: &str, path: &str, body: Option<Value>) -> Result<Answer,
         .method(method)
         .uri(path)
         .header("authorization", format!("Bearer {ADA}"));
+
+    for (name, value) in headers {
+        request = request.header(*name, *value);
+    }
 
     if body.is_some() {
         request = request.header("content-type", "application/json");
@@ -542,6 +564,57 @@ async fn a_requirement_hook_that_fails_is_the_500() -> TestResult {
 
     assert_refused(&answer, 500, "api.internal", None);
     assert!(!answer.body.to_string().contains("roles"));
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn the_handler_is_given_the_version_without_its_quotes() -> TestResult {
+    let path = format!("{CHANNEL}{TASK}/revise");
+
+    for tag in ["\"7\"", "W/\"7\""] {
+        let answer = answer_with("PATCH", &path, &[("if-match", tag)], change()).await?;
+
+        assert_eq!(answer.status, 200, "{tag}: {}", answer.body);
+        assert_eq!(answer.body["title"], "over 7", "{tag}");
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn an_absent_or_unreadable_version_is_refused_before_the_400_of_the_body() -> TestResult {
+    let path = format!("{CHANNEL}{TASK}/revise");
+    let required = (428, "api.precondition_required");
+    let failed = (412, "api.precondition_failed");
+
+    for (headers, (status, code)) in [
+        (&[][..], required),
+        (&[("if-match", "")], required),
+        (&[("if-match", "*")], required),
+        (&[("if-match", "7")], failed),
+        (&[("if-match", "\"7\", \"8\"")], failed),
+    ] {
+        let answer = answer_with("PATCH", &path, headers, Some(json!({}))).await?;
+
+        assert_refused(&answer, status, code, None);
+    }
+
+    let sent = &[("if-match", "\"7\"")];
+    let wrong_body = answer_with("PATCH", &path, sent, Some(json!({}))).await?;
+    let issue = json!({ "pointer": "/expectedVersion", "rule": "required" });
+
+    assert_refused(&wrong_body, 400, "api.schema_invalid", Some(issue));
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_denied_right_is_refused_before_an_absent_version() -> TestResult {
+    let path = format!("{CHANNEL}{FOREIGN_TASK}/revise");
+    let answer = answer("PATCH", &path, change()).await?;
+
+    assert_refused(&answer, 403, "api.forbidden", None);
 
     Ok(())
 }

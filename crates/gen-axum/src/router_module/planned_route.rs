@@ -7,7 +7,8 @@ use seampact_family_rust::{
     takes_input_rules,
 };
 use seampact_ir::{
-    Access, ContractIr, HttpMethod, Identity, IdentityId, Operation, RefusedCredential, Requirement,
+    Access, ContractIr, HttpMethod, Identity, IdentityId, Operation, RefusedCredential,
+    Requirement, ValueSourceIn,
 };
 use seampact_plan::server_forms::{OPERATION_FIX, Refusals, is_signed};
 use seampact_target::IrLocation;
@@ -37,6 +38,8 @@ pub(super) struct PlannedRoute<'run> {
     pub(super) access_steps: Vec<AccessStep<'run>>,
     /// The variables of the app's values of its scopes, which the handler is given.
     pub(super) scope_values: Vec<&'run str>,
+    /// Whether the version the request changes comes in a header, read before the input is validated.
+    pub(super) reads_version_header: bool,
     pub(super) takes_input_rules: bool,
 }
 
@@ -110,6 +113,10 @@ pub(super) fn planned_route<'run>(
         scope_values: scope_value_names(names, operation)
             .map(|value| value.field.as_str())
             .collect(),
+        reads_version_header: operation
+            .concurrency
+            .as_ref()
+            .is_some_and(|concurrency| concurrency.version.r#in == ValueSourceIn::Header),
         takes_input_rules: takes_input_rules(operation),
     })
 }
@@ -152,13 +159,6 @@ fn refuse_waiting_forms(
             "idempotency",
             "An operation whose retries are safe",
             "idempotency",
-            CORE_RELEASE,
-        ),
-        (
-            operation.concurrency.is_some(),
-            "concurrency",
-            "A write that names the version it changes",
-            "concurrency",
             CORE_RELEASE,
         ),
         (

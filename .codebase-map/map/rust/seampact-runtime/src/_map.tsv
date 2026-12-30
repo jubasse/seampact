@@ -571,7 +571,7 @@ file	rust/seampact-runtime/src/version_header.rs	The version a write sends in a 
 sym	rust/seampact-runtime/src/version_header.rs	ANY_ENTITY_TAG	constant	private		
 sym	rust/seampact-runtime/src/version_header.rs	FIELD_WHITESPACE	constant	private		Around the value of a header field (RFC 9110 section 5.5).
 sym	rust/seampact-runtime/src/version_header.rs	IF_MATCH_HEADER	constant	private		
-sym	rust/seampact-runtime/src/version_header.rs	OperationContract.hand_over_version	method	pub	2	Writes the version over the header's own text, once the input is validated and before the idempotency claim.
+sym	rust/seampact-runtime/src/version_header.rs	OperationContract.hand_over_version	method	pub	2	Writes the version over the header's own text, before the input is read and the idempotency claim is made.
 sym	rust/seampact-runtime/src/version_header.rs	OperationContract.sent_version	method	pub		The version an `If-Match` tag carries, unquoted, for [`hand_over_version`](Self::hand_over_version).
 sym	rust/seampact-runtime/src/version_header.rs	QUOTE	constant	private		
 sym	rust/seampact-runtime/src/version_header.rs	WEAK_PREFIX	constant	private		
