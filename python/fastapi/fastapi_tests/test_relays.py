@@ -23,7 +23,7 @@ from seampact.hooks import (
     decision,
 )
 
-_GOLDEN_SERVICE_API: Final = "fastapi_tests.golden.reference.tasks_service"
+_GOLDEN_SERVICE_API: Final = "fastapi_tests.generated.reference.tasks_service"
 _TASK_ID: Final = uuid.UUID("20000000-0000-4000-8000-000000000001")
 _TASK_PATH: Final = f"/internal/v1/channels/10000000-0000-4000-8000-000000000001/tasks/{_TASK_ID}"
 _DEADLINE_HEADER: Final = "X-Deadline"

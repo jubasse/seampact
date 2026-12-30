@@ -1,0 +1,16 @@
+outDir: generated
+openapi: none
+sources:
+  contract: { path: ../../../../fixtures/reference }
+targets:
+  - id: tasks
+    out: tasks
+    use: fastapi
+    api: tasks
+    options: { inputRules: true }
+    artefacts: { nativeDocs: true }
+  - id: tasks-service
+    out: tasks_service
+    use: fastapi
+    api: tasksService
+    options: { inputRules: true }

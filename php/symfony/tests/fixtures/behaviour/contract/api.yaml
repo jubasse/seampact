@@ -1,0 +1,108 @@
+# The reference tasks api cut to what the runtime tests read, with members the reference lacks: a body member both
+# optional and nullable in GetTasksBatchInput, and one schema per string rule the constraints treat apart.
+api:
+  name: tasks
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: Tasks shared inside channels.
+
+schemes:
+  sessionCookie: { kind: cookie, name: __Host-session, csrf: csrfToken }
+  csrfToken: { kind: header, name: X-Csrf-Token }
+
+identities:
+  user:
+    schemes: { read: [sessionCookie], write: [sessionCookie] }
+    principal: UserPrincipal
+
+schemas:
+  ChannelId: { type: string, format: uuid }
+  TaskId: { type: string, format: uuid }
+  UserPrincipal:
+    type: object
+    required: [userId]
+    properties:
+      userId: { type: string, format: uuid }
+  Health:
+    type: object
+    required: [status]
+    properties: { status: { type: string } }
+  Channel:
+    type: object
+    required: [channelId, name]
+    properties:
+      channelId: ChannelId
+      name: { type: string }
+  Task:
+    type: object
+    required: [taskId, title]
+    properties:
+      taskId: TaskId
+      title: { type: string, minLength: 1, maxLength: 200 }
+  GetTasksBatchInput:
+    type: object
+    required: [ids]
+    properties:
+      ids: { type: array, items: TaskId, maxItems: 200 }
+      note: { type: string, nullable: true }
+  PatternedTitle:
+    type: object
+    required: [title]
+    properties:
+      title: { type: string, minLength: 1, maxLength: 200, pattern: '^[A-Z]' }
+  PatternedTitleWithoutMinimum:
+    type: object
+    required: [title]
+    properties:
+      title: { type: string, maxLength: 200, pattern: '^[A-Z]' }
+  DelimiterTitle:
+    type: object
+    required: [title]
+    properties:
+      title: { type: string, minLength: 1, maxLength: 200, pattern: '^[/#~%!@;,]+$' }
+  RuledDate:
+    type: object
+    required: [createdAt]
+    properties:
+      createdAt: { type: string, format: date-time, maxLength: 40, pattern: '^2' }
+
+surfaces:
+  app:
+    prefix: /v{version}
+    identity: user
+    routes:
+      health:
+        method: get
+        access: { public: Probes call it before any user exists. }
+        output: Health
+      patternedTitle:
+        method: get
+        access: { public: The constraints of its output are what a test reads. }
+        output: PatternedTitle
+      patternedTitleWithoutMinimum:
+        method: get
+        access: { public: The constraints of its output are what a test reads. }
+        output: PatternedTitleWithoutMinimum
+      delimiterTitle:
+        method: get
+        access: { public: The constraints of its output are what a test reads. }
+        output: DelimiterTitle
+      ruledDate:
+        method: get
+        access: { public: The constraints of its output are what a test reads. }
+        output: RuledDate
+      channels:
+        kind: collection
+        id: { channelId: ChannelId }
+        item: Channel
+        ops: [get]
+        member:
+          routes:
+            tasks:
+              kind: collection
+              id: { taskId: TaskId }
+              item: Task
+              ops:
+                get: {}
+                batch: { maxIds: 200, input: GetTasksBatchInput }

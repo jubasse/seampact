@@ -5,13 +5,11 @@ answers at step 8b, and the boot problems of a registration the boundary cannot 
 import importlib
 import json
 import logging
-import sys
 import uuid
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from http import HTTPStatus
-from pathlib import Path
 from types import ModuleType
 from typing import Any, Final
 
@@ -33,10 +31,7 @@ from seampact.hooks import (
     idempotency_begin,
     scope_resolution,
 )
-from seampact.ir.read import read_ir
-from seampact.ninja.generator import NinjaGenerator
 
-from .test_golden import reference_entry
 from .test_runtime import _served
 
 _VIEWS: Final = ("sync", "async")
@@ -51,33 +46,7 @@ rule_calls: list[str] = []
 
 
 def _root(views: str) -> str:
-    return f"rules_{views}"
-
-
-@pytest.fixture(scope="module", autouse=True)
-def generated_root(tmp_path_factory: pytest.TempPathFactory, repository_root: Path) -> Iterator[Path]:
-    """The `tasks` api generated with `inputRules` on, once per views mode, importable as `rules_<views>.tasks`."""
-    root = tmp_path_factory.mktemp("input_rules")
-    generator = NinjaGenerator()
-    text = (repository_root / "fixtures/golden/reference/tasks.ir.json").read_text(encoding="utf-8")
-
-    for views in _VIEWS:
-        entry = reference_entry("tasks", {"inputRules": True, "views": views})
-
-        for file in generator.generate(read_ir(text, generator.ir_support()), entry):
-            target = root / _root(views) / "tasks" / file.path
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(file.contents, encoding="utf-8")
-
-    sys.path.insert(0, str(root))
-    importlib.invalidate_caches()
-
-    yield root
-
-    sys.path.remove(str(root))
-
-    for name in [name for name in sys.modules if name.split(".")[0] in {_root(views) for views in _VIEWS}]:
-        del sys.modules[name]
+    return f"ninja_tests.behaviour.generated.rules_{views}"
 
 
 @pytest.fixture(params=_VIEWS)

@@ -74,7 +74,7 @@ describe("generated versions", () => {
     try {
       expect(() => generatedVersionEdits(root, "1.0.0")).toThrow(ReleaseError);
       expect(() => generatedVersionEdits(root, "1.0.0")).toThrow(
-        /python\/drf\/drf_tests\/golden does not exist/,
+        /python\/drf\/drf_tests\/generated does not exist/,
       );
     } finally {
       rmSync(root, { recursive: true, force: true });

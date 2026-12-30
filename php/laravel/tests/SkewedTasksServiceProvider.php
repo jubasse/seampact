@@ -33,6 +33,6 @@ final class SkewedTasksServiceProvider extends ContractServiceProvider
 
     protected function publishedConfig(): string
     {
-        return __DIR__ . '/golden/TasksConsistent/config.php';
+        return __DIR__ . '/fixtures/generated/TasksConsistent/config.php';
     }
 }

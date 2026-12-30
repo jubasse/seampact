@@ -1,0 +1,3974 @@
+{
+  "components": {
+    "schemas": {
+      "ApiForbiddenParams": {
+        "properties": {
+          "pointer": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApiPayloadTooLargeParams": {
+        "properties": {
+          "limitBytes": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ApiRateLimitedParams": {
+        "properties": {
+          "retryAfterMs": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": ["retryAfterMs"],
+        "type": "object"
+      },
+      "ApiSchemaInvalidParams": {
+        "properties": {
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/IssuesItem"
+            },
+            "type": "array"
+          }
+        },
+        "required": ["issues"],
+        "type": "object"
+      },
+      "ArchiveTask": {
+        "properties": {
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": ["reason", "expectedVersion"],
+        "type": "object"
+      },
+      "AssignTaskInput": {
+        "properties": {
+          "userId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": ["userId"],
+        "type": "object"
+      },
+      "Channel": {
+        "properties": {
+          "channelId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": ["channelId", "name"],
+        "type": "object"
+      },
+      "CreateTask": {
+        "properties": {
+          "effort": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": ["title"],
+        "type": "object"
+      },
+      "Draft": {
+        "properties": {
+          "body": {
+            "maxLength": 20000,
+            "type": "string"
+          },
+          "draftId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": ["draftId", "body"],
+        "type": "object"
+      },
+      "GetTasksBatchInput": {
+        "properties": {
+          "ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 200,
+            "type": "array"
+          }
+        },
+        "required": ["ids"],
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": ["status"],
+        "type": "object"
+      },
+      "IssuesItem": {
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          }
+        },
+        "required": ["pointer", "rule"],
+        "type": "object"
+      },
+      "PaymentEvent": {
+        "properties": {
+          "data": {
+            "x-seampact-opaque": "Stripe's object depends on the event type and its API version."
+          },
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "type", "data"],
+        "type": "object"
+      },
+      "Preferences": {
+        "properties": {
+          "digest": {
+            "type": "boolean"
+          },
+          "locale": {
+            "maxLength": 35,
+            "minLength": 2,
+            "type": "string"
+          }
+        },
+        "required": ["locale"],
+        "type": "object"
+      },
+      "Task": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "effort": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "state": {
+            "$ref": "#/components/schemas/TaskState"
+          },
+          "taskId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": ["taskId", "title", "state", "version", "createdAt"],
+        "type": "object"
+      },
+      "TaskQuery": {
+        "properties": {
+          "states": {
+            "items": {
+              "$ref": "#/components/schemas/TaskState"
+            },
+            "maxItems": 3,
+            "type": "array"
+          },
+          "text": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "TaskSearchResult": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": ["items"],
+        "type": "object"
+      },
+      "TaskState": {
+        "enum": ["open", "done", "archived"],
+        "type": "string"
+      },
+      "UpdatePreferences": {
+        "properties": {
+          "digest": {
+            "type": "boolean"
+          },
+          "locale": {
+            "maxLength": 35,
+            "minLength": 2,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "UpdateTask": {
+        "properties": {
+          "effort": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "state": {
+            "$ref": "#/components/schemas/TaskState"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": ["expectedVersion"],
+        "type": "object"
+      },
+      "api.csrf_invalid": {
+        "properties": {
+          "code": {
+            "const": "api.csrf_invalid",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          },
+          "status": {
+            "const": 403,
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "type": {
+            "const": "api.csrf_invalid",
+            "type": "string"
+          }
+        },
+        "required": ["type", "status", "code", "nature"],
+        "type": "object",
+        "x-seampact-nature": {
+          "base": "refused"
+        }
+      },
+      "api.forbidden": {
+        "allOf": [
+          {
+            "properties": {
+              "code": {
+                "const": "api.forbidden",
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "instance": {
+                "type": "string"
+              },
+              "nature": {
+                "type": "string"
+              },
+              "status": {
+                "const": 403,
+                "type": "integer"
+              },
+              "traceId": {
+                "type": "string"
+              },
+              "type": {
+                "const": "api.forbidden",
+                "type": "string"
+              }
+            },
+            "required": ["type", "status", "code", "nature"],
+            "type": "object"
+          },
+          {
+            "$ref": "#/components/schemas/ApiForbiddenParams"
+          }
+        ],
+        "x-seampact-nature": {
+          "base": "refused"
+        }
+      },
+      "api.idempotency_in_progress": {
+        "properties": {
+          "code": {
+            "const": "api.idempotency_in_progress",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          },
+          "status": {
+            "const": 409,
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "type": {
+            "const": "api.idempotency_in_progress",
+            "type": "string"
+          }
+        },
+        "required": ["type", "status", "code", "nature"],
+        "type": "object",
+        "x-seampact-nature": {
+          "base": "unavailable"
+        }
+      },
+      "api.idempotency_key_reused": {
+        "properties": {
+          "code": {
+            "const": "api.idempotency_key_reused",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          },
+          "status": {
+            "const": 422,
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "type": {
+            "const": "api.idempotency_key_reused",
+            "type": "string"
+          }
+        },
+        "required": ["type", "status", "code", "nature"],
+        "type": "object",
+        "x-seampact-nature": {
+          "base": "refused"
+        }
+      },
+      "api.internal": {
+        "properties": {
+          "code": {
+            "const": "api.internal",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          },
+          "status": {
+            "const": 500,
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "type": {
+            "const": "api.internal",
+            "type": "string"
+          }
+        },
+        "required": ["type", "status", "code", "nature"],
+        "type": "object",
+        "x-seampact-nature": {
+          "base": "failed"
+        }
+      },
+      "api.not_found": {
+        "properties": {
+          "code": {
+            "const": "api.not_found",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          },
+          "status": {
+            "const": 404,
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "type": {
+            "const": "api.not_found",
+            "type": "string"
+          }
+        },
+        "required": ["type", "status", "code", "nature"],
+        "type": "object",
+        "x-seampact-nature": {
+          "base": "refused"
+        }
+      },
+      "api.payload_too_large": {
+        "allOf": [
+          {
+            "properties": {
+              "code": {
+                "const": "api.payload_too_large",
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "instance": {
+                "type": "string"
+              },
+              "nature": {
+                "type": "string"
+              },
+              "status": {
+                "const": 413,
+                "type": "integer"
+              },
+              "traceId": {
+                "type": "string"
+              },
+              "type": {
+                "const": "api.payload_too_large",
+                "type": "string"
+              }
+            },
+            "required": ["type", "status", "code", "nature"],
+            "type": "object"
+          },
+          {
+            "$ref": "#/components/schemas/ApiPayloadTooLargeParams"
+          }
+        ],
+        "x-seampact-nature": {
+          "base": "refused"
+        }
+      },
+      "api.rate_limited": {
+        "allOf": [
+          {
+            "properties": {
+              "code": {
+                "const": "api.rate_limited",
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "instance": {
+                "type": "string"
+              },
+              "nature": {
+                "type": "string"
+              },
+              "status": {
+                "const": 429,
+                "type": "integer"
+              },
+              "traceId": {
+                "type": "string"
+              },
+              "type": {
+                "const": "api.rate_limited",
+                "type": "string"
+              }
+            },
+            "required": ["type", "status", "code", "nature"],
+            "type": "object"
+          },
+          {
+            "$ref": "#/components/schemas/ApiRateLimitedParams"
+          }
+        ],
+        "x-seampact-nature": {
+          "base": "unavailable"
+        }
+      },
+      "api.reauthentication_required": {
+        "properties": {
+          "code": {
+            "const": "api.reauthentication_required",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          },
+          "status": {
+            "const": 401,
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "type": {
+            "const": "api.reauthentication_required",
+            "type": "string"
+          }
+        },
+        "required": ["type", "status", "code", "nature"],
+        "type": "object",
+        "x-seampact-nature": {
+          "base": "refused"
+        }
+      },
+      "api.schema_invalid": {
+        "allOf": [
+          {
+            "properties": {
+              "code": {
+                "const": "api.schema_invalid",
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "instance": {
+                "type": "string"
+              },
+              "nature": {
+                "type": "string"
+              },
+              "status": {
+                "const": 400,
+                "type": "integer"
+              },
+              "traceId": {
+                "type": "string"
+              },
+              "type": {
+                "const": "api.schema_invalid",
+                "type": "string"
+              }
+            },
+            "required": ["type", "status", "code", "nature"],
+            "type": "object"
+          },
+          {
+            "$ref": "#/components/schemas/ApiSchemaInvalidParams"
+          }
+        ],
+        "x-seampact-nature": {
+          "base": "refused"
+        }
+      },
+      "api.unauthenticated": {
+        "properties": {
+          "code": {
+            "const": "api.unauthenticated",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          },
+          "status": {
+            "const": 401,
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "type": {
+            "const": "api.unauthenticated",
+            "type": "string"
+          }
+        },
+        "required": ["type", "status", "code", "nature"],
+        "type": "object",
+        "x-seampact-nature": {
+          "base": "refused"
+        }
+      },
+      "api.unsupported_media_type": {
+        "properties": {
+          "code": {
+            "const": "api.unsupported_media_type",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          },
+          "status": {
+            "const": 415,
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "type": {
+            "const": "api.unsupported_media_type",
+            "type": "string"
+          }
+        },
+        "required": ["type", "status", "code", "nature"],
+        "type": "object",
+        "x-seampact-nature": {
+          "base": "refused"
+        }
+      },
+      "state.conflict": {
+        "properties": {
+          "code": {
+            "const": "state.conflict",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          },
+          "status": {
+            "const": 409,
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "type": {
+            "const": "state.conflict",
+            "type": "string"
+          }
+        },
+        "required": ["type", "status", "code", "nature"],
+        "type": "object",
+        "x-seampact-nature": {
+          "base": "refused"
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "type": "http"
+      },
+      "csrfToken": {
+        "in": "header",
+        "name": "X-Csrf-Token",
+        "type": "apiKey"
+      },
+      "sessionCookie": {
+        "in": "cookie",
+        "name": "__Host-session",
+        "type": "apiKey"
+      },
+      "stripeSignature": {
+        "in": "header",
+        "name": "Stripe-Signature",
+        "type": "apiKey",
+        "x-seampact-signature": {
+          "algorithm": "hmac-sha256",
+          "encoding": "hex",
+          "format": "t={ts},v1={sig}",
+          "key": {
+            "value": "stripe"
+          },
+          "payload": "{ts}.{rawBody}",
+          "toleranceMs": 300000,
+          "verify": "template"
+        }
+      }
+    }
+  },
+  "operations": {
+    "archiveTask": {
+      "method": "post",
+      "operation": {
+        "operationId": "archiveTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channelId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArchiveTask"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "Idempotency-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.csrf_invalid"
+                }
+              }
+            },
+            "description": "api.csrf_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.csrf_invalid",
+                "derivedFrom": "csrf.cookieWrite"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "member.notFound"
+              }
+            ]
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "discriminator": {
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/api.idempotency_in_progress"
+                    },
+                    {
+                      "$ref": "#/components/schemas/state.conflict"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "api.idempotency_in_progress, state.conflict",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_in_progress",
+                "derivedFrom": "idempotency.write"
+              },
+              {
+                "code": "state.conflict",
+                "derivedFrom": "concurrency.version"
+              }
+            ]
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.payload_too_large"
+                }
+              }
+            },
+            "description": "api.payload_too_large",
+            "x-seampact-errors": [
+              {
+                "code": "api.payload_too_large",
+                "derivedFrom": "body.limit"
+              }
+            ]
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unsupported_media_type"
+                }
+              }
+            },
+            "description": "api.unsupported_media_type",
+            "x-seampact-errors": [
+              {
+                "code": "api.unsupported_media_type",
+                "derivedFrom": "body.media"
+              }
+            ]
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_key_reused"
+                }
+              }
+            },
+            "description": "api.idempotency_key_reused",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_key_reused",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "csrfToken": [],
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-concurrency": {
+          "field": "version",
+          "version": "body.expectedVersion"
+        },
+        "x-seampact-idempotency": {
+          "enforce": "boundary",
+          "header": "Idempotency-Key",
+          "lifetimeMs": 86400000,
+          "replayHeader": "Idempotency-Replayed",
+          "required": true
+        },
+        "x-seampact-internal": true,
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-restricted-to": [
+          {
+            "direction": "output",
+            "pointer": "/effort",
+            "right": "tasks.seeEffort",
+            "schema": "Task",
+            "subject": "holderField.taskId"
+          }
+        ],
+        "x-seampact-scopes": [
+          {
+            "from": "path.channelId",
+            "scope": "channel"
+          }
+        ]
+      },
+      "path": "/v1/channels/{channelId}/tasks/{taskId}/archive"
+    },
+    "assignTask": {
+      "method": "post",
+      "operation": {
+        "operationId": "assignTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channelId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignTaskInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "Idempotency-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "discriminator": {
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/api.csrf_invalid"
+                    },
+                    {
+                      "$ref": "#/components/schemas/api.forbidden"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "api.csrf_invalid, api.forbidden",
+            "x-seampact-errors": [
+              {
+                "code": "api.csrf_invalid",
+                "derivedFrom": "csrf.cookieWrite"
+              },
+              {
+                "code": "api.forbidden",
+                "derivedFrom": "requirement.errors"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "member.notFound"
+              }
+            ]
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_in_progress"
+                }
+              }
+            },
+            "description": "api.idempotency_in_progress",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_in_progress",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.payload_too_large"
+                }
+              }
+            },
+            "description": "api.payload_too_large",
+            "x-seampact-errors": [
+              {
+                "code": "api.payload_too_large",
+                "derivedFrom": "body.limit"
+              }
+            ]
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unsupported_media_type"
+                }
+              }
+            },
+            "description": "api.unsupported_media_type",
+            "x-seampact-errors": [
+              {
+                "code": "api.unsupported_media_type",
+                "derivedFrom": "body.media"
+              }
+            ]
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_key_reused"
+                }
+              }
+            },
+            "description": "api.idempotency_key_reused",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_key_reused",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "csrfToken": [],
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-idempotency": {
+          "enforce": "boundary",
+          "header": "Idempotency-Key",
+          "lifetimeMs": 86400000,
+          "replayHeader": "Idempotency-Replayed",
+          "required": true
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-requires": [
+          {
+            "entry": "channelEditor",
+            "params": {
+              "allowed": ["owner", "editor"]
+            },
+            "right": "roles",
+            "subject": "scope.channel"
+          }
+        ],
+        "x-seampact-restricted-to": [
+          {
+            "direction": "output",
+            "pointer": "/effort",
+            "right": "tasks.seeEffort",
+            "schema": "Task",
+            "subject": "holderField.taskId"
+          }
+        ],
+        "x-seampact-scopes": [
+          {
+            "from": "path.channelId",
+            "scope": "channel"
+          }
+        ]
+      },
+      "path": "/v1/channels/{channelId}/tasks/{taskId}/assign"
+    },
+    "createTask": {
+      "method": "post",
+      "operation": {
+        "operationId": "createTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channelId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTask"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "Idempotency-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "discriminator": {
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/api.csrf_invalid"
+                    },
+                    {
+                      "$ref": "#/components/schemas/api.forbidden"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "api.csrf_invalid, api.forbidden",
+            "x-seampact-errors": [
+              {
+                "code": "api.csrf_invalid",
+                "derivedFrom": "csrf.cookieWrite"
+              },
+              {
+                "code": "api.forbidden",
+                "derivedFrom": "requirement.errors"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "scope.errors"
+              }
+            ]
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_in_progress"
+                }
+              }
+            },
+            "description": "api.idempotency_in_progress",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_in_progress",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.payload_too_large"
+                }
+              }
+            },
+            "description": "api.payload_too_large",
+            "x-seampact-errors": [
+              {
+                "code": "api.payload_too_large",
+                "derivedFrom": "body.limit"
+              }
+            ]
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unsupported_media_type"
+                }
+              }
+            },
+            "description": "api.unsupported_media_type",
+            "x-seampact-errors": [
+              {
+                "code": "api.unsupported_media_type",
+                "derivedFrom": "body.media"
+              }
+            ]
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_key_reused"
+                }
+              }
+            },
+            "description": "api.idempotency_key_reused",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_key_reused",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.rate_limited"
+                }
+              }
+            },
+            "description": "api.rate_limited",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              }
+            },
+            "x-seampact-errors": [
+              {
+                "code": "api.rate_limited",
+                "derivedFrom": "requirement.errors"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "csrfToken": [],
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-idempotency": {
+          "enforce": "boundary",
+          "header": "Idempotency-Key",
+          "lifetimeMs": 86400000,
+          "replayHeader": "Idempotency-Replayed",
+          "required": true
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-requires": [
+          {
+            "bucket": "write",
+            "entry": "writeThrottle",
+            "rule": "throttle"
+          },
+          {
+            "entry": "channelEditor",
+            "params": {
+              "allowed": ["owner", "editor"]
+            },
+            "right": "roles",
+            "subject": "scope.channel"
+          }
+        ],
+        "x-seampact-restricted-to": [
+          {
+            "direction": "input",
+            "input": "reject",
+            "params": {
+              "allowed": ["owner"]
+            },
+            "pointer": "/effort",
+            "right": "roles",
+            "schema": "CreateTask",
+            "subject": "scope.channel"
+          },
+          {
+            "direction": "output",
+            "pointer": "/effort",
+            "right": "tasks.seeEffort",
+            "schema": "Task",
+            "subject": "holderField.taskId"
+          }
+        ],
+        "x-seampact-scopes": [
+          {
+            "from": "path.channelId",
+            "scope": "channel"
+          }
+        ]
+      },
+      "path": "/v1/channels/{channelId}/tasks"
+    },
+    "deleteDraft": {
+      "method": "delete",
+      "operation": {
+        "operationId": "deleteDraft",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draftId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "Idempotency-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.csrf_invalid"
+                }
+              }
+            },
+            "description": "api.csrf_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.csrf_invalid",
+                "derivedFrom": "csrf.cookieWrite"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "member.notFound"
+              }
+            ]
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_in_progress"
+                }
+              }
+            },
+            "description": "api.idempotency_in_progress",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_in_progress",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_key_reused"
+                }
+              }
+            },
+            "description": "api.idempotency_key_reused",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_key_reused",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "csrfToken": [],
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-idempotency": {
+          "enforce": "boundary",
+          "header": "Idempotency-Key",
+          "lifetimeMs": 86400000,
+          "replayHeader": "Idempotency-Replayed",
+          "required": true
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-owner": "caller"
+      },
+      "path": "/v1/me/drafts/{draftId}"
+    },
+    "getChannel": {
+      "method": "get",
+      "operation": {
+        "operationId": "getChannel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channelId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Channel"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "scope.errors"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-scopes": [
+          {
+            "from": "path.channelId",
+            "scope": "channel"
+          }
+        ]
+      },
+      "path": "/v1/channels/{channelId}"
+    },
+    "getDraft": {
+      "method": "get",
+      "operation": {
+        "operationId": "getDraft",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draftId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "member.notFound"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-owner": "caller"
+      },
+      "path": "/v1/me/drafts/{draftId}"
+    },
+    "getPreferences": {
+      "method": "get",
+      "operation": {
+        "operationId": "getPreferences",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "If-None-Match",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": ["private, max-age=60"],
+                  "type": "string"
+                },
+                "x-seampact-cache-control": {
+                  "identified": "private, max-age=60"
+                }
+              },
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Redirection.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": ["private, max-age=60"],
+                  "type": "string"
+                },
+                "x-seampact-cache-control": {
+                  "identified": "private, max-age=60"
+                }
+              },
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "owner.caller"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-owner": "caller"
+      },
+      "path": "/v1/me/preferences"
+    },
+    "getTask": {
+      "method": "get",
+      "operation": {
+        "operationId": "getTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channelId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "member.notFound"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-restricted-to": [
+          {
+            "direction": "output",
+            "pointer": "/effort",
+            "right": "tasks.seeEffort",
+            "schema": "Task",
+            "subject": "holderField.taskId"
+          }
+        ],
+        "x-seampact-scopes": [
+          {
+            "from": "path.channelId",
+            "scope": "channel"
+          }
+        ]
+      },
+      "path": "/v1/channels/{channelId}/tasks/{taskId}"
+    },
+    "getTasksBatch": {
+      "method": "post",
+      "operation": {
+        "operationId": "getTasksBatch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channelId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetTasksBatchInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/Task"
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "scope.errors"
+              }
+            ]
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.payload_too_large"
+                }
+              }
+            },
+            "description": "api.payload_too_large",
+            "x-seampact-errors": [
+              {
+                "code": "api.payload_too_large",
+                "derivedFrom": "body.limit"
+              }
+            ]
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unsupported_media_type"
+                }
+              }
+            },
+            "description": "api.unsupported_media_type",
+            "x-seampact-errors": [
+              {
+                "code": "api.unsupported_media_type",
+                "derivedFrom": "body.media"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-restricted-to": [
+          {
+            "direction": "output",
+            "pointer": "/effort",
+            "right": "tasks.seeEffort",
+            "schema": "Task",
+            "subject": "holderField.taskId"
+          }
+        ],
+        "x-seampact-scopes": [
+          {
+            "from": "path.channelId",
+            "scope": "channel"
+          }
+        ]
+      },
+      "path": "/v1/channels/{channelId}/tasks/batch"
+    },
+    "health": {
+      "method": "get",
+      "operation": {
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [],
+        "x-seampact-access": {
+          "public": "Probes call it before any user exists."
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        }
+      },
+      "path": "/v1/health"
+    },
+    "listChannels": {
+      "method": "get",
+      "operation": {
+        "operationId": "listChannels",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Channel"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "Link": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-paging": {
+          "defaultLimit": 100,
+          "maxLimit": 100,
+          "overLimit": "reject",
+          "position": "cursor",
+          "roles": {
+            "cursor": "query.cursor",
+            "limit": "query.limit",
+            "sort": "query.sort"
+          },
+          "sortKeys": [],
+          "style": "cursor"
+        }
+      },
+      "path": "/v1/channels"
+    },
+    "listTasks": {
+      "method": "get",
+      "operation": {
+        "operationId": "listTasks",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channelId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/TaskState"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "style": "form"
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "items": {
+                "pattern": "^(?:createdAt|-createdAt)$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "Link": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "scope.errors"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-filtered-by": "tasks.read",
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-paging": {
+          "defaultLimit": 50,
+          "maxLimit": 50,
+          "overLimit": "reject",
+          "position": "cursor",
+          "roles": {
+            "cursor": "query.cursor",
+            "limit": "query.limit",
+            "sort": "query.sort"
+          },
+          "sortKeys": [
+            {
+              "key": "createdAt"
+            }
+          ],
+          "style": "cursor"
+        },
+        "x-seampact-restricted-to": [
+          {
+            "direction": "output",
+            "pointer": "/effort",
+            "right": "tasks.seeEffort",
+            "schema": "Task",
+            "subject": "holderField.taskId"
+          }
+        ],
+        "x-seampact-scopes": [
+          {
+            "from": "path.channelId",
+            "scope": "channel"
+          }
+        ]
+      },
+      "path": "/v1/channels/{channelId}/tasks"
+    },
+    "payments": {
+      "method": "post",
+      "operation": {
+        "operationId": "payments",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentEvent"
+              }
+            }
+          },
+          "required": true,
+          "x-seampact-raw-body": true
+        },
+        "responses": {
+          "204": {
+            "description": "Success."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.payload_too_large"
+                }
+              }
+            },
+            "description": "api.payload_too_large",
+            "x-seampact-errors": [
+              {
+                "code": "api.payload_too_large",
+                "derivedFrom": "body.limit"
+              }
+            ]
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unsupported_media_type"
+                }
+              }
+            },
+            "description": "api.unsupported_media_type",
+            "x-seampact-errors": [
+              {
+                "code": "api.unsupported_media_type",
+                "derivedFrom": "body.media"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "stripeSignature": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "stripe"
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        }
+      },
+      "path": "/v1/hooks/payments"
+    },
+    "purgeTask": {
+      "method": "post",
+      "operation": {
+        "operationId": "purgeTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channelId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "reauthToken": {
+                    "format": "password",
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string",
+                    "x-seampact-derived-from": {
+                      "derivation": "rule.proof",
+                      "from": [
+                        "api#/surfaces/app/routes/channels/member/routes/tasks/member/routes/purge/requires/0",
+                        "shared#/rules/recentAuth/proof"
+                      ]
+                    }
+                  }
+                },
+                "required": ["reauthToken"],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Success.",
+            "headers": {
+              "Idempotency-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "discriminator": {
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/api.reauthentication_required"
+                    },
+                    {
+                      "$ref": "#/components/schemas/api.unauthenticated"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "api.reauthentication_required, api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.reauthentication_required",
+                "derivedFrom": "requirement.errors"
+              },
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.csrf_invalid"
+                }
+              }
+            },
+            "description": "api.csrf_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.csrf_invalid",
+                "derivedFrom": "csrf.cookieWrite"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "member.notFound"
+              }
+            ]
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_in_progress"
+                }
+              }
+            },
+            "description": "api.idempotency_in_progress",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_in_progress",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.payload_too_large"
+                }
+              }
+            },
+            "description": "api.payload_too_large",
+            "x-seampact-errors": [
+              {
+                "code": "api.payload_too_large",
+                "derivedFrom": "body.limit"
+              }
+            ]
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unsupported_media_type"
+                }
+              }
+            },
+            "description": "api.unsupported_media_type",
+            "x-seampact-errors": [
+              {
+                "code": "api.unsupported_media_type",
+                "derivedFrom": "body.media"
+              }
+            ]
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_key_reused"
+                }
+              }
+            },
+            "description": "api.idempotency_key_reused",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_key_reused",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "csrfToken": [],
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-idempotency": {
+          "enforce": "boundary",
+          "header": "Idempotency-Key",
+          "lifetimeMs": 86400000,
+          "replayHeader": "Idempotency-Replayed",
+          "required": true
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-requires": [
+          {
+            "params": {
+              "intent": "purge_task"
+            },
+            "rule": "recentAuth"
+          }
+        ],
+        "x-seampact-scopes": [
+          {
+            "from": "path.channelId",
+            "scope": "channel"
+          }
+        ]
+      },
+      "path": "/v1/channels/{channelId}/tasks/{taskId}/purge"
+    },
+    "searchTasks": {
+      "method": "post",
+      "operation": {
+        "operationId": "searchTasks",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channelId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "firstPage": {
+                    "value": {
+                      "items": [
+                        {
+                          "createdAt": "2027-01-15T09:30:00Z",
+                          "state": "open",
+                          "taskId": "6f1c2a4e-8b1d-4c3a-9f2e-1d5b7a9c0e42",
+                          "title": "Write the brief",
+                          "version": 1
+                        }
+                      ],
+                      "total": 1
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/TaskSearchResult"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "discriminator": {
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/api.csrf_invalid"
+                    },
+                    {
+                      "$ref": "#/components/schemas/api.forbidden"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "api.csrf_invalid, api.forbidden",
+            "x-seampact-errors": [
+              {
+                "code": "api.csrf_invalid",
+                "derivedFrom": "csrf.cookieWrite"
+              },
+              {
+                "code": "api.forbidden",
+                "derivedFrom": "requirement.errors"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "scope.errors"
+              }
+            ]
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.payload_too_large"
+                }
+              }
+            },
+            "description": "api.payload_too_large",
+            "x-seampact-errors": [
+              {
+                "code": "api.payload_too_large",
+                "derivedFrom": "body.limit"
+              }
+            ]
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unsupported_media_type"
+                }
+              }
+            },
+            "description": "api.unsupported_media_type",
+            "x-seampact-errors": [
+              {
+                "code": "api.unsupported_media_type",
+                "derivedFrom": "body.media"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "csrfToken": [],
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Search the channel's tasks with a structured query.",
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-budget-ms": 300,
+        "x-seampact-idempotency": {
+          "exempt": "A read with a body; replaying it is harmless."
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-requires": [
+          {
+            "right": "tasks.read",
+            "subject": "scope.channel"
+          }
+        ],
+        "x-seampact-restricted-to": [
+          {
+            "direction": "output",
+            "pointer": "/items/*/effort",
+            "right": "tasks.seeEffort",
+            "schema": "TaskSearchResult",
+            "subject": "holderField.taskId"
+          }
+        ],
+        "x-seampact-scopes": [
+          {
+            "from": "path.channelId",
+            "scope": "channel"
+          }
+        ]
+      },
+      "path": "/v1/channels/{channelId}/tasks/search"
+    },
+    "updatePreferences": {
+      "method": "patch",
+      "operation": {
+        "operationId": "updatePreferences",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePreferences"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "Idempotency-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.csrf_invalid"
+                }
+              }
+            },
+            "description": "api.csrf_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.csrf_invalid",
+                "derivedFrom": "csrf.cookieWrite"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "owner.caller"
+              }
+            ]
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_in_progress"
+                }
+              }
+            },
+            "description": "api.idempotency_in_progress",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_in_progress",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.payload_too_large"
+                }
+              }
+            },
+            "description": "api.payload_too_large",
+            "x-seampact-errors": [
+              {
+                "code": "api.payload_too_large",
+                "derivedFrom": "body.limit"
+              }
+            ]
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unsupported_media_type"
+                }
+              }
+            },
+            "description": "api.unsupported_media_type",
+            "x-seampact-errors": [
+              {
+                "code": "api.unsupported_media_type",
+                "derivedFrom": "body.media"
+              }
+            ]
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_key_reused"
+                }
+              }
+            },
+            "description": "api.idempotency_key_reused",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_key_reused",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "csrfToken": [],
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-idempotency": {
+          "enforce": "boundary",
+          "header": "Idempotency-Key",
+          "lifetimeMs": 86400000,
+          "replayHeader": "Idempotency-Replayed",
+          "required": true
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-owner": "caller",
+        "x-seampact-restricted-to": [
+          {
+            "direction": "input",
+            "input": "strip",
+            "pointer": "/digest",
+            "right": "preferences.digest",
+            "schema": "UpdatePreferences"
+          }
+        ]
+      },
+      "path": "/v1/me/preferences"
+    },
+    "updateTask": {
+      "method": "patch",
+      "operation": {
+        "operationId": "updateTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channelId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTask"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            },
+            "description": "Success.",
+            "headers": {
+              "Idempotency-Replayed": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.schema_invalid"
+                }
+              }
+            },
+            "description": "api.schema_invalid",
+            "x-seampact-errors": [
+              {
+                "code": "api.schema_invalid",
+                "derivedFrom": "input.invalid"
+              }
+            ]
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unauthenticated"
+                }
+              }
+            },
+            "description": "api.unauthenticated",
+            "x-seampact-errors": [
+              {
+                "code": "api.unauthenticated",
+                "derivedFrom": "identity.authenticate"
+              }
+            ]
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "discriminator": {
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/api.csrf_invalid"
+                    },
+                    {
+                      "$ref": "#/components/schemas/api.forbidden"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "api.csrf_invalid, api.forbidden",
+            "x-seampact-errors": [
+              {
+                "code": "api.csrf_invalid",
+                "derivedFrom": "csrf.cookieWrite"
+              },
+              {
+                "code": "api.forbidden",
+                "derivedFrom": "requirement.errors"
+              }
+            ]
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.not_found"
+                }
+              }
+            },
+            "description": "api.not_found",
+            "x-seampact-errors": [
+              {
+                "code": "api.not_found",
+                "derivedFrom": "member.notFound"
+              }
+            ]
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "discriminator": {
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/api.idempotency_in_progress"
+                    },
+                    {
+                      "$ref": "#/components/schemas/state.conflict"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "api.idempotency_in_progress, state.conflict",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_in_progress",
+                "derivedFrom": "idempotency.write"
+              },
+              {
+                "code": "state.conflict",
+                "derivedFrom": "concurrency.version"
+              }
+            ]
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.payload_too_large"
+                }
+              }
+            },
+            "description": "api.payload_too_large",
+            "x-seampact-errors": [
+              {
+                "code": "api.payload_too_large",
+                "derivedFrom": "body.limit"
+              }
+            ]
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.unsupported_media_type"
+                }
+              }
+            },
+            "description": "api.unsupported_media_type",
+            "x-seampact-errors": [
+              {
+                "code": "api.unsupported_media_type",
+                "derivedFrom": "body.media"
+              }
+            ]
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.idempotency_key_reused"
+                }
+              }
+            },
+            "description": "api.idempotency_key_reused",
+            "x-seampact-errors": [
+              {
+                "code": "api.idempotency_key_reused",
+                "derivedFrom": "idempotency.write"
+              }
+            ]
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/api.internal"
+                }
+              }
+            },
+            "description": "api.internal",
+            "x-seampact-errors": [
+              {
+                "code": "api.internal",
+                "derivedFrom": "response.undeclared"
+              }
+            ]
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "csrfToken": [],
+            "sessionCookie": []
+          }
+        ],
+        "x-seampact-access": {
+          "identity": "user"
+        },
+        "x-seampact-concurrency": {
+          "field": "version",
+          "version": "body.expectedVersion"
+        },
+        "x-seampact-idempotency": {
+          "enforce": "boundary",
+          "header": "Idempotency-Key",
+          "lifetimeMs": 86400000,
+          "replayHeader": "Idempotency-Replayed",
+          "required": true
+        },
+        "x-seampact-maturity": {
+          "level": "provisional",
+          "source": "api"
+        },
+        "x-seampact-requires": [
+          {
+            "right": "tasks.update",
+            "subject": "path.taskId"
+          }
+        ],
+        "x-seampact-restricted-to": [
+          {
+            "direction": "output",
+            "pointer": "/effort",
+            "right": "tasks.seeEffort",
+            "schema": "Task",
+            "subject": "holderField.taskId"
+          },
+          {
+            "direction": "input",
+            "input": "reject",
+            "pointer": "/effort",
+            "right": "tasks.seeEffort",
+            "schema": "UpdateTask",
+            "subject": "path.taskId"
+          }
+        ],
+        "x-seampact-scopes": [
+          {
+            "from": "path.channelId",
+            "scope": "channel"
+          }
+        ]
+      },
+      "path": "/v1/channels/{channelId}/tasks/{taskId}"
+    }
+  }
+}

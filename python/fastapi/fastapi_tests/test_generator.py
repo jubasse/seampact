@@ -1,26 +1,20 @@
-"""The fastapi target found through its entry point, its refusals by name, and the generated placement importing and
-binding: `bind_<api>()` includes every contract route and adds the boundary as the outermost middleware."""
+"""The fastapi target found through its entry point, and its refusals by name."""
 
-import importlib
 import json
-from collections.abc import Callable, Mapping
+from collections.abc import Mapping
 from importlib import metadata
 from pathlib import Path
 
-import fastapi
 import pytest
 
 from seampact.codegen.refusals import ARTEFACT_SWITCH_FIX
 from seampact.fastapi.generator import FastApiGenerator
-from seampact.fastapi.runtime import ApiBinding, BindingError
 from seampact.ir.config.json_value import JsonValue
 from seampact.ir.read import read_ir
 from seampact.ir.run.discovery import InstalledTarget, discover_target
 from seampact.ir.run.generator import GenerationRefusedError
 
 from .test_golden import reference_entry
-
-_GOLDEN_PLACEMENT = "fastapi_tests.golden.reference.tasks.fastapi"
 
 
 def _ir_json(repository_root: Path) -> dict[str, object]:
@@ -192,32 +186,6 @@ def test_a_union_and_a_redirect_response_are_refused_by_name(repository_root: Pa
     get_task["responses"][0]["shape"] = "redirect"
 
     assert _refusal_codes(ir_json) == {"schema.union.unsupported", "response.redirect.unsupported"}
-
-
-def test_binding_includes_the_contract_routes_and_adds_the_boundary_outermost() -> None:
-    placement = importlib.import_module(_GOLDEN_PLACEMENT)
-    bind: Callable[..., None] = placement.bind_tasks
-    app = fastapi.FastAPI()
-    routes_before = list(app.routes)
-    handlers = placement.TasksHandlerFactories(
-        tasks=object, drafts=object, channels=object, preferences=object, app=object, hooks=object
-    )
-
-    bind(app, handlers=handlers)
-
-    assert len(app.routes) > len(routes_before)
-    assert isinstance(app.user_middleware[0].kwargs.get("binding"), ApiBinding)
-
-
-def test_binding_a_router_without_the_app_is_refused_with_its_fix() -> None:
-    placement = importlib.import_module(_GOLDEN_PLACEMENT)
-    bind: Callable[..., None] = placement.bind_tasks
-    handlers = placement.TasksHandlerFactories(
-        tasks=object, drafts=object, channels=object, preferences=object, app=object, hooks=object
-    )
-
-    with pytest.raises(BindingError, match="app="):
-        bind(fastapi.APIRouter(), handlers=handlers)
 
 
 def test_the_generator_names_the_identity_headers_it_leaves_to_the_handler(repository_root: Path) -> None:

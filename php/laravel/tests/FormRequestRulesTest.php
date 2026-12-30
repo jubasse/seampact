@@ -8,17 +8,16 @@ use Illuminate\Translation\ArrayLoader;
 use Illuminate\Translation\Translator;
 use Illuminate\Validation\Factory;
 use PHPUnit\Framework\TestCase;
+use Seampact\Behaviour\Native\GetTasksBatchRequest;
 use Seampact\Codegen\Runtime\ApiContract;
 use Seampact\Codegen\Runtime\WireCodec;
-use Seampact\Codegen\Tests\Support\ReferenceContract;
 use Seampact\Hooks\Field;
-use Seampact\Laravel\LaravelGenerator;
 use Seampact\Laravel\Runtime\ContractIssue;
 use Seampact\Laravel\Runtime\InputTree;
 
 /**
  * The rules a generated FormRequest returns, run in Laravel's validator over a decoded body: the getTasksBatch body
- * of the reference contract, with members added for the forms the reference body lacks (a member both optional and
+ * of `fixtures/behaviour/contract`, with a member of each form the rules treat apart (a member both optional and
  * nullable, a bounded integer, a number, a string with a length and a pattern, an integer with a step).
  */
 final class FormRequestRulesTest extends TestCase
@@ -28,47 +27,9 @@ final class FormRequestRulesTest extends TestCase
     private const CHANNEL_ID = '0b6e5d1c-8f0a-4c4e-9a7e-1f2d3c4b5a69';
     private const TASK_ID = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
 
-    private static string $generatedDirectory;
-
-    public static function setUpBeforeClass(): void
-    {
-        self::$generatedDirectory = sys_get_temp_dir() . '/seampact-laravel-rules-' . bin2hex(random_bytes(6));
-        $generator = new LaravelGenerator();
-        $ir = ReferenceContract::read(new LaravelGenerator(), self::withAddedMembers(ReferenceContract::kept(ReferenceContract::document(ReferenceContract::TASKS), ['getTasksBatch'])));
-
-        foreach ([self::NATIVE_NAMESPACE => [], self::CONSISTENT_NAMESPACE => ['rules' => 'seampact-consistent']] as $namespace => $options) {
-            $root = self::$generatedDirectory . '/' . str_replace('\\', '/', $namespace);
-            foreach ($generator->generate($ir, ReferenceContract::entry(LaravelGenerator::PACKAGE, 'tasks', $namespace, $options)) as $file) {
-                $target = "{$root}/{$file->path}";
-                if (!is_dir(dirname($target))) {
-                    mkdir(dirname($target), 0o700, true);
-                }
-                file_put_contents($target, $file->contents);
-            }
-        }
-
-        spl_autoload_register(static function (string $className): void {
-            $path = self::$generatedDirectory . '/' . str_replace('\\', '/', $className) . '.php';
-            if (str_starts_with($className, 'Seampact\\Behaviour\\') && is_file($path)) {
-                require $path;
-            }
-        });
-    }
-
-    public static function tearDownAfterClass(): void
-    {
-        $paths = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(self::$generatedDirectory, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
-        foreach ($paths as $path) {
-            if ($path instanceof \SplFileInfo) {
-                $path->isDir() ? rmdir($path->getPathname()) : unlink($path->getPathname());
-            }
-        }
-        rmdir(self::$generatedDirectory);
-    }
-
     public function testAMemberBothOptionalAndNullableIsAFieldAndKeepsNullApartFromAbsent(): void
     {
-        $schema = (string) file_get_contents(self::$generatedDirectory . '/Seampact/Behaviour/Native/Schemas/GetTasksBatchInput.php');
+        $schema = (string) file_get_contents(__DIR__ . '/fixtures/behaviour/generated/Native/Schemas/GetTasksBatchInput.php');
         self::assertStringContainsString('public Field $note,', $schema);
         self::assertStringContainsString('@param  Field<string>  $note', $schema);
 
@@ -186,13 +147,11 @@ final class FormRequestRulesTest extends TestCase
     public function testNativeRuleFailuresAreNamedWithTheirContractRules(): void
     {
         $failed = $this->failed(['ids' => [], 'count' => 11, 'label' => 'label-without-prefix']);
-        $requestClass = self::NATIVE_NAMESPACE . '\\GetTasksBatchRequest';
-        $names = constant("{$requestClass}::NATIVE_RULE_NAMES");
-        self::assertIsArray($names);
+        $names = GetTasksBatchRequest::NATIVE_RULE_NAMES;
 
         self::assertSame(['body.count' => ['Lte'], 'body.label' => ['Regex']], $failed);
-        self::assertSame(['Numeric' => 'type', 'Gte' => 'minimum', 'Lte' => 'maximum'], $names['body.count'] ?? null);
-        self::assertSame('pattern', is_array($names['body.label'] ?? null) ? ($names['body.label']['Regex'] ?? null) : null);
+        self::assertSame(['Numeric' => 'type', 'Gte' => 'minimum', 'Lte' => 'maximum'], $names['body.count']);
+        self::assertSame('pattern', $names['body.label']['Regex']);
     }
 
     /**
@@ -248,8 +207,8 @@ final class FormRequestRulesTest extends TestCase
     }
 
     /**
-     * Runs the generated request's rules over `$json`; the generated request is loaded at run time, so its rules are
-     * read through checks.
+     * Runs the generated request's rules over `$json`; the request class is named by its namespace, so its rules
+     * are read through checks.
      *
      * @param array<string, string> $path
      * @param array<string, string> $query
@@ -271,19 +230,5 @@ final class FormRequestRulesTest extends TestCase
         $issues = array_map(static fn (ContractIssue $issue): array => [$issue->in, $issue->pointer, $issue->rule], $tree->issues());
 
         return [$issues, $validator];
-    }
-
-    private static function withAddedMembers(\stdClass $document): \stdClass
-    {
-        return ReferenceContract::withBatchInputMembers($document, [
-            ['note', true, true, ['kind' => 'scalar', 'type' => 'string', 'refinements' => new \stdClass()]],
-            ['count', true, false, ['kind' => 'scalar', 'type' => 'integer', 'refinements' => ['minimum' => '1', 'maximum' => '10']]],
-            ['ratio', true, false, ['kind' => 'scalar', 'type' => 'number', 'refinements' => new \stdClass()]],
-            ['label', true, false, ['kind' => 'scalar', 'type' => 'string', 'refinements' => ['minLength' => 5, 'pattern' => ['source' => '^tag-', 'normalized' => '^tag-']]]],
-            ['step', true, false, ['kind' => 'scalar', 'type' => 'integer', 'refinements' => ['multipleOf' => '3']]],
-            ['halfStep', true, false, ['kind' => 'scalar', 'type' => 'integer', 'refinements' => ['multipleOf' => '2.5']]],
-            ['payload', true, false, ['kind' => 'opaque', 'reason' => 'any webhook payload', 'origin' => ['layer' => 'api', 'pointer' => '/schemas/GetTasksBatchInput/properties/payload']]],
-            ['nullablePayload', true, true, ['kind' => 'opaque', 'reason' => 'any webhook payload', 'origin' => ['layer' => 'api', 'pointer' => '/schemas/GetTasksBatchInput/properties/nullablePayload']]],
-        ]);
     }
 }

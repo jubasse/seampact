@@ -31,7 +31,7 @@ from seampact.hooks import (
     scope_resolution,
 )
 
-GOLDEN_API: Final = "fastapi_tests.golden.reference.tasks"
+GOLDEN_API: Final = "fastapi_tests.generated.reference.tasks"
 USER_IDENTITY: Final = "user"
 CALLER_ID: Final = uuid.UUID("30000000-0000-4000-8000-000000000001")
 NEXT_CURSOR: Final = "cursor-of-the-next-page"

@@ -8,10 +8,6 @@ use Illuminate\Config\Repository;
 use Illuminate\Foundation\Application;
 use PHPUnit\Framework\TestCase;
 use Seampact\Golden\Tasks\Laravel\TasksSeampactServiceProvider;
-use Seampact\Codegen\Tests\Support\ReferenceContract;
-use Seampact\Ir\Write\GeneratedFile;
-use Seampact\Laravel\LaravelGenerator;
-use Seampact\Laravel\RouteTable;
 
 /**
  * The `config/seampact/<api>.php` an app publishes once: a later change of the entry's options still reaches it, and
@@ -19,13 +15,12 @@ use Seampact\Laravel\RouteTable;
  */
 final class PublishedConfigTest extends TestCase
 {
-    private const NAMESPACE = 'App\\Generated';
     private const RESPONSES_VARIABLE = 'SEAMPACT_TASKS_RESPONSES';
 
     public function testThePublishedFileDoesNotFreezeTheOptionsItWasGeneratedWith(): void
     {
-        $withDefaults = self::configFile([]);
-        $withChangedOptions = self::configFile(['responses' => 'warn', 'bodyValidation' => true, 'frameworkEtag' => 'keep', 'catchAll' => false]);
+        $withDefaults = self::configFile('Native');
+        $withChangedOptions = self::configFile('ChangedOptions');
 
         self::assertSame($withDefaults, $withChangedOptions, 'A published config file would shadow the regenerated options with the old ones.');
     }
@@ -73,13 +68,12 @@ final class PublishedConfigTest extends TestCase
         $_SERVER[$name] = $value;
     }
 
-    /** @param array<string, mixed> $options */
-    private static function configFile(array $options): string
+    /** The config file of `$entry`, without the entry's own namespace: the rest does not depend on its options. */
+    private static function configFile(string $entry): string
     {
-        $generator = new LaravelGenerator();
-        $files = $generator->generate(ReferenceContract::core(new LaravelGenerator()), ReferenceContract::entry(LaravelGenerator::PACKAGE, 'tasks', self::NAMESPACE, $options));
-        $config = array_values(array_filter($files, static fn (GeneratedFile $file): bool => $file->path === RouteTable::CONFIG_FILE));
+        $config = (string) file_get_contents(__DIR__ . "/fixtures/behaviour/generated/{$entry}/config.php");
+        self::assertStringContainsString("Seampact\\Behaviour\\{$entry}\\", $config);
 
-        return $config === [] ? self::fail('The generation wrote no ' . RouteTable::CONFIG_FILE . '.') : $config[0]->contents;
+        return str_replace("Seampact\\Behaviour\\{$entry}\\", '', $config);
     }
 }

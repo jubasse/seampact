@@ -20,7 +20,7 @@ Nothing to add: the `drf` target writes the classes. Its one option for validati
 
 A schema is a frozen dataclass in `schemas.py`. For the `CreateTask` schema of the [overview](README.md):
 
-<!-- excerpt: python/drf/drf_tests/golden/reference/tasks/schemas.py -->
+<!-- excerpt: python/drf/drf_tests/generated/reference/tasks/schemas.py -->
 ```python
 @_dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class CreateTask:
@@ -30,7 +30,7 @@ class CreateTask:
 
 Each input is a serializer in `drf.py`, built from the contract:
 
-<!-- excerpt: python/drf/drf_tests/golden/reference/tasks/drf.py -->
+<!-- excerpt: python/drf/drf_tests/generated/reference/tasks/drf.py -->
 ```python
 class CreateTaskSerializer(_drf_runtime.ContractSerializer):
     """The fields of schema 'CreateTask', built in get_fields()."""

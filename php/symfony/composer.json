@@ -74,7 +74,8 @@
     "psr-4": {
       "Seampact\\Symfony\\Tests\\": "tests/",
       "Seampact\\Codegen\\Tests\\Support\\": "../codegen/tests/Support/",
-      "Seampact\\Golden\\": "tests/golden/"
+      "Seampact\\Behaviour\\": "tests/fixtures/behaviour/generated/",
+      "Seampact\\Golden\\": "tests/fixtures/generated/"
     }
   },
   "extra": {

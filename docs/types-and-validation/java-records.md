@@ -12,7 +12,7 @@ Nothing to add: the Gradle or Maven plugin writes the records under the `schemas
 
 For the `CreateTask` schema of the [overview](README.md):
 
-<!-- excerpt: jvm/seampact-spring-boot/src/test/golden/com/example/tasks/api/schemas/CreateTask.java -->
+<!-- excerpt: jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/CreateTask.java -->
 ```java
 import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.validation.constraints.Min;

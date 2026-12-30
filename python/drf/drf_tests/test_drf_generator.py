@@ -1,28 +1,16 @@
 """The DRF target: the reference contract against its golden packages, which ruff, `ruff format --check` and
 `mypy --strict` with the Django and DRF stubs check as the generated code of an app, on Django 5.2 and 6.x; the
-generated package imported and routed; the options and forms the target refuses by name; its discovery through the
-`seampact.generators` entry point. Set `SEAMPACT_UPDATE_GOLDEN=1` to write the golden packages again."""
+options and forms the target refuses by name; its discovery through the `seampact.generators` entry point. Set
+`SEAMPACT_UPDATE_GOLDEN=1` to write the golden packages again."""
 
-import importlib
-import importlib.util
 import json
-import logging
 import os
-import sys
-import uuid
-from datetime import UTC, date, datetime, timedelta
-from http import HTTPStatus
 from importlib import metadata
 from pathlib import Path
-from types import ModuleType
 
 import pytest
-from django.test import RequestFactory
-from django.urls import URLPattern, get_resolver, reverse
-from rest_framework.exceptions import ValidationError
 
 from seampact.drf.generator import DrfGenerator
-from seampact.drf.runtime import TypedValueField
 from seampact.drf.serializer_fields import RulesMode
 from seampact.ir.config.json_value import JsonValue
 from seampact.ir.model import ContractIR
@@ -32,7 +20,7 @@ from seampact.ir.run.generator import GenerationRefusedError, TargetEntry
 from seampact.ir.run.matrix_framework import python_targets
 from seampact.ir.write import GeneratedFile
 
-_GOLDEN = Path(__file__).parent / "golden" / "reference"
+_GOLDEN = Path(__file__).parent / "generated" / "reference"
 _UPDATE = os.environ.get("SEAMPACT_UPDATE_GOLDEN") == "1"
 
 
@@ -78,22 +66,6 @@ def write_package(files: list[GeneratedFile], directory: Path) -> None:
         (directory / file.path).write_text(file.contents, encoding="utf-8")
 
 
-def imported_package(directory: Path, name: str) -> ModuleType:
-    """The package in `directory`, imported as `name`; its `drf` and `urls` modules imported too."""
-    spec = importlib.util.spec_from_file_location(
-        name, directory / "__init__.py", submodule_search_locations=[str(directory)]
-    )
-    assert spec is not None and spec.loader is not None
-    package = importlib.util.module_from_spec(spec)
-    sys.modules[name] = package
-    spec.loader.exec_module(package)
-
-    for module in ("drf", "urls", "django", "settings"):
-        importlib.import_module(f"{name}.{module}")
-
-    return package
-
-
 @pytest.mark.parametrize(("api", "package"), [("tasks", "tasks"), ("tasksService", "tasks_service")])
 def test_the_reference_contract_matches_its_golden_package(repository_root: Path, api: str, package: str) -> None:
     files = generated_files(contract(reference_ir(repository_root, api)))
@@ -112,18 +84,6 @@ def test_the_reference_contract_matches_its_golden_package(repository_root: Path
         assert file.contents == (directory / file.path).read_text(encoding="utf-8"), (
             f"{directory / file.path} differs; run with SEAMPACT_UPDATE_GOLDEN=1"
         )
-
-
-def test_the_golden_package_imports_and_routes_each_contract_path() -> None:
-    imported_package(_GOLDEN / "tasks", "seampact_drf_golden_tasks")
-    urls = importlib.import_module("seampact_drf_golden_tasks.urls")
-    patterns = [pattern for pattern in urls.urlpatterns if isinstance(pattern, URLPattern)]
-    resolver = get_resolver("seampact_drf_golden_tasks.urls")
-    match = resolver.resolve("/v1/channels/7/tasks/search")
-
-    assert len(patterns) == len(urls.urlpatterns)
-    assert match.url_name == "seampact.tasks.searchTasks"
-    assert resolver.resolve("/v1/channels/7/tasks/8").kwargs == {"path_channel_id": "7", "path_task_id": "8"}
 
 
 def test_seampact_consistent_rules_are_generated_validators(repository_root: Path) -> None:
@@ -173,24 +133,15 @@ def _serializer_attributes_ir(repository_root: Path) -> dict[str, JsonValue]:
 _SERIALIZER_ATTRIBUTES = ("data", "errors", "fields")
 
 
-def test_members_named_like_serializer_attributes_validate_and_type_check(repository_root: Path) -> None:
+def test_members_named_like_serializer_attributes_match_their_golden_package(repository_root: Path) -> None:
     files = generated_files(contract(_serializer_attributes_ir(repository_root)))
-    directory = Path(__file__).parent / "golden" / "serializer_attributes" / "tasks"
+    directory = Path(__file__).parent / "generated" / "serializer_attributes" / "tasks"
 
     if _UPDATE:
         write_package(files, directory)
 
     for file in files:
         assert file.contents == (directory / file.path).read_text(encoding="utf-8"), f"{file.path} differs"
-
-    imported_package(directory, "seampact_drf_golden_serializer_attributes")
-    drf = importlib.import_module("seampact_drf_golden_serializer_attributes.drf")
-    body = {"title": "Plan", "data": "d", "errors": "e", "fields": "f"}
-    serializer = drf.CreateTaskSerializer(data=body)
-
-    assert serializer.is_valid(), serializer.errors
-    assert {name: serializer.validated_data[name] for name in body} == body
-    assert serializer.data["data"] == "d"
 
 
 @pytest.mark.parametrize(
@@ -329,90 +280,6 @@ def test_the_matrix_checks_drf_by_major_with_django_as_a_companion() -> None:
     assert drf.frameworks[1].unit_of(6, 1) == "6"
 
 
-def _golden_tasks() -> ModuleType:
-    name = "seampact_drf_golden_tasks"
-
-    return sys.modules.get(name) or imported_package(_GOLDEN / "tasks", name)
-
-
-def _drf_of_golden_tasks() -> ModuleType:
-    _golden_tasks()
-
-    return importlib.import_module("seampact_drf_golden_tasks.drf")
-
-
-def test_an_empty_string_runs_every_string_rule() -> None:
-    drf = _drf_of_golden_tasks()
-    empty_title = drf.CreateTaskSerializer(data={"title": ""})
-    empty_sort = drf.ListTasksQuerySerializer(data={"sort": [""]})
-
-    assert not empty_title.is_valid()
-    assert empty_title.errors["title"][0].code == "min_length"
-    assert not empty_sort.is_valid()
-    assert empty_sort.errors["sort"][0][0].code == "pattern"
-
-
-@pytest.mark.parametrize("title", ["a\u0000", "a\ud800", " padded "])
-def test_a_contract_string_is_kept_as_sent(title: str) -> None:
-    serializer = _drf_of_golden_tasks().CreateTaskSerializer(data={"title": title})
-
-    assert serializer.is_valid(), serializer.errors
-    assert serializer.validated_data["title"] == title
-
-
-def test_every_route_name_reverses_to_its_operation_path(repository_root: Path) -> None:
-    _golden_tasks()
-    routes = importlib.import_module("seampact_drf_golden_tasks.routes")
-    urlconf = "seampact_drf_golden_tasks.urls"
-    resolver = get_resolver(urlconf)
-    names = [value for key, value in vars(routes.TasksRouteNames).items() if key.isupper()]
-
-    assert len(names) == len(contract(reference_ir(repository_root, "tasks")).operations)
-    for name in names:
-        candidates = resolver.reverse_dict.getlist(name)
-        assert candidates, f"{name} is not registered"
-        parameters = candidates[0][0][0][1]
-        path = reverse(name, urlconf=urlconf, kwargs={parameter: "x" for parameter in parameters})
-        assert resolver.resolve(path).url_name == name
-
-
-def _renamed_draft_parameter(repository_root: Path, parameter: str) -> dict[str, JsonValue]:
-    """The reference contract whose draft operations name their path parameter `parameter`."""
-    ir = reference_ir(repository_root, "tasks")
-    operations = ir["operations"]
-    assert isinstance(operations, list)
-
-    for operation in operations:
-        assert isinstance(operation, dict) and isinstance(operation["path"], str)
-        params = operation["params"]
-        assert isinstance(params, dict) and isinstance(params["path"], list)
-
-        if operation["path"] == "/v1/me/drafts/{draftId}":
-            operation["path"] = "/v1/me/drafts/{" + parameter + "}"
-            draft = params["path"][0]
-            assert isinstance(draft, dict)
-            draft["name"] = parameter
-
-    return ir
-
-
-@pytest.mark.parametrize("parameter", ["request", "self"])
-def test_a_path_parameter_named_like_a_view_argument_reaches_the_view(
-    repository_root: Path, tmp_path: Path, parameter: str, caplog: pytest.LogCaptureFixture
-) -> None:
-    package = f"seampact_drf_parameter_{parameter}"
-    write_package(generated_files(contract(_renamed_draft_parameter(repository_root, parameter))), tmp_path / package)
-    imported_package(tmp_path / package, package)
-    match = get_resolver(f"{package}.urls").resolve("/v1/me/drafts/7")
-
-    # The view runs until the admission step, which fails closed without the boundary's mark.
-    with caplog.at_level(logging.ERROR, logger="seampact.tasks"):
-        response = match.func(RequestFactory().get("/v1/me/drafts/7"), *match.args, **match.kwargs)
-
-    assert response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR
-    assert "without the boundary's mark" in caplog.text
-
-
 def _query_parameters(repository_root: Path, operation_id: str, names: list[str]) -> dict[str, JsonValue]:
     """The reference contract whose operation `operation_id` gains a text query parameter per name."""
     ir = reference_ir(repository_root, "tasks")
@@ -513,66 +380,6 @@ def test_a_form_no_python_target_serves_is_refused_by_the_drf_target(repository_
         generated_files(contract(ir_json))
 
     assert {problem.code for problem in refused.value.problems} == {"upstream.unsupported"}
-
-
-def test_the_date_field_refuses_a_date_time() -> None:
-    field = TypedValueField(date)
-
-    with pytest.raises(ValidationError):
-        field.run_validation(datetime(2026, 1, 2, tzinfo=UTC))
-
-    assert field.run_validation(date(2026, 1, 2)) == date(2026, 1, 2)
-
-
-def test_the_handler_reads_the_time_left_from_the_requests_deadline(repository_root: Path, tmp_path: Path) -> None:
-    name = "seampact_drf_deadline_tasks_service"
-    write_package(generated_files(contract(reference_ir(repository_root, "tasksService"))), tmp_path / name)
-    operations = imported_package(tmp_path / name, name).operations
-    schemas = sys.modules[f"{name}.schemas"]
-    now = datetime(2026, 10, 18, 9, 0, tzinfo=UTC)
-    path = operations.GetTaskPath(channel_id=uuid.uuid4(), task_id=uuid.uuid4())
-    headers = operations.GetTaskHeaders(x_deadline="2026-10-18T09:00:00.300Z")
-    principal = schemas.ServicePrincipal(service=schemas.Service.CATALOG, user_id=uuid.uuid4())
-    request = operations.GetTaskRequest(input=operations.GetTaskInput(path=path, headers=headers), principal=principal)
-
-    deadline = getattr(request, "deadline", None)
-
-    assert deadline is not None
-    assert deadline.remaining_ms(now) == 300
-    assert deadline.remaining_ms(now + timedelta(seconds=1)) == 0
-
-
-def test_a_deadline_header_typed_as_a_date_time_gives_the_request_its_deadline(
-    repository_root: Path, tmp_path: Path
-) -> None:
-    ir_json = reference_ir(repository_root, "tasksService")
-    operations_json = ir_json["operations"]
-    assert isinstance(operations_json, list)
-
-    for operation_json in operations_json:
-        assert isinstance(operation_json, dict)
-        params = operation_json.get("params")
-        headers = params.get("header", []) if isinstance(params, dict) else []
-        assert isinstance(headers, list)
-
-        for header in headers:
-            if isinstance(header, dict) and header.get("name") == "X-Deadline":
-                header["type"] = {"kind": "scalar", "refinements": {}, "type": "string", "format": "date-time"}
-
-    name = "seampact_drf_date_time_deadline_tasks_service"
-    write_package(generated_files(contract(ir_json)), tmp_path / name)
-    operations = imported_package(tmp_path / name, name).operations
-    schemas = sys.modules[f"{name}.schemas"]
-    now = datetime(2026, 10, 18, 9, 0, tzinfo=UTC)
-    path = operations.GetTaskPath(channel_id=uuid.uuid4(), task_id=uuid.uuid4())
-    headers = operations.GetTaskHeaders(x_deadline=now + timedelta(milliseconds=300))
-    principal = schemas.ServicePrincipal(service=schemas.Service.CATALOG, user_id=uuid.uuid4())
-    request = operations.GetTaskRequest(input=operations.GetTaskInput(path=path, headers=headers), principal=principal)
-
-    deadline = getattr(request, "deadline", None)
-
-    assert deadline is not None
-    assert deadline.remaining_ms(now) == 300
 
 
 def test_an_entry_whose_target_has_no_matrix_row_is_refused_by_name(repository_root: Path) -> None:

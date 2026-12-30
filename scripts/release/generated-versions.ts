@@ -45,29 +45,54 @@ const PHPUNIT_UPDATE = "SEAMPACT_UPDATE_GOLDEN=1 vendor/bin/phpunit tests/Golden
 
 export const GOLDEN_TREES: readonly GoldenTree[] = [
   {
-    directory: "python/drf/drf_tests/golden",
+    directory: "python/drf/drf_tests/generated",
     form: PYTHON_GENERATED_BY,
     regenerate: `${PYTEST_UPDATE} drf/drf_tests/test_drf_generator.py`,
   },
   {
-    directory: "python/fastapi/fastapi_tests/golden",
+    directory: "python/drf/drf_tests/behaviour/generated",
+    form: PYTHON_GENERATED_BY,
+    regenerate: "with the seampact binary, from the config beside it",
+  },
+  {
+    directory: "python/fastapi/fastapi_tests/generated",
     form: PYTHON_GENERATED_BY,
     regenerate: `${PYTEST_UPDATE} fastapi/fastapi_tests/test_golden.py`,
   },
   {
-    directory: "python/ninja/ninja_tests/golden",
+    directory: "python/fastapi/fastapi_tests/behaviour/generated",
+    form: PYTHON_GENERATED_BY,
+    regenerate: "with the seampact binary, from the config beside it",
+  },
+  {
+    directory: "python/ninja/ninja_tests/generated",
     form: PYTHON_GENERATED_BY,
     regenerate: `${PYTEST_UPDATE} ninja/ninja_tests/test_golden.py`,
   },
   {
-    directory: "php/laravel/tests/golden",
+    directory: "python/ninja/ninja_tests/behaviour/generated",
+    form: PYTHON_GENERATED_BY,
+    regenerate: "with the seampact binary, from the config beside it",
+  },
+  {
+    directory: "php/laravel/tests/fixtures/generated",
     form: PHP_GENERATED_BY,
     regenerate: `from php/laravel/: ${PHPUNIT_UPDATE}`,
   },
   {
-    directory: "php/symfony/tests/golden",
+    directory: "php/laravel/tests/fixtures/behaviour/generated",
+    form: PHP_GENERATED_BY,
+    regenerate: "with the seampact binary, from the contract and the config beside it",
+  },
+  {
+    directory: "php/symfony/tests/fixtures/generated",
     form: PHP_GENERATED_BY,
     regenerate: `from php/symfony/: ${PHPUNIT_UPDATE}`,
+  },
+  {
+    directory: "php/symfony/tests/fixtures/behaviour/generated",
+    form: PHP_GENERATED_BY,
+    regenerate: "with the seampact binary, from the contract and the config beside it",
   },
   {
     directory: "php/api-platform/tests/golden",
@@ -75,12 +100,12 @@ export const GOLDEN_TREES: readonly GoldenTree[] = [
     regenerate: `from php/api-platform/: ${PHPUNIT_UPDATE}`,
   },
   {
-    directory: "jvm/seampact-spring-boot/src/test/golden",
+    directory: "jvm/seampact-spring-runtime/src/generatedCode/generated/java",
     form: JAVA_GENERATOR_VERSION,
     regenerate: "from jvm/: ./gradlew :seampact-spring-boot:test -PupdateGolden",
   },
   {
-    directory: "jvm/seampact-spring-boot/src/test/golden-opt-ins",
+    directory: "jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java",
     form: JAVA_GENERATOR_VERSION,
     regenerate: "from jvm/: ./gradlew :seampact-spring-boot:test -PupdateGolden",
   },

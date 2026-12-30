@@ -10,9 +10,9 @@ from mypy import api as mypy_api
 
 _PYTHON: Final = Path(__file__).resolve().parents[2]
 _GOLDEN_ROOTS: Final = {
-    "fastapi": _PYTHON / "fastapi/fastapi_tests/golden/reference",
-    "drf": _PYTHON / "drf/drf_tests/golden/reference",
-    "ninja": _PYTHON / "ninja/ninja_tests/golden/reference",
+    "fastapi": _PYTHON / "fastapi/fastapi_tests/generated/reference",
+    "drf": _PYTHON / "drf/drf_tests/generated/reference",
+    "ninja": _PYTHON / "ninja/ninja_tests/generated/reference",
 }
 _PROTOCOL: Final = "TasksEndpoints"
 _HANDLER_SIGNATURE: Final = re.compile(r"def (\w+)\(\s*self, request: (\w+)Request")

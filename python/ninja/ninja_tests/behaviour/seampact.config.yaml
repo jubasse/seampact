@@ -1,0 +1,15 @@
+outDir: generated
+openapi: none
+sources:
+  contract: { path: ../../../../fixtures/reference }
+targets:
+  - id: tasks-sync
+    out: rules_sync/tasks
+    use: ninja
+    api: tasks
+    options: { inputRules: true, views: sync }
+  - id: tasks-async
+    out: rules_async/tasks
+    use: ninja
+    api: tasks
+    options: { inputRules: true, views: async }

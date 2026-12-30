@@ -1,0 +1,9 @@
+outDir: generated
+openapi: none
+sources:
+  contract: { path: ./contract }
+targets:
+  - { id: native, out: Native, use: symfony, api: tasks }
+  - { id: consistent, out: Consistent, use: symfony, api: tasks, options: { rules: seampact-consistent } }
+  - { id: mounted, out: Mounted, use: symfony, api: tasks, mount: /api }
+  - { id: hooksOff, out: HooksOff, use: symfony, api: tasks, artefacts: { bootCheck: { hooks: 'off' } } }

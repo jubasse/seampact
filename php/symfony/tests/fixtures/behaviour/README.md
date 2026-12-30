@@ -1,0 +1,1 @@
+Frozen test data: `generated/` is what the `seampact` binary wrote once from `contract/` and `seampact.config.yaml`, for the runtime tests of forms the trees of `../generated` lack. After that run, the version in `GENERATED_BY` was set to the release stamp and the manifests were removed.

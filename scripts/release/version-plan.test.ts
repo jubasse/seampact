@@ -88,16 +88,21 @@ const JAVA_BINDING =
   'final class TasksSeampactBinding {\n    @Override\n    public String generatorVersion() {\n        return "0.0.0";\n    }\n}\n';
 
 const GOLDEN_SOURCES: Record<string, string> = {
-  "python/drf/drf_tests/golden/reference/tasks/contract.py": PYTHON_CONTRACT,
-  "python/drf/drf_tests/golden/reference/tasks/__init__.py": "",
-  "python/fastapi/fastapi_tests/golden/reference/tasks/fastapi.py": PYTHON_PLACEMENT,
-  "python/ninja/ninja_tests/golden/reference/tasks/contract.py": PYTHON_CONTRACT,
-  "php/laravel/tests/golden/Tasks/Laravel/TasksContract.php": PHP_CONTRACT,
-  "php/symfony/tests/golden/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
+  "python/drf/drf_tests/generated/reference/tasks/contract.py": PYTHON_CONTRACT,
+  "python/drf/drf_tests/behaviour/generated/tasks/contract.py": PYTHON_CONTRACT,
+  "python/drf/drf_tests/generated/reference/tasks/__init__.py": "",
+  "python/fastapi/fastapi_tests/generated/reference/tasks/fastapi.py": PYTHON_PLACEMENT,
+  "python/fastapi/fastapi_tests/behaviour/generated/tasks/fastapi.py": PYTHON_PLACEMENT,
+  "python/ninja/ninja_tests/generated/reference/tasks/contract.py": PYTHON_CONTRACT,
+  "python/ninja/ninja_tests/behaviour/generated/rules_sync/tasks/contract.py": PYTHON_CONTRACT,
+  "php/laravel/tests/fixtures/generated/Tasks/Laravel/TasksContract.php": PHP_CONTRACT,
+  "php/laravel/tests/fixtures/behaviour/generated/Mounted/Laravel/TasksContract.php": PHP_CONTRACT,
+  "php/symfony/tests/fixtures/generated/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
+  "php/symfony/tests/fixtures/behaviour/generated/Mounted/Symfony/TasksContract.php": PHP_CONTRACT,
   "php/api-platform/tests/golden/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
-  "jvm/seampact-spring-boot/src/test/golden/com/example/tasks/TasksSeampactBinding.java":
+  "jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/TasksSeampactBinding.java":
     JAVA_BINDING,
-  "jvm/seampact-spring-boot/src/test/golden-opt-ins/com/example/optins/TasksSeampactBinding.java":
+  "jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/TasksSeampactBinding.java":
     JAVA_BINDING,
 };
 
@@ -250,19 +255,19 @@ describe("the release stamp", () => {
 
     stamp(root, RELEASE);
 
-    expect(readTreeFile(root, "python/drf/drf_tests/golden/reference/tasks/contract.py")).toBe(
+    expect(readTreeFile(root, "python/drf/drf_tests/generated/reference/tasks/contract.py")).toBe(
       PYTHON_CONTRACT.replace("0.0.0-dev", RELEASE),
     );
     expect(
-      readTreeFile(root, "python/fastapi/fastapi_tests/golden/reference/tasks/fastapi.py"),
+      readTreeFile(root, "python/fastapi/fastapi_tests/generated/reference/tasks/fastapi.py"),
     ).toBe(PYTHON_PLACEMENT.replace("0.0.0-dev", RELEASE));
-    expect(readTreeFile(root, "php/laravel/tests/golden/Tasks/Laravel/TasksContract.php")).toBe(
-      PHP_CONTRACT.replace("0.0.0-dev", RELEASE),
-    );
+    expect(
+      readTreeFile(root, "php/laravel/tests/fixtures/generated/Tasks/Laravel/TasksContract.php"),
+    ).toBe(PHP_CONTRACT.replace("0.0.0-dev", RELEASE));
     expect(
       readTreeFile(
         root,
-        "jvm/seampact-spring-boot/src/test/golden/com/example/tasks/TasksSeampactBinding.java",
+        "jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/TasksSeampactBinding.java",
       ),
     ).toBe(JAVA_BINDING.replace('"0.0.0"', `"${RELEASE}"`));
     expect(readTreeFile(root, "scripts/consumers/targets/spring-boot/maven/pom.xml")).toBe(
@@ -275,12 +280,12 @@ describe("the release stamp", () => {
 
     writeTreeFile(
       root,
-      "php/symfony/tests/golden/Tasks/Symfony/TasksContract.php",
+      "php/symfony/tests/fixtures/generated/Tasks/Symfony/TasksContract.php",
       '<?php\nfinal class TasksContract\n{\n    public const GENERATED_BY = "0.0.0-dev";\n}\n',
     );
 
     expect(() => releaseVersionEdits(root, RELEASE)).toThrow(
-      "php/symfony/tests/golden has no file the stamp can read GENERATED_BY from",
+      "php/symfony/tests/fixtures/generated has no file the stamp can read GENERATED_BY from",
     );
   });
 
@@ -451,10 +456,10 @@ describe("the version check", () => {
       `scripts/consumers/targets/spring-boot/maven/pom.xml: seampact.version is "0.0.0", not "${RELEASE}"`,
     );
     expect(pending).toContain(
-      `python/ninja/ninja_tests/golden/reference/tasks/contract.py: the generator version is "0.0.0-dev", not "${RELEASE}"`,
+      `python/ninja/ninja_tests/generated/reference/tasks/contract.py: the generator version is "0.0.0-dev", not "${RELEASE}"`,
     );
     expect(pending).toContain(
-      `jvm/seampact-spring-boot/src/test/golden-opt-ins/com/example/optins/TasksSeampactBinding.java: generatorVersion() is "0.0.0", not "${RELEASE}"`,
+      `jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/TasksSeampactBinding.java: generatorVersion() is "0.0.0", not "${RELEASE}"`,
     );
     expect(pending).toContain(
       `python/codegen/pyproject.toml: requirement "seampact-hooks==0.0.0" does not pin ${RELEASE}`,

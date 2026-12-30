@@ -3,11 +3,11 @@ a signed route's body, who is calling and the scopes in a handler's request, the
 idempotent replay never show in a `repr`, a `str`, `pprint` or rich output. A validation error of a field the
 generator emits never echoes the value it refused."""
 
+import importlib
 import pprint
 import uuid
 from collections.abc import Callable
 from decimal import Decimal
-from pathlib import Path
 from types import ModuleType
 from typing import Final
 
@@ -20,22 +20,18 @@ from seampact.codegen.runtime.replies import Reply
 from seampact.django.runtime.idempotency_records import ReplayedReplyError
 from seampact.drf.runtime import ContractSerializer, ContractTextField, SerializerFields, TypedValueField
 from seampact.drf.runtime.validators import pattern
-from seampact.ir.config.json_value import JsonValue
 
-from .test_drf_generator import contract, generated_files, imported_package, reference_ir, write_package
-
-_PACKAGE: Final = "seampact_drf_redaction_tasks"
+_PACKAGE: Final = "drf_tests.behaviour.generated.tasks"
 _SECRET: Final = "secret-locale-fr"
 _USER_ID: Final = "8d0f3c3e-6a52-4c0e-9b8e-3f1f2f6f1a11"
 _REDACTED: Final = "[redacted]"
 
 
 @pytest.fixture(scope="module")
-def package(repository_root: Path, tmp_path_factory: pytest.TempPathFactory) -> ModuleType:
-    directory = tmp_path_factory.mktemp("redaction") / _PACKAGE
-    write_package(generated_files(contract(_sensitive_locale_ir(repository_root))), directory)
+def package() -> ModuleType:
+    importlib.import_module(f"{_PACKAGE}.operations")
 
-    return imported_package(directory, _PACKAGE)
+    return importlib.import_module(_PACKAGE)
 
 
 def test_a_sensitive_member_of_a_schema_prints_redacted(package: ModuleType) -> None:
@@ -138,18 +134,3 @@ def test_an_idempotent_replay_prints_none_of_the_stored_reply() -> None:
 
     assert _SECRET not in repr(replayed)
     assert _SECRET not in str(replayed)
-
-
-def _sensitive_locale_ir(repository_root: Path) -> dict[str, JsonValue]:
-    """The reference contract with `Preferences.locale` marked sensitive."""
-    ir = reference_ir(repository_root, "tasks")
-    schemas = ir["schemas"]
-    assert isinstance(schemas, dict)
-    preferences = schemas["Preferences"]
-    assert isinstance(preferences, dict) and isinstance(preferences["properties"], list)
-
-    for member in preferences["properties"]:
-        assert isinstance(member, dict)
-        member["sensitive"] = member["name"] == "locale"
-
-    return ir

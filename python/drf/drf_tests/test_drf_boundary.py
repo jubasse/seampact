@@ -1,7 +1,7 @@
 """The Django boundary and the DRF steps at run time, through Django's test `Client` against the reference contract's
 generated package: step 1's refusals, steps 2 to 8, the handler's reply, the exception map, the outgoing check, the
-boot check, the system check and `seampact_check`, and the version a header carries. `archiveTask` reads its version
-from `If-Match` here, as a contract with a header version gives it."""
+boot check, the system check and `seampact_check`, and the version a header carries. The package is generated from
+`behaviour/contract`, whose tasks read their version from `If-Match`."""
 
 import asyncio
 import dataclasses
@@ -13,7 +13,6 @@ import sys
 from collections.abc import Callable, Iterator
 from http import HTTPStatus
 from io import StringIO
-from pathlib import Path
 from types import ModuleType
 from typing import Final
 
@@ -62,23 +61,13 @@ from seampact.hooks import (
     scope_id_source,
     scope_resolution,
 )
-from seampact.ir.config.json_value import JsonValue
 
-from .test_drf_generator import contract, generated_files, imported_package, reference_ir, write_package
-
-_PACKAGE: Final = "seampact_drf_boundary_tasks"
+_PACKAGE: Final = "drf_tests.behaviour.generated.tasks"
 _ROOT_URLCONF: Final = "seampact_drf_boundary_root"
 _TOKEN: Final = "good-token"
 _USER_ID: Final = "8d0f3c3e-6a52-4c0e-9b8e-3f1f2f6f1a11"
 _CHANNEL_ID: Final = "0a2c3b7e-1d4f-4e8a-9c1b-2e3d4f5a6b7c"
-_ARCHIVE_TASK: Final = "archiveTask"
-_CREATE_TASK: Final = "createTask"
 _GET_TASK: Final = "getTask"
-_DEADLINE_EXCEEDED: Final = "api.deadline_exceeded"
-_PRECONDITION_CODES: Final = (
-    ("api.precondition_failed", 412, "preconditionFailed"),
-    ("api.precondition_required", 428, "preconditionRequired"),
-)
 _SECRET: Final = "secret-token-123"
 _PUBLIC_ORIGIN: Final = "https://api.example.com"
 _BEARER: Final = {"Authorization": f"Bearer {_TOKEN}"}
@@ -314,10 +303,8 @@ def _failing_stream() -> Iterator[bytes]:
 
 
 @pytest.fixture(scope="module")
-def package(repository_root: Path, tmp_path_factory: pytest.TempPathFactory) -> ModuleType:
-    directory = tmp_path_factory.mktemp("boundary") / _PACKAGE
-    write_package(generated_files(contract(_served_ir(repository_root)), options={"inputRules": True}), directory)
-    imported = imported_package(directory, _PACKAGE)
+def package() -> ModuleType:
+    imported = importlib.import_module(_PACKAGE)
     operations = importlib.import_module(f"{_PACKAGE}.operations")
 
     for protocol in vars(operations).values():
@@ -786,7 +773,7 @@ def test_a_missing_empty_or_wildcard_if_match_is_precondition_required_before_th
     for if_match in ({}, {"If-Match": ""}, {"If-Match": "*"}):
         response = Client().post(
             url,
-            json.dumps({"reason": "done", "expectedVersion": 1}),
+            json.dumps({"reason": "done"}),
             content_type="application/json",
             headers={**_bearer(), "Idempotency-Key": "k-archive", **if_match},
         )
@@ -801,7 +788,7 @@ def test_a_strong_or_weak_if_match_tag_reaches_the_handler(if_match: str) -> Non
 
     response = Client().post(
         f"/v1/channels/{_CHANNEL_ID}/tasks/{_USER_ID}/archive",
-        json.dumps({"reason": "done", "expectedVersion": 1}),
+        json.dumps({"reason": "done"}),
         content_type="application/json",
         headers={**_bearer(), "Idempotency-Key": f"k-archive-{if_match}", "If-Match": if_match},
     )
@@ -821,7 +808,7 @@ def test_a_versioned_deprecated_write_hands_the_version_unquoted_and_writes_its_
 
     response = Client().post(
         url,
-        json.dumps({"reason": "done", "expectedVersion": 1}),
+        json.dumps({"reason": "done"}),
         content_type="application/json",
         headers={**_bearer(), "Idempotency-Key": "k-archive-headers", "If-Match": '"7"'},
     )
@@ -1314,95 +1301,6 @@ def _fresh_root(name: str) -> ModuleType:
     sys.modules[name] = root
 
     return root
-
-
-def _served_ir(repository_root: Path) -> dict[str, JsonValue]:
-    """The reference contract, `archiveTask` versioned by `If-Match` with the two codes the compiler derives for a
-    header version."""
-    ir = reference_ir(repository_root, "tasks")
-    catalogue = ir["errors"]
-    assert isinstance(catalogue, dict)
-    conflict = catalogue["state.conflict"]
-    assert isinstance(conflict, dict)
-    archive = _item(ir["operations"], "id", _ARCHIVE_TASK)
-    concurrency = archive["concurrency"]
-    assert isinstance(concurrency, dict)
-    concurrency["version"] = {"in": "header", "name": "If-Match"}
-    params = archive["params"]
-    assert isinstance(params, dict) and isinstance(params["header"], list) and isinstance(archive["errors"], list)
-    params["header"].append(
-        {"name": "If-Match", "required": True, "type": {"kind": "scalar", "refinements": {}, "type": "string"}}
-    )
-
-    for code, status, role in _PRECONDITION_CODES:
-        catalogue[code] = {**conflict, "code": code, "default": role, "http": {"status": status}}
-        archive["errors"].append({"code": code, "derivedFrom": concurrency["derivedFrom"], "roles": [{"role": role}]})
-
-    _with_a_deadline(ir, reference_ir(repository_root, "tasksService"), _CREATE_TASK)
-    _with_response_headers(ir, archive, concurrency)
-
-    return ir
-
-
-def _with_response_headers(
-    ir: dict[str, JsonValue], archive: dict[str, JsonValue], concurrency: dict[str, JsonValue]
-) -> None:
-    """`archiveTask` deprecated for `getTask`, with the headers the compiler derives: its Deprecation, Sunset and
-    successor Link, and the version's ETag on both, the read's derived from the write's `concurrency`."""
-    derived_from = concurrency["derivedFrom"]
-    assert isinstance(derived_from, dict)
-    origin: JsonValue = {
-        "layer": "api",
-        "pointer": "/surfaces/app/routes/channels/member/routes/tasks/archive/deprecated",
-    }
-    archive["deprecated"] = {
-        "since": "2027-01-01",
-        "sunset": "2027-06-30",
-        "successor": {"api": "tasks", "id": _GET_TASK, "kind": "httpOperation"},
-        "successorRel": "successor-version",
-        "origin": origin,
-    }
-    text: JsonValue = {"kind": "scalar", "refinements": {}, "type": "string"}
-    deprecation: JsonValue = {"derivation": "deprecation.headers", "from": [origin]}
-    entity_tag: JsonValue = {"name": "ETag", "type": text, "required": True, "derivedFrom": derived_from}
-    deprecation_headers: list[JsonValue] = [
-        {"name": name, "type": text, "required": True, "semantic": semantic, "derivedFrom": deprecation}
-        for name, semantic in (("Deprecation", "deprecation"), ("Sunset", "sunset"), ("Link", "successorLink"))
-    ]
-
-    for operation, headers in (
-        (archive, [entity_tag, *deprecation_headers]),
-        (_item(ir["operations"], "id", _GET_TASK), [entity_tag]),
-    ):
-        responses = operation["responses"]
-        assert isinstance(responses, list) and isinstance(responses[0], dict)
-        responses[0]["headers"] = headers
-
-
-def _with_a_deadline(ir: dict[str, JsonValue], service_ir: dict[str, JsonValue], operation_id: str) -> None:
-    """The operation reads the service api's optional deadline header, with its code: no reference operation has both
-    a deadline and an input field right."""
-    deadline_reader = _item(service_ir["operations"], "id", _GET_TASK)
-    header = deadline_reader["deadlineHeader"]
-    reader_params, catalogue, service_catalogue = deadline_reader["params"], ir["errors"], service_ir["errors"]
-    assert isinstance(header, str) and isinstance(reader_params, dict)
-    assert isinstance(catalogue, dict) and isinstance(service_catalogue, dict)
-    read_by = _item(ir["operations"], "id", operation_id)
-    params, errors = read_by["params"], read_by["errors"]
-    assert isinstance(params, dict) and isinstance(params["header"], list) and isinstance(errors, list)
-
-    read_by["deadlineHeader"] = header
-    params["header"].append({**_item(reader_params["header"], "name", header), "required": False})
-    errors.append(_item(deadline_reader["errors"], "code", _DEADLINE_EXCEEDED))
-    catalogue[_DEADLINE_EXCEEDED] = service_catalogue[_DEADLINE_EXCEEDED]
-
-
-def _item(items: JsonValue, key: str, value: str) -> dict[str, JsonValue]:
-    """The member of a list of IR objects whose `key` is `value`."""
-    assert isinstance(items, list)
-    found = next(item for item in items if isinstance(item, dict) and item.get(key) == value)
-    assert isinstance(found, dict)
-    return found
 
 
 def _settings() -> dict[str, object]:

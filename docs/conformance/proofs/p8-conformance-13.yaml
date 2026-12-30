@@ -10,9 +10,9 @@ proofs:
   - id: CHK-061
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/handlers/HandlerReturnTypeTest.java#aHandlerReturningADeclaredStatusCompiles'
-      - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/handlers/HandlerReturnTypeTest.java#aHandlerReturningAnotherTypeThanItsOperationsResultFailsToCompile'
-      - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/handlers/HandlerReturnTypeTest.java#aStatusTheOperationDoesNotDeclareFailsToCompile'
+      - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/com/example/handlers/HandlerReturnTypeTest.java#aHandlerReturningADeclaredStatusCompiles'
+      - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/com/example/handlers/HandlerReturnTypeTest.java#aHandlerReturningAnotherTypeThanItsOperationsResultFailsToCompile'
+      - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/com/example/handlers/HandlerReturnTypeTest.java#aStatusTheOperationDoesNotDeclareFailsToCompile'
       - 'laravel: php/laravel/tests/HandlerReturnTypeTest.php#testAHandlerReturningItsOperationsResultLoads'
       - 'laravel: php/laravel/tests/HandlerReturnTypeTest.php#testAHandlerReturningAnotherTypeThanItsOperationsResultIsRefusedWhenTheClassLoads'
       - 'laravel: php/laravel/tests/HandlerReturnTypeTest.php#testAHandlerReturningAnotherOperationsResultIsRefusedWhenTheClassLoads'
@@ -60,7 +60,7 @@ proofs:
       - 'spring-boot: fixtures/expected/native/spring-boot/tasks/src/main/java/api/.seampact-manifest.json#UserAuthenticateHook.java'
       - 'spring-boot: fixtures/expected/native/spring-boot/tasks/src/main/java/api/.seampact-manifest.json#TasksDecider.java'
       - 'spring-boot: fixtures/expected/native/spring-boot/tasks/src/main/java/api/.seampact-manifest.json#TasksScopeResolver.java'
-      - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/io/github/jubasse/seampact/springboot/runtime/SharedRuntimeTest.java#aHookBeanOfTheRuntimeTypeItselfStopsTheBoot'
+      - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/io/github/jubasse/seampact/springboot/runtime/SharedRuntimeTest.java#aHookBeanOfTheRuntimeTypeItselfStopsTheBoot'
       - 'laravel: fixtures/expected/native/laravel/tasks/app/Generated/Api/.seampact-manifest.json#UserAuthenticateHook.php'
       - 'laravel: fixtures/expected/native/laravel/tasks/app/Generated/Api/.seampact-manifest.json#TasksSeampactServiceProvider.php'
       - 'laravel: php/laravel/tests/HooksTest.php#testAListenerBoundToTheWrongTypeIsRefusedByName'
@@ -140,7 +140,7 @@ proofs:
       - 'laravel: php/laravel/tests/RegenerationTest.php#testTheGenerateCommandRegistersTheApiUnderARuntimeVersionMismatch'
   - id: CHK-168
     tests:
-      - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/redaction/GoldenRedactionTest.java#credentialsRecordHidesEveryMember'
+      - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/com/example/redaction/GoldenRedactionTest.java#credentialsRecordHidesEveryMember'
       - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootGoldenTest.kt#redactsSensitiveScalarsInParamsAndArrayItems'
       - 'spring-boot: jvm/seampact-hooks/src/test/java/io/github/jubasse/seampact/hooks/RedactedToStringTest.java#requestViewHidesHeaderValues'
       - 'laravel: php/laravel/tests/RedactionTest.php#testVarDumpShowsNoSecret'
@@ -149,7 +149,7 @@ proofs:
       - 'symfony: php/symfony/tests/RedactionTest.php#testPrintRShowsNoSecret'
   - id: CHK-170
     tests:
-      - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/com/example/optins/api/spring/SpringdocDocumentTest.java#frameworkDocsOffTurnsTheDocumentOff'
+      - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/com/example/optins/api/spring/SpringdocDocumentTest.java#frameworkDocsOffTurnsTheDocumentOff'
       - 'spring-boot: jvm/seampact-gradle-plugin/src/test/kotlin/io/github/jubasse/seampact/gradle/GeneratePluginTest.kt#generatesCompilesAndCaches'
       - 'spring-boot: jvm/seampact-maven-plugin/src/test/kotlin/io/github/jubasse/seampact/maven/GenerateMojoIT.kt#putsTheFrameworkDocsFileOnTheClasspath'
   - id: CHK-174

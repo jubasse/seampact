@@ -1,33 +1,24 @@
 """The ninja target found through its entry point; its options, artefacts and forms refused by name, the shared kept
-forms among them; and the generated placement as Ninja reads it: each declared route registers on a Router without a
-warning and resolves to its URL name, and `bind_<api>()` takes only a NinjaAPI."""
+forms among them."""
 
 import dataclasses
-import importlib
 import json
 import os
 import subprocess
 import sys
-from collections.abc import Callable, Mapping
+from collections.abc import Mapping
 from importlib import metadata
 from pathlib import Path
-from types import ModuleType
 
 import pytest
-from django.urls import URLResolver, path
-from django.urls.resolvers import RegexPattern
-from ninja import NinjaAPI, Router
 
 from seampact.ir.config.json_value import JsonValue
 from seampact.ir.read import read_ir
 from seampact.ir.run.discovery import InstalledTarget, discover_target
 from seampact.ir.run.generator import GenerationRefusedError
 from seampact.ninja.generator import NinjaGenerator
-from seampact.ninja.runtime import ApiPlacement, BindingError
 
 from .test_golden import reference_entry
-
-_GOLDEN_PLACEMENT = "ninja_tests.golden.reference.tasks.ninja"
 
 
 def _ir_json(repository_root: Path) -> dict[str, JsonValue]:
@@ -57,10 +48,6 @@ def _refusal_codes(
         generator.generate(ir, reference_entry("tasks", options, artefacts))
 
     return {problem.code for problem in refused.value.problems}
-
-
-def _golden_placement() -> ModuleType:
-    return importlib.import_module(_GOLDEN_PLACEMENT)
 
 
 def test_the_generator_is_found_through_its_entry_point() -> None:
@@ -224,44 +211,6 @@ def test_the_forms_no_python_target_serves_are_refused_by_name(repository_root: 
     _operation(ir_json, "getTask")["upstream"] = ["billing"]
 
     assert _refusal_codes(ir_json) == {"upstream.unsupported"}
-
-
-def test_each_declared_route_registers_on_a_router_and_resolves_to_its_url_name() -> None:
-    golden = _golden_placement()
-    placement = golden.PLACEMENT
-    assert isinstance(placement, ApiPlacement)
-    router = Router()
-
-    for route in placement.routes:
-        view = getattr(golden, f"_view_{_snake(route.operation_id)}")
-        router.add_api_operation(route.path, list(route.methods), view, include_in_schema=False, url_name=route.name)
-
-    api = NinjaAPI(urls_namespace="seampact-ninja-routes")
-    api.add_router("", router)
-    resolver = URLResolver(RegexPattern(r"^/"), [path("", api.urls)])
-
-    for route in placement.routes:
-        match = resolver.resolve(route.path.replace("{", "").replace("}", ""))
-
-        assert match.url_name == route.name
-        assert match.namespace == "seampact-ninja-routes"
-
-    assert [route.methods for route in placement.routes if route.operation_id == "getTask"] == [("GET", "HEAD")]
-
-
-def test_binding_takes_only_a_ninja_api() -> None:
-    golden = _golden_placement()
-    bind: Callable[..., None] = golden.bind_tasks
-    factories = golden.TasksHandlerFactories(
-        tasks=None, drafts=None, channels=None, preferences=None, app=None, hooks=None
-    )
-
-    with pytest.raises(BindingError, match="takes the app's NinjaAPI"):
-        bind(object(), prefix="", handlers=factories)
-
-
-def _snake(operation_id: str) -> str:
-    return "".join(f"_{letter.lower()}" if letter.isupper() else letter for letter in operation_id)
 
 
 def test_the_generator_names_the_identity_headers_it_leaves_to_the_handler(repository_root: Path) -> None:

@@ -23,7 +23,7 @@ A schema is a readonly class: `Schemas/CreateTask.php` has `public string $title
 
 Each operation has a `<Operation>Request extends FormRequest` whose `contractRules()` lists the rules of each input. For `CreateTask` (with `seampact-consistent`), the rules of the body:
 
-<!-- excerpt: php/laravel/tests/golden/TasksConsistent/CreateTaskRequest.php -->
+<!-- excerpt: php/laravel/tests/fixtures/generated/TasksConsistent/CreateTaskRequest.php -->
 ```php
             'body.title' => [
                 'bail',
@@ -47,7 +47,7 @@ The request's `failedValidation` hands the Laravel validator to the seampact run
 
 With the default `rules: native`, a check that Laravel has a rule for uses that rule, next to the seampact rule objects. Here is the `ids` list of a batch operation in `GetTasksBatchRequest`:
 
-<!-- excerpt: php/laravel/tests/golden/Tasks/GetTasksBatchRequest.php -->
+<!-- excerpt: php/laravel/tests/fixtures/generated/Tasks/GetTasksBatchRequest.php -->
 ```php
             'body.ids' => [
                 'bail',

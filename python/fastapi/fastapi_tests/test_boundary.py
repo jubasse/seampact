@@ -22,7 +22,7 @@ from seampact.fastapi.runtime.boot_check import boot_problems
 from seampact.fastapi.runtime.request_state import RequestState
 from seampact.hooks import RequestView
 
-_GOLDEN_PLACEMENT = "fastapi_tests.golden.reference.tasks.fastapi"
+_GOLDEN_PLACEMENT = "fastapi_tests.generated.reference.tasks.fastapi"
 _LARGE_ERROR_BODY_BYTES = 70_000
 _TEAPOT_STATUS = 400
 

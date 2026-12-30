@@ -9,9 +9,9 @@ import pytest
 
 _PYTHON: Final = Path(__file__).resolve().parents[2]
 _GOLDEN_PACKAGES: Final = {
-    "fastapi": _PYTHON / "fastapi/fastapi_tests/golden/reference/tasks",
-    "drf": _PYTHON / "drf/drf_tests/golden/reference/tasks",
-    "ninja": _PYTHON / "ninja/ninja_tests/golden/reference/tasks",
+    "fastapi": _PYTHON / "fastapi/fastapi_tests/generated/reference/tasks",
+    "drf": _PYTHON / "drf/drf_tests/generated/reference/tasks",
+    "ninja": _PYTHON / "ninja/ninja_tests/generated/reference/tasks",
 }
 _ENDPOINTS_SUFFIX: Final = "Endpoints"
 _REQUEST_SUFFIX: Final = "Request"

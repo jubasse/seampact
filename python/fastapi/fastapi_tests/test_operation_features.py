@@ -32,7 +32,7 @@ from seampact.fastapi.runtime.input_features import featured_input
 from seampact.fastapi.runtime.request_state import RequestState
 from seampact.hooks import RequestView
 
-_GOLDEN_API: Final = "fastapi_tests.golden.reference.tasks"
+_GOLDEN_API: Final = "fastapi_tests.generated.reference.tasks"
 _ARCHIVE_TASK: Final = "archiveTask"
 _IF_MATCH: Final = "If-Match"
 _PRECONDITION_FAILED: Final = "api.precondition_failed"

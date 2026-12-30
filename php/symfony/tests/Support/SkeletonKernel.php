@@ -24,7 +24,7 @@ final class SkeletonKernel extends Kernel
     use MicroKernelTrait;
 
     private const GOLDEN_NAMESPACE = 'Seampact\\Golden\\TasksConsistent\\';
-    private const GOLDEN_DIRECTORY = __DIR__ . '/../golden/TasksConsistent/';
+    private const GOLDEN_DIRECTORY = __DIR__ . '/../fixtures/generated/TasksConsistent/';
     /** Public aliases of two services the bundle wires, so the compiled container keeps them for the test to read. */
     public const BOUNDARY_ALIAS = 'test.boundary';
     public const WARMER_ALIAS = 'test.hook_check_warmer';

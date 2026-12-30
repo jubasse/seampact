@@ -29,7 +29,7 @@ TASKS_MEMBERS: Final = {
     "RecentAuthParams": {"intent": "intent"},
 }
 _TASKS_PARAMS: Final = ("RolesParams", "RecentAuthParams")
-_GOLDEN_SCHEMAS: Final = Path(__file__).resolve().parent / "golden/reference/tasks/schemas.py"
+_GOLDEN_SCHEMAS: Final = Path(__file__).resolve().parent / "generated/reference/tasks/schemas.py"
 
 
 def _golden_params_models(names: Sequence[str]) -> dict[str, type]:
@@ -37,7 +37,7 @@ def _golden_params_models(names: Sequence[str]) -> dict[str, type]:
     spec = importlib.util.spec_from_file_location("tasks_golden_schemas", _GOLDEN_SCHEMAS)
 
     if spec is None or spec.loader is None:
-        raise LookupError(f"The golden schemas module {_GOLDEN_SCHEMAS} cannot be loaded; regenerate the goldens.")
+        raise LookupError(f"The golden schemas module {_GOLDEN_SCHEMAS} cannot be loaded; restore it from git.")
 
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

@@ -1,0 +1,19 @@
+dir	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/ApiForbiddenParams.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/ApiForbiddenParams.java	ApiForbiddenParams.toString	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/ApiSchemaInvalidParams.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/ApiSchemaInvalidParams.java	ApiSchemaInvalidParams.toString	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/CallerServiceParams.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/CallerServiceParams.java	CallerServiceParams.toString	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/IssuesItem.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/IssuesItem.java	IssuesItem.toString	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/Service.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/Service.java	Service	enum	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/ServicePrincipal.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/ServicePrincipal.java	ServicePrincipal.toString	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/Task.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/Task.java	Task.toString	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/TaskState.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/TaskState.java	TaskState	enum	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/WebhookCaller.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/schemas/WebhookCaller.java	WebhookCaller.toString	method	public		

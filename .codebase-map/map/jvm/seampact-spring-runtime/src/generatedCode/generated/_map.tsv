@@ -1,0 +1,4 @@
+dir	jvm/seampact-spring-runtime/src/generatedCode/generated		Frozen test data: Java code the spring-boot generator wro...
+sub	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api	
+sub	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api	
+file	jvm/seampact-spring-runtime/src/generatedCode/generated/README.md	Frozen test data: Java code the spring-boot generator wrote, kept as written and compiled by the generatedCodeTest task of this module.

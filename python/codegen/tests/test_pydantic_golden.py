@@ -17,7 +17,7 @@ from seampact.ir.model import ContractIR
 from seampact.ir.read import IrSupport, read_ir
 from seampact.ir.run.generator import GenerationRefusedError
 
-_GOLDEN = Path(__file__).parent / "golden" / "reference"
+_GOLDEN = Path(__file__).parent / "generated" / "reference"
 _UPDATE = os.environ.get("SEAMPACT_UPDATE_GOLDEN") == "1"
 
 

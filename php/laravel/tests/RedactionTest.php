@@ -10,12 +10,12 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Providers\FoundationServiceProvider;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Seampact\Behaviour\Native\Laravel\UserPrincipal as PrincipalWithSensitiveEmail;
 use Seampact\Codegen\Runtime\ApiContract;
 use Seampact\Codegen\Runtime\AuthenticateCall;
 use Seampact\Codegen\Runtime\BoundaryState;
 use Seampact\Codegen\Runtime\DumpRedaction;
 use Seampact\Codegen\Runtime\SignatureHeader;
-use Seampact\Codegen\Tests\Support\ReferenceContract;
 use Seampact\Golden\TasksConsistent\GetChannelRequest;
 use Seampact\Golden\TasksConsistent\Laravel\TasksContract;
 use Seampact\Golden\TasksConsistent\Laravel\UserPrincipal;
@@ -29,7 +29,6 @@ use Seampact\Hooks\ResolvedScope;
 use Seampact\Hooks\SignatureEncoding;
 use Seampact\Hooks\SignatureTemplate;
 use Seampact\Hooks\SignedTemplateRequest;
-use Seampact\Laravel\LaravelGenerator;
 use Seampact\Laravel\Runtime\Hooks;
 use Seampact\Laravel\Runtime\RedactingDumper;
 use Symfony\Component\VarDumper\Cloner\VarCloner;
@@ -135,34 +134,10 @@ final class RedactionTest extends TestCase
 
     public function testASensitivePrincipalMemberIsRedactedInThePrincipalsDump(): void
     {
-        $document = ReferenceContract::document(ReferenceContract::TASKS);
-        $schemas = $document->schemas instanceof \stdClass ? $document->schemas : new \stdClass();
-        $principal = $schemas->UserPrincipal instanceof \stdClass ? $schemas->UserPrincipal : new \stdClass();
-        $properties = is_array($principal->properties) ? $principal->properties : [];
-        $email = json_decode(json_encode($properties[0], JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR);
-        self::assertInstanceOf(\stdClass::class, $email);
-        $email->name = 'email';
-        $email->sensitive = true;
-        $email->type = (object) ['kind' => 'scalar', 'type' => 'string', 'refinements' => new \stdClass()];
-        $principal->properties = [...$properties, $email];
-
-        $namespace = 'App\\SensitivePrincipal';
-        $files = (new LaravelGenerator())->generate(ReferenceContract::read(new LaravelGenerator(), ReferenceContract::kept($document, ['getTask'])), ReferenceContract::entry(LaravelGenerator::PACKAGE, 'tasks', $namespace));
-        foreach (['Laravel/UserPrincipalMembers.php', 'Laravel/UserPrincipal.php'] as $suffix) {
-            $contents = array_values(array_filter($files, static fn (object $file): bool => str_ends_with($file->path, $suffix)))[0]->contents ?? self::fail("No generated {$suffix}.");
-            eval(substr($contents, strlen('<?php')));
-        }
-        $dumped = print_r(self::principalIn($namespace, 'alice', self::SECRET), true);
+        $dumped = print_r(new PrincipalWithSensitiveEmail(userId: 'alice', email: self::SECRET), true);
 
         self::assertStringContainsString('alice', $dumped);
         self::assertRedacted($dumped);
-    }
-
-    private static function principalIn(string $namespace, string $userId, string $email): object
-    {
-        $class = $namespace . '\\Laravel\\UserPrincipal';
-
-        return new $class(userId: $userId, email: $email);
     }
 
     private static function formRequestHoldingTheSecret(): GetChannelRequest

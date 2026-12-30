@@ -1,0 +1,14 @@
+outDir: generated
+openapi: none
+sources:
+  contract: { path: ./contract }
+targets:
+  - id: tasks
+    out: tasks
+    use: drf
+    api: tasks
+    options: { inputRules: true }
+  - id: tasks-service
+    out: tasks_service
+    use: drf
+    api: tasksService

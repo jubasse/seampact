@@ -1,0 +1,31 @@
+dir	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/GetTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/GetTask.java	GetTask.access	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/GetTask.java	GetTask.operationId	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceContractTable.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceContractTable.java	TasksServiceContractTable	class	public		The contract of the api 'tasksService' as its boundary reads it: the IR view of the kept operations and the entry's settings.
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceContractTable.java	TasksServiceContractTable.TasksServiceContractTable	method	private	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceContractTable.java	TasksServiceContractTable.json	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding	class	public		The Java types of the api 'tasksService' its boundary runtime reads.
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.annotations	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.apiId	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.authenticate	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.authenticateHooks	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.contractCode	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.deciderType	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.errorArms	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.generatorVersion	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.inputTypes	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.rightParamsTypes	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.ruleParamsTypes	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.scopeResolverType	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.successArms	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.unexpectedErrorListenerType	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactConfiguration.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration	class	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration.tasksServiceSeampactBootCheck	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration.tasksServiceSeampactBoundary	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration.tasksServiceSeampactFilter	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration.tasksServiceSeampactMvc	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration.tasksServiceSeampactReplyHandlerFirst	method	public		

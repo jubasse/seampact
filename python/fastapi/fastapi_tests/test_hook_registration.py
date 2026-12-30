@@ -11,7 +11,7 @@ from seampact.codegen.runtime.hook_check import hook_needs
 from seampact.fastapi.runtime import ApiBinding
 from seampact.fastapi.runtime.boot_check import boot_problems
 
-_GOLDEN_API: Final = "fastapi_tests.golden.reference.tasks"
+_GOLDEN_API: Final = "fastapi_tests.generated.reference.tasks"
 _NO_HOOK_PREFIXES: Final = ("no authenticate hook", "no scope resolver", "no decider")
 
 
