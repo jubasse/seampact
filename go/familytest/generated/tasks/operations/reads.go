@@ -217,7 +217,7 @@ func readAssignTaskInput(at seampact.Cursor) schemas.AssignTaskInput {
 }
 
 // readCreateTask checks a CreateTask of a request and converts it.
-func readCreateTask(at seampact.Cursor) schemas.CreateTask {
+func readCreateTask(at seampact.Cursor, beside ...string) schemas.CreateTask {
 	var value schemas.CreateTask
 
 	object, isObject := at.Object()
@@ -233,7 +233,7 @@ func readCreateTask(at seampact.Cursor) schemas.CreateTask {
 		value.Effort = new(member.Integer(ruleMinimum0))
 	}
 
-	object.RefuseUnknown("title", "effort")
+	object.RefuseUnknown(append(beside, "title", "effort")...)
 
 	return value
 }
@@ -463,7 +463,7 @@ func readNotice(at seampact.Cursor) schemas.Notice {
 }
 
 // readNoticeEmpty checks a NoticeEmpty of a request and converts it.
-func readNoticeEmpty(at seampact.Cursor, tag ...string) schemas.NoticeEmpty {
+func readNoticeEmpty(at seampact.Cursor, beside ...string) schemas.NoticeEmpty {
 	var value schemas.NoticeEmpty
 
 	object, isObject := at.Object()
@@ -471,13 +471,13 @@ func readNoticeEmpty(at seampact.Cursor, tag ...string) schemas.NoticeEmpty {
 		return value
 	}
 
-	object.RefuseUnknown(tag...)
+	object.RefuseUnknown(beside...)
 
 	return value
 }
 
 // readNoticeLarge checks a NoticeLarge of a request and converts it.
-func readNoticeLarge(at seampact.Cursor, tag ...string) schemas.NoticeLarge {
+func readNoticeLarge(at seampact.Cursor, beside ...string) schemas.NoticeLarge {
 	var value schemas.NoticeLarge
 
 	object, isObject := at.Object()
@@ -525,13 +525,13 @@ func readNoticeLarge(at seampact.Cursor, tag ...string) schemas.NoticeLarge {
 		value.J = member.Text()
 	}
 
-	object.RefuseUnknown(append(tag, "a", "b", "c", "d", "e", "f", "g", "h", "i", "j")...)
+	object.RefuseUnknown(append(beside, "a", "b", "c", "d", "e", "f", "g", "h", "i", "j")...)
 
 	return value
 }
 
 // readNoticeOfAFolderWhoseNameIsTooLongHereNowAForOneLines checks a NoticeOfAFolderWhoseNameIsTooLongHereNowAForOneLines of a request and converts it.
-func readNoticeOfAFolderWhoseNameIsTooLongHereNowAForOneLines(at seampact.Cursor, tag ...string) schemas.NoticeOfAFolderWhoseNameIsTooLongHereNowAForOneLines {
+func readNoticeOfAFolderWhoseNameIsTooLongHereNowAForOneLines(at seampact.Cursor, beside ...string) schemas.NoticeOfAFolderWhoseNameIsTooLongHereNowAForOneLines {
 	var value schemas.NoticeOfAFolderWhoseNameIsTooLongHereNowAForOneLines
 
 	object, isObject := at.Object()
@@ -539,13 +539,13 @@ func readNoticeOfAFolderWhoseNameIsTooLongHereNowAForOneLines(at seampact.Cursor
 		return value
 	}
 
-	object.RefuseUnknown(tag...)
+	object.RefuseUnknown(beside...)
 
 	return value
 }
 
 // readNoticeMoved checks a NoticeMoved of a request and converts it.
-func readNoticeMoved(at seampact.Cursor, tag ...string) schemas.NoticeMoved {
+func readNoticeMoved(at seampact.Cursor, beside ...string) schemas.NoticeMoved {
 	var value schemas.NoticeMoved
 
 	object, isObject := at.Object()
@@ -557,7 +557,7 @@ func readNoticeMoved(at seampact.Cursor, tag ...string) schemas.NoticeMoved {
 		value.Folder = readFolder(member)
 	}
 
-	object.RefuseUnknown(append(tag, "folder")...)
+	object.RefuseUnknown(append(beside, "folder")...)
 
 	return value
 }

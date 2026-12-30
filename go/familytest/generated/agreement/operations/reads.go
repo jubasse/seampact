@@ -837,7 +837,7 @@ func readDeepNotice(at seampact.Cursor) schemas.DeepNotice {
 }
 
 // readDeepNoticeOne checks a DeepNoticeOne of a request and converts it.
-func readDeepNoticeOne(at seampact.Cursor, tag ...string) schemas.DeepNoticeOne {
+func readDeepNoticeOne(at seampact.Cursor, beside ...string) schemas.DeepNoticeOne {
 	var value schemas.DeepNoticeOne
 
 	object, isObject := at.Object()
@@ -1329,13 +1329,13 @@ func readDeepNoticeOne(at seampact.Cursor, tag ...string) schemas.DeepNoticeOne 
 		value.Next = readDeepNotice(member)
 	}
 
-	object.RefuseUnknown(append(tag, "text0", "text1", "text2", "text3", "text4", "text5", "text6", "text7", "text8", "text9", "text10", "text11", "text12", "text13", "text14", "text15", "text16", "text17", "text18", "text19", "text20", "text21", "text22", "text23", "text24", "text25", "text26", "text27", "text28", "text29", "text30", "text31", "text32", "text33", "text34", "text35", "text36", "text37", "text38", "text39", "text40", "text41", "text42", "text43", "text44", "text45", "text46", "text47", "text48", "text49", "text50", "text51", "text52", "text53", "text54", "text55", "text56", "text57", "text58", "text59", "text60", "text61", "text62", "text63", "text64", "text65", "text66", "text67", "text68", "text69", "text70", "text71", "text72", "text73", "text74", "text75", "text76", "text77", "text78", "text79", "text80", "text81", "text82", "text83", "text84", "text85", "text86", "text87", "text88", "text89", "text90", "text91", "text92", "text93", "text94", "text95", "text96", "text97", "text98", "text99", "text100", "text101", "text102", "text103", "text104", "text105", "text106", "text107", "text108", "text109", "text110", "text111", "text112", "text113", "text114", "text115", "text116", "text117", "text118", "text119", "next")...)
+	object.RefuseUnknown(append(beside, "text0", "text1", "text2", "text3", "text4", "text5", "text6", "text7", "text8", "text9", "text10", "text11", "text12", "text13", "text14", "text15", "text16", "text17", "text18", "text19", "text20", "text21", "text22", "text23", "text24", "text25", "text26", "text27", "text28", "text29", "text30", "text31", "text32", "text33", "text34", "text35", "text36", "text37", "text38", "text39", "text40", "text41", "text42", "text43", "text44", "text45", "text46", "text47", "text48", "text49", "text50", "text51", "text52", "text53", "text54", "text55", "text56", "text57", "text58", "text59", "text60", "text61", "text62", "text63", "text64", "text65", "text66", "text67", "text68", "text69", "text70", "text71", "text72", "text73", "text74", "text75", "text76", "text77", "text78", "text79", "text80", "text81", "text82", "text83", "text84", "text85", "text86", "text87", "text88", "text89", "text90", "text91", "text92", "text93", "text94", "text95", "text96", "text97", "text98", "text99", "text100", "text101", "text102", "text103", "text104", "text105", "text106", "text107", "text108", "text109", "text110", "text111", "text112", "text113", "text114", "text115", "text116", "text117", "text118", "text119", "next")...)
 
 	return value
 }
 
 // readDeepNoticeThree checks a DeepNoticeThree of a request and converts it.
-func readDeepNoticeThree(at seampact.Cursor, tag ...string) schemas.DeepNoticeThree {
+func readDeepNoticeThree(at seampact.Cursor, beside ...string) schemas.DeepNoticeThree {
 	var value schemas.DeepNoticeThree
 
 	object, isObject := at.Object()
@@ -1827,13 +1827,13 @@ func readDeepNoticeThree(at seampact.Cursor, tag ...string) schemas.DeepNoticeTh
 		value.Next = readDeepNotice(member)
 	}
 
-	object.RefuseUnknown(append(tag, "text0", "text1", "text2", "text3", "text4", "text5", "text6", "text7", "text8", "text9", "text10", "text11", "text12", "text13", "text14", "text15", "text16", "text17", "text18", "text19", "text20", "text21", "text22", "text23", "text24", "text25", "text26", "text27", "text28", "text29", "text30", "text31", "text32", "text33", "text34", "text35", "text36", "text37", "text38", "text39", "text40", "text41", "text42", "text43", "text44", "text45", "text46", "text47", "text48", "text49", "text50", "text51", "text52", "text53", "text54", "text55", "text56", "text57", "text58", "text59", "text60", "text61", "text62", "text63", "text64", "text65", "text66", "text67", "text68", "text69", "text70", "text71", "text72", "text73", "text74", "text75", "text76", "text77", "text78", "text79", "text80", "text81", "text82", "text83", "text84", "text85", "text86", "text87", "text88", "text89", "text90", "text91", "text92", "text93", "text94", "text95", "text96", "text97", "text98", "text99", "text100", "text101", "text102", "text103", "text104", "text105", "text106", "text107", "text108", "text109", "text110", "text111", "text112", "text113", "text114", "text115", "text116", "text117", "text118", "text119", "next")...)
+	object.RefuseUnknown(append(beside, "text0", "text1", "text2", "text3", "text4", "text5", "text6", "text7", "text8", "text9", "text10", "text11", "text12", "text13", "text14", "text15", "text16", "text17", "text18", "text19", "text20", "text21", "text22", "text23", "text24", "text25", "text26", "text27", "text28", "text29", "text30", "text31", "text32", "text33", "text34", "text35", "text36", "text37", "text38", "text39", "text40", "text41", "text42", "text43", "text44", "text45", "text46", "text47", "text48", "text49", "text50", "text51", "text52", "text53", "text54", "text55", "text56", "text57", "text58", "text59", "text60", "text61", "text62", "text63", "text64", "text65", "text66", "text67", "text68", "text69", "text70", "text71", "text72", "text73", "text74", "text75", "text76", "text77", "text78", "text79", "text80", "text81", "text82", "text83", "text84", "text85", "text86", "text87", "text88", "text89", "text90", "text91", "text92", "text93", "text94", "text95", "text96", "text97", "text98", "text99", "text100", "text101", "text102", "text103", "text104", "text105", "text106", "text107", "text108", "text109", "text110", "text111", "text112", "text113", "text114", "text115", "text116", "text117", "text118", "text119", "next")...)
 
 	return value
 }
 
 // readDeepNoticeTwo checks a DeepNoticeTwo of a request and converts it.
-func readDeepNoticeTwo(at seampact.Cursor, tag ...string) schemas.DeepNoticeTwo {
+func readDeepNoticeTwo(at seampact.Cursor, beside ...string) schemas.DeepNoticeTwo {
 	var value schemas.DeepNoticeTwo
 
 	object, isObject := at.Object()
@@ -2325,7 +2325,7 @@ func readDeepNoticeTwo(at seampact.Cursor, tag ...string) schemas.DeepNoticeTwo 
 		value.Next = readDeepNotice(member)
 	}
 
-	object.RefuseUnknown(append(tag, "text0", "text1", "text2", "text3", "text4", "text5", "text6", "text7", "text8", "text9", "text10", "text11", "text12", "text13", "text14", "text15", "text16", "text17", "text18", "text19", "text20", "text21", "text22", "text23", "text24", "text25", "text26", "text27", "text28", "text29", "text30", "text31", "text32", "text33", "text34", "text35", "text36", "text37", "text38", "text39", "text40", "text41", "text42", "text43", "text44", "text45", "text46", "text47", "text48", "text49", "text50", "text51", "text52", "text53", "text54", "text55", "text56", "text57", "text58", "text59", "text60", "text61", "text62", "text63", "text64", "text65", "text66", "text67", "text68", "text69", "text70", "text71", "text72", "text73", "text74", "text75", "text76", "text77", "text78", "text79", "text80", "text81", "text82", "text83", "text84", "text85", "text86", "text87", "text88", "text89", "text90", "text91", "text92", "text93", "text94", "text95", "text96", "text97", "text98", "text99", "text100", "text101", "text102", "text103", "text104", "text105", "text106", "text107", "text108", "text109", "text110", "text111", "text112", "text113", "text114", "text115", "text116", "text117", "text118", "text119", "next")...)
+	object.RefuseUnknown(append(beside, "text0", "text1", "text2", "text3", "text4", "text5", "text6", "text7", "text8", "text9", "text10", "text11", "text12", "text13", "text14", "text15", "text16", "text17", "text18", "text19", "text20", "text21", "text22", "text23", "text24", "text25", "text26", "text27", "text28", "text29", "text30", "text31", "text32", "text33", "text34", "text35", "text36", "text37", "text38", "text39", "text40", "text41", "text42", "text43", "text44", "text45", "text46", "text47", "text48", "text49", "text50", "text51", "text52", "text53", "text54", "text55", "text56", "text57", "text58", "text59", "text60", "text61", "text62", "text63", "text64", "text65", "text66", "text67", "text68", "text69", "text70", "text71", "text72", "text73", "text74", "text75", "text76", "text77", "text78", "text79", "text80", "text81", "text82", "text83", "text84", "text85", "text86", "text87", "text88", "text89", "text90", "text91", "text92", "text93", "text94", "text95", "text96", "text97", "text98", "text99", "text100", "text101", "text102", "text103", "text104", "text105", "text106", "text107", "text108", "text109", "text110", "text111", "text112", "text113", "text114", "text115", "text116", "text117", "text118", "text119", "next")...)
 
 	return value
 }
@@ -2595,7 +2595,7 @@ func readNotice(at seampact.Cursor) schemas.Notice {
 }
 
 // readNoticeAssigned checks a NoticeAssigned of a request and converts it.
-func readNoticeAssigned(at seampact.Cursor, tag ...string) schemas.NoticeAssigned {
+func readNoticeAssigned(at seampact.Cursor, beside ...string) schemas.NoticeAssigned {
 	var value schemas.NoticeAssigned
 
 	object, isObject := at.Object()
@@ -2611,13 +2611,13 @@ func readNoticeAssigned(at seampact.Cursor, tag ...string) schemas.NoticeAssigne
 		value.Assignee = member.Text(ruleUUID)
 	}
 
-	object.RefuseUnknown(append(tag, "taskId", "assignee")...)
+	object.RefuseUnknown(append(beside, "taskId", "assignee")...)
 
 	return value
 }
 
 // readNoticeCancelled checks a NoticeCancelled of a request and converts it.
-func readNoticeCancelled(at seampact.Cursor, tag ...string) schemas.NoticeCancelled {
+func readNoticeCancelled(at seampact.Cursor, beside ...string) schemas.NoticeCancelled {
 	var value schemas.NoticeCancelled
 
 	object, isObject := at.Object()
@@ -2625,13 +2625,13 @@ func readNoticeCancelled(at seampact.Cursor, tag ...string) schemas.NoticeCancel
 		return value
 	}
 
-	object.RefuseUnknown(tag...)
+	object.RefuseUnknown(beside...)
 
 	return value
 }
 
 // readNoticeDone checks a NoticeDone of a request and converts it.
-func readNoticeDone(at seampact.Cursor, tag ...string) schemas.NoticeDone {
+func readNoticeDone(at seampact.Cursor, beside ...string) schemas.NoticeDone {
 	var value schemas.NoticeDone
 
 	object, isObject := at.Object()
@@ -2643,7 +2643,7 @@ func readNoticeDone(at seampact.Cursor, tag ...string) schemas.NoticeDone {
 		value.TaskID = member.Text(ruleUUID)
 	}
 
-	object.RefuseUnknown(append(tag, "taskId")...)
+	object.RefuseUnknown(append(beside, "taskId")...)
 
 	return value
 }

@@ -4,9 +4,37 @@ package calls
 
 import "github.com/jubasse/seampact/go/seampact/v2"
 
+// VetUserPrincipal checks a principal.
+func VetUserPrincipal(at seampact.Cursor) {
+	vetUserPrincipal(at)
+}
+
+// VetWebhookCaller checks a principal.
+func VetWebhookCaller(at seampact.Cursor) {
+	vetWebhookCaller(at)
+}
+
+// ReadArchiveTaskInput reads the ArchiveTaskInput of a request.
+func ReadArchiveTaskInput(x *seampact.Exchange, issues *seampact.Issues) ArchiveTaskInput {
+	var input ArchiveTaskInput
+
+	input.read(x, issues)
+
+	return input
+}
+
 // ReplyArchiveTaskResult is the reply of a ArchiveTaskResult.
 func ReplyArchiveTaskResult(result ArchiveTaskResult) (seampact.Reply, error) {
 	return result.archiveTaskResult()
+}
+
+// ReadAssignTaskInput reads the AssignTaskInput of a request.
+func ReadAssignTaskInput(x *seampact.Exchange, issues *seampact.Issues) AssignTaskInput {
+	var input AssignTaskInput
+
+	input.read(x, issues)
+
+	return input
 }
 
 // ReplyAssignTaskResult is the reply of a AssignTaskResult.
@@ -14,9 +42,27 @@ func ReplyAssignTaskResult(result AssignTaskResult) (seampact.Reply, error) {
 	return result.assignTaskResult()
 }
 
+// ReadCreateTaskInput reads the CreateTaskInput of a request.
+func ReadCreateTaskInput(x *seampact.Exchange, issues *seampact.Issues) CreateTaskInput {
+	var input CreateTaskInput
+
+	input.read(x, issues)
+
+	return input
+}
+
 // ReplyCreateTaskResult is the reply of a CreateTaskResult.
 func ReplyCreateTaskResult(result CreateTaskResult) (seampact.Reply, error) {
 	return result.createTaskResult()
+}
+
+// ReadDeleteDraftInput reads the DeleteDraftInput of a request.
+func ReadDeleteDraftInput(x *seampact.Exchange, issues *seampact.Issues) DeleteDraftInput {
+	var input DeleteDraftInput
+
+	input.read(x, issues)
+
+	return input
 }
 
 // ReplyDeleteDraftResult is the reply of a DeleteDraftResult.
@@ -24,14 +70,41 @@ func ReplyDeleteDraftResult(result DeleteDraftResult) (seampact.Reply, error) {
 	return result.deleteDraftResult()
 }
 
+// ReadGetChannelInput reads the GetChannelInput of a request.
+func ReadGetChannelInput(x *seampact.Exchange, issues *seampact.Issues) GetChannelInput {
+	var input GetChannelInput
+
+	input.read(x, issues)
+
+	return input
+}
+
 // ReplyGetChannelResult is the reply of a GetChannelResult.
 func ReplyGetChannelResult(result GetChannelResult) (seampact.Reply, error) {
 	return result.getChannelResult()
 }
 
+// ReadGetDraftInput reads the GetDraftInput of a request.
+func ReadGetDraftInput(x *seampact.Exchange, issues *seampact.Issues) GetDraftInput {
+	var input GetDraftInput
+
+	input.read(x, issues)
+
+	return input
+}
+
 // ReplyGetDraftResult is the reply of a GetDraftResult.
 func ReplyGetDraftResult(result GetDraftResult) (seampact.Reply, error) {
 	return result.getDraftResult()
+}
+
+// ReadGetPreferencesInput reads the GetPreferencesInput of a request.
+func ReadGetPreferencesInput(x *seampact.Exchange, issues *seampact.Issues) GetPreferencesInput {
+	var input GetPreferencesInput
+
+	input.read(x, issues)
+
+	return input
 }
 
 // ReplyGetPreferencesResult is the reply of a GetPreferencesResult.
@@ -44,9 +117,27 @@ func CloneGetPreferencesHeaders(value GetPreferencesHeaders) GetPreferencesHeade
 	return value.clone()
 }
 
+// ReadGetTaskInput reads the GetTaskInput of a request.
+func ReadGetTaskInput(x *seampact.Exchange, issues *seampact.Issues) GetTaskInput {
+	var input GetTaskInput
+
+	input.read(x, issues)
+
+	return input
+}
+
 // ReplyGetTaskResult is the reply of a GetTaskResult.
 func ReplyGetTaskResult(result GetTaskResult) (seampact.Reply, error) {
 	return result.getTaskResult()
+}
+
+// ReadGetTasksBatchInput reads the GetTasksBatchInput of a request.
+func ReadGetTasksBatchInput(x *seampact.Exchange, issues *seampact.Issues) GetTasksBatchInput {
+	var input GetTasksBatchInput
+
+	input.read(x, issues)
+
+	return input
 }
 
 // ReplyGetTasksBatchResult is the reply of a GetTasksBatchResult.
@@ -54,9 +145,27 @@ func ReplyGetTasksBatchResult(result GetTasksBatchResult) (seampact.Reply, error
 	return result.getTasksBatchResult()
 }
 
+// ReadHealthInput reads the HealthInput of a request.
+func ReadHealthInput(x *seampact.Exchange, issues *seampact.Issues) HealthInput {
+	var input HealthInput
+
+	input.read(x, issues)
+
+	return input
+}
+
 // ReplyHealthResult is the reply of a HealthResult.
 func ReplyHealthResult(result HealthResult) (seampact.Reply, error) {
 	return result.healthResult()
+}
+
+// ReadListChannelsInput reads the ListChannelsInput of a request.
+func ReadListChannelsInput(x *seampact.Exchange, issues *seampact.Issues) ListChannelsInput {
+	var input ListChannelsInput
+
+	input.read(x, issues)
+
+	return input
 }
 
 // ReplyListChannelsResult is the reply of a ListChannelsResult.
@@ -69,6 +178,15 @@ func CloneListChannelsQuery(value ListChannelsQuery) ListChannelsQuery {
 	return value.clone()
 }
 
+// ReadListTasksInput reads the ListTasksInput of a request.
+func ReadListTasksInput(x *seampact.Exchange, issues *seampact.Issues) ListTasksInput {
+	var input ListTasksInput
+
+	input.read(x, issues)
+
+	return input
+}
+
 // ReplyListTasksResult is the reply of a ListTasksResult.
 func ReplyListTasksResult(result ListTasksResult) (seampact.Reply, error) {
 	return result.listTasksResult()
@@ -79,14 +197,41 @@ func CloneListTasksQuery(value ListTasksQuery) ListTasksQuery {
 	return value.clone()
 }
 
+// ReadPaymentsInput reads the PaymentsInput of a request.
+func ReadPaymentsInput(x *seampact.Exchange, issues *seampact.Issues) PaymentsInput {
+	var input PaymentsInput
+
+	input.read(x, issues)
+
+	return input
+}
+
 // ReplyPaymentsResult is the reply of a PaymentsResult.
 func ReplyPaymentsResult(result PaymentsResult) (seampact.Reply, error) {
 	return result.paymentsResult()
 }
 
+// ReadPurgeTaskInput reads the PurgeTaskInput of a request.
+func ReadPurgeTaskInput(x *seampact.Exchange, issues *seampact.Issues) PurgeTaskInput {
+	var input PurgeTaskInput
+
+	input.read(x, issues)
+
+	return input
+}
+
 // ReplyPurgeTaskResult is the reply of a PurgeTaskResult.
 func ReplyPurgeTaskResult(result PurgeTaskResult) (seampact.Reply, error) {
 	return result.purgeTaskResult()
+}
+
+// ReadSearchTasksInput reads the SearchTasksInput of a request.
+func ReadSearchTasksInput(x *seampact.Exchange, issues *seampact.Issues) SearchTasksInput {
+	var input SearchTasksInput
+
+	input.read(x, issues)
+
+	return input
 }
 
 // ReplySearchTasksResult is the reply of a SearchTasksResult.
@@ -99,9 +244,27 @@ func CloneSearchTasksQuery(value SearchTasksQuery) SearchTasksQuery {
 	return value.clone()
 }
 
+// ReadUpdatePreferencesInput reads the UpdatePreferencesInput of a request.
+func ReadUpdatePreferencesInput(x *seampact.Exchange, issues *seampact.Issues) UpdatePreferencesInput {
+	var input UpdatePreferencesInput
+
+	input.read(x, issues)
+
+	return input
+}
+
 // ReplyUpdatePreferencesResult is the reply of a UpdatePreferencesResult.
 func ReplyUpdatePreferencesResult(result UpdatePreferencesResult) (seampact.Reply, error) {
 	return result.updatePreferencesResult()
+}
+
+// ReadUpdateTaskInput reads the UpdateTaskInput of a request.
+func ReadUpdateTaskInput(x *seampact.Exchange, issues *seampact.Issues) UpdateTaskInput {
+	var input UpdateTaskInput
+
+	input.read(x, issues)
+
+	return input
 }
 
 // ReplyUpdateTaskResult is the reply of a UpdateTaskResult.

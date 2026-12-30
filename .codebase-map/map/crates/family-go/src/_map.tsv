@@ -1,4 +1,5 @@
 dir	crates/family-go/src		The Go server library the echo and gin targets share: the...
+sub	crates/family-go/src/checks_module	
 sub	crates/family-go/src/operations_module	
 file	crates/family-go/src/aligned_rows.rs	Rows of text in columns, as `gofmt` aligns the fields of a struct, constants and keyed values.
 sym	crates/family-go/src/aligned_rows.rs	Row	typedef	pub(crate)		The cells of one line.
@@ -36,38 +37,50 @@ sym	crates/family-go/src/check_functions.rs	leads_back	function	private	2	Whethe
 sym	crates/family-go/src/check_functions.rs	leads_to_a_check	function	private	4	
 sym	crates/family-go/src/check_functions.rs	refusal	function	private	3	The return of an error that ends the pointer with `reason`.
 sym	crates/family-go/src/check_functions.rs	write_depth_limit	function	private	2	Writes what the functions that count their depth share.
-file	crates/family-go/src/checks_module.rs	The functions that check the values of a request and convert them, one per schema and enum.
+file	crates/family-go/src/checks_module.rs	The functions that check the values of a request and convert them, one per schema and enum, and the method that reads the input of each o...
+sym	crates/family-go/src/checks_module.rs	BESIDE	constant	private		The parameter that names the members read outside the function of their object: the tag of a union, a proof.
 sym	crates/family-go/src/checks_module.rs	CURSOR	constant	private		The parameter of each function: the value as it was sent, with its place.
 sym	crates/family-go/src/checks_module.rs	MEMBER	constant	private		The variable that holds a member of an object as it was sent.
+sym	crates/family-go/src/checks_module.rs	NOT_KEPT	constant	private		The target of a value that is checked and not kept.
+sym	crates/family-go/src/checks_module.rs	OBJECT	constant	private		The variable that holds an object as it was sent.
 sym	crates/family-go/src/checks_module.rs	Output	struct	private		Where the statements of a function go, with what they need around them.
 sym	crates/family-go/src/checks_module.rs	PATTERN_REFUSED_CODE	constant	private		
+sym	crates/family-go/src/checks_module.rs	PRINCIPAL_VERB	constant	private		The first word of the name of each function that checks what a hook answers for the caller.
 sym	crates/family-go/src/checks_module.rs	REGEXP_PACKAGE	constant	private		
+sym	crates/family-go/src/checks_module.rs	REQUEST_VERB	constant	private		The first word of the name of each function that reads a request.
 sym	crates/family-go/src/checks_module.rs	ReadFunctions	struct	pub		Writes the functions that check a value of a request against its schema and convert it, in one walk.
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.assign	method	private	2	Writes the statements that check `sent`, which is not `null`, and keep it in `target`.
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.declared	method	private	2	The schema or the enum `type_use` names.
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.enumeration	method	private	2	
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.is_variant	method	private	2	
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.list	method	private	4	Writes the loop that reads the items of a list; gives the variable that holds them.
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.member	method	private	5	
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.object	method	private	7	
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.pattern	method	private	4	
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.rule	method	private	9	The variable of the rule `check`; none when every value keeps it, or for a pattern refused here.
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.scalar	method	private	3	
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.principal	method	pub	3	The name of the function that checks a principal of the schema `schema_id`, written by [`Self::write_functions`].
 sym	crates/family-go/src/checks_module.rs	ReadFunctions.schema	method	pub	6	The name of the function that reads the schema `schema_id`, written by [`Self::write_functions`].
 sym	crates/family-go/src/checks_module.rs	ReadFunctions.try_new	method	pub		The functions of a package that imports `schemas` from `schemas_path`.
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.union	method	private	6	Writes the choice of the variant by the tag of the object.
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.value	method	private	13	The expression that checks `sent` and converts it, below the statements it needs first.
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.write_function	method	private	2	
-sym	crates/family-go/src/checks_module.rs	ReadFunctions.write_functions	method	pub	2	Writes the functions asked for so far with those they call, below the variables of their rules.
+sym	crates/family-go/src/checks_module.rs	ReadFunctions.write_functions	method	pub	3	Writes the functions asked for so far with those they call, below the variables of their rules.
+sym	crates/family-go/src/checks_module.rs	RuleVariables	struct	private	2	The package variables that hold the rules, shared by every function.
+sym	crates/family-go/src/checks_module.rs	SchemaReads	struct	private	3	The functions of the schemas in one direction.
+sym	crates/family-go/src/checks_module.rs	SchemaReads.assign	method	private	2	Writes the statements that check `sent`, which is not `null`, and keep it in `target`.
+sym	crates/family-go/src/checks_module.rs	SchemaReads.declared	method	private	3	The schema or the enum `type_use` names.
+sym	crates/family-go/src/checks_module.rs	SchemaReads.enumeration	method	private	2	
+sym	crates/family-go/src/checks_module.rs	SchemaReads.list	method	private	4	Writes the loop that reads the items of a list; gives the variable that holds them.
+sym	crates/family-go/src/checks_module.rs	SchemaReads.member	method	private	8	Writes the check of a member of the object the variable `object` holds.
+sym	crates/family-go/src/checks_module.rs	SchemaReads.object	method	private	8	
+sym	crates/family-go/src/checks_module.rs	SchemaReads.schema	method	private	12	
+sym	crates/family-go/src/checks_module.rs	SchemaReads.union	method	private	4	Writes the choice of the variant by the tag of the object.
+sym	crates/family-go/src/checks_module.rs	SchemaReads.value	method	private	15	The expression that checks `sent` and converts it, below the statements it needs first.
+sym	crates/family-go/src/checks_module.rs	SchemaReads.write_function	method	private	2	
+sym	crates/family-go/src/checks_module.rs	SchemaReads.write_functions	method	private	6	
 sym	crates/family-go/src/checks_module.rs	Sent	struct	private		A value under check.
-sym	crates/family-go/src/checks_module.rs	VERB	constant	private		The first word of each function's name.
 sym	crates/family-go/src/checks_module.rs	WRITTEN_FORMS	constant	private		The forms the shared plan refuses for the other validators targets, and that the types of this library hold.
 sym	crates/family-go/src/checks_module.rs	is_date_time	function	private	2	
-sym	crates/family-go/src/checks_module.rs	layout	function	private	2	The planned names, in the input direction alone: the functions of this file read requests.
+sym	crates/family-go/src/checks_module.rs	layout	function	private	2	The planned names.
 sym	crates/family-go/src/checks_module.rs	nested	function	private	3	The variable `name` of a list inside `depth` others.
+sym	crates/family-go/src/checks_module.rs	objects_by_id	function	private	3	
+sym	crates/family-go/src/checks_module.rs	operation_reads	module	private		
+sym	crates/family-go/src/checks_module.rs	pattern_rule	function	private	2	The variable of the rule a pattern gives; none for one Go does not compile, which is refused.
 sym	crates/family-go/src/checks_module.rs	refuse_length	function	private	2	Writes the refusal of a list by its length.
-sym	crates/family-go/src/checks_module.rs	unknown_refusal	function	private	2	The call that refuses the members of `object` beside `known`, and beside the tag of the union for a variant.
+sym	crates/family-go/src/checks_module.rs	scalar_rule	function	private	2	The variable of the rule `check`; none when every value keeps it, or for a pattern refused here.
+sym	crates/family-go/src/checks_module.rs	scalar_value	function	private	2	The expression that checks a scalar and converts it.
+sym	crates/family-go/src/checks_module.rs	unions_by_id	function	private	3	
+sym	crates/family-go/src/checks_module.rs	unknown_refusal	function	private	2	The call that refuses the members of `object` beside `known`, and beside those its caller names when there may be.
 sym	crates/family-go/src/checks_module.rs	unlike_its_schema	function	private	10	
+sym	crates/family-go/src/checks_module.rs	with_members_beside	function	private	8	The variants of a union, whose tag the union reads, and the bodies sent with a proof.
 sym	crates/family-go/src/checks_module.rs	without_null	function	private	3	The plan of a value once `null` is told apart, and whether `null` is allowed.
 file	crates/family-go/src/clone_functions.rs	The functions that copy a value of the package `schemas` in depth, so that a rule of the app cannot change the input its handler receives.
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions	struct	pub		The unexported `clone<Type>` functions of a package beside `schemas`: those its copies call, and no other.

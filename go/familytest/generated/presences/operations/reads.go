@@ -194,7 +194,7 @@ func readChoices(at seampact.Cursor) schemas.Choices {
 }
 
 // readEmpty checks a Empty of a request and converts it.
-func readEmpty(at seampact.Cursor, tag ...string) schemas.Empty {
+func readEmpty(at seampact.Cursor, beside ...string) schemas.Empty {
 	var value schemas.Empty
 
 	object, isObject := at.Object()
@@ -202,7 +202,7 @@ func readEmpty(at seampact.Cursor, tag ...string) schemas.Empty {
 		return value
 	}
 
-	object.RefuseUnknown(tag...)
+	object.RefuseUnknown(beside...)
 
 	return value
 }
@@ -226,7 +226,7 @@ func readFile(at seampact.Cursor) schemas.File {
 }
 
 // readFolder checks a Folder of a request and converts it.
-func readFolder(at seampact.Cursor, tag ...string) schemas.Folder {
+func readFolder(at seampact.Cursor, beside ...string) schemas.Folder {
 	var value schemas.Folder
 
 	object, isObject := at.Object()
@@ -269,7 +269,7 @@ func readFolder(at seampact.Cursor, tag ...string) schemas.Folder {
 		value.Next = new(readFolder(member))
 	}
 
-	object.RefuseUnknown(append(tag, "name", "parent", "children", "cover", "next")...)
+	object.RefuseUnknown(append(beside, "name", "parent", "children", "cover", "next")...)
 
 	return value
 }
@@ -369,7 +369,7 @@ func readGrid(at seampact.Cursor) schemas.Grid {
 }
 
 // readItem checks a Item of a request and converts it.
-func readItem(at seampact.Cursor, tag ...string) schemas.Item {
+func readItem(at seampact.Cursor, beside ...string) schemas.Item {
 	var value schemas.Item
 
 	object, isObject := at.Object()
@@ -381,7 +381,7 @@ func readItem(at seampact.Cursor, tag ...string) schemas.Item {
 		value.ID = member.Text()
 	}
 
-	object.RefuseUnknown(append(tag, "id")...)
+	object.RefuseUnknown(append(beside, "id")...)
 
 	return value
 }
@@ -846,7 +846,7 @@ func readRows(at seampact.Cursor) schemas.Rows {
 }
 
 // readTree checks a Tree of a request and converts it.
-func readTree(at seampact.Cursor, tag ...string) schemas.Tree {
+func readTree(at seampact.Cursor, beside ...string) schemas.Tree {
 	var value schemas.Tree
 
 	object, isObject := at.Object()
@@ -873,7 +873,7 @@ func readTree(at seampact.Cursor, tag ...string) schemas.Tree {
 		value.Next = new(readTree(member))
 	}
 
-	object.RefuseUnknown(append(tag, "level", "branches", "next")...)
+	object.RefuseUnknown(append(beside, "level", "branches", "next")...)
 
 	return value
 }

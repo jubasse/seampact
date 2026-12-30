@@ -3,11 +3,13 @@
 
 mod familytest;
 
+use indexmap::IndexSet;
+use seampact_code_model::{access_identity, principal_schema};
 use seampact_family_go::{
-    CheckFunctions, CloneFunctions, GoImports, GoNames, GoWriter, RUNTIME_PACKAGE, ServerPackage,
-    errors_module, go_file, go_names, operations_module, schemas_module,
+    CheckFunctions, CloneFunctions, GoImports, GoNames, GoWriter, RUNTIME_PACKAGE, ReadFunctions,
+    ServerPackage, errors_module, go_file, go_names, operations_module, schemas_module,
 };
-use seampact_ir::ContractIr;
+use seampact_ir::{ContractIr, SchemaId};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
 use seampact_target_testing::{
@@ -26,6 +28,7 @@ struct Printed {
     operations: String,
     errors: String,
     functions: String,
+    reads: String,
     doors: String,
     schemas: String,
 }
@@ -43,8 +46,10 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
     clones.write_functions(&mut imports, &mut writer);
     checks.write_functions(&mut imports, &mut writer);
 
+    let (reads, principals) = printed_reads(ir, &names, &mut refusals)?;
     let files = Printed {
-        doors: doors(&names, &operations),
+        doors: doors(&names, &operations, &principals),
+        reads,
         errors: errors_module(ir, &names, PACKAGE, &mut refusals),
         functions: go_file(PACKAGE.name, &[], &imports, writer),
         schemas: schemas_module(ir, &names, &mut refusals),
@@ -54,14 +59,69 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
     Ok((files, refusals.into_refusals()))
 }
 
+/// The file of the functions that read a request, and the names of those that check a principal.
+fn printed_reads(
+    ir: &ContractIr,
+    names: &GoNames,
+    refusals: &mut Refusals,
+) -> TestResult<(String, Vec<String>)> {
+    let mut reads = ReadFunctions::try_new(ir, names, PACKAGE.schemas_path, refusals)?;
+    let principal_schemas: IndexSet<&SchemaId> = ir
+        .operations
+        .iter()
+        .filter_map(access_identity)
+        .filter_map(|access| principal_schema(ir, access.identity))
+        .collect();
+    let mut principals = Vec::new();
+
+    for schema_id in principal_schemas {
+        principals.push(reads.principal(schema_id)?);
+    }
+
+    let mut imports = GoImports::default();
+    let mut writer = GoWriter::new();
+
+    if refusals.is_empty() {
+        reads.write_input_methods(&mut imports, refusals, &mut writer)?;
+        reads.write_functions(&mut imports, refusals, &mut writer)?;
+    }
+
+    Ok((go_file(PACKAGE.name, &[], &imports, writer), principals))
+}
+
 /// The exported functions through which the tests of `go/familytest` reach the unexported methods.
-fn doors(names: &GoNames, operations: &str) -> String {
+fn doors(names: &GoNames, operations: &str, principals: &[String]) -> String {
     let mut imports = GoImports::default();
     let mut writer = GoWriter::new();
 
     imports.module(RUNTIME_PACKAGE);
 
+    for function in principals {
+        let name = format!("V{}", function.trim_start_matches('v'));
+
+        writer.blank_line();
+        writer.line(&format!("// {name} checks a principal."));
+        writer.block(&format!("func {name}(at seampact.Cursor)"), |body| {
+            body.line(&format!("{function}(at)"));
+        });
+    }
+
     for operation in names.operations.values() {
+        let input = &operation.input;
+
+        writer.blank_line();
+        writer.line(&format!("// Read{input} reads the {input} of a request."));
+        writer.block(
+            &format!("func Read{input}(x *seampact.Exchange, issues *seampact.Issues) {input}"),
+            |body| {
+                body.line(&format!("var input {input}"));
+                body.blank_line();
+                body.line("input.read(x, issues)");
+                body.blank_line();
+                body.line("return input");
+            },
+        );
+
         let result = &operation.result;
         let (first, others) = result.split_at_checked(1).unwrap_or((result, ""));
         let method = format!("{}{others}", first.to_lowercase());
@@ -97,6 +157,24 @@ fn param(name: &str, type_use: &Value, required: bool) -> Value {
 
 fn scalar(kind: &str) -> Value {
     json!({ "kind": "scalar", "type": kind, "refinements": {} })
+}
+
+/// Adds a rule's proof to the body of the operation `id`.
+fn add_proof(document: &mut Value, id: &str) -> TestResult {
+    let input = json_at_mut(operation_mut(document, id)?, "/input")?;
+    let token = with_members(
+        text(),
+        &json!({ "refinements": { "minLength": 1, "maxLength": 512 }, "sensitive": true }),
+    );
+    let proof = json!({
+        "name": "reauthToken",
+        "schema": token,
+        "derivedFrom": { "derivation": "rule.proof", "from": [] },
+    });
+
+    *input = with_members(input.clone(), &json!({ "proofs": [proof] }));
+
+    Ok(())
 }
 
 /// Declares the error `code`: the one of a refused access, with `added`.
@@ -148,6 +226,8 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
         let draft = operation_mut(document, "getDraft")?;
 
         *json_at_mut(draft, "/responses/0/body")? = reference("Key");
+        add_proof(document, "updateTask")?;
+
         let access = json_at_mut(operation_mut(document, "getChannel")?, "/access")?;
 
         *access = with_members(
@@ -168,6 +248,7 @@ fn the_committed_package_has_every_call() -> TestResult {
     familytest::assert_committed("calls/operations.go", &files.operations)?;
     familytest::assert_committed("calls/errors.go", &files.errors)?;
     familytest::assert_committed("calls/functions.go", &files.functions)?;
+    familytest::assert_committed("calls/reads.go", &files.reads)?;
     familytest::assert_committed("calls/doors.go", &files.doors)?;
     familytest::assert_committed("calls/schemas/schemas.go", &files.schemas)
 }

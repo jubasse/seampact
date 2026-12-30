@@ -1,6 +1,9 @@
-//! The functions that check the values of a request and convert them, one per schema and enum.
+//! The functions that check the values of a request and convert them, one per schema and enum, and the method that reads
+//! the input of each operation.
 
-use std::mem;
+mod operation_reads;
+
+use std::collections::HashSet;
 
 use indexmap::IndexMap;
 use seampact_code_model::CheckedTypes;
@@ -9,11 +12,13 @@ use seampact_ir::{ContractIr, KnownSchemaRef, ObjectSchema, SchemaId, TypeUse};
 use seampact_plan::SchemaDirection;
 use seampact_plan::server_forms::{Delivery, OPERATION_FIX, Refusals};
 use seampact_plan::validators::{
-    FieldPlan, ObjectPlan, ScalarBase, ScalarCheck, ScalarPlan, StringFormat, TypePlan, UnionPlan,
-    UnknownKeys, ValidatorsLayout, bound_literal, plan_validators_with_written_forms,
+    FieldPlan, ObjectPlan, OperationInputPlan, ScalarBase, ScalarCheck, ScalarPlan, SchemaPlan,
+    StringFormat, TypePlan, UnionPlan, UnknownKeys, ValidatorsLayout, bound_literal,
+    plan_validators_with_written_forms,
 };
 use seampact_target::{IrLocation, NotGeneratedForm, TargetFailure};
 
+use crate::checks_module::operation_reads::quoted_keys;
 use crate::go_file::GoImports;
 use crate::go_literal::string_literal;
 use crate::go_names::GoNames;
@@ -35,12 +40,20 @@ const WRITTEN_FORMS: &[NotGeneratedForm] = &[
 ];
 const PATTERN_REFUSED_CODE: &str = "scalar.pattern.unsupported";
 const REGEXP_PACKAGE: &str = "regexp";
-/// The first word of each function's name. `check` is that of the functions that check a reply.
-const VERB: &str = "read";
+/// The first word of the name of each function that reads a request. `check` is that of the functions that check a reply.
+const REQUEST_VERB: &str = "read";
+/// The first word of the name of each function that checks what a hook answers for the caller.
+const PRINCIPAL_VERB: &str = "vet";
 /// The parameter of each function: the value as it was sent, with its place.
 const CURSOR: &str = "at";
 /// The variable that holds a member of an object as it was sent.
 const MEMBER: &str = "member";
+/// The variable that holds an object as it was sent.
+const OBJECT: &str = "object";
+/// The parameter that names the members read outside the function of their object: the tag of a union, a proof.
+const BESIDE: &str = "beside";
+/// The target of a value that is checked and not kept.
+const NOT_KEPT: &str = "_";
 
 /// Writes the functions that check a value of a request against its schema and convert it, in one walk.
 ///
@@ -48,14 +61,33 @@ const MEMBER: &str = "member";
 /// issues of the cursor and converts to the zero one, so the caller answers the issues before it reads the result.
 #[derive(Debug)]
 pub struct ReadFunctions<'run> {
+    /// The input of each operation, in the order of the contract.
+    operations: Vec<OperationInputPlan>,
+    requests: SchemaReads<'run>,
+    principals: SchemaReads<'run>,
+    rules: RuleVariables,
+}
+
+/// The functions of the schemas in one direction.
+#[derive(Debug)]
+struct SchemaReads<'run> {
+    /// Where the values come from, as the comment of each function says it.
+    origin: &'static str,
     walk: ValueWalk<'run>,
     types: GoTypes<'run>,
     /// The plan of each object, until its function is written.
     objects: IndexMap<SchemaId, ObjectPlan>,
     /// The plan of each union, until its function is written.
     unions: IndexMap<SchemaId, UnionPlan>,
+    /// The schemas whose function takes the names of members read outside it.
+    with_members_beside: HashSet<&'run str>,
+}
+
+/// The package variables that hold the rules, shared by every function.
+#[derive(Debug, Default)]
+struct RuleVariables {
     /// The value of each rule, by the name of its variable.
-    rules: IndexMap<String, String>,
+    values: IndexMap<String, String>,
     /// The patterns, as Go writes them, in the order of their variables.
     patterns: Vec<String>,
 }
@@ -64,6 +96,7 @@ pub struct ReadFunctions<'run> {
 struct Output<'out> {
     imports: &'out mut GoImports,
     refusals: &'out mut Refusals,
+    rules: &'out mut RuleVariables,
     writer: &'out mut GoWriter,
 }
 
@@ -98,21 +131,41 @@ impl<'run> ReadFunctions<'run> {
 
         refusals.add_at_free_places(collected.refusals);
 
-        Ok(Self {
-            walk: ValueWalk::new(VERB, ir, names, schemas_path, ReachedSchemas::default()),
+        let requests = SchemaReads {
+            origin: "of a request",
+            walk: ValueWalk::new(
+                REQUEST_VERB,
+                ir,
+                names,
+                schemas_path,
+                ReachedSchemas::default(),
+            ),
             types: GoTypes::beside_schemas(ir, names, schemas_path),
-            objects: modules
-                .input
-                .into_iter()
-                .map(|schema| (schema.schema_id, schema.object))
-                .collect(),
-            unions: modules
-                .unions
-                .into_iter()
-                .map(|union| (union.schema_id.clone(), union))
-                .collect(),
-            rules: IndexMap::new(),
-            patterns: Vec::new(),
+            objects: objects_by_id(modules.input),
+            unions: unions_by_id(&modules.unions),
+            with_members_beside: with_members_beside(ir),
+        };
+        let principals = SchemaReads {
+            origin: "a hook answered",
+            walk: ValueWalk::new(
+                PRINCIPAL_VERB,
+                ir,
+                names,
+                schemas_path,
+                ReachedSchemas::default(),
+            ),
+            types: GoTypes::beside_schemas(ir, names, schemas_path),
+            objects: objects_by_id(modules.output),
+            unions: unions_by_id(&modules.unions),
+            // A member the schema does not name is left out of a principal, not refused.
+            with_members_beside: HashSet::new(),
+        };
+
+        Ok(Self {
+            operations: collected.plan.operation_inputs,
+            requests,
+            principals,
+            rules: RuleVariables::default(),
         })
     }
 
@@ -122,14 +175,19 @@ impl<'run> ReadFunctions<'run> {
     ///
     /// [`InternalError`] for a schema without a name.
     pub fn schema(&mut self, schema_id: &SchemaId) -> Result<String, InternalError> {
-        let (id, _) = self
-            .walk
-            .names
-            .schema_types
-            .get_key_value(schema_id.as_str())
-            .ok_or_else(unlike_its_schema)?;
+        self.requests.schema(schema_id)
+    }
 
-        Ok(self.walk.function(WalkedType::Schema(id)))
+    /// The name of the function that checks a principal of the schema `schema_id`, written by [`Self::write_functions`].
+    ///
+    /// It reads what the app answers, not what a client sends: a member or an enum value the contract does not name
+    /// passes.
+    ///
+    /// # Errors
+    ///
+    /// [`InternalError`] for a schema without a name.
+    pub fn principal(&mut self, schema_id: &SchemaId) -> Result<String, InternalError> {
+        self.principals.schema(schema_id)
     }
 
     /// Writes the functions asked for so far with those they call, below the variables of their rules.
@@ -144,24 +202,44 @@ impl<'run> ReadFunctions<'run> {
         writer: &mut GoWriter,
     ) -> Result<(), InternalError> {
         let mut functions = GoWriter::new();
+        let mut output = Output {
+            imports,
+            refusals,
+            rules: &mut self.rules,
+            writer: &mut functions,
+        };
 
-        while let Some(walked) = self.walk.next_function() {
-            let mut output = Output {
-                imports: &mut *imports,
-                refusals: &mut *refusals,
-                writer: &mut functions,
-            };
+        self.requests.write_functions(&mut output)?;
+        self.principals.write_functions(&mut output)?;
 
-            self.write_function(walked, &mut output)?;
-        }
-
-        for (name, rule) in mem::take(&mut self.rules) {
+        for (name, rule) in &self.rules.values {
             writer.blank_line();
             writer.line(&format!("var {name} = {rule}"));
         }
 
         writer.blank_line();
         writer.line(&functions.finish());
+
+        Ok(())
+    }
+}
+
+impl<'run> SchemaReads<'run> {
+    fn schema(&mut self, schema_id: &SchemaId) -> Result<String, InternalError> {
+        let (id, _) = self
+            .walk
+            .names
+            .schema_types
+            .get_key_value(schema_id.as_str())
+            .ok_or_else(unlike_its_schema)?;
+
+        Ok(self.walk.function(WalkedType::Schema(id)))
+    }
+
+    fn write_functions(&mut self, output: &mut Output<'_>) -> Result<(), InternalError> {
+        while let Some(walked) = self.walk.next_function() {
+            self.write_function(walked, output)?;
+        }
 
         Ok(())
     }
@@ -178,18 +256,18 @@ impl<'run> ReadFunctions<'run> {
         let mut inside = Output {
             imports: &mut *output.imports,
             refusals: &mut *output.refusals,
+            rules: &mut *output.rules,
             writer: &mut body,
         };
-        let mut tag_parameter = "";
+        let beside_parameter = match walked {
+            WalkedType::Schema(id) if self.with_members_beside.contains(id) => ", beside ...string",
+            _ => "",
+        };
 
         match walked {
             WalkedType::Enum(id) => self.enumeration(id, type_name, &go_type, &mut inside)?,
             WalkedType::Schema(id) => match self.walk.schema(id) {
                 Some(KnownSchemaRef::Object(object)) => {
-                    if self.is_variant(&object.id) {
-                        tag_parameter = ", tag ...string";
-                    }
-
                     self.object(object, &go_type, &mut inside)?;
                 }
                 Some(KnownSchemaRef::Union(union)) => self.union(&union.id, &mut inside)?,
@@ -203,24 +281,15 @@ impl<'run> ReadFunctions<'run> {
         output.imports.module(RUNTIME_PACKAGE);
         output.writer.blank_line();
         output.writer.line(&format!(
-            "// {function} checks a {type_name} of a request and converts it."
+            "// {function} checks a {type_name} {} and converts it.",
+            self.origin
         ));
         output.writer.block(
-            &format!("func {function}({CURSOR} seampact.Cursor{tag_parameter}) {go_type}"),
+            &format!("func {function}({CURSOR} seampact.Cursor{beside_parameter}) {go_type}"),
             |function| function.line(body.trim_end_matches('\n')),
         );
 
         Ok(())
-    }
-
-    fn is_variant(&self, schema_id: &SchemaId) -> bool {
-        self.walk.ir.schemas.values().any(|schema| {
-            matches!(
-                KnownSchemaRef::try_from(schema),
-                Ok(KnownSchemaRef::Union(union))
-                    if union.variants.iter().any(|variant| variant.schema == *schema_id)
-            )
-        })
     }
 
     fn enumeration(
@@ -241,7 +310,9 @@ impl<'run> ReadFunctions<'run> {
             .collect();
         let rule = format!("enum{type_name}");
 
-        self.rules
+        output
+            .rules
+            .values
             .insert(rule.clone(), one_per_line("seampact.OneOf(", &values, ")"));
         output
             .writer
@@ -276,22 +347,19 @@ impl<'run> ReadFunctions<'run> {
             let at = place.below_index("properties", index).below(&["type"]);
 
             output.writer.blank_line();
-            self.member(field, member, &at, output)?;
+            self.member(OBJECT, field, member, &at, output)?;
         }
 
         output.writer.blank_line();
 
-        // The plan of a request always refuses; a reply is not read.
         if plan.unknown_keys == UnknownKeys::Refuse {
-            let known: Vec<String> = plan
-                .fields
-                .iter()
-                .map(|field| string_literal(&field.key))
-                .collect();
+            let known = quoted_keys(&plan.fields);
 
-            output
-                .writer
-                .line(&unknown_refusal(&known, self.is_variant(&object.id)));
+            output.writer.line(&unknown_refusal(
+                OBJECT,
+                &known,
+                self.with_members_beside.contains(object.id.as_str()),
+            ));
             output.writer.blank_line();
         }
 
@@ -300,8 +368,10 @@ impl<'run> ReadFunctions<'run> {
         Ok(())
     }
 
+    /// Writes the check of a member of the object the variable `object` holds.
     fn member(
         &mut self,
+        object: &str,
         field: &FieldPlan,
         member: &WalkedMember<'run>,
         at: &IrLocation,
@@ -313,7 +383,7 @@ impl<'run> ReadFunctions<'run> {
             "Required"
         };
         let present = format!(
-            "if {MEMBER}, isPresent := object.{access}({}); isPresent",
+            "if {MEMBER}, isPresent := {object}.{access}({}); isPresent",
             string_literal(&field.key)
         );
         let (plan, allows_null) = without_null(&field.r#type);
@@ -329,6 +399,7 @@ impl<'run> ReadFunctions<'run> {
         let mut inside = Output {
             imports: &mut *output.imports,
             refusals: &mut *output.refusals,
+            rules: &mut *output.rules,
             writer: &mut block,
         };
 
@@ -412,6 +483,15 @@ impl<'run> ReadFunctions<'run> {
 
                 format!("{cursor}.JSON()")
             }
+            TypePlan::Enum {
+                open_members: true, ..
+            } => {
+                let walked = self.declared(sent.type_use)?;
+                let name = self.walk.type_name(walked);
+                let go_type = self.walk.schemas_name(name, output.imports);
+
+                format!("{go_type}({cursor}.Text())")
+            }
             TypePlan::Schema { .. } | TypePlan::Enum { .. } => {
                 let walked = self.declared(sent.type_use)?;
 
@@ -428,7 +508,7 @@ impl<'run> ReadFunctions<'run> {
 
                 list
             }
-            TypePlan::Scalar(scalar) => self.scalar(scalar, cursor, at, output)?,
+            TypePlan::Scalar(scalar) => scalar_value(scalar, cursor, at, output)?,
         })
     }
 
@@ -475,6 +555,7 @@ impl<'run> ReadFunctions<'run> {
         let mut inside = Output {
             imports: &mut *output.imports,
             refusals: &mut *output.refusals,
+            rules: &mut *output.rules,
             writer: &mut block,
         };
         let sent = Sent {
@@ -513,146 +594,15 @@ impl<'run> ReadFunctions<'run> {
         Ok(values)
     }
 
-    fn scalar(
-        &mut self,
-        scalar: &ScalarPlan,
-        cursor: &str,
-        at: &IrLocation,
-        output: &mut Output<'_>,
-    ) -> Result<String, InternalError> {
-        let mut rules = Vec::with_capacity(scalar.checks.len());
-
-        for check in &scalar.checks {
-            rules.extend(self.rule(check, scalar.base, at, output)?);
-        }
-
-        let method = match scalar.base {
-            _ if is_date_time(scalar) => "DateTime",
-            ScalarBase::String => "Text",
-            ScalarBase::Integer => "Integer",
-            ScalarBase::Number => "Number",
-            ScalarBase::Boolean => "Boolean",
-        };
-
-        Ok(format!("{cursor}.{method}({})", rules.join(", ")))
-    }
-
-    /// The variable of the rule `check`; none when every value keeps it, or for a pattern refused here.
-    fn rule(
-        &mut self,
-        check: &ScalarCheck,
-        base: ScalarBase,
-        at: &IrLocation,
-        output: &mut Output<'_>,
-    ) -> Result<Option<String>, InternalError> {
-        let (constructor, argument) = match check {
-            ScalarCheck::Format {
-                format: StringFormat::Uuid,
-                ..
-            } => ("UUID", String::new()),
-            // The method that reads a date-time checks its format, and every length is at least 0.
-            ScalarCheck::Format {
-                format: StringFormat::DateTime,
-                ..
-            }
-            | ScalarCheck::MinLength { limit: 0, .. } => return Ok(None),
-            ScalarCheck::MinLength { limit, .. } => ("MinLength", limit.to_string()),
-            ScalarCheck::MaxLength { limit, .. } => ("MaxLength", limit.to_string()),
-            ScalarCheck::Pattern { normalized, .. } => {
-                return Ok(self.pattern(normalized, at, output));
-            }
-            ScalarCheck::Minimum { literal } => {
-                ("Minimum", bound_literal(literal, base, f64::ceil)?)
-            }
-            ScalarCheck::Maximum { literal } => {
-                ("Maximum", bound_literal(literal, base, f64::floor)?)
-            }
-            ScalarCheck::ExclusiveMinimum { literal } => (
-                "ExclusiveMinimum",
-                bound_literal(literal, base, f64::floor)?,
-            ),
-            ScalarCheck::ExclusiveMaximum { literal } => {
-                ("ExclusiveMaximum", bound_literal(literal, base, f64::ceil)?)
-            }
-            // Every integer is a multiple of 1.
-            ScalarCheck::MultipleOf { integer_step, .. } if integer_step == "1" => return Ok(None),
-            ScalarCheck::MultipleOf { integer_step, .. } => ("MultipleOf", integer_step.clone()),
-        };
-        let compares_numbers = !matches!(constructor, "UUID" | "MinLength" | "MaxLength");
-        let (type_argument, type_word) = match base {
-            _ if !compares_numbers => ("", ""),
-            ScalarBase::Integer => ("[int64]", ""),
-            _ => ("[float64]", "Number"),
-        };
-        let value = if constructor == "MultipleOf" {
-            string_literal(&argument)
-        } else {
-            argument.clone()
-        };
-        let name = format!(
-            "rule{constructor}{type_word}{}",
-            argument
-                .replace('-', "Minus")
-                .replace('.', "Point")
-                .replace('e', "E")
-        );
-
-        self.rules.insert(
-            name.clone(),
-            format!("seampact.{constructor}{type_argument}({value})"),
-        );
-
-        Ok(Some(name))
-    }
-
-    fn pattern(
-        &mut self,
-        normalized: &str,
-        at: &IrLocation,
-        output: &mut Output<'_>,
-    ) -> Option<String> {
-        let pattern = match go_pattern(normalized) {
-            Ok(pattern) => pattern,
-            Err(reason) => {
-                output.refusals.add(
-                    PATTERN_REFUSED_CODE,
-                    format!(
-                        "The pattern '{normalized}' does not compile in the `regexp` package, which checks it in Go: {reason}."
-                    ),
-                    OPERATION_FIX,
-                    &at.below(&["refinements", "pattern"]),
-                );
-
-                return None;
-            }
-        };
-        let index = self
-            .patterns
-            .iter()
-            .position(|earlier| *earlier == pattern)
-            .unwrap_or_else(|| {
-                self.patterns.push(pattern.clone());
-
-                self.patterns.len() - 1
-            });
-        let name = format!("rulePattern{}", index + 1);
-
-        output.imports.standard(REGEXP_PACKAGE);
-        self.rules.insert(
-            name.clone(),
-            format!(
-                "seampact.Pattern(regexp.MustCompile({}))",
-                string_literal(&pattern)
-            ),
-        );
-
-        Some(name)
-    }
-
     /// Writes the choice of the variant by the tag of the object.
     fn union(&mut self, id: &SchemaId, output: &mut Output<'_>) -> Result<(), InternalError> {
         let union = self.unions.swap_remove(id).ok_or_else(unlike_its_schema)?;
         let tag = string_literal(&union.tag_key);
+        let known_beside = if self.with_members_beside.contains(id.as_str()) {
+            format!(", append({BESIDE}, {tag})...")
+        } else {
+            format!(", {tag}")
+        };
         let wrappers = self
             .walk
             .names
@@ -677,10 +627,18 @@ impl<'run> ReadFunctions<'run> {
             let name = wrappers.get(&variant.tag).ok_or_else(unlike_its_schema)?;
             let wrapper = self.walk.schemas_name(name, output.imports);
             let read = self.schema(&variant.schema_id)?;
+            let known_beside = if self
+                .with_members_beside
+                .contains(variant.schema_id.as_str())
+            {
+                known_beside.as_str()
+            } else {
+                ""
+            };
 
             variants.push((
                 format!("case {}", string_literal(&variant.tag)),
-                format!("return {wrapper}{{{WRAPPED_FIELD}: {read}({CURSOR}, {tag})}}"),
+                format!("return {wrapper}{{{WRAPPED_FIELD}: {read}({CURSOR}{known_beside})}}"),
             ));
         }
 
@@ -713,7 +671,172 @@ impl<'run> ReadFunctions<'run> {
     }
 }
 
-/// The planned names, in the input direction alone: the functions of this file read requests.
+/// The expression that checks a scalar and converts it.
+fn scalar_value(
+    scalar: &ScalarPlan,
+    cursor: &str,
+    at: &IrLocation,
+    output: &mut Output<'_>,
+) -> Result<String, InternalError> {
+    let mut rules = Vec::with_capacity(scalar.checks.len());
+
+    for check in &scalar.checks {
+        rules.extend(scalar_rule(check, scalar.base, at, output)?);
+    }
+
+    let method = match scalar.base {
+        _ if is_date_time(scalar) => "DateTime",
+        ScalarBase::String => "Text",
+        ScalarBase::Integer => "Integer",
+        ScalarBase::Number => "Number",
+        ScalarBase::Boolean => "Boolean",
+    };
+
+    Ok(format!("{cursor}.{method}({})", rules.join(", ")))
+}
+
+/// The variable of the rule `check`; none when every value keeps it, or for a pattern refused here.
+fn scalar_rule(
+    check: &ScalarCheck,
+    base: ScalarBase,
+    at: &IrLocation,
+    output: &mut Output<'_>,
+) -> Result<Option<String>, InternalError> {
+    let (constructor, argument) = match check {
+        ScalarCheck::Format {
+            format: StringFormat::Uuid,
+            ..
+        } => ("UUID", String::new()),
+        // The method that reads a date-time checks its format, and every length is at least 0.
+        ScalarCheck::Format {
+            format: StringFormat::DateTime,
+            ..
+        }
+        | ScalarCheck::MinLength { limit: 0, .. } => return Ok(None),
+        ScalarCheck::MinLength { limit, .. } => ("MinLength", limit.to_string()),
+        ScalarCheck::MaxLength { limit, .. } => ("MaxLength", limit.to_string()),
+        ScalarCheck::Pattern { normalized, .. } => {
+            return Ok(pattern_rule(normalized, at, output));
+        }
+        ScalarCheck::Minimum { literal } => ("Minimum", bound_literal(literal, base, f64::ceil)?),
+        ScalarCheck::Maximum { literal } => ("Maximum", bound_literal(literal, base, f64::floor)?),
+        ScalarCheck::ExclusiveMinimum { literal } => (
+            "ExclusiveMinimum",
+            bound_literal(literal, base, f64::floor)?,
+        ),
+        ScalarCheck::ExclusiveMaximum { literal } => {
+            ("ExclusiveMaximum", bound_literal(literal, base, f64::ceil)?)
+        }
+        // Every integer is a multiple of 1.
+        ScalarCheck::MultipleOf { integer_step, .. } if integer_step == "1" => return Ok(None),
+        ScalarCheck::MultipleOf { integer_step, .. } => ("MultipleOf", integer_step.clone()),
+    };
+    let compares_numbers = !matches!(constructor, "UUID" | "MinLength" | "MaxLength");
+    let (type_argument, type_word) = match base {
+        _ if !compares_numbers => ("", ""),
+        ScalarBase::Integer => ("[int64]", ""),
+        _ => ("[float64]", "Number"),
+    };
+    let value = if constructor == "MultipleOf" {
+        string_literal(&argument)
+    } else {
+        argument.clone()
+    };
+    let name = format!(
+        "rule{constructor}{type_word}{}",
+        argument
+            .replace('-', "Minus")
+            .replace('.', "Point")
+            .replace('e', "E")
+    );
+
+    output.rules.values.insert(
+        name.clone(),
+        format!("seampact.{constructor}{type_argument}({value})"),
+    );
+
+    Ok(Some(name))
+}
+
+/// The variable of the rule a pattern gives; none for one Go does not compile, which is refused.
+fn pattern_rule(normalized: &str, at: &IrLocation, output: &mut Output<'_>) -> Option<String> {
+    let pattern = match go_pattern(normalized) {
+        Ok(pattern) => pattern,
+        Err(reason) => {
+            output.refusals.add(
+                PATTERN_REFUSED_CODE,
+                format!(
+                    "The pattern '{normalized}' does not compile in the `regexp` package, which checks it in Go: {reason}."
+                ),
+                OPERATION_FIX,
+                &at.below(&["refinements", "pattern"]),
+            );
+
+            return None;
+        }
+    };
+    let patterns = &mut output.rules.patterns;
+    let index = patterns
+        .iter()
+        .position(|earlier| *earlier == pattern)
+        .unwrap_or_else(|| {
+            patterns.push(pattern.clone());
+
+            patterns.len() - 1
+        });
+    let name = format!("rulePattern{}", index + 1);
+
+    output.imports.standard(REGEXP_PACKAGE);
+    output.rules.values.insert(
+        name.clone(),
+        format!(
+            "seampact.Pattern(regexp.MustCompile({}))",
+            string_literal(&pattern)
+        ),
+    );
+
+    Some(name)
+}
+
+fn objects_by_id(schemas: Vec<SchemaPlan>) -> IndexMap<SchemaId, ObjectPlan> {
+    schemas
+        .into_iter()
+        .map(|schema| (schema.schema_id, schema.object))
+        .collect()
+}
+
+fn unions_by_id(unions: &[UnionPlan]) -> IndexMap<SchemaId, UnionPlan> {
+    unions
+        .iter()
+        .map(|union| (union.schema_id.clone(), union.clone()))
+        .collect()
+}
+
+/// The variants of a union, whose tag the union reads, and the bodies sent with a proof.
+fn with_members_beside(ir: &ContractIr) -> HashSet<&str> {
+    let variants = ir.schemas.values().flat_map(|schema| {
+        let variants = match KnownSchemaRef::try_from(schema) {
+            Ok(KnownSchemaRef::Union(union)) => union.variants.as_slice(),
+            _ => &[],
+        };
+
+        variants.iter().map(|variant| variant.schema.as_str())
+    });
+    let bodies = ir.operations.iter().filter_map(|operation| {
+        let input = operation.input.as_ref()?;
+
+        input.proofs.as_ref().filter(|proofs| !proofs.is_empty())?;
+
+        match &input.schema {
+            TypeUse::Ref(reference) => Some(reference.schema.as_str()),
+            _ => None,
+        }
+    });
+
+    variants.chain(bodies).collect()
+}
+
+/// The planned names. A principal is read in the output direction, and any schema the boundary checks may be one.
 fn layout(ir: &ContractIr, names: &GoNames) -> ValidatorsLayout {
     let checked = CheckedTypes::new(ir);
     let schema_ids = ir.schemas.keys();
@@ -725,9 +848,13 @@ fn layout(ir: &ContractIr, names: &GoNames) -> ValidatorsLayout {
             .collect(),
         schema_directions: schema_ids
             .map(|id| {
-                let direction = checked.has_schema(id).then_some(SchemaDirection::Input);
+                let directions = if checked.has_schema(id) {
+                    vec![SchemaDirection::Input, SchemaDirection::Output]
+                } else {
+                    Vec::new()
+                };
 
-                (id.clone(), direction.into_iter().collect())
+                (id.clone(), directions)
             })
             .collect(),
         // No text of the plan names an operation: its id stands for the name.
@@ -760,16 +887,17 @@ fn is_date_time(scalar: &ScalarPlan) -> bool {
     })
 }
 
-/// The call that refuses the members of `object` beside `known`, and beside the tag of the union for a variant.
-fn unknown_refusal(known: &[String], is_variant: bool) -> String {
+/// The call that refuses the members of `object` beside `known`, and beside those its caller names when there may
+/// be.
+fn unknown_refusal(object: &str, known: &[String], has_members_beside: bool) -> String {
     let names = known.join(", ");
-    let arguments = match (is_variant, known.is_empty()) {
+    let arguments = match (has_members_beside, known.is_empty()) {
         (false, _) => names,
-        (true, true) => "tag...".to_owned(),
-        (true, false) => format!("append(tag, {names})..."),
+        (true, true) => format!("{BESIDE}..."),
+        (true, false) => format!("append({BESIDE}, {names})..."),
     };
 
-    format!("object.RefuseUnknown({arguments})")
+    format!("{object}.RefuseUnknown({arguments})")
 }
 
 /// Writes the refusal of a list by its length. A value that is no list has nil items, and its own refusal.
