@@ -1,0 +1,22 @@
+dir	crates/family-go/src/contract_tables		
+file	crates/family-go/src/contract_tables/error_contracts.rs	The values of the error codes of an operation and of its error format.
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.delay_header	method	private	2	
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.error_contract	method	pub(super)		The name of the value of the code of `error`, written for the operation `stem` when the operation repeats a delay in a header; none for a...
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.error_format	method	pub(super)		The name of the value of the error format of `operation`; none for a format the contract lacks.
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.error_value	method	private	2	
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.refuse_format_headers	method	private	2	
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.required_params	method	private	2	The parameters the code never goes without, as string literals.
+file	crates/family-go/src/contract_tables/requests.rs	The request of an operation: its path template, its declared parameters and its body.
+sym	crates/family-go/src/contract_tables/requests.rs	ContractTables.parameter	method	private	3	
+sym	crates/family-go/src/contract_tables/requests.rs	ContractTables.query_list_form	method	private	2	
+sym	crates/family-go/src/contract_tables/requests.rs	ContractTables.request	method	pub(super)	3	
+sym	crates/family-go/src/contract_tables/requests.rs	ParameterPlace	enum	private		Where a request holds a parameter, which tells how it writes its name and a list.
+sym	crates/family-go/src/contract_tables/requests.rs	percent_encoded_template	function	private	2	`path` with its texts as a client sends them; a `{name}` placeholder is left as it is.
+sym	crates/family-go/src/contract_tables/requests.rs	push_percent_encoded	function	private	3	
+file	crates/family-go/src/contract_tables/templates.rs	A template of the contract as the runtime's `Template` value.
+sym	crates/family-go/src/contract_tables/templates.rs	fixed	function	private	3	The value of a fixed JSON.
+sym	crates/family-go/src/contract_tables/templates.rs	member_value	function	private	2	
+sym	crates/family-go/src/contract_tables/templates.rs	node	function	private	2	
+sym	crates/family-go/src/contract_tables/templates.rs	object_literal	function	private	2	
+sym	crates/family-go/src/contract_tables/templates.rs	object_value	function	private	2	
+sym	crates/family-go/src/contract_tables/templates.rs	template_literal	function	pub(super)		The Go value of `template`; a form the runtime cannot write is refused.

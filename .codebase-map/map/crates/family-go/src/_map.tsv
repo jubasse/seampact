@@ -1,5 +1,6 @@
 dir	crates/family-go/src		The Go server library the echo and gin targets share: the...
 sub	crates/family-go/src/checks_module	
+sub	crates/family-go/src/contract_tables	
 sub	crates/family-go/src/operations_module	
 file	crates/family-go/src/aligned_rows.rs	Rows of text in columns, as `gofmt` aligns the fields of a struct, constants and keyed values.
 sym	crates/family-go/src/aligned_rows.rs	Row	typedef	pub(crate)		The cells of one line.
@@ -99,6 +100,13 @@ sym	crates/family-go/src/clone_functions.rs	VERB	constant	private
 sym	crates/family-go/src/clone_functions.rs	copied_list	function	private	2	
 sym	crates/family-go/src/clone_functions.rs	shares	function	private	3	Whether a plain copy of a value of `schema` still shares memory with it.
 sym	crates/family-go/src/clone_functions.rs	shares_under	function	private	4	
+file	crates/family-go/src/contract_tables.rs	The file of what the runtime reads of the contract: a value per operation, with the values of its error codes and of its error format.
+sym	crates/family-go/src/contract_tables.rs	ContractTables	struct	private	2	
+sym	crates/family-go/src/contract_tables.rs	ContractTables.operation	method	private	6	
+sym	crates/family-go/src/contract_tables.rs	contract_tables	function	pub		The file `contracts.go` of `package`, whose routes are served under `mount`.
+sym	crates/family-go/src/contract_tables.rs	error_contracts	module	private		
+sym	crates/family-go/src/contract_tables.rs	requests	module	private		
+sym	crates/family-go/src/contract_tables.rs	templates	module	private		
 file	crates/family-go/src/doc_comment.rs	The doc comment of a contract's docs, as `gofmt` leaves it.
 sym	crates/family-go/src/doc_comment.rs	BUILD_CONSTRAINT	constant	private		What starts a build constraint in the old form.
 sym	crates/family-go/src/doc_comment.rs	CODE_FENCE	constant	private		The fence around a code block that keeps its own.
@@ -233,6 +241,7 @@ sym	crates/family-go/src/lib.rs	aligned_rows	module	private
 sym	crates/family-go/src/lib.rs	check_functions	module	private		
 sym	crates/family-go/src/lib.rs	checks_module	module	private		
 sym	crates/family-go/src/lib.rs	clone_functions	module	private		
+sym	crates/family-go/src/lib.rs	contract_tables	module	private		
 sym	crates/family-go/src/lib.rs	doc_comment	module	private		
 sym	crates/family-go/src/lib.rs	errors_module	module	private		
 sym	crates/family-go/src/lib.rs	go_file	module	private		

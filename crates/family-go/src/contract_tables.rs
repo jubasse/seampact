@@ -1,0 +1,124 @@
+//! The file of what the runtime reads of the contract: a value per operation, with the values of
+//! its error codes and of its error format.
+
+mod error_contracts;
+mod requests;
+mod templates;
+
+use indexmap::{IndexMap, IndexSet};
+use seampact_ir::{ContractIr, Operation};
+use seampact_plan::server_forms::Refusals;
+use seampact_target::IrLocation;
+
+use crate::go_file::{GoImports, go_file};
+use crate::go_literal::string_literal;
+use crate::go_names::GoNames;
+use crate::go_types::RUNTIME_PACKAGE;
+use crate::go_value::{keyed_value, one_per_line};
+use crate::go_writer::GoWriter;
+use crate::operations_module::ServerPackage;
+
+/// The file `contracts.go` of `package`, whose routes are served under `mount`.
+///
+/// Only what an operation refers to is written, so no value of the file is left unused.
+#[must_use]
+pub fn contract_tables(
+    ir: &ContractIr,
+    names: &GoNames,
+    package: ServerPackage<'_>,
+    mount: &str,
+    refusals: &mut Refusals,
+) -> String {
+    let mut tables = ContractTables {
+        ir,
+        names,
+        mount,
+        refusals,
+        formats: IndexMap::new(),
+        errors: IndexMap::new(),
+        operations: Vec::new(),
+    };
+
+    for (index, operation) in ir.operations.iter().enumerate() {
+        let at = IrLocation::operation_location(index, operation.id.clone());
+
+        tables.operation(operation, &at);
+    }
+
+    let mut imports = GoImports::default();
+    let mut writer = GoWriter::new();
+    let values = tables
+        .formats
+        .into_iter()
+        .chain(tables.errors)
+        .chain(tables.operations);
+
+    for (name, value) in values {
+        imports.module(RUNTIME_PACKAGE);
+        writer.blank_line();
+        writer.line(&format!("var {name} = {value}"));
+    }
+
+    go_file(package.name, &[], &imports, writer)
+}
+
+struct ContractTables<'module, 'run> {
+    ir: &'run ContractIr,
+    names: &'run GoNames,
+    mount: &'module str,
+    refusals: &'module mut Refusals,
+    /// The error formats the operations refer to, by the name of their value.
+    formats: IndexMap<String, String>,
+    /// The error codes the operations refer to, by the name of their value.
+    errors: IndexMap<String, String>,
+    operations: Vec<(String, String)>,
+}
+
+impl<'run> ContractTables<'_, 'run> {
+    fn operation(&mut self, operation: &'run Operation, at: &IrLocation) {
+        // A name `GoNames` lacks was refused there.
+        let Some(names) = self.names.operations.get(operation.id.as_str()) else {
+            return;
+        };
+        let stem = names
+            .input
+            .strip_suffix("Input")
+            .unwrap_or(&names.input)
+            .to_owned();
+        let name = format!("operation{stem}");
+        let request = self.request(operation, at);
+        let format = self.error_format(operation);
+        // A code declared twice on one operation is one value.
+        let errors: IndexSet<String> = operation
+            .errors
+            .iter()
+            .enumerate()
+            .filter_map(|(index, error)| {
+                self.error_contract(error, &stem, &at.below_index("errors", index))
+            })
+            .collect();
+        let errors: Vec<String> = errors.into_iter().collect();
+        let mut entries = vec![
+            ("ID".to_owned(), string_literal(operation.id.as_str())),
+            (
+                "Method".to_owned(),
+                string_literal(&operation.method.as_str().to_ascii_uppercase()),
+            ),
+            ("Request".to_owned(), request),
+        ];
+
+        if let Some(format) = format {
+            entries.push(("ErrorFormat".to_owned(), format));
+        }
+
+        if !errors.is_empty() {
+            entries.push((
+                "Errors".to_owned(),
+                one_per_line("[]*seampact.ErrorContract{", &errors, "}"),
+            ));
+        }
+
+        self.operations
+            .push((name, keyed_value("&seampact.Operation", &entries)));
+    }
+}

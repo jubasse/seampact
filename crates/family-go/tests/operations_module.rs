@@ -7,7 +7,8 @@ use indexmap::IndexSet;
 use seampact_code_model::{access_identity, principal_schema};
 use seampact_family_go::{
     CheckFunctions, CloneFunctions, GoImports, GoNames, GoWriter, RUNTIME_PACKAGE, ReadFunctions,
-    ServerPackage, errors_module, go_file, go_names, operations_module, schemas_module,
+    ServerPackage, contract_tables, errors_module, go_file, go_names, operations_module,
+    schemas_module,
 };
 use seampact_ir::{ContractIr, SchemaId};
 use seampact_plan::server_forms::Refusals;
@@ -31,6 +32,7 @@ struct Printed {
     reads: String,
     doors: String,
     schemas: String,
+    contracts: String,
 }
 
 fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
@@ -53,6 +55,7 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
         errors: errors_module(ir, &names, PACKAGE, &mut refusals),
         functions: go_file(PACKAGE.name, &[], &imports, writer),
         schemas: schemas_module(ir, &names, &mut refusals),
+        contracts: contract_tables(ir, &names, PACKAGE, "/api", &mut refusals),
         operations,
     };
 
@@ -95,6 +98,25 @@ fn doors(names: &GoNames, operations: &str, principals: &[String]) -> String {
     let mut writer = GoWriter::new();
 
     imports.module(RUNTIME_PACKAGE);
+
+    let operation_contracts: Vec<String> = names
+        .operations
+        .values()
+        .map(|operation| {
+            let input = &operation.input;
+
+            format!("operation{}", input.strip_suffix("Input").unwrap_or(input))
+        })
+        .collect();
+
+    writer.blank_line();
+    writer.line("// Operations are the contract's operations.");
+    writer.block("func Operations() []*seampact.Operation", |body| {
+        body.line(&format!(
+            "return []*seampact.Operation{{{}}}",
+            operation_contracts.join(", ")
+        ));
+    });
 
     for function in principals {
         let name = format!("V{}", function.trim_start_matches('v'));
@@ -289,6 +311,7 @@ fn the_committed_package_has_every_call() -> TestResult {
 
     familytest::assert_committed("calls/operations.go", &files.operations)?;
     familytest::assert_committed("calls/errors.go", &files.errors)?;
+    familytest::assert_committed("calls/contracts.go", &files.contracts)?;
     familytest::assert_committed("calls/functions.go", &files.functions)?;
     familytest::assert_committed("calls/reads.go", &files.reads)?;
     familytest::assert_committed("calls/doors.go", &files.doors)?;

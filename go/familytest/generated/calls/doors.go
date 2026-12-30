@@ -4,6 +4,11 @@ package calls
 
 import "github.com/jubasse/seampact/go/seampact/v2"
 
+// Operations are the contract's operations.
+func Operations() []*seampact.Operation {
+	return []*seampact.Operation{operationArchiveTask, operationAssignTask, operationCreateTask, operationDeleteDraft, operationGetChannel, operationGetDraft, operationGetPreferences, operationGetTask, operationGetTasksBatch, operationHealth, operationListChannels, operationListTasks, operationPayments, operationPurgeTask, operationSearchTasks, operationUpdatePreferences, operationUpdateTask}
+}
+
 // VetUserPrincipal checks a principal.
 func VetUserPrincipal(at seampact.Cursor) {
 	vetUserPrincipal(at)
