@@ -8,26 +8,17 @@ use Illuminate\Pagination\Cursor;
 use Illuminate\Pagination\CursorPaginator;
 use Illuminate\Pagination\LengthAwarePaginator;
 use PHPUnit\Framework\TestCase;
-use Seampact\Codegen\Tests\Support\ReferenceContract;
-use Seampact\Laravel\LaravelGenerator;
 use Seampact\Laravel\Runtime\PaginatorPages;
 
 /** The `laravelPages` and `laravelCursor` styles of `@seampact/pack-laravel`: the handler answers Laravel's paginator. */
 final class PackLaravelPagesTest extends TestCase
 {
-    private const PACK_LARAVEL = 'pack-laravel';
+    private const GENERATED_DIRECTORY = __DIR__ . '/fixtures/behaviour/generated/Native';
 
     public function testAPagedListOfTheLaravelPackAnswersALengthAwarePaginator(): void
     {
-        $document = ReferenceContract::kept(ReferenceContract::document(ReferenceContract::TASKS, self::PACK_LARAVEL), ['listTasks']);
-        $ir = ReferenceContract::read(new LaravelGenerator(), $document);
-        $files = [];
-        foreach ((new LaravelGenerator())->generate($ir, ReferenceContract::entry(LaravelGenerator::PACKAGE, 'tasks', 'App\\Tasks')) as $file) {
-            $files[$file->path] = $file->contents;
-        }
-
-        self::assertArrayNotHasKey('ListTasksPage.php', $files);
-        $response = $files['ListTasksResponse200.php'] ?? '';
+        self::assertFileDoesNotExist(self::GENERATED_DIRECTORY . '/ListTasksPage.php');
+        $response = (string) file_get_contents(self::GENERATED_DIRECTORY . '/ListTasksResponse200.php');
         self::assertStringContainsString('use Illuminate\\Contracts\\Pagination\\LengthAwarePaginator;', $response);
         self::assertStringContainsString('@param  LengthAwarePaginator<int, Task>  $body', $response);
     }

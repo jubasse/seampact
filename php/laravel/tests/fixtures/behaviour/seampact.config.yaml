@@ -1,0 +1,13 @@
+outDir: generated
+openapi: none
+sources:
+  contract: { path: ./contract }
+targets:
+  - { id: native, out: Native, use: laravel, api: tasks }
+  - { id: consistent, out: Consistent, use: laravel, api: tasks, options: { rules: seampact-consistent } }
+  - { id: mounted, out: Mounted, use: laravel, api: tasks, mount: /api }
+  - id: changedOptions
+    out: ChangedOptions
+    use: laravel
+    api: tasks
+    options: { responses: warn, bodyValidation: true, frameworkEtag: keep, catchAll: false }

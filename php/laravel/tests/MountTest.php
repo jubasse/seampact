@@ -5,13 +5,12 @@ declare(strict_types=1);
 namespace Seampact\Laravel\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Seampact\Codegen\Tests\Support\ReferenceContract;
-use Seampact\Laravel\LaravelGenerator;
 
 /** An entry's `mount`: the contract routes, the route helpers and the boundary's base paths sit under it. */
 final class MountTest extends TestCase
 {
-    private const MOUNT = '/api';
+    private const MOUNTED = 'Mounted';
+    private const UNMOUNTED = 'Native';
 
     public function testEachContractRouteIsRegisteredUnderTheMount(): void
     {
@@ -33,19 +32,11 @@ final class MountTest extends TestCase
 
     public function testAnEntryWithoutAMountServesTheContractPaths(): void
     {
-        self::assertStringContainsString("public const MOUNT = '';", self::generatedFile('TasksContract.php', null));
+        self::assertStringContainsString("public const MOUNT = '';", self::generatedFile('TasksContract.php', self::UNMOUNTED));
     }
 
-    private static function generatedFile(string $pathSuffix, ?string $mount = self::MOUNT): string
+    private static function generatedFile(string $name, string $entry = self::MOUNTED): string
     {
-        $generator = new LaravelGenerator();
-        $files = $generator->generate(ReferenceContract::core($generator), ReferenceContract::entry(LaravelGenerator::PACKAGE, 'tasks', 'App\\Tasks', mount: $mount));
-        foreach ($files as $file) {
-            if (str_ends_with($file->path, $pathSuffix)) {
-                return $file->contents;
-            }
-        }
-
-        self::fail("No generated file ends with '{$pathSuffix}'.");
+        return (string) file_get_contents(__DIR__ . "/fixtures/behaviour/generated/{$entry}/Laravel/{$name}");
     }
 }

@@ -1,0 +1,83 @@
+# The reference tasks api cut to what the runtime tests read, with members the reference lacks: a body member of each
+# checked form in GetTasksBatchInput, and a sensitive email in the principal.
+api:
+  name: tasks
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: Tasks shared inside channels.
+
+packs: ['@seampact/pack-laravel']
+
+schemes:
+  sessionCookie: { kind: cookie, name: __Host-session, csrf: csrfToken }
+  csrfToken: { kind: header, name: X-Csrf-Token }
+
+identities:
+  user:
+    schemes: { read: [sessionCookie], write: [sessionCookie] }
+    principal: UserPrincipal
+
+schemas:
+  ChannelId: { type: string, format: uuid }
+  TaskId: { type: string, format: uuid }
+  UserPrincipal:
+    type: object
+    required: [userId, email]
+    properties:
+      userId: { type: string, format: uuid }
+      email: { type: string, sensitive: true }
+  Health:
+    type: object
+    required: [status]
+    properties: { status: { type: string } }
+  Channel:
+    type: object
+    required: [channelId, name]
+    properties:
+      channelId: ChannelId
+      name: { type: string }
+  Task:
+    type: object
+    required: [taskId, title]
+    properties:
+      taskId: TaskId
+      title: { type: string, minLength: 1, maxLength: 200 }
+  GetTasksBatchInput:
+    type: object
+    required: [ids]
+    properties:
+      ids: { type: array, items: TaskId, maxItems: 200 }
+      note: { type: string, nullable: true }
+      count: { type: integer, minimum: 1, maximum: 10 }
+      ratio: { type: number }
+      label: { type: string, minLength: 5, pattern: '^tag-' }
+      step: { type: integer, multipleOf: 3 }
+      halfStep: { type: integer, multipleOf: 2.5 }
+      payload: { opaque: Any webhook payload. }
+      nullablePayload: { opaque: Any webhook payload., nullable: true }
+
+surfaces:
+  app:
+    prefix: /v{version}
+    identity: user
+    routes:
+      health:
+        method: get
+        access: { public: Probes call it before any user exists. }
+        output: Health
+      channels:
+        kind: collection
+        id: { channelId: ChannelId }
+        item: Channel
+        ops: [get]
+        member:
+          routes:
+            tasks:
+              kind: collection
+              id: { taskId: TaskId }
+              item: Task
+              ops:
+                list: { paging: { laravelPages: { maxLimit: 50 } } }
+                get: {}
+                batch: { maxIds: 200, input: GetTasksBatchInput }

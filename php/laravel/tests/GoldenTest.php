@@ -14,7 +14,7 @@ use Seampact\Laravel\LaravelGenerator;
 
 /**
  * The reference contract's apis generated with the operations this release serves, compared byte for byte with the
- * committed tree under `tests/golden`, which PHPStan then analyses at level max against Laravel 13 and CI lints with
+ * committed tree under `tests/fixtures/generated`, which PHPStan then analyses at level max against Laravel 13 and CI lints with
  * `php -l`. `SEAMPACT_UPDATE_GOLDEN=1` rewrites the tree instead. The tasks api is generated twice: with every default, and in
  * a namespace of its own with `routes: file`, `rules: seampact-consistent`, two framework routes and, beside the core
  * operations, a right and a rule with its body proof (`updateTask` and `purgeTask`), the paged `listTasks`, the cached
@@ -22,7 +22,7 @@ use Seampact\Laravel\LaravelGenerator;
  */
 final class GoldenTest extends TestCase
 {
-    private const GOLDEN_DIRECTORY = __DIR__ . '/golden';
+    private const GOLDEN_DIRECTORY = __DIR__ . '/fixtures/generated';
     private const UPDATE_VARIABLE = 'SEAMPACT_UPDATE_GOLDEN';
     private const SENSITIVE_SCHEMA = 'CreateTask';
 

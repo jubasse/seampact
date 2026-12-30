@@ -5,7 +5,7 @@ proofs:
     fixtures:
       - fixtures/golden/reference
       - jvm/seampact-spring-runtime/src/generatedCode/generated/java
-      - php/laravel/tests/golden/TasksConsistent
+      - php/laravel/tests/fixtures/generated/TasksConsistent
       - php/symfony/tests/golden/TasksConsistent
     tests:
       - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARightCarriesItsGeneratedParamsRecord'
@@ -31,7 +31,7 @@ proofs:
   - id: CHK-159
     fixtures:
       - fixtures/golden/reference
-      - php/laravel/tests/golden/TasksConsistent
+      - php/laravel/tests/fixtures/generated/TasksConsistent
       - php/symfony/tests/golden/TasksConsistent
   - id: CHK-166
     fixtures: [fixtures/reference, fixtures/golden/reference]

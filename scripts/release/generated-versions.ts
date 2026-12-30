@@ -60,9 +60,14 @@ export const GOLDEN_TREES: readonly GoldenTree[] = [
     regenerate: `${PYTEST_UPDATE} ninja/ninja_tests/test_golden.py`,
   },
   {
-    directory: "php/laravel/tests/golden",
+    directory: "php/laravel/tests/fixtures/generated",
     form: PHP_GENERATED_BY,
     regenerate: `from php/laravel/: ${PHPUNIT_UPDATE}`,
+  },
+  {
+    directory: "php/laravel/tests/fixtures/behaviour/generated",
+    form: PHP_GENERATED_BY,
+    regenerate: "with the seampact binary, from the contract and the config beside it",
   },
   {
     directory: "php/symfony/tests/golden",

@@ -92,7 +92,8 @@ const GOLDEN_SOURCES: Record<string, string> = {
   "python/drf/drf_tests/golden/reference/tasks/__init__.py": "",
   "python/fastapi/fastapi_tests/golden/reference/tasks/fastapi.py": PYTHON_PLACEMENT,
   "python/ninja/ninja_tests/golden/reference/tasks/contract.py": PYTHON_CONTRACT,
-  "php/laravel/tests/golden/Tasks/Laravel/TasksContract.php": PHP_CONTRACT,
+  "php/laravel/tests/fixtures/generated/Tasks/Laravel/TasksContract.php": PHP_CONTRACT,
+  "php/laravel/tests/fixtures/behaviour/generated/Mounted/Laravel/TasksContract.php": PHP_CONTRACT,
   "php/symfony/tests/golden/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
   "php/api-platform/tests/golden/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
   "jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/TasksSeampactBinding.java":
@@ -256,9 +257,9 @@ describe("the release stamp", () => {
     expect(
       readTreeFile(root, "python/fastapi/fastapi_tests/golden/reference/tasks/fastapi.py"),
     ).toBe(PYTHON_PLACEMENT.replace("0.0.0-dev", RELEASE));
-    expect(readTreeFile(root, "php/laravel/tests/golden/Tasks/Laravel/TasksContract.php")).toBe(
-      PHP_CONTRACT.replace("0.0.0-dev", RELEASE),
-    );
+    expect(
+      readTreeFile(root, "php/laravel/tests/fixtures/generated/Tasks/Laravel/TasksContract.php"),
+    ).toBe(PHP_CONTRACT.replace("0.0.0-dev", RELEASE));
     expect(
       readTreeFile(
         root,

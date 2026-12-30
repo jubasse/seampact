@@ -9,11 +9,12 @@ use PHPUnit\Framework\TestCase;
 use Seampact\Codegen\Runtime\Digests;
 use Seampact\Codegen\Runtime\FrameworkRoutes;
 use Seampact\Codegen\Runtime\RuntimeVersion;
-use Seampact\Codegen\Tests\Support\ReferenceContract;
 
 /** The cross-language vectors of `fixtures/vectors/`, which the Node, Spring Boot and Python runtimes read too. */
 final class SharedVectorsTest extends TestCase
 {
+    private const VECTORS_DIRECTORY = __DIR__ . '/../../../../fixtures/vectors/';
+
     // The vectors write a catch-all `{*name}`; Laravel and Symfony write `{name}` with a pattern that takes a `/`.
     private const CATCH_ALL = '/\{\*(\w+)\}/';
     private const CATCH_ALL_PATTERN = '.+';
@@ -85,7 +86,7 @@ final class SharedVectorsTest extends TestCase
 
     private static function vectors(string $file): \stdClass
     {
-        $vectors = json_decode((string) file_get_contents(ReferenceContract::repositoryRoot() . '/fixtures/vectors/' . $file), false, 512, JSON_THROW_ON_ERROR);
+        $vectors = json_decode((string) file_get_contents(self::VECTORS_DIRECTORY . $file), false, 512, JSON_THROW_ON_ERROR);
         if (!$vectors instanceof \stdClass) {
             throw new \LogicException("The vectors file {$file} is not a JSON object.");
         }
