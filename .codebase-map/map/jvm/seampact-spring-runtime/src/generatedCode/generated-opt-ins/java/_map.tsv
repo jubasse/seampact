@@ -1,0 +1,3 @@
+dir	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java		
+sub	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api	
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/seampact-tasksService.properties	

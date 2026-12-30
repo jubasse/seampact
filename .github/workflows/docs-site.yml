@@ -45,7 +45,7 @@ jobs:
             ^pnpm-lock\.yaml$
             ^\.github/workflows/docs-site\.yml$
             ^fixtures/expected/cli/
-            ^jvm/seampact-spring-boot/src/test/golden/
+            ^jvm/seampact-spring-runtime/src/generatedCode/generated/java/
             ^php/(laravel|symfony)/tests/golden/
             ^python/[^/]+/[^/]+/golden/
       # The shared filter counts docs/ and the site package as documentation no lane reads; this lane reads both.

@@ -4,13 +4,13 @@ proofs:
   - id: CHK-086
     fixtures:
       - fixtures/golden/reference
-      - jvm/seampact-spring-boot/src/test/golden
+      - jvm/seampact-spring-runtime/src/generatedCode/generated/java
       - php/laravel/tests/golden/TasksConsistent
       - php/symfony/tests/golden/TasksConsistent
     tests:
-      - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARightCarriesItsGeneratedParamsRecord'
-      - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARuleCarriesItsGeneratedParamsRecord'
-      - 'spring-boot: jvm/seampact-spring-boot/src/goldenCheck/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARightWithoutParamsCarriesNone'
+      - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARightCarriesItsGeneratedParamsRecord'
+      - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARuleCarriesItsGeneratedParamsRecord'
+      - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARightWithoutParamsCarriesNone'
       - 'laravel: php/laravel/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARightCarriesItsGeneratedParamsClass'
       - 'laravel: php/laravel/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARuleCarriesItsGeneratedParamsClass'
       - 'laravel: php/laravel/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARightWithoutParamsCarriesNone'
@@ -38,5 +38,5 @@ proofs:
   - id: CHK-168
     fixtures:
       - fixtures/golden/reference
-      - jvm/seampact-spring-boot/src/test/golden
+      - jvm/seampact-spring-runtime/src/generatedCode/generated/java
       - php/symfony/tests/golden/TasksConsistent

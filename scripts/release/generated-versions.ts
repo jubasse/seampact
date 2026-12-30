@@ -75,12 +75,12 @@ export const GOLDEN_TREES: readonly GoldenTree[] = [
     regenerate: `from php/api-platform/: ${PHPUNIT_UPDATE}`,
   },
   {
-    directory: "jvm/seampact-spring-boot/src/test/golden",
+    directory: "jvm/seampact-spring-runtime/src/generatedCode/generated/java",
     form: JAVA_GENERATOR_VERSION,
     regenerate: "from jvm/: ./gradlew :seampact-spring-boot:test -PupdateGolden",
   },
   {
-    directory: "jvm/seampact-spring-boot/src/test/golden-opt-ins",
+    directory: "jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java",
     form: JAVA_GENERATOR_VERSION,
     regenerate: "from jvm/: ./gradlew :seampact-spring-boot:test -PupdateGolden",
   },

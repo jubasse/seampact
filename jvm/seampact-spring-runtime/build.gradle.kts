@@ -11,6 +11,9 @@ plugins {
     `java-library`
 }
 
+// `-PtestJdk=<major>` also compiles the generated code on that JDK (the convention plugin runs the tests on it).
+val testJdk: String? = providers.gradleProperty("testJdk").orNull
+
 val repositoryRoot = rootProject.projectDir.parentFile
 
 description = "The boundary runtime that the Spring Boot code seampact generates imports."
@@ -56,6 +59,47 @@ tasks.test {
     inputs.dir(repositoryRoot.resolve("fixtures/vectors"))
 }
 
+// The generated code as an app compiles it: the Spring Boot 4 starters it needs, this runtime, and the checks that
+// run the compiled tree: its records' redaction and the boundary runtime on mock requests.
+val generatedCode: SourceSet = sourceSets.create("generatedCode") {
+    java.srcDir("src/generatedCode/generated/java")
+    java.srcDir("src/generatedCode/generated-opt-ins/java")
+    // The opt-ins tree's `frameworkDocs: off` file, which a check hands to springdoc.
+    resources.srcDir("src/generatedCode/generated-opt-ins/java")
+    resources.include("*.properties")
+}
+
+dependencies {
+    "generatedCodeImplementation"(platform(libs.spring.boot.dependencies))
+    "generatedCodeImplementation"(libs.spring.boot.starter.webmvc)
+    "generatedCodeImplementation"(libs.spring.boot.starter.validation)
+    "generatedCodeImplementation"(libs.spring.boot.starter.security)
+    "generatedCodeImplementation"(libs.swagger.annotations.jakarta)
+    "generatedCodeImplementation"(libs.springdoc.webmvc.api)
+    "generatedCodeImplementation"(project(path))
+    "generatedCodeImplementation"(libs.spring.test)
+    "generatedCodeImplementation"(platform(libs.junit.bom))
+    "generatedCodeImplementation"(libs.junit.jupiter)
+    "generatedCodeRuntimeOnly"(libs.junit.platform.launcher)
+}
+
+tasks.named<JavaCompile>(generatedCode.compileJavaTaskName) {
+    if (testJdk != null) {
+        javaCompiler = javaToolchains.compilerFor {
+            languageVersion = JavaLanguageVersion.of(testJdk)
+        }
+    }
+}
+
+val generatedCodeTest = tasks.register<Test>("generatedCodeTest") {
+    description = "Compiles the generated code against Spring Boot 4 on the test JDK and checks its redaction."
+    group = LifecycleBasePlugin.VERIFICATION_GROUP
+    testClassesDirs = generatedCode.output.classesDirs
+    classpath = generatedCode.runtimeClasspath
+    useJUnitPlatform()
+    shouldRunAfter(tasks.test)
+}
+
 // The published POM names no Spring module: the app's Spring Boot provides them, so adding seampact never moves the
 // app's Spring Boot version.
 val generatePublishedPom = tasks.named<GenerateMavenPom>("generatePomFileForMavenPublication")
@@ -74,4 +118,5 @@ val checkPublishedPom = tasks.register("checkPublishedPom") {
 
 tasks.check {
     dependsOn(checkPublishedPom)
+    dependsOn(generatedCodeTest)
 }

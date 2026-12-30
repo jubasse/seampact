@@ -95,9 +95,9 @@ const GOLDEN_SOURCES: Record<string, string> = {
   "php/laravel/tests/golden/Tasks/Laravel/TasksContract.php": PHP_CONTRACT,
   "php/symfony/tests/golden/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
   "php/api-platform/tests/golden/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
-  "jvm/seampact-spring-boot/src/test/golden/com/example/tasks/TasksSeampactBinding.java":
+  "jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/TasksSeampactBinding.java":
     JAVA_BINDING,
-  "jvm/seampact-spring-boot/src/test/golden-opt-ins/com/example/optins/TasksSeampactBinding.java":
+  "jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/TasksSeampactBinding.java":
     JAVA_BINDING,
 };
 
@@ -262,7 +262,7 @@ describe("the release stamp", () => {
     expect(
       readTreeFile(
         root,
-        "jvm/seampact-spring-boot/src/test/golden/com/example/tasks/TasksSeampactBinding.java",
+        "jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/TasksSeampactBinding.java",
       ),
     ).toBe(JAVA_BINDING.replace('"0.0.0"', `"${RELEASE}"`));
     expect(readTreeFile(root, "scripts/consumers/targets/spring-boot/maven/pom.xml")).toBe(
@@ -454,7 +454,7 @@ describe("the version check", () => {
       `python/ninja/ninja_tests/golden/reference/tasks/contract.py: the generator version is "0.0.0-dev", not "${RELEASE}"`,
     );
     expect(pending).toContain(
-      `jvm/seampact-spring-boot/src/test/golden-opt-ins/com/example/optins/TasksSeampactBinding.java: generatorVersion() is "0.0.0", not "${RELEASE}"`,
+      `jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/TasksSeampactBinding.java: generatorVersion() is "0.0.0", not "${RELEASE}"`,
     );
     expect(pending).toContain(
       `python/codegen/pyproject.toml: requirement "seampact-hooks==0.0.0" does not pin ${RELEASE}`,

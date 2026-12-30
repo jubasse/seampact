@@ -1,0 +1,54 @@
+dir	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/BrowseTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/BrowseTask.java	BrowseTask.access	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/BrowseTask.java	BrowseTask.operationId	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/GetTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/GetTask.java	GetTask.access	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/GetTask.java	GetTask.operationId	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/PeekTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/PeekTask.java	PeekTask.access	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/PeekTask.java	PeekTask.operationId	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/SignTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/SignTask.java	SignTask.access	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/SignTask.java	SignTask.operationId	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceContractTable.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceContractTable.java	TasksServiceContractTable	class	public		The contract of the api 'tasksService' as its boundary reads it: the IR view of the kept operations and the entry's settings.
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceContractTable.java	TasksServiceContractTable.TasksServiceContractTable	method	private	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceContractTable.java	TasksServiceContractTable.json	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding	class	public		The Java types of the api 'tasksService' its boundary runtime reads.
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.annotations	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.apiId	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.authenticate	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.authenticateHooks	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.contractCode	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.deciderType	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.errorArms	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.generatorVersion	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.inputTypes	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.rightParamsTypes	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.ruleParamsTypes	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.scopeResolverType	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.successArms	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactBinding.java	TasksServiceSeampactBinding.unexpectedErrorListenerType	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactConfiguration.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration	class	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration.tasksServiceSeampactBootCheck	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration.tasksServiceSeampactBoundary	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration.tasksServiceSeampactFilter	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration.tasksServiceSeampactMvc	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSeampactConfiguration.java	TasksServiceSeampactConfiguration.tasksServiceSeampactReplyHandlerFirst	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityConfiguration.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityConfiguration.java	TasksServiceSecurityConfiguration	class	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityConfiguration.java	TasksServiceSecurityConfiguration.tasksServiceSecurityCustomizer	method	public		Permits the public, optional-auth and signed routes in every chain, before the app's own rules and, being ordered first, before the app's...
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityConfiguration.java	TasksServiceSecurityConfiguration.tasksServiceSecurityMatchers	method	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityConfiguration.java	TasksServiceSecurityConfiguration.tasksServiceSecurityRefusals	method	public		
+file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityMatchers.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityMatchers.java	TasksServiceSecurityMatchers	class	public		The routes of the api 'tasksService' by access kind, for the app's own Spring Security rules: each matches the operation the boundary fil...
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityMatchers.java	TasksServiceSecurityMatchers.TasksServiceSecurityMatchers	method	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityMatchers.java	TasksServiceSecurityMatchers.anonymousOnRefusalRoutes	method	public	3	Matches the optional-auth operations whose refused credentials call anonymously.
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityMatchers.java	TasksServiceSecurityMatchers.identityRoutes	method	public	3	Matches the operations that need a credential identity.
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityMatchers.java	TasksServiceSecurityMatchers.operations	method	private	11	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityMatchers.java	TasksServiceSecurityMatchers.optionalRoutes	method	public	3	Matches the optional-auth operations.
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityMatchers.java	TasksServiceSecurityMatchers.publicRoutes	method	public	3	Matches the public operations.
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceSecurityMatchers.java	TasksServiceSecurityMatchers.signedRoutes	method	public	3	Matches the operations a signed identity calls.
