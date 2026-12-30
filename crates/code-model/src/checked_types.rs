@@ -131,5 +131,5 @@ fn params_schema<'run>(ir: &'run ContractIr, requirement: &Requirement) -> Optio
         Requirement::Unknown(_) => None,
     };
 
-    schema.map(|schema| schema.as_str())
+    schema.map(SchemaId::as_str)
 }
