@@ -11,7 +11,7 @@ use seampact_gen_axum::{AXUM, router_module};
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::Refusals;
-use seampact_target::{ArtefactSet, GenerateRequest, Generator, Refusal, TargetId};
+use seampact_target::{ArtefactSet, GenerateRequest, Generated, Generator, Refusal, TargetId};
 use seampact_target_testing::{
     TestResult, assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file, json_at_mut,
     reference_ir, reference_ir_with,
@@ -362,8 +362,8 @@ fn guarded_ir() -> TestResult<ContractIr> {
     })
 }
 
-/// Writes the files the target generates for `ir`, served under `mount`, in the directory `api`.
-fn write_api(api: &Path, ir: &ContractIr, mount: &str, options: Option<&JsonValue>) -> TestResult {
+/// What the target generates for `ir`, served under `mount`.
+fn generate(ir: &ContractIr, mount: &str, options: Option<&JsonValue>) -> TestResult<Generated> {
     let defaults = ArtefactSet::new(["bootCheck".to_owned(), "accessHooks".to_owned()]);
     let generated = Generator::generate(
         &AXUM,
@@ -373,9 +373,14 @@ fn write_api(api: &Path, ir: &ContractIr, mount: &str, options: Option<&JsonValu
             .with_artefacts(&defaults),
     )?;
 
+    Ok(generated)
+}
+
+/// Writes the files the target generates for `ir`, served under `mount`, in the directory `api`.
+fn write_api(api: &Path, ir: &ContractIr, mount: &str, options: Option<&JsonValue>) -> TestResult {
     fs::create_dir_all(api)?;
 
-    for file in generated.files {
+    for file in generate(ir, mount, options)?.files {
         fs::write(api.join(file.path), file.contents)?;
     }
 
@@ -533,6 +538,62 @@ fn a_refusal_says_a_later_release_generates_the_form_and_names_none() -> TestRes
         !messages.iter().any(|message| message.contains("axum-")),
         "{messages:?}"
     );
+
+    Ok(())
+}
+
+#[test]
+fn a_rule_proof_outside_the_body_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/rules/recentAuth/proof/in")? = json!("header");
+
+        let operations = operations_of(document)?;
+        let mut purge = operation_named(operations, "purgeTask")?;
+
+        without_waiting_forms(&mut purge)?;
+        // The compiler puts a header proof among the headers, so the operation has no body.
+        purge.as_object_mut().ok_or("no operation")?.remove("input");
+        *operations = vec![purge];
+
+        Ok(())
+    })?;
+    let codes: Vec<String> = router_refusals(&ir)?
+        .into_iter()
+        .map(|refusal| refusal.code.as_str().to_owned())
+        .collect();
+
+    assert_eq!(codes, ["rule.proof.placement.unsupported"]);
+
+    Ok(())
+}
+
+/// The `hooks` module of the signed operation `payments`, whose signature scheme has `tolerance_ms`.
+fn signed_hooks(tolerance_ms: u64) -> TestResult<String> {
+    let ir = reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/schemes/stripeSignature/signature/toleranceMs")? =
+            json!(tolerance_ms);
+        operations_of(document)?.retain(|operation| has_id(operation, "payments"));
+
+        Ok(())
+    })?;
+    generate(&ir, MOUNT, None)?
+        .files
+        .into_iter()
+        .find(|file| file.path.as_str() == "hooks.rs")
+        .map(|file| file.contents)
+        .ok_or_else(|| "no hooks.rs".into())
+}
+
+#[test]
+fn the_hook_of_a_signed_identity_says_which_signature_the_app_checks() -> TestResult {
+    for tolerance_ms in [300_000, 60_000] {
+        let hooks = signed_hooks(tolerance_ms)?;
+        let expected = format!(
+            "the signature of header `stripe-signature`, encoded in hex, with a timestamp tolerance of {tolerance_ms} ms."
+        );
+
+        assert!(hooks.contains(&expected), "{hooks}");
+    }
 
     Ok(())
 }

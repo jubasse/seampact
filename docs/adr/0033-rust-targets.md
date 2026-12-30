@@ -398,6 +398,7 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate` | a segment that mixes a parameter and text (`path.segment.mixed.unsupported`): matchit 0.8.4 has no suffix, and actix-web is held to the same rule so that one contract serves both | `/{id}/archive` instead of `/{id}:archive` |
 | `generate`, actix-web | more than 16 parameters in one path (`path.parameters.tooMany.unsupported`), where actix-web panics | shorten the path |
 | `generate`, actix-web | two entries with equal or nested base paths that both keep `catchAll: true` (`path.base.shared.unsupported`) | set `catchAll: false` on one |
+| `generate` | a rule proof read from a header (`rule.proof.placement.unsupported`): no route reads one, until a contract needs it | declare the proof in the body, or remove the operation from `operations` |
 | `generate` | an input field right whose policy is `strip` (`fieldRight.inputPolicy.strip.unsupported`), until the first beta | set the policy to `reject`, or remove the operation from `operations` |
 | `generate` | a sort key restricted by a right (`paging.sortKey.right.unsupported`) | leave the key out of `sortable`, or remove the operation from `operations` |
 | `generate` | a right, rule or scope asked by callers of two principal schemas (`right.principals.unsupported`, `rule.principals.unsupported`, `scope.principals.unsupported`): a hook takes one caller type | give the identities one principal schema, or remove the operation from `operations` |
@@ -410,6 +411,7 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate` | a right on a member of each item of a list or a map of the request (`fieldRight.pointer.items.unsupported`), until axum-3 | ask it of the list itself, or remove the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |
 | the generated route, on the request | a nest or a scope around the contract routes | set the entry's `mount` |
+| until the first beta | the parsed fields of a signature (timestamp, signatures) and the key, format, algorithm and payload of its scheme, which the authenticate hook of a signed identity does not get yet: it gets the raw body, and the comment of `raw_body` names the signature header, the encoding and the tolerance | parse and check the signature in the hook |
 | waits for an app that needs it | form, multipart, download and redirect bodies; native access (`artefacts.accessHooks: false`); native OpenAPI annotations; `time` and `chrono` types; every IR form absent from the reference contract | |
 
 A principal is held to the formats a request is: a format no reader checks in a request (`email`, `uri`, `date`) is refused in a principal too, by the same code (`scalar.format.unsupported`).

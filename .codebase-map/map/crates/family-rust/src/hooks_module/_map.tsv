@@ -20,11 +20,13 @@ sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField.value_of	me
 sym	crates/family-rust/src/hooks_module/requests.rs	HookValue	enum	pub		What a route has for a field of a question, as the text of a Rust expression.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_params	method	private	3	
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_principal	method	private	4	
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_proof	method	private	2	Adds the proof a rule reads from the body; no route reads one from another place.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_resolved_scopes	method	private	3	
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.authenticate_request	method	pub(super)		
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.borrowed	method	private	4	The type of a value of `type_use` the request lends to a hook.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.has_member	method	private	4	Whether every value of the schema `schema_id` has the member `name`.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.has_subject	method	private	2	Whether each request that brings `ask` has the id of its subject.
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.raw_body_comment	method	private	2	The comment of the raw body of the identity `id`.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.refuse_other_scopes	method	private	2	Refuses each ask whose subject is not the resolved scope the request holds.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.refuse_scope_sources	method	private	2	Refuses each id of the scope `id` that is not in the path.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.request	method	private	6	

@@ -2,8 +2,9 @@
 
 use seampact_code_model::{RequirementName, is_nullable};
 use seampact_ir::{
-    FieldRight, Identity, Operation, Requirement, Right, RightSubject, Rule, Schema, SchemaId,
-    Scope, ScopeId, TypeUse, ValueSource, ValueSourceIn,
+    FieldRight, Identity, Operation, ProofPlacement, Requirement, Right, RightSubject, Rule,
+    RuleProof, Schema, SchemaId, Scheme, SchemeId, Scope, ScopeId, SignatureVerify, TypeUse,
+    ValueSource, ValueSourceIn,
 };
 use seampact_plan::server_forms::Delivery;
 use seampact_target::IrLocation;
@@ -187,15 +188,13 @@ impl<'run> HooksModule<'run> {
         request
     }
 
-    pub(super) fn authenticate_request(&self, id: &str, identity: &Identity) -> HookRequest {
+    pub(super) fn authenticate_request(&mut self, id: &str, identity: &Identity) -> HookRequest {
         let mut request = self.request(format!("Who calls under the identity `{id}`?"));
 
-        if matches!(identity, Identity::Signed(_)) {
-            request.add(
-                "raw_body",
-                "&'request [u8]",
-                "The bytes the signature vouches for.",
-            );
+        if let Identity::Signed(signed) = identity {
+            let comment = self.raw_body_comment(id, &signed.signed);
+
+            request.add("raw_body", "&'request [u8]", &comment);
         } else {
             request.add(
                 "credentials",
@@ -205,6 +204,49 @@ impl<'run> HooksModule<'run> {
         }
 
         request
+    }
+
+    /// The comment of the raw body of the identity `id`. The hook is given no parsed field of the signature yet, so
+    /// it says what the app checks.
+    fn raw_body_comment(&mut self, id: &str, scheme_id: &SchemeId) -> String {
+        let vouched = "The bytes the signature vouches for.";
+        let Some(Scheme::Signature(scheme)) = self.ir.schemes.get(scheme_id.as_str()) else {
+            self.refusals.inconsistent(
+                "scheme.unresolved",
+                &format!("The signature scheme '{scheme_id}' is not declared"),
+                &IrLocation::root().below(&["identities", id, "signed"]),
+            );
+
+            return vouched.to_owned();
+        };
+
+        match &scheme.signature {
+            SignatureVerify::Template(template) => {
+                let header = scheme
+                    .name
+                    .as_ref()
+                    .map(|name| format!(" of header `{}`", name.to_lowercase()))
+                    .unwrap_or_default();
+                let tolerance = template.tolerance_ms.map_or_else(
+                    || "no timestamp tolerance".to_owned(),
+                    |milliseconds| format!("a timestamp tolerance of {milliseconds} ms"),
+                );
+
+                format!(
+                    "{vouched} The app parses and checks the signature{header}, encoded in {}, with {tolerance}.",
+                    template.encoding.as_str()
+                )
+            }
+            SignatureVerify::Application(_) => vouched.to_owned(),
+            SignatureVerify::Unknown(unknown) => {
+                let at = IrLocation::root().below(&["schemes", scheme_id.as_str(), "signature"]);
+
+                self.refusals
+                    .unknown_value(&at.below(&["verify"]), unknown.tag());
+
+                vouched.to_owned()
+            }
+        }
     }
 
     pub(super) fn resolve_request(
@@ -325,15 +367,7 @@ impl<'run> HooksModule<'run> {
         self.add_params(&mut request, asked, has_params);
 
         if let Some(proof) = &rule.proof {
-            let schema_at = at.below(&["proof", "schema"]);
-            let presence = Presence::always_if(!is_nullable(&proof.schema));
-
-            request.add_when(
-                presence,
-                "proof",
-                self.borrowed(&proof.schema, &schema_at),
-                "The proof the caller sent, already checked against its own schema.",
-            );
+            self.add_proof(&mut request, proof, &at.below(&["proof"]));
         }
 
         if rule.takes_bucket {
@@ -379,6 +413,31 @@ impl<'run> HooksModule<'run> {
                 Presence::Sometimes => "The caller, none for a guest.",
             },
         );
+    }
+
+    /// Adds the proof a rule reads from the body; no route reads one from another place.
+    fn add_proof(&mut self, request: &mut HookRequest, proof: &RuleProof, at: &IrLocation) {
+        match &proof.r#in {
+            ProofPlacement::Body => {
+                let presence = Presence::always_if(!is_nullable(&proof.schema));
+
+                request.add_when(
+                    presence,
+                    "proof",
+                    self.borrowed(&proof.schema, &at.below(&["schema"])),
+                    "The proof the caller sent, already checked against its own schema.",
+                );
+            }
+            ProofPlacement::Header => self.refusals.waiting(
+                "rule.proof.placement",
+                &format!("A rule proof in '{}'", proof.r#in),
+                &at.below(&["in"]),
+                Delivery::AfterOneZero,
+            ),
+            ProofPlacement::Unknown(unknown) => self
+                .refusals
+                .unknown_value(&at.below(&["in"]), unknown.as_str()),
+        }
     }
 
     fn add_params(
