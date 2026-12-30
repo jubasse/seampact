@@ -17,7 +17,7 @@ from typing_extensions import TypeForm
 import seampact.codegen.runtime.pydantic as type_layer
 from seampact.codegen.runtime.value_rules import ValueRuleError, check_bounds, check_multiple_of
 
-_GOLDEN = Path(__file__).parent / "golden" / "reference"
+_GOLDEN = Path(__file__).parent / "generated" / "reference"
 
 
 def _golden_schemas(package: str) -> ModuleType:

@@ -49,7 +49,7 @@ Each Pydantic error becomes an issue of the [400 body](README.md#when-a-check-fa
 
 With the default `rules: native`, the models use Pydantic's own `Field` arguments, as above. With `rules: seampact-consistent`, they use seampact's checks, equal on every target ([Switch the validator](../configuration/validators.md#native-or-consistent-rules)):
 
-<!-- excerpt: python/codegen/tests/golden/reference/tasks_consistent/schemas.py -->
+<!-- excerpt: python/codegen/tests/generated/reference/tasks_consistent/schemas.py -->
 ```python
 class CreateTask(_pydantic.BaseModel):
     model_config = _MODEL_CONFIG
