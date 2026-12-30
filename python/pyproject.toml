@@ -153,7 +153,8 @@ include = [
     "codegen/tests/generated",
     "fastapi/fastapi_tests/behaviour/generated",
     "fastapi/fastapi_tests/generated",
-    "ninja/ninja_tests/golden",
+    "ninja/ninja_tests/behaviour/generated",
+    "ninja/ninja_tests/generated",
 ]
 extraPaths = ["codegen/src", "django/src", "fastapi/src", "hooks/src", "ninja/src"]
 typeCheckingMode = "strict"

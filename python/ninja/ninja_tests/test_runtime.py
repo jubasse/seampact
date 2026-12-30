@@ -43,7 +43,7 @@ from seampact.ninja.runtime import binding as binding_module
 from seampact.ninja.runtime import exceptions as exceptions_module
 from seampact.ninja.runtime.exceptions import recording_on_exception
 
-_GOLDEN_ROOT = "ninja_tests.golden.reference"
+_GOLDEN_ROOT = "ninja_tests.generated.reference"
 _GOLDEN = f"{_GOLDEN_ROOT}.tasks"
 _URLCONF = "ninja_tests.seampact_bound_urls"
 _SECRET: Final = "secret-token-xyz"

@@ -14,7 +14,7 @@ from seampact.ir.run.generator import TargetEntry
 from seampact.ir.run.matrix_framework import python_targets
 from seampact.ninja.generator import NinjaGenerator
 
-_GOLDEN = Path(__file__).parent / "golden" / "reference"
+_GOLDEN = Path(__file__).parent / "generated" / "reference"
 _UPDATE = os.environ.get("SEAMPACT_UPDATE_GOLDEN") == "1"
 
 

@@ -92,7 +92,8 @@ const GOLDEN_SOURCES: Record<string, string> = {
   "python/drf/drf_tests/golden/reference/tasks/__init__.py": "",
   "python/fastapi/fastapi_tests/generated/reference/tasks/fastapi.py": PYTHON_PLACEMENT,
   "python/fastapi/fastapi_tests/behaviour/generated/tasks/fastapi.py": PYTHON_PLACEMENT,
-  "python/ninja/ninja_tests/golden/reference/tasks/contract.py": PYTHON_CONTRACT,
+  "python/ninja/ninja_tests/generated/reference/tasks/contract.py": PYTHON_CONTRACT,
+  "python/ninja/ninja_tests/behaviour/generated/rules_sync/tasks/contract.py": PYTHON_CONTRACT,
   "php/laravel/tests/fixtures/generated/Tasks/Laravel/TasksContract.php": PHP_CONTRACT,
   "php/laravel/tests/fixtures/behaviour/generated/Mounted/Laravel/TasksContract.php": PHP_CONTRACT,
   "php/symfony/tests/fixtures/generated/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
@@ -454,7 +455,7 @@ describe("the version check", () => {
       `scripts/consumers/targets/spring-boot/maven/pom.xml: seampact.version is "0.0.0", not "${RELEASE}"`,
     );
     expect(pending).toContain(
-      `python/ninja/ninja_tests/golden/reference/tasks/contract.py: the generator version is "0.0.0-dev", not "${RELEASE}"`,
+      `python/ninja/ninja_tests/generated/reference/tasks/contract.py: the generator version is "0.0.0-dev", not "${RELEASE}"`,
     );
     expect(pending).toContain(
       `jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/TasksSeampactBinding.java: generatorVersion() is "0.0.0", not "${RELEASE}"`,

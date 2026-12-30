@@ -1,0 +1,1 @@
+Frozen test data: `generated/` is what the `seampact` binary wrote once from `fixtures/reference` and `seampact.config.yaml`, for the runtime tests of `inputRules`, which the trees of `../generated` lack. Its generator version follows the release stamp (`scripts/release/generated-versions.ts`).
