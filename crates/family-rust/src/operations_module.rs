@@ -9,12 +9,13 @@ mod results;
 use seampact_code_model::is_nullable;
 use seampact_ir::{ContractIr, InputPolicy, Operation, Param};
 use seampact_plan::server_forms::{
-    Delivery, Refusals, handler_headers, is_sensitive, is_signed, refuse_restricted_sort_keys,
+    Delivery, Refusals, handler_headers, is_sensitive, is_signed, param_location,
+    refuse_restricted_sort_keys,
 };
 use seampact_target::IrLocation;
 
 use crate::access_types::AccessTypes;
-use crate::rust_names::{InputPartNames, OperationInputNames, RustNames, param_location};
+use crate::rust_names::{InputPartNames, OperationInputNames, RustNames};
 use crate::rust_struct::{StructDerives, StructField, write_struct};
 use crate::rust_types::RustTypes;
 use crate::rust_writer::RustWriter;

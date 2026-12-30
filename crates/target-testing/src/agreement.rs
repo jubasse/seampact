@@ -1,14 +1,13 @@
-//! The agreement contract as far as the Rust types hold it, and the rows of its table that its readers then run.
+//! The agreement contract as far as the types of the Rust and Go servers hold it, and the rows of its table that
+//! their readers then run.
 
 use std::collections::BTreeMap;
-use std::fmt::Write as _;
 use std::fs;
 
 use seampact_ir::ContractIr;
-use seampact_target_testing::{TestResult, json_at_mut};
 use serde_json::{Value, json};
 
-use super::{add_object, add_schema, property, reference, text};
+use crate::{TestResult, add_object, add_schema, json_at_mut, property, reference, text};
 
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures");
 const DEEP_TEXT_MEMBERS: usize = 120;
@@ -71,7 +70,8 @@ fn add_listed(document: &mut Value) -> TestResult {
 
 /// Adds `Edges`, whose members reach what no schema of the contract does: a bound between two integers, a step past
 /// every integer, a list in a list, the names a reader gives to its own values, and those of the functions it calls,
-/// ahead of the members that have them called.
+/// ahead of the members that have them called, and a
+/// date-time whose text has rules of its own.
 fn add_edges(document: &mut Value) -> TestResult {
     let optional = json!({ "optional": true });
     let integer = |refinements: Value| json!({ "kind": "scalar", "type": "integer", "refinements": refinements });
@@ -79,6 +79,12 @@ fn add_edges(document: &mut Value) -> TestResult {
     let list = |items: Value| json!({ "kind": "array", "items": items });
     let boolean = json!({ "kind": "scalar", "type": "boolean", "refinements": {} });
     let formatted = |format: &str| json!({ "kind": "scalar", "type": "string", "format": format, "refinements": {} });
+    let short_utc_time = json!({
+        "kind": "scalar",
+        "type": "string",
+        "format": "date-time",
+        "refinements": { "maxLength": 20, "pattern": { "normalized": "Z$", "source": "Z$" } },
+    });
 
     add_object(
         document,
@@ -105,6 +111,7 @@ fn add_edges(document: &mut Value) -> TestResult {
             property("buildValue", &boolean, &optional),
             property("owner", &formatted("uuid"), &optional),
             property("since", &formatted("date-time"), &optional),
+            property("until", &short_utc_time, &optional),
         ],
     )
 }
@@ -171,7 +178,11 @@ fn remove_what_is_left_out(document: &mut Value) -> TestResult {
     Ok(())
 }
 
-/// The golden IR of the agreement contract without its operations and what the Rust types do not hold.
+/// The golden IR of the agreement contract without its operations and what those types do not hold.
+///
+/// # Errors
+///
+/// When the golden IR cannot be read or no longer holds what is removed from it.
 pub fn agreement_ir() -> TestResult<ContractIr> {
     let recorded = fs::read_to_string(format!("{FIXTURES}/golden/agreement/agreement.ir.json"))?;
     let mut document: Value = serde_json::from_str(&recorded)?;
@@ -186,17 +197,32 @@ pub fn agreement_ir() -> TestResult<ContractIr> {
     Ok(ContractIr::from_json_text(&document.to_string())?)
 }
 
-/// The rows of the table as one test of the generated crate, and how many it runs and leaves out.
+/// A row of the table the readers run.
+#[derive(Debug, Clone)]
+pub struct TableRow {
+    /// Its name in the table.
+    pub id: String,
+    /// The schema that reads its body.
+    pub schema: String,
+    /// The JSON sent, as text.
+    pub body: String,
+    /// Whether every server accepts it.
+    pub is_accepted: bool,
+}
+
+/// The rows of the table the readers run, and how many they leave out.
+#[derive(Debug, Clone)]
 pub struct TableRows {
-    pub source: String,
-    pub run: usize,
+    /// The rows, in the order of the table.
+    pub run: Vec<TableRow>,
+    /// How many are left out, by reason.
     pub left_out: BTreeMap<&'static str, usize>,
 }
 
 /// Why the readers do not run `row`; none when they do.
 fn left_out_reason(row: &Value) -> Option<&'static str> {
     if row["direction"] != "input" {
-        return Some("output direction, which serde writes");
+        return Some("output direction, which the types of the server write");
     }
 
     let of_the_schema = LEFT_OUT_SCHEMAS
@@ -214,24 +240,33 @@ fn left_out_reason(row: &Value) -> Option<&'static str> {
     })
 }
 
-/// The call that compares the answer to the body of `row` with what the table expects.
-fn comparison(row: &Value) -> TestResult<String> {
-    let id = row["id"].as_str().ok_or("a row without an id")?;
-    let schema = row["schema"].as_str().ok_or("a row without a schema")?;
-    let body = match row["payloadText"].as_str() {
-        Some(written) => written.to_owned(),
-        None => row
-            .get("payload")
-            .ok_or("a row without a payload")?
-            .to_string(),
-    };
-    let accepted = row["expected"] == "accept";
+impl TableRow {
+    fn from_table(row: &Value) -> TestResult<Self> {
+        let body = match row["payloadText"].as_str() {
+            Some(written) => written.to_owned(),
+            None => row
+                .get("payload")
+                .ok_or("a row without a payload")?
+                .to_string(),
+        };
 
-    Ok(format!(
-        "    compare({id:?}, answer({body:?}, schemas::{schema}::from_input), {accepted}, &mut otherwise);\n"
-    ))
+        Ok(Self {
+            id: row["id"].as_str().ok_or("a row without an id")?.to_owned(),
+            schema: row["schema"]
+                .as_str()
+                .ok_or("a row without a schema")?
+                .to_owned(),
+            body,
+            is_accepted: row["expected"] == "accept",
+        })
+    }
 }
 
+/// The rows of the agreement table for the readers of a server.
+///
+/// # Errors
+///
+/// When the table cannot be read.
 pub fn table_rows() -> TestResult<TableRows> {
     let table = fs::read_to_string(format!("{FIXTURES}/validator-agreement/table.json"))?;
     let table: Value = serde_json::from_str(&table)?;
@@ -239,31 +274,15 @@ pub fn table_rows() -> TestResult<TableRows> {
         .get("rows")
         .and_then(Value::as_array)
         .ok_or("the table has no rows")?;
-    let mut calls = String::new();
-    let mut run = 0;
+    let mut run = Vec::new();
     let mut left_out = BTreeMap::new();
 
     for row in rows {
-        if let Some(reason) = left_out_reason(row) {
-            *left_out.entry(reason).or_insert(0) += 1;
-
-            continue;
+        match left_out_reason(row) {
+            Some(reason) => *left_out.entry(reason).or_insert(0) += 1,
+            None => run.push(TableRow::from_table(row)?),
         }
-
-        write!(calls, "{}", comparison(row)?)?;
-        run += 1;
     }
 
-    let source = format!(
-        "fn compare(row: &'static str, answer: Answer, accepted: bool, otherwise: &mut Vec<&'static str>) {{\n    \
-         if (answer == Answer::Converted) != accepted {{\n        otherwise.push(row);\n    }}\n}}\n\n\
-         #[test]\nfn the_rows_of_the_table_are_answered_as_expected() {{\n    let mut otherwise = Vec::new();\n\n\
-         {calls}\n    assert_eq!(otherwise, Vec::<&str>::new());\n}}\n"
-    );
-
-    Ok(TableRows {
-        source,
-        run,
-        left_out,
-    })
+    Ok(TableRows { run, left_out })
 }

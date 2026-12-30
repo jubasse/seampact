@@ -79,6 +79,13 @@ sym	crates/code-model/src/asked_requirements.rs	grouped_requirements	function	pr
 sym	crates/code-model/src/asked_requirements.rs	requirement_declarations	function	pub		Each right and each rule an operation of `ir` asks, in the order first asked.
 sym	crates/code-model/src/asked_requirements.rs	requirement_names	function	pub		Each name of a right or rule an operation of `ir` asks, in the order first asked.
 sym	crates/code-model/src/asked_requirements.rs	unauthenticated_codes	function	pub		The denial codes the operations of `identity_id` declare for a missing or refused credential.
+file	crates/code-model/src/checked_types.rs	The schemas and the enums whose values the boundary checks.
+sym	crates/code-model/src/checked_types.rs	CheckedTypes	struct	pub		The types of the requests, and those the principal of a caller holds: the app's hook answers it, so the boundary checks it as it checks a...
+sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_enum_or_schema	method	private	3	Adds the enum a value or its items have, or gives the schema they have.
+sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_principals	method	private	2	Adds what the principal of each identity an operation asks holds, itself included.
+sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_enum	method	pub		Whether the boundary checks the values of the enum `enum_id`.
+sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_schema	method	pub		Whether the boundary checks the values of the schema `schema_id`.
+sym	crates/code-model/src/checked_types.rs	CheckedTypes.new	method	pub		The types of `ir` the boundary checks.
 file	crates/code-model/src/class_file.rs	The class names one generated file writes, and the import lines they need.
 sym	crates/code-model/src/class_file.rs	PhpClassFile	struct	pub		One generated file holding one class-like type: its namespace and the import lines its names need.
 sym	crates/code-model/src/class_file.rs	PhpClassFile.add_use	method	private	3	
@@ -150,12 +157,14 @@ sym	crates/code-model/src/contract_facts.rs	is_signed	function	pub		Whether the 
 sym	crates/code-model/src/contract_facts.rs	principal_schema	function	pub		The schema of the identity's principal, `None` for an unknown identity or one with a principal per variant.
 sym	crates/code-model/src/contract_facts.rs	schemes_of	function	pub		The schemes the kept operations read the identity through, sorted.
 sym	crates/code-model/src/contract_facts.rs	type_identifier	function	pub		The identifier of a type's name, or a refusal when the name is not one ADR 0007 builds an identifier from; the placeholder for the refuse...
-file	crates/code-model/src/doc_comments.rs	The `PHPDoc` text of the contract's docs.
+file	crates/code-model/src/doc_comments.rs	The `PHPDoc` text of the contract's docs, and the Markdown every language reads in them.
 sym	crates/code-model/src/doc_comments.rs	COMMENT_CLOSE	constant	private		
 sym	crates/code-model/src/doc_comments.rs	COMMENT_CLOSE_DEFANGED	constant	private		
+sym	crates/code-model/src/doc_comments.rs	MIN_FENCE	constant	private		The fewest characters of a code fence.
 sym	crates/code-model/src/doc_comments.rs	PARAGRAPH_BREAK	constant	private		
 sym	crates/code-model/src/doc_comments.rs	doc_comment_of	function	pub		The text of `docs`, or `fallback` when it has none.
 sym	crates/code-model/src/doc_comments.rs	doc_text	function	pub		The summary of `docs`, then its description after a blank line; `None` when both are blank.
+sym	crates/code-model/src/doc_comments.rs	opening_fence	function	pub		The fence the Markdown line `content` opens a code block with; none for another line.
 file	crates/code-model/src/expression_builders.rs	The small expressions every language's builders are written from: member reads, calls, instance creations and named arguments.
 sym	crates/code-model/src/expression_builders.rs	call_on	function	pub		`target.method(arguments)`.
 sym	crates/code-model/src/expression_builders.rs	function_call	function	pub		`function(arguments)`.
@@ -205,6 +214,7 @@ sym	crates/code-model/src/lib.rs	api_declarations	module	private
 sym	crates/code-model/src/lib.rs	api_interface	module	private		
 sym	crates/code-model/src/lib.rs	api_layout	module	private		
 sym	crates/code-model/src/lib.rs	asked_requirements	module	private		
+sym	crates/code-model/src/lib.rs	checked_types	module	private		
 sym	crates/code-model/src/lib.rs	class_file	module	private		
 sym	crates/code-model/src/lib.rs	contract_class	module	private		
 sym	crates/code-model/src/lib.rs	contract_facts	module	private		

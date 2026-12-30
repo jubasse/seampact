@@ -207,17 +207,17 @@ type CreateTaskInput struct {
 	Scopes    CreateTaskScopes
 }
 
-type CreateTaskResult interface{ createTaskResult() seampact.Reply }
+type CreateTaskResult interface{ createTaskResult() (seampact.Reply, error) }
 
 type CreateTaskResponse201 struct{ Body schemas.Task }
 
-func (r CreateTaskResponse201) createTaskResult() seampact.Reply {
-	return seampact.Reply{Status: 201, Body: r.Body}
+func (r CreateTaskResponse201) createTaskResult() (seampact.Reply, error) {
+	return seampact.Reply{Status: 201, Body: r.Body}, r.check()
 }
 ```
 
 - The principal and the scopes are fields, not context values: the compiler checks them. The principal is a pointer on an optional-auth route (the interface itself when it has `variants`), nil for an anonymous caller.
-- The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). Its unexported method returns the reply, so a pointer works; a nil pointer is a nil result. A nil result without an error is a 500.
+- The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). Its unexported method returns the reply, with the error of a value the contract does not allow, which is a 500, so a pointer works; a nil pointer is a nil result. A nil result without an error is a 500.
 - Record loaders ([ADR 0012](0012-access-hooks/01-one-neutral-typed-hook-per.md)) wait, as on the other servers: a handler loads its own record. `generate` cannot see what an app registers at run time, so a later release adds them through an entry key that names the resource types; an app without that key sees no change in its generated code.
 - `ctx` is the context of the framework's request, never the gin context. It is read again before each rule, the handler and the claim, whose context the later store calls keep: a value that app middleware or a hook puts there, with `c.SetRequest(...)` on echo or `c.Request = ...` on gin, reaches them.
 
@@ -236,7 +236,13 @@ type Task struct {
 
 A required member is a plain field; an optional or a nullable one is a pointer; one that is both is `seampact.Optional[T]`, which tells absent, null and value apart. A list is `[]T` and a map `map[string]T`. An optional one keeps that type, nil when absent and empty when empty; a nullable one is a pointer, since a nil list is written `[]` and a nil map `{}`. A `number` is a `float64`, a boolean a `bool`, an enum a string type with one constant per value, opaque JSON a `jsontext.Value`. Integers are `int64`, never read through `float64`. Lengths count code points, and patterns are ADR 0003's portable subset, run by `regexp`. A date-time is a `time.Time`; any other format stays a checked `string`. A union is a sealed interface; an optional or a nullable one is the interface itself, nil when absent, and one that is both stays `Optional`.
 
-The redacted values are those of ADR 0023 [Redaction](0023-laravel-target/09-redaction.md). Every generated type that reaches one, through any depth, prints it `[redacted]` through `String`, `GoString` and `LogValue`: operation inputs, results and hook requests included, since slog's JSON handler marshals a nested value without calling its `LogValue`. `json.Marshal` does not redact, nor does that handler on an app struct that holds such a value, and the guide says so.
+- Each variant of a union has a wrapper named after the union, then the variant, then `Variant` (`NoticeAssignedVariant`), with one field `Value` that holds the variant's schema. The wrapper alone implements the interface and writes the tag, since the same schema may be used outside the union, or in another one.
+- Opaque JSON holds `null` itself, so an optional or a nullable one stays a `jsontext.Value`, nil when absent.
+- In an object that leads back to itself, a member that is optional and nullable is `seampact.Optional[*T]`: a Go struct cannot hold itself.
+- An optional date-time has the tag option `omitempty`, every other optional member `omitzero`, which would leave out a pointer to `0001-01-01T00:00:00Z`.
+- A deprecated declaration or member ends its comment with "Deprecated.", as in Rust, not with a `Deprecated: ` paragraph, which `staticcheck` would report inside the generated code.
+
+The redacted values are those of ADR 0023 [Redaction](0023-laravel-target/09-redaction.md). Every generated type that reaches one, through any depth, prints it `[redacted]` through `Format`, `String`, `GoString` and `LogValue`: operation inputs, results and hook requests included, since slog's JSON handler marshals a nested value without calling its `LogValue`. In an operation input, the principal, the scopes and a signed body are `[redacted]` as a whole, and an error whose parameters reach a redacted value prints its code alone; under `%#v` or `%d`, `fmt` still shows such a value behind an unexported field, that of an error wrapped with `%w` included, since it calls no method there. `json.Marshal` does not redact, nor does that handler on an app struct that holds such a value, and the guide says so. `Format` is there because a verb such as `%d` does not ask for `String`. `LogValue` gives the members under their wire names, a variant's tag first; a list or a pointer that leads to a redacted value is logged as its text, since `slog` would ask no item of a list and report a panic for a nil pointer.
 
 ### Errors
 
@@ -341,7 +347,7 @@ The reply to an invalid request stops at 100 issues, or once their pointers hold
 
 No outgoing check is installed. ADR 0016 needs one because app filters may answer on a contract route; here, once the boundary's handler has started, only a hook can write besides it, which is reported ("The check order"). The targets thus have no `responses` nor `bodyValidation` option. A middleware that rewrites a reply afterwards is not checked, and the guide says so.
 
-Go compiles a literal that omits a required field. So the generated encoder refuses, as an unexpected error, an enum value the contract does not list and a nil union that is required. A forgotten string, number or date-time still leaves as its zero value: the guide says so and names the `exhaustruct` linter.
+Go compiles a literal that omits a required field. So the generated encoder refuses, as an unexpected error, an enum value the contract does not list and a nil union that is required. For a type that leads back to itself, it also stops past the 10,000 levels `encoding/json` writes, so a value that holds itself is a 500 too, not a stack overflow that ends the process. A forgotten string, number or date-time still leaves as its zero value: the guide says so and names the `exhaustruct` linter.
 
 The wrappers give the framework's own 404 and 405 the api's format, as the `notFound` 404 of ADR 0016, on paths under the api's base paths only. The contract has no 405. A base path that another api of the app also claims is left to `next`. The wrappers are opt-in: without them the framework's body answers. On gin, a 405 exists only when the app sets `HandleMethodNotAllowed`.
 
@@ -358,6 +364,10 @@ echo's wrapper also renders a 401, 403 or 429 that app middleware returned as an
 - The boundary reads the request body itself, under ADR 0016's limits on both the encoded and the decoded bytes. `gzip` and `deflate` are decoded; any other encoding answers 415, `br` included, unlike on the Node targets, since the standard library has no decoder for it. A corrupt stream is a malformed body, and so is a read that fails because the client left, which is not reported.
 - A read error that says the body is too large, `*http.MaxBytesError` or an error whose framework status is 413, is the contract's 413: an app's body limit placed before the boundary keeps the contract's answer. A limit that refuses the declared length first, as echo's `BodyLimit` does, answers the framework's own 413. On gin, `gin-contrib/size` writes its own 413 while the body is read: the client gets that one and the boundary reports it, so the gin guide names `http.MaxBytesReader`.
 - The JSON is decoded once, in strict mode, then checked, then converted. Bytes after the value are malformed, and so is a lone surrogate escape (`"\ud800"`), which `encoding/json/v2` refuses; the Node, PHP and Python servers answer the same 400, and Spring alone accepts it, since Jackson does. The contract's openness decides on unknown members, never a decoder default.
+- The checks name the rules the Node servers name, but for three, on which the Rust targets answer as Go does. A required enum member left out breaks `required`; Node says `enum`, zod's own wording. An integer past 2^53 - 1 that is no multiple of its step breaks `maximum` or `minimum` alone; Node adds `multipleOf`. A text where a list with `minItems` goes breaks `type` alone; Node adds `minLength` when the text has fewer characters.
+- The generated reading functions check and convert in one walk over the decoded value, each at a `seampact.Cursor`. An operation's input has a method `read`, and a schema of a request a function `read<Schema>`; `vet<Schema>` does the same for a principal a hook answers, and `check` is for replies.
+- A `read` function of a union variant, or of a body sent with a proof, takes `beside`, the names of the members read outside it: the union's tag, the proof's member. They do not count as unknown.
+- A proof member sent in the body is reported before the body's own unknown members, as on Node: `Cursor.HoldUnknown` holds these back until the proof is checked.
 - An app decompression middleware leaves `Content-Encoding` on echo: a body declared `gzip` without the gzip header is the malformed-body 400, before any hook, and the log names the decompression middleware. On gin, the decompression of `gin-contrib/gzip` removes the header and nothing can be detected: the decoded limit still holds, and a signature is checked over the same decoded bytes. The guide keeps such middleware off contract routes.
 
 ### App input rules
@@ -425,7 +435,7 @@ ADR 0007 gains a Go column, additive as its section 5 allows:
 
 - Types, operations and members are Pascal case; an enum constant is its type then its value (`TaskStateOpen`). Initialisms keep one case (`TaskID`, `APIForbiddenError`), from a list frozen with the vectors: a later addition would rename generated code.
 - A leading digit takes `X` (`X404GoneError`), not `_`: a name starting with `_` is not exported.
-- `Error`, `String`, `GoString`, `LogValue` and `ContractError` are escaped as members (`Error_`), since a field and a method cannot share a name.
+- `Error`, `String`, `GoString`, `LogValue` and `ContractError` are escaped as members (`Error_`), since a field and a method cannot share a name. So are `Format` and `MarshalJSONTo`, which generated types also carry, `UnmarshalJSONFrom`, which none carries yet (the checks read a union), and the methods whose signature `go vet` checks, such as `ReadByte`.
 - Two identifiers of one Go package, struct or interface that are equal after casing, initialisms and the `X` prefix are refused by `generate` (`name.collision`), naming both.
 
 The printer emits gofmt's output and only the imports a file uses. CI runs `gofmt -l`, `go vet` and golangci-lint on the goldens with `linters.exclusions.generated: disable`, since golangci-lint skips generated files by default.
@@ -456,6 +466,10 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | both | a package name that is a Go keyword, `main` or starts with a digit | `package.name.unsupported` | the option `package` |
 | both | an output path `./...` skips | `out.package.unsupported` | `outDir: internal/generated` |
 | both | two identifiers equal in one package, struct or interface ("Names and format") | `name.collision` | rename one |
+| both | a member or a union tag whose wire name holds a comma, a quote, a backtick or a backslash, or is `-`: `encoding/json/v2` cannot read it in a tag | `member.name.unsupported` | rename the member |
+| both | an object that leads back to itself through required members alone: no JSON satisfies it | `schema.recursion.endless` | make one optional, nullable or a list |
+| both | a pattern past a limit of `regexp`, which would panic at the app's start: more than 1000 repetitions, those within each other multiplied (`(?:a{32}){32}`), more than 250 groups within each other, or a program of more than 128 MiB | `scalar.pattern.unsupported` | repeat less |
+| both | an identity whose principal has `variants`, until a later release writes the interface | `principal.variants.unsupported` | leave the operations that use it out of `operations` |
 | both | `catchAll`: the wrappers take its place | `options.catchAll.unsupported` | install or leave out the wrapper |
 | both | `artefacts.bootCheck.hooks` other than `error`: the compiler already refuses a missing hook | `artefacts.bootCheck.hooks.unsupported` | remove the key |
 | both | `hooks: vendored` | `options.hooks.unsupported` | the published core |

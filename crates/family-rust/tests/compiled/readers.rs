@@ -316,6 +316,26 @@ fn a_member_named_like_a_function_a_reader_calls_is_read() {
 }
 
 #[test]
+fn the_rules_on_the_text_of_a_date_time_are_checked() {
+    let edges = schemas::Edges::from_input;
+
+    assert_eq!(
+        answer(r#"{"until":"2026-01-01T00:00:00Z"}"#, edges),
+        Answer::Converted
+    );
+    assert_refused(
+        r#"{"until":"2026-01-01T00:00:00.5+01:00"}"#,
+        edges,
+        &[("/until", "maxLength"), ("/until", "pattern")],
+    );
+    assert_refused(
+        r#"{"until":"nope"}"#,
+        edges,
+        &[("/until", "format"), ("/until", "pattern")],
+    );
+}
+
+#[test]
 fn a_union_without_a_known_tag_is_refused_at_its_tag_as_behind_node() {
     let notice = schemas::Notice::from_input;
 

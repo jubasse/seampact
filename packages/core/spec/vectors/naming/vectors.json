@@ -11,7 +11,8 @@
       "java": "TasksEndpoints",
       "php": "TasksEndpoints",
       "python": "TasksEndpoints",
-      "rust": "TasksEndpoints"
+      "rust": "TasksEndpoints",
+      "go": "TasksEndpoints"
     },
     "canonicalId": "TasksEndpoints"
   },
@@ -27,7 +28,8 @@
       "java": "TasksLockedError",
       "php": "TasksLockedError",
       "python": "TasksLockedError",
-      "rust": "TasksLockedError"
+      "rust": "TasksLockedError",
+      "go": "TasksLockedError"
     },
     "canonicalId": "TasksLockedError"
   },
@@ -43,7 +45,8 @@
       "java": "_404GoneError",
       "php": "_404GoneError",
       "python": "_404GoneError",
-      "rust": "_404GoneError"
+      "rust": "_404GoneError",
+      "go": "X404GoneError"
     },
     "canonicalId": "_404GoneError"
   },
@@ -59,7 +62,8 @@
       "java": "UpdateTaskErrors",
       "php": "UpdateTaskErrors",
       "python": "UpdateTaskErrors",
-      "rust": "UpdateTaskErrors"
+      "rust": "UpdateTaskErrors",
+      "go": "UpdateTaskErrors"
     },
     "canonicalId": "UpdateTaskErrors"
   },
@@ -75,7 +79,8 @@
       "java": "CreateTaskHeaders",
       "php": "CreateTaskHeaders",
       "python": "CreateTaskHeaders",
-      "rust": "CreateTaskHeaders"
+      "rust": "CreateTaskHeaders",
+      "go": "CreateTaskHeaders"
     },
     "canonicalId": "CreateTaskHeaders"
   },
@@ -91,7 +96,8 @@
       "java": "AssignTaskInput",
       "php": "AssignTaskInput",
       "python": "AssignTaskInput",
-      "rust": "AssignTaskInput"
+      "rust": "AssignTaskInput",
+      "go": "AssignTaskInput"
     },
     "canonicalId": "AssignTaskInput"
   },
@@ -107,7 +113,8 @@
       "java": "_2faInput",
       "php": "_2faInput",
       "python": "_2faInput",
-      "rust": "_2faInput"
+      "rust": "_2faInput",
+      "go": "X2faInput"
     },
     "canonicalId": "_2faInput"
   },
@@ -123,7 +130,8 @@
       "java": "OrderLinesItem",
       "php": "OrderLinesItem",
       "python": "OrderLinesItem",
-      "rust": "OrderLinesItem"
+      "rust": "OrderLinesItem",
+      "go": "OrderLinesItem"
     },
     "canonicalId": "OrderLinesItem"
   },
@@ -139,7 +147,8 @@
       "java": "createdAt",
       "php": "createdAt",
       "python": "created_at",
-      "rust": "created_at"
+      "rust": "created_at",
+      "go": "CreatedAt"
     }
   },
   {
@@ -154,7 +163,8 @@
       "java": "userId",
       "php": "userId",
       "python": "user_id",
-      "rust": "user_id"
+      "rust": "user_id",
+      "go": "UserID"
     }
   },
   {
@@ -169,7 +179,8 @@
       "java": "assignTask",
       "php": "assignTask",
       "python": "assign_task",
-      "rust": "assign_task"
+      "rust": "assign_task",
+      "go": "AssignTask"
     },
     "operationId": {
       "camel": "assignTask",
@@ -188,7 +199,8 @@
       "java": "getTasksBatch",
       "php": "getTasksBatch",
       "python": "get_tasks_batch",
-      "rust": "get_tasks_batch"
+      "rust": "get_tasks_batch",
+      "go": "GetTasksBatch"
     },
     "operationId": {
       "camel": "getTasksBatch",
@@ -207,7 +219,8 @@
       "java": "listTasks",
       "php": "listTasks",
       "python": "list_tasks",
-      "rust": "list_tasks"
+      "rust": "list_tasks",
+      "go": "ListTasks"
     },
     "operationId": {
       "camel": "listTasks",
@@ -226,7 +239,8 @@
       "java": "tasksList",
       "php": "tasksList",
       "python": "tasks_list",
-      "rust": "tasks_list"
+      "rust": "tasks_list",
+      "go": "TasksList"
     },
     "operationId": {
       "camel": "tasksList",
@@ -245,7 +259,8 @@
       "java": "list",
       "php": "list",
       "python": "list_",
-      "rust": "list"
+      "rust": "list",
+      "go": "List"
     },
     "operationId": {
       "camel": "list",
@@ -264,7 +279,8 @@
       "java": "GetTaskOutput",
       "php": "GetTaskOutput",
       "python": "GetTaskOutput",
-      "rust": "GetTaskOutput"
+      "rust": "GetTaskOutput",
+      "go": "GetTaskOutput"
     },
     "canonicalId": "GetTaskOutput"
   },
@@ -280,7 +296,8 @@
       "java": "_1042Params",
       "php": "_1042Params",
       "python": "_1042Params",
-      "rust": "_1042Params"
+      "rust": "_1042Params",
+      "go": "X1042Params"
     },
     "canonicalId": "_1042Params"
   },
@@ -296,7 +313,8 @@
       "java": "ApiRateLimitedParams",
       "php": "ApiRateLimitedParams",
       "python": "ApiRateLimitedParams",
-      "rust": "ApiRateLimitedParams"
+      "rust": "ApiRateLimitedParams",
+      "go": "APIRateLimitedParams"
     },
     "canonicalId": "ApiRateLimitedParams"
   },
@@ -312,7 +330,8 @@
       "java": "TasksUpdateParams",
       "php": "TasksUpdateParams",
       "python": "TasksUpdateParams",
-      "rust": "TasksUpdateParams"
+      "rust": "TasksUpdateParams",
+      "go": "TasksUpdateParams"
     },
     "canonicalId": "TasksUpdateParams"
   },
@@ -328,7 +347,8 @@
       "java": "GetTaskPath",
       "php": "GetTaskPath",
       "python": "GetTaskPath",
-      "rust": "GetTaskPath"
+      "rust": "GetTaskPath",
+      "go": "GetTaskPath"
     },
     "canonicalId": "GetTaskPath"
   },
@@ -344,7 +364,8 @@
       "java": "OrderAddress",
       "php": "OrderAddress",
       "python": "OrderAddress",
-      "rust": "OrderAddress"
+      "rust": "OrderAddress",
+      "go": "OrderAddress"
     },
     "canonicalId": "OrderAddress"
   },
@@ -360,7 +381,8 @@
       "java": "RolesParamsScope",
       "php": "RolesParamsScope",
       "python": "RolesParamsScope",
-      "rust": "RolesParamsScope"
+      "rust": "RolesParamsScope",
+      "go": "RolesParamsScope"
     },
     "canonicalId": "RolesParamsScope"
   },
@@ -376,7 +398,8 @@
       "java": "ListTasksQuery",
       "php": "ListTasksQuery",
       "python": "ListTasksQuery",
-      "rust": "ListTasksQuery"
+      "rust": "ListTasksQuery",
+      "go": "ListTasksQuery"
     },
     "canonicalId": "ListTasksQuery"
   },
@@ -393,7 +416,8 @@
       "java": "ListTasksResponse200",
       "php": "ListTasksResponse200",
       "python": "ListTasksResponse200",
-      "rust": "ListTasksResponse200"
+      "rust": "ListTasksResponse200",
+      "go": "ListTasksResponse200"
     },
     "canonicalId": "ListTasksResponse200"
   },
@@ -410,7 +434,8 @@
       "java": "CreateTaskResponse201",
       "php": "CreateTaskResponse201",
       "python": "CreateTaskResponse201",
-      "rust": "CreateTaskResponse201"
+      "rust": "CreateTaskResponse201",
+      "go": "CreateTaskResponse201"
     },
     "canonicalId": "CreateTaskResponse201"
   },
@@ -426,7 +451,8 @@
       "java": "OrderLabelsValue",
       "php": "OrderLabelsValue",
       "python": "OrderLabelsValue",
-      "rust": "OrderLabelsValue"
+      "rust": "OrderLabelsValue",
+      "go": "OrderLabelsValue"
     },
     "canonicalId": "OrderLabelsValue"
   },
@@ -442,7 +468,8 @@
       "java": "NoticeAssigned",
       "php": "NoticeAssigned",
       "python": "NoticeAssigned",
-      "rust": "NoticeAssigned"
+      "rust": "NoticeAssigned",
+      "go": "NoticeAssigned"
     },
     "canonicalId": "NoticeAssigned"
   },
@@ -460,7 +487,8 @@
       "java": "_2_FA",
       "php": "_2Fa",
       "python": "_2_FA",
-      "rust": "_2Fa"
+      "rust": "_2Fa",
+      "go": "2Fa"
     }
   },
   {
@@ -477,7 +505,8 @@
       "java": "_2FA",
       "php": "_2fa",
       "python": "_2FA",
-      "rust": "_2fa"
+      "rust": "_2fa",
+      "go": "2fa"
     }
   },
   {
@@ -494,7 +523,8 @@
       "java": "_1",
       "php": "_1",
       "python": "_1",
-      "rust": "_1"
+      "rust": "_1",
+      "go": "1"
     }
   },
   {
@@ -510,7 +540,8 @@
       "java": "_1042Error",
       "php": "_1042Error",
       "python": "_1042Error",
-      "rust": "_1042Error"
+      "rust": "_1042Error",
+      "go": "X1042Error"
     }
   },
   {
@@ -526,7 +557,8 @@
       "java": "_404GoneError",
       "php": "_404GoneError",
       "python": "_404GoneError",
-      "rust": "_404GoneError"
+      "rust": "_404GoneError",
+      "go": "X404GoneError"
     }
   },
   {
@@ -542,7 +574,8 @@
       "java": "_1042Params",
       "php": "_1042Params",
       "python": "_1042Params",
-      "rust": "_1042Params"
+      "rust": "_1042Params",
+      "go": "X1042Params"
     }
   },
   {
@@ -558,7 +591,8 @@
       "java": "_404GoneParams",
       "php": "_404GoneParams",
       "python": "_404GoneParams",
-      "rust": "_404GoneParams"
+      "rust": "_404GoneParams",
+      "go": "X404GoneParams"
     }
   },
   {
@@ -574,7 +608,8 @@
       "java": "_2Fa",
       "php": "_2Fa",
       "python": "field_2_fa",
-      "rust": "_2_fa"
+      "rust": "_2_fa",
+      "go": "X2Fa"
     }
   },
   {
@@ -590,7 +625,8 @@
       "java": "_2fa",
       "php": "_2fa",
       "python": "field_2fa",
-      "rust": "_2fa"
+      "rust": "_2fa",
+      "go": "X2fa"
     }
   },
   {
@@ -606,7 +642,8 @@
       "java": "_2faVerify",
       "php": "_2faVerify",
       "python": "_2fa_verify",
-      "rust": "_2fa_verify"
+      "rust": "_2fa_verify",
+      "go": "X2faVerify"
     }
   },
   {
@@ -622,7 +659,8 @@
       "java": "_3dSecure",
       "php": "_3dSecure",
       "python": "_3dSecure",
-      "rust": "_3dSecure"
+      "rust": "_3dSecure",
+      "go": "X3dSecure"
     }
   },
   {
@@ -638,7 +676,8 @@
       "java": "_3dSecure",
       "php": "_3dSecure",
       "python": "_3dSecure",
-      "rust": "_3dSecure"
+      "rust": "_3dSecure",
+      "go": "X3dSecure"
     }
   },
   {
@@ -665,7 +704,8 @@
       "java": "VALUE2",
       "php": "Value2",
       "python": "VALUE2",
-      "rust": "Value2"
+      "rust": "Value2",
+      "go": "Value2"
     }
   },
   {
@@ -682,7 +722,8 @@
       "java": "VALUE1",
       "php": "Value1",
       "python": "VALUE1",
-      "rust": "Value1"
+      "rust": "Value1",
+      "go": "Value1"
     }
   },
   {
@@ -699,7 +740,8 @@
       "java": "VALUE7",
       "php": "Value7",
       "python": "VALUE7",
-      "rust": "Value7"
+      "rust": "Value7",
+      "go": "Value7"
     }
   },
   {
@@ -716,7 +758,8 @@
       "java": "IN_PROGRESS",
       "php": "InProgress",
       "python": "IN_PROGRESS",
-      "rust": "InProgress"
+      "rust": "InProgress",
+      "go": "InProgress"
     }
   },
   {
@@ -733,7 +776,8 @@
       "java": "VALUE3",
       "php": "Value3",
       "python": "VALUE3",
-      "rust": "Value3"
+      "rust": "Value3",
+      "go": "Value3"
     }
   },
   {
@@ -750,7 +794,8 @@
       "java": "DONE",
       "php": "Done",
       "python": "DONE",
-      "rust": "Done"
+      "rust": "Done",
+      "go": "Done"
     }
   },
   {
@@ -767,7 +812,8 @@
       "java": "VALUE12",
       "php": "Value12",
       "python": "VALUE12",
-      "rust": "Value12"
+      "rust": "Value12",
+      "go": "Value12"
     }
   },
   {
@@ -783,7 +829,8 @@
       "java": "Array",
       "php": "Array_",
       "python": "Array",
-      "rust": "Array"
+      "rust": "Array",
+      "go": "Array"
     }
   },
   {
@@ -800,7 +847,8 @@
       "java": "CLASS",
       "php": "Class_",
       "python": "CLASS",
-      "rust": "Class"
+      "rust": "Class",
+      "go": "Class"
     }
   },
   {
@@ -817,7 +865,8 @@
       "java": "CLASS",
       "php": "Class_",
       "python": "CLASS",
-      "rust": "Class"
+      "rust": "Class",
+      "go": "Class"
     }
   },
   {
@@ -833,7 +882,8 @@
       "java": "Fn",
       "php": "Fn_",
       "python": "Fn",
-      "rust": "Fn_"
+      "rust": "Fn_",
+      "go": "Fn"
     }
   },
   {
@@ -849,7 +899,8 @@
       "java": "List_",
       "php": "List_",
       "python": "List",
-      "rust": "List"
+      "rust": "List",
+      "go": "List"
     }
   },
   {
@@ -865,7 +916,8 @@
       "java": "List_",
       "php": "List_",
       "python": "List",
-      "rust": "List"
+      "rust": "List",
+      "go": "List"
     }
   },
   {
@@ -881,7 +933,8 @@
       "java": "List_",
       "php": "List_",
       "python": "List",
-      "rust": "List"
+      "rust": "List",
+      "go": "List"
     }
   },
   {
@@ -897,7 +950,8 @@
       "java": "Match",
       "php": "Match_",
       "python": "Match",
-      "rust": "Match"
+      "rust": "Match",
+      "go": "Match"
     }
   },
   {
@@ -913,7 +967,8 @@
       "java": "list",
       "php": "list",
       "python": "list_",
-      "rust": "list"
+      "rust": "list",
+      "go": "List"
     }
   },
   {
@@ -930,7 +985,8 @@
       "java": "CLASS",
       "php": "Class_",
       "python": "CLASS",
-      "rust": "Class"
+      "rust": "Class",
+      "go": "Class"
     }
   },
   {
@@ -947,7 +1003,8 @@
       "java": "ENUM",
       "php": "Enum",
       "python": "ENUM",
-      "rust": "Enum"
+      "rust": "Enum",
+      "go": "Enum"
     }
   },
   {
@@ -964,7 +1021,8 @@
       "java": "LIST",
       "php": "List",
       "python": "LIST",
-      "rust": "List"
+      "rust": "List",
+      "go": "List"
     }
   },
   {
@@ -981,7 +1039,8 @@
       "java": "MATCH",
       "php": "Match",
       "python": "MATCH",
-      "rust": "Match"
+      "rust": "Match",
+      "go": "Match"
     }
   },
   {
@@ -998,7 +1057,8 @@
       "java": "NEW",
       "php": "New",
       "python": "NEW",
-      "rust": "New"
+      "rust": "New",
+      "go": "New"
     }
   },
   {
@@ -1015,7 +1075,25 @@
       "java": "NULL",
       "php": "Null",
       "python": "NULL",
-      "rust": "Null"
+      "rust": "Null",
+      "go": "Null"
+    }
+  },
+  {
+    "id": "reserved/member-api-urls",
+    "category": "reserved",
+    "source": "name",
+    "written": "apiUrls",
+    "role": "member",
+    "segments": ["api", "urls"],
+    "expected": {
+      "typescript": "apiUrls",
+      "kotlin": "apiUrls",
+      "java": "apiUrls",
+      "php": "apiUrls",
+      "python": "api_urls",
+      "rust": "api_urls",
+      "go": "APIURLs"
     }
   },
   {
@@ -1031,7 +1109,8 @@
       "java": "arguments",
       "php": "arguments",
       "python": "arguments",
-      "rust": "arguments"
+      "rust": "arguments",
+      "go": "Arguments"
     }
   },
   {
@@ -1047,7 +1126,8 @@
       "java": "class_",
       "php": "class",
       "python": "class_",
-      "rust": "class"
+      "rust": "class",
+      "go": "Class"
     }
   },
   {
@@ -1063,7 +1143,25 @@
       "java": "constructor",
       "php": "constructor",
       "python": "constructor",
-      "rust": "constructor"
+      "rust": "constructor",
+      "go": "Constructor"
+    }
+  },
+  {
+    "id": "reserved/member-contract-error",
+    "category": "reserved",
+    "source": "name",
+    "written": "contractError",
+    "role": "member",
+    "segments": ["contract", "error"],
+    "expected": {
+      "typescript": "contractError",
+      "kotlin": "contractError",
+      "java": "contractError",
+      "php": "contractError",
+      "python": "contract_error",
+      "rust": "contract_error",
+      "go": "ContractError_"
     }
   },
   {
@@ -1079,7 +1177,8 @@
       "java": "default_",
       "php": "default",
       "python": "default",
-      "rust": "default"
+      "rust": "default",
+      "go": "Default"
     }
   },
   {
@@ -1095,7 +1194,42 @@
       "java": "delete",
       "php": "delete",
       "python": "delete",
-      "rust": "delete"
+      "rust": "delete",
+      "go": "Delete"
+    }
+  },
+  {
+    "id": "reserved/member-error",
+    "category": "reserved",
+    "source": "name",
+    "written": "error",
+    "role": "member",
+    "segments": ["error"],
+    "expected": {
+      "typescript": "error",
+      "kotlin": "error",
+      "java": "error",
+      "php": "error",
+      "python": "error",
+      "rust": "error",
+      "go": "Error_"
+    }
+  },
+  {
+    "id": "reserved/member-format",
+    "category": "reserved",
+    "source": "name",
+    "written": "format",
+    "role": "member",
+    "segments": ["format"],
+    "expected": {
+      "typescript": "format",
+      "kotlin": "format",
+      "java": "format",
+      "php": "format",
+      "python": "format_",
+      "rust": "format",
+      "go": "Format_"
     }
   },
   {
@@ -1111,7 +1245,8 @@
       "java": "fun",
       "php": "fun",
       "python": "fun",
-      "rust": "fun"
+      "rust": "fun",
+      "go": "Fun"
     }
   },
   {
@@ -1127,7 +1262,25 @@
       "java": "function",
       "php": "function",
       "python": "function",
-      "rust": "function"
+      "rust": "function",
+      "go": "Function"
+    }
+  },
+  {
+    "id": "reserved/member-go-string",
+    "category": "reserved",
+    "source": "name",
+    "written": "goString",
+    "role": "member",
+    "segments": ["go", "string"],
+    "expected": {
+      "typescript": "goString",
+      "kotlin": "goString",
+      "java": "goString",
+      "php": "goString",
+      "python": "go_string",
+      "rust": "go_string",
+      "go": "GoString_"
     }
   },
   {
@@ -1143,7 +1296,8 @@
       "java": "hashCode_",
       "php": "hashCode",
       "python": "hash_code",
-      "rust": "hash_code"
+      "rust": "hash_code",
+      "go": "HashCode"
     }
   },
   {
@@ -1159,7 +1313,8 @@
       "java": "is",
       "php": "is",
       "python": "is_",
-      "rust": "is"
+      "rust": "is",
+      "go": "Is"
     }
   },
   {
@@ -1175,7 +1330,8 @@
       "java": "json",
       "php": "json",
       "python": "json_",
-      "rust": "json"
+      "rust": "json",
+      "go": "JSON"
     }
   },
   {
@@ -1191,7 +1347,8 @@
       "java": "let",
       "php": "let",
       "python": "let",
-      "rust": "let_"
+      "rust": "let_",
+      "go": "Let"
     }
   },
   {
@@ -1207,7 +1364,42 @@
       "java": "list",
       "php": "list",
       "python": "list_",
-      "rust": "list"
+      "rust": "list",
+      "go": "List"
+    }
+  },
+  {
+    "id": "reserved/member-log-value",
+    "category": "reserved",
+    "source": "name",
+    "written": "logValue",
+    "role": "member",
+    "segments": ["log", "value"],
+    "expected": {
+      "typescript": "logValue",
+      "kotlin": "logValue",
+      "java": "logValue",
+      "php": "logValue",
+      "python": "log_value",
+      "rust": "log_value",
+      "go": "LogValue_"
+    }
+  },
+  {
+    "id": "reserved/member-marshal-json-to",
+    "category": "reserved",
+    "source": "name",
+    "written": "marshalJsonTo",
+    "role": "member",
+    "segments": ["marshal", "json", "to"],
+    "expected": {
+      "typescript": "marshalJsonTo",
+      "kotlin": "marshalJsonTo",
+      "java": "marshalJsonTo",
+      "php": "marshalJsonTo",
+      "python": "marshal_json_to",
+      "rust": "marshal_json_to",
+      "go": "MarshalJSONTo_"
     }
   },
   {
@@ -1223,7 +1415,8 @@
       "java": "match",
       "php": "match",
       "python": "match_",
-      "rust": "match_"
+      "rust": "match_",
+      "go": "Match"
     }
   },
   {
@@ -1239,7 +1432,8 @@
       "java": "modelConfig",
       "php": "modelConfig",
       "python": "model_config_",
-      "rust": "model_config"
+      "rust": "model_config",
+      "go": "ModelConfig"
     }
   },
   {
@@ -1255,7 +1449,8 @@
       "java": "print",
       "php": "print",
       "python": "print_",
-      "rust": "print"
+      "rust": "print",
+      "go": "Print"
     }
   },
   {
@@ -1271,7 +1466,8 @@
       "java": "record",
       "php": "record",
       "python": "record",
-      "rust": "record"
+      "rust": "record",
+      "go": "Record"
     }
   },
   {
@@ -1287,7 +1483,25 @@
       "java": "string",
       "php": "string",
       "python": "string",
-      "rust": "string"
+      "rust": "string",
+      "go": "String_"
+    }
+  },
+  {
+    "id": "reserved/member-task-ids",
+    "category": "reserved",
+    "source": "name",
+    "written": "taskIds",
+    "role": "member",
+    "segments": ["task", "ids"],
+    "expected": {
+      "typescript": "taskIds",
+      "kotlin": "taskIds",
+      "java": "taskIds",
+      "php": "taskIds",
+      "python": "task_ids",
+      "rust": "task_ids",
+      "go": "TaskIDs"
     }
   },
   {
@@ -1303,7 +1517,8 @@
       "java": "this_",
       "php": "this_",
       "python": "this",
-      "rust": "this"
+      "rust": "this",
+      "go": "This"
     }
   },
   {
@@ -1319,7 +1534,8 @@
       "java": "type",
       "php": "type",
       "python": "type_",
-      "rust": "type_"
+      "rust": "type_",
+      "go": "Type"
     }
   },
   {
@@ -1335,7 +1551,8 @@
       "java": "val",
       "php": "val",
       "python": "val",
-      "rust": "val"
+      "rust": "val",
+      "go": "Val"
     }
   },
   {
@@ -1351,7 +1568,8 @@
       "java": "delete",
       "php": "delete",
       "python": "delete",
-      "rust": "delete"
+      "rust": "delete",
+      "go": "Delete"
     }
   },
   {
@@ -1367,7 +1585,8 @@
       "java": "hashCode_",
       "php": "hashCode",
       "python": "hash_code",
-      "rust": "hash_code"
+      "rust": "hash_code",
+      "go": "HashCode"
     }
   },
   {
@@ -1383,7 +1602,8 @@
       "java": "list",
       "php": "list",
       "python": "list_",
-      "rust": "list"
+      "rust": "list",
+      "go": "List"
     }
   },
   {
@@ -1399,7 +1619,8 @@
       "java": "type",
       "php": "type",
       "python": "type_",
-      "rust": "type_"
+      "rust": "type_",
+      "go": "Type"
     }
   },
   {
@@ -1415,7 +1636,8 @@
       "java": "Any",
       "php": "Any",
       "python": "Any",
-      "rust": "Any"
+      "rust": "Any",
+      "go": "Any"
     }
   },
   {
@@ -1431,7 +1653,8 @@
       "java": "Array",
       "php": "Array_",
       "python": "Array",
-      "rust": "Array"
+      "rust": "Array",
+      "go": "Array"
     }
   },
   {
@@ -1447,7 +1670,8 @@
       "java": "Bool",
       "php": "Bool_",
       "python": "Bool",
-      "rust": "Bool"
+      "rust": "Bool",
+      "go": "Bool"
     }
   },
   {
@@ -1463,7 +1687,8 @@
       "java": "Class_",
       "php": "Class_",
       "python": "Class",
-      "rust": "Class"
+      "rust": "Class",
+      "go": "Class"
     }
   },
   {
@@ -1479,7 +1704,8 @@
       "java": "Date",
       "php": "Date",
       "python": "Date",
-      "rust": "Date"
+      "rust": "Date",
+      "go": "Date"
     }
   },
   {
@@ -1495,7 +1721,8 @@
       "java": "Enum_",
       "php": "Enum_",
       "python": "Enum",
-      "rust": "Enum"
+      "rust": "Enum",
+      "go": "Enum"
     }
   },
   {
@@ -1511,7 +1738,8 @@
       "java": "Error_",
       "php": "Error",
       "python": "Error",
-      "rust": "Error"
+      "rust": "Error",
+      "go": "Error"
     }
   },
   {
@@ -1527,7 +1755,8 @@
       "java": "Exception_",
       "php": "Exception",
       "python": "Exception_",
-      "rust": "Exception"
+      "rust": "Exception",
+      "go": "Exception"
     }
   },
   {
@@ -1543,7 +1772,8 @@
       "java": "File",
       "php": "File",
       "python": "File",
-      "rust": "File"
+      "rust": "File",
+      "go": "File"
     }
   },
   {
@@ -1559,7 +1789,8 @@
       "java": "Float_",
       "php": "Float_",
       "python": "Float",
-      "rust": "Float"
+      "rust": "Float",
+      "go": "Float"
     }
   },
   {
@@ -1575,7 +1806,8 @@
       "java": "Fn",
       "php": "Fn_",
       "python": "Fn",
-      "rust": "Fn_"
+      "rust": "Fn_",
+      "go": "Fn"
     }
   },
   {
@@ -1591,7 +1823,8 @@
       "java": "Function",
       "php": "Function_",
       "python": "Function",
-      "rust": "Function"
+      "rust": "Function",
+      "go": "Function"
     }
   },
   {
@@ -1607,7 +1840,8 @@
       "java": "Headers",
       "php": "Headers",
       "python": "Headers",
-      "rust": "Headers"
+      "rust": "Headers",
+      "go": "Headers"
     }
   },
   {
@@ -1623,7 +1857,8 @@
       "java": "Int",
       "php": "Int_",
       "python": "Int",
-      "rust": "Int"
+      "rust": "Int",
+      "go": "Int"
     }
   },
   {
@@ -1639,7 +1874,8 @@
       "java": "Integer_",
       "php": "Integer",
       "python": "Integer",
-      "rust": "Integer"
+      "rust": "Integer",
+      "go": "Integer"
     }
   },
   {
@@ -1655,7 +1891,8 @@
       "java": "Iterable_",
       "php": "Iterable_",
       "python": "Iterable",
-      "rust": "Iterable"
+      "rust": "Iterable",
+      "go": "Iterable"
     }
   },
   {
@@ -1671,7 +1908,8 @@
       "java": "List_",
       "php": "List_",
       "python": "List",
-      "rust": "List"
+      "rust": "List",
+      "go": "List"
     }
   },
   {
@@ -1687,7 +1925,8 @@
       "java": "Map_",
       "php": "Map",
       "python": "Map",
-      "rust": "Map"
+      "rust": "Map",
+      "go": "Map"
     }
   },
   {
@@ -1703,7 +1942,8 @@
       "java": "Match",
       "php": "Match_",
       "python": "Match",
-      "rust": "Match"
+      "rust": "Match",
+      "go": "Match"
     }
   },
   {
@@ -1719,7 +1959,8 @@
       "java": "Mixed",
       "php": "Mixed_",
       "python": "Mixed",
-      "rust": "Mixed"
+      "rust": "Mixed",
+      "go": "Mixed"
     }
   },
   {
@@ -1735,7 +1976,8 @@
       "java": "Never",
       "php": "Never_",
       "python": "Never",
-      "rust": "Never"
+      "rust": "Never",
+      "go": "Never"
     }
   },
   {
@@ -1751,7 +1993,8 @@
       "java": "None",
       "php": "None",
       "python": "None_",
-      "rust": "None_"
+      "rust": "None_",
+      "go": "None"
     }
   },
   {
@@ -1767,7 +2010,8 @@
       "java": "Null",
       "php": "Null_",
       "python": "Null",
-      "rust": "Null"
+      "rust": "Null",
+      "go": "Null"
     }
   },
   {
@@ -1783,7 +2027,8 @@
       "java": "Object_",
       "php": "Object_",
       "python": "Object",
-      "rust": "Object"
+      "rust": "Object",
+      "go": "Object"
     }
   },
   {
@@ -1799,7 +2044,8 @@
       "java": "Optional_",
       "php": "Optional",
       "python": "Optional",
-      "rust": "Optional"
+      "rust": "Optional",
+      "go": "Optional"
     }
   },
   {
@@ -1815,7 +2061,8 @@
       "java": "Override_",
       "php": "Override",
       "python": "Override",
-      "rust": "Override"
+      "rust": "Override",
+      "go": "Override"
     }
   },
   {
@@ -1831,7 +2078,8 @@
       "java": "Pair",
       "php": "Pair",
       "python": "Pair",
-      "rust": "Pair"
+      "rust": "Pair",
+      "go": "Pair"
     }
   },
   {
@@ -1847,7 +2095,8 @@
       "java": "Partial",
       "php": "Partial",
       "python": "Partial",
-      "rust": "Partial"
+      "rust": "Partial",
+      "go": "Partial"
     }
   },
   {
@@ -1863,7 +2112,8 @@
       "java": "Promise",
       "php": "Promise",
       "python": "Promise",
-      "rust": "Promise"
+      "rust": "Promise",
+      "go": "Promise"
     }
   },
   {
@@ -1879,7 +2129,8 @@
       "java": "Readonly",
       "php": "Readonly_",
       "python": "Readonly",
-      "rust": "Readonly"
+      "rust": "Readonly",
+      "go": "Readonly"
     }
   },
   {
@@ -1895,7 +2146,8 @@
       "java": "Record_",
       "php": "Record",
       "python": "Record",
-      "rust": "Record"
+      "rust": "Record",
+      "go": "Record"
     }
   },
   {
@@ -1911,7 +2163,8 @@
       "java": "RegExp",
       "php": "RegExp",
       "python": "RegExp",
-      "rust": "RegExp"
+      "rust": "RegExp",
+      "go": "RegExp"
     }
   },
   {
@@ -1927,7 +2180,8 @@
       "java": "Request",
       "php": "Request",
       "python": "Request",
-      "rust": "Request"
+      "rust": "Request",
+      "go": "Request"
     }
   },
   {
@@ -1943,7 +2197,8 @@
       "java": "Response",
       "php": "Response",
       "python": "Response",
-      "rust": "Response"
+      "rust": "Response",
+      "go": "Response"
     }
   },
   {
@@ -1959,7 +2214,8 @@
       "java": "Result",
       "php": "Result",
       "python": "Result",
-      "rust": "Result_"
+      "rust": "Result_",
+      "go": "Result"
     }
   },
   {
@@ -1975,7 +2231,8 @@
       "java": "Self",
       "php": "Self_",
       "python": "Self",
-      "rust": "Self_"
+      "rust": "Self_",
+      "go": "Self"
     }
   },
   {
@@ -1991,7 +2248,8 @@
       "java": "Set_",
       "php": "Set",
       "python": "Set",
-      "rust": "Set"
+      "rust": "Set",
+      "go": "Set"
     }
   },
   {
@@ -2007,7 +2265,8 @@
       "java": "Static",
       "php": "Static_",
       "python": "Static",
-      "rust": "Static"
+      "rust": "Static",
+      "go": "Static"
     }
   },
   {
@@ -2023,7 +2282,8 @@
       "java": "String_",
       "php": "String_",
       "python": "String",
-      "rust": "String_"
+      "rust": "String_",
+      "go": "String"
     }
   },
   {
@@ -2039,7 +2299,8 @@
       "java": "Symbol",
       "php": "Symbol",
       "python": "Symbol",
-      "rust": "Symbol"
+      "rust": "Symbol",
+      "go": "Symbol"
     }
   },
   {
@@ -2055,7 +2316,8 @@
       "java": "Task",
       "php": "Task",
       "python": "Task",
-      "rust": "Task"
+      "rust": "Task",
+      "go": "Task"
     }
   },
   {
@@ -2071,7 +2333,8 @@
       "java": "Thread_",
       "php": "Thread",
       "python": "Thread",
-      "rust": "Thread"
+      "rust": "Thread",
+      "go": "Thread"
     }
   },
   {
@@ -2087,7 +2350,8 @@
       "java": "True",
       "php": "True_",
       "python": "True_",
-      "rust": "True"
+      "rust": "True",
+      "go": "True"
     }
   },
   {
@@ -2103,7 +2367,8 @@
       "java": "Unit",
       "php": "Unit",
       "python": "Unit",
-      "rust": "Unit"
+      "rust": "Unit",
+      "go": "Unit"
     }
   },
   {
@@ -2119,7 +2384,8 @@
       "java": "Void_",
       "php": "Void_",
       "python": "Void",
-      "rust": "Void"
+      "rust": "Void",
+      "go": "Void"
     }
   },
   {
@@ -2136,7 +2402,8 @@
       "java": "EditTask",
       "php": "EditTask",
       "python": "EditTask",
-      "rust": "EditTask"
+      "rust": "EditTask",
+      "go": "EditTask"
     }
   },
   {
@@ -2153,7 +2420,8 @@
       "java": "Any",
       "php": "Any",
       "python": "Any",
-      "rust": "Any"
+      "rust": "Any",
+      "go": "Any"
     }
   },
   {
@@ -2169,7 +2437,8 @@
       "java": "TasksWrite",
       "php": "TasksWrite",
       "python": "TasksWrite",
-      "rust": "TasksWrite"
+      "rust": "TasksWrite",
+      "go": "TasksWrite"
     }
   },
   {
@@ -2185,7 +2454,8 @@
       "java": "TasksUpdate",
       "php": "TasksUpdate",
       "python": "TasksUpdate",
-      "rust": "TasksUpdate"
+      "rust": "TasksUpdate",
+      "go": "TasksUpdate"
     }
   },
   {
@@ -2202,7 +2472,8 @@
       "java": "Wildcard",
       "php": "Wildcard",
       "python": "Wildcard",
-      "rust": "Wildcard"
+      "rust": "Wildcard",
+      "go": "Wildcard"
     }
   },
   {
@@ -2228,7 +2499,8 @@
       "java": "AnyRight",
       "php": "AnyRight",
       "python": "AnyRight",
-      "rust": "AnyRight"
+      "rust": "AnyRight",
+      "go": "AnyRight"
     }
   },
   {
@@ -2260,7 +2532,8 @@
       "java": "Tasks",
       "php": "Tasks",
       "python": "Tasks",
-      "rust": "Tasks"
+      "rust": "Tasks",
+      "go": "Tasks"
     }
   },
   {
@@ -2276,7 +2549,8 @@
       "java": "UserId",
       "php": "UserId",
       "python": "UserId",
-      "rust": "UserId"
+      "rust": "UserId",
+      "go": "UserID"
     }
   },
   {
@@ -2292,7 +2566,8 @@
       "java": "HttpServer2",
       "php": "HttpServer2",
       "python": "HttpServer2",
-      "rust": "HttpServer2"
+      "rust": "HttpServer2",
+      "go": "HTTPServer2"
     }
   },
   {
@@ -2308,7 +2583,8 @@
       "java": "Http2Server",
       "php": "Http2Server",
       "python": "Http2Server",
-      "rust": "Http2Server"
+      "rust": "Http2Server",
+      "go": "HTTP2Server"
     }
   },
   {
@@ -2324,7 +2600,8 @@
       "java": "HttpServer",
       "php": "HttpServer",
       "python": "HttpServer",
-      "rust": "HttpServer"
+      "rust": "HttpServer",
+      "go": "HTTPServer"
     }
   },
   {
@@ -2340,7 +2617,8 @@
       "java": "UserId2",
       "php": "UserId2",
       "python": "UserId2",
-      "rust": "UserId2"
+      "rust": "UserId2",
+      "go": "UserID2"
     }
   },
   {
@@ -2356,7 +2634,8 @@
       "java": "Url",
       "php": "Url",
       "python": "Url",
-      "rust": "Url"
+      "rust": "Url",
+      "go": "URL"
     }
   },
   {
@@ -2372,7 +2651,8 @@
       "java": "Id",
       "php": "Id",
       "python": "Id",
-      "rust": "Id"
+      "rust": "Id",
+      "go": "ID"
     }
   },
   {
@@ -2388,7 +2668,8 @@
       "java": "UserId",
       "php": "UserId",
       "python": "UserId",
-      "rust": "UserId"
+      "rust": "UserId",
+      "go": "UserID"
     }
   },
   {
@@ -2404,7 +2685,8 @@
       "java": "Oauth2Token",
       "php": "Oauth2Token",
       "python": "Oauth2Token",
-      "rust": "Oauth2Token"
+      "rust": "Oauth2Token",
+      "go": "Oauth2Token"
     }
   },
   {
@@ -2420,7 +2702,8 @@
       "java": "A1B2",
       "php": "A1B2",
       "python": "A1B2",
-      "rust": "A1B2"
+      "rust": "A1B2",
+      "go": "A1B2"
     }
   },
   {
@@ -2436,7 +2719,8 @@
       "java": "A1b2",
       "php": "A1b2",
       "python": "A1b2",
-      "rust": "A1b2"
+      "rust": "A1b2",
+      "go": "A1b2"
     }
   },
   {
@@ -2452,7 +2736,8 @@
       "java": "ApiRateLimited",
       "php": "ApiRateLimited",
       "python": "ApiRateLimited",
-      "rust": "ApiRateLimited"
+      "rust": "ApiRateLimited",
+      "go": "APIRateLimited"
     }
   },
   {
@@ -2468,7 +2753,8 @@
       "java": "Init",
       "php": "Init",
       "python": "Init",
-      "rust": "Init"
+      "rust": "Init",
+      "go": "Init"
     }
   },
   {
@@ -2484,7 +2770,8 @@
       "java": "User",
       "php": "User",
       "python": "User",
-      "rust": "User"
+      "rust": "User",
+      "go": "User"
     }
   },
   {
@@ -2508,7 +2795,8 @@
       "java": "V2",
       "php": "V2",
       "python": "V2",
-      "rust": "V2"
+      "rust": "V2",
+      "go": "V2"
     }
   },
   {
@@ -2524,7 +2812,8 @@
       "java": "AB",
       "php": "AB",
       "python": "AB",
-      "rust": "AB"
+      "rust": "AB",
+      "go": "AB"
     }
   },
   {
@@ -2540,7 +2829,8 @@
       "java": "ABCDE",
       "php": "ABCDE",
       "python": "ABCDE",
-      "rust": "ABCDE"
+      "rust": "ABCDE",
+      "go": "ABCDE"
     }
   },
   {
@@ -2556,7 +2846,8 @@
       "java": "CafAuLait",
       "php": "CafAuLait",
       "python": "CafAuLait",
-      "rust": "CafAuLait"
+      "rust": "CafAuLait",
+      "go": "CafAuLait"
     }
   },
   {
@@ -2572,7 +2863,8 @@
       "java": "TaskList",
       "php": "TaskList",
       "python": "TaskList",
-      "rust": "TaskList"
+      "rust": "TaskList",
+      "go": "TaskList"
     }
   },
   {
@@ -2588,7 +2880,8 @@
       "java": "ABC",
       "php": "ABC",
       "python": "ABC",
-      "rust": "ABC"
+      "rust": "ABC",
+      "go": "ABC"
     }
   },
   {
@@ -2612,7 +2905,8 @@
       "java": "X",
       "php": "X",
       "python": "X",
-      "rust": "X"
+      "rust": "X",
+      "go": "X"
     }
   },
   {
@@ -2628,7 +2922,8 @@
       "java": "HelloWorld",
       "php": "HelloWorld",
       "python": "HelloWorld",
-      "rust": "HelloWorld"
+      "rust": "HelloWorld",
+      "go": "HelloWorld"
     }
   },
   {
@@ -2644,7 +2939,8 @@
       "java": "ABC",
       "php": "ABC",
       "python": "ABC",
-      "rust": "ABC"
+      "rust": "ABC",
+      "go": "ABC"
     }
   },
   {
@@ -2660,7 +2956,8 @@
       "java": "GetHttpResponseCode",
       "php": "GetHttpResponseCode",
       "python": "GetHttpResponseCode",
-      "rust": "GetHttpResponseCode"
+      "rust": "GetHttpResponseCode",
+      "go": "GetHTTPResponseCode"
     }
   },
   {
@@ -2676,7 +2973,8 @@
       "java": "IoError",
       "php": "IoError",
       "python": "IoError",
-      "rust": "IoError"
+      "rust": "IoError",
+      "go": "IoError"
     }
   },
   {
@@ -2692,7 +2990,8 @@
       "java": "RateLimited",
       "php": "RateLimited",
       "python": "RateLimited",
-      "rust": "RateLimited"
+      "rust": "RateLimited",
+      "go": "RateLimited"
     }
   },
   {
@@ -2708,7 +3007,8 @@
       "java": "ABc",
       "php": "ABc",
       "python": "ABc",
-      "rust": "ABc"
+      "rust": "ABc",
+      "go": "ABc"
     }
   },
   {
@@ -2724,7 +3024,8 @@
       "java": "UpperSnakeCase",
       "php": "UpperSnakeCase",
       "python": "UpperSnakeCase",
-      "rust": "UpperSnakeCase"
+      "rust": "UpperSnakeCase",
+      "go": "UpperSnakeCase"
     }
   },
   {
@@ -2740,7 +3041,8 @@
       "java": "XmlHttpRequest",
       "php": "XmlHttpRequest",
       "python": "XmlHttpRequest",
-      "rust": "XmlHttpRequest"
+      "rust": "XmlHttpRequest",
+      "go": "XMLHTTPRequest"
     }
   }
 ]

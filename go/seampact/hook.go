@@ -81,7 +81,7 @@ func Decide(decision Decision, err error, codes ...string) error {
 func Answered[T any](answer T, err error, codes ...string) (T, error) {
 	var none T
 
-	isNone := isNil(answer)
+	isNone := IsNil(answer)
 
 	switch {
 	case err != nil && !isNone:
@@ -95,11 +95,17 @@ func Answered[T any](answer T, err error, codes ...string) (T, error) {
 	}
 }
 
-// isNil also finds the nil pointer an interface holds.
-func isNil(answer any) bool {
-	value := reflect.ValueOf(answer)
+// IsDenial is true for what Decide, DecideField or Answered returned when the hook denied, and false when it failed:
+// such an error stays a 500, even when it wraps a declared code. For generated code.
+func IsDenial(err error) bool {
+	return err != nil && !isHidden(err)
+}
 
-	return !value.IsValid() || value.Kind() == reflect.Pointer && value.IsNil()
+// IsNil also finds the nil pointer an interface holds. For generated code.
+func IsNil(value any) bool {
+	reflected := reflect.ValueOf(value)
+
+	return !reflected.IsValid() || reflected.Kind() == reflect.Pointer && reflected.IsNil()
 }
 
 func denial(err error, codes []string) error {

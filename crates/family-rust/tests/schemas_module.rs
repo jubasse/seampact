@@ -5,8 +5,7 @@
 //! and the `hooks` module of the reference contract its access hooks (`compiled/hooks.rs`), whose principals its
 //! `validate` module checks (`compiled/principals.rs`).
 
-mod agreement;
-
+use std::fmt::Write as _;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -18,7 +17,13 @@ use seampact_family_rust::{
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
-use seampact_target_testing::{TestResult, json_at_mut, reference_ir, reference_ir_with};
+use seampact_target_testing::agreement::TableRow;
+use seampact_target_testing::{
+    TestResult, add_declaration, add_enum, add_object, add_schema, agreement,
+    answer_every_written_form, contract_with_every_form_and_length, json_at_mut, operation_mut,
+    property, push, reference, reference_ir, reference_ir_with, reject_stripped_fields, text,
+    with_members,
+};
 use serde_json::{Value, json};
 
 const RUNTIME_CRATE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust/seampact-runtime");
@@ -62,369 +67,7 @@ mod readers_test {
     include!(\"table_rows.rs\");
 }
 ";
-/// The generated module in a private module of an app, where clippy also reads the names and sizes of its enums.
-/// Past the length at which each statement of a reader breaks.
-const LONGEST_OPERATION_NAME: usize = 60;
-/// Past the length at which each statement about an error breaks.
-const LONGEST_ERROR_CODE: usize = 64;
 const APP: &str = "#[path = \"lib.rs\"]\nmod generated;\n\nfn main() {}\n";
-
-fn text() -> Value {
-    json!({ "kind": "scalar", "type": "string", "refinements": {} })
-}
-
-fn reference(schema: &str) -> Value {
-    json!({ "kind": "ref", "schema": schema })
-}
-
-/// The object `base` with the members of `added`, which replace its own.
-fn with_members(mut base: Value, added: &Value) -> Value {
-    if let (Some(members), Some(added)) = (base.as_object_mut(), added.as_object()) {
-        members.extend(added.clone());
-    }
-
-    base
-}
-
-fn property(name: &str, type_use: &Value, presence: &Value) -> Value {
-    let required = json!({
-        "name": name,
-        "type": type_use,
-        "optional": false,
-        "nullable": false,
-        "sensitive": false,
-        "deprecated": false,
-        "docs": {},
-        "extensions": {},
-        "origin": { "layer": "api", "pointer": "/schemas" },
-    });
-
-    with_members(required, presence)
-}
-
-/// Adds the schema `id`, whose name is made of `segments`, with the members of `form`.
-fn add_schema(document: &mut Value, id: &str, segments: &[&str], form: &Value) -> TestResult {
-    let common = json!({
-        "id": id,
-        "name": { "role": "schema", "segments": segments },
-        "directions": ["input", "output"],
-        "examples": [],
-        "docs": {},
-        "extensions": {},
-        "origin": { "layer": "api", "pointer": "/schemas" },
-    });
-
-    json_at_mut(document, "/schemas")?
-        .as_object_mut()
-        .ok_or("the schemas are no object")?
-        .insert(id.to_owned(), with_members(common, form));
-
-    Ok(())
-}
-
-fn add_object(
-    document: &mut Value,
-    id: &str,
-    segments: &[&str],
-    properties: &[Value],
-) -> TestResult {
-    let form = json!({ "kind": "object", "properties": properties });
-
-    add_schema(document, id, segments, &form)
-}
-
-/// Adds the enum `id`, whose name is made of `segments`.
-fn add_enum(document: &mut Value, id: &str, segments: &[&str], values: &[&str]) -> TestResult {
-    let enumeration = json!({
-        "id": id,
-        "name": { "role": "schema", "segments": segments },
-        "values": values,
-        "directions": ["input", "output"],
-        "docs": {},
-        "origin": { "layer": "api", "pointer": "/enums" },
-    });
-
-    json_at_mut(document, "/enums")?
-        .as_object_mut()
-        .ok_or("the enums are no object")?
-        .insert(id.to_owned(), enumeration);
-
-    Ok(())
-}
-
-/// Writes docs that `rustdoc`, clippy and the compiler would each read as something else, on every type and member.
-fn document_everything(document: &mut Value) -> TestResult {
-    let docs = json!({
-        "summary": "An [unknown item], <b>html</b> and https://example.test/docs.",
-        "description": "- a list\nthat goes on\n\n\tan indented line\n\n```\nnot rust\n```\n\nA \u{202e}turn.",
-    });
-
-    for collection in [
-        "/schemas",
-        "/enums",
-        "/errors",
-        "/identities",
-        "/scopes",
-        "/rights",
-        "/rules",
-    ] {
-        let declarations = json_at_mut(document, collection)?
-            .as_object_mut()
-            .ok_or("the declarations are no object")?;
-
-        for declaration in declarations.values_mut() {
-            declaration["docs"] = docs.clone();
-
-            for members in ["properties", "variants"] {
-                let members = declaration.get_mut(members).and_then(Value::as_array_mut);
-
-                for member in members.into_iter().flatten() {
-                    member["docs"] = docs.clone();
-                }
-            }
-        }
-    }
-
-    Ok(())
-}
-
-/// A tag whose variant name breaks the call that reads it over several lines.
-const LONG_VARIANT_TAG: &str = "notice.of.a.folder.whose.name.is.too.long.here.now.a";
-/// The words of a type name too long to stay beside the equals sign that names its reader.
-const LONG_TYPE_SEGMENTS: [&str; 15] = [
-    "notice", "of", "a", "folder", "whose", "name", "is", "too", "long", "here", "now", "a", "for",
-    "one", "lines",
-];
-
-/// Adds a folder that holds a folder, by itself and through a union: neither has a size without a box.
-fn add_folders_and_notices(document: &mut Value) -> TestResult {
-    let required = json!({});
-    let optional = json!({ "optional": true });
-    let optional_nullable = json!({ "optional": true, "nullable": true });
-    let list = |items: Value| json!({ "kind": "array", "items": items });
-
-    add_object(
-        document,
-        "Folder",
-        &["folder"],
-        &[
-            property("parent", &reference("Folder"), &optional_nullable),
-            property("children", &list(reference("Folder")), &required),
-            property("lastNotice", &reference("Notice"), &optional),
-        ],
-    )?;
-    add_object(document, "NoticeEmpty", &["notice", "empty"], &[])?;
-    add_object(document, "NoticeLong", &LONG_TYPE_SEGMENTS, &[])?;
-    add_object(
-        document,
-        "NoticeMoved",
-        &["notice", "moved"],
-        &[property("folder", &reference("Folder"), &required)],
-    )?;
-    add_schema(
-        document,
-        "Notice",
-        &["notice"],
-        &json!({
-            "kind": "union",
-            "tag": { "in": "body", "property": "kind" },
-            "variants": [
-                { "tag": "empty", "schema": "NoticeEmpty" },
-                { "tag": "folder.moved", "schema": "NoticeMoved" },
-                { "tag": "large", "schema": "NoticeLarge" },
-                { "tag": LONG_VARIANT_TAG, "schema": "NoticeLong" },
-            ],
-        }),
-    )?;
-    add_object(
-        document,
-        "NoticeLarge",
-        &["notice", "large"],
-        &["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]
-            .map(|name| property(name, &text(), &required)),
-    )
-}
-
-/// The names of the objects of one member, whose names have the lengths 1 to 10.
-const SHORT_NAME_SEGMENTS: [&str; 10] = [
-    "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-];
-
-/// Adds objects whose member names have every length from 1 to 80, for each shape of the statement that reads one:
-/// `rustfmt` breaks a statement according to the room its name leaves.
-fn add_every_name_length(document: &mut Value) -> TestResult {
-    let lengths = 1..=80;
-    let required = json!({});
-    let optional_nullable = json!({ "optional": true, "nullable": true });
-    let checked = json!({ "kind": "scalar", "type": "string", "refinements": { "minLength": 2 } });
-    let nested = json!({
-        "kind": "array",
-        "items": { "kind": "array", "items": reference("Folder"), "maxItems": 2 },
-    });
-    let shapes = [
-        ("PlainNames", "plain", &text(), &required),
-        ("CheckedNames", "checked", &checked, &optional_nullable),
-        ("NestedNames", "nested", &nested, &optional_nullable),
-        ("ReferredNames", "referred", &reference("Folder"), &required),
-    ];
-
-    for (id, segment, type_use, presence) in shapes {
-        let properties: Vec<Value> = lengths
-            .clone()
-            .map(|length| property(&"m".repeat(length), type_use, presence))
-            .collect();
-
-        add_object(document, id, &[segment, "names"], &properties)?;
-    }
-
-    // One member alone: the conversion of its object stays on one line while the name is short.
-    for (length, segment) in SHORT_NAME_SEGMENTS.iter().enumerate() {
-        let member = property(&"m".repeat(length + 1), &text(), &required);
-
-        add_object(
-            document,
-            &format!("Only{segment}"),
-            &["only", segment],
-            &[member],
-        )?;
-    }
-
-    Ok(())
-}
-
-fn operation_mut<'document>(
-    document: &'document mut Value,
-    id: &str,
-) -> TestResult<&'document mut Value> {
-    json_at_mut(document, "/operations")?
-        .as_array_mut()
-        .ok_or("the operations are no list")?
-        .iter_mut()
-        .find(|operation| operation.get("id").and_then(Value::as_str) == Some(id))
-        .ok_or_else(|| format!("no operation '{id}'").into())
-}
-
-/// Gives a proof a body that has members, and a search with a body the two cursors of a list.
-fn add_faulty_part_forms(document: &mut Value) -> TestResult {
-    *json_at_mut(operation_mut(document, "purgeTask")?, "/input/schema")? = reference("CreateTask");
-
-    let list = operation_mut(document, "listChannels")?;
-    let paging = with_members(
-        json_at_mut(list, "/paging")?.clone(),
-        &json!({ "style": "bothWays" }),
-    );
-    let cursor = json_at_mut(list, "/params/query/0")?.clone();
-    let limit = json_at_mut(list, "/params/query/1")?.clone();
-    let named = |name: &str| with_members(cursor.clone(), &json!({ "name": name }));
-    let query = json!([named("starting_after"), named("ending_before"), limit]);
-
-    let search = operation_mut(document, "searchTasks")?;
-
-    *search = with_members(search.clone(), &json!({ "paging": paging }));
-    *json_at_mut(search, "/params/query")? = query;
-
-    let request = json!([
-        { "in": "query", "name": "starting_after", "role": "after" },
-        { "in": "query", "name": "ending_before", "role": "before" },
-        { "in": "query", "name": "limit", "role": "limit" },
-    ]);
-    let style = with_members(
-        json_at_mut(document, "/pagings/cursor")?.clone(),
-        &json!({ "id": "bothWays", "request": request }),
-    );
-    let pagings = json_at_mut(document, "/pagings")?;
-
-    *pagings = with_members(pagings.clone(), &json!({ "bothWays": style }));
-
-    Ok(())
-}
-
-/// Names an operation like a runtime function its readers call, and adds one of each length a name may have.
-fn add_every_operation_name(document: &mut Value) -> TestResult {
-    for (id, segments) in [
-        ("getChannel", ["build", "value"]),
-        ("getDraft", ["is", "uuid"]),
-    ] {
-        *json_at_mut(operation_mut(document, id)?, "/name/segments")? = json!(segments);
-    }
-
-    let archive = operation_mut(document, "archiveTask")?.clone();
-    let operations = json_at_mut(document, "/operations")?
-        .as_array_mut()
-        .ok_or("the operations are no list")?;
-
-    for length in 1..=LONGEST_OPERATION_NAME {
-        let name = "x".repeat(length);
-        let mut operation = with_members(archive.clone(), &json!({ "id": name }));
-
-        *json_at_mut(&mut operation, "/name/segments")? = json!([name]);
-        operations.push(operation);
-    }
-
-    Ok(())
-}
-
-/// Adds a declaration `id` to `collection`, copied from `base` with `added`.
-fn add_declaration(
-    document: &mut Value,
-    collection: &str,
-    base: &str,
-    id: &str,
-    added: &Value,
-) -> TestResult {
-    let declarations = json_at_mut(document, collection)?;
-    let declaration = with_members(
-        with_members(declarations[base].clone(), added),
-        &json!({ "id": id }),
-    );
-
-    declarations[id] = declaration;
-
-    Ok(())
-}
-
-/// Gives each operation `add_every_operation_name` adds a scope, a right and a rule of the same name.
-fn add_every_access_name(document: &mut Value) -> TestResult {
-    let origin = json!({ "layer": "api", "pointer": "/surfaces" });
-
-    for length in 1..=LONGEST_OPERATION_NAME {
-        let name = "x".repeat(length);
-
-        add_declaration(document, "/scopes", "channel", &name, &json!({}))?;
-        add_declaration(document, "/rights", "tasks.update", &name, &json!({}))?;
-        add_declaration(document, "/rules", "recentAuth", &name, &json!({}))?;
-
-        let operation = operation_mut(document, &name)?;
-        let in_path = |parameter: &str| json!({ "in": "path", "name": parameter });
-        let scope = json!({ "scope": name, "source": in_path("channelId"), "origin": origin });
-        let subject = json!({ "source": in_path("taskId"), "defaulted": true });
-
-        // The right of these fields would hold the scope of every operation.
-        *json_at_mut(operation, "/fieldRights")? = json!([]);
-        push(operation, "/scopes", scope)?;
-        push(
-            operation,
-            "/requires",
-            json!({ "kind": "right", "right": name, "subject": subject }),
-        )?;
-        push(
-            operation,
-            "/requires",
-            json!({ "kind": "rule", "rule": name, "params": { "intent": "purge_task" } }),
-        )?;
-    }
-
-    Ok(())
-}
-
-fn push(document: &mut Value, list: &str, item: Value) -> TestResult {
-    json_at_mut(document, list)?
-        .as_array_mut()
-        .ok_or("the member is no list")?
-        .push(item);
-
-    Ok(())
-}
 
 /// Gives the principal of the webhooks members the boundary checks: a sensitive one, and types no request has.
 fn add_principal_members(document: &mut Value) -> TestResult {
@@ -483,329 +126,6 @@ fn contract_with_a_guest() -> TestResult<ContractIr> {
             "/requires",
             json!({ "kind": "right", "right": "visits" }),
         )
-    })
-}
-
-/// Adds an operation whose body holds objects and itself, one whose body holds every member name, and one whose method
-/// reads as a constructor.
-fn add_operations_with_nested_bodies(document: &mut Value) -> TestResult {
-    let required = json!({});
-    let optional = json!({ "optional": true });
-    let list = |items: Value| json!({ "kind": "array", "items": items });
-
-    add_object(
-        document,
-        "ShelfOwner",
-        &["shelf", "owner"],
-        &[property("displayName", &text(), &required)],
-    )?;
-    add_object(
-        document,
-        "Shelf",
-        &["shelf"],
-        &[
-            property("shelfName", &text(), &required),
-            property("a/b~c", &text(), &optional),
-            property("owner", &reference("ShelfOwner"), &required),
-            property("subShelves", &list(reference("Shelf")), &required),
-            property("ownerRows", &list(list(reference("ShelfOwner"))), &optional),
-            property("lastNotice", &reference("Notice"), &optional),
-        ],
-    )?;
-
-    let named = ["PlainNames", "CheckedNames", "NestedNames", "ReferredNames"];
-    let every_name: Vec<Value> = named
-        .into_iter()
-        .map(|id| property(id, &reference(id), &required))
-        .chain(SHORT_NAME_SEGMENTS.map(|segment| {
-            let id = format!("Only{segment}");
-
-            property(&id, &reference(&id), &required)
-        }))
-        .collect();
-
-    add_object(document, "EveryName", &["every", "name"], &every_name)?;
-    add_object(
-        document,
-        "NothingAtAll",
-        &["nothing", "at", "all"],
-        &[
-            property("long", &reference("NoticeLong"), &required),
-            property("longs", &list(reference("NoticeLong")), &required),
-        ],
-    )?;
-
-    let update = operation_mut(document, "updateTask")?.clone();
-    let operations = json_at_mut(document, "/operations")?
-        .as_array_mut()
-        .ok_or("the operations are no list")?;
-
-    for (id, segments, body) in [
-        ("arrangeShelf", ["arrange", "shelf"], "Shelf"),
-        ("arrangeNames", ["arrange", "names"], "EveryName"),
-        ("fromTemplate", ["from", "template"], "NothingAtAll"),
-    ] {
-        let mut operation = with_members(update.clone(), &json!({ "id": id, "fieldRights": [] }));
-
-        *json_at_mut(&mut operation, "/name/segments")? = json!(segments);
-        *json_at_mut(&mut operation, "/input/schema")? = reference(body);
-        operations.push(operation);
-    }
-
-    Ok(())
-}
-
-/// Sets the one input member removed when its right is denied to a refused one.
-fn reject_stripped_fields(document: &mut Value) -> TestResult {
-    let operations = json_at_mut(document, "/operations")?
-        .as_array_mut()
-        .ok_or("the operations are no list")?;
-
-    for operation in operations {
-        let field_rights = operation["fieldRights"].as_array_mut();
-
-        for field_right in field_rights.into_iter().flatten() {
-            if field_right["inputPolicy"] == "strip" {
-                field_right["inputPolicy"] = json!("reject");
-            }
-        }
-    }
-
-    Ok(())
-}
-
-/// Answers a list where the contract has a page, a form no module writes yet, and gives the headers of a creation to
-/// its handler.
-fn answer_every_written_form(document: &mut Value) -> TestResult {
-    let operations = json_at_mut(document, "/operations")?
-        .as_array_mut()
-        .ok_or("the operations are no list")?;
-
-    for operation in operations {
-        for response in operation["responses"].as_array_mut().into_iter().flatten() {
-            if response["shape"] == "page" {
-                response["shape"] = json!("list");
-            }
-        }
-    }
-
-    let creation = json_at_mut(operation_mut(document, "createTask")?, "/responses/0")?;
-    let header = |name: &str, scalar: &str, required: bool| {
-        json!({
-            "name": name,
-            "type": { "kind": "scalar", "type": scalar, "refinements": {} },
-            "required": required,
-        })
-    };
-
-    creation["docs"] = json!({ "summary": "The task and where it is." });
-    creation["headers"]
-        .as_array_mut()
-        .ok_or("the headers are no list")?
-        .extend([
-            header("Location", "string", true),
-            header("X-Rank", "integer", false),
-            header("X-First", "boolean", false),
-        ]);
-
-    Ok(())
-}
-
-/// Gives a search an error code of each form a constant takes, and one of each length a code may have, with parameters
-/// and without. A health check answers no declared error.
-fn add_every_error_form(document: &mut Value) -> TestResult {
-    let limited = json_at_mut(document, "/errors/api.rate_limited")?.clone();
-    let mut added = Vec::new();
-
-    for (code, declared) in [
-        (
-            "quota.reached",
-            json!({ "title": "The quota is \"used\".", "noStore": true }),
-        ),
-        (
-            "quota.titled",
-            json!({ "title": "A title that takes more than the sixty columns a call may have", "params": null }),
-        ),
-        ("quota.secret", json!({ "noStore": true, "params": null })),
-        ("quota.short", json!({ "params": "FewParams" })),
-        ("quota.long", json!({ "params": "ManyParams" })),
-        ("quota.internal", json!({ "params": null })),
-        // A variant spelt as its constant: one word with a digit, or one letter.
-        ("E429", json!({})),
-        ("x", json!({})),
-        // A variant in capitals, one letter per word.
-        ("a.b.c", json!({ "params": null })),
-    ] {
-        added.push((code.to_owned(), declared));
-    }
-
-    for (prefix, declared) in [
-        ("a.", json!({ "params": null })),
-        ("b.", json!({})),
-        ("cc.dd.ee.ff.gg.hh.", json!({})),
-    ] {
-        for length in 1..=LONGEST_ERROR_CODE - prefix.len() {
-            added.push((format!("{prefix}{}", "x".repeat(length)), declared.clone()));
-        }
-    }
-
-    let required = json!({});
-    let short_names = [
-        "one", "two", "three", "four", "five", "six", "seven", "eight",
-    ];
-    let few = short_names[..2]
-        .iter()
-        .map(|name| property(name, &text(), &required));
-    let many = short_names
-        .iter()
-        .flat_map(|name| [(*name).to_owned(), format!("{name}s")])
-        .map(|name| property(&name, &text(), &required));
-
-    add_object(
-        document,
-        "FewParams",
-        &["few", "params"],
-        &few.collect::<Vec<_>>(),
-    )?;
-    add_object(
-        document,
-        "ManyParams",
-        &["many", "params"],
-        &many.collect::<Vec<_>>(),
-    )?;
-
-    for (code, declared) in added {
-        let mut declaration = with_members(limited.clone(), &declared);
-
-        *json_at_mut(&mut declaration, "/code")? = json!(code);
-
-        if json_at_mut(&mut declaration, "/params")?.is_null() {
-            declaration
-                .as_object_mut()
-                .ok_or("an error is no object")?
-                .remove("params");
-        }
-
-        json_at_mut(document, "/errors")?
-            .as_object_mut()
-            .ok_or("the errors are no object")?
-            .insert(code.clone(), declaration);
-
-        let origin = json!({ "layer": "api", "pointer": "/errors" });
-
-        json_at_mut(operation_mut(document, "searchTasks")?, "/errors")?
-            .as_array_mut()
-            .ok_or("the errors are no list")?
-            .push(json!({ "code": code, "origin": origin }));
-    }
-
-    let limited = json_at_mut(operation_mut(document, "createTask")?, "/errors")?
-        .as_array()
-        .and_then(|errors| {
-            errors
-                .iter()
-                .find(|error| error.get("retryHeader").is_some())
-        })
-        .ok_or("no error has a delay")?
-        .clone();
-    let mut waiting = with_members(limited.clone(), &json!({ "code": "quota.reached" }));
-
-    *json_at_mut(&mut waiting, "/retryHeader/unit")? = json!("ms");
-
-    let purge_errors = json_at_mut(operation_mut(document, "purgeTask")?, "/errors")?
-        .as_array_mut()
-        .ok_or("the errors are no list")?;
-
-    purge_errors.push(waiting);
-
-    let longest = format!("cc.dd.ee.ff.gg.hh.{}", "x".repeat(LONGEST_ERROR_CODE - 18));
-
-    for code in ["E429", "x", &longest] {
-        purge_errors.push(with_members(limited.clone(), &json!({ "code": code })));
-    }
-
-    *json_at_mut(operation_mut(document, "health")?, "/errors")? = json!([]);
-
-    Ok(())
-}
-
-/// The reference contract, with the forms it does not hold and without those no module writes.
-fn contract_with_every_form() -> TestResult<ContractIr> {
-    let required = json!({});
-    let optional = json!({ "optional": true });
-    let nullable = json!({ "nullable": true });
-    let optional_nullable = json!({ "optional": true, "nullable": true });
-    let sensitive = json!({ "sensitive": true, "optional": true });
-    let opaque = json!({
-        "kind": "opaque",
-        "reason": "Kept as the sender wrote it.",
-        "origin": { "layer": "api", "pointer": "/schemas" },
-    });
-    let list = |items: Value| json!({ "kind": "array", "items": items });
-    let nullable_text = with_members(text(), &nullable);
-
-    reference_ir_with("tasks", |document| {
-        add_object(
-            document,
-            "Presence",
-            &["presence"],
-            &[
-                property("type", &text(), &required),
-                property("firstName", &text(), &optional),
-                property("lastName", &text(), &nullable),
-                property("nick\"name", &text(), &optional_nullable),
-                property("aliases", &list(nullable_text), &required),
-                property("payload", &opaque, &nullable),
-                property("lastPayload", &opaque, &optional_nullable),
-            ],
-        )?;
-        add_object(
-            document,
-            "Vault",
-            &["vault"],
-            &[
-                property("owner", &text(), &json!({ "deprecated": true })),
-                property("streamKey", &text(), &sensitive),
-                property(
-                    "aSensitiveMemberWhoseNameIsLongEnoughToBreakACall",
-                    &text(),
-                    &sensitive,
-                ),
-            ],
-        )?;
-        add_folders_and_notices(document)?;
-        add_every_name_length(document)?;
-        add_enum(
-            document,
-            "DueState",
-            &["due", "state"],
-            &["due_today", "due_soon", "due_never"],
-        )?;
-
-        add_object(
-            document,
-            "LongNames",
-            &[
-                "a", "schema", "whose", "name", "is", "as", "long", "as", "the", "one", "of", "a",
-            ],
-            &[
-                property(
-                    "aMemberWhoseNameLeavesNoRoomForItsTypeOnTheLineItStartsWhateverYouDo",
-                    &reference("LongNames"),
-                    &optional_nullable,
-                ),
-                property("aMemberOfOrdinaryLength", &text(), &optional),
-            ],
-        )?;
-
-        reject_stripped_fields(document)?;
-        answer_every_written_form(document)?;
-        add_faulty_part_forms(document)?;
-        add_every_operation_name(document)?;
-        add_every_access_name(document)?;
-        add_operations_with_nested_bodies(document)?;
-        add_every_error_form(document)?;
-        document_everything(document)
     })
 }
 
@@ -1012,10 +332,10 @@ fn cargo(root: &Path, arguments: &[&str]) -> std::io::Result<Output> {
 
 #[test]
 fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
-    let every_form = printed_modules(&contract_with_every_form()?)?;
+    let every_form = printed_modules(&contract_with_every_form_and_length()?)?;
     let agreed = printed_modules(&agreement::agreement_ir()?)?;
     let with_guest = printed_modules(&contract_with_a_guest()?)?;
-    let table_rows = agreement::table_rows()?.source;
+    let table_rows = table_test(&agreement::table_rows()?.run)?;
     let root = crate_with(&every_form, &agreed, &with_guest, &table_rows)?;
     let formatting = Command::new("rustfmt")
         .args([
@@ -1047,11 +367,31 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
     Ok(())
 }
 
+/// The rows of the agreement table as one test of the generated crate.
+fn table_test(rows: &[TableRow]) -> TestResult<String> {
+    let mut calls = String::new();
+
+    for row in rows {
+        writeln!(
+            calls,
+            "    compare({:?}, answer({:?}, schemas::{}::from_input), {}, &mut otherwise);",
+            row.id, row.body, row.schema, row.is_accepted
+        )?;
+    }
+
+    Ok(format!(
+        "fn compare(row: &'static str, answer: Answer, accepted: bool, otherwise: &mut Vec<&'static str>) {{\n    \
+         if (answer == Answer::Converted) != accepted {{\n        otherwise.push(row);\n    }}\n}}\n\n\
+         #[test]\nfn the_rows_of_the_table_are_answered_as_expected() {{\n    let mut otherwise = Vec::new();\n\n\
+         {calls}\n    assert_eq!(otherwise, Vec::<&str>::new());\n}}\n"
+    ))
+}
+
 #[test]
 fn the_table_rows_run_but_for_those_of_forms_no_app_needs_yet() -> TestResult {
     let rows = agreement::table_rows()?;
 
-    assert_eq!(rows.run, 145);
+    assert_eq!(rows.run.len(), 145);
     assert_eq!(
         rows.left_out.into_iter().collect::<Vec<_>>(),
         [
@@ -1063,7 +403,7 @@ fn the_table_rows_run_but_for_those_of_forms_no_app_needs_yet() -> TestResult {
             ("format uri-reference", 5),
             ("map", 5),
             ("narrowed enum", 3),
-            ("output direction, which serde writes", 15),
+            ("output direction, which the types of the server write", 15),
             ("root list, which has no type in `schemas`", 6),
             ("unknown keys ignored", 7),
             ("unknown keys kept", 4),
@@ -1106,7 +446,7 @@ fn item<'text>(written: &'text str, start: &str) -> TestResult<&'text str> {
 
 #[test]
 fn an_input_holds_the_parts_its_handler_reads() -> TestResult {
-    let ir = contract_with_every_form()?;
+    let ir = contract_with_every_form_and_length()?;
     let (operations, refusals) = printed_operations(&ir)?;
 
     assert_eq!(refusals, []);
@@ -1166,7 +506,7 @@ fn an_operation_takes_rules_when_its_handler_reads_an_input_the_app_owns() -> Te
 
 #[test]
 fn a_result_has_a_variant_for_each_success_its_handler_answers() -> TestResult {
-    let (operations, _) = printed_operations(&contract_with_every_form()?)?;
+    let (operations, _) = printed_operations(&contract_with_every_form_and_length()?)?;
 
     for (start, expected) in [
         (

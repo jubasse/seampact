@@ -45,12 +45,14 @@ func TestCursor_Rules(t *testing.T) {
 	text := func(checks ...Check[string]) func(Cursor) { return func(c Cursor) { c.Text(checks...) } }
 	integer := func(checks ...Check[int64]) func(Cursor) { return func(c Cursor) { c.Integer(checks...) } }
 	number := func(checks ...Check[float64]) func(Cursor) { return func(c Cursor) { c.Number(checks...) } }
-	items := func(checks ...Check[int]) func(Cursor) { return func(c Cursor) { c.Items(checks...) } }
+	state := func(c Cursor) { c.Enum(OneOf("open", "done")) }
+	items := func(c Cursor) { c.Items() }
 	int64Number := func(c Cursor) { c.Int64() }
 	int64Text := func(c Cursor) { c.Int64Text() }
 	boolean := func(c Cursor) { c.Boolean() }
 	object := func(c Cursor) { c.Object() }
 	dateTime := func(c Cursor) { c.DateTime() }
+	utc := func(c Cursor) { c.DateTime(MaxLength(20), Pattern(regexp.MustCompile("Z$"))) }
 
 	for _, test := range []struct {
 		body  string
@@ -63,8 +65,10 @@ func TestCursor_Rules(t *testing.T) {
 		{`"éé"`, text(MinLength(2), MaxLength(2)), ""},
 		{`"é"`, text(MinLength(2), Pattern(regexp.MustCompile("^x"))), "minLength pattern"},
 		{`"👍👍"`, text(MaxLength(1)), "maxLength"},
-		{`"done"`, text(OneOf("open", "done")), ""},
-		{`"Done"`, text(OneOf("open", "done")), "enum"},
+		{`"done"`, state, ""},
+		{`"Done"`, state, "enum"},
+		{`1`, state, "enum"},
+		{`null`, state, "enum"},
 		{`"0189F8C0-aaaa-7bbb-8ccc-0123456789ab"`, text(UUID()), ""},
 		{`"0189f8c0-aaaa-7bbb-8ccc-0123456789ab\n"`, text(UUID()), "format"},
 		{`"2024-02-29"`, text(Date()), ""},
@@ -76,8 +80,10 @@ func TestCursor_Rules(t *testing.T) {
 		{`1.5`, integer(), "type"},
 		{`"1"`, integer(), "type"},
 		{`9007199254740991`, integer(), ""},
-		{`9007199254740992`, integer(), "type"},
-		{`-9007199254740992`, integer(), "type"},
+		{`9007199254740992`, integer(), "maximum"},
+		{`-9007199254740992`, integer(), "minimum"},
+		{`1e300`, integer(Maximum[int64](10), MultipleOf[int64]("2")), "maximum maximum"},
+		{`-1e300`, integer(Maximum[int64](10), MultipleOf[int64]("2")), "minimum"},
 		{`5`, integer(Maximum[int64](4), MultipleOf[int64]("2")), "maximum multipleOf"},
 		{`5`, integer(ExclusiveMinimum[int64](5), ExclusiveMaximum[int64](5)), "exclusiveMinimum exclusiveMaximum"},
 
@@ -97,10 +103,8 @@ func TestCursor_Rules(t *testing.T) {
 		{`true`, boolean, ""},
 		{`0`, boolean, "type"},
 
-		{`[]`, items(), ""},
-		{`[]`, items(MinItems(1)), "minItems"},
-		{`[1,2]`, items(MaxItems(1)), "maxItems"},
-		{`{}`, items(), "type"},
+		{`[]`, items, ""},
+		{`{}`, items, "type"},
 		{`[]`, object, "type"},
 
 		{`"2024-05-01t10:00:00.123456789z"`, dateTime, ""},
@@ -112,6 +116,10 @@ func TestCursor_Rules(t *testing.T) {
 		{`"2024-02-30T10:00:00Z"`, dateTime, "format"},
 		{`"2024-05-01T10:00:00+24:00"`, dateTime, "format"},
 		{`7`, dateTime, "type"},
+		{`"2024-05-01T10:00:00Z"`, utc, ""},
+		{`"2024-05-01T10:00:00+01:00"`, utc, "maxLength pattern"},
+		{`"nope"`, utc, "format pattern"},
+		{`7`, utc, "type"},
 	} {
 		if got := strings.Join(brokenRules(t, test.body, test.check), " "); got != test.want {
 			t.Errorf("%s breaks %q, want %q", test.body, got, test.want)
@@ -171,6 +179,8 @@ func TestObjectCursor_Issues(t *testing.T) {
 		t.Error("an absent optional member is present")
 	}
 
+	object.RefuseMember("kind", "oneOf")
+
 	tags, _ := object.Required("tags")
 	for _, tag := range tags.Items() {
 		tag.Text()
@@ -190,6 +200,7 @@ func TestObjectCursor_Issues(t *testing.T) {
 	want := []issue{
 		{InBody, "/x~1y~0z", "unknownKeys"},
 		{InBody, "/title", "required"},
+		{InBody, "/kind", "oneOf"},
 		{InBody, "/tags/1", "type"},
 		{InBody, "/open/k", "type"},
 	}

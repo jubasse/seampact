@@ -7,6 +7,7 @@ sym	crates/naming/src/identifier.rs	DEFAULT_ESCAPE_TEXT	constant	private
 sym	crates/naming/src/identifier.rs	DIGIT_PREFIX	constant	private		
 sym	crates/naming/src/identifier.rs	Escape	struct	pub		The reserved-word escape: its text and where it goes.
 sym	crates/naming/src/identifier.rs	EscapePosition	enum	pub		Where the reserved-word escape goes.
+sym	crates/naming/src/identifier.rs	GO_DIGIT_PREFIX	constant	private		Go exports a name by its first letter, so `_` would hide it.
 sym	crates/naming/src/identifier.rs	IdentifierOptions	struct	pub		The options every target offers for its own language, applied after the shared algorithm.
 sym	crates/naming/src/identifier.rs	OperationIdCase	enum	pub		The case of an operation id, `conventions.operationIds.case` (ADR 0002 section 13).
 sym	crates/naming/src/identifier.rs	PYTHON_MEMBER_DIGIT_PREFIX	constant	private		
@@ -15,7 +16,7 @@ sym	crates/naming/src/identifier.rs	canonical_id	function	pub	2	The canonical id
 sym	crates/naming/src/identifier.rs	capitalize	function	private		
 sym	crates/naming/src/identifier.rs	digit_prefix	function	private		Pydantic keeps a `_` name as a private attribute, so a Python member takes `field_`.
 sym	crates/naming/src/identifier.rs	escape_of	function	private		
-sym	crates/naming/src/identifier.rs	identifier	function	pub	8	The identifier of `name` in `language`.
+sym	crates/naming/src/identifier.rs	identifier	function	pub	10	The identifier of `name` in `language`.
 sym	crates/naming/src/identifier.rs	is_digit	function	private		
 sym	crates/naming/src/identifier.rs	join	function	private		
 sym	crates/naming/src/identifier.rs	operation_id	function	pub		The string of an operation id for `segments` under `conventions.operationIds.case`.
@@ -42,6 +43,7 @@ sym	crates/naming/src/reserved.rs	is_language	function	pub		Whether `language` i
 sym	crates/naming/src/reserved.rs	is_reserved	function	pub		Whether `identifier`, the final identifier of a name with `role`, collides in `language`.
 sym	crates/naming/src/reserved.rs	list_of	function	private		
 sym	crates/naming/src/reserved.rs	read_lists	function	private		One entry per language this implementation names, read by its key.
+sym	crates/naming/src/reserved.rs	spell_initialism	function	pub(crate)		`word`, a segment, with the initialism it is or starts with before a final number spelled as `language` spells it (`id2` gives `ID2` in G...
 file	crates/naming/src/roles.rs	Names as the IR stores them: word segments plus a role (ADR 0007 section 1).
 sym	crates/naming/src/roles.rs	MAX_STATUS	constant	pub(crate)		The highest status a `response` name can carry: success and redirect, what `responses` admits.
 sym	crates/naming/src/roles.rs	MIN_STATUS	constant	pub(crate)		The lowest status a `response` name can carry.

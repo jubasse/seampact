@@ -14,6 +14,9 @@ const (
 	ruleRequired    = "required"
 	ruleUnknownKeys = "unknownKeys"
 	ruleFormat      = "format"
+	ruleMinimum     = "minimum"
+	ruleMaximum     = "maximum"
+	ruleMultipleOf  = "multipleOf"
 )
 
 // maxSafeInteger is the largest whole number every server and client reads exactly; a larger one needs int64.
@@ -33,6 +36,8 @@ type Cursor struct {
 	name     string
 	position int
 	issues   *Issues
+	// held takes the unknown members of this value in the place of issues, while they are held back.
+	held *Issues
 }
 
 // member and item share their parent, which outlives the call.
@@ -95,6 +100,17 @@ func (c Cursor) Text(checks ...Check[string]) string {
 	return checked(c, c.value.text, checks)
 }
 
+// Enum reads a value of an enum. One of another type breaks the enum too, not its type, as on the other servers.
+func (c Cursor) Enum(oneOf Check[string]) string {
+	if c.value.kind != kindText {
+		c.Refuse(oneOf.rule)
+
+		return ""
+	}
+
+	return checked(c, c.value.text, []Check[string]{oneOf})
+}
+
 // Boolean reads a boolean.
 func (c Cursor) Boolean() bool {
 	if c.value.kind != kindTrue && c.value.kind != kindFalse {
@@ -104,16 +120,35 @@ func (c Cursor) Boolean() bool {
 	return c.value.kind == kindTrue
 }
 
-// Integer reads a whole number in the range a double holds exactly.
+// Integer reads a whole number in the range a double holds exactly. One past it breaks a bound.
 func (c Cursor) Integer(checks ...Check[int64]) int64 {
+	if double, isNumber := c.value.Float64(); isNumber && math.Abs(double) > maxSafeInteger {
+		return c.unsafeInteger(double, checks)
+	}
+
 	integer, isWhole := c.value.Int64()
-	if !isWhole || integer > maxSafeInteger || integer < -maxSafeInteger {
+	if !isWhole {
 		c.Refuse(ruleType)
 
 		return 0
 	}
 
 	return checked(c, integer, checks)
+}
+
+// unsafeInteger refuses a number past the safe range and reads the nearest one inside it in its place, so the bounds
+// of the contract are still checked. Its step is not: the number it would hold for is not the one sent.
+func (c Cursor) unsafeInteger(double float64, checks []Check[int64]) int64 {
+	rule, nearest := ruleMaximum, int64(maxSafeInteger)
+	if double < 0 {
+		rule, nearest = ruleMinimum, -maxSafeInteger
+	}
+
+	c.Refuse(rule)
+
+	bounds := slices.DeleteFunc(slices.Clone(checks), func(check Check[int64]) bool { return check.rule == ruleMultipleOf })
+
+	return checked(c, nearest, bounds)
 }
 
 // Int64 reads an int64 the contract sends as a JSON number.
@@ -158,8 +193,8 @@ func (c Cursor) Number(checks ...Check[float64]) float64 {
 	return checked(c, number, checks)
 }
 
-// DateTime reads an RFC 3339 date-time, with its offset.
-func (c Cursor) DateTime() time.Time {
+// DateTime reads an RFC 3339 date-time, with its offset; the checks read its text.
+func (c Cursor) DateTime(checks ...Check[string]) time.Time {
 	if c.value.kind != kindText {
 		c.Refuse(ruleType)
 
@@ -171,18 +206,18 @@ func (c Cursor) DateTime() time.Time {
 		c.Refuse(ruleFormat)
 	}
 
+	checked(c, c.value.text, checks)
+
 	return instant
 }
 
-// Items reads a list; the checks read its length. It is empty, never nil, for an empty one.
-func (c Cursor) Items(checks ...Check[int]) []Cursor {
+// Items reads a list. It is empty, never nil, for an empty one.
+func (c Cursor) Items() []Cursor {
 	if c.value.kind != kindArray {
 		c.Refuse(ruleType)
 
 		return nil
 	}
-
-	checked(c, len(c.value.items), checks)
 
 	items := make([]Cursor, len(c.value.items))
 	for position := range items {
@@ -216,7 +251,25 @@ func (o ObjectCursor) RefuseUnknown(known ...string) {
 		each := &o.at.value.members[position]
 
 		if !slices.Contains(known, each.name) {
-			o.at.member(each.name, &each.value).Refuse(ruleUnknownKeys)
+			unknown := o.at.member(each.name, &each.value)
+			if o.at.held != nil {
+				unknown.issues = o.at.held
+			}
+
+			unknown.Refuse(ruleUnknownKeys)
+		}
+	}
+}
+
+// HoldUnknown gives the value with the report of its own unknown members held back until release is called: the
+// proofs sent beside them are checked, and reported, first. For generated code.
+func (c Cursor) HoldUnknown() (held Cursor, release func()) {
+	unknown := &Issues{}
+	c.held = unknown
+
+	return c, func() {
+		for _, each := range unknown.list {
+			c.issues.add(each)
 		}
 	}
 }
@@ -237,10 +290,15 @@ func (o ObjectCursor) Optional(name string) (Cursor, bool) {
 func (o ObjectCursor) Required(name string) (Cursor, bool) {
 	found, isPresent := o.Optional(name)
 	if !isPresent {
-		o.at.member(name, &jsonValue{}).Refuse(ruleRequired)
+		o.RefuseMember(name, ruleRequired)
 	}
 
 	return found, isPresent
+}
+
+// RefuseMember records the rule the absence of a member breaks.
+func (o ObjectCursor) RefuseMember(name, rule string) {
+	o.at.member(name, &jsonValue{}).Refuse(rule)
 }
 
 // Members gives every member in the order sent, for a map.

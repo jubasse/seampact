@@ -1,11 +1,4 @@
 dir	crates/family-rust/src/validate_module		
-file	crates/family-rust/src/validate_module/checked_types.rs	The schemas and the enums whose values the boundary checks.
-sym	crates/family-rust/src/validate_module/checked_types.rs	CheckedTypes	struct	pub(super)		The types of the requests, and those the principal of a caller holds: the app's hook answers it, so the boundary checks it as it checks a...
-sym	crates/family-rust/src/validate_module/checked_types.rs	CheckedTypes.add_enum_or_schema	method	private	3	Adds the enum a value or its items have, or gives the schema they have.
-sym	crates/family-rust/src/validate_module/checked_types.rs	CheckedTypes.add_principals	method	private	2	Adds what the principal of each identity an operation asks holds, itself included.
-sym	crates/family-rust/src/validate_module/checked_types.rs	CheckedTypes.has_enum	method	pub(super)		
-sym	crates/family-rust/src/validate_module/checked_types.rs	CheckedTypes.has_schema	method	pub(super)		
-sym	crates/family-rust/src/validate_module/checked_types.rs	CheckedTypes.new	method	pub(super)		
 file	crates/family-rust/src/validate_module/operation_readers.rs	The readers of the `operations` types, and the function that validates the whole request of an operation.
 sym	crates/family-rust/src/validate_module/operation_readers.rs	BodyRead	struct	private		The calls that read a body and check the proofs beside its members.
 sym	crates/family-rust/src/validate_module/operation_readers.rs	CHECK_HEADERS	constant	private		

@@ -14,7 +14,7 @@ use seampact_ir::{
     ContractIr, Enum, KnownSchemaRef, Name as IrName, ObjectSchema, Operation, Param, UnionSchema,
 };
 use seampact_naming::{IdentifierOptions, Language, Name, NamingError, Role, identifier};
-use seampact_plan::server_forms::{Refusals, handler_headers};
+use seampact_plan::server_forms::{Refusals, handler_headers, param_location};
 use seampact_target::{IrLocation, TargetFailure};
 
 pub use hook_names::{HookMethodNames, HookNames, ScopeValueNames};
@@ -259,14 +259,6 @@ fn table_name(segments: &[String], kind: &str) -> Result<String, TargetFailure> 
         .ok_or_else(|| InternalError::new(format!("the {kind} table has no Rust name")))?;
 
     Ok(name.to_ascii_uppercase())
-}
-
-/// The place of `param`, one of the parameters `declared` at `at`.
-pub(crate) fn param_location(declared: &[Param], param: &Param, at: &IrLocation) -> IrLocation {
-    declared
-        .iter()
-        .position(|candidate| std::ptr::eq(candidate, param))
-        .map_or_else(|| at.clone(), |index| at.at_index(index))
 }
 
 fn param_fields(

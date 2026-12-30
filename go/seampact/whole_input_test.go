@@ -73,7 +73,7 @@ func wholeInputSteps(read func(at Cursor)) func(x *Exchange) (StoredResponse, er
 func readAsSent(at Cursor) {
 	switch at.value.kind {
 	case kindArray:
-		for _, item := range at.Items(MinItems(0)) {
+		for _, item := range at.Items() {
 			readAsSent(item)
 		}
 	case kindObject:
@@ -97,7 +97,7 @@ func readAsSent(at Cursor) {
 func readChecked(at Cursor) {
 	switch at.value.kind {
 	case kindArray:
-		for _, item := range at.Items(MaxItems(1)) {
+		for _, item := range at.Items() {
 			readChecked(item)
 		}
 	case kindObject:
@@ -110,7 +110,7 @@ func readChecked(at Cursor) {
 		}
 	case kindText:
 		at.Text(wholeTextChecks...)
-		at.DateTime()
+		at.DateTime(wholeTextChecks...)
 		at.Int64Text()
 	default:
 		at.Number(wholeNumberChecks...)

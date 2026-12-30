@@ -96,7 +96,7 @@
         "expected": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["typescript", "kotlin", "java", "php", "python", "rust"],
+          "required": ["typescript", "kotlin", "java", "php", "python", "rust", "go"],
           "properties": {
             "typescript": {
               "type": ["string", "null"],
@@ -121,6 +121,11 @@
             "rust": {
               "type": "string",
               "minLength": 1
+            },
+            "go": {
+              "type": "string",
+              "minLength": 1,
+              "description": "For an enum member, the part a constant's name adds to its type's."
             }
           }
         },

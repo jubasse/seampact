@@ -160,10 +160,12 @@ sym	crates/plan/src/server_forms.rs	hook_artefact_refusals	module	private
 sym	crates/plan/src/server_forms.rs	integer_step	module	private		
 sym	crates/plan/src/server_forms.rs	kept_forms	module	private		
 sym	crates/plan/src/server_forms.rs	member_route	module	private		
+sym	crates/plan/src/server_forms.rs	param_location	module	private		
 sym	crates/plan/src/server_forms.rs	pending_form	module	private		
 sym	crates/plan/src/server_forms.rs	reader	module	private		
 sym	crates/plan/src/server_forms.rs	redacted_members	module	private		
 sym	crates/plan/src/server_forms.rs	refusals	module	private		
+sym	crates/plan/src/server_forms.rs	reply_refusals	module	private		
 sym	crates/plan/src/server_forms.rs	response_header_entries	module	private		
 sym	crates/plan/src/server_forms.rs	restricted_sort_keys	module	private		
 sym	crates/plan/src/server_forms.rs	route_helpers	module	private		
@@ -207,6 +209,7 @@ file	crates/plan/src/type_script_identifier.rs	The TypeScript identifier of a de
 sym	crates/plan/src/type_script_identifier.rs	internal_naming_error	function	pub	2	The internal failure of a naming error.
 sym	crates/plan/src/type_script_identifier.rs	type_script_identifier	function	pub		The TypeScript identifier of a derived type name.
 file	crates/plan/src/validators.rs	The validation rules: what every validator library checks, whatever its syntax.
+sym	crates/plan/src/validators.rs	bound_literal	module	private		
 sym	crates/plan/src/validators.rs	integer_step	module	pub(crate)		
 sym	crates/plan/src/validators.rs	layout	module	private		
 sym	crates/plan/src/validators.rs	operation_input_plan	module	private		

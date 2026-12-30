@@ -525,6 +525,22 @@ mod tests {
     }
 
     #[test]
+    fn the_go_generator_and_the_packages_it_writes_are_checked_on_both_sides() {
+        for path in [
+            "crates/family-go/src/go_writer.rs",
+            "go/familytest/generated/forms/forms.go",
+        ] {
+            let selection = selected(&[path]);
+
+            assert_eq!(selection.runtimes, BTreeSet::from([Runtime::Go]), "{path}");
+            assert!(
+                packages(&selection).contains("seampact-family-go"),
+                "{path}"
+            );
+        }
+    }
+
+    #[test]
     fn a_consumer_target_selects_the_app_that_runs_it_or_is_left_to_the_night_run() {
         for (path, apps) in [
             ("targets/laravel/assemble.sh", vec![Family::Laravel]),

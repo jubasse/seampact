@@ -32,14 +32,9 @@ sym	crates/family-rust/src/operations_module/replies.rs	append_header	function	p
 sym	crates/family-rust/src/operations_module/replies.rs	reply_arm	function	private	2	
 file	crates/family-rust/src/operations_module/results.rs	The successes of an operation: an enum with a variant per status, and the struct each variant holds.
 sym	crates/family-rust/src/operations_module/results.rs	AnsweredHeader	struct	pub(super)	2	A header the handler answers.
-sym	crates/family-rust/src/operations_module/results.rs	CONTENT_TYPE_HEADER	constant	private		
-sym	crates/family-rust/src/operations_module/results.rs	FRAMING_HEADERS	constant	private		The headers that frame a message, which the HTTP server writes.
-sym	crates/family-rust/src/operations_module/results.rs	JSON_SUFFIX	constant	private		The end of a media type whose body is JSON (RFC 6839).
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.body_conversion	method	private	2	Lets a handler write `Ok(task.into())` when its only success is a body without headers.
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.refuse_envelope	method	private	2	Refuses a format that writes more than the handler's body, once for all the operations that have it.
-sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.refuse_server_header	method	private	2	Refuses a header the answer already has: a handler's value would be a second one.
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.refuse_unwritten_header	method	private	2	
-sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.refuse_unwritten_media	method	private	2	
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.response_body	method	private	2	
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.response_struct	method	private	2	
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.results	method	pub(super)		

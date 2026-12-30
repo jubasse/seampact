@@ -1,0 +1,17 @@
+dir	crates/family-go/src/operations_module		
+file	crates/family-go/src/operations_module/results.rs	The successes of an operation: a sealed interface, and the struct of each status that turns itself into a reply.
+sym	crates/family-go/src/operations_module/results.rs	HTTP_PACKAGE	constant	private		
+sym	crates/family-go/src/operations_module/results.rs	Holds	enum	private	2	
+sym	crates/family-go/src/operations_module/results.rs	OperationsModule.body_checks	method	private	2	The statements that refuse what the contract does not allow in the body; none when its type allows no more.
+sym	crates/family-go/src/operations_module/results.rs	OperationsModule.check_method	method	private	2	
+sym	crates/family-go/src/operations_module/results.rs	OperationsModule.header	method	private	6	The field of `header`, whose statement goes to `written`; none for a type that is refused.
+sym	crates/family-go/src/operations_module/results.rs	OperationsModule.reply_body	method	private	2	What `response` holds; none for an empty one, and for a form that is refused.
+sym	crates/family-go/src/operations_module/results.rs	OperationsModule.reply_method	method	private	2	
+sym	crates/family-go/src/operations_module/results.rs	OperationsModule.response	method	private	5	
+sym	crates/family-go/src/operations_module/results.rs	OperationsModule.results	method	pub(super)		
+sym	crates/family-go/src/operations_module/results.rs	RESPONSE	constant	private		The receiver of each method of a response.
+sym	crates/family-go/src/operations_module/results.rs	RETURN_TYPES	constant	private		
+sym	crates/family-go/src/operations_module/results.rs	ReplyBody	struct	private		What a reply holds of the contract's type `item`.
+sym	crates/family-go/src/operations_module/results.rs	TEXT_CONVERSION_PACKAGE	constant	private		
+sym	crates/family-go/src/operations_module/results.rs	header_text	function	private	2	The expression of the text of a header that `held` is the value of, and the package it needs; `place` is the field, which a method takes ...
+sym	crates/family-go/src/operations_module/results.rs	unexported	function	private	3	The unexported name of the method of `type_name`.

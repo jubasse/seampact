@@ -256,12 +256,13 @@ fn adr_0007_examples() {
         let derived = name(owner, table_role, status);
 
         for language in LANGUAGES {
-            // Python and Rust write an operation in snake case.
-            let snake = matches!(language, Language::Python | Language::Rust);
-            let want = if snake && table_role == Role::Operation {
-                "assign_task"
-            } else {
-                expected
+            // Python and Rust write an operation in snake case; Go exports every name and keeps initialisms in one case.
+            let want = match (language, expected) {
+                (Language::Python | Language::Rust, "assignTask") => "assign_task",
+                (Language::Go, "assignTask") => "AssignTask",
+                (Language::Go, "ApiRateLimitedParams") => "APIRateLimitedParams",
+                (Language::Go, "_1042Params") => "X1042Params",
+                _ => expected,
             };
 
             assert_eq!(id_of(&derived, language).as_deref(), Some(want));
@@ -290,7 +291,8 @@ fn adr_0007_examples() {
 
     assert_eq!(
         listed,
-        ["List", "List_", "List_", "List_", "List", "List"].map(|text| Some(text.to_owned()))
+        ["List", "List_", "List_", "List_", "List", "List", "List"]
+            .map(|text| Some(text.to_owned()))
     );
 
     let schema_list = &all[find(&all, "reserved/schema-list")];
@@ -303,6 +305,7 @@ fn adr_0007_examples() {
         ("php", "List_"),
         ("python", "List"),
         ("rust", "List"),
+        ("go", "List"),
     ] {
         assert_eq!(expected_of(schema_list, language), Some(want));
     }
@@ -343,7 +346,15 @@ fn reserved_words_file_is_sorted_and_names_each_language_once() {
 
     assert_eq!(
         served,
-        ["java", "kotlin", "php", "python", "rust", "typescript"]
+        [
+            "go",
+            "java",
+            "kotlin",
+            "php",
+            "python",
+            "rust",
+            "typescript"
+        ]
     );
 
     for (language, list) in &file.lists {
@@ -626,10 +637,11 @@ fn digit_led_identifiers() {
 
             if let Some(text) = got {
                 // A Python member takes `field_`: Pydantic keeps a `_` name as a private attribute.
-                let prefix = if language == Language::Python && every == Role::Member {
-                    "field_7"
-                } else {
-                    "_7"
+                let prefix = match (language, every) {
+                    (Language::Python, Role::Member) => "field_7",
+                    (Language::Go, Role::EnumMember) => "7",
+                    (Language::Go, _) => "X7",
+                    _ => "_7",
                 };
 
                 assert!(
@@ -948,7 +960,7 @@ fn fails_closed_on_a_malformed_name() {
         .is_ok()
     );
 
-    for language in ["go", "constructor", "__proto__", ""] {
+    for language in ["ruby", "constructor", "__proto__", ""] {
         assert!(
             assert_language(language)
                 .expect_err("refused")
@@ -1183,4 +1195,61 @@ fn rust_reserved_names_are_the_keywords_and_the_prelude_types() {
     assert_eq!(escaped(&["internal"], Role::EnumMember), "Internal_");
     assert_eq!(escaped(&["internal"], Role::Schema), "Internal");
     assert_eq!(escaped(&["2", "fa"], Role::Member), "_2_fa");
+}
+
+#[test]
+fn go_names_are_exported_and_keep_initialisms_in_one_case() {
+    let named = |segments: &[&str], role: Role| {
+        id_of(&name(segments, role, None), Language::Go).expect("an identifier")
+    };
+
+    assert_eq!(named(&["task", "id"], Role::Member), "TaskID");
+    assert_eq!(named(&["task", "ids"], Role::Member), "TaskIDs");
+    assert_eq!(
+        named(&["api", "forbidden"], Role::Error),
+        "APIForbiddenError"
+    );
+    // The number that ends a word leaves its letters an initialism; a letter after it does not.
+    assert_eq!(named(&["http2", "server"], Role::Schema), "HTTP2Server");
+    assert_eq!(named(&["id2x"], Role::Member), "Id2x");
+    assert_eq!(named(&["utf8", "text"], Role::Member), "UTF8Text");
+    assert_eq!(named(&["https", "url"], Role::Member), "HTTPSURL");
+    assert_eq!(named(&["idle"], Role::Member), "Idle");
+
+    // A name starting with `_` would not be exported.
+    assert_eq!(named(&["404", "gone"], Role::Error), "X404GoneError");
+    assert_eq!(named(&["2fa"], Role::Member), "X2fa");
+    // A constant is its type's identifier, then this one: `LevelX2` would be no better than `Level2`.
+    assert_eq!(named(&["2"], Role::EnumMember), "2");
+
+    // A field and a method of one type cannot share a name; a type and a constant have no method.
+    assert_eq!(named(&["error"], Role::Member), "Error_");
+    assert_eq!(
+        named(&["marshal", "json", "to"], Role::Member),
+        "MarshalJSONTo_"
+    );
+    assert_eq!(named(&["read", "byte"], Role::Operation), "ReadByte_");
+    assert_eq!(named(&["error"], Role::Schema), "Error");
+    assert_eq!(named(&["string"], Role::EnumMember), "String");
+    // An exported name is never a keyword, a package name may be one.
+    assert_eq!(named(&["type"], Role::Member), "Type");
+    assert_eq!(is_reserved("type", Language::Go, Role::Schema), Ok(true));
+}
+
+#[test]
+fn an_initialism_is_spelled_by_go_only() {
+    let member = name(&["task", "id"], Role::Member, None);
+
+    for language in LANGUAGES {
+        let keeps_one_case = id_of(&member, language)
+            .expect("an identifier")
+            .contains("ID");
+
+        assert_eq!(
+            keeps_one_case,
+            language == Language::Go,
+            "{}",
+            language.as_str()
+        );
+    }
 }

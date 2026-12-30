@@ -1,0 +1,403 @@
+//! The files `operations.go` and `errors.go` over the reference contract with the forms it lacks. The tests of
+//! `go/familytest` call what they hold.
+
+mod familytest;
+
+use indexmap::IndexSet;
+use seampact_code_model::{access_identity, principal_schema};
+use seampact_family_go::{
+    CheckFunctions, CloneFunctions, GoImports, GoNames, GoWriter, RUNTIME_PACKAGE, ReadFunctions,
+    ServerPackage, errors_module, go_file, go_names, operations_module, schemas_module,
+};
+use seampact_ir::{ContractIr, SchemaId};
+use seampact_plan::server_forms::Refusals;
+use seampact_target::{Refusal, TargetId};
+use seampact_target_testing::{
+    TestResult, add_object, add_schema, answer_every_written_form, json_at_mut, json_items_at_mut,
+    operation_mut, property, reference, reference_ir_with, text, with_members,
+};
+use serde_json::{Value, json};
+
+const PACKAGE: ServerPackage<'static> = ServerPackage {
+    name: "calls",
+    schemas_path: "github.com/jubasse/seampact/go/familytest/generated/calls/schemas",
+};
+
+/// The files of a generated package.
+struct Printed {
+    operations: String,
+    errors: String,
+    functions: String,
+    reads: String,
+    doors: String,
+    schemas: String,
+}
+
+fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
+    let mut refusals = Refusals::new(TargetId::new("echo"));
+    let names = go_names(ir, &mut refusals)?;
+    let mut clones = CloneFunctions::new(ir, &names, PACKAGE.schemas_path);
+    let mut checks = CheckFunctions::new(ir, &names, PACKAGE.schemas_path);
+    let operations =
+        operations_module(ir, &names, PACKAGE, &mut clones, &mut checks, &mut refusals);
+    let mut imports = GoImports::default();
+    let mut writer = GoWriter::new();
+
+    clones.write_functions(&mut imports, &mut writer);
+    checks.write_functions(&mut imports, &mut writer);
+
+    let (reads, principals) = printed_reads(ir, &names, &mut refusals)?;
+    let files = Printed {
+        doors: doors(&names, &operations, &principals),
+        reads,
+        errors: errors_module(ir, &names, PACKAGE, &mut refusals),
+        functions: go_file(PACKAGE.name, &[], &imports, writer),
+        schemas: schemas_module(ir, &names, &mut refusals),
+        operations,
+    };
+
+    Ok((files, refusals.into_refusals()))
+}
+
+/// The file of the functions that read a request, and the names of those that check a principal.
+fn printed_reads(
+    ir: &ContractIr,
+    names: &GoNames,
+    refusals: &mut Refusals,
+) -> TestResult<(String, Vec<String>)> {
+    let mut reads = ReadFunctions::try_new(ir, names, PACKAGE.schemas_path, refusals)?;
+    let principal_schemas: IndexSet<&SchemaId> = ir
+        .operations
+        .iter()
+        .filter_map(access_identity)
+        .filter_map(|access| principal_schema(ir, access.identity))
+        .collect();
+    let mut principals = Vec::new();
+
+    for schema_id in principal_schemas {
+        principals.push(reads.principal(schema_id)?);
+    }
+
+    let mut imports = GoImports::default();
+    let mut writer = GoWriter::new();
+
+    if refusals.is_empty() {
+        reads.write_input_methods(&mut imports, refusals, &mut writer)?;
+        reads.write_functions(&mut imports, refusals, &mut writer)?;
+    }
+
+    Ok((go_file(PACKAGE.name, &[], &imports, writer), principals))
+}
+
+/// The exported functions through which the tests of `go/familytest` reach the unexported methods.
+fn doors(names: &GoNames, operations: &str, principals: &[String]) -> String {
+    let mut imports = GoImports::default();
+    let mut writer = GoWriter::new();
+
+    imports.module(RUNTIME_PACKAGE);
+
+    for function in principals {
+        let name = format!("V{}", function.trim_start_matches('v'));
+
+        writer.blank_line();
+        writer.line(&format!("// {name} checks a principal."));
+        writer.block(&format!("func {name}(at seampact.Cursor)"), |body| {
+            body.line(&format!("{function}(at)"));
+        });
+    }
+
+    for operation in names.operations.values() {
+        let input = &operation.input;
+
+        writer.blank_line();
+        writer.line(&format!("// Read{input} reads the {input} of a request."));
+        writer.block(
+            &format!("func Read{input}(x *seampact.Exchange, issues *seampact.Issues) {input}"),
+            |body| {
+                body.line(&format!("var input {input}"));
+                body.blank_line();
+                body.line("input.read(x, issues)");
+                body.blank_line();
+                body.line("return input");
+            },
+        );
+
+        let result = &operation.result;
+        let (first, others) = result.split_at_checked(1).unwrap_or((result, ""));
+        let method = format!("{}{others}", first.to_lowercase());
+
+        writer.blank_line();
+        writer.line(&format!("// Reply{result} is the reply of a {result}."));
+        writer.block(
+            &format!("func Reply{result}(result {result}) (seampact.Reply, error)"),
+            |body| body.line(&format!("return result.{method}()")),
+        );
+
+        for part in [&operation.path, &operation.query, &operation.headers] {
+            let Some(part) = part else { continue };
+            let type_name = &part.type_name;
+
+            if operations.contains(&format!("(value {type_name}) clone()")) {
+                writer.blank_line();
+                writer.line(&format!("// Clone{type_name} copies a {type_name}."));
+                writer.block(
+                    &format!("func Clone{type_name}(value {type_name}) {type_name}"),
+                    |body| body.line("return value.clone()"),
+                );
+            }
+        }
+    }
+
+    go_file(PACKAGE.name, &[], &imports, writer)
+}
+
+fn param(name: &str, type_use: &Value, required: bool) -> Value {
+    json!({ "name": name, "type": type_use, "required": required })
+}
+
+fn scalar(kind: &str) -> Value {
+    json!({ "kind": "scalar", "type": kind, "refinements": {} })
+}
+
+/// Adds a rule's proof to the body of the operation `id`.
+fn add_proof(document: &mut Value, id: &str) -> TestResult {
+    let input = json_at_mut(operation_mut(document, id)?, "/input")?;
+    let token = with_members(
+        text(),
+        &json!({ "refinements": { "minLength": 1, "maxLength": 512 }, "sensitive": true }),
+    );
+    let proof = json!({
+        "name": "reauthToken",
+        "schema": token,
+        "derivedFrom": { "derivation": "rule.proof", "from": [] },
+    });
+
+    *input = with_members(input.clone(), &json!({ "proofs": [proof] }));
+
+    Ok(())
+}
+
+/// Makes the body of an operation a union, sent with a proof beside its tag.
+fn add_proof_beside_a_union(document: &mut Value) -> TestResult {
+    let union = json!({
+        "kind": "union",
+        "tag": { "in": "body", "property": "kind" },
+        "variants": [
+            { "tag": "archive", "schema": "ArchiveTask" },
+            { "tag": "assign", "schema": "AssignTaskInput" },
+        ],
+    });
+
+    add_schema(document, "Archival", &["archival"], &union)?;
+    json_at_mut(operation_mut(document, "archiveTask")?, "/input")?["schema"] =
+        reference("Archival");
+
+    add_proof(document, "archiveTask")
+}
+
+/// Declares the error `code`: the one of a refused access, with `added`.
+fn add_error(document: &mut Value, code: &str, added: &Value) -> TestResult {
+    let forbidden = json_at_mut(document, "/errors/api.forbidden")?.clone();
+    let declaration = with_members(with_members(forbidden, &json!({ "code": code })), added);
+
+    json_at_mut(document, "/errors")?
+        .as_object_mut()
+        .ok_or("the errors are no object")?
+        .insert(code.to_owned(), declaration);
+
+    Ok(())
+}
+
+/// Gives the webhook's principal a union one of whose variants holds its tag alone.
+fn add_empty_variant_to_a_principal(document: &mut Value) -> TestResult {
+    let union = json!({
+        "kind": "union",
+        "tag": { "in": "body", "property": "kind" },
+        "variants": [
+            { "tag": "visitor", "schema": "Visitor" },
+            { "tag": "key", "schema": "Key" },
+        ],
+    });
+
+    add_object(document, "Visitor", &["visitor"], &[])?;
+    add_schema(document, "CallerKind", &["caller", "kind"], &union)?;
+    json_items_at_mut(document, "/schemas/WebhookCaller/properties")?.push(property(
+        "kind",
+        &reference("CallerKind"),
+        &json!({}),
+    ));
+
+    Ok(())
+}
+
+/// The reference contract, with each presence of a parameter, a secret in each part of a call, an anonymous caller, and
+/// a list and a table of values that Go does not check by itself.
+fn contract_with_every_call() -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        let secret = with_members(text(), &json!({ "sensitive": true }));
+        let date_time = with_members(text(), &json!({ "format": "date-time" }));
+        let labels = json!({ "kind": "array", "items": text() });
+
+        answer_every_written_form(document)?;
+        add_object(
+            document,
+            "Key",
+            &["key"],
+            &[
+                property("name", &text(), &json!({})),
+                property("secret", &secret, &json!({})),
+            ],
+        )?;
+
+        let search = operation_mut(document, "searchTasks")?;
+
+        *json_at_mut(search, "/params/query")? = json!([
+            param("count", &scalar("integer"), true),
+            param("labels", &labels, false),
+            param("since", &date_time, false),
+            param(
+                "note",
+                &with_members(text(), &json!({ "nullable": true })),
+                false
+            ),
+            param("token", &secret, true),
+        ]);
+
+        let draft = operation_mut(document, "getDraft")?;
+
+        *json_at_mut(draft, "/responses/0/body")? = reference("Key");
+        add_proof(document, "updateTask")?;
+        add_proof_beside_a_union(document)?;
+        add_empty_variant_to_a_principal(document)?;
+
+        let access = json_at_mut(operation_mut(document, "getChannel")?, "/access")?;
+
+        *access = with_members(
+            access.clone(),
+            &json!({ "kind": "optional", "reason": "Anyone may look.", "onRefused": "anonymous" }),
+        );
+
+        add_error(document, "key.sealed", &json!({ "params": "Key" }))
+    })
+}
+
+#[test]
+fn the_committed_package_has_every_call() -> TestResult {
+    let (files, refusals) = printed(&contract_with_every_call()?)?;
+
+    assert_eq!(refusals, []);
+
+    familytest::assert_committed("calls/operations.go", &files.operations)?;
+    familytest::assert_committed("calls/errors.go", &files.errors)?;
+    familytest::assert_committed("calls/functions.go", &files.functions)?;
+    familytest::assert_committed("calls/reads.go", &files.reads)?;
+    familytest::assert_committed("calls/doors.go", &files.doors)?;
+    familytest::assert_committed("calls/schemas/schemas.go", &files.schemas)
+}
+
+/// The refusals of the reference contract after `edit`, as sorted texts.
+fn refused(edit: impl FnOnce(&mut Value) -> TestResult) -> TestResult<Vec<String>> {
+    let ir = reference_ir_with("tasks", |document| {
+        answer_every_written_form(document)?;
+        edit(document)
+    })?;
+    let (_, refusals) = printed(&ir)?;
+    let mut messages: Vec<String> = refusals
+        .into_iter()
+        .map(|refusal| format!("{}: {}", refusal.code, refusal.message))
+        .collect();
+
+    messages.sort_unstable();
+
+    Ok(messages)
+}
+
+#[test]
+fn two_types_with_one_go_name_are_refused_naming_both() -> TestResult {
+    let messages = refused(|document| {
+        *json_at_mut(operation_mut(document, "getDraft")?, "/name/segments")? =
+            json!(["get", "task"]);
+
+        add_error(document, "api_forbidden", &json!({}))?;
+
+        let search = operation_mut(document, "searchTasks")?;
+
+        *json_at_mut(search, "/params/query")? =
+            json!([param("due", &text(), true), param("Due", &text(), true)]);
+
+        json_items_at_mut(
+            operation_mut(document, "createTask")?,
+            "/responses/0/headers",
+        )?
+        .push(json!({ "name": "Body", "type": text(), "required": true }));
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        messages,
+        [
+            "name.collision: The error type at /errors/api.forbidden and the error type at \
+             /errors/api_forbidden both give the Go name 'APIForbiddenError'.",
+            "name.collision: The input type at /operations/5/name of the operation 'getDraft' and \
+             the input type at /operations/7/name of the operation 'getTask' both give the Go name \
+             'GetTaskInput'.",
+            "name.collision: The parameter at /operations/14/params/query/0 of the operation \
+             'searchTasks' and the parameter at /operations/14/params/query/1 of the operation \
+             'searchTasks' both give the Go name 'Due'.",
+            "name.collision: The response body at /operations/2/responses/0/body of the operation \
+             'createTask' and the response header at /operations/2/responses/0/headers/4 of the \
+             operation 'createTask' both give the Go name 'Body'.",
+            "name.collision: The response type at /operations/5/responses/0 of the operation \
+             'getDraft' and the response type at /operations/7/responses/0 of the operation \
+             'getTask' both give the Go name 'GetTaskResponse200'.",
+        ]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn the_forms_no_app_needs_yet_are_refused_by_name() -> TestResult {
+    let messages = refused(|document| {
+        let health = operation_mut(document, "health")?;
+
+        *json_at_mut(health, "/responses/0/shape")? = json!("page");
+
+        let draft = operation_mut(document, "getDraft")?;
+
+        *json_at_mut(draft, "/responses/0/media")? = json!("text/csv");
+
+        let creation = operation_mut(document, "createTask")?;
+
+        json_items_at_mut(creation, "/responses/0/headers")?.extend([
+            json!({ "name": "Content-Type", "type": text(), "required": true }),
+            json!({ "name": "X-Ratio", "type": scalar("number"), "required": true }),
+        ]);
+        json_items_at_mut(creation, "/errors")?.push(json!({
+            "code": "task.unknown",
+            "origin": { "layer": "api", "pointer": "/errors" },
+        }));
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        messages,
+        [
+            "error.code.undeclared: The error code 'task.unknown' is not in the errors registry in \
+             operation 'createTask' at /operations/2/errors/11.",
+            "response.header.type.unsupported: The response header 'X-Ratio', which is no text, \
+             integer or boolean, is not generated by the echo target yet: it waits for an app that \
+             needs it.",
+            "response.header.unsupported: The response header 'Content-Type', which the server \
+             writes itself, in operation 'createTask' is not generated yet.",
+            "response.media.unsupported: A 'text/csv' response body is not generated by the echo \
+             target yet: it waits for an app that needs it.",
+            "response.shape.unsupported: A 'page' response is not generated by the echo target \
+             yet: it waits for an app that needs it.",
+        ]
+    );
+
+    Ok(())
+}
