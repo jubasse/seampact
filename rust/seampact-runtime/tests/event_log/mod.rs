@@ -1,7 +1,7 @@
 //! A `tracing` subscriber that keeps what the runtime logs.
 
 use std::fmt::{self, Write};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, Once, PoisonError};
 
 use tracing::field::{Field, Visit};
 use tracing::span::{Attributes, Id, Record};
@@ -24,6 +24,23 @@ impl Visit for LogLine {
 }
 
 impl Log {
+    /// Runs the work with this log as the subscriber of its thread.
+    #[expect(
+        clippy::expect_used,
+        reason = "a test stops when its log cannot be set up"
+    )]
+    pub fn capture<T>(&self, work: impl FnOnce() -> T) -> T {
+        // Without a global subscriber, an event first met by a thread that has none is switched off for every thread.
+        static GLOBAL: Once = Once::new();
+
+        GLOBAL.call_once(|| {
+            tracing::subscriber::set_global_default(Self::default())
+                .expect("no other global subscriber in a test");
+        });
+
+        tracing::subscriber::with_default(self.clone(), work)
+    }
+
     pub fn lines(&self) -> Vec<String> {
         self.locked().clone()
     }

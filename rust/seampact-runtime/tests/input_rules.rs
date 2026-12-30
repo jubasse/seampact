@@ -135,7 +135,7 @@ fn a_usable_name_has_the_shape_every_server_reads() {
 #[test]
 fn a_malformed_pointer_is_logged_once_and_its_issue_goes_out_without_it() {
     let log = Log::default();
-    let reported = tracing::subscriber::with_default(log.clone(), || {
+    let reported = log.capture(|| {
         let violations = ["end", "/a~b", "/a~", "/a~2", "/a~1b~0/0/", ""]
             .map(|pointer| Violation::new(RequestPart::Body, pointer, "late"));
 
@@ -163,7 +163,7 @@ fn a_malformed_pointer_is_logged_once_and_its_issue_goes_out_without_it() {
 fn an_unusable_name_is_logged_once_per_rule() {
     let log = Log::default();
 
-    tracing::subscriber::with_default(log.clone(), || {
+    log.capture(|| {
         for name in ["not usable", "not usable", "nor this one", "usable"] {
             rule_on_the_wire("logged", name);
         }

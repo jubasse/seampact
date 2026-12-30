@@ -650,7 +650,7 @@ fn an_executor_that_drops_its_tasks_holds_no_reply_back() {
 
     let log = Log::default();
     let created = reply(201, &[]).unwrap();
-    let settled = tracing::subscriber::with_default(log.clone(), || {
+    let settled = log.capture(|| {
         let mut settling = pin!(guard.settle(&created));
         assert!(poll_once(settling.as_mut()).is_pending());
 
@@ -797,7 +797,7 @@ fn a_store_that_fails_to_record_a_reply_is_logged_and_releases_nothing() {
     let log = Log::default();
     let created = reply(201, &[]).unwrap();
 
-    tracing::subscriber::with_default(log.clone(), || assert!(app.settle(guard, &created)));
+    log.capture(|| assert!(app.settle(guard, &created)));
 
     assert_eq!(app.store.records(), [None]);
     assert_eq!(app.run_tasks(), 0);
@@ -814,7 +814,7 @@ fn a_store_that_fails_to_release_a_claim_is_logged_once() {
 
     let log = Log::default();
 
-    tracing::subscriber::with_default(log.clone(), || {
+    log.capture(|| {
         assert_eq!(finished(guard.release()), Some(()));
     });
 

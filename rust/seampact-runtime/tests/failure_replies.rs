@@ -311,7 +311,7 @@ fn the_log_of_an_unexpected_failure_names_its_operation_and_cause_but_not_its_pa
     let failure = UPDATE_TASK.unexpected_error("PATCH", "/v1/links/a-secret", &cause);
     let log = Log::default();
 
-    tracing::subscriber::with_default(log.clone(), || log_unexpected_error(failure));
+    log.capture(|| log_unexpected_error(failure));
 
     let lines = log.lines();
     let line = lines.first().ok_or("nothing is logged")?;
