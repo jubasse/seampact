@@ -106,6 +106,36 @@ func (e APIPayloadTooLargeError) ContractError() seampact.ErrorDetail {
 	return seampact.ErrorDetail{API: "tasks", Code: "api.payload_too_large", Params: e.Params}
 }
 
+// APIPreconditionFailedError is the error api.precondition_failed of the contract.
+type APIPreconditionFailedError struct {
+	Params schemas.APIForbiddenParams
+}
+
+// Error is the code of the error.
+func (APIPreconditionFailedError) Error() string {
+	return "api.precondition_failed"
+}
+
+// ContractError is what the boundary answers.
+func (e APIPreconditionFailedError) ContractError() seampact.ErrorDetail {
+	return seampact.ErrorDetail{API: "tasks", Code: "api.precondition_failed", Params: e.Params}
+}
+
+// APIPreconditionRequiredError is the error api.precondition_required of the contract.
+type APIPreconditionRequiredError struct {
+	Params schemas.APIForbiddenParams
+}
+
+// Error is the code of the error.
+func (APIPreconditionRequiredError) Error() string {
+	return "api.precondition_required"
+}
+
+// ContractError is what the boundary answers.
+func (e APIPreconditionRequiredError) ContractError() seampact.ErrorDetail {
+	return seampact.ErrorDetail{API: "tasks", Code: "api.precondition_required", Params: e.Params}
+}
+
 // APIRateLimitedError is the error api.rate_limited of the contract.
 type APIRateLimitedError struct {
 	Params schemas.APIRateLimitedParams

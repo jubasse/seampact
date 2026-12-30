@@ -252,6 +252,40 @@ fn add_empty_variant_to_a_principal(document: &mut Value) -> TestResult {
     Ok(())
 }
 
+/// Makes the operation `id` read the version it writes from in `If-Match`, with the codes of a version that is missing
+/// or stale.
+fn add_header_version(document: &mut Value, id: &str) -> TestResult {
+    let codes = [
+        ("api.precondition_required", 428, "preconditionRequired"),
+        ("api.precondition_failed", 412, "preconditionFailed"),
+    ];
+
+    for (code, status, role) in codes {
+        add_error(
+            document,
+            code,
+            &json!({ "http": { "status": status }, "default": role }),
+        )?;
+        json_items_at_mut(operation_mut(document, id)?, "/errors")?.push(json!({
+            "code": code,
+            "origin": { "layer": "api", "pointer": "/errors" },
+        }));
+    }
+
+    let operation = operation_mut(document, id)?;
+
+    *operation = with_members(
+        operation.clone(),
+        &json!({ "concurrency": {
+            "version": { "in": "header", "name": "If-Match" },
+            "field": "version",
+            "derivedFrom": { "derivation": "concurrency.version", "from": [] },
+        } }),
+    );
+
+    Ok(())
+}
+
 /// The reference contract, with each presence of a parameter, a secret in each part of a call, an anonymous caller, and
 /// a list and a table of values that Go does not check by itself.
 fn contract_with_every_call() -> TestResult<ContractIr> {
@@ -288,6 +322,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
         let draft = operation_mut(document, "getDraft")?;
 
         *json_at_mut(draft, "/responses/0/body")? = reference("Key");
+        add_header_version(document, "deleteDraft")?;
         add_proof(document, "updateTask")?;
         add_proof_beside_a_union(document)?;
         add_empty_variant_to_a_principal(document)?;

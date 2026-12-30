@@ -2,8 +2,11 @@
 //! its error codes and of its error format.
 
 mod error_contracts;
+mod idempotency;
+mod refusals;
 mod requests;
 mod templates;
+mod version_headers;
 
 use indexmap::{IndexMap, IndexSet};
 use seampact_ir::{ContractIr, Operation};
@@ -34,6 +37,7 @@ pub fn contract_tables(
         names,
         mount,
         refusals,
+        imports: GoImports::default(),
         formats: IndexMap::new(),
         errors: IndexMap::new(),
         operations: Vec::new(),
@@ -45,7 +49,7 @@ pub fn contract_tables(
         tables.operation(operation, &at);
     }
 
-    let mut imports = GoImports::default();
+    let mut imports = tables.imports;
     let mut writer = GoWriter::new();
     let values = tables
         .formats
@@ -67,11 +71,20 @@ struct ContractTables<'module, 'run> {
     names: &'run GoNames,
     mount: &'module str,
     refusals: &'module mut Refusals,
+    /// What the values import beside the runtime.
+    imports: GoImports,
     /// The error formats the operations refer to, by the name of their value.
     formats: IndexMap<String, String>,
     /// The error codes the operations refer to, by the name of their value.
     errors: IndexMap<String, String>,
     operations: Vec<(String, String)>,
+}
+
+/// A value of an operation that reads a header of the request.
+struct HeaderContract {
+    /// The name of the header, in lower case.
+    header: String,
+    value: String,
 }
 
 impl<'run> ContractTables<'_, 'run> {
@@ -86,17 +99,29 @@ impl<'run> ContractTables<'_, 'run> {
             .unwrap_or(&names.input)
             .to_owned();
         let name = format!("operation{stem}");
-        let request = self.request(operation, at);
+        let version = self.version_header(operation, at);
+        let idempotency = self.idempotency(operation, at);
+        let read_headers: Vec<&str> = [&version, &idempotency]
+            .into_iter()
+            .flatten()
+            .map(|contract| contract.header.as_str())
+            .collect();
+        let request = self.request(operation, &read_headers, at);
         let format = self.error_format(operation);
         // A code declared twice on one operation is one value.
-        let errors: IndexSet<String> = operation
-            .errors
-            .iter()
-            .enumerate()
-            .filter_map(|(index, error)| {
-                self.error_contract(error, &stem, &at.below_index("errors", index))
-            })
-            .collect();
+        let mut errors: IndexSet<String> = IndexSet::new();
+        let mut refusals = Vec::new();
+
+        for (index, error) in operation.errors.iter().enumerate() {
+            let at = at.below_index("errors", index);
+            let Some(contract) = self.error_contract(error, &stem, &at) else {
+                continue;
+            };
+
+            refusals.extend(self.refusal_contracts(error, &contract, &at));
+            errors.insert(contract);
+        }
+
         let errors: Vec<String> = errors.into_iter().collect();
         let mut entries = vec![
             ("ID".to_owned(), string_literal(operation.id.as_str())),
@@ -116,6 +141,21 @@ impl<'run> ContractTables<'_, 'run> {
                 "Errors".to_owned(),
                 one_per_line("[]*seampact.ErrorContract{", &errors, "}"),
             ));
+        }
+
+        if !refusals.is_empty() {
+            entries.push((
+                "Refusals".to_owned(),
+                one_per_line("[]seampact.RefusalContract{", &refusals, "}"),
+            ));
+        }
+
+        if let Some(version) = version {
+            entries.push(("VersionHeader".to_owned(), version.value));
+        }
+
+        if let Some(idempotency) = idempotency {
+            entries.push(("Idempotency".to_owned(), idempotency.value));
         }
 
         self.operations

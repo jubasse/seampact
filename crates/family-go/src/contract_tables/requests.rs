@@ -2,6 +2,7 @@
 
 use std::fmt::Write;
 
+use indexmap::IndexSet;
 use seampact_ir::{Operation, Param, QueryWireKind, ScalarType, TypeUse};
 use seampact_plan::server_forms::param_location;
 use seampact_plan::{QueryListWire, query_list_wire_of, refuse_brackets_query_list};
@@ -20,7 +21,13 @@ enum ParameterPlace {
 }
 
 impl ContractTables<'_, '_> {
-    pub(super) fn request(&mut self, operation: &Operation, at: &IrLocation) -> String {
+    /// The request of `operation`; `read_headers` are the headers its other contracts read, which it may not declare.
+    pub(super) fn request(
+        &mut self,
+        operation: &Operation,
+        read_headers: &[&str],
+        at: &IrLocation,
+    ) -> String {
         let path = format!("{}{}", self.mount, operation.path);
         let params_at = at.below(&["params"]);
         let mut entries = vec![(
@@ -44,12 +51,8 @@ impl ContractTables<'_, '_> {
         ];
 
         for (field, place, declared, part) in parts {
-            if declared.is_empty() {
-                continue;
-            }
-
             let part_at = params_at.below(&[part]);
-            let parameters: Vec<String> = declared
+            let mut parameters: Vec<String> = declared
                 .iter()
                 .map(|param| {
                     let at = param_location(declared, param, &part_at);
@@ -57,6 +60,14 @@ impl ContractTables<'_, '_> {
                     self.parameter(param, place, &at)
                 })
                 .collect();
+
+            if matches!(place, ParameterPlace::Header) {
+                parameters.extend(undeclared_headers(declared, read_headers));
+            }
+
+            if parameters.is_empty() {
+                continue;
+            }
 
             entries.push((
                 field.to_owned(),
@@ -138,6 +149,22 @@ impl ContractTables<'_, '_> {
             QueryListWire::List => "seampact.CommaList",
         }
     }
+}
+
+/// The parameters of the headers of `read_headers` that no parameter of `declared` names, each one text.
+fn undeclared_headers(declared: &[Param], read_headers: &[&str]) -> Vec<String> {
+    let mut added: IndexSet<&str> = read_headers.iter().copied().collect();
+
+    added.retain(|header| {
+        !declared
+            .iter()
+            .any(|param| param.name.eq_ignore_ascii_case(header))
+    });
+
+    added
+        .into_iter()
+        .map(|header| one_line_value("", &[("Name".to_owned(), string_literal(header))]))
+        .collect()
 }
 
 /// `path` with its texts as a client sends them; a `{name}` placeholder is left as it is.

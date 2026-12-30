@@ -24,6 +24,23 @@ pub(super) fn template_literal(
     node(template, at, refusals)
 }
 
+/// The object that writes each datum of `names` under its own name, for a code no template writes.
+pub(super) fn by_name_template(names: &[&str]) -> String {
+    let members: Vec<String> = names
+        .iter()
+        .map(|name| {
+            let slot = one_line_value(
+                "seampact.TemplateSlot",
+                &[("Slot".to_owned(), string_literal(name))],
+            );
+
+            member_value(name, slot)
+        })
+        .collect();
+
+    object_literal(&members, None)
+}
+
 fn node(template: &Template, at: &IrLocation, refusals: &mut Refusals) -> String {
     match template {
         Template::Slot(slot) => {
