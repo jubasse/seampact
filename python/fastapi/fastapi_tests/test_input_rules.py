@@ -4,12 +4,9 @@ boot problems of a registration the boundary cannot run."""
 
 import importlib
 import logging
-import sys
 import uuid
-from collections.abc import Iterator
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from pathlib import Path
 from types import ModuleType
 from typing import Any, Final
 
@@ -21,7 +18,6 @@ from fastapi.testclient import TestClient
 from pydantic_core import PydanticCustomError
 
 from seampact.codegen.runtime.hook_check import hook_needs
-from seampact.fastapi.generator import FastApiGenerator
 from seampact.fastapi.runtime import ApiBinding
 from seampact.fastapi.runtime.boot_check import boot_problems
 from seampact.hooks import (
@@ -41,13 +37,9 @@ from seampact.hooks import (
     scope_id_source,
     scope_resolution,
 )
-from seampact.ir.read import read_ir
 
-from .test_golden import reference_entry
-
-_TASKS: Final = "rules_tasks"
-_TASKS_SERVICE: Final = "rules_tasks_service"
-_PACKAGES: Final = {"tasks": _TASKS, "tasksService": _TASKS_SERVICE}
+_TASKS: Final = "fastapi_tests.behaviour.generated.tasks"
+_TASKS_SERVICE: Final = "fastapi_tests.behaviour.generated.tasks_service"
 _PATH: Final = f"/v1/channels/{uuid.UUID(int=7)}/tasks"
 _SECRET: Final = "the rule broke on this secret"
 _CREATE_TASK: Final = "createTask"
@@ -56,32 +48,6 @@ type Rules = dict[str, dict[str, type[pydantic.BaseModel]]]
 
 failures: list[UnexpectedFailure] = []
 rule_calls: list[str] = []
-
-
-@pytest.fixture(scope="module", autouse=True)
-def generated_root(tmp_path_factory: pytest.TempPathFactory, repository_root: Path) -> Iterator[Path]:
-    """The reference apis generated with `inputRules` on, importable as `rules_tasks` and `rules_tasks_service`."""
-    root = tmp_path_factory.mktemp("input_rules")
-    generator = FastApiGenerator()
-
-    for api, package in _PACKAGES.items():
-        text = (repository_root / f"fixtures/golden/reference/{api}.ir.json").read_text(encoding="utf-8")
-        entry = reference_entry(api, {"inputRules": True})
-
-        for file in generator.generate(read_ir(text, generator.ir_support()), entry):
-            target = root / package / file.path
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(file.contents, encoding="utf-8")
-
-    sys.path.insert(0, str(root))
-    importlib.invalidate_caches()
-
-    yield root
-
-    sys.path.remove(str(root))
-
-    for name in [name for name in sys.modules if name.split(".")[0] in _PACKAGES.values()]:
-        del sys.modules[name]
 
 
 @pytest.fixture(autouse=True)
@@ -330,7 +296,7 @@ def test_a_relayed_operation_takes_no_rules() -> None:
     app = fastapi.FastAPI()
     placement.bind_tasks_service(
         app,
-        handlers=placement.TasksServiceHandlerFactories(internal=object),
+        handlers=placement.TasksServiceHandlerFactories(tasks=object),
         input_rules={"getTask": {"path": _plain_model()}},
     )
     binding = app.user_middleware[0].kwargs["binding"]

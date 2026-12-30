@@ -24,7 +24,7 @@ from seampact.fastapi.runtime.request_state import RequestState
 
 _SECRET: Final = "s3cret-value-of-the-test"
 _REDACTED: Final = "[redacted]"
-_GOLDEN_API: Final = "fastapi_tests.golden.reference.tasks"
+_GOLDEN_API: Final = "fastapi_tests.generated.reference.tasks"
 
 
 def _golden(module: str, name: str) -> object:

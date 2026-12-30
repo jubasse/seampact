@@ -50,9 +50,14 @@ export const GOLDEN_TREES: readonly GoldenTree[] = [
     regenerate: `${PYTEST_UPDATE} drf/drf_tests/test_drf_generator.py`,
   },
   {
-    directory: "python/fastapi/fastapi_tests/golden",
+    directory: "python/fastapi/fastapi_tests/generated",
     form: PYTHON_GENERATED_BY,
     regenerate: `${PYTEST_UPDATE} fastapi/fastapi_tests/test_golden.py`,
+  },
+  {
+    directory: "python/fastapi/fastapi_tests/behaviour/generated",
+    form: PYTHON_GENERATED_BY,
+    regenerate: "with the seampact binary, from the config beside it",
   },
   {
     directory: "python/ninja/ninja_tests/golden",

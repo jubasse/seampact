@@ -149,7 +149,12 @@ warn_required_dynamic_aliases = true
 
 # The golden output of the Pydantic emitter and of the FastAPI and Ninja targets, as Pylance users check it.
 [tool.pyright]
-include = ["codegen/tests/generated", "fastapi/fastapi_tests/golden", "ninja/ninja_tests/golden"]
+include = [
+    "codegen/tests/generated",
+    "fastapi/fastapi_tests/behaviour/generated",
+    "fastapi/fastapi_tests/generated",
+    "ninja/ninja_tests/golden",
+]
 extraPaths = ["codegen/src", "django/src", "fastapi/src", "hooks/src", "ninja/src"]
 typeCheckingMode = "strict"
 pythonVersion = "3.12"

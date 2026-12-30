@@ -90,7 +90,8 @@ const JAVA_BINDING =
 const GOLDEN_SOURCES: Record<string, string> = {
   "python/drf/drf_tests/golden/reference/tasks/contract.py": PYTHON_CONTRACT,
   "python/drf/drf_tests/golden/reference/tasks/__init__.py": "",
-  "python/fastapi/fastapi_tests/golden/reference/tasks/fastapi.py": PYTHON_PLACEMENT,
+  "python/fastapi/fastapi_tests/generated/reference/tasks/fastapi.py": PYTHON_PLACEMENT,
+  "python/fastapi/fastapi_tests/behaviour/generated/tasks/fastapi.py": PYTHON_PLACEMENT,
   "python/ninja/ninja_tests/golden/reference/tasks/contract.py": PYTHON_CONTRACT,
   "php/laravel/tests/fixtures/generated/Tasks/Laravel/TasksContract.php": PHP_CONTRACT,
   "php/laravel/tests/fixtures/behaviour/generated/Mounted/Laravel/TasksContract.php": PHP_CONTRACT,
@@ -256,7 +257,7 @@ describe("the release stamp", () => {
       PYTHON_CONTRACT.replace("0.0.0-dev", RELEASE),
     );
     expect(
-      readTreeFile(root, "python/fastapi/fastapi_tests/golden/reference/tasks/fastapi.py"),
+      readTreeFile(root, "python/fastapi/fastapi_tests/generated/reference/tasks/fastapi.py"),
     ).toBe(PYTHON_PLACEMENT.replace("0.0.0-dev", RELEASE));
     expect(
       readTreeFile(root, "php/laravel/tests/fixtures/generated/Tasks/Laravel/TasksContract.php"),

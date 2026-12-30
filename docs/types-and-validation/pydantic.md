@@ -23,7 +23,7 @@ The models land in `schemas.py` of the generated folder, for example `generated/
 
 For the `CreateTask` schema of the [overview](README.md):
 
-<!-- excerpt: python/fastapi/fastapi_tests/golden/reference/tasks/schemas.py -->
+<!-- excerpt: python/fastapi/fastapi_tests/generated/reference/tasks/schemas.py -->
 ```python
 class CreateTask(_pydantic.BaseModel):
     model_config = _MODEL_CONFIG

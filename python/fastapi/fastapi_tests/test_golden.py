@@ -14,7 +14,7 @@ from seampact.ir.read import read_ir
 from seampact.ir.run.generator import TargetEntry
 from seampact.ir.run.matrix_framework import python_targets
 
-_GOLDEN = Path(__file__).parent / "golden" / "reference"
+_GOLDEN = Path(__file__).parent / "generated" / "reference"
 _UPDATE = os.environ.get("SEAMPACT_UPDATE_GOLDEN") == "1"
 
 
