@@ -281,8 +281,11 @@ impl<'run> SchemaReads<'run> {
         let read = self.walk.function(walked);
         let proofs = input.proofs.as_deref().unwrap_or_default();
 
+        output
+            .writer
+            .line(&format!("body, refuseUnknown := {SENT}.HoldUnknown()"));
         output.writer.line(&format!(
-            "{VALUE}.Body = {read}({SENT}, {})",
+            "{VALUE}.Body = {read}(body, {})",
             quoted_keys(&plan.proof_fields).join(", ")
         ));
 
@@ -307,6 +310,9 @@ impl<'run> SchemaReads<'run> {
                 output,
             )?;
         }
+
+        output.writer.blank_line();
+        output.writer.line("refuseUnknown()");
 
         Ok(())
     }

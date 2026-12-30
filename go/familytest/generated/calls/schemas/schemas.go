@@ -5,6 +5,7 @@ package schemas
 
 import (
 	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"io"
 	"log/slog"
@@ -78,6 +79,41 @@ type APIRateLimitedParams struct {
 // APISchemaInvalidParams is the schema ApiSchemaInvalidParams of the contract.
 type APISchemaInvalidParams struct {
 	Issues []IssuesItem `json:"issues"`
+}
+
+// Archival is the schema Archival of the contract. It is sealed: ArchivalArchiveVariant or ArchivalAssignVariant.
+type Archival interface {
+	isArchival()
+}
+
+// ArchivalArchiveVariant is the variant "archive" of Archival.
+type ArchivalArchiveVariant struct {
+	Value ArchiveTask
+}
+
+func (ArchivalArchiveVariant) isArchival() {}
+
+// MarshalJSONTo writes the members of the value after the tag of the variant.
+func (v ArchivalArchiveVariant) MarshalJSONTo(encoder *jsontext.Encoder) error {
+	return json.MarshalEncode(encoder, struct {
+		Tag   string      `json:"kind"`
+		Value ArchiveTask `json:",embed"`
+	}{Tag: "archive", Value: v.Value})
+}
+
+// ArchivalAssignVariant is the variant "assign" of Archival.
+type ArchivalAssignVariant struct {
+	Value AssignTaskInput
+}
+
+func (ArchivalAssignVariant) isArchival() {}
+
+// MarshalJSONTo writes the members of the value after the tag of the variant.
+func (v ArchivalAssignVariant) MarshalJSONTo(encoder *jsontext.Encoder) error {
+	return json.MarshalEncode(encoder, struct {
+		Tag   string          `json:"kind"`
+		Value AssignTaskInput `json:",embed"`
+	}{Tag: "assign", Value: v.Value})
 }
 
 // ArchiveTask is the schema ArchiveTask of the contract.

@@ -76,6 +76,7 @@ sym	go/seampact/cursor.go	Cursor	struct	export	2	Cursor is a value of a request,
 sym	go/seampact/cursor.go	Cursor.Boolean	method	export	2	Boolean reads a boolean.
 sym	go/seampact/cursor.go	Cursor.DateTime	method	export	2	DateTime reads an RFC 3339 date-time, with its offset; the checks read its text.
 sym	go/seampact/cursor.go	Cursor.Enum	method	export	2	Enum reads a value of an enum.
+sym	go/seampact/cursor.go	Cursor.HoldUnknown	method	export	2	HoldUnknown gives the value with the report of its own unknown members held back until release is called: the proofs sent beside them are...
 sym	go/seampact/cursor.go	Cursor.Int64	method	export	3	Int64 reads an int64 the contract sends as a JSON number.
 sym	go/seampact/cursor.go	Cursor.Int64Text	method	export	2	Int64Text reads an int64 the contract sends as a string of digits.
 sym	go/seampact/cursor.go	Cursor.Integer	method	export	2	Integer reads a whole number in the range a double holds exactly.

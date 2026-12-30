@@ -58,7 +58,7 @@ func (ArchiveTaskScopes) LogValue() slog.Value {
 type ArchiveTaskInput struct {
 	Path      ArchiveTaskPath
 	Headers   ArchiveTaskHeaders
-	Body      schemas.ArchiveTask
+	Body      schemas.Archival
 	Principal schemas.UserPrincipal
 	Scopes    ArchiveTaskScopes
 }

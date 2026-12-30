@@ -36,6 +36,8 @@ type Cursor struct {
 	name     string
 	position int
 	issues   *Issues
+	// held takes the unknown members of this value in the place of issues, while they are held back.
+	held *Issues
 }
 
 // member and item share their parent, which outlives the call.
@@ -249,7 +251,25 @@ func (o ObjectCursor) RefuseUnknown(known ...string) {
 		each := &o.at.value.members[position]
 
 		if !slices.Contains(known, each.name) {
-			o.at.member(each.name, &each.value).Refuse(ruleUnknownKeys)
+			unknown := o.at.member(each.name, &each.value)
+			if o.at.held != nil {
+				unknown.issues = o.at.held
+			}
+
+			unknown.Refuse(ruleUnknownKeys)
+		}
+	}
+}
+
+// HoldUnknown gives the value with the report of its own unknown members held back until release is called: the
+// proofs sent beside them are checked, and reported, first. For generated code.
+func (c Cursor) HoldUnknown() (held Cursor, release func()) {
+	unknown := &Issues{}
+	c.held = unknown
+
+	return c, func() {
+		for _, each := range unknown.list {
+			c.issues.add(each)
 		}
 	}
 }

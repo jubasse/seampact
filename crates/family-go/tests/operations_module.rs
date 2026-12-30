@@ -13,7 +13,7 @@ use seampact_ir::{ContractIr, SchemaId};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
 use seampact_target_testing::{
-    TestResult, add_object, answer_every_written_form, json_at_mut, json_items_at_mut,
+    TestResult, add_object, add_schema, answer_every_written_form, json_at_mut, json_items_at_mut,
     operation_mut, property, reference, reference_ir_with, text, with_members,
 };
 use serde_json::{Value, json};
@@ -177,6 +177,24 @@ fn add_proof(document: &mut Value, id: &str) -> TestResult {
     Ok(())
 }
 
+/// Makes the body of an operation a union, sent with a proof beside its tag.
+fn add_proof_beside_a_union(document: &mut Value) -> TestResult {
+    let union = json!({
+        "kind": "union",
+        "tag": { "in": "body", "property": "kind" },
+        "variants": [
+            { "tag": "archive", "schema": "ArchiveTask" },
+            { "tag": "assign", "schema": "AssignTaskInput" },
+        ],
+    });
+
+    add_schema(document, "Archival", &["archival"], &union)?;
+    json_at_mut(operation_mut(document, "archiveTask")?, "/input")?["schema"] =
+        reference("Archival");
+
+    add_proof(document, "archiveTask")
+}
+
 /// Declares the error `code`: the one of a refused access, with `added`.
 fn add_error(document: &mut Value, code: &str, added: &Value) -> TestResult {
     let forbidden = json_at_mut(document, "/errors/api.forbidden")?.clone();
@@ -227,6 +245,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
 
         *json_at_mut(draft, "/responses/0/body")? = reference("Key");
         add_proof(document, "updateTask")?;
+        add_proof_beside_a_union(document)?;
 
         let access = json_at_mut(operation_mut(document, "getChannel")?, "/access")?;
 

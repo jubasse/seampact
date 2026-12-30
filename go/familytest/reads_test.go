@@ -24,10 +24,8 @@ type readIssue struct {
 	Rule    string `json:"rule"`
 }
 
-// sendBody answers body with the value read from it, or with its issues.
-func sendBody[T any](t *testing.T, read func(seampact.Cursor) T, body string) seampact.StoredResponse {
-	t.Helper()
-
+// refusingAPI is an api of one operation, whose refusals carry what the tests read.
+func refusingAPI(id, method string, sent seampact.RequestContract) (*seampact.API, *seampact.Operation) {
 	refusal := func(role seampact.RefusalRole, status int, params seampact.Template) seampact.RefusalContract {
 		return seampact.RefusalContract{
 			Role:   role,
@@ -39,12 +37,9 @@ func sendBody[T any](t *testing.T, read func(seampact.Cursor) T, body string) se
 		{Name: seampact.TemplateText("issues"), Value: seampact.TemplateSlot{Slot: "issues"}},
 	}}
 	operation := &seampact.Operation{
-		ID:     "sendRow",
-		Method: http.MethodPut,
-		Request: seampact.RequestContract{
-			Template: "/rows",
-			Body:     &seampact.BodyContract{Media: "application/json", LimitBytes: 1 << 20},
-		},
+		ID:          id,
+		Method:      method,
+		Request:     sent,
 		Responses:   []seampact.ResponseContract{{Status: http.StatusOK, Media: "application/json"}},
 		ErrorFormat: &seampact.ErrorFormat{Media: "application/json", Body: seampact.TemplateSlot{Slot: "params"}},
 		Refusals: []seampact.RefusalContract{
@@ -60,6 +55,18 @@ func sendBody[T any](t *testing.T, read func(seampact.Cursor) T, body string) se
 		InternalError: &seampact.ErrorContract{Code: "api.internal", Status: http.StatusInternalServerError, Nature: "failed"},
 		Operations:    []*seampact.Operation{operation},
 	}
+
+	return api, operation
+}
+
+// sendBody answers body with the value read from it, or with its issues.
+func sendBody[T any](t *testing.T, read func(seampact.Cursor) T, body string) seampact.StoredResponse {
+	t.Helper()
+
+	api, operation := refusingAPI("sendRow", http.MethodPut, seampact.RequestContract{
+		Template: "/rows",
+		Body:     &seampact.BodyContract{Media: "application/json", LimitBytes: 1 << 20},
+	})
 	request := seampact.Request{
 		Method:        http.MethodPut,
 		ReceivedPath:  "/rows",

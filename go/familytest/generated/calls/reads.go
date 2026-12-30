@@ -38,7 +38,16 @@ func (value *ArchiveTaskInput) read(x *seampact.Exchange, issues *seampact.Issue
 	}
 
 	if sent, isPresent := x.RequiredBody(issues); isPresent {
-		value.Body = readArchiveTask(sent)
+		if object, isObject := sent.Object(); isObject {
+			body, refuseUnknown := sent.HoldUnknown()
+			value.Body = readArchival(body, "reauthToken")
+
+			if member, isPresent := object.Required("reauthToken"); isPresent {
+				_ = member.Text(ruleMinLength1, ruleMaxLength512)
+			}
+
+			refuseUnknown()
+		}
 	}
 }
 
@@ -340,11 +349,14 @@ func (value *PurgeTaskInput) read(x *seampact.Exchange, issues *seampact.Issues)
 
 	if sent, isPresent := x.RequiredBody(issues); isPresent {
 		if object, isObject := sent.Object(); isObject {
-			value.Body = readAPIEmptyBody(sent, "reauthToken")
+			body, refuseUnknown := sent.HoldUnknown()
+			value.Body = readAPIEmptyBody(body, "reauthToken")
 
 			if member, isPresent := object.Required("reauthToken"); isPresent {
 				_ = member.Text(ruleMinLength1, ruleMaxLength512)
 			}
+
+			refuseUnknown()
 		}
 	}
 }
@@ -460,16 +472,23 @@ func (value *UpdateTaskInput) read(x *seampact.Exchange, issues *seampact.Issues
 
 	if sent, isPresent := x.RequiredBody(issues); isPresent {
 		if object, isObject := sent.Object(); isObject {
-			value.Body = readUpdateTask(sent, "reauthToken")
+			body, refuseUnknown := sent.HoldUnknown()
+			value.Body = readUpdateTask(body, "reauthToken")
 
 			if member, isPresent := object.Required("reauthToken"); isPresent {
 				_ = member.Text(ruleMinLength1, ruleMaxLength512)
 			}
+
+			refuseUnknown()
 		}
 	}
 }
 
 var ruleUUID = seampact.UUID()
+
+var ruleMinLength1 = seampact.MinLength(1)
+
+var ruleMaxLength512 = seampact.MaxLength(512)
 
 var ruleMinimum1 = seampact.Minimum[int64](1)
 
@@ -478,12 +497,6 @@ var ruleMaximum100 = seampact.Maximum[int64](100)
 var ruleMaximum50 = seampact.Maximum[int64](50)
 
 var rulePattern1 = seampact.Pattern(regexp.MustCompile("^(?:createdAt|-createdAt)$"))
-
-var ruleMinLength1 = seampact.MinLength(1)
-
-var ruleMaxLength512 = seampact.MaxLength(512)
-
-var ruleMaxLength500 = seampact.MaxLength(500)
 
 var ruleMaxLength200 = seampact.MaxLength(200)
 
@@ -499,30 +512,38 @@ var ruleMinLength2 = seampact.MinLength(2)
 
 var ruleMaxLength35 = seampact.MaxLength(35)
 
-// readArchiveTask checks a ArchiveTask of a request and converts it.
-func readArchiveTask(at seampact.Cursor) schemas.ArchiveTask {
-	var value schemas.ArchiveTask
+var ruleMaxLength500 = seampact.MaxLength(500)
 
+// readArchival checks a Archival of a request and converts it.
+func readArchival(at seampact.Cursor, beside ...string) schemas.Archival {
 	object, isObject := at.Object()
 	if !isObject {
-		return value
+		return nil
 	}
 
-	if member, isPresent := object.Required("reason"); isPresent {
-		value.Reason = member.Text(ruleMinLength1, ruleMaxLength500)
+	tag, isPresent := object.Optional("kind")
+	if !isPresent {
+		object.RefuseMember("kind", "oneOf")
+
+		return nil
 	}
 
-	if member, isPresent := object.Required("expectedVersion"); isPresent {
-		value.ExpectedVersion = member.Integer(ruleMinimum1)
+	if tag.JSON().Kind() == '"' {
+		switch tag.Text() {
+		case "archive":
+			return schemas.ArchivalArchiveVariant{Value: readArchiveTask(at, append(beside, "kind")...)}
+		case "assign":
+			return schemas.ArchivalAssignVariant{Value: readAssignTaskInput(at, append(beside, "kind")...)}
+		}
 	}
 
-	object.RefuseUnknown("reason", "expectedVersion")
+	tag.Refuse("oneOf")
 
-	return value
+	return nil
 }
 
 // readAssignTaskInput checks a AssignTaskInput of a request and converts it.
-func readAssignTaskInput(at seampact.Cursor) schemas.AssignTaskInput {
+func readAssignTaskInput(at seampact.Cursor, beside ...string) schemas.AssignTaskInput {
 	var value schemas.AssignTaskInput
 
 	object, isObject := at.Object()
@@ -534,7 +555,7 @@ func readAssignTaskInput(at seampact.Cursor) schemas.AssignTaskInput {
 		value.UserID = member.Text(ruleUUID)
 	}
 
-	object.RefuseUnknown("userId")
+	object.RefuseUnknown(append(beside, "userId")...)
 
 	return value
 }
@@ -720,6 +741,28 @@ func readUpdateTask(at seampact.Cursor, beside ...string) schemas.UpdateTask {
 	}
 
 	object.RefuseUnknown(append(beside, "title", "state", "effort", "expectedVersion")...)
+
+	return value
+}
+
+// readArchiveTask checks a ArchiveTask of a request and converts it.
+func readArchiveTask(at seampact.Cursor, beside ...string) schemas.ArchiveTask {
+	var value schemas.ArchiveTask
+
+	object, isObject := at.Object()
+	if !isObject {
+		return value
+	}
+
+	if member, isPresent := object.Required("reason"); isPresent {
+		value.Reason = member.Text(ruleMinLength1, ruleMaxLength500)
+	}
+
+	if member, isPresent := object.Required("expectedVersion"); isPresent {
+		value.ExpectedVersion = member.Integer(ruleMinimum1)
+	}
+
+	object.RefuseUnknown(append(beside, "reason", "expectedVersion")...)
 
 	return value
 }
