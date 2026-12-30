@@ -16,7 +16,7 @@ _PYTHON: Final = Path(__file__).resolve().parents[2]
 # one that holds its status (DRF answers the status from the contract, not from the class).
 _GOLDEN_PACKAGES: Final = {
     "fastapi": (_PYTHON / "fastapi/fastapi_tests/generated/reference/tasks", "CODE", "STATUS"),
-    "drf": (_PYTHON / "drf/drf_tests/golden/reference/tasks", "code", None),
+    "drf": (_PYTHON / "drf/drf_tests/generated/reference/tasks", "code", None),
     "ninja": (_PYTHON / "ninja/ninja_tests/generated/reference/tasks", "CODE", "STATUS"),
 }
 _BASE_CLASS: Final = "TasksContractError"

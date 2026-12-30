@@ -19,7 +19,7 @@ if not settings.configured:
             "rest_framework",
             "seampact.django",
         ],
-        ROOT_URLCONF="seampact_drf_golden_tasks.urls",
+        ROOT_URLCONF="drf_tests.generated.reference.tasks.urls",
         USE_TZ=True,
         # An idempotency store that uses the ORM, as a Django app's would, reads it.
         DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},

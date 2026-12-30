@@ -88,8 +88,9 @@ const JAVA_BINDING =
   'final class TasksSeampactBinding {\n    @Override\n    public String generatorVersion() {\n        return "0.0.0";\n    }\n}\n';
 
 const GOLDEN_SOURCES: Record<string, string> = {
-  "python/drf/drf_tests/golden/reference/tasks/contract.py": PYTHON_CONTRACT,
-  "python/drf/drf_tests/golden/reference/tasks/__init__.py": "",
+  "python/drf/drf_tests/generated/reference/tasks/contract.py": PYTHON_CONTRACT,
+  "python/drf/drf_tests/behaviour/generated/tasks/contract.py": PYTHON_CONTRACT,
+  "python/drf/drf_tests/generated/reference/tasks/__init__.py": "",
   "python/fastapi/fastapi_tests/generated/reference/tasks/fastapi.py": PYTHON_PLACEMENT,
   "python/fastapi/fastapi_tests/behaviour/generated/tasks/fastapi.py": PYTHON_PLACEMENT,
   "python/ninja/ninja_tests/generated/reference/tasks/contract.py": PYTHON_CONTRACT,
@@ -254,7 +255,7 @@ describe("the release stamp", () => {
 
     stamp(root, RELEASE);
 
-    expect(readTreeFile(root, "python/drf/drf_tests/golden/reference/tasks/contract.py")).toBe(
+    expect(readTreeFile(root, "python/drf/drf_tests/generated/reference/tasks/contract.py")).toBe(
       PYTHON_CONTRACT.replace("0.0.0-dev", RELEASE),
     );
     expect(

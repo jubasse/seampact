@@ -45,9 +45,14 @@ const PHPUNIT_UPDATE = "SEAMPACT_UPDATE_GOLDEN=1 vendor/bin/phpunit tests/Golden
 
 export const GOLDEN_TREES: readonly GoldenTree[] = [
   {
-    directory: "python/drf/drf_tests/golden",
+    directory: "python/drf/drf_tests/generated",
     form: PYTHON_GENERATED_BY,
     regenerate: `${PYTEST_UPDATE} drf/drf_tests/test_drf_generator.py`,
+  },
+  {
+    directory: "python/drf/drf_tests/behaviour/generated",
+    form: PYTHON_GENERATED_BY,
+    regenerate: "with the seampact binary, from the config beside it",
   },
   {
     directory: "python/fastapi/fastapi_tests/generated",
