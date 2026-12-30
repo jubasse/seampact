@@ -284,6 +284,26 @@ fn add_versioned_copy(document: &mut Value) -> TestResult {
     Ok(())
 }
 
+/// Exempts `purgeTask` from idempotency, so that its route claims no key.
+fn exempt_purge_from_idempotency(operations: &mut [Value]) -> TestResult {
+    let purge = operations
+        .iter_mut()
+        .find(|operation| has_id(operation, "purgeTask"))
+        .and_then(Value::as_object_mut)
+        .ok_or("no operation purgeTask")?;
+
+    purge.insert(
+        "idempotency".to_owned(),
+        json!({
+            "kind": "exempt",
+            "reason": "Purging twice is harmless.",
+            "origin": { "layer": "api", "pointer": "" }
+        }),
+    );
+
+    Ok(())
+}
+
 /// The operations inside a scope with the copies of `add_requirement_copies`, `add_guest_copies` and
 /// `add_versioned_copy`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
 fn guarded_ir() -> TestResult<ContractIr> {
@@ -310,6 +330,7 @@ fn guarded_ir() -> TestResult<ContractIr> {
 
         add_requirement_copies(operations)?;
         add_guest_copies(operations)?;
+        exempt_purge_from_idempotency(operations)?;
 
         let mut nested = renamed(
             &operation_named(operations, "getChannel")?,

@@ -7,8 +7,8 @@ use seampact_family_rust::{
     takes_input_rules,
 };
 use seampact_ir::{
-    Access, ContractIr, Direction, HttpMethod, Identity, IdentityId, Operation, RefusedCredential,
-    Requirement, ValueSourceIn,
+    Access, ContractIr, Direction, HttpMethod, Idempotency, Identity, IdentityId, Operation,
+    RefusedCredential, Requirement, ValueSourceIn,
 };
 use seampact_plan::server_forms::{
     Delivery, FormArrival, FormRelease, OPERATION_FIX, PendingForm, Refusals, is_signed,
@@ -142,7 +142,7 @@ pub(super) fn planned_route<'run>(
             .concurrency
             .as_ref()
             .is_some_and(|concurrency| concurrency.version.r#in == ValueSourceIn::Header),
-        is_idempotent: operation.idempotency.is_some(),
+        is_idempotent: matches!(operation.idempotency, Some(Idempotency::Derived(_))),
         takes_input_rules: takes_input_rules(operation),
     })
 }
