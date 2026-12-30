@@ -2,6 +2,7 @@
 
 mod access;
 mod requests;
+mod requirement_params;
 mod templates;
 
 use indexmap::IndexSet;
@@ -20,19 +21,21 @@ use crate::rust_names::RustNames;
 use crate::rust_writer::RustWriter;
 use templates::{template_expression, text_value};
 
+pub use requirement_params::requirement_params_table;
+
 /// No table has one of these names, which are not in capitals.
 const IMPORTS: &str = "\
 use ::std::time::Duration;
 
 use ::seampact_runtime::{
-    AbsentMember, ApiContract, BodyContract, CredentialLocation, CredentialSource, DelayHeader,
-    DelayUnit, EachTemplate, ErrorFormat, GroupTemplate, IdempotencyContract, IdentityContract,
-    Literal, MemberName, Method, ObjectTemplate, OperationContract, ParameterRule, PathSegment,
-    PathTemplate, RawBody, RefusalContract, RefusalRole, RequestContract, ScalarDecoding, SlotPath,
-    Template, TemplateMember, TextPart, WireDecoding,
+    AbsentMember, ApiContract, BodyContract, ContractParams, CredentialLocation, CredentialSource,
+    DelayHeader, DelayUnit, EachTemplate, ErrorFormat, GroupTemplate, IdempotencyContract,
+    IdentityContract, Literal, MemberName, Method, ObjectTemplate, OperationContract,
+    ParameterRule, PathSegment, PathTemplate, RawBody, RefusalContract, RefusalRole,
+    RequestContract, ScalarDecoding, SlotPath, Template, TemplateMember, TextPart, WireDecoding,
 };
 
-use super::operations;";
+use super::{operations, schemas};";
 
 /// The text of the `contract` module of `ir`, whose paths are under `mount`: a table for the api, then those of each
 /// operation, the most specific path first.
@@ -77,6 +80,7 @@ pub fn contract_module(
             module.operation(operation, &prefix, &at);
             module.request(operation, &prefix, &at);
             module.identity(operation, &prefix, &at);
+            module.requirement_params(operation, &prefix, &at);
             module.idempotency(operation, &prefix, &at);
         }
     }

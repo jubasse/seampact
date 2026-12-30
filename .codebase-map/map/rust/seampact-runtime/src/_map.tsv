@@ -42,6 +42,12 @@ sym	rust/seampact-runtime/src/content_coding.rs	INFLATE_STEP_BYTES	constant	priv
 sym	rust/seampact-runtime/src/content_coding.rs	MAX_GZIP_MEMBERS	constant	private		The most gzip members of one body.
 sym	rust/seampact-runtime/src/content_coding.rs	gunzip	function	private	2	
 sym	rust/seampact-runtime/src/content_coding.rs	inflate	function	private	2	Drives the decoder by hand: `flate2::read::ZlibDecoder` gives a stream cut short as if it were whole.
+file	rust/seampact-runtime/src/contract_params.rs	The parameters the contract gives where an operation asks a right or a rule, read when a hook first needs them.
+sym	rust/seampact-runtime/src/contract_params.rs	ContractParams	struct	pub		The parameters of one requirement, of the generated type `Params`.
+sym	rust/seampact-runtime/src/contract_params.rs	ContractParams.converted	method	private	2	
+sym	rust/seampact-runtime/src/contract_params.rs	ContractParams.fmt	method	public	3	
+sym	rust/seampact-runtime/src/contract_params.rs	ContractParams.get	method	pub		The parameters.
+sym	rust/seampact-runtime/src/contract_params.rs	ContractParams.new	method	pub		The parameters `json`, not read yet.
 file	rust/seampact-runtime/src/decision_request.rs	What a hook that decides a right or a rule is asked, beside the caller and the subject.
 sym	rust/seampact-runtime/src/decision_request.rs	FieldDirection	enum	pub	2	The body that holds a guarded field.
 sym	rust/seampact-runtime/src/decision_request.rs	Purpose	enum	pub		Why the boundary asks a right.
@@ -279,9 +285,9 @@ sym	rust/seampact-runtime/src/issue.rs	Issues.has_room_for	method	private	2
 sym	rust/seampact-runtime/src/issue.rs	Issues.into_result	method	pub		The converted request when it breaks no rule, else what it breaks.
 sym	rust/seampact-runtime/src/issue.rs	Issues.is_empty	method	pub	2	Whether the request breaks no rule.
 sym	rust/seampact-runtime/src/issue.rs	Issues.is_full	method	pub	5	Whether nothing more is kept, so the rest of the request needs no check.
-sym	rust/seampact-runtime/src/issue.rs	Issues.iter	method	pub(crate)	2	
 sym	rust/seampact-runtime/src/issue.rs	Issues.new	method	pub	2	No issue.
 sym	rust/seampact-runtime/src/issue.rs	Issues.push	method	pub		Adds an issue after the others.
+sym	rust/seampact-runtime/src/issue.rs	Issues.quoted_pointers	method	pub(crate)		Where the issues are, for a message that tells no value.
 sym	rust/seampact-runtime/src/issue.rs	Issues.to_value	method	pub(crate)		The issues as the `issues` datum of an invalid request.
 sym	rust/seampact-runtime/src/issue.rs	MAX_POINTER_BYTES	constant	private		The most text their pointers hold.
 sym	rust/seampact-runtime/src/issue.rs	MAX_REPORTED_ISSUES	constant	pub(crate)		The most issues a reply reports, as on every seampact server.
@@ -300,6 +306,7 @@ sym	rust/seampact-runtime/src/lib.rs	body_proofs	module	private
 sym	rust/seampact-runtime/src/lib.rs	boot_check	module	private		
 sym	rust/seampact-runtime/src/lib.rs	canonical_json	module	private		
 sym	rust/seampact-runtime/src/lib.rs	content_coding	module	private		
+sym	rust/seampact-runtime/src/lib.rs	contract_params	module	private		
 sym	rust/seampact-runtime/src/lib.rs	decision_request	module	private		
 sym	rust/seampact-runtime/src/lib.rs	digest	module	private		
 sym	rust/seampact-runtime/src/lib.rs	error_contract	module	private		

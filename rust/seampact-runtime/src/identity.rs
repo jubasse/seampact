@@ -153,17 +153,12 @@ impl IdentityContract {
     }
 
     fn invalid_principal(&self, issues: &Issues) -> Failure {
-        let pointers: Vec<String> = issues
-            .iter()
-            .map(|issue| format!("'{}'", issue.pointer))
-            .collect();
-
         Failure::unexpected(format!(
             "the authenticate hook of the identity '{}' answered a principal that does not match its schema '{}' \
              (issues at {}). Return a principal of that schema.",
             self.identity,
             self.principal_schema,
-            pointers.join(", ")
+            issues.quoted_pointers()
         ))
     }
 

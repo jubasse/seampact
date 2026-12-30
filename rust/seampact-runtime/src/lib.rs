@@ -10,6 +10,7 @@ mod body_proofs;
 mod boot_check;
 mod canonical_json;
 mod content_coding;
+mod contract_params;
 mod decision_request;
 mod digest;
 mod error_contract;
@@ -50,6 +51,7 @@ mod violation;
 
 pub use body_proofs::BodyProofs;
 pub use boot_check::{BootCheck, BootError, UrlForm};
+pub use contract_params::ContractParams;
 pub use decision_request::{FieldDirection, Purpose, ThrottleBucket};
 pub use digest::{
     IdempotencyKeyParts, idempotency_key, request_fingerprint, strong_etag, throttle_key,

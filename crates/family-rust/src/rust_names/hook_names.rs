@@ -42,6 +42,14 @@ pub struct HookMethodNames {
     pub denial_variants: IndexMap<String, String>,
 }
 
+impl HookMethodNames {
+    /// The function of an operation's input type that reads alone the proof this hook of a rule is asked with.
+    #[must_use]
+    pub fn proof_reader(&self) -> String {
+        format!("read_proof_to_{}", self.method)
+    }
+}
+
 /// The names of the app's value of a scope.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ScopeValueNames {

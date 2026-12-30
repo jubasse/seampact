@@ -6,6 +6,7 @@ sym	crates/family-rust/src/hooks_module/denials.rs	HooksModule.denial	method	pub
 sym	crates/family-rust/src/hooks_module/denials.rs	failure_conversion	function	private	2	
 sym	crates/family-rust/src/hooks_module/denials.rs	is_same_header	function	private	2	
 file	crates/family-rust/src/hooks_module/requests.rs	What each hook is asked: a struct that borrows from the request.
+sym	crates/family-rust/src/hooks_module/requests.rs	BORROWED_TEXT	constant	private		The type of a text a question borrows.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest	struct	pub		The struct a hook is asked with.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.add	method	private		Adds a field every operation fills.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.add_scopes	method	private		
@@ -15,7 +16,8 @@ sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.fields	method	pu
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.write	method	pub(super)		
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField	struct	pub	2	A field of what a hook is asked with.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField.name	method	pub	3	The name of the field.
-sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField.value_of	method	pub		The field's value, from the variable `local` of the operation's value; none for a field every operation fills, without a local.
+sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField.value_of	method	pub		The field's value, from what the operation has for it; none for a field every operation fills, without a value.
+sym	crates/family-rust/src/hooks_module/requests.rs	HookValue	enum	pub		What a route has for a field of a question, as the text of a Rust expression.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_params	method	private	3	
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_principal	method	private	4	
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_resolved_scopes	method	private	3	
@@ -25,7 +27,7 @@ sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.has_member	metho
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.has_subject	method	private	2	Whether each request that brings `ask` has the id of its subject.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.refuse_other_scopes	method	private	2	Refuses each ask whose subject is not the resolved scope the request holds.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.refuse_scope_sources	method	private	2	Refuses each id of the scope `id` that is not in the path.
-sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.request	method	private	5	
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.request	method	private	6	
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.resolve_request	method	pub(super)		
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.right_asks	method	private	2	
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.right_request	method	pub(super)		

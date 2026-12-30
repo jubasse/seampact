@@ -117,6 +117,11 @@ fn contract_with_a_guest() -> TestResult<ContractIr> {
         answer_every_written_form(document)?;
         add_declaration(document, "/rights", "tasks.seeEffort", "visits", &json!({}))?;
 
+        // The parameters of a requirement are read whatever the direction of their schema.
+        for params in ["/schemas/RecentAuthParams", "/enums/ReauthIntent"] {
+            json_at_mut(document, params)?["directions"] = json!(["output"]);
+        }
+
         let subject = json!({ "source": { "in": "path", "name": "taskId" }, "defaulted": true });
 
         push(

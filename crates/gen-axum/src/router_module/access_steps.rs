@@ -1,7 +1,7 @@
 //! The hooks a route asks between the authentication and the input: its scopes, the outermost first.
 
 use indexmap::IndexMap;
-use seampact_family_rust::{HookMethodNames, HookRequest, RustNames, RustWriter};
+use seampact_family_rust::{HookMethodNames, HookRequest, HookValue, RustNames, RustWriter};
 use seampact_ir::{Operation, OperationScope, ValueSourceIn};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::IrLocation;
@@ -33,9 +33,7 @@ pub(super) struct AccessPlan<'run, 'plan> {
     operation: &'run Operation,
     at: &'plan IrLocation,
     /// The variables of the route a question may borrow, by the field that takes each.
-    locals: IndexMap<String, String>,
-    /// The caller is an `Option`, which lends its value otherwise.
-    has_guests: bool,
+    locals: IndexMap<String, HookValue>,
 }
 
 impl<'run, 'plan> AccessPlan<'run, 'plan> {
@@ -47,11 +45,16 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
         caller: &Caller<'_>,
     ) -> Self {
         let mut locals = IndexMap::new();
-        let mut has_guests = false;
 
         if let Caller::Authenticated { guests, .. } = caller {
-            locals.insert(PRINCIPAL_FIELD.to_owned(), PRINCIPAL_FIELD.to_owned());
-            has_guests = *guests != Guests::None;
+            let variable = PRINCIPAL_FIELD.to_owned();
+            let principal = if *guests == Guests::None {
+                HookValue::Owned(variable)
+            } else {
+                HookValue::Optional(variable)
+            };
+
+            locals.insert(PRINCIPAL_FIELD.to_owned(), principal);
         }
 
         Self {
@@ -60,7 +63,6 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             operation,
             at,
             locals,
-            has_guests,
         }
     }
 
@@ -100,9 +102,10 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             id_local.clone(),
             self.path_reader(scope.source.name.as_deref()?)?,
         )];
-        let fields = self.question(hook, &[("id", id_local)], at, refusals)?;
+        let fields = self.question(hook, &[("id", HookValue::Owned(id_local))], at, refusals)?;
 
-        self.locals.insert(answer.to_owned(), answer.to_owned());
+        self.locals
+            .insert(answer.to_owned(), HookValue::Owned(answer.to_owned()));
 
         Some(AccessStep {
             hook,
@@ -131,7 +134,7 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
     fn question(
         &self,
         hook: &HookMethodNames,
-        own: &[(&str, String)],
+        own: &[(&str, HookValue)],
         at: &IrLocation,
         refusals: &mut Refusals,
     ) -> Option<Vec<(String, String)>> {
@@ -144,16 +147,11 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
                 continue;
             }
 
-            let local = own
+            let given = own
                 .iter()
-                .find_map(|(own_name, local)| (*own_name == name).then_some(local))
+                .find_map(|(own_name, value)| (*own_name == name).then_some(value))
                 .or_else(|| self.locals.get(name));
-            let value = if self.has_guests && name == PRINCIPAL_FIELD {
-                Some(format!("{PRINCIPAL_FIELD}.as_ref()"))
-            } else {
-                field.value_of(local.map(String::as_str))
-            };
-            let Some(value) = value else {
+            let Some(value) = field.value_of(given) else {
                 refusals.inconsistent(
                     QUESTION_FIELD_MISSING,
                     &format!("Nothing gives the '{name}' the hook '{}' asks", hook.method),

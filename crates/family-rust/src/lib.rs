@@ -19,9 +19,9 @@ mod rust_writer;
 mod schemas_module;
 mod validate_module;
 
-pub use contract_module::contract_module;
+pub use contract_module::{contract_module, requirement_params_table};
 pub use handlers_module::handlers_module;
-pub use hooks_module::{HookRequest, HookRequestField, hook_requests, hooks_module};
+pub use hooks_module::{HookRequest, HookRequestField, HookValue, hook_requests, hooks_module};
 pub use module_lints::MODULE_LINTS;
 pub use operations_module::operations_module;
 pub use rules_module::{rules_module, takes_input_rules};

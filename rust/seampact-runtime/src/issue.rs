@@ -135,8 +135,15 @@ impl Issues {
         }
     }
 
-    pub(crate) fn iter(&self) -> impl Iterator<Item = &Issue> {
-        self.issues.iter()
+    /// Where the issues are, for a message that tells no value.
+    pub(crate) fn quoted_pointers(&self) -> String {
+        let pointers: Vec<String> = self
+            .issues
+            .iter()
+            .map(|issue| format!("'{}'", issue.pointer))
+            .collect();
+
+        pointers.join(", ")
     }
 
     /// The issues as the `issues` datum of an invalid request.

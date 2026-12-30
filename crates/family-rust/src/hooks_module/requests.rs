@@ -14,6 +14,9 @@ use crate::rust_names::HookMethodNames;
 use crate::rust_types::TEXT;
 use crate::rust_writer::RustWriter;
 
+/// The type of a text a question borrows.
+const BORROWED_TEXT: &str = "&'request str";
+
 /// The struct a hook is asked with.
 pub struct HookRequest {
     /// What it asks, for its comment.
@@ -21,6 +24,17 @@ pub struct HookRequest {
     fields: Vec<HookRequestField>,
     /// The type parameters: the app's value of each scope the struct holds.
     scope_values: Vec<String>,
+}
+
+/// What a route has for a field of a question, as the text of a Rust expression.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum HookValue {
+    /// The value itself, which the question borrows unless its field takes a copy.
+    Owned(String),
+    /// A reference to the value.
+    Borrowed(String),
+    /// An `Option` of the value.
+    Optional(String),
 }
 
 /// A field of what a hook is asked with.
@@ -39,17 +53,22 @@ impl HookRequestField {
         &self.name
     }
 
-    /// The field's value, from the variable `local` of the operation's value; none for a field every operation fills,
-    /// without a local.
+    /// The field's value, from what the operation has for it; none for a field every operation fills, without a value.
     #[must_use]
-    pub fn value_of(&self, local: Option<&str>) -> Option<String> {
-        let value = local.map(|local| {
-            if self.type_text.starts_with('&') {
-                format!("&{local}")
-            } else {
-                local.to_owned()
+    pub fn value_of(&self, given: Option<&HookValue>) -> Option<String> {
+        let is_lent = self.type_text.starts_with('&');
+        let value = match given {
+            Some(HookValue::Optional(value)) if self.type_text == BORROWED_TEXT => {
+                return Some(format!("{value}.as_deref()"));
             }
-        });
+            Some(HookValue::Optional(value)) if is_lent => {
+                return Some(format!("{value}.as_ref()"));
+            }
+            Some(HookValue::Optional(value)) => return Some(value.clone()),
+            Some(HookValue::Owned(value)) if is_lent => Some(format!("&{value}")),
+            Some(HookValue::Owned(value) | HookValue::Borrowed(value)) => Some(value.clone()),
+            None => None,
+        };
 
         match (self.presence, value) {
             (Presence::Always, value) => value,
@@ -525,7 +544,7 @@ impl<'run> HooksModule<'run> {
         let plain = self.types.plain_type(type_use, at, self.refusals);
 
         match plain.as_str() {
-            TEXT => "&'request str".to_owned(),
+            TEXT => BORROWED_TEXT.to_owned(),
             "i64" | "f64" | "bool" => plain,
             _ => format!("&'request {plain}"),
         }

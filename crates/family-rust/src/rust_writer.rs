@@ -111,6 +111,30 @@ impl RustWriter {
         write_value(self, &format!("    {type_name} ="));
     }
 
+    /// Writes a declaration of the type `type_name<argument>`, whose argument `rustfmt` moves to its own line first.
+    pub(crate) fn generic_declaration(
+        &mut self,
+        name: &str,
+        type_name: &str,
+        argument: &str,
+        write_value: impl FnOnce(&mut Self, &str),
+    ) {
+        let on_one_line = format!("{type_name}<{argument}>");
+        // `rustfmt` keeps one column free after the bracket.
+        let opening_and_column = format!("pub(super) static {name}: {type_name}< ");
+        let head = format!("pub(super) static {name}: {on_one_line} =");
+
+        if self.fits(&head) || !self.fits(&opening_and_column) {
+            self.declaration(name, &on_one_line, write_value);
+
+            return;
+        }
+
+        self.line(opening_and_column.trim_end());
+        self.indented(|below| below.line(&format!("{argument},")));
+        write_value(self, "> =");
+    }
+
     /// Writes `body` one level deeper.
     pub fn indented(&mut self, body: impl FnOnce(&mut Self)) {
         self.depth += 1;

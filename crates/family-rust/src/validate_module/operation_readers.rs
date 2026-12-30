@@ -1,9 +1,9 @@
 //! The readers of the `operations` types, and the function that validates the whole request of an operation.
 
-use indexmap::IndexSet;
+use indexmap::{IndexMap, IndexSet};
 use seampact_code_model::is_nullable;
 use seampact_diagnostics::InternalError;
-use seampact_ir::{Operation, OperationInput, Param, ValueSourceIn};
+use seampact_ir::{ContractIr, Operation, OperationInput, Param, Requirement, ValueSourceIn};
 use seampact_plan::paging::{PagingEntry, paging_entry};
 use seampact_plan::validators::{BodyPlan, ObjectPlan, OperationInputPlan, UnknownKeys};
 use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
@@ -118,6 +118,17 @@ impl<'run> ValidateModule<'run> {
         let paging = self.paging(operation, &at);
 
         self.input_reader(&input.input, &parts, body.as_ref(), paging.as_ref());
+
+        if let (Some(body), Some(declared)) = (&plan.body, &operation.input) {
+            self.proof_readers(
+                operation,
+                body,
+                declared,
+                &at.below(&["input"]),
+                &input.input,
+            )?;
+        }
+
         self.operation_function(function, &input.input);
 
         Ok(())
@@ -257,6 +268,72 @@ impl<'run> ValidateModule<'run> {
         })
     }
 
+    /// Writes, for each rule of `operation` with a proof, the function that reads the proof alone: the rule is asked
+    /// before the body is validated.
+    fn proof_readers(
+        &mut self,
+        operation: &'run Operation,
+        plan: &BodyPlan,
+        declared: &OperationInput,
+        at: &IrLocation,
+        type_name: &str,
+    ) -> Result<(), InternalError> {
+        let rules = rules_with_proofs(self.ir, operation);
+        let proofs = declared.proofs.as_deref().unwrap_or_default();
+        let mut readers = Vec::with_capacity(rules.len());
+
+        for (rule, proof_name) in rules {
+            let declared_proof = plan
+                .proof_fields
+                .iter()
+                .zip(proofs)
+                .enumerate()
+                .find(|(_, (_, proof))| proof.name == proof_name);
+            let (Some(hook), Some((index, (field, proof)))) =
+                (self.names.hooks.rules.get(rule), declared_proof)
+            else {
+                continue;
+            };
+            let place = at.below_index("proofs", index).below(&["schema"]);
+            let call = self.member_call(field, &proof.schema, false, &place)?;
+            let plain_type = RustTypes::beside_schemas(self.ir, self.names).plain_type(
+                &proof.schema,
+                &place,
+                self.refusals,
+            );
+            let type_text = if is_nullable(&proof.schema) {
+                format!("Option<{plain_type}>")
+            } else {
+                plain_type
+            };
+
+            readers.push((hook.proof_reader(), type_text, call));
+        }
+
+        if readers.is_empty() {
+            return Ok(());
+        }
+
+        self.impl_of(type_name, |methods| {
+            for (index, (reader, type_text, call)) in readers.iter().enumerate() {
+                if index > 0 {
+                    methods.blank_line();
+                }
+
+                write_lone_reader(methods, reader, type_text, |body| {
+                    body.blank_line();
+                    body.line("let Ok(object) = InputValue::body(request).object(issues) else {");
+                    body.indented(|refusal| refusal.line("return Err(found);"));
+                    body.line("};");
+                    body.blank_line();
+                    body.lines(&call.bound_to("let value =", STATEMENT_INDENT));
+                });
+            }
+        });
+
+        Ok(())
+    }
+
     /// The proofs are read from the members of the body: a `null` body would be accepted without them.
     fn refuse_nullable_body_with_proofs(&mut self, declared: &OperationInput, at: &IrLocation) {
         let has_proofs = declared
@@ -373,12 +450,41 @@ fn write_lone_reader(
     methods.line("}");
 }
 
-/// The path parameters the hooks of `operation` are asked with: the ids of its scopes.
+/// The rules `operation` asks with a proof, each once, with the name of the proof.
+fn rules_with_proofs<'run>(
+    ir: &'run ContractIr,
+    operation: &'run Operation,
+) -> IndexMap<&'run str, &'run str> {
+    operation
+        .requires
+        .iter()
+        .filter_map(|requirement| {
+            let Requirement::Rule(asked) = requirement else {
+                return None;
+            };
+            let rule = asked.rule.as_str();
+            let proof = ir.rules.get(rule)?.proof.as_ref()?;
+
+            Some((rule, proof.name.as_str()))
+        })
+        .collect()
+}
+
+/// The path parameters the hooks of `operation` are asked with: the ids of its scopes, and the subjects of its rights.
 fn path_params_of_hooks(operation: &Operation) -> IndexSet<&str> {
+    let subjects = operation.requires.iter().filter_map(|requirement| {
+        let Requirement::Right(asked) = requirement else {
+            return None;
+        };
+
+        asked.subject.as_ref().map(|subject| &subject.source)
+    });
+
     operation
         .scopes
         .iter()
         .map(|scope| &scope.source)
+        .chain(subjects)
         .filter(|source| source.r#in == ValueSourceIn::Path)
         .filter_map(|source| source.name.as_deref())
         .collect()
