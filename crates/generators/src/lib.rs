@@ -8,6 +8,7 @@ use seampact_family_node_server::{EXPRESS, HONO};
 use seampact_gen_adonis::ADONIS;
 use seampact_gen_angular::ANGULAR;
 use seampact_gen_api_platform::API_PLATFORM;
+use seampact_gen_axum::AXUM;
 use seampact_gen_class_validator::CLASS_VALIDATOR;
 use seampact_gen_drf::DRF;
 use seampact_gen_fastapi::FASTAPI;
@@ -54,5 +55,6 @@ pub fn registry() -> Registry {
         &FASTAPI,
         &NINJA,
         &DRF,
+        &AXUM,
     ])
 }

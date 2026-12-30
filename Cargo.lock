@@ -2555,6 +2555,7 @@ dependencies = [
  "seampact-gen-adonis",
  "seampact-gen-angular",
  "seampact-gen-api-platform",
+ "seampact-gen-axum",
  "seampact-gen-class-validator",
  "seampact-gen-drf",
  "seampact-gen-fastapi",

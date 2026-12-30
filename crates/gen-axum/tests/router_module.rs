@@ -393,6 +393,9 @@ fn the_router_compiles_and_serves_requests() -> TestResult {
         &check_format(
             &root,
             &[
+                "src/tasks/mod.rs",
+                "src/welcome/mod.rs",
+                "src/guarded/mod.rs",
                 "src/tasks/router.rs",
                 "src/welcome/router.rs",
                 "src/guarded/router.rs",
