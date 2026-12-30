@@ -47,7 +47,7 @@ jobs:
             ^fixtures/expected/cli/
             ^jvm/seampact-spring-runtime/src/generatedCode/generated/java/
             ^php/(laravel|symfony)/tests/fixtures/generated/
-            ^python/[^/]+/[^/]+/(golden|generated)/
+            ^python/[^/]+/[^/]+/generated/
       # The shared filter counts docs/ and the site package as documentation no lane reads; this lane reads both.
       - name: Detect a change to docs/ or the site package
         id: decide
