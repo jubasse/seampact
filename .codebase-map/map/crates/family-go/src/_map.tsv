@@ -265,6 +265,7 @@ sym	crates/family-go/src/lib.rs	go_value	module	private
 sym	crates/family-go/src/lib.rs	go_writer	module	private		
 sym	crates/family-go/src/lib.rs	handlers_module	module	private		
 sym	crates/family-go/src/lib.rs	name_scope	module	private		
+sym	crates/family-go/src/lib.rs	new_checks	module	private		
 sym	crates/family-go/src/lib.rs	operation_names	module	private		
 sym	crates/family-go/src/lib.rs	operations_module	module	private		
 sym	crates/family-go/src/lib.rs	reached_schemas	module	private		
@@ -284,6 +285,9 @@ sym	crates/family-go/src/name_scope.rs	place_text	function	private	3	The place `
 sym	crates/family-go/src/name_scope.rs	planned_identifier	function	pub(crate)		The Go identifier of a name the contract plans; none when it is refused.
 sym	crates/family-go/src/name_scope.rs	status_identifier	function	pub(crate)	2	[`wire_identifier`], for a name that ends with the `status` of a response.
 sym	crates/family-go/src/name_scope.rs	wire_identifier	function	pub(crate)		The Go identifier of the item of `kind` the contract calls `wire_name`; none when it has no word, which is refused.
+file	crates/family-go/src/new_checks.rs	What `New` refuses whatever the framework, as a declaration of the file that declares `New`.
+sym	crates/family-go/src/new_checks.rs	write_new_checks	function	pub		Writes `newProblems`, which `New` calls with the version of the generator.
+sym	crates/family-go/src/new_checks.rs	write_nil_check	function	private	3	Adds the problem `message` when `argument` is nil, or holds a nil pointer.
 file	crates/family-go/src/operation_names.rs	The Go names of the types of an api's operations and errors, in the package its server is written to.
 sym	crates/family-go/src/operation_names.rs	BODY_FIELD	constant	pub(crate)		The field of a response that holds its body.
 sym	crates/family-go/src/operation_names.rs	ENDPOINTS_KIND	constant	private		

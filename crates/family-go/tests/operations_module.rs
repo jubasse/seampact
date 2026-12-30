@@ -8,7 +8,7 @@ use seampact_code_model::{access_identity, principal_schema};
 use seampact_family_go::{
     CheckFunctions, CloneFunctions, GoImports, GoNames, GoWriter, RUNTIME_PACKAGE, ReadFunctions,
     ServerPackage, contract_tables, errors_module, go_file, go_names, handlers_module,
-    operations_module, rules_module, schemas_module,
+    operations_module, rules_module, schemas_module, write_new_checks,
 };
 use seampact_ir::{ContractIr, SchemaId};
 use seampact_plan::server_forms::Refusals;
@@ -55,7 +55,7 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
 
     let (reads, principals) = printed_reads(ir, &names, &mut refusals)?;
     let files = Printed {
-        doors: doors(&names, &operations, &principals),
+        doors: doors(ir, &names, &operations, &principals),
         reads,
         handlers: handlers_module(ir, &names, PACKAGE),
         rules: rules_module(ir, &names, PACKAGE, &mut refusals),
@@ -107,11 +107,19 @@ fn printed_reads(
 }
 
 /// The exported functions through which the tests of `go/familytest` reach the unexported methods.
-fn doors(names: &GoNames, operations: &str, principals: &[String]) -> String {
+fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[String]) -> String {
     let mut imports = GoImports::default();
     let mut writer = GoWriter::new();
 
     imports.module(RUNTIME_PACKAGE);
+    write_new_checks(ir, &mut imports, &mut writer);
+
+    writer.blank_line();
+    writer.line("// NewProblems is one error of every problem New finds whatever the framework.");
+    writer.block(
+        "func NewProblems(generator string, handlers Handlers, store seampact.IdempotencyStore) error",
+        |body| body.line("return errors.Join(newProblems(generator, handlers, store)...)"),
+    );
 
     writer.blank_line();
     writer.line("// Operations are the contract's operations.");
