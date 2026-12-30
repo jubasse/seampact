@@ -81,69 +81,11 @@ sym	crates/code-model/src/asked_requirements.rs	requirement_names	function	pub		
 sym	crates/code-model/src/asked_requirements.rs	unauthenticated_codes	function	pub		The denial codes the operations of `identity_id` declare for a missing or refused credential.
 file	crates/code-model/src/checked_types.rs	The schemas and the enums whose values the boundary checks.
 sym	crates/code-model/src/checked_types.rs	CheckedTypes	struct	pub		The types of the requests, and two more the generated readers convert: the principals, which the app's hook answers, and the parameters t...
-sym	crates/code-model/src/checked_types.rs	CheckedTypes	struct	pub		The types of the requests, and two more the generated readers convert: the principals, which the app's hook answers, and the parameters t...
-sym	crates/code-model/src/checked_types.rs	CheckedTypes	struct	pub		The types of the requests, and two more the generated readers convert: the principals, which the app's hook answers, and the parameters t...
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_enum_or_schema	method	private	3	Adds the enum a value or its items have, or gives the schema they have.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_enum_or_schema	method	private	3	Adds the enum a value or its items have, or gives the schema they have.
 sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_enum_or_schema	method	private	3	Adds the enum a value or its items have, or gives the schema they have.
 sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_read_beside_requests	method	private	2	Adds what the principals and the parameters of requirements the operations ask hold, themselves included.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_read_beside_requests	method	private	2	Adds what the principals and the parameters of requirements the operations ask hold, themselves included.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_read_beside_requests	method	private	2	Adds what the principals and the parameters of requirements the operations ask hold, themselves included.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_enum	method	pub		Whether the boundary checks the values of the enum `enum_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_enum	method	pub		Whether the boundary checks the values of the enum `enum_id`.
 sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_enum	method	pub		Whether the boundary checks the values of the enum `enum_id`.
 sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_schema	method	pub		Whether the boundary checks the values of the schema `schema_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_schema	method	pub		Whether the boundary checks the values of the schema `schema_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_schema	method	pub		Whether the boundary checks the values of the schema `schema_id`.
 sym	crates/code-model/src/checked_types.rs	CheckedTypes.new	method	pub		The types of `ir` the boundary checks.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.new	method	pub		The types of `ir` the boundary checks.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.new	method	pub		The types of `ir` the boundary checks.
-sym	crates/code-model/src/checked_types.rs	params_schema	function	private	2	The schema of the parameters `requirement` gives, if any.
-sym	crates/code-model/src/checked_types.rs	params_schema	function	private	2	The schema of the parameters `requirement` gives, if any.
-sym	crates/code-model/src/checked_types.rs	params_schema	function	private	2	The schema of the parameters `requirement` gives, if any.
-file	crates/code-model/src/checked_types.rs	The schemas and the enums whose values the boundary checks.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes	struct	pub		The types of the requests, and two more the generated readers convert: the principals, which the app's hook answers, and the parameters t...
-sym	crates/code-model/src/checked_types.rs	CheckedTypes	struct	pub		The types of the requests, and two more the generated readers convert: the principals, which the app's hook answers, and the parameters t...
-sym	crates/code-model/src/checked_types.rs	CheckedTypes	struct	pub		The types of the requests, and two more the generated readers convert: the principals, which the app's hook answers, and the parameters t...
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_enum_or_schema	method	private	3	Adds the enum a value or its items have, or gives the schema they have.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_enum_or_schema	method	private	3	Adds the enum a value or its items have, or gives the schema they have.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_enum_or_schema	method	private	3	Adds the enum a value or its items have, or gives the schema they have.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_read_beside_requests	method	private	2	Adds what the principals and the parameters of requirements the operations ask hold, themselves included.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_read_beside_requests	method	private	2	Adds what the principals and the parameters of requirements the operations ask hold, themselves included.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_read_beside_requests	method	private	2	Adds what the principals and the parameters of requirements the operations ask hold, themselves included.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_enum	method	pub		Whether the boundary checks the values of the enum `enum_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_enum	method	pub		Whether the boundary checks the values of the enum `enum_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_enum	method	pub		Whether the boundary checks the values of the enum `enum_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_schema	method	pub		Whether the boundary checks the values of the schema `schema_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_schema	method	pub		Whether the boundary checks the values of the schema `schema_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_schema	method	pub		Whether the boundary checks the values of the schema `schema_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.new	method	pub		The types of `ir` the boundary checks.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.new	method	pub		The types of `ir` the boundary checks.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.new	method	pub		The types of `ir` the boundary checks.
-sym	crates/code-model/src/checked_types.rs	params_schema	function	private	2	The schema of the parameters `requirement` gives, if any.
-sym	crates/code-model/src/checked_types.rs	params_schema	function	private	2	The schema of the parameters `requirement` gives, if any.
-sym	crates/code-model/src/checked_types.rs	params_schema	function	private	2	The schema of the parameters `requirement` gives, if any.
-file	crates/code-model/src/checked_types.rs	The schemas and the enums whose values the boundary checks.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes	struct	pub		The types of the requests, and two more the generated readers convert: the principals, which the app's hook answers, and the parameters t...
-sym	crates/code-model/src/checked_types.rs	CheckedTypes	struct	pub		The types of the requests, and two more the generated readers convert: the principals, which the app's hook answers, and the parameters t...
-sym	crates/code-model/src/checked_types.rs	CheckedTypes	struct	pub		The types of the requests, and two more the generated readers convert: the principals, which the app's hook answers, and the parameters t...
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_enum_or_schema	method	private	3	Adds the enum a value or its items have, or gives the schema they have.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_enum_or_schema	method	private	3	Adds the enum a value or its items have, or gives the schema they have.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_enum_or_schema	method	private	3	Adds the enum a value or its items have, or gives the schema they have.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_read_beside_requests	method	private	2	Adds what the principals and the parameters of requirements the operations ask hold, themselves included.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_read_beside_requests	method	private	2	Adds what the principals and the parameters of requirements the operations ask hold, themselves included.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.add_read_beside_requests	method	private	2	Adds what the principals and the parameters of requirements the operations ask hold, themselves included.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_enum	method	pub		Whether the boundary checks the values of the enum `enum_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_enum	method	pub		Whether the boundary checks the values of the enum `enum_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_enum	method	pub		Whether the boundary checks the values of the enum `enum_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_schema	method	pub		Whether the boundary checks the values of the schema `schema_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_schema	method	pub		Whether the boundary checks the values of the schema `schema_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.has_schema	method	pub		Whether the boundary checks the values of the schema `schema_id`.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.new	method	pub		The types of `ir` the boundary checks.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.new	method	pub		The types of `ir` the boundary checks.
-sym	crates/code-model/src/checked_types.rs	CheckedTypes.new	method	pub		The types of `ir` the boundary checks.
-sym	crates/code-model/src/checked_types.rs	params_schema	function	private	2	The schema of the parameters `requirement` gives, if any.
-sym	crates/code-model/src/checked_types.rs	params_schema	function	private	2	The schema of the parameters `requirement` gives, if any.
 sym	crates/code-model/src/checked_types.rs	params_schema	function	private	2	The schema of the parameters `requirement` gives, if any.
 file	crates/code-model/src/class_file.rs	The class names one generated file writes, and the import lines they need.
 sym	crates/code-model/src/class_file.rs	PhpClassFile	struct	pub		One generated file holding one class-like type: its namespace and the import lines its names need.
