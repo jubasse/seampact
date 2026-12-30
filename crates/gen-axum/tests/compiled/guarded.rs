@@ -8,14 +8,18 @@ use axum::Router;
 use axum::body::{Body, to_bytes};
 use axum::http::Request;
 use seampact_axum::Options;
-use seampact_runtime::{Authentication, Decision, Purpose, ScopeResolution};
+use seampact_runtime::{
+    Authentication, Decision, FieldDirection, Purpose, RequestPart, ScopeResolution, Violation,
+};
 use serde_json::{Value, json};
 use served_api::guarded::handlers::*;
 use served_api::guarded::hooks::*;
 use served_api::guarded::operations::*;
 use served_api::guarded::router::router;
-use served_api::guarded::rules::TasksInputRules;
-use served_api::guarded::schemas::{ApiForbiddenParams, Channel, Task, TaskState, UserPrincipal};
+use served_api::guarded::rules::{InputRuleResult, TasksInputRules};
+use served_api::guarded::schemas::{
+    ApiForbiddenParams, Channel, Role, Task, TaskState, UserPrincipal,
+};
 use tower::ServiceExt;
 
 const CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-000000000001";
@@ -26,14 +30,21 @@ const UNREADABLE_CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-000000000
 const READ_ONLY_CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-0000000000aa";
 /// The hook cannot tell the caller's roles in it.
 const ROLELESS_CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-0000000000bb";
+/// The caller is an editor in it, and no owner.
+const EDITED_CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-0000000000cc";
 const TASK: &str = "/tasks/20000000-0000-4000-8000-000000000002";
 /// Another user's.
 const FOREIGN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000aa";
+/// The caller may change it, and not its effort.
+const PLANNED_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000cc";
+/// The hook cannot tell who may change its effort.
+const EFFORTLESS_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000bb";
 const HIDDEN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000ff";
 const WORKSPACE: &str = "/v1/workspaces/30000000-0000-4000-8000-000000000001";
 const HIDDEN_WORKSPACE: &str = "/v1/workspaces/30000000-0000-4000-8000-0000000000ff";
 const READ_ONLY: &str = "the read-only channel";
 const ROLELESS: &str = "the roleless channel";
+const EDITED: &str = "the edited channel";
 const ADA: &str = "00000000-0000-4000-8000-000000000001";
 
 type TestResult = Result<(), Box<dyn Error>>;
@@ -115,6 +126,14 @@ impl TasksEndpoints for App {
         Ok(task(input.path.task_id, format!("for {assignee} in {channel}")).into())
     }
 
+    async fn create_task(
+        &self,
+        _: CreateTaskContext<Membership>,
+        input: CreateTaskInput,
+    ) -> Result<CreateTaskResult, CreateTaskErrors> {
+        Ok(task(ADA.to_owned(), input.body.title).into())
+    }
+
     async fn purge_task(
         &self,
         _: PurgeTaskContext<Membership>,
@@ -136,7 +155,11 @@ impl TasksEndpoints for App {
         _: ReviseContext<Membership>,
         input: ReviseInput,
     ) -> Result<ReviseResult, ReviseErrors> {
-        Ok(task(input.path.task_id, format!("over {}", input.headers.if_match)).into())
+        Ok(task(
+            input.path.task_id,
+            format!("over {}", input.headers.if_match),
+        )
+        .into())
     }
 
     async fn wipe(
@@ -167,6 +190,17 @@ impl Hooks {
         if let Ok(mut asked) = self.asked.lock() {
             asked.push(question);
         }
+    }
+}
+
+/// What the hook of a right tells of why it is asked: nothing when the operation itself asks.
+fn asked_member(purpose: Purpose) -> String {
+    match purpose {
+        Purpose::Field {
+            pointer,
+            direction: FieldDirection::Input,
+        } => format!(" to send {pointer}"),
+        _ => String::new(),
     }
 }
 
@@ -232,6 +266,9 @@ impl TasksHooks for Hooks {
             "bb" => ScopeResolution::Resolved(Membership {
                 channel_name: ROLELESS.to_owned(),
             }),
+            "cc" => ScopeResolution::Resolved(Membership {
+                channel_name: EDITED.to_owned(),
+            }),
             _ => ScopeResolution::Resolved(Membership {
                 channel_name: "the channel".to_owned(),
             }),
@@ -242,13 +279,18 @@ impl TasksHooks for Hooks {
         &self,
         request: DecideRightRoles<'_, Membership>,
     ) -> Decision<RightRolesDenial> {
-        assert_eq!(request.purpose, Purpose::Route);
-        self.hear(format!("roles {:?}", request.params.allowed));
+        let allowed = &request.params.allowed;
+        let member = asked_member(request.purpose);
+
+        self.hear(format!("roles {allowed:?}{member}"));
 
         match request.channel_scope.channel_name.as_str() {
-            READ_ONLY => Decision::Deny(RightRolesDenial::ApiForbidden(ApiForbiddenParams {
-                pointer: None,
-            })),
+            EDITED if allowed.contains(&Role::Editor) => Decision::Allow,
+            READ_ONLY | EDITED => {
+                Decision::Deny(RightRolesDenial::ApiForbidden(ApiForbiddenParams {
+                    pointer: None,
+                }))
+            }
             ROLELESS => Decision::Internal("the roles are gone".into()),
             _ => Decision::Allow,
         }
@@ -264,6 +306,23 @@ impl TasksHooks for Hooks {
 
         match request.proof {
             "expired" => Decision::Deny(RuleRecentAuthDenial::ApiReauthenticationRequired),
+            _ => Decision::Allow,
+        }
+    }
+
+    async fn decide_right_tasks_see_effort(
+        &self,
+        request: DecideRightTasksSeeEffort<'_, Membership>,
+    ) -> Decision<RightTasksSeeEffortDenial> {
+        let task = ending(request.subject_id);
+
+        self.hear(format!("effort {task}{}", asked_member(request.purpose)));
+
+        match task {
+            "cc" => Decision::Deny(RightTasksSeeEffortDenial::ApiForbidden(
+                ApiForbiddenParams { pointer: None },
+            )),
+            "bb" => Decision::Internal("the efforts are gone".into()),
             _ => Decision::Allow,
         }
     }
@@ -284,9 +343,18 @@ impl TasksHooks for Hooks {
     }
 }
 
+/// Refuses the title `frozen`.
 struct Rules;
 
-impl TasksInputRules for Rules {}
+impl TasksInputRules for Rules {
+    async fn create_task(&self, input: &CreateTaskInput) -> InputRuleResult {
+        if input.body.title == "frozen" {
+            return Ok(vec![Violation::new(RequestPart::Body, "/title", "frozen")]);
+        }
+
+        Ok(Vec::new())
+    }
+}
 
 struct Answer {
     status: u16,
@@ -439,6 +507,8 @@ async fn the_outermost_scope_is_resolved_first_and_lent_to_the_next() -> TestRes
 
 const CHANNEL_ASKED: &str = "false channel 01 for 01 in None";
 const ROLES_ASKED: &str = "roles [Owner, Editor]";
+const NEW_EFFORT_ASKED: &str = "roles [Owner] to send /effort";
+const TITLE_ASKED: &str = "roles [Owner] to send /title";
 
 /// The body of a change the contract takes.
 fn change() -> Option<Value> {
@@ -470,7 +540,10 @@ async fn an_allowed_right_lets_the_request_through() -> TestResult {
     );
 
     assert_eq!(amended.status, 200, "{}", amended.body);
-    assert_eq!(amended.asked, [CHANNEL_ASKED, &format!("update {ADA}")]);
+    assert_eq!(
+        amended.asked,
+        [CHANNEL_ASKED, &format!("update {ADA}"), TITLE_ASKED]
+    );
 
     Ok(())
 }
@@ -615,6 +688,83 @@ async fn a_denied_right_is_refused_before_an_absent_version() -> TestResult {
     let answer = answer("PATCH", &path, change()).await?;
 
     assert_refused(&answer, 403, "api.forbidden", None);
+
+    Ok(())
+}
+
+/// Asserts the 403 of a caller who may not send the member at `pointer`.
+fn assert_member_refused(answer: &Answer, pointer: &str) {
+    assert_refused(answer, 403, "api.forbidden", None);
+    assert_eq!(answer.body["pointer"], pointer, "{}", answer.body);
+}
+
+#[tokio::test]
+async fn the_right_of_a_restricted_member_is_asked_when_it_is_sent() -> TestResult {
+    let with_effort = || Some(json!({ "title": "Estimated", "effort": 3 }));
+    let without_effort = Some(json!({ "title": "Estimated" }));
+    let owner = answer("POST", &format!("{CHANNEL}/tasks"), with_effort()).await?;
+    let editor = answer("POST", &format!("{EDITED_CHANNEL}/tasks"), with_effort()).await?;
+    let not_sent = answer("POST", &format!("{EDITED_CHANNEL}/tasks"), without_effort).await?;
+
+    assert_eq!(owner.status, 201, "{}", owner.body);
+    assert_eq!(owner.asked[1..], [ROLES_ASKED, NEW_EFFORT_ASKED]);
+    assert_member_refused(&editor, "/effort");
+    assert_eq!(editor.asked[1..], [ROLES_ASKED, NEW_EFFORT_ASKED]);
+    assert_eq!(not_sent.status, 201, "{}", not_sent.body);
+    assert_eq!(not_sent.asked[1..], [ROLES_ASKED]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_restricted_member_is_refused_between_the_400_of_the_body_and_the_rules() -> TestResult {
+    let path = format!("{EDITED_CHANNEL}/tasks");
+    let wrong_body = answer("POST", &path, Some(json!({ "effort": 3 }))).await?;
+    let frozen = answer(
+        "POST",
+        &path,
+        Some(json!({ "title": "frozen", "effort": 3 })),
+    )
+    .await?;
+    let only_frozen = answer("POST", &path, Some(json!({ "title": "frozen" }))).await?;
+    let issue = json!({ "pointer": "/title", "rule": "required" });
+
+    assert_refused(&wrong_body, 400, "api.schema_invalid", Some(issue));
+    assert_eq!(wrong_body.asked[1..], [ROLES_ASKED]);
+    assert_member_refused(&frozen, "/effort");
+    assert_eq!(only_frozen.status, 400, "{}", only_frozen.body);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn the_rights_of_restricted_members_are_asked_in_their_order_until_the_first_denial()
+-> TestResult {
+    let body = || Some(json!({ "title": "Renamed", "effort": 3, "expectedVersion": 1 }));
+    let amend = |channel: &str, task: &str| format!("{channel}{task}/amend");
+    let allowed = answer("PATCH", &amend(CHANNEL, TASK), body()).await?;
+    let no_effort = answer("PATCH", &amend(EDITED_CHANNEL, PLANNED_TASK), body()).await?;
+    let no_title = answer("PATCH", &amend(EDITED_CHANNEL, TASK), body()).await?;
+
+    assert_eq!(allowed.status, 200, "{}", allowed.body);
+    assert_eq!(
+        allowed.asked[2..],
+        ["effort 02 to send /effort", TITLE_ASKED]
+    );
+    assert_member_refused(&no_effort, "/effort");
+    assert_eq!(no_effort.asked[2..], ["effort cc to send /effort"]);
+    assert_member_refused(&no_title, "/title");
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_hook_of_a_restricted_member_that_fails_is_the_500() -> TestResult {
+    let body = Some(json!({ "effort": 3, "expectedVersion": 1 }));
+    let answer = answer("PATCH", &format!("{CHANNEL}{EFFORTLESS_TASK}"), body).await?;
+
+    assert_refused(&answer, 500, "api.internal", None);
+    assert!(!answer.body.to_string().contains("effort"));
 
     Ok(())
 }

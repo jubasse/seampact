@@ -56,7 +56,10 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         }
     ));
 
-    if matches!(route.caller, Caller::Authenticated { .. }) || !route.access_steps.is_empty() {
+    if matches!(route.caller, Caller::Authenticated { .. })
+        || !route.access_steps.is_empty()
+        || !route.member_steps.is_empty()
+    {
         steps.line("let hook_request = HookRequest::new(&parts);");
     }
 
@@ -103,6 +106,14 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         &["&request".to_owned()],
         ")?;",
     );
+
+    if !route.member_steps.is_empty() {
+        steps.blank_line();
+
+        for step in &route.member_steps {
+            step.write(steps, route, bounds);
+        }
+    }
 
     if route.takes_input_rules {
         steps.awaited_call_after(

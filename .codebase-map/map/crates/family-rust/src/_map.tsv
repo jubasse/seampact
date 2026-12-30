@@ -23,7 +23,7 @@ sym	crates/family-rust/src/contract_module.rs	ContractModule.api	method	private	
 sym	crates/family-rust/src/contract_module.rs	ContractModule.codes_of_role	method	private	3	The codes the operations answer `role` with, in the order first met.
 sym	crates/family-rust/src/contract_module.rs	ContractModule.declared_format	method	private	2	
 sym	crates/family-rust/src/contract_module.rs	ContractModule.error_format	method	private	2	Writes the format of the api's errors.
-sym	crates/family-rust/src/contract_module.rs	ContractModule.operation	method	private	16	
+sym	crates/family-rust/src/contract_module.rs	ContractModule.operation	method	private	17	
 sym	crates/family-rust/src/contract_module.rs	ContractModule.refusal_entries	method	private	2	The codes of the refusals the boundary gives by itself.
 sym	crates/family-rust/src/contract_module.rs	ContractModule.table	method	private	9	Writes `table`, its value made in steps when it has additions.
 sym	crates/family-rust/src/contract_module.rs	ContractModule.version_header	method	private	2	The header the version of a write comes in, in lower case.

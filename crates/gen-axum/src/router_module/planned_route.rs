@@ -7,7 +7,7 @@ use seampact_family_rust::{
     takes_input_rules,
 };
 use seampact_ir::{
-    Access, ContractIr, HttpMethod, Identity, IdentityId, Operation, RefusedCredential,
+    Access, ContractIr, Direction, HttpMethod, Identity, IdentityId, Operation, RefusedCredential,
     Requirement, ValueSourceIn,
 };
 use seampact_plan::server_forms::{OPERATION_FIX, Refusals, is_signed};
@@ -19,6 +19,8 @@ use super::access_steps::{AccessPlan, AccessStep};
 const CORE_RELEASE: &str = "axum-2";
 /// The release of the target that serves the other forms.
 const LAST_RELEASE: &str = "axum-3";
+/// The segment of a field pointer that stands for each item of a list or a map.
+const EACH_ITEM: &str = "*";
 
 /// One operation, by the names its route calls.
 pub(super) struct PlannedRoute<'run> {
@@ -36,6 +38,8 @@ pub(super) struct PlannedRoute<'run> {
     pub(super) caller: Caller<'run>,
     /// The hooks asked after the authentication, in their order.
     pub(super) access_steps: Vec<AccessStep<'run>>,
+    /// The hooks asked for the restricted members a valid body sends, in their order.
+    pub(super) member_steps: Vec<AccessStep<'run>>,
     /// The variables of the app's values of its scopes, which the handler is given.
     pub(super) scope_values: Vec<&'run str>,
     /// Whether the version the request changes comes in a header, read before the input is validated.
@@ -110,6 +114,7 @@ pub(super) fn planned_route<'run>(
         outcomes: names.operation_outcomes.get(id)?,
         caller,
         access_steps,
+        member_steps: access.field_rights(refusals)?,
         scope_values: scope_value_names(names, operation)
             .map(|value| value.field.as_str())
             .collect(),
@@ -162,9 +167,12 @@ fn refuse_waiting_forms(
             CORE_RELEASE,
         ),
         (
-            !operation.field_rights.is_empty(),
+            operation
+                .field_rights
+                .iter()
+                .any(|field_right| field_right.direction == Direction::Output),
             "fieldRights",
-            "A member that asks a right",
+            "A member of a response that asks a right",
             "fieldRights",
             LAST_RELEASE,
         ),
@@ -209,6 +217,35 @@ fn refuse_waiting_forms(
             );
             is_served = false;
         }
+    }
+
+    refuse_unread_members(operation, at, refusals) && is_served
+}
+
+/// Refuses each restricted member of the request the router cannot look for, and answers whether there is none.
+fn refuse_unread_members(operation: &Operation, at: &IrLocation, refusals: &mut Refusals) -> bool {
+    let mut is_served = true;
+
+    for (index, field_right) in operation.field_rights.iter().enumerate() {
+        let at = at.below_index("fieldRights", index);
+
+        match &field_right.direction {
+            Direction::Input if field_right.pointer.split('/').any(|key| key == EACH_ITEM) => {
+                refusals.waiting_for_release(
+                    "fieldRight.pointer.items",
+                    "A right on a member of each item of a list or a map of the request",
+                    &at.below(&["pointer"]),
+                    LAST_RELEASE,
+                    OPERATION_FIX,
+                );
+            }
+            Direction::Unknown(unknown) => {
+                refusals.unknown_value(&at.below(&["direction"]), unknown.as_str());
+            }
+            Direction::Input | Direction::Output => continue,
+        }
+
+        is_served = false;
     }
 
     is_served

@@ -3,7 +3,9 @@
 use indexmap::{IndexMap, IndexSet};
 use seampact_code_model::is_nullable;
 use seampact_diagnostics::InternalError;
-use seampact_ir::{ContractIr, Operation, OperationInput, Param, Requirement, ValueSourceIn};
+use seampact_ir::{
+    ContractIr, Direction, Operation, OperationInput, Param, Requirement, ValueSourceIn,
+};
 use seampact_plan::paging::{PagingEntry, paging_entry};
 use seampact_plan::validators::{BodyPlan, ObjectPlan, OperationInputPlan, UnknownKeys};
 use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
@@ -470,7 +472,8 @@ fn rules_with_proofs<'run>(
         .collect()
 }
 
-/// The path parameters the hooks of `operation` are asked with: the ids of its scopes, and the subjects of its rights.
+/// The path parameters the hooks of `operation` are asked with: the ids of its scopes, and the subjects of its rights,
+/// those on a member of the request included.
 fn path_params_of_hooks(operation: &Operation) -> IndexSet<&str> {
     let subjects = operation.requires.iter().filter_map(|requirement| {
         let Requirement::Right(asked) = requirement else {
@@ -479,12 +482,19 @@ fn path_params_of_hooks(operation: &Operation) -> IndexSet<&str> {
 
         asked.subject.as_ref().map(|subject| &subject.source)
     });
+    let member_subjects = operation
+        .field_rights
+        .iter()
+        .filter(|field_right| field_right.direction == Direction::Input)
+        .filter_map(|field_right| field_right.subject.as_ref())
+        .map(|subject| &subject.source);
 
     operation
         .scopes
         .iter()
         .map(|scope| &scope.source)
         .chain(subjects)
+        .chain(member_subjects)
         .filter(|source| source.r#in == ValueSourceIn::Path)
         .filter_map(|source| source.name.as_deref())
         .collect()

@@ -75,7 +75,16 @@ impl<'run> CheckedTypes<'run> {
             .iter()
             .flat_map(|operation| &operation.requires)
             .filter_map(|requirement| params_schema(ir, requirement));
-        let mut pending: Vec<&str> = principals.chain(params).collect();
+        let member_params = ir
+            .operations
+            .iter()
+            .flat_map(|operation| &operation.field_rights)
+            .filter(|field_right| {
+                field_right.direction == Direction::Input && field_right.params.is_some()
+            })
+            .filter_map(|field_right| ir.rights.get(field_right.right.as_str())?.params.as_ref())
+            .map(SchemaId::as_str);
+        let mut pending: Vec<&str> = principals.chain(params).chain(member_params).collect();
 
         while let Some(schema_id) = pending.pop() {
             if !self.schemas.insert(schema_id) {

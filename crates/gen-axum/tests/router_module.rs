@@ -27,8 +27,14 @@ const GUARDED_TEST: &str = include_str!("compiled/guarded.rs");
 /// Where the service serves its api, before the paths of the contract.
 const MOUNT: &str = "/tasks-service";
 const SERVED_OPERATIONS: [&str; 4] = ["health", "getDraft", "getPreferences", "payments"];
-/// Those inside a scope; the last three ask a right or a rule.
-const GUARDED_OPERATIONS: [&str; 4] = ["getChannel", "assignTask", "purgeTask", "updateTask"];
+/// Those inside a scope; all but the first ask a right or a rule, and the last two another right for a member.
+const GUARDED_OPERATIONS: [&str; 5] = [
+    "getChannel",
+    "assignTask",
+    "purgeTask",
+    "createTask",
+    "updateTask",
+];
 /// Past the length at which each call that names an operation breaks.
 const LONGEST_OPERATION_NAME: usize = 60;
 
@@ -101,7 +107,20 @@ fn without_waiting_forms(operation: &mut Value) -> TestResult {
         members.remove("idempotency");
     }
 
-    *json_at_mut(operation, "/fieldRights")? = json!([]);
+    for (list, is_served) in [
+        (
+            "/fieldRights",
+            (|right| right["direction"] == "input") as fn(&Value) -> bool,
+        ),
+        ("/requires", |requirement| {
+            requirement.get("bucket").is_none()
+        }),
+    ] {
+        json_at_mut(operation, list)?
+            .as_array_mut()
+            .ok_or("no list")?
+            .retain(is_served);
+    }
 
     if let Some(headers) = json_at_mut(operation, "/params/header")?.as_array_mut() {
         headers.retain(|header| header["name"] != "Idempotency-Key");
@@ -111,7 +130,8 @@ fn without_waiting_forms(operation: &mut Value) -> TestResult {
 }
 
 /// Adds `wipe`, which asks the rule of `purgeTask` then the right of `assignTask`, and `amend`, which
-/// asks the right of `updateTask` of the caller's own id.
+/// asks the right of `updateTask` of the caller's own id, then that of `createTask` on `/title` after its own on
+/// `/effort`.
 fn add_requirement_copies(operations: &mut Vec<Value>) -> TestResult {
     let editor = json_at_mut(
         &mut operation_named(operations, "assignTask")?,
@@ -137,6 +157,19 @@ fn add_requirement_copies(operations: &mut Vec<Value>) -> TestResult {
 
     *json_at_mut(&mut update, "/requires/0/subject/source")? =
         json!({ "in": "principal", "name": "userId" });
+
+    let mut title_right = json_at_mut(
+        &mut operation_named(operations, "createTask")?,
+        "/fieldRights/0",
+    )?
+    .clone();
+
+    *json_at_mut(&mut title_right, "/pointer")? = json!("/title");
+    *json_at_mut(&mut title_right, "/schema")? = json!("UpdateTask");
+    json_at_mut(&mut update, "/fieldRights")?
+        .as_array_mut()
+        .ok_or("no list")?
+        .push(title_right);
     operations.extend([purge, update]);
 
     Ok(())
@@ -342,6 +375,7 @@ fn the_router_compiles_and_serves_requests() -> TestResult {
                 "src/tasks/router.rs",
                 "src/welcome/router.rs",
                 "src/guarded/router.rs",
+                "src/guarded/contract.rs",
                 "src/guarded/validate.rs",
             ],
         )?,
@@ -439,6 +473,28 @@ fn a_requirement_on_the_principal_is_refused() -> TestResult {
             "/operations/0/principalRequires".to_owned()
         )]
     );
+
+    Ok(())
+}
+
+#[test]
+fn a_restricted_member_the_router_cannot_look_for_is_refused() -> TestResult {
+    for (member, value, code) in [
+        ("pointer", "/steps/*/effort", "fieldRight.pointer.items"),
+        ("direction", "output", "fieldRights"),
+    ] {
+        let ir = update_task_ir(|operation| {
+            *json_at_mut(operation, &format!("/fieldRights/0/{member}"))? = json!(value);
+
+            Ok(())
+        })?;
+        let codes: Vec<String> = refused_on(&ir, "updateTask")?
+            .into_iter()
+            .map(|(code, _)| code)
+            .collect();
+
+        assert_eq!(codes, [format!("{code}.unsupported")], "{member} {value}");
+    }
 
     Ok(())
 }

@@ -23,8 +23,11 @@ sym	crates/family-rust/src/contract_module/requests.rs	is_one_text	function	pub(
 sym	crates/family-rust/src/contract_module/requests.rs	one	function	private	8	
 sym	crates/family-rust/src/contract_module/requests.rs	rule	function	private	5	
 sym	crates/family-rust/src/contract_module/requests.rs	scalar_decoding	function	private	5	A type that is not a scalar stays text, which the validation reads.
-file	crates/family-rust/src/contract_module/requirement_params.rs	The parameters an operation gives with each right and rule it asks.
+file	crates/family-rust/src/contract_module/requirement_params.rs	The parameters an operation gives with each right and rule it asks, for itself or for a member of its body.
+sym	crates/family-rust/src/contract_module/requirement_params.rs	ContractModule.field_right_params	method	pub(super)		Writes the parameters of the right of each restricted member of the request of `operation` that gives some.
+sym	crates/family-rust/src/contract_module/requirement_params.rs	ContractModule.params_table	method	private	3	Writes the table `name` of `params`, given at `at` as a value of `schema`; nothing without parameters.
 sym	crates/family-rust/src/contract_module/requirement_params.rs	ContractModule.requirement_params	method	pub(super)		Writes the parameters of each requirement of `operation` that gives some.
+sym	crates/family-rust/src/contract_module/requirement_params.rs	field_right_params_table	function	pub		The table of the parameters of the field right `index` of the operation whose tables start with `prefix`.
 sym	crates/family-rust/src/contract_module/requirement_params.rs	requirement_params_table	function	pub		The table of the parameters of the requirement `index` of the operation whose tables start with `prefix`.
 file	crates/family-rust/src/contract_module/templates.rs	The wire templates of the contract as the runtime's constructors write them.
 sym	crates/family-rust/src/contract_module/templates.rs	REFUSED_TEMPLATE	constant	private		Stands for a template that was refused.

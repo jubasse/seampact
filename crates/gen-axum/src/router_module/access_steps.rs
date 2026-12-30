@@ -1,14 +1,15 @@
 //! The hooks a route asks between the authentication and the input: its scopes, the outermost first, then its rights and
-//! rules in their declared order.
+//! rules in their declared order; and those it asks once the input is valid, for the restricted members of the body.
 
 use indexmap::IndexMap;
 use seampact_code_model::{is_nullable, principal_schema};
 use seampact_family_rust::{
-    HookMethodNames, HookRequest, HookValue, RustNames, RustWriter, requirement_params_table,
+    HookMethodNames, HookRequest, HookValue, RustNames, RustWriter, field_right_params_table,
+    requirement_params_table, string_literal,
 };
 use seampact_ir::{
-    Access, ContractIr, Operation, OperationScope, Requirement, RightRequirement, RuleRequirement,
-    Schema, ValueSource, ValueSourceIn,
+    Access, ContractIr, Direction, Operation, OperationScope, Requirement, RightId,
+    RuleRequirement, Schema, ValueSource, ValueSourceIn,
 };
 use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::IrLocation;
@@ -37,8 +38,29 @@ pub(super) struct AccessStep<'run> {
     reads: Vec<(String, String)>,
     /// The fields of the question, but for those every question has.
     fields: Vec<(String, String)>,
-    /// The variable of the hook's answer; none when it only lets the request through.
-    answer: Option<&'run str>,
+    answer: HookAnswer<'run>,
+}
+
+/// What a route does with the answer of a hook.
+enum HookAnswer<'run> {
+    /// It keeps the app's value in this variable.
+    Kept(&'run str),
+    /// It only lets the request through.
+    LetsThrough,
+    /// It lets through a request that sends the member at this pointer, and is asked for no other.
+    LetsMemberThrough(&'run str),
+}
+
+/// A right as the contract asks it, for the operation or for a member of its body.
+struct AskedRight<'run> {
+    id: &'run RightId,
+    subject: Option<&'run ValueSource>,
+    /// The table of its parameters.
+    params: Option<String>,
+    /// Why it is asked: a value, or the variable that holds one.
+    purpose: &'static str,
+    answer: HookAnswer<'run>,
+    at: IrLocation,
 }
 
 /// What the steps of one operation are planned from.
@@ -130,51 +152,101 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             params: None,
             reads,
             fields,
-            answer: Some(answer),
+            answer: HookAnswer::Kept(answer),
         })
     }
 
     /// The steps that ask the rights and rules of the operation, once its scopes are resolved; none when one is refused.
     pub(super) fn requirements(&self, refusals: &mut Refusals) -> Option<Vec<AccessStep<'run>>> {
+        let prefix = self.names.table_prefix(self.operation.id.as_str())?;
+
         self.operation
             .requires
             .iter()
             .enumerate()
             .map(|(index, requirement)| match requirement {
-                Requirement::Right(right) => self.right(right, index, refusals),
-                Requirement::Rule(rule) => self.rule(rule, index, refusals),
+                Requirement::Right(right) => self.right(
+                    AskedRight {
+                        id: &right.right,
+                        subject: right.subject.as_ref().map(|subject| &subject.source),
+                        params: right
+                            .params
+                            .is_some()
+                            .then(|| requirement_params_table(&prefix, index)),
+                        purpose: ROUTE_PURPOSE,
+                        answer: HookAnswer::LetsThrough,
+                        at: self.at.below_index("requires", index),
+                    },
+                    refusals,
+                ),
+                Requirement::Rule(rule) => self.rule(
+                    rule,
+                    rule.params
+                        .is_some()
+                        .then(|| requirement_params_table(&prefix, index)),
+                    &self.at.below_index("requires", index),
+                    refusals,
+                ),
                 // The `hooks` module refuses it.
                 Requirement::Unknown(_) => None,
             })
             .collect()
     }
 
-    fn right(
-        &self,
-        right: &RightRequirement,
-        index: usize,
-        refusals: &mut Refusals,
-    ) -> Option<AccessStep<'run>> {
-        let hook = self.names.hooks.rights.get(right.right.as_str())?;
-        let at = self.at.below_index("requires", index);
-        let mut own = vec![(PURPOSE_FIELD, HookValue::Owned(ROUTE_PURPOSE.to_owned()))];
+    /// The steps that ask the right of each restricted member of the body, once the input is valid; none when one is
+    /// refused.
+    pub(super) fn field_rights(&self, refusals: &mut Refusals) -> Option<Vec<AccessStep<'run>>> {
+        let prefix = self.names.table_prefix(self.operation.id.as_str())?;
+
+        self.operation
+            .field_rights
+            .iter()
+            .enumerate()
+            .filter(|(_, field_right)| field_right.direction == Direction::Input)
+            .map(|(index, field_right)| {
+                let asked = AskedRight {
+                    id: &field_right.right,
+                    subject: field_right.subject.as_ref().map(|subject| &subject.source),
+                    params: field_right
+                        .params
+                        .is_some()
+                        .then(|| field_right_params_table(&prefix, index)),
+                    purpose: PURPOSE_FIELD,
+                    answer: HookAnswer::LetsMemberThrough(&field_right.pointer),
+                    at: self.at.below_index("fieldRights", index),
+                };
+
+                self.right(asked, refusals)
+            })
+            .collect()
+    }
+
+    fn right(&self, asked: AskedRight<'run>, refusals: &mut Refusals) -> Option<AccessStep<'run>> {
+        let hook = self.names.hooks.rights.get(asked.id.as_str())?;
+        let mut own = vec![(PURPOSE_FIELD, HookValue::Owned(asked.purpose.to_owned()))];
         let mut reads = Vec::new();
 
-        if let Some(subject) = &right.subject
+        if let Some(source) = asked.subject
             && self.is_asked_with(hook, SUBJECT_FIELD)
         {
-            let value = self.subject(&subject.source, &at, &mut reads, refusals)?;
+            let value = self.subject(source, &asked.at, &mut reads, refusals)?;
 
             own.push((SUBJECT_FIELD, value));
         }
 
-        self.requirement(hook, right.params.is_some(), index, own, reads, refusals)
+        let step = self.requirement(hook, asked.params, own, reads, &asked.at, refusals)?;
+
+        Some(AccessStep {
+            answer: asked.answer,
+            ..step
+        })
     }
 
     fn rule(
         &self,
         rule: &RuleRequirement,
-        index: usize,
+        params: Option<String>,
+        at: &IrLocation,
         refusals: &mut Refusals,
     ) -> Option<AccessStep<'run>> {
         let id = rule.rule.as_str();
@@ -207,36 +279,30 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             ));
         }
 
-        self.requirement(hook, rule.params.is_some(), index, own, reads, refusals)
+        self.requirement(hook, params, own, reads, at, refusals)
     }
 
     fn requirement(
         &self,
         hook: &'run HookMethodNames,
-        has_params: bool,
-        index: usize,
+        params: Option<String>,
         mut own: Vec<(&str, HookValue)>,
         reads: Vec<(String, String)>,
+        at: &IrLocation,
         refusals: &mut Refusals,
     ) -> Option<AccessStep<'run>> {
-        let params = if has_params {
-            let prefix = self.names.table_prefix(self.operation.id.as_str())?;
-
+        if params.is_some() {
             own.push((PARAMS_FIELD, HookValue::Borrowed(PARAMS_FIELD.to_owned())));
+        }
 
-            Some(requirement_params_table(&prefix, index))
-        } else {
-            None
-        };
-        let at = self.at.below_index("requires", index);
-        let fields = self.question(hook, &own, &at, refusals)?;
+        let fields = self.question(hook, &own, at, refusals)?;
 
         Some(AccessStep {
             hook,
             params,
             reads,
             fields,
-            answer: None,
+            answer: HookAnswer::LetsThrough,
         })
     }
 
@@ -389,6 +455,35 @@ fn scope_id_local(field: &str) -> String {
 
 impl AccessStep<'_> {
     pub(super) fn write(&self, steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds) {
+        match self.answer {
+            HookAnswer::Kept(answer) => {
+                self.write_question(steps, route, bounds);
+                steps.binding(answer, "answer.into_result()?");
+            }
+            HookAnswer::LetsThrough => {
+                self.write_question(steps, route, bounds);
+                steps.line("answer.into_result()?;");
+            }
+            HookAnswer::LetsMemberThrough(pointer) => {
+                let pointer = string_literal(pointer);
+
+                steps.block(&format!("if request.sends_member({pointer})"), |sent| {
+                    write_member_purpose(sent, &pointer);
+                    self.write_question(sent, route, bounds);
+                    sent.call(
+                        "operation.check_restricted_field(",
+                        &[pointer.clone(), "answer".to_owned()],
+                        ")?;",
+                    );
+                });
+            }
+        }
+
+        steps.blank_line();
+    }
+
+    /// Writes the call of the hook, with what it is asked read before it.
+    fn write_question(&self, steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds) {
         if let Some(table) = &self.params {
             steps.binding(PARAMS_FIELD, &format!("contract::{table}.get()?"));
         }
@@ -403,12 +498,15 @@ impl AccessStep<'_> {
         }
 
         write_question(steps, route, bounds, self.hook, &self.fields);
-
-        match self.answer {
-            Some(answer) => steps.binding(answer, "answer.into_result()?"),
-            None => steps.line("answer.into_result()?;"),
-        }
-
-        steps.blank_line();
     }
+}
+
+/// Writes the variable that tells a hook it is asked for the member of the request at `pointer`, a literal.
+fn write_member_purpose(steps: &mut RustWriter, pointer: &str) {
+    steps.line(&format!("let {PURPOSE_FIELD} = Purpose::Field {{"));
+    steps.indented(|fields| {
+        fields.struct_field("pointer", pointer);
+        fields.line("direction: FieldDirection::Input,");
+    });
+    steps.line("};");
 }
