@@ -14,6 +14,7 @@ futures-util.workspace = true
 http-body-util.workspace = true
 seampact-runtime.workspace = true
 tokio.workspace = true
+tracing.workspace = true
 
 [dev-dependencies]
 axum = { workspace = true, features = ["http1"] }

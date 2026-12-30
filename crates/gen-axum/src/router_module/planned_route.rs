@@ -27,7 +27,7 @@ pub(super) struct PlannedRoute<'run> {
     pub(super) id: &'run str,
     /// The path as the contract writes it.
     pub(super) path: &'run str,
-    /// The function of `axum::routing`, and the method of its `MethodRouter`.
+    /// The method of the `MethodRouter` of axum that adds it.
     pub(super) method: &'static str,
     /// The function of the operation in every module.
     pub(super) function: &'run str,

@@ -1,18 +1,19 @@
-//! Compiled by `router_module.rs` beside the generated modules: an app behind the generated router.
+//! Compiled by `router_module.rs` beside the generated modules: an app behind two generated routers.
 
 use std::error::Error;
 use std::sync::{Arc, Mutex};
 
 use axum::Router;
 use axum::body::{Body, to_bytes};
-use axum::http::{Request, Response};
+use axum::http::{Request, Response, StatusCode, Uri};
+use axum::response::IntoResponse;
 use seampact_axum::Options;
 use seampact_runtime::{Authentication, RequestPart, UnexpectedError, Violation};
 use serde_json::{Value, json};
 use served_api::tasks::handlers::*;
 use served_api::tasks::hooks::*;
 use served_api::tasks::operations::*;
-use served_api::tasks::router::router;
+use served_api::tasks::router::{not_served, router};
 use served_api::tasks::rules::{InputRuleResult, TasksInputRules};
 use served_api::tasks::schemas::{Draft, Health, UserPrincipal, WebhookCaller};
 use tower::ServiceExt;
@@ -162,9 +163,69 @@ impl TasksInputRules for Rules {
 
 struct Answer {
     status: u16,
+    /// The methods the path serves, in the order of the alphabet.
+    allowed: Vec<String>,
     body: Value,
     /// What the app was told of an unexpected error.
     unexpected: Vec<String>,
+}
+
+/// The app of the second router.
+mod visitors {
+    use seampact_axum::Options;
+    use seampact_runtime::{Authentication, BootError};
+    use served_api::welcome::handlers::WelcomeEndpoints;
+    use served_api::welcome::hooks::{AuthenticateUser, TasksOptionalAuthHooks, UserDenial};
+    use served_api::welcome::operations::*;
+    use served_api::welcome::router;
+    use served_api::welcome::rules::TasksOptionalAuthInputRules;
+    use served_api::welcome::schemas::{Greeting, UserPrincipal};
+
+    struct App;
+
+    impl WelcomeEndpoints for App {
+        async fn greeting(
+            &self,
+            _: GreetingContext,
+            _: GreetingInput,
+        ) -> Result<GreetingResult, GreetingErrors> {
+            Ok(Greeting { signed_in: false }.into())
+        }
+
+        async fn strict_greeting(
+            &self,
+            _: StrictGreetingContext,
+            _: StrictGreetingInput,
+        ) -> Result<StrictGreetingResult, StrictGreetingErrors> {
+            Ok(Greeting { signed_in: false }.into())
+        }
+    }
+
+    struct Hooks;
+
+    impl TasksOptionalAuthHooks for Hooks {
+        async fn authenticate_user(
+            &self,
+            _: AuthenticateUser<'_>,
+        ) -> Authentication<UserPrincipal, UserDenial> {
+            Authentication::Denied(UserDenial::ApiUnauthenticated)
+        }
+    }
+
+    struct Rules;
+
+    impl TasksOptionalAuthInputRules for Rules {}
+
+    pub(super) fn router() -> Result<axum::Router<u8>, BootError> {
+        router::router(App, Hooks, Rules, Options::new())
+    }
+}
+
+/// The fallback of the app, which owns the paths no api has.
+async fn unknown_path(uri: Uri) -> Response<Body> {
+    not_served(&uri)
+        .or_else(|| served_api::welcome::router::not_served(&uri))
+        .unwrap_or_else(|| (StatusCode::GONE, r#""a page of the app""#).into_response())
 }
 
 /// The answer to one request, through an app of another state.
@@ -178,6 +239,8 @@ async fn answer(
     let unexpected = Arc::clone(&hooks.unexpected);
     let app: Router = Router::new()
         .merge(router(App, hooks, Rules, Options::new())?)
+        .merge(visitors::router()?)
+        .fallback(unknown_path)
         .with_state(7_u8);
     let mut request = Request::builder().method(method).uri(path);
 
@@ -187,6 +250,14 @@ async fn answer(
 
     let response: Response<Body> = app.oneshot(request.body(Body::from(body))?).await?;
     let status = response.status().as_u16();
+    let allow = response.headers().get("allow");
+    let mut allowed: Vec<String> = match allow {
+        Some(methods) => methods.to_str()?.split(',').map(str::to_owned).collect(),
+        None => Vec::new(),
+    };
+
+    allowed.sort();
+
     let bytes = to_bytes(response.into_body(), usize::MAX).await?;
     let body = if bytes.is_empty() {
         Value::Null
@@ -197,6 +268,7 @@ async fn answer(
 
     Ok(Answer {
         status,
+        allowed,
         body,
         unexpected: unexpected.to_vec(),
     })
@@ -343,6 +415,49 @@ async fn an_undeclared_error_and_a_panic_are_the_500_the_app_hears_of() -> TestR
         assert_eq!(answer.status, 500, "{}", answer.body);
         assert!(!answer.body.to_string().contains(cause), "{}", answer.body);
         assert_eq!(answer.unexpected, [cause]);
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_method_the_path_does_not_serve_is_the_404_of_the_path_with_those_it_does() -> TestResult
+{
+    let not_found = json!("api.not_found");
+
+    for method in ["DELETE", "POST", "OPTIONS"] {
+        let answer = answer(method, DRAFT, &[], "").await?;
+
+        assert_eq!((answer.status, &answer.body["code"]), (404, &not_found));
+        assert_eq!(answer.allowed, ["GET", "HEAD", "PUT"], "{method}");
+        assert_eq!(answer.unexpected, [""; 0]);
+    }
+
+    let one_operation = answer("POST", &format!("{DRAFT}/copy"), &[], "").await?;
+
+    assert_eq!(one_operation.status, 404);
+    assert_eq!(one_operation.body["code"], not_found);
+    assert_eq!(one_operation.allowed, ["GET", "HEAD"]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_path_no_operation_has_is_answered_by_the_api_whose_prefix_it_has() -> TestResult {
+    let of_tasks = answer("GET", "/tasks-service/v1/unknown", &[], "").await?;
+    let of_visitors = answer("GET", "/welcome/v1/unknown", &[], "").await?;
+    let greeting = answer("GET", "/welcome/v1/greeting", &[], "").await?;
+
+    assert_eq!(of_tasks.status, 404);
+    assert_eq!(of_tasks.body["code"], "api.not_found");
+    assert_eq!((of_visitors.status, of_visitors.body), (404, Value::Null));
+    assert_eq!(greeting.status, 200, "{}", greeting.body);
+
+    // The prefix without its mount is a path of the app.
+    for path in ["/v1/unknown", "/tasks-service", "/about"] {
+        let answer = answer("GET", path, &[], "").await?;
+
+        assert_eq!(answer.status, 410, "{path}: {}", answer.body);
     }
 
     Ok(())

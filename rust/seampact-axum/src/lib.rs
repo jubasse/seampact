@@ -5,6 +5,7 @@
 //! its own.
 
 mod hook_request;
+mod not_served;
 mod options;
 mod panic;
 mod reply;
@@ -12,6 +13,7 @@ mod request;
 mod store_spawner;
 
 pub use hook_request::HookRequest;
+pub use not_served::{method_router, not_served};
 pub use options::Options;
 pub use panic::catch_panic;
 pub use reply::{into_response, respond};

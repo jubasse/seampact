@@ -13,6 +13,7 @@ sym	crates/gen-axum/src/router_module.rs	CRATE_IMPORTS	constant	private
 sym	crates/gen-axum/src/router_module.rs	HandlerBound	struct	private	3	The bound of one trait of handlers, whose values of the scopes are those of the hooks.
 sym	crates/gen-axum/src/router_module.rs	HandlerBound.new	method	private	3	
 sym	crates/gen-axum/src/router_module.rs	HandlerBound.on_one_line	method	private		
+sym	crates/gen-axum/src/router_module.rs	NOT_SERVED	constant	private		
 sym	crates/gen-axum/src/router_module.rs	REQUEST_VIEW	constant	pub		The type through which a hook sees the request, as the `hooks` module names it.
 sym	crates/gen-axum/src/router_module.rs	ROUTER_DOC	constant	private		
 sym	crates/gen-axum/src/router_module.rs	SERVER_PATH	constant	private		How the routes name one of their functions.
@@ -24,5 +25,5 @@ sym	crates/gen-axum/src/router_module.rs	router_module	function	pub		The text of
 sym	crates/gen-axum/src/router_module.rs	routes_by_shape	function	private	2	The routes of each path, its parameters named by their place, the most specific path first.
 sym	crates/gen-axum/src/router_module.rs	write_constructor	function	private	2	
 sym	crates/gen-axum/src/router_module.rs	write_imports	function	private	2	
-sym	crates/gen-axum/src/router_module.rs	write_method_router	function	private	2	
-sym	crates/gen-axum/src/router_module.rs	write_route	function	private	2	Writes `.route(path, get(..).post(..))`.
+sym	crates/gen-axum/src/router_module.rs	write_method_router	function	private	2	Writes the router of the path of `first`, with a method for each of `handlers`.
+sym	crates/gen-axum/src/router_module.rs	write_route	function	private	2	Writes `.route(path, method_router(..).get(..).post(..))`.

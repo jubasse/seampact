@@ -10,11 +10,15 @@ sym	rust/seampact-axum/src/hook_request.rs	HookRequest.uri	method	pub		The path 
 file	rust/seampact-axum/src/lib.rs	The steps the seampact axum target runs between axum and an app's handlers.
 sym	rust/seampact-axum/src/lib.rs	VERSION	constant	pub		This crate's version.
 sym	rust/seampact-axum/src/lib.rs	hook_request	module	private		
+sym	rust/seampact-axum/src/lib.rs	not_served	module	private		
 sym	rust/seampact-axum/src/lib.rs	options	module	private		
 sym	rust/seampact-axum/src/lib.rs	panic	module	private		
 sym	rust/seampact-axum/src/lib.rs	reply	module	private		
 sym	rust/seampact-axum/src/lib.rs	request	module	private		
 sym	rust/seampact-axum/src/lib.rs	store_spawner	module	private		
+file	rust/seampact-axum/src/not_served.rs	The answers to a request no operation serves: another method on the path of one, or a path under the api's prefixes.
+sym	rust/seampact-axum/src/not_served.rs	method_router	function	pub		The router of the path of `operation`, to which each method the path serves is added.
+sym	rust/seampact-axum/src/not_served.rs	not_served	function	pub		The 404 of a path under the prefixes of `api` that no route serves; none for a path of the app.
 file	rust/seampact-axum/src/options.rs	What an app sets on its generated router.
 sym	rust/seampact-axum/src/options.rs	ClientAddress	typedef	private		
 sym	rust/seampact-axum/src/options.rs	Options	struct	pub		The options of a generated router.

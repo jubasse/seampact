@@ -28,7 +28,8 @@ static AXUM_SYNTAX: RouterSyntax = RouterSyntax {
 
 const CRATE_IMPORTS: &str = "\
 use ::seampact_axum::{
-    BootError, HookRequest, Options, catch_panic, read_request, request_headers, respond,
+    BootError, HookRequest, Options, catch_panic, method_router, read_request, request_headers,
+    respond,
 };
 use ::seampact_runtime::{Failure, FieldDirection, Purpose, UrlForm};
 
@@ -48,6 +49,15 @@ const ROUTER_DOC: &str = "\
 /// # Errors
 ///
 /// What keeps the api from starting, such as an option that is not usable.";
+
+const NOT_SERVED: &str = "\
+/// The answer to a path under those of the api that no operation has, for the fallback of the app; none for a path of
+/// the app.
+///
+/// An app that merges the routers of several apis asks the function of each.
+pub fn not_served(uri: &Uri) -> Option<Response> {
+    ::seampact_axum::not_served(&contract::API, uri)
+}";
 
 /// How far a bound that takes its own line is from its parameter.
 const BOUND_INDENT: &str = "    ";
@@ -91,7 +101,7 @@ pub fn router_module(
         return writer.finish();
     };
 
-    write_imports(&mut writer, &routes);
+    write_imports(&mut writer);
 
     let bounds = Bounds {
         handler_traits: names
@@ -105,6 +115,12 @@ pub fn router_module(
 
     writer.blank_line();
     write_constructor(&mut writer, &bounds, &routes, mount);
+    writer.blank_line();
+
+    for line in NOT_SERVED.lines() {
+        writer.line(line);
+    }
+
     writer.blank_line();
     writer.line("impl<A, H, R> Server<A, H, R>");
     writer.line("where");
@@ -218,27 +234,13 @@ impl Bounds {
     }
 }
 
-fn write_imports(writer: &mut RustWriter, routes: &[PlannedRoute<'_>]) {
-    let mut methods: Vec<&str> = routes
-        .iter()
-        .map(|route| route.method)
-        .collect::<IndexSet<_>>()
-        .into_iter()
-        .collect();
-
-    methods.sort_unstable();
-
-    let routing = match methods.as_slice() {
-        [method] => (*method).to_owned(),
-        several => format!("{{{}}}", several.join(", ")),
-    };
-
+fn write_imports(writer: &mut RustWriter) {
     writer.line("use ::std::sync::Arc;");
     writer.blank_line();
     writer.line("use ::axum::Router;");
     writer.line("use ::axum::extract::{Request, State};");
+    writer.line("use ::axum::http::Uri;");
     writer.line("use ::axum::response::Response;");
-    writer.line(&format!("use ::axum::routing::{routing};"));
 
     for line in CRATE_IMPORTS.lines() {
         writer.line(line);
@@ -327,39 +329,40 @@ fn positional_path(path: &str) -> String {
     segments.join("/")
 }
 
-/// Writes `.route(path, get(..).post(..))`.
+/// Writes `.route(path, method_router(..).get(..).post(..))`. The first operation of the path answers the methods it does
+/// not serve.
 fn write_route(writer: &mut RustWriter, path: &str, routes: &[&PlannedRoute<'_>]) {
+    let Some(first) = routes.first() else {
+        return;
+    };
     let path = string_literal(path);
     let handlers: Vec<(&str, String)> = routes
         .iter()
         .map(|route| (route.method, format!("{SERVER_PATH}::{}", route.function)))
         .collect();
 
-    if let [(method, handler)] = handlers.as_slice() {
-        let service = format!("{method}({handler})");
-
-        if path.len() + ", ".len() + service.len() <= CHAIN_WIDTH {
-            writer.call(".route(", &[path, service], ")");
-
-            return;
-        }
-    }
-
     writer.line(".route(");
     writer.indented(|arguments| {
         arguments.line(&format!("{path},"));
-        write_method_router(arguments, &handlers);
+        write_method_router(arguments, first, &handlers);
     });
     writer.line(")");
 }
 
-fn write_method_router(writer: &mut RustWriter, handlers: &[(&str, String)]) {
+/// Writes the router of the path of `first`, with a method for each of `handlers`.
+fn write_method_router(
+    writer: &mut RustWriter,
+    first: &PlannedRoute<'_>,
+    handlers: &[(&str, String)],
+) {
+    let operation = format!("&contract::{}_OPERATION", first.table_prefix);
+    let path_router = format!("method_router({operation})");
     let calls: Vec<String> = handlers
         .iter()
-        .map(|(method, handler)| format!("{method}({handler})"))
+        .map(|(method, handler)| format!(".{method}({handler})"))
         .collect();
-    let on_one_line = format!("{},", calls.join("."));
-    let is_narrow = calls.len() <= 2 || on_one_line.len() <= CHAIN_WIDTH;
+    let on_one_line = format!("{path_router}{},", calls.concat());
+    let is_narrow = calls.len() == 1 || on_one_line.len() <= CHAIN_WIDTH;
 
     if is_narrow && writer.fits(&on_one_line) {
         writer.line(&on_one_line);
@@ -367,18 +370,30 @@ fn write_method_router(writer: &mut RustWriter, handlers: &[(&str, String)]) {
         return;
     }
 
-    for (index, (method, handler)) in handlers.iter().enumerate() {
-        let closing = if index + 1 == handlers.len() {
-            "),"
-        } else {
-            ")"
-        };
-        let argument = std::slice::from_ref(handler);
+    let write_calls = |chain: &mut RustWriter| {
+        for (index, (method, handler)) in handlers.iter().enumerate() {
+            let closing = if index + 1 == handlers.len() {
+                "),"
+            } else {
+                ")"
+            };
 
-        if index == 0 {
-            writer.call(&format!("{method}("), argument, closing);
-        } else {
-            writer.indented(|chain| chain.call(&format!(".{method}("), argument, closing));
+            chain.call(
+                &format!(".{method}("),
+                std::slice::from_ref(handler),
+                closing,
+            );
         }
+    };
+
+    if writer.fits(&path_router) {
+        writer.line(&path_router);
+        writer.indented(write_calls);
+
+        return;
     }
+
+    // `rustfmt` puts the calls beside the end of an opening of several lines.
+    writer.call("method_router(", &[operation], ")");
+    write_calls(writer);
 }
