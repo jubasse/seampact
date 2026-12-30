@@ -353,7 +353,7 @@ The feature `validator` of `seampact-runtime` adds `violations_from(&ValidationE
 
 ### The boot check
 
-A missing operation, hook or store is a compile error. `router(..)` and `TasksRoutes::new(..)` check the rest and return a `BootError` that lists every problem: the runtime and adapter versions, a decider that refuses its static params, and a missing or malformed public origin under absolute URLs.
+A missing operation, hook or store is a compile error. `router(..)` and `TasksRoutes::new(..)` check the rest and return a `BootError` that lists every problem: the runtime and adapter versions, and a missing or malformed public origin under absolute URLs. The parameters the contract gives where it asks a right or a rule are not read at start: the first request that needs them reads them, and parameters off their schema answer the api's 500, with the reason in the log.
 
 axum lists no routes and actix-web's listing is experimental, documented as not for production, so there is no framework-route check. As [ADR 0030](0030-nextjs-target.md) "The boot check" states for Next.js, the `axum` target and the `actix-web` target are each a named exception to CHK-062 (its framework-route part) and CHK-063, which says nothing of another Rust target.
 
