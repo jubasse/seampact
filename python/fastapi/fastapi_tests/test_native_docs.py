@@ -64,6 +64,7 @@ def _operations_by_id(document: Mapping[str, object]) -> dict[str, object]:
 
 
 def test_nativedocs_puts_seampacts_operation_objects_into_fastapis_document() -> None:
+    """Proves the serving; crates/family-python/tests/native_docs_file.rs proves what the file holds."""
     native = read_native_docs(Path(__file__).parent / "behaviour/generated/tasks/native_docs.json")
     client = TestClient(_bound_app(_WITH_NATIVE_DOCS))
 
