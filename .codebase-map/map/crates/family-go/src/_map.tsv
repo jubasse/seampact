@@ -109,6 +109,7 @@ sym	crates/family-go/src/contract_tables.rs	error_contracts	module	private
 sym	crates/family-go/src/contract_tables.rs	idempotency	module	private		
 sym	crates/family-go/src/contract_tables.rs	refusals	module	private		
 sym	crates/family-go/src/contract_tables.rs	requests	module	private		
+sym	crates/family-go/src/contract_tables.rs	responses	module	private		
 sym	crates/family-go/src/contract_tables.rs	templates	module	private		
 sym	crates/family-go/src/contract_tables.rs	version_headers	module	private		
 file	crates/family-go/src/doc_comment.rs	The doc comment of a contract's docs, as `gofmt` leaves it.

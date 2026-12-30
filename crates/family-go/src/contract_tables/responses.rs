@@ -1,0 +1,158 @@
+//! The values of the successes of an operation.
+
+use seampact_ir::{Operation, Response, ResponseShape};
+use seampact_plan::bodies::{AbsentRendering, success_envelope};
+use seampact_plan::headers::{ResponseHeaderEntry, response_header_entries};
+use seampact_plan::is_answered_by_boundary;
+use seampact_plan::server_forms::Delivery;
+use seampact_target::{IrLocation, TargetFailure};
+
+use super::ContractTables;
+use super::templates::template_literal;
+use crate::go_literal::string_literal;
+use crate::go_value::keyed_value;
+
+impl ContractTables<'_, '_> {
+    /// The value of each success of `operation`; a 304 is left out, since the runtime derives it.
+    pub(super) fn response_contracts(
+        &mut self,
+        operation: &Operation,
+        at: &IrLocation,
+    ) -> Result<Vec<String>, TargetFailure> {
+        self.refuse_cache_headers(operation, at);
+
+        operation
+            .responses
+            .iter()
+            .enumerate()
+            .filter(|(_, response)| !is_answered_by_boundary(response))
+            .map(|(index, response)| {
+                self.response_contract(operation, response, &at.below_index("responses", index))
+            })
+            .collect()
+    }
+
+    fn response_contract(
+        &mut self,
+        operation: &Operation,
+        response: &Response,
+        at: &IrLocation,
+    ) -> Result<String, TargetFailure> {
+        let mut entries = vec![("Status".to_owned(), response.status.to_string())];
+        let media = response.body.as_ref().and(response.media.as_deref());
+
+        if let Some(media) = media {
+            entries.push(("Media".to_owned(), string_literal(media)));
+        }
+
+        entries.extend(self.envelope_entries(operation, response));
+
+        let is_tagged = operation.cache.as_ref().is_some_and(|cache| cache.etag);
+
+        // A reply without a body has no tag.
+        if is_tagged && media.is_some() {
+            entries.push(("ETag".to_owned(), "true".to_owned()));
+        }
+
+        let success_headers = self.success_headers(operation, response, at)?;
+
+        if !success_headers.is_empty() {
+            entries.push((
+                "SuccessHeaders".to_owned(),
+                format!("[]string{{{}}}", success_headers.join(", ")),
+            ));
+        }
+
+        Ok(keyed_value("", &entries))
+    }
+
+    /// The format's envelope of the body of `response`, empty when the payload is the body.
+    fn envelope_entries(
+        &mut self,
+        operation: &Operation,
+        response: &Response,
+    ) -> Vec<(String, String)> {
+        let format_id = operation.format.as_str();
+        // An unresolved format is refused with the error format.
+        let Some(format) = self.ir.formats.get(format_id) else {
+            return Vec::new();
+        };
+        let (shape_name, shape) = match &response.shape {
+            ResponseShape::Item => ("item", &format.success.item),
+            ResponseShape::List => ("list", &format.success.list),
+            ResponseShape::Table => ("table", &format.success.table),
+            // An empty reply has no envelope; the others are refused where the replies are written.
+            ResponseShape::Empty
+            | ResponseShape::Page
+            | ResponseShape::Binary
+            | ResponseShape::Redirect
+            | ResponseShape::Unknown(_) => return Vec::new(),
+        };
+        let mut unrendered = Vec::new();
+        let success = success_envelope(self.ir, operation, response, None, &mut unrendered);
+
+        self.refusals.add_at_free_places(unrendered);
+
+        let Some(envelope) = success.envelope else {
+            return Vec::new();
+        };
+        let body_at =
+            IrLocation::root().below(&["formats", format_id, "success", shape_name, "body"]);
+        let body = template_literal(&shape.body, &body_at, self.refusals);
+        let mut entries = vec![("Envelope".to_owned(), body)];
+
+        if envelope.absent == AbsentRendering::Null {
+            entries.push(("AbsentNull".to_owned(), "true".to_owned()));
+        }
+
+        entries
+    }
+
+    /// The names of the headers a 304 leaves out, as string literals.
+    fn success_headers(
+        &mut self,
+        operation: &Operation,
+        response: &Response,
+        at: &IrLocation,
+    ) -> Result<Vec<String>, TargetFailure> {
+        let mut unrendered = Vec::new();
+        let headers = response_header_entries(
+            self.ir,
+            operation,
+            response,
+            at,
+            self.mount,
+            &mut unrendered,
+        )?;
+
+        self.refusals.add_at_free_places(unrendered);
+
+        Ok(headers
+            .iter()
+            .filter_map(|header| match header {
+                ResponseHeaderEntry::Text { name, .. }
+                | ResponseHeaderEntry::SuccessorLink { name, .. } => Some(string_literal(name)),
+                // A 304 keeps the tag of a version.
+                ResponseHeaderEntry::EntityTag { .. } => None,
+            })
+            .collect())
+    }
+
+    /// The runtime writes the `ETag` alone: it has no place for the other cache headers.
+    fn refuse_cache_headers(&mut self, operation: &Operation, at: &IrLocation) {
+        let Some(cache) = &operation.cache else {
+            return;
+        };
+
+        if cache.per_caller_kind.is_empty() && cache.vary.is_empty() && !cache.no_store {
+            return;
+        }
+
+        self.refusals.waiting(
+            "cache",
+            "A cache with `Cache-Control`, `no-store` or `Vary`",
+            &at.below(&["cache"]),
+            Delivery::Consumer,
+        );
+    }
+}

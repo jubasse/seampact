@@ -5,13 +5,14 @@ mod error_contracts;
 mod idempotency;
 mod refusals;
 mod requests;
+mod responses;
 mod templates;
 mod version_headers;
 
 use indexmap::{IndexMap, IndexSet};
 use seampact_ir::{ContractIr, Operation};
 use seampact_plan::server_forms::Refusals;
-use seampact_target::IrLocation;
+use seampact_target::{IrLocation, TargetFailure};
 
 use crate::go_file::{GoImports, go_file};
 use crate::go_literal::string_literal;
@@ -24,14 +25,18 @@ use crate::operations_module::ServerPackage;
 /// The file `contracts.go` of `package`, whose routes are served under `mount`.
 ///
 /// Only what an operation refers to is written, so no value of the file is left unused.
-#[must_use]
+///
+/// # Errors
+///
+/// [`TargetFailure::Internal`] when a deprecation date that passed the calendar-date check has no
+/// year, month and day.
 pub fn contract_tables(
     ir: &ContractIr,
     names: &GoNames,
     package: ServerPackage<'_>,
     mount: &str,
     refusals: &mut Refusals,
-) -> String {
+) -> Result<String, TargetFailure> {
     let mut tables = ContractTables {
         ir,
         names,
@@ -46,7 +51,7 @@ pub fn contract_tables(
     for (index, operation) in ir.operations.iter().enumerate() {
         let at = IrLocation::operation_location(index, operation.id.clone());
 
-        tables.operation(operation, &at);
+        tables.operation(operation, &at)?;
     }
 
     let mut imports = tables.imports;
@@ -63,7 +68,7 @@ pub fn contract_tables(
         writer.line(&format!("var {name} = {value}"));
     }
 
-    go_file(package.name, &[], &imports, writer)
+    Ok(go_file(package.name, &[], &imports, writer))
 }
 
 struct ContractTables<'module, 'run> {
@@ -88,10 +93,14 @@ struct HeaderContract {
 }
 
 impl<'run> ContractTables<'_, 'run> {
-    fn operation(&mut self, operation: &'run Operation, at: &IrLocation) {
+    fn operation(
+        &mut self,
+        operation: &'run Operation,
+        at: &IrLocation,
+    ) -> Result<(), TargetFailure> {
         // A name `GoNames` lacks was refused there.
         let Some(names) = self.names.operations.get(operation.id.as_str()) else {
-            return;
+            return Ok(());
         };
         let stem = names
             .input
@@ -122,6 +131,7 @@ impl<'run> ContractTables<'_, 'run> {
             errors.insert(contract);
         }
 
+        let responses = self.response_contracts(operation, at)?;
         let errors: Vec<String> = errors.into_iter().collect();
         let mut entries = vec![
             ("ID".to_owned(), string_literal(operation.id.as_str())),
@@ -158,7 +168,16 @@ impl<'run> ContractTables<'_, 'run> {
             entries.push(("Idempotency".to_owned(), idempotency.value));
         }
 
+        if !responses.is_empty() {
+            entries.push((
+                "Responses".to_owned(),
+                one_per_line("[]seampact.ResponseContract{", &responses, "}"),
+            ));
+        }
+
         self.operations
             .push((name, keyed_value("&seampact.Operation", &entries)));
+
+        Ok(())
     }
 }

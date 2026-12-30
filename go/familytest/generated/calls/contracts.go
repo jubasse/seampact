@@ -225,6 +225,20 @@ var operationArchiveTask = &seampact.Operation{
 		ReplayHeader: "Idempotency-Replayed",
 		Lifetime:     86400000 * time.Millisecond,
 	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
 }
 
 var operationAssignTask = &seampact.Operation{
@@ -321,6 +335,20 @@ var operationAssignTask = &seampact.Operation{
 		KeyHeader:    "idempotency-key",
 		ReplayHeader: "Idempotency-Replayed",
 		Lifetime:     86400000 * time.Millisecond,
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
 	},
 }
 
@@ -431,6 +459,20 @@ var operationCreateTask = &seampact.Operation{
 		ReplayHeader: "Idempotency-Replayed",
 		Lifetime:     86400000 * time.Millisecond,
 	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 201,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
 }
 
 var operationDeleteDraft = &seampact.Operation{
@@ -504,6 +546,20 @@ var operationDeleteDraft = &seampact.Operation{
 		ReplayHeader: "Idempotency-Replayed",
 		Lifetime:     86400000 * time.Millisecond,
 	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
 }
 
 var operationGetChannel = &seampact.Operation{
@@ -553,6 +609,20 @@ var operationGetChannel = &seampact.Operation{
 			},
 		},
 		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
 	},
 }
 
@@ -604,6 +674,20 @@ var operationGetDraft = &seampact.Operation{
 		},
 		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
 	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
 }
 
 var operationGetPreferences = &seampact.Operation{
@@ -651,6 +735,22 @@ var operationGetPreferences = &seampact.Operation{
 			},
 		},
 		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+			ETag:           true,
+			SuccessHeaders: []string{"Deprecation"},
+		},
 	},
 }
 
@@ -702,6 +802,20 @@ var operationGetTask = &seampact.Operation{
 			},
 		},
 		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
 	},
 }
 
@@ -772,6 +886,12 @@ var operationGetTasksBatch = &seampact.Operation{
 		},
 		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
 	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+		},
+	},
 }
 
 var operationHealth = &seampact.Operation{
@@ -808,6 +928,20 @@ var operationHealth = &seampact.Operation{
 								},
 							},
 						},
+					},
+				},
+			},
+		},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
 					},
 				},
 			},
@@ -862,6 +996,12 @@ var operationListChannels = &seampact.Operation{
 			},
 		},
 		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+		},
 	},
 }
 
@@ -918,6 +1058,12 @@ var operationListTasks = &seampact.Operation{
 			},
 		},
 		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+		},
 	},
 }
 
@@ -984,6 +1130,11 @@ var operationPayments = &seampact.Operation{
 			},
 		},
 		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 204,
+		},
 	},
 }
 
@@ -1069,6 +1220,11 @@ var operationPurgeTask = &seampact.Operation{
 		KeyHeader:    "idempotency-key",
 		ReplayHeader: "Idempotency-Replayed",
 		Lifetime:     86400000 * time.Millisecond,
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 204,
+		},
 	},
 }
 
@@ -1162,6 +1318,20 @@ var operationSearchTasks = &seampact.Operation{
 		},
 		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
 	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
 }
 
 var operationUpdatePreferences = &seampact.Operation{
@@ -1241,6 +1411,20 @@ var operationUpdatePreferences = &seampact.Operation{
 		KeyHeader:    "idempotency-key",
 		ReplayHeader: "Idempotency-Replayed",
 		Lifetime:     86400000 * time.Millisecond,
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
 	},
 }
 
@@ -1339,5 +1523,19 @@ var operationUpdateTask = &seampact.Operation{
 		KeyHeader:    "idempotency-key",
 		ReplayHeader: "Idempotency-Replayed",
 		Lifetime:     86400000 * time.Millisecond,
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
 	},
 }
