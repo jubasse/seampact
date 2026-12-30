@@ -225,6 +225,44 @@ impl RustWriter {
         self.indented(|inner| inner.call(opening, arguments, closing));
     }
 
+    /// Writes `head`, then a call whose `opening` ends with its parenthesis and whose answer is awaited.
+    pub fn awaited_call_after(&mut self, head: &str, opening: &str, arguments: &[String]) {
+        let written = arguments.join(", ");
+        let call = format!("{opening}{written})");
+        let beside_head = format!("{head} {call}.await;");
+        let is_one_line = written.chars().count() <= call_width(arguments);
+
+        if is_one_line && self.fits(&beside_head) {
+            self.line(&beside_head);
+
+            return;
+        }
+
+        let mut fits_below = false;
+
+        // `rustfmt` keeps one column free after a call it separates from its `.await`.
+        self.indented(|inner| fits_below = is_one_line && inner.fits(&format!("{call};")));
+
+        if fits_below {
+            self.line(head);
+            self.indented(|inner| {
+                let on_one_line = format!("{call}.await;");
+
+                if inner.fits(&on_one_line) {
+                    inner.line(&on_one_line);
+                } else {
+                    inner.line(&call);
+                    inner.indented(|chain| chain.line(".await;"));
+                }
+            });
+
+            return;
+        }
+
+        self.call_after(head, opening, arguments, ")");
+        self.line(".await;");
+    }
+
     /// Writes an arm of a `match` whose value is a call, in a block when both do not fit on one line.
     pub(crate) fn arm(
         &mut self,

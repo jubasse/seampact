@@ -1,5 +1,6 @@
-//! The router of the reference contract's operations that are public or ask one identity: `rustfmt` leaves it as it is,
-//! clippy accepts it, and it serves requests (`compiled/served.rs`). The other forms are refused by name.
+//! The router of the reference contracts' operations that are public or ask one identity, which a request may leave out:
+//! `rustfmt` leaves it as it is, clippy accepts it, and it serves requests (`compiled/served.rs`, `compiled/guests.rs`).
+//! The other forms are refused by name.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -20,6 +21,7 @@ use serde_json::{Value, json};
 
 const RUST_WORKSPACE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust");
 const SERVED_TEST: &str = include_str!("compiled/served.rs");
+const GUESTS_TEST: &str = include_str!("compiled/guests.rs");
 /// Where the service serves its api, before the paths of the contract.
 const MOUNT: &str = "/tasks-service";
 const SERVED_OPERATIONS: [&str; 4] = ["health", "getDraft", "getPreferences", "payments"];
@@ -87,9 +89,8 @@ fn served_ir() -> TestResult<ContractIr> {
     })
 }
 
-/// Writes the crate that holds the modules of `ir` in `tasks`, under the lock file of the runtime crates.
-fn served_crate(ir: &ContractIr) -> TestResult<PathBuf> {
-    let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("served-crate");
+/// Writes the modules of `ir`, served under `mount`, in the directory `api`.
+fn write_api(api: &Path, ir: &ContractIr, mount: &str) -> TestResult {
     let mut refusals = Refusals::new(TargetId::new("axum"));
     let names = rust_names(ir, &mut refusals)?;
     let modules = [
@@ -104,12 +105,32 @@ fn served_crate(ir: &ContractIr) -> TestResult<PathBuf> {
         ),
         (
             "contract",
-            contract_module(ir, &names, MOUNT, &mut refusals),
+            contract_module(ir, &names, mount, &mut refusals),
         ),
-        ("router", router_module(ir, &names, MOUNT, &mut refusals)),
+        ("router", router_module(ir, &names, mount, &mut refusals)),
     ];
 
     assert_eq!(refusals.into_refusals(), []);
+
+    fs::create_dir_all(api)?;
+    fs::write(
+        api.join("mod.rs"),
+        format!(
+            "{MODULE_LINTS}\nmod contract;\npub mod handlers;\npub mod hooks;\npub mod operations;\npub mod router;\n\
+             pub mod rules;\npub mod schemas;\nmod validate;\n"
+        ),
+    )?;
+
+    for (name, text) in modules {
+        fs::write(api.join(format!("{name}.rs")), text)?;
+    }
+
+    Ok(())
+}
+
+/// Writes the crate that serves two apis, under the lock file of the runtime crates.
+fn served_crate() -> TestResult<PathBuf> {
+    let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("served-crate");
 
     let manifest = format!(
         "[package]\nname = \"served-api\"\nversion = \"0.0.0\"\nedition = \"2024\"\n\n\
@@ -121,35 +142,32 @@ fn served_crate(ir: &ContractIr) -> TestResult<PathBuf> {
          tower = {{ version = \"0.5\", features = [\"util\"] }}\n\n[workspace]\n"
     );
 
-    fs::create_dir_all(root.join("src/tasks"))?;
+    write_api(&root.join("src/tasks"), &served_ir()?, MOUNT)?;
+    write_api(
+        &root.join("src/welcome"),
+        &reference_ir("tasksOptionalAuth")?,
+        "",
+    )?;
     fs::create_dir_all(root.join("tests"))?;
     fs::write(root.join("Cargo.toml"), manifest)?;
     copy_rust_lock_file(&root)?;
-    fs::write(root.join("src/lib.rs"), "pub mod tasks;\n")?;
     fs::write(
-        root.join("src/tasks/mod.rs"),
-        format!(
-            "{MODULE_LINTS}\nmod contract;\npub mod handlers;\npub mod hooks;\npub mod operations;\npub mod router;\n\
-             pub mod rules;\npub mod schemas;\nmod validate;\n"
-        ),
+        root.join("src/lib.rs"),
+        "pub mod tasks;\npub mod welcome;\n",
     )?;
-
-    for (name, text) in modules {
-        fs::write(root.join(format!("src/tasks/{name}.rs")), text)?;
-    }
-
     fs::write(root.join("tests/served.rs"), SERVED_TEST)?;
+    fs::write(root.join("tests/guests.rs"), GUESTS_TEST)?;
 
     Ok(root)
 }
 
 #[test]
 fn the_router_compiles_and_serves_requests() -> TestResult {
-    let root = served_crate(&served_ir()?)?;
+    let root = served_crate()?;
 
     assert_succeeds(
         "rustfmt --check",
-        &check_format(&root, &["src/tasks/router.rs"])?,
+        &check_format(&root, &["src/tasks/router.rs", "src/welcome/router.rs"])?,
     );
     assert_succeeds(
         "cargo clippy",
@@ -215,6 +233,25 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
 
         assert_eq!(codes, expected, "of {operation}");
     }
+
+    Ok(())
+}
+
+#[test]
+fn a_signature_a_request_may_leave_out_is_refused() -> TestResult {
+    let ir = reference_ir_with("tasksOptionalAuth", |document| {
+        *json_at_mut(document, "/operations/0/access/identity")? = json!("stripe");
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        refused_on(&ir, "greeting")?,
+        [(
+            "access.optional.signed.unsupported".to_owned(),
+            "/operations/0/access".to_owned()
+        )]
+    );
 
     Ok(())
 }

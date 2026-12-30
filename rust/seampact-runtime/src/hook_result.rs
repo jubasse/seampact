@@ -9,7 +9,7 @@ pub enum Authentication<Principal, Denial> {
     /// The credentials are the principal's.
     Authenticated(Principal),
     /// The credentials are no one's, or the caller may not come in. On a route with `onRefused: anonymous` it is a
-    /// guest: match it before [`Authentication::into_result`], which makes it an error.
+    /// guest: [`Authentication::into_caller_or_guest`], not [`Authentication::into_result`], which makes it an error.
     Denied(Denial),
     /// The hook could not tell: the api's 500, never a caller let in.
     Internal(BoxError),
@@ -18,7 +18,7 @@ pub enum Authentication<Principal, Denial> {
 impl<Principal, Denial: Into<Failure>> Authentication<Principal, Denial> {
     /// The principal, to go on with.
     ///
-    /// A route with `onRefused: anonymous` must match [`Authentication::Denied`] first and go on as a guest.
+    /// A route with `onRefused: anonymous` calls [`Authentication::into_caller_or_guest`] instead.
     ///
     /// # Errors
     ///
@@ -27,6 +27,21 @@ impl<Principal, Denial: Into<Failure>> Authentication<Principal, Denial> {
         match self {
             Self::Authenticated(principal) => Ok(principal),
             Self::Denied(denial) => Err(denial.into()),
+            Self::Internal(cause) => Err(Failure::unexpected(cause)),
+        }
+    }
+}
+
+impl<Principal, Denial> Authentication<Principal, Denial> {
+    /// The principal on a route with `onRefused: anonymous`, none for denied credentials: their caller is a guest.
+    ///
+    /// # Errors
+    ///
+    /// The unexpected failure of the hook, never a guest.
+    pub fn into_caller_or_guest(self) -> Result<Option<Principal>, Failure> {
+        match self {
+            Self::Authenticated(principal) => Ok(Some(principal)),
+            Self::Denied(_) => Ok(None),
             Self::Internal(cause) => Err(Failure::unexpected(cause)),
         }
     }

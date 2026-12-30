@@ -2,8 +2,10 @@
 
 use seampact_code_model::principal_schema;
 use seampact_family_rust::{HookMethodNames, OperationOutcomeNames, RustNames, takes_input_rules};
-use seampact_ir::{Access, ContractIr, HttpMethod, Identity, IdentityId, Operation};
-use seampact_plan::server_forms::{OPERATION_FIX, Refusals};
+use seampact_ir::{
+    Access, ContractIr, HttpMethod, Identity, IdentityId, Operation, RefusedCredential,
+};
+use seampact_plan::server_forms::{OPERATION_FIX, Refusals, is_signed};
 use seampact_target::IrLocation;
 
 /// The release of the target that serves the operations of a whole api.
@@ -36,7 +38,18 @@ pub(super) enum Caller<'run> {
         /// The type of the principal.
         principal: &'run str,
         proof: Proof,
+        guests: Guests,
     },
+}
+
+/// Which callers an operation takes for a guest, who has no principal.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Guests {
+    None,
+    /// Those who bring no credentials.
+    WithoutCredentials,
+    /// Those too whose credentials the authenticate hook denies.
+    WithoutValidCredentials,
 }
 
 /// What an authenticate hook judges.
@@ -54,7 +67,7 @@ pub(super) fn planned_route<'run>(
     at: &IrLocation,
     refusals: &mut Refusals,
 ) -> Option<PlannedRoute<'run>> {
-    let is_served = refuse_waiting_forms(operation, at, refusals);
+    let is_served = refuse_waiting_forms(ir, operation, at, refusals);
     let method = routing_method(operation, at, refusals);
 
     if !is_served {
@@ -76,20 +89,25 @@ pub(super) fn planned_route<'run>(
         table_prefix: names.table_prefix(id)?,
         endpoints_trait: &endpoints.trait_name,
         outcomes: names.operation_outcomes.get(id)?,
-        caller: planned_caller(ir, names, operation)?,
+        caller: planned_caller(ir, names, operation, at, refusals)?,
         takes_input_rules: takes_input_rules(operation),
     })
 }
 
 /// Refuses the forms of `operation` the router has no step for, and answers whether it has none.
-fn refuse_waiting_forms(operation: &Operation, at: &IrLocation, refusals: &mut Refusals) -> bool {
+fn refuse_waiting_forms(
+    ir: &ContractIr,
+    operation: &Operation,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> bool {
     let forms = [
         (
-            matches!(operation.access, Access::Optional(_)),
-            "access.optional",
-            "An identity a request may leave out",
+            matches!(operation.access, Access::Optional(_)) && is_signed(ir, operation),
+            "access.optional.signed",
+            "A signature a request may leave out",
             "access",
-            CORE_RELEASE,
+            LAST_RELEASE,
         ),
         (
             !operation.principal_requires.is_empty(),
@@ -186,16 +204,39 @@ fn routing_method(
     }
 }
 
+/// Who is a guest of an operation that lets a request leave its identity out.
+fn planned_guests(
+    on_refused: &RefusedCredential,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> Option<Guests> {
+    match on_refused {
+        RefusedCredential::Anonymous => Some(Guests::WithoutValidCredentials),
+        RefusedCredential::Reject => Some(Guests::WithoutCredentials),
+        RefusedCredential::Unknown(unknown) => {
+            refusals.unknown_value(&at.below(&["access", "onRefused"]), unknown.as_str());
+
+            None
+        }
+    }
+}
+
 /// Who calls `operation`, none for an access or an identity the `contract` module refuses.
 fn planned_caller<'run>(
     ir: &'run ContractIr,
     names: &'run RustNames,
     operation: &'run Operation,
+    at: &IrLocation,
+    refusals: &mut Refusals,
 ) -> Option<Caller<'run>> {
-    let identity: &IdentityId = match &operation.access {
+    let (identity, guests): (&IdentityId, Guests) = match &operation.access {
         Access::Public(_) => return Some(Caller::Anyone),
-        Access::Identity(access) => &access.identity,
-        Access::Optional(_) | Access::Unknown(_) => return None,
+        Access::Identity(access) => (&access.identity, Guests::None),
+        Access::Optional(access) => (
+            &access.identity,
+            planned_guests(&access.on_refused, at, refusals)?,
+        ),
+        Access::Unknown(_) => return None,
     };
     let proof = match ir.identities.get(identity.as_str())? {
         Identity::Credential(_) => Proof::Credentials,
@@ -208,5 +249,6 @@ fn planned_caller<'run>(
         hook: names.hooks.identities.get(identity.as_str())?,
         principal: names.schema_types.get(schema.as_str())?,
         proof,
+        guests,
     })
 }

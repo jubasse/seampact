@@ -3,7 +3,9 @@
 use seampact_family_rust::{HookMethodNames, RustWriter, string_literal};
 
 use super::Bounds;
-use super::planned_route::{Caller, PlannedRoute, Proof};
+use super::planned_route::{Caller, Guests, PlannedRoute, Proof};
+
+const CREDENTIALS_FIELD: &str = "credentials: &credentials,";
 
 /// Writes the function of `route`.
 ///
@@ -53,9 +55,26 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         hook,
         principal,
         proof,
+        guests,
     } = &route.caller
     {
-        write_authentication(steps, route, bounds, hook, principal, proof);
+        steps.line("let hook_request = HookRequest::new(&parts);");
+        steps.binding(
+            "identity",
+            &format!("&contract::{}_IDENTITY", route.table_prefix),
+        );
+
+        if *guests == Guests::None {
+            write_authentication(steps, route, bounds, hook, proof);
+            steps.line("let principal = answer.into_result()?;");
+            write_principal_check(steps, "&principal", principal);
+        } else {
+            write_optional_authentication(steps, route, bounds, hook, *guests);
+            steps.block("if let Some(principal) = &principal", |caller| {
+                write_principal_check(caller, "principal", principal);
+            });
+            steps.blank_line();
+        }
     }
 
     steps.call_after(
@@ -66,21 +85,19 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     );
 
     if route.takes_input_rules {
-        steps.call_after(
+        steps.awaited_call_after(
             "let violations =",
             &format!("{}::{function}(", bounds.rules_trait),
             &["&server.rules".to_owned(), "&input".to_owned()],
-            ").await;",
         );
         steps.line("operation.check_violations(violations.map_err(Failure::unexpected)?)?;");
     }
 
     write_context(steps, &route.outcomes.context, &route.caller);
-    steps.call_after(
+    steps.awaited_call_after(
         "let answer =",
         &format!("handlers::{}::{function}(", route.endpoints_trait),
         &["&server.api", "context", "input"].map(str::to_owned),
-        ").await;",
     );
     steps.call_after(
         "let result =",
@@ -123,28 +140,61 @@ fn write_context(steps: &mut RustWriter, type_name: &str, caller: &Caller<'_>) {
     });
 }
 
+/// Writes the authentication of a caller who is a guest without credentials.
+fn write_optional_authentication(
+    steps: &mut RustWriter,
+    route: &PlannedRoute<'_>,
+    bounds: &Bounds,
+    hook: &HookMethodNames,
+    guests: Guests,
+) {
+    let principal = if guests == Guests::WithoutValidCredentials {
+        "answer.into_caller_or_guest()?"
+    } else {
+        "Some(answer.into_result()?)"
+    };
+
+    steps.line("let principal = match identity.credentials(&headers)? {");
+    steps.indented(|arms| {
+        arms.block("Some(credentials) =>", |caller| {
+            write_question(caller, route, bounds, hook, CREDENTIALS_FIELD);
+            caller.blank_line();
+            caller.line(principal);
+        });
+        arms.line("None => None,");
+    });
+    steps.line("};");
+    steps.blank_line();
+}
+
+/// Writes the authentication of a caller who must prove who they are.
 fn write_authentication(
     steps: &mut RustWriter,
     route: &PlannedRoute<'_>,
     bounds: &Bounds,
     hook: &HookMethodNames,
-    principal: &str,
     proof: &Proof,
 ) {
-    let prefix = &route.table_prefix;
-
-    steps.line("let hook_request = HookRequest::new(&parts);");
-    steps.binding("identity", &format!("&contract::{prefix}_IDENTITY"));
-
     let proof_field = match proof {
         Proof::Credentials => {
             steps.line("let credentials = identity.required_credentials(&headers)?;");
 
-            "credentials: &credentials,"
+            CREDENTIALS_FIELD
         }
         Proof::RawBody => "raw_body: request.raw_body().unwrap_or_default(),",
     };
 
+    write_question(steps, route, bounds, hook, proof_field);
+}
+
+/// Writes the call of the authenticate hook `hook`.
+fn write_question(
+    steps: &mut RustWriter,
+    route: &PlannedRoute<'_>,
+    bounds: &Bounds,
+    hook: &HookMethodNames,
+    proof_field: &str,
+) {
     steps.line(&format!("let question = hooks::{} {{", hook.request));
     steps.indented(|fields| {
         fields.line(&format!("operation: {},", string_literal(route.id)));
@@ -152,18 +202,20 @@ fn write_authentication(
         fields.line(proof_field);
     });
     steps.line("};");
-    steps.call_after(
+    steps.awaited_call_after(
         "let answer =",
         &format!("{}::{}(", bounds.hooks_trait, hook.method),
         &["&server.hooks".to_owned(), "question".to_owned()],
-        ").await;",
     );
-    steps.line("let principal = answer.into_result()?;");
+}
+
+/// Writes the check of `principal`, a borrowed value of the schema type `type_name`.
+fn write_principal_check(steps: &mut RustWriter, principal: &str, type_name: &str) {
     steps.call(
         "identity.checked_principal(",
         &[
-            "&principal".to_owned(),
-            format!("schemas::{principal}::from_input"),
+            principal.to_owned(),
+            format!("schemas::{type_name}::from_input"),
         ],
         ")?;",
     );

@@ -231,6 +231,7 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.arm	method	pub(crate)	2	Wri
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.array	method	private	13	Writes the borrowed array `items`, then a comma.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.array_items	method	private	3	Writes the items of an array that takes several lines: several to a line when each is short.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.attribute	method	pub	3	Writes the attribute `#[name(arguments)]`; nothing without arguments.
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.awaited_call_after	method	pub		Writes `head`, then a call whose `opening` ends with its parenthesis and whose answer is awaited.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.binding	method	pub		Writes `let name = value;`, the value on its own line when both do not fit on one.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.blank_line	method	pub		Writes an empty line, unless the file has no text yet.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.block	method	pub		Writes `header {`, then `body` one level deeper, then `}`; `header {}` for an empty body.
@@ -243,7 +244,7 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.declaration	method	pub(crat
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.field	method	pub	2	Writes the public field `name` of a struct.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.filled_lines	method	private	2	Writes `items` with a comma after each, as many to a line as fit.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.finish	method	pub		The text of the file.
-sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub	11	Whether `line` fits at the current depth.
+sym	crates/family-rust/src/rust_writer.rs	RustWriter.fits	method	pub	14	Whether `line` fits at the current depth.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.future_answer	method	pub(crate)		Writes the end of a method of a trait, from its closing parenthesis: a future of `answer<arguments>`.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.generic_block	method	pub(crate)		Writes the block of an item with type parameters.
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.head_and_content	method	private	3	
@@ -258,7 +259,7 @@ sym	crates/family-rust/src/rust_writer.rs	RustWriter.struct_value	method	pub(cra
 sym	crates/family-rust/src/rust_writer.rs	RustWriter.type_arguments	method	pub(crate)		Writes a type and its arguments, whose `opening` ends with `<` and whose `closing` starts with `>`.
 sym	crates/family-rust/src/rust_writer.rs	SHORT_ITEM_WIDTH	constant	private		The widest items of an array that `rustfmt` writes several to a line (`short_array_element_width_threshold`).
 sym	crates/family-rust/src/rust_writer.rs	STRUCT_VALUE_WIDTH	constant	private		The widest fields of a struct value `rustfmt` keeps on one line (`struct_lit_width`).
-sym	crates/family-rust/src/rust_writer.rs	call_width	function	private	4	The widest `arguments` of a call on one line: a lone one stays beside its call as far as the line goes.
+sym	crates/family-rust/src/rust_writer.rs	call_width	function	private	5	The widest `arguments` of a call on one line: a lone one stays beside its call as far as the line goes.
 sym	crates/family-rust/src/rust_writer.rs	one_line_fields	function	pub(crate)	2	The fields of a struct value as the one line `rustfmt` leaves them on; none when they are too wide for one.
 sym	crates/family-rust/src/rust_writer.rs	string_literal	function	pub		`text` as a Rust string literal.
 file	crates/family-rust/src/schemas_module.rs	The `schemas` module: an enum per contract enum, a struct per object schema and an enum per tagged union, each with the serde attributes ...

@@ -128,6 +128,7 @@ sym	rust/seampact-runtime/src/headers.rs	VALUE_SEPARATOR	constant	private		Betwe
 sym	rust/seampact-runtime/src/headers.rs	is_field_byte	function	private	2	RFC 9110 section 5.5: a tab, a visible character or a byte above ASCII.
 file	rust/seampact-runtime/src/hook_result.rs	What the app's access hooks answer.
 sym	rust/seampact-runtime/src/hook_result.rs	Authentication	enum	pub		The answer of an authenticate hook.
+sym	rust/seampact-runtime/src/hook_result.rs	Authentication.into_caller_or_guest	method	pub	3	The principal on a route with `onRefused: anonymous`, none for denied credentials: their caller is a guest.
 sym	rust/seampact-runtime/src/hook_result.rs	Authentication.into_result	method	pub	2	The principal, to go on with.
 sym	rust/seampact-runtime/src/hook_result.rs	Decision	enum	pub		The answer of a hook that decides a right or a rule.
 sym	rust/seampact-runtime/src/hook_result.rs	Decision.into_result	method	pub	3	Nothing when the caller may go on.
