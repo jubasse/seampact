@@ -1,7 +1,7 @@
 //! The Go names of the types of an api's operations and errors, in the package its server is written to.
 
 use indexmap::IndexMap;
-use seampact_code_model::split_wire_name;
+use seampact_code_model::{endpoints_owner, split_wire_name};
 use seampact_ir::{ContractIr, Operation, Param, Response};
 use seampact_naming::Role;
 use seampact_plan::is_answered_by_boundary;
@@ -14,12 +14,18 @@ const PARAMETER_KIND: &str = "parameter";
 const SCOPE_KIND: &str = "scope";
 const HEADER_KIND: &str = "response header";
 const ERROR_KIND: &str = "error type";
+const HANDLER_KIND: &str = "handler";
+const ENDPOINTS_KIND: &str = "endpoints interface";
+/// The refusal code of an operation whose resource and surface have no word to name an interface from.
+const NO_OWNER_SEGMENT_CODE: &str = "endpoints.owner.no-segment";
 /// The field of a response that holds its body.
 pub(crate) const BODY_FIELD: &str = "Body";
 
 /// The types of one operation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OperationNames {
+    /// The method of its handler.
+    pub method: String,
     /// The whole input of its handler.
     pub input: String,
     /// The path parameters; none without any.
@@ -79,6 +85,50 @@ pub(crate) fn operation_names(
     Ok(names)
 }
 
+/// The operations of each interface of handlers, by the name of the interface: one per resource, and one per surface for
+/// the operations without a resource. The names are taken from `server`.
+pub(crate) fn endpoints_interfaces(
+    ir: &ContractIr,
+    server: &mut NameScope,
+    refusals: &mut Refusals,
+) -> Result<IndexMap<String, Vec<String>>, TargetFailure> {
+    let mut interfaces: IndexMap<String, Vec<String>> = IndexMap::new();
+
+    for (index, operation) in ir.operations.iter().enumerate() {
+        let at = IrLocation::operation_location(index, operation.id.clone());
+        let at = match &operation.resource {
+            Some(_) => at.below(&["resource", "type"]),
+            None => at.below(&["surface"]),
+        };
+        let id = operation.id.to_string();
+        let Some(segments) = endpoints_owner(ir, operation)? else {
+            refusals.inconsistent(
+                NO_OWNER_SEGMENT_CODE,
+                &format!(
+                    "The operation '{id}' has no resource or surface that yields a name segment for its endpoints \
+                     interface"
+                ),
+                &at,
+            );
+
+            continue;
+        };
+        let role = Role::Endpoints;
+        let written = wire_identifier(ENDPOINTS_KIND, &id, segments, role, &at, refusals)?;
+        let Some(interface) = written else {
+            continue;
+        };
+
+        if !interfaces.contains_key(&interface) {
+            server.take(ENDPOINTS_KIND, &interface, at, refusals);
+        }
+
+        interfaces.entry(interface).or_default().push(id);
+    }
+
+    Ok(interfaces)
+}
+
 /// The type of each error code of `ir`, taken from `server`.
 pub(crate) fn error_types(
     ir: &ContractIr,
@@ -132,8 +182,18 @@ impl OperationTypes<'_> {
         let (Some(input), Some(result)) = (input, result) else {
             return Ok(None);
         };
+        // The input type, refused above when the operation has no word, is this name and a suffix: two methods that are
+        // equal are refused with their input types.
+        let segments = operation.name.segments.clone();
+        let id = operation.id.as_str();
+        let role = Role::Operation;
+        let method = wire_identifier(HANDLER_KIND, id, segments, role, &self.at, self.refusals)?;
+        let Some(method) = method else {
+            return Ok(None);
+        };
 
         Ok(Some(OperationNames {
+            method,
             input,
             path,
             query,

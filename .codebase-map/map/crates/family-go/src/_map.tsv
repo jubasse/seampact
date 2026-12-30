@@ -243,6 +243,11 @@ sym	crates/family-go/src/go_writer.rs	constant_rows	function	private	2
 sym	crates/family-go/src/go_writer.rs	field_rows	function	private	2	
 sym	crates/family-go/src/go_writer.rs	rows_below_comment	function	private	3	
 sym	crates/family-go/src/go_writer.rs	written_at	function	private	4	What `body` writes at `depth`.
+file	crates/family-go/src/handlers_module.rs	The file of the interfaces the app implements: one per resource, with a method per operation, all embedded in one.
+sym	crates/family-go/src/handlers_module.rs	HANDLERS_INTERFACE	constant	pub(crate)		The interface that embeds those of the resources.
+sym	crates/family-go/src/handlers_module.rs	handlers_module	function	pub		The file `handlers.go` of `package`: the interfaces in the order of their names, as `Handlers` embeds them, and the methods of each in th...
+sym	crates/family-go/src/handlers_module.rs	operations_of	function	private	2	The operations whose handlers `interface` holds.
+sym	crates/family-go/src/handlers_module.rs	write_handler	function	private	2	
 file	crates/family-go/src/lib.rs	The Go server library the echo and gin targets share: the names of an api's package, its types, and the layout of the source it writes.
 sym	crates/family-go/src/lib.rs	aligned_rows	module	private		
 sym	crates/family-go/src/lib.rs	check_functions	module	private		
@@ -258,6 +263,7 @@ sym	crates/family-go/src/lib.rs	go_pattern	module	private
 sym	crates/family-go/src/lib.rs	go_types	module	private		
 sym	crates/family-go/src/lib.rs	go_value	module	private		
 sym	crates/family-go/src/lib.rs	go_writer	module	private		
+sym	crates/family-go/src/lib.rs	handlers_module	module	private		
 sym	crates/family-go/src/lib.rs	name_scope	module	private		
 sym	crates/family-go/src/lib.rs	operation_names	module	private		
 sym	crates/family-go/src/lib.rs	operations_module	module	private		
@@ -279,16 +285,19 @@ sym	crates/family-go/src/name_scope.rs	status_identifier	function	pub(crate)	2	[
 sym	crates/family-go/src/name_scope.rs	wire_identifier	function	pub(crate)		The Go identifier of the item of `kind` the contract calls `wire_name`; none when it has no word, which is refused.
 file	crates/family-go/src/operation_names.rs	The Go names of the types of an api's operations and errors, in the package its server is written to.
 sym	crates/family-go/src/operation_names.rs	BODY_FIELD	constant	pub(crate)		The field of a response that holds its body.
+sym	crates/family-go/src/operation_names.rs	ENDPOINTS_KIND	constant	private		
 sym	crates/family-go/src/operation_names.rs	ERROR_KIND	constant	private		
 sym	crates/family-go/src/operation_names.rs	FieldNames	struct	private	3	The fields of one struct, by wire name.
 sym	crates/family-go/src/operation_names.rs	FieldNames.add	method	private	3	
+sym	crates/family-go/src/operation_names.rs	HANDLER_KIND	constant	private		
 sym	crates/family-go/src/operation_names.rs	HEADER_KIND	constant	private		
 sym	crates/family-go/src/operation_names.rs	MemberNames	struct	pub	5	A struct and its fields.
+sym	crates/family-go/src/operation_names.rs	NO_OWNER_SEGMENT_CODE	constant	private		The refusal code of an operation whose resource and surface have no word to name an interface from.
 sym	crates/family-go/src/operation_names.rs	OperationNames	struct	pub		The types of one operation.
 sym	crates/family-go/src/operation_names.rs	OperationTypes	struct	private	2	
 sym	crates/family-go/src/operation_names.rs	OperationTypes.header_fields	method	private	2	The headers the handler answers, those the boundary writes itself left out.
 sym	crates/family-go/src/operation_names.rs	OperationTypes.member_type	method	private	3	A struct with a field per name of `members`, each of `member_kind`; none without a member.
-sym	crates/family-go/src/operation_names.rs	OperationTypes.names	method	private	6	
+sym	crates/family-go/src/operation_names.rs	OperationTypes.names	method	private	7	
 sym	crates/family-go/src/operation_names.rs	OperationTypes.operation_type	method	private	3	The type named after the operation, then `words`, then the suffix of `role`.
 sym	crates/family-go/src/operation_names.rs	OperationTypes.params_type	method	private	4	
 sym	crates/family-go/src/operation_names.rs	OperationTypes.responses	method	private	4	
@@ -297,6 +306,7 @@ sym	crates/family-go/src/operation_names.rs	OperationTypes.type_at	method	privat
 sym	crates/family-go/src/operation_names.rs	PARAMETER_KIND	constant	private		
 sym	crates/family-go/src/operation_names.rs	ResponseNames	struct	pub	2	The struct of one success.
 sym	crates/family-go/src/operation_names.rs	SCOPE_KIND	constant	private		
+sym	crates/family-go/src/operation_names.rs	endpoints_interfaces	function	pub(crate)		The operations of each interface of handlers, by the name of the interface: one per resource, and one per surface for the operations with...
 sym	crates/family-go/src/operation_names.rs	error_types	function	pub(crate)		The type of each error code of `ir`, taken from `server`.
 sym	crates/family-go/src/operation_names.rs	operation_names	function	pub(crate)		The types of the operations of `ir`, taken from `server`, the scope of their package.
 file	crates/family-go/src/operations_module.rs	The file of what the handler of each operation receives and answers: its input, a struct per part of the request, and its successes behin...

@@ -9,7 +9,7 @@ use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
 
 use crate::name_scope::{NameScope, planned_identifier, wire_identifier};
-use crate::operation_names::{OperationNames, error_types, operation_names};
+use crate::operation_names::{OperationNames, endpoints_interfaces, error_types, operation_names};
 
 const TYPE_KIND: &str = "type";
 const MEMBER_KIND: &str = "member";
@@ -33,6 +33,8 @@ pub struct GoNames {
     pub union_variants: IndexMap<String, IndexMap<String, String>>,
     /// The types of each operation, by operation id.
     pub operations: IndexMap<String, OperationNames>,
+    /// The operations of each interface of handlers, by the name of the interface.
+    pub endpoints: IndexMap<String, Vec<String>>,
     /// The type of each error, by code.
     pub error_types: IndexMap<String, String>,
 }
@@ -101,6 +103,7 @@ pub fn go_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<GoNames, Tar
     let mut server = NameScope::default();
 
     names.operations = operation_names(ir, &mut server, refusals)?;
+    names.endpoints = endpoints_interfaces(ir, &mut server, refusals)?;
     names.error_types = error_types(ir, &mut server, refusals)?;
 
     Ok(names)

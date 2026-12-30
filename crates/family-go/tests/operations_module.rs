@@ -7,8 +7,8 @@ use indexmap::IndexSet;
 use seampact_code_model::{access_identity, principal_schema};
 use seampact_family_go::{
     CheckFunctions, CloneFunctions, GoImports, GoNames, GoWriter, RUNTIME_PACKAGE, ReadFunctions,
-    ServerPackage, contract_tables, errors_module, go_file, go_names, operations_module,
-    schemas_module,
+    ServerPackage, contract_tables, errors_module, go_file, go_names, handlers_module,
+    operations_module, schemas_module,
 };
 use seampact_ir::{ContractIr, SchemaId};
 use seampact_plan::server_forms::Refusals;
@@ -30,6 +30,7 @@ const PACKAGE: ServerPackage<'static> = ServerPackage {
 /// The files of a generated package.
 struct Printed {
     operations: String,
+    handlers: String,
     errors: String,
     functions: String,
     reads: String,
@@ -55,6 +56,7 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
     let files = Printed {
         doors: doors(&names, &operations, &principals),
         reads,
+        handlers: handlers_module(ir, &names, PACKAGE),
         errors: errors_module(ir, &names, PACKAGE, &mut refusals),
         functions: go_file(PACKAGE.name, &[], &imports, writer),
         schemas: schemas_module(ir, &names, &mut refusals),
@@ -435,6 +437,7 @@ fn the_committed_package_has_every_call() -> TestResult {
     assert_eq!(refusals, []);
 
     familytest::assert_committed("calls/operations.go", &files.operations)?;
+    familytest::assert_committed("calls/handlers.go", &files.handlers)?;
     familytest::assert_committed("calls/errors.go", &files.errors)?;
     familytest::assert_committed("calls/contracts.go", &files.contracts)?;
     familytest::assert_committed("calls/functions.go", &files.functions)?;
