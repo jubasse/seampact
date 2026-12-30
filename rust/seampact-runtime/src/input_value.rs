@@ -11,7 +11,7 @@ use crate::issue::{Issues, RequestPart};
 use crate::request::DecodedRequest;
 
 /// 2^53 - 1: past it a contract's plain integer has no exact value on every server.
-const MAX_SAFE_INTEGER: i64 = 9_007_199_254_740_991;
+pub(crate) const MAX_SAFE_INTEGER: i64 = 9_007_199_254_740_991;
 
 pub(crate) const REQUIRED_RULE: &str = "required";
 const TYPE_RULE: &str = "type";

@@ -206,7 +206,8 @@ fn add_guest_copies(operations: &mut Vec<Value>) -> TestResult {
     Ok(())
 }
 
-/// Adds `revise`, a copy of `updateTask` whose version is in the `If-Match` header, as that of `updateNote` is.
+/// Adds `revise`, a copy of `updateTask` whose version is in the `If-Match` header, as that of `updateNote` is, and which
+/// is deprecated as `legacyNote` is, with the headers of its success; its successor is `updateTask`.
 fn add_versioned_copy(document: &mut Value) -> TestResult {
     let mut notes = Value::Null;
 
@@ -227,6 +228,25 @@ fn add_versioned_copy(document: &mut Value) -> TestResult {
 
     *json_at_mut(&mut revise, "/concurrency")? =
         json_at_mut(&mut update_note, "/concurrency")?.clone();
+
+    *json_at_mut(&mut revise, "/concurrency/field")? = json!("version");
+
+    let mut legacy_note = operation_named(operations_of(&mut notes)?, "legacyNote")?;
+    let derived_headers = json_at_mut(&mut legacy_note, "/responses/0/headers")?
+        .as_array()
+        .ok_or("no list")?
+        .clone();
+
+    revise.as_object_mut().ok_or("no operation")?.insert(
+        "deprecated".to_owned(),
+        json_at_mut(&mut legacy_note, "/deprecated")?.clone(),
+    );
+    *json_at_mut(&mut revise, "/deprecated/successor/api")? = json!("tasks");
+    *json_at_mut(&mut revise, "/deprecated/successor/id")? = json!("updateTask");
+    json_at_mut(&mut revise, "/responses/0/headers")?
+        .as_array_mut()
+        .ok_or("no list")?
+        .extend(derived_headers);
 
     for (list, key, names) in [
         ("/params/header", "name", &["If-Match"][..]),
@@ -400,6 +420,7 @@ fn the_router_compiles_and_serves_requests() -> TestResult {
                 "src/welcome/router.rs",
                 "src/guarded/router.rs",
                 "src/guarded/contract.rs",
+                "src/guarded/operations.rs",
                 "src/guarded/validate.rs",
             ],
         )?,

@@ -1,0 +1,4 @@
+---
+---
+
+The new `axum` target writes the server boundary of a contract for axum 0.8: routes, request validation, access hooks, app input rules, idempotent retries and typed replies.

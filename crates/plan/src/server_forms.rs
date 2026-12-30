@@ -43,6 +43,7 @@ pub use reply_refusals::{
     refuse_header_type, refuse_missing_body, refuse_server_header, refuse_unwritten_media,
     refuse_unwritten_shape,
 };
+pub use response_header_entries::ResponseHeaderEntries;
 pub use restricted_sort_keys::refuse_restricted_sort_keys;
 pub use route_helpers::{UrlPart, plan_url_parts, route_name};
 pub use route_placeholder::{

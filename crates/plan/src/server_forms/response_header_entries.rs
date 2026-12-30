@@ -29,13 +29,16 @@ const SUCCESSOR_OTHER_API_FORM: &str = "deprecated.successor.otherApi";
 const ETAG_WITHOUT_WRITE_FORM: &str = "concurrency.etag.withoutWrite";
 
 /// The reader of the response headers of an IR, which refuses by name a header it cannot write.
-pub(super) struct ResponseHeaderEntries<'run> {
+#[derive(Debug)]
+pub struct ResponseHeaderEntries<'run> {
     ir: &'run ContractIr,
     refusals: &'run mut Refusals,
 }
 
 impl<'run> ResponseHeaderEntries<'run> {
-    pub(super) fn new(ir: &'run ContractIr, refusals: &'run mut Refusals) -> Self {
+    /// The reader of the headers of `ir`, whose refusals go to `refusals`.
+    #[must_use]
+    pub fn new(ir: &'run ContractIr, refusals: &'run mut Refusals) -> Self {
         Self { ir, refusals }
     }
 
@@ -46,7 +49,7 @@ impl<'run> ResponseHeaderEntries<'run> {
     ///
     /// [`TargetFailure::Internal`] when a deprecation date that passed the calendar-date check
     /// has no year, month and day.
-    pub(super) fn of(
+    pub fn of(
         &mut self,
         operation: &Operation,
         response: &Response,

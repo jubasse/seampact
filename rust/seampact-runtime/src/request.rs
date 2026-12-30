@@ -57,6 +57,11 @@ impl RequestContract {
         self
     }
 
+    /// The decoded text of the parameter `name` in the path of a request; none when the path has not that parameter.
+    pub(crate) fn path_text(&self, raw_path: &str, name: &str) -> Option<String> {
+        self.path.match_path(raw_path)?.text(name)
+    }
+
     /// Decodes all that comes before the body.
     ///
     /// The path and the query are those of the request line, still percent-encoded and without the

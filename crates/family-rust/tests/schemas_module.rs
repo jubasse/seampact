@@ -148,7 +148,7 @@ fn printed_schemas(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
 fn printed_operations(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
     let mut refusals = Refusals::new(TargetId::new("axum"));
     let names = rust_names(ir, &mut refusals)?;
-    let text = operations_module(ir, &names, &mut refusals);
+    let text = operations_module(ir, &names, MOUNT, &mut refusals)?;
 
     Ok((text, refusals.into_refusals()))
 }
@@ -1382,6 +1382,52 @@ fn two_resources_with_one_handler_trait_are_refused() -> TestResult {
         .collect();
 
     assert_eq!(codes, ["name.collision"]);
+
+    Ok(())
+}
+
+#[test]
+fn a_response_header_the_boundary_cannot_write_is_refused() -> TestResult {
+    let without_version = reference_ir_with("tasksResponses", |document| {
+        *json_at_mut(operation_mut(document, "updateNote")?, "/concurrency/field")? =
+            json!("absent");
+
+        Ok(())
+    })?;
+    let of_an_identity = reference_ir_with("tasksService", |document| {
+        *json_at_mut(document, "/headers/trace/in")? = json!("response");
+
+        for header_use in json_at_mut(document, "/identities/service/headers")?
+            .as_array_mut()
+            .ok_or("no list")?
+        {
+            header_use["for"] = json!("all");
+        }
+
+        Ok(())
+    })?;
+
+    for (ir, code, operation) in [
+        (&without_version, "concurrency.etag.field", "updateNote"),
+        (
+            &of_an_identity,
+            "identity.response.header.unsupported",
+            "getTask",
+        ),
+    ] {
+        let (_, refusals) = printed_operations(ir)?;
+
+        assert!(
+            refusals.iter().any(|refusal| {
+                refusal.code == code
+                    && refusal
+                        .operation
+                        .as_ref()
+                        .is_some_and(|id| id.as_str() == operation)
+            }),
+            "{code}: {refusals:?}"
+        );
+    }
 
     Ok(())
 }

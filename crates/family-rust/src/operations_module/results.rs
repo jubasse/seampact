@@ -7,8 +7,9 @@ use seampact_plan::server_forms::{
     is_sensitive, refuse_header_type, refuse_missing_body, refuse_server_header,
     refuse_unwritten_media, refuse_unwritten_shape,
 };
-use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
+use seampact_target::{IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet};
 
+use super::derived_headers::DerivedHeader;
 use super::{OperationsModule, STRUCT_DERIVES, plain_field};
 use crate::doc_comment::doc_comment;
 use crate::rust_names::{BODY_FIELD, OperationOutcomeNames, ResponseNames};
@@ -28,6 +29,7 @@ pub(super) struct Success<'run> {
     pub(super) names: &'run ResponseNames,
     pub(super) body: SuccessBody,
     pub(super) headers: Vec<AnsweredHeader<'run>>,
+    pub(super) derived_headers: Vec<DerivedHeader>,
 }
 
 /// A header the handler answers.
@@ -42,7 +44,7 @@ impl OperationsModule<'_> {
         operation: &Operation,
         names: &OperationOutcomeNames,
         at: &IrLocation,
-    ) {
+    ) -> Result<(), TargetFailure> {
         let mut successes = Vec::with_capacity(names.responses.len());
 
         for (index, response) in operation.responses.iter().enumerate() {
@@ -50,7 +52,12 @@ impl OperationsModule<'_> {
             if let Some(response_names) = names.responses.get(&response.status) {
                 let response_at = at.below_index("responses", index);
 
-                successes.extend(self.success(operation, response, response_names, &response_at));
+                successes.extend(self.success(
+                    operation,
+                    response,
+                    response_names,
+                    &response_at,
+                )?);
             }
         }
 
@@ -73,6 +80,8 @@ impl OperationsModule<'_> {
 
         self.body_conversion(&names.result, &successes);
         self.reply_conversion(&names.result, &successes);
+
+        Ok(())
     }
 
     /// What `response` holds; none for a form that is refused.
@@ -82,8 +91,10 @@ impl OperationsModule<'_> {
         response: &'run Response,
         names: &'run ResponseNames,
         at: &IrLocation,
-    ) -> Option<Success<'run>> {
-        let body = self.response_body(operation, response, at)?;
+    ) -> Result<Option<Success<'run>>, TargetFailure> {
+        let Some(body) = self.response_body(operation, response, at) else {
+            return Ok(None);
+        };
         let mut headers = Vec::with_capacity(names.headers.len());
 
         for (index, header) in response.headers.iter().enumerate() {
@@ -96,12 +107,15 @@ impl OperationsModule<'_> {
             }
         }
 
-        Some(Success {
+        let derived_headers = self.derived_headers(operation, response, at)?;
+
+        Ok(Some(Success {
             response,
             names,
             body,
             headers,
-        })
+            derived_headers,
+        }))
     }
 
     fn response_body(

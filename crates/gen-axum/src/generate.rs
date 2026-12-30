@@ -48,7 +48,10 @@ pub(crate) fn generate_axum(
     let names = rust_names(ir, &mut refusals)?;
     let modules = [
         ("schemas", schemas_module(ir, &names, &mut refusals)),
-        ("operations", operations_module(ir, &names, &mut refusals)),
+        (
+            "operations",
+            operations_module(ir, &names, mount, &mut refusals)?,
+        ),
         ("validate", validate_module(ir, &names, &mut refusals)?),
         ("rules", rules_module(ir, &names)),
         ("handlers", handlers_module(ir, &names)),

@@ -38,6 +38,7 @@ mod reply;
 mod request;
 mod request_body;
 mod response_contract;
+mod response_headers;
 mod restricted_field;
 mod strict_json;
 mod task_spawner;
@@ -80,6 +81,7 @@ pub use reply::Reply;
 pub use request::{DecodedRequest, RequestContract, RequestHead, RequestRefusal};
 pub use request_body::{BodyContract, RawBody};
 pub use response_contract::{EmptyResponse, JsonResponse};
+pub use response_headers::{entity_tag, successor_link};
 pub use task_spawner::{StoreTask, TaskSpawner};
 pub use template::{
     AbsentMember, EachTemplate, GroupTemplate, Literal, MemberName, ObjectTemplate, SlotPath,

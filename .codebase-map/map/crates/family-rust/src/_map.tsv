@@ -127,8 +127,9 @@ sym	crates/family-rust/src/operations_module.rs	RUNTIME_IMPORT	constant	private	
 sym	crates/family-rust/src/operations_module.rs	SCHEMAS_IMPORT	constant	private		
 sym	crates/family-rust/src/operations_module.rs	STRUCT_DERIVES	constant	private		
 sym	crates/family-rust/src/operations_module.rs	context	module	private		
+sym	crates/family-rust/src/operations_module.rs	derived_headers	module	private		
 sym	crates/family-rust/src/operations_module.rs	errors	module	pub(crate)		
-sym	crates/family-rust/src/operations_module.rs	operations_module	function	pub		The text of the `operations` module of `ir`, in the order of its operations.
+sym	crates/family-rust/src/operations_module.rs	operations_module	function	pub		The text of the `operations` module of `ir`, whose paths are under `mount`, in the order of its operations.
 sym	crates/family-rust/src/operations_module.rs	plain_field	function	private	4	
 sym	crates/family-rust/src/operations_module.rs	replies	module	private		
 sym	crates/family-rust/src/operations_module.rs	results	module	private		

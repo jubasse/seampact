@@ -132,12 +132,12 @@ sym	crates/plan/src/server_forms/reply_refusals.rs	refuse_unwritten_media	functi
 sym	crates/plan/src/server_forms/reply_refusals.rs	refuse_unwritten_shape	function	pub		Refuses the shape of `response`, which is at `at`, when no reply writes it: a page, a file, a redirect, or a shape this revision does not...
 file	crates/plan/src/server_forms/response_header_entries.rs	The response headers the boundary writes from a response's own IR headers (`ResponseHeaderEntries.php`, ADR 0004 section 7): the deprecat...
 sym	crates/plan/src/server_forms/response_header_entries.rs	ETAG_WITHOUT_WRITE_FORM	constant	private		The form of the refusal of an `ETag` no `If-Match` write of this api versions.
-sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries	struct	pub(super)	2	The reader of the response headers of an IR, which refuses by name a header it cannot write.
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries	struct	pub	2	The reader of the response headers of an IR, which refuses by name a header it cannot write.
 sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.deprecation_entry	method	private	2	
 sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.entity_tag_entry	method	private	2	The `ETag` of an item versioned by `If-Match`, from the item property the version is compared with.
 sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.entry	method	private	3	None for a header another member writes, or one refused here.
-sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.new	method	pub(super)		
-sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.of	method	pub(super)	6	The entries of one response, each a header the boundary writes, in the response's order; a header it cannot write is refused by name at `...
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.new	method	pub		The reader of the headers of `ir`, whose refusals go to `refusals`.
+sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.of	method	pub	7	The entries of one response, each a header the boundary writes, in the response's order; a header it cannot write is refused by name at `...
 sym	crates/plan/src/server_forms/response_header_entries.rs	ResponseHeaderEntries.successor_link_entry	method	private	2	
 sym	crates/plan/src/server_forms/response_header_entries.rs	SUCCESSOR_OTHER_API_FORM	constant	private		The form of the refusal of a successor link to an operation of another api.
 sym	crates/plan/src/server_forms/response_header_entries.rs	deprecation_value_of	function	private	2	RFC 9745: `@` and the unix seconds of the day at 00:00:00 UTC; `None` for a text that is no calendar date.

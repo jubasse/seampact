@@ -278,10 +278,17 @@ impl TasksEndpoints for App {
         _: ReviseContext<Membership>,
         input: ReviseInput,
     ) -> Result<ReviseResult, ReviseErrors> {
-        Ok(task(
-            input.path.task_id,
-            format!("over {}", input.headers.if_match),
-        )
+        let sent = input.headers.if_match;
+        let version = sent
+            .parse()
+            .map_err(|error| ReviseErrors::Internal(Box::new(error)))?;
+
+        add(&self.shared.handled, format!("over {sent}"));
+
+        Ok(Task {
+            version,
+            ..task(input.path.task_id, format!("over {sent}"))
+        }
         .into())
     }
 
@@ -860,6 +867,67 @@ async fn the_handler_is_given_the_version_without_its_quotes() -> TestResult {
         assert_eq!(answer.status, 200, "{tag}: {}", answer.body);
         assert_eq!(answer.body["title"], "over 7", "{tag}");
     }
+
+    Ok(())
+}
+
+/// The headers the boundary derives, as the Node servers send them.
+fn derived_headers(answer: &Answer) -> [Option<&str>; 4] {
+    ["etag", "deprecation", "sunset", "link"].map(|name| answer.header(name))
+}
+
+#[tokio::test]
+async fn a_versioned_and_deprecated_success_carries_its_derived_headers_when_replayed_too() -> TestResult
+{
+    let served = Served::start()?;
+    let bearer = bearer(ADA);
+    let path = format!("{CHANNEL}/tasks/{ADA}/revise");
+    let sent = [
+        ("authorization", bearer.as_str()),
+        KEY,
+        ("if-match", "\"7\""),
+    ];
+    let link = format!("<{CHANNEL}/tasks/{ADA}>; rel=\"successor-version\"");
+
+    for _ in 0..2 {
+        let answer = served.send("PATCH", &path, &sent, change()).await?;
+
+        assert_eq!(answer.status, 200, "{}", answer.body);
+        assert_eq!(
+            derived_headers(&answer),
+            [
+                Some("\"7\""),
+                Some("@1798675200"),
+                Some("Wed, 30 Jun 2027 00:00:00 GMT"),
+                Some(link.as_str()),
+            ]
+        );
+    }
+
+    assert_eq!(served.handled(), ["over 7"]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_version_that_is_no_entity_tag_is_the_500_without_derived_headers() -> TestResult {
+    let path = format!("{CHANNEL}/tasks/{ADA}/revise");
+    let past_safe_integers = &[("if-match", "\"9007199254740992\"")];
+    let answer = answer_with("PATCH", &path, past_safe_integers, change()).await?;
+
+    assert_refused(&answer, 500, "api.internal", None);
+    assert_eq!(derived_headers(&answer), [None; 4]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn an_error_of_a_deprecated_operation_carries_no_derived_header() -> TestResult {
+    let path = format!("{CHANNEL}/tasks/{ADA}/revise");
+    let answer = answer("PATCH", &path, change()).await?;
+
+    assert_refused(&answer, 428, "api.precondition_required", None);
+    assert_eq!(derived_headers(&answer), [None; 4]);
 
     Ok(())
 }
