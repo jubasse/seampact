@@ -34,7 +34,6 @@ file	crates/gen-axum/src/router_module/planned_route.rs	What the router needs of
 sym	crates/gen-axum/src/router_module/planned_route.rs	Caller	enum	pub(super)	2	Who may call an operation.
 sym	crates/gen-axum/src/router_module/planned_route.rs	EACH_ITEM	constant	private		The segment of a field pointer that stands for each item of a list or a map.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Guests	enum	pub(super)	2	Which callers an operation takes for a guest, who has no principal.
-sym	crates/gen-axum/src/router_module/planned_route.rs	LAST_RELEASE	constant	private		The release of the target that serves the other forms.
 sym	crates/gen-axum/src/router_module/planned_route.rs	PlannedRoute	struct	pub(super)		One operation, by the names its route calls.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Proof	enum	pub(super)	2	What an authenticate hook judges.
 sym	crates/gen-axum/src/router_module/planned_route.rs	WAITING_MEMBERS	constant	private		The members the router has no step for yet that the other native targets refuse too.

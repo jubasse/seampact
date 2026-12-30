@@ -18,21 +18,19 @@ use seampact_target::IrLocation;
 
 use super::access_steps::{AccessPlan, AccessStep};
 
-/// The release of the target that serves the other forms.
-const LAST_RELEASE: &str = "axum-3";
 /// The members the router has no step for yet that the other native targets refuse too.
 const WAITING_MEMBERS: [FormRelease; 4] = [
     FormRelease {
         form: PendingForm::Paging,
-        arrival: FormArrival::InRelease(LAST_RELEASE),
+        arrival: FormArrival::Later(Delivery::LaterRelease),
     },
     FormRelease {
         form: PendingForm::Cache,
-        arrival: FormArrival::InRelease(LAST_RELEASE),
+        arrival: FormArrival::Later(Delivery::LaterRelease),
     },
     FormRelease {
         form: PendingForm::Relays,
-        arrival: FormArrival::InRelease(LAST_RELEASE),
+        arrival: FormArrival::Later(Delivery::LaterRelease),
     },
     FormRelease {
         form: PendingForm::Deadline,
@@ -173,7 +171,7 @@ fn refuse_waiting_forms(
             "access.optional.signed",
             "A signature a request may leave out",
             "access",
-            LAST_RELEASE,
+            Delivery::LaterRelease,
         ),
         (
             operation
@@ -183,14 +181,14 @@ fn refuse_waiting_forms(
             "fieldRights",
             "A member of a response that asks a right",
             "fieldRights",
-            LAST_RELEASE,
+            Delivery::LaterRelease,
         ),
     ];
     let mut is_served = true;
 
     for (is_present, form, description, member, release) in forms {
         if is_present {
-            refusals.waiting_for_release(
+            refusals.waiting_with_fix(
                 form,
                 description,
                 &at.below(&[member]),
@@ -203,11 +201,11 @@ fn refuse_waiting_forms(
 
     for (index, requirement) in operation.requires.iter().enumerate() {
         if matches!(requirement, Requirement::Rule(rule) if rule.bucket.is_some()) {
-            refusals.waiting_for_release(
+            refusals.waiting_with_fix(
                 "access.requires.bucket",
                 "A rule that counts the requests of a bucket",
                 &at.below_index("requires", index).below(&["bucket"]),
-                LAST_RELEASE,
+                Delivery::LaterRelease,
                 OPERATION_FIX,
             );
             is_served = false;
@@ -240,11 +238,11 @@ fn refuse_unread_members(operation: &Operation, at: &IrLocation, refusals: &mut 
 
         match &field_right.direction {
             Direction::Input if field_right.pointer.split('/').any(|key| key == EACH_ITEM) => {
-                refusals.waiting_for_release(
+                refusals.waiting_with_fix(
                     "fieldRight.pointer.items",
                     "A right on a member of each item of a list or a map of the request",
                     &at.below(&["pointer"]),
-                    LAST_RELEASE,
+                    Delivery::LaterRelease,
                     OPERATION_FIX,
                 );
             }

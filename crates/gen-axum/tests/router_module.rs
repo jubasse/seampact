@@ -11,7 +11,7 @@ use seampact_gen_axum::{AXUM, router_module};
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::Refusals;
-use seampact_target::{ArtefactSet, GenerateRequest, Generator, TargetId};
+use seampact_target::{ArtefactSet, GenerateRequest, Generator, Refusal, TargetId};
 use seampact_target_testing::{
     TestResult, assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file, json_at_mut,
     reference_ir, reference_ir_with,
@@ -435,8 +435,8 @@ fn the_router_compiles_and_serves_requests() -> TestResult {
     Ok(())
 }
 
-/// The codes and members the router of `ir` refuses on `operation`.
-fn refused_on(ir: &ContractIr, operation: &str) -> TestResult<Vec<(String, String)>> {
+/// What the router of `ir` refuses.
+fn router_refusals(ir: &ContractIr) -> TestResult<Vec<Refusal>> {
     let mut refusals = Refusals::new(TargetId::new("axum"));
     let names = rust_names(ir, &mut refusals)?;
 
@@ -448,8 +448,12 @@ fn refused_on(ir: &ContractIr, operation: &str) -> TestResult<Vec<(String, Strin
         &mut refusals,
     );
 
-    Ok(refusals
-        .into_refusals()
+    Ok(refusals.into_refusals())
+}
+
+/// The codes and members the router of `ir` refuses on `operation`.
+fn refused_on(ir: &ContractIr, operation: &str) -> TestResult<Vec<(String, String)>> {
+    Ok(router_refusals(ir)?
         .into_iter()
         .filter(|refusal| {
             refusal
@@ -487,6 +491,27 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
 
         assert_eq!(codes, expected, "of {operation}");
     }
+
+    Ok(())
+}
+
+#[test]
+fn a_refusal_says_a_later_release_generates_the_form_and_names_none() -> TestResult {
+    let messages: Vec<String> = router_refusals(&reference_ir("tasks")?)?
+        .into_iter()
+        .map(|refusal| refusal.message)
+        .collect();
+
+    assert!(
+        messages
+            .iter()
+            .any(|message| message.ends_with("yet: a later release of the target generates it.")),
+        "{messages:?}"
+    );
+    assert!(
+        !messages.iter().any(|message| message.contains("axum-")),
+        "{messages:?}"
+    );
 
     Ok(())
 }

@@ -60,6 +60,8 @@ pub enum PendingForm {
 /// Why a form waits when no release of the target names it (`Delivery.php`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Delivery {
+    /// A later release of the target brings it.
+    LaterRelease,
     /// It waits for a contract that needs it.
     ContractNeed,
     /// It waits for an app that needs it.
@@ -75,6 +77,7 @@ impl Delivery {
     #[must_use]
     pub const fn description(self) -> &'static str {
         match self {
+            Self::LaterRelease => "a later release of the target generates it",
             Self::ContractNeed => "it waits for a contract that needs it",
             Self::Consumer => "it waits for an app that needs it",
             Self::AfterOneZero => {
