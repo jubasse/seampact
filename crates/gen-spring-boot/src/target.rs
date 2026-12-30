@@ -40,6 +40,7 @@ pub const RELEASES: &[FormRelease] = &[
     later(PendingForm::File, Delivery::Consumer),
     later(PendingForm::BinaryResponse, Delivery::Consumer),
     later(PendingForm::RedirectResponse, Delivery::Consumer),
+    later(PendingForm::Union, Delivery::AfterOneZero),
 ];
 
 const SPRING_BOOT_METADATA: TargetMetadata = TargetMetadata {
