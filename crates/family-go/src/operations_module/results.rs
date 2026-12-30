@@ -2,9 +2,9 @@
 
 use seampact_code_model::is_nullable;
 use seampact_ir::{Operation, Response, ResponseHeader, ResponseShape, ScalarType, TypeUse};
-use seampact_plan::refusal_code::RESPONSE_BODY_MISSING;
 use seampact_plan::server_forms::{
-    Delivery, FORMAT_DATE_TIME, refuse_server_header, refuse_unwritten_media,
+    FORMAT_DATE_TIME, refuse_header_type, refuse_missing_body, refuse_server_header,
+    refuse_unwritten_media, refuse_unwritten_shape,
 };
 use seampact_target::IrLocation;
 
@@ -133,34 +133,22 @@ impl<'run> OperationsModule<'_, 'run> {
 
     /// What `response` holds; none for an empty one, and for a form that is refused.
     fn reply_body(&mut self, response: &'run Response, at: &IrLocation) -> Option<ReplyBody<'run>> {
-        let shape_at = at.below(&["shape"]);
         let holds = match &response.shape {
             ResponseShape::Empty => return None,
             ResponseShape::Item => Holds::Item,
             ResponseShape::List => Holds::List,
             ResponseShape::Table => Holds::Table,
-            ResponseShape::Page | ResponseShape::Binary | ResponseShape::Redirect => {
-                self.refusals.waiting(
-                    "response.shape",
-                    &format!("A '{}' response", response.shape),
-                    &shape_at,
-                    Delivery::Consumer,
-                );
-
-                return None;
-            }
-            ResponseShape::Unknown(unknown) => {
-                self.refusals.unknown_value(&shape_at, unknown.as_str());
+            ResponseShape::Page
+            | ResponseShape::Binary
+            | ResponseShape::Redirect
+            | ResponseShape::Unknown(_) => {
+                refuse_unwritten_shape(response, at, self.refusals);
 
                 return None;
             }
         };
         let Some(item) = &response.body else {
-            self.refusals.inconsistent(
-                RESPONSE_BODY_MISSING,
-                &format!("The '{}' response has no body", response.shape),
-                at,
-            );
+            refuse_missing_body(response, at, self.refusals);
 
             return None;
         };
@@ -185,15 +173,7 @@ impl<'run> OperationsModule<'_, 'run> {
             format!("*{place}")
         };
         let Some((text, package)) = header_text(&header.r#type, &held, &place) else {
-            self.refusals.waiting(
-                "response.header.type",
-                &format!(
-                    "The response header '{}', which is no text, integer or boolean,",
-                    header.name
-                ),
-                &type_at,
-                Delivery::Consumer,
-            );
+            refuse_header_type(header, at, self.refusals);
 
             return None;
         };

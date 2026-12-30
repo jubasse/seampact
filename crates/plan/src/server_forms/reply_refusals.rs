@@ -1,10 +1,11 @@
-//! The parts of a success the server's reply leaves no place for: a header the server writes itself, and a body
-//! that is not JSON.
+//! The parts of a success the server's reply leaves no place for: a shape or a media type it does not write, a body
+//! that is missing, and a header the server writes itself or that is no text.
 
 use seampact_ir::{Response, ResponseHeader, ResponseShape};
 use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
 
 use crate::JSON_MEDIA_TYPE;
+use crate::refusal_code::RESPONSE_BODY_MISSING;
 use crate::server_forms::{Delivery, Refusals};
 
 /// The end of a media type whose body is JSON (RFC 6839).
@@ -35,6 +36,48 @@ pub fn refuse_server_header(
             at,
         )]);
     }
+}
+
+/// Refuses the shape of `response`, which is at `at`, when no reply writes it: a page, a file, a redirect, or a shape
+/// this revision does not know.
+pub fn refuse_unwritten_shape(response: &Response, at: &IrLocation, refusals: &mut Refusals) {
+    let shape_at = at.below(&["shape"]);
+
+    match &response.shape {
+        ResponseShape::Empty | ResponseShape::Item | ResponseShape::List | ResponseShape::Table => {
+        }
+        ResponseShape::Page | ResponseShape::Binary | ResponseShape::Redirect => {
+            refusals.waiting(
+                "response.shape",
+                &format!("A '{}' response", response.shape),
+                &shape_at,
+                Delivery::Consumer,
+            );
+        }
+        ResponseShape::Unknown(unknown) => refusals.unknown_value(&shape_at, unknown.as_str()),
+    }
+}
+
+/// Refuses `response`, which is at `at`, for the body its shape asks and it lacks.
+pub fn refuse_missing_body(response: &Response, at: &IrLocation, refusals: &mut Refusals) {
+    refusals.inconsistent(
+        RESPONSE_BODY_MISSING,
+        &format!("The '{}' response has no body", response.shape),
+        at,
+    );
+}
+
+/// Refuses `header`, which is at `at`, for a type the server does not write as text.
+pub fn refuse_header_type(header: &ResponseHeader, at: &IrLocation, refusals: &mut Refusals) {
+    refusals.waiting(
+        "response.header.type",
+        &format!(
+            "The response header '{}', which is no text, integer or boolean,",
+            header.name
+        ),
+        &at.below(&["type"]),
+        Delivery::Consumer,
+    );
 }
 
 /// Refuses the media type of the body of `response`, which is at `at`, when it is not JSON.
