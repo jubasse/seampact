@@ -104,6 +104,7 @@ fn a_mount_is_read_or_refused_with_its_rule() {
         "/api/",
         "/",
         "/api/*",
+        "/:api",
         "/api//v1",
         "'/my api'",
         "'/{tenant}'",

@@ -160,6 +160,7 @@ sym	crates/plan/src/server_forms.rs	hook_artefact_refusals	module	private
 sym	crates/plan/src/server_forms.rs	integer_step	module	private		
 sym	crates/plan/src/server_forms.rs	kept_forms	module	private		
 sym	crates/plan/src/server_forms.rs	member_route	module	private		
+sym	crates/plan/src/server_forms.rs	operation_member_refusals	module	private		
 sym	crates/plan/src/server_forms.rs	param_location	module	private		
 sym	crates/plan/src/server_forms.rs	pending_form	module	private		
 sym	crates/plan/src/server_forms.rs	reader	module	private		

@@ -82,6 +82,12 @@ fn served_ir() -> TestResult<ContractIr> {
                 .any(|served| has_id(operation, served))
         });
 
+        for operation in operations.iter_mut() {
+            if let Some(members) = operation.as_object_mut() {
+                members.remove("cache");
+            }
+        }
+
         let health = operation_named(operations, "health")?;
         let get_draft = operation_named(operations, "getDraft")?;
         let mut into = renamed(&get_draft, "into", "put", "/v1/me/drafts/{draft}")?;
@@ -483,21 +489,50 @@ fn update_task_ir(change: impl FnOnce(&mut Value) -> TestResult) -> TestResult<C
 }
 
 #[test]
-fn a_requirement_on_the_principal_is_refused() -> TestResult {
-    let ir = update_task_ir(|operation| {
-        operation["principalRequires"] =
-            json!([{ "field": "userId", "origin": { "layer": "api", "pointer": "" } }]);
+fn a_member_the_router_has_no_step_for_is_refused_by_name() -> TestResult {
+    let origin = json!({ "layer": "api", "pointer": "" });
+    let source = json!({ "in": "path", "name": "taskId" });
+    let cache = json!({ "family": "never", "anonymous": "private", "vary": [], "etag": false,
+        "perCallerKind": [], "noStore": true, "origin": origin });
 
-        Ok(())
-    })?;
+    for (member, value, form) in [
+        (
+            "principalRequires",
+            json!([{ "field": "userId", "origin": origin }]),
+            "principalRequires",
+        ),
+        (
+            "bindings",
+            json!([{ "from": source, "to": source, "origin": origin }]),
+            "bindings",
+        ),
+        ("upstream", json!(["billing"]), "upstream"),
+        ("features", json!(["search"]), "features"),
+        (
+            "degradable",
+            json!({ "paths": ["/title"], "header": "X-Degraded", "origin": origin }),
+            "degradable",
+        ),
+        ("filteredBy", json!("tasks.read"), "filteredBy"),
+        ("cache", cache, "cache"),
+        ("budgetMs", json!(500), "deadline"),
+        ("deadlineHeader", json!("X-Deadline"), "deadline"),
+    ] {
+        let ir = update_task_ir(|operation| {
+            operation[member] = value;
 
-    assert_eq!(
-        refused_on(&ir, "updateTask")?,
-        [(
-            "access.principalRequires.unsupported".to_owned(),
-            "/operations/0/principalRequires".to_owned()
-        )]
-    );
+            Ok(())
+        })?;
+
+        assert_eq!(
+            refused_on(&ir, "updateTask")?,
+            [(
+                format!("{form}.unsupported"),
+                format!("/operations/0/{member}")
+            )],
+            "{member}"
+        );
+    }
 
     Ok(())
 }

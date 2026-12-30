@@ -54,6 +54,9 @@ sym	crates/plan/src/server_forms/member_route.rs	MemberRoute	struct	pub(super)	2
 sym	crates/plan/src/server_forms/member_route.rs	RouteCandidate	struct	pub(super)		One operation of the contract, as the member route search reads it.
 sym	crates/plan/src/server_forms/member_route.rs	find_member_route	function	pub(super)		The first route of resource `resource_type` through its id placeholder whose parent path `own_path` is, or starts with followed by `/`.
 sym	crates/plan/src/server_forms/member_route.rs	member_route_below	function	private	2	
+file	crates/plan/src/server_forms/operation_member_refusals.rs	The members of one operation a native target refuses by name: those a release of the target still lists, and those no reference contract ...
+sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_after_one_zero_members	function	pub		Refuses each member of `operation` no boundary runtime of the reference contract runs, and answers whether it refused none.
+sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_waiting_members	function	pub		Refuses each member of `operation` whose form `releases` lists, and answers whether it refused none.
 file	crates/plan/src/server_forms/param_location.rs	The place of a parameter a plan has taken out of the list that declares it.
 sym	crates/plan/src/server_forms/param_location.rs	param_location	function	pub		The place of `param`, one of the parameters `declared` at `at`.
 file	crates/plan/src/server_forms/pending_form.rs	A form a native target does not generate yet, when it arrives, and its refusal.
@@ -76,7 +79,6 @@ sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_operation	method
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_operation_errors	method	private	2	
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_params	method	private	2	
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_responses	method	private	2	
-sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_waiting_members	method	private	2	
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.record_response_headers	method	private	2	A later response of the same status replaces the earlier entries, in the same place.
 sym	crates/plan/src/server_forms/reader.rs	ParamPart	enum	private		Which parameters of an operation a read covers.
 sym	crates/plan/src/server_forms/reader.rs	ParamPart.as_str	method	private		

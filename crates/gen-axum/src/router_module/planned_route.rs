@@ -10,15 +10,35 @@ use seampact_ir::{
     Access, ContractIr, Direction, HttpMethod, Identity, IdentityId, Operation, RefusedCredential,
     Requirement, ValueSourceIn,
 };
-use seampact_plan::server_forms::{OPERATION_FIX, Refusals, is_signed};
+use seampact_plan::server_forms::{
+    Delivery, FormArrival, FormRelease, OPERATION_FIX, PendingForm, Refusals, is_signed,
+    refuse_after_one_zero_members, refuse_waiting_members,
+};
 use seampact_target::IrLocation;
 
 use super::access_steps::{AccessPlan, AccessStep};
 
-/// The release of the target that serves the operations of a whole api.
-const CORE_RELEASE: &str = "axum-2";
 /// The release of the target that serves the other forms.
 const LAST_RELEASE: &str = "axum-3";
+/// The members the router has no step for yet that the other native targets refuse too.
+const WAITING_MEMBERS: [FormRelease; 4] = [
+    FormRelease {
+        form: PendingForm::Paging,
+        arrival: FormArrival::InRelease(LAST_RELEASE),
+    },
+    FormRelease {
+        form: PendingForm::Cache,
+        arrival: FormArrival::InRelease(LAST_RELEASE),
+    },
+    FormRelease {
+        form: PendingForm::Relays,
+        arrival: FormArrival::InRelease(LAST_RELEASE),
+    },
+    FormRelease {
+        form: PendingForm::Deadline,
+        arrival: FormArrival::Later(Delivery::Consumer),
+    },
+];
 /// The segment of a field pointer that stands for each item of a list or a map.
 const EACH_ITEM: &str = "*";
 
@@ -156,13 +176,6 @@ fn refuse_waiting_forms(
             LAST_RELEASE,
         ),
         (
-            !operation.principal_requires.is_empty(),
-            "access.principalRequires",
-            "A requirement on the principal",
-            "principalRequires",
-            CORE_RELEASE,
-        ),
-        (
             operation
                 .field_rights
                 .iter()
@@ -170,20 +183,6 @@ fn refuse_waiting_forms(
             "fieldRights",
             "A member of a response that asks a right",
             "fieldRights",
-            LAST_RELEASE,
-        ),
-        (
-            operation.paging.is_some(),
-            "paging",
-            "Paging",
-            "paging",
-            LAST_RELEASE,
-        ),
-        (
-            operation.relays.is_some(),
-            "relays",
-            "An operation that relays another api",
-            "relays",
             LAST_RELEASE,
         ),
     ];
@@ -215,7 +214,21 @@ fn refuse_waiting_forms(
         }
     }
 
-    refuse_unread_members(operation, at, refusals) && is_served
+    if operation.filtered_by.is_some() {
+        refusals.waiting(
+            "filteredBy",
+            "A list filtered by a right",
+            &at.below(&["filteredBy"]),
+            Delivery::Consumer,
+        );
+        is_served = false;
+    }
+
+    let has_no_waiting_member = refuse_waiting_members(&WAITING_MEMBERS, operation, at, refusals);
+    let has_no_later_member = refuse_after_one_zero_members(operation, at, refusals);
+    let has_no_unread_member = refuse_unread_members(operation, at, refusals);
+
+    is_served && has_no_waiting_member && has_no_later_member && has_no_unread_member
 }
 
 /// Refuses each restricted member of the request the router cannot look for, and answers whether there is none.

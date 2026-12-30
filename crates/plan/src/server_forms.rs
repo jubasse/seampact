@@ -8,6 +8,7 @@ mod hook_artefact_refusals;
 mod integer_step;
 mod kept_forms;
 mod member_route;
+mod operation_member_refusals;
 mod param_location;
 mod pending_form;
 mod reader;
@@ -28,6 +29,7 @@ pub use kept_forms::{
     FORMAT_DATE_TIME, FORMAT_UUID, KeptForms, KeptFormsRequest, KeptOperation, ResponseHeaderEntry,
     ResponseHeaderValue, StatusHeaders, handler_headers, plan_kept_forms,
 };
+pub use operation_member_refusals::{refuse_after_one_zero_members, refuse_waiting_members};
 pub use param_location::param_location;
 pub use pending_form::{Delivery, FormArrival, FormRelease, PendingForm, refuse_pending_form};
 pub use redacted_members::{REDACTED, is_sensitive};
