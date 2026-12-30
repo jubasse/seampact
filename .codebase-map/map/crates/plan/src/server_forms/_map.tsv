@@ -13,12 +13,19 @@ sym	crates/plan/src/server_forms/handler_forms.rs	IDENTITY_HEADERS_FORM	constant
 sym	crates/plan/src/server_forms/handler_forms.rs	IDENTITY_RESPONSE_HEADER_FORM	constant	private		The form of the refusal of an identity header written on a response.
 sym	crates/plan/src/server_forms/handler_forms.rs	handler_form_warnings	function	pub		One warning per operation whose identity declares request headers.
 sym	crates/plan/src/server_forms/handler_forms.rs	refuse_response_headers	function	pub(super)		Refuses by name each identity header an operation would write on its responses, at the header's declaration.
-file	crates/plan/src/server_forms/hook_artefact_refusals.rs	The refusals of the hook artefact switches a native server target does not generate yet: native access (`accessHooks: false`) and `bootCh...
+file	crates/plan/src/server_forms/hook_artefact_refusals.rs	The refusals of the boot check and hook artefact switches a native server target does not generate yet: native access (`accessHooks: fals...
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	ARTEFACTS_KEY	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	BOOT_CHECK_OFF_DESCRIPTION	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	BOOT_CHECK_OFF_FORM	constant	private		
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_KEY	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_OFF_DESCRIPTION	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_OFF_FORM	constant	private		
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_WARN_DESCRIPTION	constant	private		
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_WARN_FORM	constant	private		
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	NATIVE_ACCESS_FORM	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_boot_check_off	function	pub		Refuses `bootCheck: false` as a form that waits for a consumer.
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_hooks_level	function	private	3	
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_hooks_off	function	pub		Refuses `bootCheck.hooks: off` as a form that waits for a consumer.
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_hooks_warn	function	pub		Refuses `bootCheck.hooks: warn` as a form that waits for a consumer.
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_native_access	function	pub		Refuses native access, `accessHooks: false`, as a form that waits for a consumer; the target words the switch in `description`.
 file	crates/plan/src/server_forms/integer_step.rs	The exact integer step of a `multipleOf` on an integer, as a 64-bit integer (`IntegerStep.php`).

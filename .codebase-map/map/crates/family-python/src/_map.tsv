@@ -298,11 +298,9 @@ sym	crates/family-python/src/python_options.rs	INDENT_SPACES	constant	pub		The s
 sym	crates/family-python/src/python_options.rs	INPUT_RULES_KEY	constant	pub		The key of the transitional option that makes a placement take the app's input rules.
 sym	crates/family-python/src/python_options.rs	LAYOUT_KEY	constant	private		
 sym	crates/family-python/src/python_options.rs	NAMING_KEYS	constant	private		
-sym	crates/family-python/src/python_options.rs	OPTIONS_HANDLERS_UNSUPPORTED	constant	pub		The refusal code of a `handlers` option other than `perResource`.
 sym	crates/family-python/src/python_options.rs	OPTIONS_INDENT_UNSUPPORTED	constant	pub		The refusal code of an `indent` option other than four spaces.
 sym	crates/family-python/src/python_options.rs	OPTIONS_KEY	constant	private		
 sym	crates/family-python/src/python_options.rs	OPTIONS_LAYOUT_UNSUPPORTED	constant	pub		The refusal code of the `layout` option, which a Python target does not take.
-sym	crates/family-python/src/python_options.rs	OPTIONS_NAMING_UNSUPPORTED	constant	pub		The refusal code of a naming option, which a Python target does not take.
 sym	crates/family-python/src/python_options.rs	PER_RESOURCE	constant	private		
 sym	crates/family-python/src/python_options.rs	PythonOptions	struct	pub		The options of a Python target entry: the object the config wrote, read by the target.
 sym	crates/family-python/src/python_options.rs	RESPONSES_KEY	constant	private		

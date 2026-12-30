@@ -55,8 +55,8 @@ pub use descriptors::{
 };
 pub use framework_docs::FrameworkDocs;
 pub use framework_route_check::{
-    FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope, HookBootCheck, NO_MOUNT,
-    RouteCheckOrigin, TunableBootCheck,
+    AskedRouteCheck, FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope,
+    HookBootCheck, NO_MOUNT, RouteCheckOrigin, TunableBootCheck,
 };
 pub use generate_warning::{GenerateWarning, warn_left_to_handler};
 pub use generator::{

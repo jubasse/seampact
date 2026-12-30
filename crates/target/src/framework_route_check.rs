@@ -15,6 +15,15 @@ pub struct FrameworkRouteAllowance {
     pub reason: String,
 }
 
+/// The key by which an entry asks for a framework-route check.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum AskedRouteCheck {
+    /// `frameworkRoutes`, the allow-list.
+    AllowList,
+    /// `artefacts.bootCheck.frameworkRoutes`, the switch.
+    Switch,
+}
+
 /// Which app routes the check reads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -57,6 +66,24 @@ impl FrameworkRouteCheck {
         scope: FrameworkRouteScope::Contract,
         origin: RouteCheckOrigin::Default,
     };
+
+    /// What the entry wrote about the check, for a target that reads no app route; none when
+    /// it wrote nothing or switched the check off.
+    #[must_use]
+    pub fn asked_by_entry(&self) -> Option<AskedRouteCheck> {
+        let Self::On {
+            allowed, origin, ..
+        } = self
+        else {
+            return None;
+        };
+
+        if !allowed.is_empty() {
+            return Some(AskedRouteCheck::AllowList);
+        }
+
+        (*origin == RouteCheckOrigin::Written).then_some(AskedRouteCheck::Switch)
+    }
 
     /// The routes the check lets through outside the contract; none when the check is off.
     #[must_use]

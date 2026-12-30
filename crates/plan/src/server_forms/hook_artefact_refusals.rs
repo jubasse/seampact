@@ -1,5 +1,6 @@
-//! The refusals of the hook artefact switches a native server target does not generate yet:
-//! native access (`accessHooks: false`) and `bootCheck.hooks: warn`.
+//! The refusals of the boot check and hook artefact switches a native server target does not
+//! generate yet: native access (`accessHooks: false`), `bootCheck: false` and the `bootCheck.hooks`
+//! levels other than `error`.
 
 use seampact_target::{ACCESS_HOOKS_ARTEFACT, ArtefactSet, BOOT_CHECK_ARTEFACT, IrLocation};
 
@@ -10,6 +11,10 @@ const HOOKS_KEY: &str = "hooks";
 const NATIVE_ACCESS_FORM: &str = "artefacts.accessHooks";
 const HOOKS_WARN_FORM: &str = "artefacts.bootCheck.hooks.warn";
 const HOOKS_WARN_DESCRIPTION: &str = "'bootCheck.hooks: warn' (start with hooks missing)";
+const HOOKS_OFF_FORM: &str = "artefacts.bootCheck.hooks.off";
+const HOOKS_OFF_DESCRIPTION: &str = "'bootCheck.hooks: off' (start with hooks missing)";
+const BOOT_CHECK_OFF_FORM: &str = "artefacts.bootCheck";
+const BOOT_CHECK_OFF_DESCRIPTION: &str = "'bootCheck: false' (start with no check)";
 
 /// Refuses native access, `accessHooks: false`, as a form that waits for a consumer; the target
 /// words the switch in `description`.
@@ -29,9 +34,29 @@ pub fn refuse_native_access(artefacts: &ArtefactSet, description: &str, refusals
 
 /// Refuses `bootCheck.hooks: warn` as a form that waits for a consumer.
 pub fn refuse_hooks_warn(refusals: &mut Refusals) {
+    refuse_hooks_level(HOOKS_WARN_FORM, HOOKS_WARN_DESCRIPTION, refusals);
+}
+
+/// Refuses `bootCheck.hooks: off` as a form that waits for a consumer.
+pub fn refuse_hooks_off(refusals: &mut Refusals) {
+    refuse_hooks_level(HOOKS_OFF_FORM, HOOKS_OFF_DESCRIPTION, refusals);
+}
+
+/// Refuses `bootCheck: false` as a form that waits for a consumer.
+pub fn refuse_boot_check_off(refusals: &mut Refusals) {
     refusals.waiting_with_fix(
-        HOOKS_WARN_FORM,
-        HOOKS_WARN_DESCRIPTION,
+        BOOT_CHECK_OFF_FORM,
+        BOOT_CHECK_OFF_DESCRIPTION,
+        &IrLocation::root().below(&[ARTEFACTS_KEY, BOOT_CHECK_ARTEFACT.as_str()]),
+        Delivery::Consumer,
+        ARTEFACT_SWITCH_FIX,
+    );
+}
+
+fn refuse_hooks_level(form: &str, description: &str, refusals: &mut Refusals) {
+    refusals.waiting_with_fix(
+        form,
+        description,
         &IrLocation::root().below(&[ARTEFACTS_KEY, BOOT_CHECK_ARTEFACT.as_str(), HOOKS_KEY]),
         Delivery::Consumer,
         ARTEFACT_SWITCH_FIX,

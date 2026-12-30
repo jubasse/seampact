@@ -86,10 +86,12 @@ file	crates/target/src/framework_docs.rs	What an entry asks of its framework's o
 sym	crates/target/src/framework_docs.rs	FrameworkDocs	enum	pub		The entry's `frameworkDocs`: keep the framework's own document, or switch it off.
 sym	crates/target/src/framework_docs.rs	FrameworkDocs.as_str	method	pub		The switch as the app config writes it.
 file	crates/target/src/framework_route_check.rs	The boot checks a server target generates and an app config entry tunes (ADR 0012).
+sym	crates/target/src/framework_route_check.rs	AskedRouteCheck	enum	pub		The key by which an entry asks for a framework-route check.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteAllowance	struct	pub		One `frameworkRoutes` entry: a path or a pattern, an optional method, and why it is allowed.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck	enum	pub		The framework-route check as the entry asks it.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck.DEFAULT	constant	pub		The check of an entry that writes neither key: on, nothing allowed, over the contract.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck.allowed_routes	method	pub		The routes the check lets through outside the contract; none when the check is off.
+sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck.asked_by_entry	method	pub		What the entry wrote about the check, for a target that reads no app route; none when it wrote nothing or switched the check off.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheck.serialize	method	public		
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteCheckJson	enum	private		The TypeScript's shape: `{ "status": "on", "allowed", "scope", "written"?: true }` or `{ "status": "off" }`.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteScope	enum	pub		Which app routes the check reads.

@@ -4,12 +4,14 @@
 mod access_types;
 mod contract_module;
 mod doc_comment;
+mod entry_settings;
 mod handlers_module;
 mod hooks_module;
 mod module_lints;
 mod operations_module;
 mod portable_pattern;
 mod reader_text;
+pub mod refusal_code;
 mod rules_module;
 mod rust_expression;
 mod rust_names;
@@ -20,6 +22,7 @@ mod schemas_module;
 mod validate_module;
 
 pub use contract_module::{contract_module, field_right_params_table, requirement_params_table};
+pub use entry_settings::{RustEntry, UnknownPaths, read_entry_settings};
 pub use handlers_module::handlers_module;
 pub use hooks_module::{HookRequest, HookRequestField, HookValue, hook_requests, hooks_module};
 pub use module_lints::MODULE_LINTS;

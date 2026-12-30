@@ -136,9 +136,26 @@ pub const OPTIONS_FRAMEWORK_ETAG_INVALID: &str = "options.frameworkEtag.invalid"
 /// The `catchAll` option is not a boolean.
 pub const OPTIONS_CATCH_ALL_INVALID: &str = "options.catchAll.invalid";
 
+/// The `handlers` option of a native target is something else than `perResource`.
+pub const OPTIONS_HANDLERS_UNSUPPORTED: &str = "options.handlers.unsupported";
+
+/// A naming option of ADR 0007 is set on a native target, which names with the defaults.
+pub const OPTIONS_NAMING_UNSUPPORTED: &str = "options.naming.unsupported";
+
+/// The entry allow-lists `frameworkRoutes`, which no check of its target reads.
+pub const FRAMEWORK_ROUTES_UNSUPPORTED: &str = "frameworkRoutes.unsupported";
+
+/// The entry writes `artefacts.bootCheck.frameworkRoutes`, which its target has no check for.
+pub const BOOT_CHECK_FRAMEWORK_ROUTES_UNSUPPORTED: &str =
+    "artefacts.bootCheck.frameworkRoutes.unsupported";
+
 /// Every literal code of the plan, in declaration order: the list each family's metadata names
 /// among its `shared` lists.
 pub const ALL: &[&str] = &[
+    OPTIONS_HANDLERS_UNSUPPORTED,
+    OPTIONS_NAMING_UNSUPPORTED,
+    FRAMEWORK_ROUTES_UNSUPPORTED,
+    BOOT_CHECK_FRAMEWORK_ROUTES_UNSUPPORTED,
     ERROR_CODE_UNDECLARED,
     HEADER_NAME_DUPLICATE,
     RESPONSE_BODY_MISSING,

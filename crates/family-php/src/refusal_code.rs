@@ -9,11 +9,7 @@ pub const OPTIONS_INDENT_INVALID: &str = "options.indent.invalid";
 /// The `layout` option is set; a PHP target takes no other layout than one file per class.
 pub const OPTIONS_LAYOUT_UNSUPPORTED: &str = "options.layout.unsupported";
 
-/// The `handlers` option is something else than `perResource`.
-pub const OPTIONS_HANDLERS_UNSUPPORTED: &str = "options.handlers.unsupported";
-
-/// A naming option of ADR 0007 is set; a PHP target names with the defaults.
-pub const OPTIONS_NAMING_UNSUPPORTED: &str = "options.naming.unsupported";
+pub use seampact_plan::refusal_code::{OPTIONS_HANDLERS_UNSUPPORTED, OPTIONS_NAMING_UNSUPPORTED};
 
 /// The `bootCheck` switch waits for the target's boundary release.
 pub const ARTEFACTS_BOOT_CHECK_UNSUPPORTED: &str = "artefacts.bootCheck.unsupported";
@@ -32,8 +28,6 @@ pub const PATTERN_DELIMITER_UNSUPPORTED: &str = "pattern.delimiter.unsupported";
 pub const ALL: &[&str] = &[
     OPTIONS_INDENT_INVALID,
     OPTIONS_LAYOUT_UNSUPPORTED,
-    OPTIONS_HANDLERS_UNSUPPORTED,
-    OPTIONS_NAMING_UNSUPPORTED,
     ARTEFACTS_BOOT_CHECK_UNSUPPORTED,
     ARTEFACTS_ACCESS_HOOKS_UNSUPPORTED,
     ARTEFACTS_BOOT_CHECK_HOOKS_WARN_UNSUPPORTED,

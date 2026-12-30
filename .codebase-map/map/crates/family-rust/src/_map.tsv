@@ -57,6 +57,22 @@ sym	crates/family-rust/src/doc_comment.rs	escaped	function	private	2	`text` with
 sym	crates/family-rust/src/doc_comment.rs	is_list_item	function	private	2	
 sym	crates/family-rust/src/doc_comment.rs	url	function	private	4	The URL `text` starts with, without the punctuation that ends its sentence.
 sym	crates/family-rust/src/doc_comment.rs	visible	function	private	2	`line` with its tabs as spaces, and each character that does not show as its escape: the compiler refuses one that changes the direction ...
+file	crates/family-rust/src/entry_settings.rs	What a Rust server entry asks: `catchAll`, `handlers` and the artefact switches, each refusal collected and each refused value read as it...
+sym	crates/family-rust/src/entry_settings.rs	BODY_VALIDATION_KEY	constant	private		
+sym	crates/family-rust/src/entry_settings.rs	CATCH_ALL_KEY	constant	private		
+sym	crates/family-rust/src/entry_settings.rs	FRAMEWORK_ETAG_KEY	constant	private		
+sym	crates/family-rust/src/entry_settings.rs	HANDLERS_KEY	constant	private		
+sym	crates/family-rust/src/entry_settings.rs	NAMING_KEYS	constant	private		
+sym	crates/family-rust/src/entry_settings.rs	NATIVE_ACCESS_DESCRIPTION	constant	private		
+sym	crates/family-rust/src/entry_settings.rs	PER_RESOURCE	constant	private		
+sym	crates/family-rust/src/entry_settings.rs	RESPONSES_KEY	constant	private		
+sym	crates/family-rust/src/entry_settings.rs	RustEntry	struct	pub		The parts of a target entry a Rust server target reads.
+sym	crates/family-rust/src/entry_settings.rs	UnknownPaths	enum	pub		Who answers a path under those of the api that no operation has, as `catchAll` says.
+sym	crates/family-rust/src/entry_settings.rs	read_entry_settings	function	pub		Reads the entry of the `target` target; every refusal goes to `refusals`.
+sym	crates/family-rust/src/entry_settings.rs	read_unknown_paths	function	private	2	
+sym	crates/family-rust/src/entry_settings.rs	refuse_artefact_switches	function	private	2	
+sym	crates/family-rust/src/entry_settings.rs	refuse_framework_routes	function	private	2	
+sym	crates/family-rust/src/entry_settings.rs	refuse_option	function	private	2	
 file	crates/family-rust/src/handlers_module.rs	The `handlers` module: a trait per resource, with the method the app writes for each of its operations.
 sym	crates/family-rust/src/handlers_module.rs	IMPORTS	constant	private		`Future` is imported for an app whose edition has it in no prelude.
 sym	crates/family-rust/src/handlers_module.rs	endpoints_trait	function	private	2	
@@ -82,12 +98,14 @@ file	crates/family-rust/src/lib.rs	The Rust server library the axum and actix-we
 sym	crates/family-rust/src/lib.rs	access_types	module	private		
 sym	crates/family-rust/src/lib.rs	contract_module	module	private		
 sym	crates/family-rust/src/lib.rs	doc_comment	module	private		
+sym	crates/family-rust/src/lib.rs	entry_settings	module	private		
 sym	crates/family-rust/src/lib.rs	handlers_module	module	private		
 sym	crates/family-rust/src/lib.rs	hooks_module	module	private		
 sym	crates/family-rust/src/lib.rs	module_lints	module	private		
 sym	crates/family-rust/src/lib.rs	operations_module	module	private		
 sym	crates/family-rust/src/lib.rs	portable_pattern	module	private		
 sym	crates/family-rust/src/lib.rs	reader_text	module	private		
+sym	crates/family-rust/src/lib.rs	refusal_code	module	pub		
 sym	crates/family-rust/src/lib.rs	rules_module	module	private		
 sym	crates/family-rust/src/lib.rs	rust_expression	module	private		
 sym	crates/family-rust/src/lib.rs	rust_names	module	private		
@@ -134,6 +152,11 @@ sym	crates/family-rust/src/reader_text.rs	fits	function	private	3
 sym	crates/family-rust/src/reader_text.rs	fits_at	function	private	7	
 sym	crates/family-rust/src/reader_text.rs	indented	function	private	7	
 sym	crates/family-rust/src/reader_text.rs	opens_arguments	function	private	2	Whether the first line ends where the arguments of a call start.
+file	crates/family-rust/src/refusal_code.rs	The literal refusal codes of the Rust server library, one `const` each, and their list.
+sym	crates/family-rust/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order: the list each Rust target's metadata names among its `shared` lists.
+sym	crates/family-rust/src/refusal_code.rs	OPTIONS_BODY_VALIDATION_UNSUPPORTED	constant	pub		`bodyValidation` is set, but every reply is written from a typed result.
+sym	crates/family-rust/src/refusal_code.rs	OPTIONS_FRAMEWORK_ETAG_UNSUPPORTED	constant	pub		`frameworkEtag` is set, but no Rust framework adds an `ETag`.
+sym	crates/family-rust/src/refusal_code.rs	OPTIONS_RESPONSES_UNSUPPORTED	constant	pub		`responses` is set, but every reply is written from a typed result.
 file	crates/family-rust/src/rules_module.rs	The `rules` module: the trait of the app's own input rules, and the names the fields of each input have on the wire.
 sym	crates/family-rust/src/rules_module.rs	MAP_SHAPE	constant	private		
 sym	crates/family-rust/src/rules_module.rs	NO_RULES	constant	private		The app's own rules on the input of each operation, checked once the contract accepts it.
