@@ -59,7 +59,7 @@ sym	crates/family-go/src/checks_module.rs	SchemaReads.assign	method	private	2	Wr
 sym	crates/family-go/src/checks_module.rs	SchemaReads.declared	method	private	3	The schema or the enum `type_use` names.
 sym	crates/family-go/src/checks_module.rs	SchemaReads.enumeration	method	private	2	
 sym	crates/family-go/src/checks_module.rs	SchemaReads.list	method	private	4	Writes the loop that reads the items of a list; gives the variable that holds them.
-sym	crates/family-go/src/checks_module.rs	SchemaReads.member	method	private	8	Writes the check of a member of the object the variable `object` holds.
+sym	crates/family-go/src/checks_module.rs	SchemaReads.member	method	private	9	Writes the check of a member of the object the variable `object` holds.
 sym	crates/family-go/src/checks_module.rs	SchemaReads.object	method	private	8	
 sym	crates/family-go/src/checks_module.rs	SchemaReads.schema	method	private	12	
 sym	crates/family-go/src/checks_module.rs	SchemaReads.union	method	private	4	Writes the choice of the variant by the tag of the object.

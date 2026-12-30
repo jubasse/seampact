@@ -208,6 +208,28 @@ fn add_error(document: &mut Value, code: &str, added: &Value) -> TestResult {
     Ok(())
 }
 
+/// Gives the webhook's principal a union one of whose variants holds its tag alone.
+fn add_empty_variant_to_a_principal(document: &mut Value) -> TestResult {
+    let union = json!({
+        "kind": "union",
+        "tag": { "in": "body", "property": "kind" },
+        "variants": [
+            { "tag": "visitor", "schema": "Visitor" },
+            { "tag": "key", "schema": "Key" },
+        ],
+    });
+
+    add_object(document, "Visitor", &["visitor"], &[])?;
+    add_schema(document, "CallerKind", &["caller", "kind"], &union)?;
+    json_items_at_mut(document, "/schemas/WebhookCaller/properties")?.push(property(
+        "kind",
+        &reference("CallerKind"),
+        &json!({}),
+    ));
+
+    Ok(())
+}
+
 /// The reference contract, with each presence of a parameter, a secret in each part of a call, an anonymous caller, and
 /// a list and a table of values that Go does not check by itself.
 fn contract_with_every_call() -> TestResult<ContractIr> {
@@ -246,6 +268,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
         *json_at_mut(draft, "/responses/0/body")? = reference("Key");
         add_proof(document, "updateTask")?;
         add_proof_beside_a_union(document)?;
+        add_empty_variant_to_a_principal(document)?;
 
         let access = json_at_mut(operation_mut(document, "getChannel")?, "/access")?;
 

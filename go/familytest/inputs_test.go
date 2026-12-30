@@ -310,7 +310,7 @@ func TestInputs_SearchRefused(t *testing.T) {
 }
 
 // checkedPrincipal answers a request once the principal a hook would return passed its check.
-func checkedPrincipal(t *testing.T, principal any) (seampact.StoredResponse, []error) {
+func checkedPrincipal(t *testing.T, vet func(seampact.Cursor), principal any) (seampact.StoredResponse, []error) {
 	t.Helper()
 
 	api, operation := refusingAPI("readPrincipal", http.MethodGet, seampact.RequestContract{Template: "/me"})
@@ -329,7 +329,7 @@ func checkedPrincipal(t *testing.T, principal any) (seampact.StoredResponse, []e
 
 	outcome := seampact.Serve(func() context.Context { return t.Context() }, api, operation, request,
 		func(x *seampact.Exchange) (seampact.StoredResponse, error) {
-			if err := identity.CheckPrincipal(principal, calls.VetUserPrincipal); err != nil {
+			if err := identity.CheckPrincipal(principal, vet); err != nil {
 				return seampact.StoredResponse{}, err
 			}
 
@@ -339,14 +339,33 @@ func checkedPrincipal(t *testing.T, principal any) (seampact.StoredResponse, []e
 	return outcome.Response, reported
 }
 
+func TestInputs_PrincipalWithAnEmptyVariant(t *testing.T) {
+	for name, visitor := range map[string]map[string]any{
+		"alone":                  {"kind": "visitor"},
+		"with an unknown member": {"kind": "visitor", "extra": 1},
+	} {
+		principal := map[string]any{"account": "a", "kind": visitor}
+		response, reported := checkedPrincipal(t, calls.VetWebhookCaller, principal)
+
+		if response.Status != http.StatusOK || len(reported) != 0 {
+			t.Errorf("%s: answered %d %s, reported %v", name, response.Status, response.Body, reported)
+		}
+	}
+
+	response, reported := checkedPrincipal(t, calls.VetWebhookCaller, map[string]any{"account": "a", "kind": "visitor"})
+	if response.Status != http.StatusInternalServerError || len(reported) != 1 {
+		t.Errorf("a variant that is no object answered %d %s, reported %v", response.Status, response.Body, reported)
+	}
+}
+
 func TestInputs_Principal(t *testing.T) {
-	response, reported := checkedPrincipal(t, map[string]any{"userId": someID, "extra": 1})
+	response, reported := checkedPrincipal(t, calls.VetUserPrincipal, map[string]any{"userId": someID, "extra": 1})
 	if response.Status != http.StatusOK || len(reported) != 0 {
 		t.Errorf("answered %d %s, reported %v", response.Status, response.Body, reported)
 	}
 
 	for _, principal := range []map[string]any{{"userId": "secret-value"}, {}} {
-		response, reported = checkedPrincipal(t, principal)
+		response, reported = checkedPrincipal(t, calls.VetUserPrincipal, principal)
 
 		if response.Status != http.StatusInternalServerError || len(reported) != 1 {
 			t.Fatalf("principal %v answered %d %s, reported %v", principal, response.Status, response.Body, reported)

@@ -127,6 +127,67 @@ type AssignTaskInput struct {
 	UserID string `json:"userId"`
 }
 
+// CallerKind is the schema CallerKind of the contract. It is sealed: CallerKindVisitorVariant or CallerKindKeyVariant.
+type CallerKind interface {
+	isCallerKind()
+}
+
+// CallerKindVisitorVariant is the variant "visitor" of CallerKind.
+type CallerKindVisitorVariant struct {
+	Value Visitor
+}
+
+func (CallerKindVisitorVariant) isCallerKind() {}
+
+// MarshalJSONTo writes the members of the value after the tag of the variant.
+func (v CallerKindVisitorVariant) MarshalJSONTo(encoder *jsontext.Encoder) error {
+	return json.MarshalEncode(encoder, struct {
+		Tag   string  `json:"kind"`
+		Value Visitor `json:",embed"`
+	}{Tag: "visitor", Value: v.Value})
+}
+
+// CallerKindKeyVariant is the variant "key" of CallerKind.
+type CallerKindKeyVariant struct {
+	Value Key
+}
+
+func (CallerKindKeyVariant) isCallerKind() {}
+
+// MarshalJSONTo writes the members of the value after the tag of the variant.
+func (v CallerKindKeyVariant) MarshalJSONTo(encoder *jsontext.Encoder) error {
+	return json.MarshalEncode(encoder, struct {
+		Tag   string `json:"kind"`
+		Value Key    `json:",embed"`
+	}{Tag: "key", Value: v.Value})
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (v CallerKindKeyVariant) String() string {
+	return fmt.Sprintf(
+		"CallerKindKeyVariant{Value:%+v}",
+		v.Value,
+	)
+}
+
+// GoString is the text of String.
+func (v CallerKindKeyVariant) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v CallerKindKeyVariant) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (v CallerKindKeyVariant) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.String("kind", "key"),
+		slog.Any("", v.Value),
+	)
+}
+
 // Channel is the schema Channel of the contract.
 type Channel struct {
 	ChannelID string `json:"channelId"`
@@ -263,7 +324,38 @@ type UserPrincipal struct {
 	UserID string `json:"userId"`
 }
 
+// Visitor is the schema Visitor of the contract.
+type Visitor struct{}
+
 // WebhookCaller is the schema WebhookCaller of the contract.
 type WebhookCaller struct {
-	Account string `json:"account"`
+	Account string     `json:"account"`
+	Kind    CallerKind `json:"kind"`
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (v WebhookCaller) String() string {
+	return fmt.Sprintf(
+		"WebhookCaller{Account:%+v Kind:%+v}",
+		v.Account,
+		v.Kind,
+	)
+}
+
+// GoString is the text of String.
+func (v WebhookCaller) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v WebhookCaller) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (v WebhookCaller) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.Any("account", v.Account),
+		slog.Any("kind", v.Kind),
+	)
 }

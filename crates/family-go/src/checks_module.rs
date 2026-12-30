@@ -336,9 +336,17 @@ impl<'run> SchemaReads<'run> {
 
         output.writer.line(&format!("var {VALUE} {go_type}"));
         output.writer.blank_line();
+        // Go refuses a variable nothing reads: an object without a member whose unknown members pass.
+        let object_variable = if plan.fields.is_empty() && plan.unknown_keys != UnknownKeys::Refuse
+        {
+            "_"
+        } else {
+            OBJECT
+        };
+
         output
             .writer
-            .line(&format!("object, isObject := {CURSOR}.Object()"));
+            .line(&format!("{object_variable}, isObject := {CURSOR}.Object()"));
         output.writer.block("if !isObject", |refused| {
             refused.line(&format!("return {VALUE}"));
         });

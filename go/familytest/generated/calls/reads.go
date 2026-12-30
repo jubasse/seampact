@@ -796,5 +796,69 @@ func vetWebhookCaller(at seampact.Cursor) schemas.WebhookCaller {
 		value.Account = member.Text()
 	}
 
+	if member, isPresent := object.Required("kind"); isPresent {
+		value.Kind = vetCallerKind(member)
+	}
+
+	return value
+}
+
+// vetCallerKind checks a CallerKind a hook answered and converts it.
+func vetCallerKind(at seampact.Cursor) schemas.CallerKind {
+	object, isObject := at.Object()
+	if !isObject {
+		return nil
+	}
+
+	tag, isPresent := object.Optional("kind")
+	if !isPresent {
+		object.RefuseMember("kind", "oneOf")
+
+		return nil
+	}
+
+	if tag.JSON().Kind() == '"' {
+		switch tag.Text() {
+		case "visitor":
+			return schemas.CallerKindVisitorVariant{Value: vetVisitor(at)}
+		case "key":
+			return schemas.CallerKindKeyVariant{Value: vetKey(at)}
+		}
+	}
+
+	tag.Refuse("oneOf")
+
+	return nil
+}
+
+// vetVisitor checks a Visitor a hook answered and converts it.
+func vetVisitor(at seampact.Cursor) schemas.Visitor {
+	var value schemas.Visitor
+
+	_, isObject := at.Object()
+	if !isObject {
+		return value
+	}
+
+	return value
+}
+
+// vetKey checks a Key a hook answered and converts it.
+func vetKey(at seampact.Cursor) schemas.Key {
+	var value schemas.Key
+
+	object, isObject := at.Object()
+	if !isObject {
+		return value
+	}
+
+	if member, isPresent := object.Required("name"); isPresent {
+		value.Name = member.Text()
+	}
+
+	if member, isPresent := object.Required("secret"); isPresent {
+		value.Secret = member.Text()
+	}
+
 	return value
 }
