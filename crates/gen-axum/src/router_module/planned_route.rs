@@ -44,6 +44,8 @@ pub(super) struct PlannedRoute<'run> {
     pub(super) scope_values: Vec<&'run str>,
     /// Whether the version the request changes comes in a header, read before the input is validated.
     pub(super) reads_version_header: bool,
+    /// Whether a retry with the same idempotency key gets the reply of the first request.
+    pub(super) is_idempotent: bool,
     pub(super) takes_input_rules: bool,
 }
 
@@ -122,6 +124,7 @@ pub(super) fn planned_route<'run>(
             .concurrency
             .as_ref()
             .is_some_and(|concurrency| concurrency.version.r#in == ValueSourceIn::Header),
+        is_idempotent: operation.idempotency.is_some(),
         takes_input_rules: takes_input_rules(operation),
     })
 }
@@ -157,13 +160,6 @@ fn refuse_waiting_forms(
             "access.principalRequires",
             "A requirement on the principal",
             "principalRequires",
-            CORE_RELEASE,
-        ),
-        (
-            operation.idempotency.is_some(),
-            "idempotency",
-            "An operation whose retries are safe",
-            "idempotency",
             CORE_RELEASE,
         ),
         (

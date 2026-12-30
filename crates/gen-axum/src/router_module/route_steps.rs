@@ -5,6 +5,49 @@ use seampact_family_rust::{HookMethodNames, RustWriter, STRUCT_VALUE_WIDTH, stri
 use super::Bounds;
 use super::planned_route::{Caller, Guests, PlannedRoute, Proof};
 
+const CHECKED_PRINCIPAL: &str =
+    "let checked_principal = identity.checked_principal(&principal, read_principal)?;";
+
+const CHECKED_PRINCIPAL_OR_GUEST: &str = "\
+let checked_principal = match &principal {
+    Some(principal) => Some(identity.checked_principal(principal, read_principal)?),
+    None => None,
+};";
+
+const CLAIM: &str = "\
+let spawner = store_spawner()?;
+let claimed = idempotency
+    .claim(&request, caller, Arc::clone(&server.store), spawner)
+    .await?;
+let guard = match claimed {
+    Claimed::Started(guard) => guard,
+    Claimed::Replay(reply) => return Ok(reply),
+};";
+
+const CALLER_OR_GUEST: &str = "\
+let caller = checked_principal
+    .as_ref()
+    .map(|principal| identity.caller(principal));";
+
+const RELEASING_RULE_CHECK: &str = "\
+let checked = violations
+    .map_err(Failure::unexpected)
+    .and_then(|found| operation.check_violations(found));
+
+if let Err(failure) = checked {
+    guard.release().await;
+
+    return Err(failure);
+}";
+
+const SETTLED_ANSWER: &str = "\
+let outcome = match answer {
+    Ok(result) => result.into_reply(parts.uri.path()),
+    Err(error) => Err(error.into_failure()),
+};
+
+guard.settle_outcome(operation, outcome).await";
+
 /// Writes the function of `route`.
 ///
 /// Every call of the app goes through its trait: a method call on an operation named `into` or `clone` would reach the
@@ -78,12 +121,23 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         if *guests == Guests::None {
             write_authentication(steps, route, bounds, hook, proof);
             steps.line("let principal = answer.into_result()?;");
-            write_principal_check(steps, "&principal", principal);
+
+            if route.is_idempotent {
+                write_kept_principal(steps, *guests, principal);
+            } else {
+                write_principal_check(steps, "&principal", principal);
+            }
         } else {
             write_optional_authentication(steps, route, bounds, hook, *guests);
-            steps.block("if let Some(principal) = &principal", |caller| {
-                write_principal_check(caller, "principal", principal);
-            });
+
+            if route.is_idempotent {
+                write_kept_principal(steps, *guests, principal);
+            } else {
+                steps.block("if let Some(principal) = &principal", |caller| {
+                    write_principal_check(caller, "principal", principal);
+                });
+            }
+
             steps.blank_line();
         }
     }
@@ -115,13 +169,12 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         }
     }
 
+    if route.is_idempotent {
+        write_claim(steps, route);
+    }
+
     if route.takes_input_rules {
-        steps.awaited_call_after(
-            "let violations =",
-            &format!("{}::{function}(", bounds.rules_trait),
-            &["&server.rules".to_owned(), "&input".to_owned()],
-        );
-        steps.line("operation.check_violations(violations.map_err(Failure::unexpected)?)?;");
+        write_input_rules(steps, route, bounds);
     }
 
     write_context(steps, route);
@@ -130,6 +183,13 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         &format!("handlers::{}::{function}(", route.endpoints_trait),
         &["&server.api", "context", "input"].map(str::to_owned),
     );
+
+    if route.is_idempotent {
+        write_text(steps, SETTLED_ANSWER);
+
+        return;
+    }
+
     steps.call_after(
         "let result =",
         "answer.map_err(",
@@ -141,6 +201,54 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     );
     steps.blank_line();
     steps.line("result.into_reply(parts.uri.path())");
+}
+
+/// Writes the claim of the request on its idempotency key, or the reply of the first request with that key.
+fn write_claim(steps: &mut RustWriter, route: &PlannedRoute<'_>) {
+    let caller = match &route.caller {
+        Caller::Anyone => "let caller = None;",
+        Caller::Authenticated {
+            guests: Guests::None,
+            ..
+        } => "let caller = Some(identity.caller(&checked_principal));",
+        Caller::Authenticated { .. } => CALLER_OR_GUEST,
+    };
+
+    // A restricted member ends with a blank line.
+    if route.member_steps.is_empty() {
+        steps.blank_line();
+    }
+
+    steps.binding(
+        "idempotency",
+        &format!("&contract::{}_IDEMPOTENCY", route.table_prefix),
+    );
+    write_text(steps, caller);
+    write_text(steps, CLAIM);
+    steps.blank_line();
+}
+
+/// Writes the input rules of the app. A request they stop gives its claim up before its reply goes out: a corrected
+/// retry may bring the same key.
+fn write_input_rules(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds) {
+    steps.awaited_call_after(
+        "let violations =",
+        &format!("{}::{}(", bounds.rules_trait, route.function),
+        &["&server.rules".to_owned(), "&input".to_owned()],
+    );
+
+    if route.is_idempotent {
+        write_text(steps, RELEASING_RULE_CHECK);
+        steps.blank_line();
+    } else {
+        steps.line("operation.check_violations(violations.map_err(Failure::unexpected)?)?;");
+    }
+}
+
+fn write_text(writer: &mut RustWriter, text: &str) {
+    for line in text.lines() {
+        writer.line(line);
+    }
 }
 
 /// Writes what the handler is told of the call.
@@ -277,6 +385,22 @@ pub(super) fn write_question(
         "let answer =",
         &format!("{}::{}(", bounds.hooks_trait, hook.method),
         &["&server.hooks".to_owned(), "question".to_owned()],
+    );
+}
+
+/// Writes the same check where the idempotency key needs the JSON of the principal.
+fn write_kept_principal(steps: &mut RustWriter, guests: Guests, type_name: &str) {
+    steps.binding(
+        "read_principal",
+        &format!("schemas::{type_name}::from_input"),
+    );
+    write_text(
+        steps,
+        if guests == Guests::None {
+            CHECKED_PRINCIPAL
+        } else {
+            CHECKED_PRINCIPAL_OR_GUEST
+        },
     );
 }
 

@@ -46,11 +46,21 @@ sym	crates/gen-axum/src/router_module/planned_route.rs	refuse_waiting_forms	func
 sym	crates/gen-axum/src/router_module/planned_route.rs	routing_method	function	private	2	The name axum gives the method of `operation`.
 sym	crates/gen-axum/src/router_module/planned_route.rs	scope_value_names	function	pub(super)	2	The names of the app's value of each scope of `operation`, the outermost first.
 file	crates/gen-axum/src/router_module/route_steps.rs	The function of one route: the steps from the request to the handler, and from its answer to the reply.
+sym	crates/gen-axum/src/router_module/route_steps.rs	CALLER_OR_GUEST	constant	private		
+sym	crates/gen-axum/src/router_module/route_steps.rs	CHECKED_PRINCIPAL	constant	private		
+sym	crates/gen-axum/src/router_module/route_steps.rs	CHECKED_PRINCIPAL_OR_GUEST	constant	private		
+sym	crates/gen-axum/src/router_module/route_steps.rs	CLAIM	constant	private		
+sym	crates/gen-axum/src/router_module/route_steps.rs	RELEASING_RULE_CHECK	constant	private		
+sym	crates/gen-axum/src/router_module/route_steps.rs	SETTLED_ANSWER	constant	private		
 sym	crates/gen-axum/src/router_module/route_steps.rs	credentials_field	function	private	3	
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_authentication	function	private	2	Writes the authentication of a caller who must prove who they are.
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_claim	function	private	2	Writes the claim of the request on its idempotency key, or the reply of the first request with that key.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_context	function	private	2	Writes what the handler is told of the call.
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_input_rules	function	private	2	Writes the input rules of the app.
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_kept_principal	function	private	3	Writes the same check where the idempotency key needs the JSON of the principal.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_optional_authentication	function	private	2	Writes the authentication of a caller who is a guest without credentials.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_principal_check	function	private	3	Writes the check of `principal`, a borrowed value of the schema type `type_name`.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_question	function	pub(super)	3	Writes the call of `hook`, asked with the operation, the request and `own_fields`.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_route_steps	function	pub(super)		Writes the function of `route`.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_steps	function	private	2	
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_text	function	private	5	

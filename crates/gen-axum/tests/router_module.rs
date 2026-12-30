@@ -103,10 +103,6 @@ fn served_ir() -> TestResult<ContractIr> {
 
 /// Takes from `operation` the forms the router refuses, so that its requirements are served.
 fn without_waiting_forms(operation: &mut Value) -> TestResult {
-    if let Some(members) = operation.as_object_mut() {
-        members.remove("idempotency");
-    }
-
     for (list, is_served) in [
         (
             "/fieldRights",
@@ -120,10 +116,6 @@ fn without_waiting_forms(operation: &mut Value) -> TestResult {
             .as_array_mut()
             .ok_or("no list")?
             .retain(is_served);
-    }
-
-    if let Some(headers) = json_at_mut(operation, "/params/header")?.as_array_mut() {
-        headers.retain(|header| header["name"] != "Idempotency-Key");
     }
 
     Ok(())
@@ -171,6 +163,41 @@ fn add_requirement_copies(operations: &mut Vec<Value>) -> TestResult {
         .ok_or("no list")?
         .push(title_right);
     operations.extend([purge, update]);
+
+    Ok(())
+}
+
+/// Adds two copies of `createTask` outside its scope, which ask nothing: `announce`, a public one, and one with a long
+/// name whose caller may be a guest.
+fn add_guest_copies(operations: &mut Vec<Value>) -> TestResult {
+    let create_task = operation_named(operations, "createTask")?;
+    let origin = json!({ "layer": "api", "pointer": "" });
+
+    for (id, path, access) in [
+        (
+            "announce".to_owned(),
+            "/v1/announcements",
+            json!({ "kind": "public", "reason": "Guests too.", "origin": origin }),
+        ),
+        (
+            "m".repeat(LONGEST_OPERATION_NAME),
+            "/v1/suggestions",
+            json!({
+                "kind": "optional", "identity": "user", "onRefused": "reject", "reason": "Guests too.",
+                "schemes": ["bearer"], "origin": origin
+            }),
+        ),
+    ] {
+        let mut copy = renamed(&create_task, &id, "post", path)?;
+
+        *json_at_mut(&mut copy, "/access")? = access;
+
+        for list in ["/params/path", "/scopes", "/requires", "/fieldRights"] {
+            *json_at_mut(&mut copy, list)? = json!([]);
+        }
+
+        operations.push(copy);
+    }
 
     Ok(())
 }
@@ -233,8 +260,8 @@ fn add_versioned_copy(document: &mut Value) -> TestResult {
     Ok(())
 }
 
-/// The operations inside a scope with the copies of `add_requirement_copies` and `add_versioned_copy`, and a copy of `getChannel` with a long name
-/// whose channel is inside a second scope, the workspace.
+/// The operations inside a scope with the copies of `add_requirement_copies`, `add_guest_copies` and
+/// `add_versioned_copy`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
 fn guarded_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let mut workspace = json_at_mut(document, "/scopes/channel")?.clone();
@@ -258,6 +285,7 @@ fn guarded_ir() -> TestResult<ContractIr> {
         }
 
         add_requirement_copies(operations)?;
+        add_guest_copies(operations)?;
 
         let mut nested = renamed(
             &operation_named(operations, "getChannel")?,
@@ -338,7 +366,7 @@ fn served_crate() -> TestResult<PathBuf> {
          seampact-axum = {{ path = \"{RUST_WORKSPACE}/seampact-axum\" }}\n\
          seampact-runtime = {{ path = \"{RUST_WORKSPACE}/seampact-runtime\" }}\n\
          serde = {{ version = \"1\", features = [\"derive\"] }}\nserde_json = \"1\"\n\n\
-         [dev-dependencies]\ntokio = {{ version = \"1\", features = [\"macros\", \"rt\"] }}\n\
+         [dev-dependencies]\ntokio = {{ version = \"1\", features = [\"macros\", \"rt\", \"sync\"] }}\n\
          tower = {{ version = \"0.5\", features = [\"util\"] }}\n\n[workspace]\n"
     );
 
@@ -420,11 +448,8 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
     let ir = reference_ir("tasks")?;
 
     for (operation, expected) in [
-        ("updateTask", &["idempotency", "fieldRights"][..]),
-        (
-            "createTask",
-            &["idempotency", "fieldRights", "access.requires.bucket"],
-        ),
+        ("updateTask", &["fieldRights"][..]),
+        ("createTask", &["fieldRights", "access.requires.bucket"]),
         ("listChannels", &["paging"]),
         ("getDraft", &[]),
     ] {

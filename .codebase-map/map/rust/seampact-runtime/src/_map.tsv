@@ -165,8 +165,9 @@ sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.disarm	metho
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.drop	method	public	2	
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.fmt	method	public	3	
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.new	method	pub(crate)		
-sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.release	method	pub	2	Releases the claim of a request that an input rule of the app refuses, before its reply goes out.
+sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.release	method	pub	3	Releases the claim of a request that an input rule of the app refuses, before its reply goes out.
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.settle	method	pub		Settles the claim with the reply that goes out, before it does.
+sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.settle_outcome	method	pub		Settles the claim with the outcome of the handler, and hands back what goes out.
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.store	method	pub(crate)	7	
 sym	rust/seampact-runtime/src/idempotency_guard.rs	NO_STORE_DIRECTIVE	constant	private		
 sym	rust/seampact-runtime/src/idempotency_guard.rs	abandon	function	private	3	
@@ -199,6 +200,7 @@ sym	rust/seampact-runtime/src/identity.rs	Credentials.get	method	pub		The creden
 sym	rust/seampact-runtime/src/identity.rs	Credentials.new	method	pub	7	The credential of each scheme, for the test of an app's hook.
 sym	rust/seampact-runtime/src/identity.rs	Credentials.with_csrf_token	method	pub		The same credentials with the CSRF header of a write, for the test of an app's hook.
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract	struct	pub		What the contract says of the identity that calls an operation.
+sym	rust/seampact-runtime/src/identity.rs	IdentityContract.caller	method	pub	7	The caller the idempotency key is of, by the principal [`checked_principal`](Self::checked_principal) answered.
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract.checked_principal	method	pub		The JSON of the principal the authenticate hook answered, once `read`, the generated reader of its schema, takes it.
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract.credentials	method	pub	4	The credentials of the request, on an operation that also serves an anonymous caller.
 sym	rust/seampact-runtime/src/identity.rs	IdentityContract.csrf_token	method	private	3	

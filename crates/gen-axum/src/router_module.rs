@@ -29,22 +29,22 @@ static AXUM_SYNTAX: RouterSyntax = RouterSyntax {
 const CRATE_IMPORTS: &str = "\
 use ::seampact_axum::{
     BootError, HookRequest, Options, catch_panic, method_router, read_request, request_headers,
-    respond,
+    respond, store_spawner,
 };
-use ::seampact_runtime::{Failure, FieldDirection, Purpose, UrlForm};
+use ::seampact_runtime::{Claimed, Failure, FieldDirection, IdempotencyStore, Purpose, UrlForm};
 
 use super::{contract, handlers, hooks, operations, rules, schemas, validate};
-
-/// What the app gives the router, behind the one pointer its routes share.
-struct Server<A, H, R> {
-    api: A,
-    hooks: H,
-    rules: R,
-}
 ";
 
 const ROUTER_DOC: &str = "\
-/// The router of the api, which the app adds to its own with `Router::merge`.
+/// The router of the api, which the app adds to its own with `Router::merge`.";
+
+const STORE_DOC: &str = "\
+///
+/// The `store` keeps the replies a retry gets again. Every router of the api shares one, and it forgets each claim
+/// when its lifetime ends.";
+
+const ERRORS_DOC: &str = "\
 ///
 /// # Errors
 ///
@@ -61,8 +61,6 @@ pub fn not_served(uri: &Uri) -> Option<Response> {
 
 /// How far a bound that takes its own line is from its parameter.
 const BOUND_INDENT: &str = "    ";
-/// How the routes name one of their functions.
-const SERVER_PATH: &str = "Server::<A, H, R>";
 /// The widest chain of three calls or more `rustfmt` keeps on one line (`chain_width`).
 const CHAIN_WIDTH: usize = 60;
 
@@ -111,8 +109,11 @@ pub fn router_module(
             .collect(),
         hooks_trait: format!("hooks::{hooks_trait}"),
         rules_trait: format!("rules::{rules_trait}"),
+        needs_store: routes.iter().any(|route| route.is_idempotent),
     };
 
+    writer.blank_line();
+    write_server(&mut writer, &bounds);
     writer.blank_line();
     write_constructor(&mut writer, &bounds, &routes, mount);
     writer.blank_line();
@@ -121,8 +122,10 @@ pub fn router_module(
         writer.line(line);
     }
 
+    let parameters = bounds.type_parameters();
+
     writer.blank_line();
-    writer.line("impl<A, H, R> Server<A, H, R>");
+    writer.line(&format!("impl<{parameters}> Server<{parameters}>"));
     writer.line("where");
     writer.indented(|clause| bounds.write(clause));
     writer.line("{");
@@ -145,6 +148,8 @@ struct Bounds {
     handler_traits: Vec<HandlerBound>,
     hooks_trait: String,
     rules_trait: String,
+    /// Whether an operation is idempotent, so that the app gives a store.
+    needs_store: bool,
 }
 
 /// The bound of one trait of handlers, whose values of the scopes are those of the hooks.
@@ -183,7 +188,16 @@ impl HandlerBound {
 }
 
 impl Bounds {
-    /// Writes the bounds of the three parameters, inside a `where`.
+    /// The type parameters of what the app gives.
+    const fn type_parameters(&self) -> &'static str {
+        if self.needs_store {
+            "A, H, R, I"
+        } else {
+            "A, H, R"
+        }
+    }
+
+    /// Writes the bounds of these parameters, inside a `where`.
     fn write(&self, clause: &mut RustWriter) {
         let traits: Vec<String> = self
             .handler_traits
@@ -200,6 +214,10 @@ impl Bounds {
 
         clause.line(&format!("H: {},", self.hooks_trait));
         clause.line(&format!("R: {},", self.rules_trait));
+
+        if self.needs_store {
+            clause.line("I: IdempotencyStore,");
+        }
     }
 
     /// Writes the bounds of the handlers, one to a line. `rustfmt` puts what follows a bound of several lines beside
@@ -247,19 +265,46 @@ fn write_imports(writer: &mut RustWriter) {
     }
 }
 
+fn write_server(writer: &mut RustWriter, bounds: &Bounds) {
+    let parameters = bounds.type_parameters();
+
+    writer.line("/// What the app gives the router, behind the one pointer its routes share.");
+    writer.block(&format!("struct Server<{parameters}>"), |fields| {
+        fields.line("api: A,");
+        fields.line("hooks: H,");
+        fields.line("rules: R,");
+
+        if bounds.needs_store {
+            fields.line("store: Arc<I>,");
+        }
+    });
+}
+
 fn write_constructor(
     writer: &mut RustWriter,
     bounds: &Bounds,
     routes: &[PlannedRoute<'_>],
     mount: &str,
 ) {
-    for line in ROUTER_DOC.lines() {
+    let store_doc = if bounds.needs_store { STORE_DOC } else { "" };
+    let mut arguments = vec!["api: A", "hooks: H", "rules: R"];
+
+    if bounds.needs_store {
+        arguments.push("store: Arc<I>");
+    }
+
+    arguments.push("options: Options");
+
+    for line in [ROUTER_DOC, store_doc, ERRORS_DOC]
+        .into_iter()
+        .flat_map(str::lines)
+    {
         writer.line(line);
     }
 
     writer.signature(
-        "pub fn router<S, A, H, R>(",
-        &["api: A", "hooks: H", "rules: R", "options: Options"].map(str::to_owned),
+        &format!("pub fn router<S, {}>(", bounds.type_parameters()),
+        &arguments.into_iter().map(str::to_owned).collect::<Vec<_>>(),
         ") -> Result<Router<S>, BootError>",
     );
     writer.line("where");
@@ -279,11 +324,23 @@ fn write_constructor(
             steps.line(".finish()?;");
         });
         body.blank_line();
-        body.line("let server = Arc::new(Server { api, hooks, rules });");
+
+        if bounds.needs_store {
+            body.line("let server = Arc::new(Server {");
+            body.indented(|fields| {
+                for field in ["api,", "hooks,", "rules,", "store,"] {
+                    fields.line(field);
+                }
+            });
+            body.line("});");
+        } else {
+            body.line("let server = Arc::new(Server { api, hooks, rules });");
+        }
+
         body.line("let router = Router::new()");
         body.indented(|chain| {
             for (path, routes) in routes_by_shape(routes, mount) {
-                write_route(chain, &path, &routes);
+                write_route(chain, &path, &routes, bounds);
             }
 
             chain.line(".with_state(server);");
@@ -331,14 +388,15 @@ fn positional_path(path: &str) -> String {
 
 /// Writes `.route(path, method_router(..).get(..).post(..))`. The first operation of the path answers the methods it does
 /// not serve.
-fn write_route(writer: &mut RustWriter, path: &str, routes: &[&PlannedRoute<'_>]) {
+fn write_route(writer: &mut RustWriter, path: &str, routes: &[&PlannedRoute<'_>], bounds: &Bounds) {
     let Some(first) = routes.first() else {
         return;
     };
     let path = string_literal(path);
+    let server = format!("Server::<{}>", bounds.type_parameters());
     let handlers: Vec<(&str, String)> = routes
         .iter()
-        .map(|route| (route.method, format!("{SERVER_PATH}::{}", route.function)))
+        .map(|route| (route.method, format!("{server}::{}", route.function)))
         .collect();
 
     writer.line(".route(");

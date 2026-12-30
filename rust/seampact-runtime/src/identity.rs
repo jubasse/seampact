@@ -7,6 +7,7 @@ use serde_json::{Map, Value};
 
 use crate::failure::{Failure, RefusalRole};
 use crate::headers::Headers;
+use crate::idempotency::Caller;
 use crate::input_place::Place;
 use crate::input_value::{InputValue, Invalid};
 use crate::issue::{Issues, RequestPart};
@@ -129,7 +130,7 @@ impl IdentityContract {
 
     /// The JSON of the principal the authenticate hook answered, once `read`, the generated reader of its schema, takes it.
     ///
-    /// The principal is serialized here only: [`Caller::new`](crate::Caller::new) takes this value.
+    /// The principal is serialized here only: [`caller`](Self::caller) takes this value.
     ///
     /// # Errors
     ///
@@ -150,6 +151,12 @@ impl IdentityContract {
             Ok(_) => Ok(serialized),
             Err(issues) => Err(self.invalid_principal(&issues)),
         }
+    }
+
+    /// The caller the idempotency key is of, by the principal [`checked_principal`](Self::checked_principal) answered.
+    #[must_use]
+    pub const fn caller<'request>(&self, checked_principal: &'request Value) -> Caller<'request> {
+        Caller::new(self.identity, checked_principal)
     }
 
     fn invalid_principal(&self, issues: &Issues) -> Failure {
