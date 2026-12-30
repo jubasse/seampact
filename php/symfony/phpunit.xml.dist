@@ -9,7 +9,7 @@
   <testsuites>
     <testsuite name="symfony">
       <directory>tests</directory>
-      <exclude>tests/golden</exclude>
+      <exclude>tests/fixtures</exclude>
     </testsuite>
   </testsuites>
   <!-- The code CI measures with pcov and checks against scripts/coverage-floors/floors.json. -->

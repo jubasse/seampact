@@ -20,7 +20,7 @@ Nothing to add: the `symfony` target writes the classes. Its one option for vali
 
 A schema is a readonly class with `#[Assert]` attributes. For the `CreateTask` schema of the [overview](README.md), in `Schemas/CreateTask.php`:
 
-<!-- excerpt: php/symfony/tests/golden/TasksConsistent/Schemas/CreateTask.php -->
+<!-- excerpt: php/symfony/tests/fixtures/generated/TasksConsistent/Schemas/CreateTask.php -->
 ```php
   public function __construct(
     #[Assert\NotNull, Assert\Length(min: 1, max: 200), \SensitiveParameter]
@@ -35,7 +35,7 @@ A pattern is an `Assert\Regex`, but a `uuid` or `date-time` format has no attrib
 
 The request is not checked by these attributes. For each operation, `Symfony/<Operation>InputConstraintValidator.php` lists the members of the input as the contract declares them, and the bundle checks the decoded request against that list. This excerpt is from `rules: seampact-consistent`:
 
-<!-- excerpt: php/symfony/tests/golden/TasksConsistent/Symfony/CreateTaskInputConstraintValidator.php -->
+<!-- excerpt: php/symfony/tests/fixtures/generated/TasksConsistent/Symfony/CreateTaskInputConstraintValidator.php -->
 ```php
           'title' => new Member(
             JsonType::String,

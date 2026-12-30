@@ -6,7 +6,7 @@ proofs:
       - fixtures/golden/reference
       - jvm/seampact-spring-runtime/src/generatedCode/generated/java
       - php/laravel/tests/fixtures/generated/TasksConsistent
-      - php/symfony/tests/golden/TasksConsistent
+      - php/symfony/tests/fixtures/generated/TasksConsistent
     tests:
       - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARightCarriesItsGeneratedParamsRecord'
       - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/io/github/jubasse/seampact/springboot/runtime/TypedRequirementParamsTest.java#theDecideRequestOfARuleCarriesItsGeneratedParamsRecord'
@@ -32,11 +32,11 @@ proofs:
     fixtures:
       - fixtures/golden/reference
       - php/laravel/tests/fixtures/generated/TasksConsistent
-      - php/symfony/tests/golden/TasksConsistent
+      - php/symfony/tests/fixtures/generated/TasksConsistent
   - id: CHK-166
     fixtures: [fixtures/reference, fixtures/golden/reference]
   - id: CHK-168
     fixtures:
       - fixtures/golden/reference
       - jvm/seampact-spring-runtime/src/generatedCode/generated/java
-      - php/symfony/tests/golden/TasksConsistent
+      - php/symfony/tests/fixtures/generated/TasksConsistent

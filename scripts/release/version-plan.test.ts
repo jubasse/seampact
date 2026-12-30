@@ -94,7 +94,8 @@ const GOLDEN_SOURCES: Record<string, string> = {
   "python/ninja/ninja_tests/golden/reference/tasks/contract.py": PYTHON_CONTRACT,
   "php/laravel/tests/fixtures/generated/Tasks/Laravel/TasksContract.php": PHP_CONTRACT,
   "php/laravel/tests/fixtures/behaviour/generated/Mounted/Laravel/TasksContract.php": PHP_CONTRACT,
-  "php/symfony/tests/golden/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
+  "php/symfony/tests/fixtures/generated/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
+  "php/symfony/tests/fixtures/behaviour/generated/Mounted/Symfony/TasksContract.php": PHP_CONTRACT,
   "php/api-platform/tests/golden/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
   "jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/TasksSeampactBinding.java":
     JAVA_BINDING,
@@ -276,12 +277,12 @@ describe("the release stamp", () => {
 
     writeTreeFile(
       root,
-      "php/symfony/tests/golden/Tasks/Symfony/TasksContract.php",
+      "php/symfony/tests/fixtures/generated/Tasks/Symfony/TasksContract.php",
       '<?php\nfinal class TasksContract\n{\n    public const GENERATED_BY = "0.0.0-dev";\n}\n',
     );
 
     expect(() => releaseVersionEdits(root, RELEASE)).toThrow(
-      "php/symfony/tests/golden has no file the stamp can read GENERATED_BY from",
+      "php/symfony/tests/fixtures/generated has no file the stamp can read GENERATED_BY from",
     );
   });
 

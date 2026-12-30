@@ -70,9 +70,14 @@ export const GOLDEN_TREES: readonly GoldenTree[] = [
     regenerate: "with the seampact binary, from the contract and the config beside it",
   },
   {
-    directory: "php/symfony/tests/golden",
+    directory: "php/symfony/tests/fixtures/generated",
     form: PHP_GENERATED_BY,
     regenerate: `from php/symfony/: ${PHPUNIT_UPDATE}`,
+  },
+  {
+    directory: "php/symfony/tests/fixtures/behaviour/generated",
+    form: PHP_GENERATED_BY,
+    regenerate: "with the seampact binary, from the contract and the config beside it",
   },
   {
     directory: "php/api-platform/tests/golden",

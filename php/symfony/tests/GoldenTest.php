@@ -15,7 +15,7 @@ use Seampact\Symfony\SymfonyGenerator;
 
 /**
  * The reference contract's apis generated with the operations this release serves, compared byte for byte with the
- * committed tree under `tests/golden`, which PHPStan then analyses at level max against Symfony and CI lints with
+ * committed tree under `tests/fixtures/generated`, which PHPStan then analyses at level max against Symfony and CI lints with
  * `php -l`. `SEAMPACT_UPDATE_GOLDEN=1` rewrites the tree instead. The tasks api is generated twice: with every default,
  * and with `rules: seampact-consistent` and an indent of two spaces in a namespace of its own, where, beside the core
  * operations, it holds the writes with their idempotency, a right and a rule with its body proof (`updateTask` and
@@ -24,7 +24,7 @@ use Seampact\Symfony\SymfonyGenerator;
  */
 final class GoldenTest extends TestCase
 {
-    private const GOLDEN_DIRECTORY = __DIR__ . '/golden';
+    private const GOLDEN_DIRECTORY = __DIR__ . '/fixtures/generated';
     private const UPDATE_VARIABLE = 'SEAMPACT_UPDATE_GOLDEN';
     private const SENSITIVE_SCHEMA = 'CreateTask';
 

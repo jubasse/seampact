@@ -108,7 +108,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          find tests/golden -name '*.php' -print0 | xargs -0 -n 1 php -l > /dev/null
+          find tests/fixtures -name '*.php' -print0 | xargs -0 -n 1 php -l > /dev/null
       - name: Test ${{ matrix.package }} on PHP ${{ matrix.php-version }}
         working-directory: php/${{ matrix.package }}
         # pcov's default directory is `src/`, which would leave `runtime/` unmeasured.
