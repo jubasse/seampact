@@ -283,7 +283,6 @@ sym	crates/family-go/src/operation_names.rs	ResponseNames	struct	pub	2	The struc
 sym	crates/family-go/src/operation_names.rs	SCOPE_KIND	constant	private		
 sym	crates/family-go/src/operation_names.rs	error_types	function	pub(crate)		The type of each error code of `ir`, taken from `server`.
 sym	crates/family-go/src/operation_names.rs	operation_names	function	pub(crate)		The types of the operations of `ir`, taken from `server`, the scope of their package.
-sym	crates/family-go/src/operation_names.rs	param_location	function	pub(crate)		The place of `param`, one of the parameters `declared` at `at`.
 file	crates/family-go/src/operations_module.rs	The file of what the handler of each operation receives and answers: its input, a struct per part of the request, and its successes behin...
 sym	crates/family-go/src/operations_module.rs	InputPart	struct	private		A part of a request beside its body: what the contract declares, and what the handler reads of it.
 sym	crates/family-go/src/operations_module.rs	OperationsModule	struct	private	2	

@@ -2,10 +2,11 @@
 
 use seampact_code_model::is_nullable;
 use seampact_ir::{Operation, Response, ResponseHeader, ResponseShape, ScalarType, TypeUse};
-use seampact_plan::JSON_MEDIA_TYPE;
 use seampact_plan::refusal_code::RESPONSE_BODY_MISSING;
-use seampact_plan::server_forms::{Delivery, FORMAT_DATE_TIME};
-use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
+use seampact_plan::server_forms::{
+    Delivery, FORMAT_DATE_TIME, refuse_server_header, refuse_unwritten_media,
+};
+use seampact_target::IrLocation;
 
 use super::{OperationsModule, StructMember};
 use crate::doc_comment::declaration_comment;
@@ -18,11 +19,6 @@ use crate::value_walk::{Place, VALUE};
 
 const HTTP_PACKAGE: &str = "net/http";
 const TEXT_CONVERSION_PACKAGE: &str = "strconv";
-/// The end of a media type whose body is JSON (RFC 6839).
-const JSON_SUFFIX: &str = "+json";
-const CONTENT_TYPE_HEADER: &str = "content-type";
-/// The headers that frame a message, which the HTTP server writes.
-const FRAMING_HEADERS: [&str; 3] = ["content-length", "transfer-encoding", "connection"];
 /// The receiver of each method of a response.
 const RESPONSE: &str = "r";
 const RETURN_TYPES: &str = "(seampact.Reply, error)";
@@ -102,7 +98,7 @@ impl<'run> OperationsModule<'_, 'run> {
             if let Some(field) = names.headers.get(&header.name) {
                 let header_at = at.below_index("headers", index);
 
-                self.refuse_server_header(header, body.is_some(), &header_at);
+                refuse_server_header(response, header, &header_at, self.refusals);
                 members.extend(self.header(header, field, &header_at, &mut written_headers));
             }
         }
@@ -168,38 +164,9 @@ impl<'run> OperationsModule<'_, 'run> {
 
             return None;
         };
-        let media = response.media.as_deref().unwrap_or("missing");
-
-        if media != JSON_MEDIA_TYPE && !media.ends_with(JSON_SUFFIX) {
-            self.refusals.waiting(
-                "response.media",
-                &format!("A '{media}' response body"),
-                &at.below(&["media"]),
-                Delivery::Consumer,
-            );
-        }
+        refuse_unwritten_media(response, at, self.refusals);
 
         Some(ReplyBody { item, holds })
-    }
-
-    /// Refuses a header the reply already has: a handler's value would be a second one.
-    fn refuse_server_header(&mut self, header: &ResponseHeader, has_body: bool, at: &IrLocation) {
-        let name = header.name.to_ascii_lowercase();
-        let is_media = name == CONTENT_TYPE_HEADER && has_body;
-
-        if is_media || FRAMING_HEADERS.contains(&name.as_str()) {
-            let description = format!(
-                "The response header '{}', which the server writes itself,",
-                header.name
-            );
-
-            self.refusals
-                .add_at_free_places(vec![refuse_not_generated_yet(
-                    NotGeneratedForm::ResponseHeader,
-                    &description,
-                    at,
-                )]);
-        }
     }
 
     /// The field of `header`, whose statement goes to `written`; none for a type that is refused.

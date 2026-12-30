@@ -6,7 +6,7 @@ mod results;
 use seampact_code_model::{access_identity, principal_schema};
 use seampact_ir::{Access, ContractIr, Operation, Param, TypeUse};
 use seampact_plan::server_forms::{
-    Delivery, Refusals, handler_headers, is_signed, refuse_restricted_sort_keys,
+    Delivery, Refusals, handler_headers, is_signed, param_location, refuse_restricted_sort_keys,
 };
 use seampact_target::IrLocation;
 
@@ -16,7 +16,7 @@ use crate::go_file::{GoImports, go_file};
 use crate::go_names::GoNames;
 use crate::go_types::{GoTypes, RUNTIME_PACKAGE};
 use crate::go_writer::{GoField, GoWriter};
-use crate::operation_names::{MemberNames, OperationNames, param_location};
+use crate::operation_names::{MemberNames, OperationNames};
 use crate::redaction::{MemberDisplay, PrintedMember, SensitiveSchemas, write_redacted_methods};
 use crate::schemas_module::{SCHEMAS_PACKAGE, json_tag, refuse_unwritable_name};
 use crate::value_walk::{Place, VALUE};

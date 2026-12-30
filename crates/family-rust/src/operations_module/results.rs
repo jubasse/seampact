@@ -2,9 +2,11 @@
 
 use seampact_code_model::is_nullable;
 use seampact_ir::{Operation, Response, ResponseHeader, ResponseShape, ScalarType, TypeUse};
+use seampact_plan::bodies;
 use seampact_plan::refusal_code::RESPONSE_BODY_MISSING;
-use seampact_plan::server_forms::{Delivery, is_sensitive};
-use seampact_plan::{JSON_MEDIA_TYPE, bodies};
+use seampact_plan::server_forms::{
+    Delivery, is_sensitive, refuse_server_header, refuse_unwritten_media,
+};
 use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
 
 use super::{OperationsModule, STRUCT_DERIVES, plain_field};
@@ -13,12 +15,6 @@ use crate::rust_names::{BODY_FIELD, OperationOutcomeNames, ResponseNames};
 use crate::rust_struct::write_struct;
 
 const RESULT_DERIVES: &str = "#[derive(Clone, Debug, PartialEq)]";
-/// The end of a media type whose body is JSON (RFC 6839).
-const JSON_SUFFIX: &str = "+json";
-const CONTENT_TYPE_HEADER: &str = "content-type";
-/// The headers that frame a message, which the HTTP server writes.
-const FRAMING_HEADERS: [&str; 3] = ["content-length", "transfer-encoding", "connection"];
-
 /// The body of a success.
 pub(super) enum SuccessBody {
     Empty,
@@ -94,7 +90,7 @@ impl OperationsModule<'_> {
             if let Some(field) = names.headers.get(&header.name) {
                 let header_at = at.below_index("headers", index);
 
-                self.refuse_server_header(header, &body, &header_at);
+                refuse_server_header(response, header, &header_at, self.refusals);
                 self.refuse_unwritten_header(header, &header_at);
                 headers.push(AnsweredHeader { header, field });
             }
@@ -146,7 +142,7 @@ impl OperationsModule<'_> {
             return None;
         };
 
-        self.refuse_unwritten_media(response, at);
+        refuse_unwritten_media(response, at, self.refusals);
         self.refuse_envelope(operation, response);
 
         let type_text = self
@@ -157,19 +153,6 @@ impl OperationsModule<'_> {
             Some(opening) => format!("{opening}{type_text}>"),
             None => type_text,
         }))
-    }
-
-    fn refuse_unwritten_media(&mut self, response: &Response, at: &IrLocation) {
-        let media = response.media.as_deref().unwrap_or("missing");
-
-        if media != JSON_MEDIA_TYPE && !media.ends_with(JSON_SUFFIX) {
-            self.refusals.waiting(
-                "response.media",
-                &format!("A '{media}' response body"),
-                &at.below(&["media"]),
-                Delivery::Consumer,
-            );
-        }
     }
 
     /// Refuses a format that writes more than the handler's body, once for all the operations that have it.
@@ -190,29 +173,6 @@ impl OperationsModule<'_> {
         }
 
         self.refusals.add_at_free_places(refusals);
-    }
-
-    /// Refuses a header the answer already has: a handler's value would be a second one.
-    fn refuse_server_header(
-        &mut self,
-        header: &ResponseHeader,
-        body: &SuccessBody,
-        at: &IrLocation,
-    ) {
-        let name = header.name.to_ascii_lowercase();
-        let is_media = name == CONTENT_TYPE_HEADER && matches!(body, SuccessBody::Json(_));
-
-        if is_media || FRAMING_HEADERS.contains(&name.as_str()) {
-            self.refusals
-                .add_at_free_places(vec![refuse_not_generated_yet(
-                    NotGeneratedForm::ResponseHeader,
-                    &format!(
-                        "The response header '{}', which the server writes itself,",
-                        header.name
-                    ),
-                    at,
-                )]);
-        }
     }
 
     fn refuse_unwritten_header(&mut self, header: &ResponseHeader, at: &IrLocation) {

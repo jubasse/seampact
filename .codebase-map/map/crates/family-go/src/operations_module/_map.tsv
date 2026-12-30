@@ -1,14 +1,10 @@
 dir	crates/family-go/src/operations_module		
 file	crates/family-go/src/operations_module/results.rs	The successes of an operation: a sealed interface, and the struct of each status that turns itself into a reply.
-sym	crates/family-go/src/operations_module/results.rs	CONTENT_TYPE_HEADER	constant	private		
-sym	crates/family-go/src/operations_module/results.rs	FRAMING_HEADERS	constant	private		The headers that frame a message, which the HTTP server writes.
 sym	crates/family-go/src/operations_module/results.rs	HTTP_PACKAGE	constant	private		
 sym	crates/family-go/src/operations_module/results.rs	Holds	enum	private	2	
-sym	crates/family-go/src/operations_module/results.rs	JSON_SUFFIX	constant	private		The end of a media type whose body is JSON (RFC 6839).
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.body_checks	method	private	2	The statements that refuse what the contract does not allow in the body; none when its type allows no more.
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.check_method	method	private	2	
-sym	crates/family-go/src/operations_module/results.rs	OperationsModule.header	method	private	11	The field of `header`, whose statement goes to `written`; none for a type that is refused.
-sym	crates/family-go/src/operations_module/results.rs	OperationsModule.refuse_server_header	method	private	2	Refuses a header the reply already has: a handler's value would be a second one.
+sym	crates/family-go/src/operations_module/results.rs	OperationsModule.header	method	private	6	The field of `header`, whose statement goes to `written`; none for a type that is refused.
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.reply_body	method	private	2	What `response` holds; none for an empty one, and for a form that is refused.
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.reply_method	method	private	2	
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.response	method	private	5	

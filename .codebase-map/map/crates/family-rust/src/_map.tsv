@@ -157,7 +157,6 @@ sym	crates/family-rust/src/rust_names.rs	object_fields	function	private	2
 sym	crates/family-rust/src/rust_names.rs	operation_input_names	function	private	2	
 sym	crates/family-rust/src/rust_names.rs	outcome_names	module	private		
 sym	crates/family-rust/src/rust_names.rs	param_fields	function	private	2	
-sym	crates/family-rust/src/rust_names.rs	param_location	function	pub(crate)		The place of `param`, one of the parameters `declared` at `at`.
 sym	crates/family-rust/src/rust_names.rs	rust_identifier	function	private	4	
 sym	crates/family-rust/src/rust_names.rs	rust_names	function	pub		The names of `ir`'s schemas, enums and operations.
 sym	crates/family-rust/src/rust_names.rs	table_name	function	private	4	The `static` that describes what has these `segments`, a name whose type was planned.

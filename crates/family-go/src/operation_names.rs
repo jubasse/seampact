@@ -5,7 +5,7 @@ use seampact_code_model::split_wire_name;
 use seampact_ir::{ContractIr, Operation, Param, Response};
 use seampact_naming::Role;
 use seampact_plan::is_answered_by_boundary;
-use seampact_plan::server_forms::{Refusals, handler_headers};
+use seampact_plan::server_forms::{Refusals, handler_headers, param_location};
 use seampact_target::{IrLocation, TargetFailure};
 
 use crate::name_scope::{NameScope, status_identifier, wire_identifier};
@@ -100,14 +100,6 @@ pub(crate) fn error_types(
     }
 
     Ok(types)
-}
-
-/// The place of `param`, one of the parameters `declared` at `at`.
-pub(crate) fn param_location(declared: &[Param], param: &Param, at: &IrLocation) -> IrLocation {
-    declared
-        .iter()
-        .position(|candidate| std::ptr::eq(candidate, param))
-        .map_or_else(|| at.clone(), |index| at.at_index(index))
 }
 
 struct OperationTypes<'run> {
