@@ -2,6 +2,8 @@
 //!
 //! The codes of a form not generated yet and of an unknown value are `seampact_target`'s.
 
+pub use seampact_plan::refusal_code::SCHEME_UNRESOLVED;
+
 /// The runtime package is not installed for the entry.
 pub const RUNTIME_MISSING: &str = "runtime.missing";
 
@@ -13,9 +15,6 @@ pub const LINK_TYPES_SCHEMA_MISSING: &str = "link.types.schema.missing";
 
 /// The validators link has no output validator for an identity's principal schema.
 pub const LINK_VALIDATORS_PRINCIPAL_MISSING: &str = "link.validators.principal.missing";
-
-/// An operation's scheme is not declared or not known.
-pub const SCHEME_UNRESOLVED: &str = "scheme.unresolved";
 
 /// A header version without its header name.
 pub const IR_CONCURRENCY_VERSION_NAME: &str = "ir.concurrency.version.name";
@@ -56,7 +55,6 @@ pub const ALL: &[&str] = &[
     RUNTIME_VERSION_MISMATCH,
     LINK_TYPES_SCHEMA_MISSING,
     LINK_VALIDATORS_PRINCIPAL_MISSING,
-    SCHEME_UNRESOLVED,
     IR_CONCURRENCY_VERSION_NAME,
     ERROR_UNRESOLVED,
     IDENTITY_UNRESOLVED,

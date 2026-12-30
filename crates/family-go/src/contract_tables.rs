@@ -1,8 +1,10 @@
 //! The file of what the runtime reads of the contract: a value per operation, with the values of
 //! its error codes and of its error format.
 
+mod api;
 mod error_contracts;
 mod idempotency;
+mod identities;
 mod refusals;
 mod requests;
 mod responses;
@@ -11,9 +13,11 @@ mod version_headers;
 
 use indexmap::{IndexMap, IndexSet};
 use seampact_ir::{ContractIr, Operation};
+use seampact_plan::routes::compare_route_specificity;
 use seampact_plan::server_forms::Refusals;
-use seampact_target::{IrLocation, TargetFailure};
+use seampact_target::{FrameworkRouteCheck, IrLocation, TargetFailure};
 
+use self::api::ApiCodes;
 use crate::go_file::{GoImports, go_file};
 use crate::go_literal::string_literal;
 use crate::go_names::GoNames;
@@ -24,7 +28,8 @@ use crate::operations_module::ServerPackage;
 
 /// The file `contracts.go` of `package`, whose routes are served under `mount`.
 ///
-/// Only what an operation refers to is written, so no value of the file is left unused.
+/// It ends on the value of the api, whose operations are in the order a path is matched. `check` is
+/// what the target's entry asks of the app's own routes.
 ///
 /// # Errors
 ///
@@ -35,6 +40,7 @@ pub fn contract_tables(
     names: &GoNames,
     package: ServerPackage<'_>,
     mount: &str,
+    check: &FrameworkRouteCheck,
     refusals: &mut Refusals,
 ) -> Result<String, TargetFailure> {
     let mut tables = ContractTables {
@@ -45,22 +51,31 @@ pub fn contract_tables(
         imports: GoImports::default(),
         formats: IndexMap::new(),
         errors: IndexMap::new(),
+        identities: Vec::new(),
         operations: Vec::new(),
+        api_codes: ApiCodes::default(),
     };
+    let mut by_specificity: Vec<(usize, &Operation)> = ir.operations.iter().enumerate().collect();
 
-    for (index, operation) in ir.operations.iter().enumerate() {
+    by_specificity
+        .sort_by(|(_, left), (_, right)| compare_route_specificity(&left.path, &right.path));
+
+    for (index, operation) in by_specificity {
         let at = IrLocation::operation_location(index, operation.id.clone());
 
         tables.operation(operation, &at)?;
     }
 
+    let api = tables.api_value(check);
     let mut imports = tables.imports;
     let mut writer = GoWriter::new();
     let values = tables
         .formats
         .into_iter()
         .chain(tables.errors)
-        .chain(tables.operations);
+        .chain(tables.identities)
+        .chain(tables.operations)
+        .chain([("api".to_owned(), api)]);
 
     for (name, value) in values {
         imports.module(RUNTIME_PACKAGE);
@@ -82,7 +97,10 @@ struct ContractTables<'module, 'run> {
     formats: IndexMap<String, String>,
     /// The error codes the operations refer to, by the name of their value.
     errors: IndexMap<String, String>,
+    identities: Vec<(String, String)>,
+    /// In the order a path is matched.
     operations: Vec<(String, String)>,
+    api_codes: ApiCodes,
 }
 
 /// A value of an operation that reads a header of the request.
@@ -128,6 +146,7 @@ impl<'run> ContractTables<'_, 'run> {
             };
 
             refusals.extend(self.refusal_contracts(error, &contract, &at));
+            self.api_codes.record(error, &contract);
             errors.insert(contract);
         }
 
@@ -173,6 +192,10 @@ impl<'run> ContractTables<'_, 'run> {
                 "Responses".to_owned(),
                 one_per_line("[]seampact.ResponseContract{", &responses, "}"),
             ));
+        }
+
+        if let Some(identity) = self.identity_contract(operation, at) {
+            self.identities.push((format!("identity{stem}"), identity));
         }
 
         self.operations

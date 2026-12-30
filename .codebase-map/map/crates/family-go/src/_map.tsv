@@ -102,11 +102,13 @@ sym	crates/family-go/src/clone_functions.rs	shares	function	private	3	Whether a 
 sym	crates/family-go/src/clone_functions.rs	shares_under	function	private	4	
 file	crates/family-go/src/contract_tables.rs	The file of what the runtime reads of the contract: a value per operation, with the values of its error codes and of its error format.
 sym	crates/family-go/src/contract_tables.rs	ContractTables	struct	private	2	
-sym	crates/family-go/src/contract_tables.rs	ContractTables.operation	method	private	7	
+sym	crates/family-go/src/contract_tables.rs	ContractTables.operation	method	private	6	
 sym	crates/family-go/src/contract_tables.rs	HeaderContract	struct	private		A value of an operation that reads a header of the request.
+sym	crates/family-go/src/contract_tables.rs	api	module	private		
 sym	crates/family-go/src/contract_tables.rs	contract_tables	function	pub		The file `contracts.go` of `package`, whose routes are served under `mount`.
 sym	crates/family-go/src/contract_tables.rs	error_contracts	module	private		
 sym	crates/family-go/src/contract_tables.rs	idempotency	module	private		
+sym	crates/family-go/src/contract_tables.rs	identities	module	private		
 sym	crates/family-go/src/contract_tables.rs	refusals	module	private		
 sym	crates/family-go/src/contract_tables.rs	requests	module	private		
 sym	crates/family-go/src/contract_tables.rs	responses	module	private		

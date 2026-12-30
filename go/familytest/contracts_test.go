@@ -139,12 +139,6 @@ func TestTheBoundaryRefusesWithTheCodeOfEachRole(t *testing.T) {
 		"Content-Type":    "application/json",
 		"Idempotency-Key": "30000000-0000-4000-8000-000000000001",
 	}
-	session := seampact.IdentityContract{
-		ID:         "user",
-		Sources:    []seampact.CredentialSource{{Scheme: "session", Place: seampact.CredentialInCookie, Name: "session"}},
-		CSRFHeader: "x-csrf-token",
-	}
-
 	for role, refusal := range map[seampact.RefusalRole]boundaryRefusal{
 		seampact.RefusalPayloadTooLarge: {
 			operation: "createTask", path: tasks, headers: jsonBody, body: strings.Repeat("a", 1_100_000),
@@ -179,9 +173,9 @@ func TestTheBoundaryRefusesWithTheCodeOfEachRole(t *testing.T) {
 		},
 		seampact.RefusalCSRFInvalid: {
 			operation: "createTask", path: tasks, body: "{}",
-			headers: map[string]string{"Content-Type": "application/json", "Cookie": "session=abc"},
+			headers: map[string]string{"Content-Type": "application/json", "Cookie": "__Host-session=abc"},
 			steps: func(x *seampact.Exchange) (seampact.StoredResponse, error) {
-				_, err := x.RequiredCredentials(session)
+				_, err := x.RequiredCredentials(calls.CreateTaskIdentity())
 
 				return seampact.StoredResponse{}, err
 			},
@@ -208,17 +202,74 @@ func TestTheBoundaryRefusesWithTheCodeOfEachRole(t *testing.T) {
 	} {
 		reply := answeredRefusal(t, refusal)
 
-		var body struct {
-			Code   string `json:"code"`
-			Status int    `json:"status"`
-		}
+		t.Run(string(role), func(t *testing.T) { assertReplyCode(t, reply, refusal.status, refusal.code) })
+	}
+}
 
-		if err := json.Unmarshal(reply.Body, &body); err != nil {
-			t.Errorf("%s: the body %q is not JSON: %v", role, reply.Body, err)
-		}
+func assertReplyCode(t *testing.T, reply seampact.StoredResponse, status int, code string) {
+	t.Helper()
 
-		if reply.Status != refusal.status || body.Status != refusal.status || body.Code != refusal.code {
-			t.Errorf("%s: got %d %s, want %d with the code %s", role, reply.Status, reply.Body, refusal.status, refusal.code)
+	var body struct {
+		Code   string `json:"code"`
+		Status int    `json:"status"`
+	}
+
+	if err := json.Unmarshal(reply.Body, &body); err != nil {
+		t.Errorf("the body %q is not JSON: %v", reply.Body, err)
+	}
+
+	if reply.Status != status || body.Status != status || body.Code != code {
+		t.Errorf("got %d %s, want %d with the code %s", reply.Status, reply.Body, status, code)
+	}
+}
+
+func TestTheGeneratedAPIAnswersAnUnknownPathWithItsNotFoundCode(t *testing.T) {
+	request := seampact.Request{Method: http.MethodGet, ReceivedPath: "/api/v1/nowhere", Header: http.Header{}}
+
+	outcome := seampact.Serve(t.Context, calls.API(), generatedOperation(t, "health"), request,
+		func(x *seampact.Exchange) (seampact.StoredResponse, error) {
+			t.Error("the request was read")
+
+			return x.Reply(seampact.Reply{Status: http.StatusOK})
+		})
+
+	assertReplyCode(t, outcome.Response, http.StatusNotFound, "api.not_found")
+
+	if err := calls.API().CheckRoutes([]seampact.FrameworkRoute{{Method: http.MethodGet, Path: "/api/v1/own"}}); err == nil {
+		t.Error("a route of the app under a base path is not refused")
+	}
+}
+
+// The reference contract has no two routes of one method that overlap, so getTask takes the method of getTasksBatch.
+func TestAnOverlappingPathIsServedByTheMoreSpecificRoute(t *testing.T) {
+	const batch = "/api/v1/channels/10000000-0000-4000-8000-000000000001/tasks/batch"
+
+	api := *calls.API()
+	api.Operations = slices.Clone(api.Operations)
+
+	for position, operation := range api.Operations {
+		if operation.ID == "getTask" {
+			overlapping := *operation
+			overlapping.Method = http.MethodPost
+			api.Operations[position] = &overlapping
 		}
+	}
+
+	var served string
+
+	request := seampact.Request{
+		Method:       http.MethodPost,
+		ReceivedPath: batch,
+		Header:       http.Header{},
+		// Neither route has a code for a 403, so the report names the one that was taken.
+		ReportUnexpected: func(_ error, failure seampact.Failure) { served = failure.Operation },
+	}
+
+	if _, isRendered := api.RenderRefusal(t.Context(), request, seampact.MiddlewareRefusal{Status: http.StatusForbidden}); !isRendered {
+		t.Fatalf("no operation serves %s", batch)
+	}
+
+	if served != "getTasksBatch" {
+		t.Errorf("the path %s is served by %q, want getTasksBatch", batch, served)
 	}
 }

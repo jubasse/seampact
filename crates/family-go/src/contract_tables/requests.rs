@@ -168,7 +168,7 @@ fn undeclared_headers(declared: &[Param], read_headers: &[&str]) -> Vec<String> 
 }
 
 /// `path` with its texts as a client sends them; a `{name}` placeholder is left as it is.
-fn percent_encoded_template(path: &str) -> String {
+pub(super) fn percent_encoded_template(path: &str) -> String {
     let mut written = String::with_capacity(path.len());
     let mut rest = path;
 

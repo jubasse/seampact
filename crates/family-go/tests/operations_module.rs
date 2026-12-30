@@ -12,7 +12,10 @@ use seampact_family_go::{
 };
 use seampact_ir::{ContractIr, SchemaId};
 use seampact_plan::server_forms::Refusals;
-use seampact_target::{Refusal, TargetId};
+use seampact_target::{
+    FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope, Refusal, RouteCheckOrigin,
+    TargetId,
+};
 use seampact_target_testing::{
     TestResult, add_object, add_schema, answer_every_written_form, json_at_mut, json_items_at_mut,
     operation_mut, property, reference, reference_ir_with, text, with_members,
@@ -55,7 +58,14 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
         errors: errors_module(ir, &names, PACKAGE, &mut refusals),
         functions: go_file(PACKAGE.name, &[], &imports, writer),
         schemas: schemas_module(ir, &names, &mut refusals),
-        contracts: contract_tables(ir, &names, PACKAGE, "/api", &mut refusals)?,
+        contracts: contract_tables(
+            ir,
+            &names,
+            PACKAGE,
+            "/api",
+            &FrameworkRouteCheck::DEFAULT,
+            &mut refusals,
+        )?,
         operations,
     };
 
@@ -99,24 +109,26 @@ fn doors(names: &GoNames, operations: &str, principals: &[String]) -> String {
 
     imports.module(RUNTIME_PACKAGE);
 
-    let operation_contracts: Vec<String> = names
-        .operations
-        .values()
-        .map(|operation| {
-            let input = &operation.input;
-
-            format!("operation{}", input.strip_suffix("Input").unwrap_or(input))
-        })
-        .collect();
-
     writer.blank_line();
     writer.line("// Operations are the contract's operations.");
     writer.block("func Operations() []*seampact.Operation", |body| {
-        body.line(&format!(
-            "return []*seampact.Operation{{{}}}",
-            operation_contracts.join(", ")
-        ));
+        body.line("return api.Operations");
     });
+
+    writer.blank_line();
+    writer.line("// API is what the contract says of the api.");
+    writer.block("func API() *seampact.API", |body| {
+        body.line("return api");
+    });
+
+    writer.blank_line();
+    writer.line("// CreateTaskIdentity is the identity createTask reads.");
+    writer.block(
+        "func CreateTaskIdentity() seampact.IdentityContract",
+        |body| {
+            body.line("return identityCreateTask");
+        },
+    );
 
     for function in principals {
         let name = format!("V{}", function.trim_start_matches('v'));
@@ -383,6 +395,37 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
 
         add_error(document, "key.sealed", &json!({ "params": "Key" }))
     })
+}
+
+#[test]
+fn an_allowed_route_of_every_method_has_no_method_and_the_others_are_in_upper_case() -> TestResult {
+    let ir = contract_with_every_call()?;
+    let mut refusals = Refusals::new(TargetId::new("echo"));
+    let names = go_names(&ir, &mut refusals)?;
+    let allowance = |method: &str, path: &str| FrameworkRouteAllowance {
+        method: Some(method.to_owned()),
+        path: path.to_owned(),
+        reason: "Outside the contract.".to_owned(),
+    };
+    let check = FrameworkRouteCheck::On {
+        allowed: vec![allowance("ALL", "/docs/**"), allowance("get", "/health")],
+        scope: FrameworkRouteScope::Strict,
+        origin: RouteCheckOrigin::Written,
+    };
+
+    let contracts = contract_tables(&ir, &names, PACKAGE, "/api", &check, &mut refusals)?;
+
+    assert!(contracts.contains("{Path: \"/docs/**\"},"), "{contracts}");
+    assert!(
+        contracts.contains("{Method: \"GET\", Path: \"/health\"},"),
+        "{contracts}"
+    );
+    assert!(
+        contracts.contains("seampact.FrameworkRoutesStrict"),
+        "{contracts}"
+    );
+
+    Ok(())
 }
 
 #[test]

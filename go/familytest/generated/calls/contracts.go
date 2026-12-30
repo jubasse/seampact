@@ -56,33 +56,21 @@ var contractAPISchemaInvalidError = &seampact.ErrorContract{
 	RequiredParams: []string{"issues"},
 }
 
+var contractAPIInternalError = &seampact.ErrorContract{
+	Code:   "api.internal",
+	Status: 500,
+	Nature: "failed",
+}
+
 var contractAPIUnauthenticatedError = &seampact.ErrorContract{
 	Code:   "api.unauthenticated",
 	Status: 401,
 	Nature: "refused",
 }
 
-var contractAPICsrfInvalidError = &seampact.ErrorContract{
-	Code:   "api.csrf_invalid",
-	Status: 403,
-	Nature: "refused",
-}
-
 var contractAPINotFoundError = &seampact.ErrorContract{
 	Code:   "api.not_found",
 	Status: 404,
-	Nature: "refused",
-}
-
-var contractAPIIdempotencyInProgressError = &seampact.ErrorContract{
-	Code:   "api.idempotency_in_progress",
-	Status: 409,
-	Nature: "unavailable",
-}
-
-var contractStateConflictError = &seampact.ErrorContract{
-	Code:   "state.conflict",
-	Status: 409,
 	Nature: "refused",
 }
 
@@ -98,16 +86,34 @@ var contractAPIUnsupportedMediaTypeError = &seampact.ErrorContract{
 	Nature: "refused",
 }
 
+var contractAPICsrfInvalidError = &seampact.ErrorContract{
+	Code:   "api.csrf_invalid",
+	Status: 403,
+	Nature: "refused",
+}
+
+var contractAPIIdempotencyInProgressError = &seampact.ErrorContract{
+	Code:   "api.idempotency_in_progress",
+	Status: 409,
+	Nature: "unavailable",
+}
+
 var contractAPIIdempotencyKeyReusedError = &seampact.ErrorContract{
 	Code:   "api.idempotency_key_reused",
 	Status: 422,
 	Nature: "refused",
 }
 
-var contractAPIInternalError = &seampact.ErrorContract{
-	Code:   "api.internal",
-	Status: 500,
-	Nature: "failed",
+var contractAPIPreconditionRequiredError = &seampact.ErrorContract{
+	Code:   "api.precondition_required",
+	Status: 428,
+	Nature: "refused",
+}
+
+var contractAPIPreconditionFailedError = &seampact.ErrorContract{
+	Code:   "api.precondition_failed",
+	Status: 412,
+	Nature: "refused",
 }
 
 var contractAPIForbiddenError = &seampact.ErrorContract{
@@ -124,15 +130,9 @@ var contractAPIRateLimitedErrorOfCreateTask = &seampact.ErrorContract{
 	DelayHeader:    &seampact.DelayHeader{Name: "Retry-After", Parameter: "retryAfterMs"},
 }
 
-var contractAPIPreconditionRequiredError = &seampact.ErrorContract{
-	Code:   "api.precondition_required",
-	Status: 428,
-	Nature: "refused",
-}
-
-var contractAPIPreconditionFailedError = &seampact.ErrorContract{
-	Code:   "api.precondition_failed",
-	Status: 412,
+var contractStateConflictError = &seampact.ErrorContract{
+	Code:   "state.conflict",
+	Status: 409,
 	Nature: "refused",
 }
 
@@ -140,6 +140,1252 @@ var contractAPIReauthenticationRequiredError = &seampact.ErrorContract{
 	Code:   "api.reauthentication_required",
 	Status: 401,
 	Nature: "refused",
+}
+
+var identityListChannels = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+}
+
+var identityGetPreferences = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+}
+
+var identityPayments = seampact.IdentityContract{
+	ID:              "stripe",
+	PrincipalSchema: "WebhookCaller",
+}
+
+var identityUpdatePreferences = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+	CSRFHeader: "X-Csrf-Token",
+}
+
+var identityDeleteDraft = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+	CSRFHeader: "X-Csrf-Token",
+}
+
+var identityGetDraft = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+}
+
+var identityGetChannel = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+}
+
+var identityCreateTask = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+	CSRFHeader: "X-Csrf-Token",
+}
+
+var identityListTasks = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+}
+
+var identityGetTasksBatch = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+}
+
+var identitySearchTasks = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+	CSRFHeader: "X-Csrf-Token",
+}
+
+var identityGetTask = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+}
+
+var identityUpdateTask = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+	CSRFHeader: "X-Csrf-Token",
+}
+
+var identityArchiveTask = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+	CSRFHeader: "X-Csrf-Token",
+}
+
+var identityAssignTask = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+	CSRFHeader: "X-Csrf-Token",
+}
+
+var identityPurgeTask = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+	CSRFHeader: "X-Csrf-Token",
+}
+
+var operationHealth = &seampact.Operation{
+	ID:     "health",
+	Method: "GET",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/health",
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
+}
+
+var operationListChannels = &seampact.Operation{
+	ID:     "listChannels",
+	Method: "GET",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/channels",
+		Query: []seampact.Parameter{
+			{Name: "cursor"},
+			{Name: "limit", Scalar: seampact.ScalarNumber},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+		},
+	},
+}
+
+var operationGetPreferences = &seampact.Operation{
+	ID:     "getPreferences",
+	Method: "GET",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/me/preferences",
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+			{Name: "if-none-match"},
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPINotFoundError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+			ETag:           true,
+			SuccessHeaders: []string{"Deprecation"},
+		},
+	},
+}
+
+var operationPayments = &seampact.Operation{
+	ID:     "payments",
+	Method: "POST",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/hooks/payments",
+		Headers: []seampact.Parameter{
+			{Name: "stripe-signature"},
+		},
+		Body: &seampact.BodyContract{
+			Media:      "application/json",
+			LimitBytes: 1048576,
+			KeepRaw:    true,
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPIPayloadTooLargeError,
+		contractAPIUnsupportedMediaTypeError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+		{
+			Role:  seampact.RefusalPayloadTooLarge,
+			Error: contractAPIPayloadTooLargeError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("limitBytes"),
+						Value: seampact.TemplateSlot{Slot: "limitBytes"},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 204,
+		},
+	},
+}
+
+var operationUpdatePreferences = &seampact.Operation{
+	ID:     "updatePreferences",
+	Method: "PATCH",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/me/preferences",
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+			{Name: "x-csrf-token"},
+			{Name: "idempotency-key"},
+		},
+		Body: &seampact.BodyContract{
+			Media:      "application/json",
+			LimitBytes: 1048576,
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPICsrfInvalidError,
+		contractAPINotFoundError,
+		contractAPIIdempotencyInProgressError,
+		contractAPIPayloadTooLargeError,
+		contractAPIUnsupportedMediaTypeError,
+		contractAPIIdempotencyKeyReusedError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
+		{Role: seampact.RefusalIdempotencyInProgress, Error: contractAPIIdempotencyInProgressError},
+		{
+			Role:  seampact.RefusalPayloadTooLarge,
+			Error: contractAPIPayloadTooLargeError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("limitBytes"),
+						Value: seampact.TemplateSlot{Slot: "limitBytes"},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
+		{Role: seampact.RefusalIdempotencyKeyReused, Error: contractAPIIdempotencyKeyReusedError},
+	},
+	Idempotency: &seampact.IdempotencyContract{
+		Path:         "/v1/me/preferences",
+		KeyHeader:    "idempotency-key",
+		ReplayHeader: "Idempotency-Replayed",
+		Lifetime:     86400000 * time.Millisecond,
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
+}
+
+var operationDeleteDraft = &seampact.Operation{
+	ID:     "deleteDraft",
+	Method: "DELETE",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/me/drafts/{draftId}",
+		Path: []seampact.Parameter{
+			{Name: "draftId"},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+			{Name: "x-csrf-token"},
+			{Name: "idempotency-key"},
+			{Name: "if-match"},
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPICsrfInvalidError,
+		contractAPINotFoundError,
+		contractAPIIdempotencyInProgressError,
+		contractAPIIdempotencyKeyReusedError,
+		contractAPIInternalError,
+		contractAPIPreconditionRequiredError,
+		contractAPIPreconditionFailedError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
+		{Role: seampact.RefusalIdempotencyInProgress, Error: contractAPIIdempotencyInProgressError},
+		{Role: seampact.RefusalIdempotencyKeyReused, Error: contractAPIIdempotencyKeyReusedError},
+		{Role: seampact.RefusalPreconditionRequired, Error: contractAPIPreconditionRequiredError},
+		{Role: seampact.RefusalPreconditionFailed, Error: contractAPIPreconditionFailedError},
+	},
+	VersionHeader: &seampact.VersionHeader{
+		Name:        "if-match",
+		IsEntityTag: true,
+	},
+	Idempotency: &seampact.IdempotencyContract{
+		Path:         "/v1/me/drafts/{draftId}",
+		KeyHeader:    "idempotency-key",
+		ReplayHeader: "Idempotency-Replayed",
+		Lifetime:     86400000 * time.Millisecond,
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
+}
+
+var operationGetDraft = &seampact.Operation{
+	ID:     "getDraft",
+	Method: "GET",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/me/drafts/{draftId}",
+		Path: []seampact.Parameter{
+			{Name: "draftId"},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPINotFoundError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
+}
+
+var operationGetChannel = &seampact.Operation{
+	ID:     "getChannel",
+	Method: "GET",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/channels/{channelId}",
+		Path: []seampact.Parameter{
+			{Name: "channelId"},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPINotFoundError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
+}
+
+var operationCreateTask = &seampact.Operation{
+	ID:     "createTask",
+	Method: "POST",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/channels/{channelId}/tasks",
+		Path: []seampact.Parameter{
+			{Name: "channelId"},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+			{Name: "x-csrf-token"},
+			{Name: "idempotency-key"},
+		},
+		Body: &seampact.BodyContract{
+			Media:      "application/json",
+			LimitBytes: 1048576,
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPICsrfInvalidError,
+		contractAPIForbiddenError,
+		contractAPINotFoundError,
+		contractAPIIdempotencyInProgressError,
+		contractAPIPayloadTooLargeError,
+		contractAPIUnsupportedMediaTypeError,
+		contractAPIIdempotencyKeyReusedError,
+		contractAPIRateLimitedErrorOfCreateTask,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
+		{
+			Role:  seampact.RefusalForbidden,
+			Error: contractAPIForbiddenError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("pointer"),
+						Value: seampact.TemplateSlot{Slot: "pointer"},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalIdempotencyInProgress, Error: contractAPIIdempotencyInProgressError},
+		{
+			Role:  seampact.RefusalPayloadTooLarge,
+			Error: contractAPIPayloadTooLargeError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("limitBytes"),
+						Value: seampact.TemplateSlot{Slot: "limitBytes"},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
+		{Role: seampact.RefusalIdempotencyKeyReused, Error: contractAPIIdempotencyKeyReusedError},
+		{
+			Role:  seampact.RefusalRateLimited,
+			Error: contractAPIRateLimitedErrorOfCreateTask,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("retryAfterMs"),
+						Value: seampact.TemplateSlot{Slot: "retryAfterMs"},
+					},
+				},
+			},
+		},
+	},
+	Idempotency: &seampact.IdempotencyContract{
+		Path:         "/v1/channels/{channelId}/tasks",
+		KeyHeader:    "idempotency-key",
+		ReplayHeader: "Idempotency-Replayed",
+		Lifetime:     86400000 * time.Millisecond,
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 201,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
+}
+
+var operationListTasks = &seampact.Operation{
+	ID:     "listTasks",
+	Method: "GET",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/channels/{channelId}/tasks",
+		Path: []seampact.Parameter{
+			{Name: "channelId"},
+		},
+		Query: []seampact.Parameter{
+			{Name: "state", List: seampact.RepeatedList},
+			{Name: "cursor"},
+			{Name: "limit", Scalar: seampact.ScalarNumber},
+			{Name: "sort", List: seampact.CommaList},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPINotFoundError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+		},
+	},
+}
+
+var operationGetTasksBatch = &seampact.Operation{
+	ID:     "getTasksBatch",
+	Method: "POST",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/channels/{channelId}/tasks/batch",
+		Path: []seampact.Parameter{
+			{Name: "channelId"},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+		},
+		Body: &seampact.BodyContract{
+			Media:      "application/json",
+			LimitBytes: 2097152,
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPINotFoundError,
+		contractAPIPayloadTooLargeError,
+		contractAPIUnsupportedMediaTypeError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+		{
+			Role:  seampact.RefusalPayloadTooLarge,
+			Error: contractAPIPayloadTooLargeError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("limitBytes"),
+						Value: seampact.TemplateSlot{Slot: "limitBytes"},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+		},
+	},
+}
+
+var operationSearchTasks = &seampact.Operation{
+	ID:     "searchTasks",
+	Method: "POST",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/channels/{channelId}/tasks/search",
+		Path: []seampact.Parameter{
+			{Name: "channelId"},
+		},
+		Query: []seampact.Parameter{
+			{Name: "count", Scalar: seampact.ScalarNumber},
+			{Name: "labels", List: seampact.RepeatedList},
+			{Name: "since"},
+			{Name: "note"},
+			{Name: "token"},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+			{Name: "x-csrf-token"},
+		},
+		Body: &seampact.BodyContract{
+			Media:      "application/json",
+			LimitBytes: 1048576,
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPICsrfInvalidError,
+		contractAPIForbiddenError,
+		contractAPINotFoundError,
+		contractAPIPayloadTooLargeError,
+		contractAPIUnsupportedMediaTypeError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
+		{
+			Role:  seampact.RefusalForbidden,
+			Error: contractAPIForbiddenError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("pointer"),
+						Value: seampact.TemplateSlot{Slot: "pointer"},
+					},
+				},
+			},
+		},
+		{
+			Role:  seampact.RefusalPayloadTooLarge,
+			Error: contractAPIPayloadTooLargeError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("limitBytes"),
+						Value: seampact.TemplateSlot{Slot: "limitBytes"},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
+}
+
+var operationGetTask = &seampact.Operation{
+	ID:     "getTask",
+	Method: "GET",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/channels/{channelId}/tasks/{taskId}",
+		Path: []seampact.Parameter{
+			{Name: "channelId"},
+			{Name: "taskId"},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPINotFoundError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
+}
+
+var operationUpdateTask = &seampact.Operation{
+	ID:     "updateTask",
+	Method: "PATCH",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/channels/{channelId}/tasks/{taskId}",
+		Path: []seampact.Parameter{
+			{Name: "channelId"},
+			{Name: "taskId"},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+			{Name: "x-csrf-token"},
+			{Name: "idempotency-key"},
+		},
+		Body: &seampact.BodyContract{
+			Media:      "application/json",
+			LimitBytes: 1048576,
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPICsrfInvalidError,
+		contractAPIForbiddenError,
+		contractAPINotFoundError,
+		contractAPIIdempotencyInProgressError,
+		contractStateConflictError,
+		contractAPIPayloadTooLargeError,
+		contractAPIUnsupportedMediaTypeError,
+		contractAPIIdempotencyKeyReusedError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
+		{
+			Role:  seampact.RefusalForbidden,
+			Error: contractAPIForbiddenError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("pointer"),
+						Value: seampact.TemplateSlot{Slot: "pointer"},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalIdempotencyInProgress, Error: contractAPIIdempotencyInProgressError},
+		{
+			Role:  seampact.RefusalPayloadTooLarge,
+			Error: contractAPIPayloadTooLargeError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("limitBytes"),
+						Value: seampact.TemplateSlot{Slot: "limitBytes"},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
+		{Role: seampact.RefusalIdempotencyKeyReused, Error: contractAPIIdempotencyKeyReusedError},
+	},
+	Idempotency: &seampact.IdempotencyContract{
+		Path:         "/v1/channels/{channelId}/tasks/{taskId}",
+		KeyHeader:    "idempotency-key",
+		ReplayHeader: "Idempotency-Replayed",
+		Lifetime:     86400000 * time.Millisecond,
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
 }
 
 var operationArchiveTask = &seampact.Operation{
@@ -352,792 +1598,6 @@ var operationAssignTask = &seampact.Operation{
 	},
 }
 
-var operationCreateTask = &seampact.Operation{
-	ID:     "createTask",
-	Method: "POST",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/channels/{channelId}/tasks",
-		Path: []seampact.Parameter{
-			{Name: "channelId"},
-		},
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-			{Name: "x-csrf-token"},
-			{Name: "idempotency-key"},
-		},
-		Body: &seampact.BodyContract{
-			Media:      "application/json",
-			LimitBytes: 1048576,
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPICsrfInvalidError,
-		contractAPIForbiddenError,
-		contractAPINotFoundError,
-		contractAPIIdempotencyInProgressError,
-		contractAPIPayloadTooLargeError,
-		contractAPIUnsupportedMediaTypeError,
-		contractAPIIdempotencyKeyReusedError,
-		contractAPIRateLimitedErrorOfCreateTask,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
-		{
-			Role:  seampact.RefusalForbidden,
-			Error: contractAPIForbiddenError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("pointer"),
-						Value: seampact.TemplateSlot{Slot: "pointer"},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalIdempotencyInProgress, Error: contractAPIIdempotencyInProgressError},
-		{
-			Role:  seampact.RefusalPayloadTooLarge,
-			Error: contractAPIPayloadTooLargeError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("limitBytes"),
-						Value: seampact.TemplateSlot{Slot: "limitBytes"},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
-		{Role: seampact.RefusalIdempotencyKeyReused, Error: contractAPIIdempotencyKeyReusedError},
-		{
-			Role:  seampact.RefusalRateLimited,
-			Error: contractAPIRateLimitedErrorOfCreateTask,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("retryAfterMs"),
-						Value: seampact.TemplateSlot{Slot: "retryAfterMs"},
-					},
-				},
-			},
-		},
-	},
-	Idempotency: &seampact.IdempotencyContract{
-		Path:         "/v1/channels/{channelId}/tasks",
-		KeyHeader:    "idempotency-key",
-		ReplayHeader: "Idempotency-Replayed",
-		Lifetime:     86400000 * time.Millisecond,
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 201,
-			Media:  "application/json",
-			Envelope: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("data"),
-						Value: seampact.TemplateSlot{Slot: "payload"},
-					},
-				},
-			},
-		},
-	},
-}
-
-var operationDeleteDraft = &seampact.Operation{
-	ID:     "deleteDraft",
-	Method: "DELETE",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/me/drafts/{draftId}",
-		Path: []seampact.Parameter{
-			{Name: "draftId"},
-		},
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-			{Name: "x-csrf-token"},
-			{Name: "idempotency-key"},
-			{Name: "if-match"},
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPICsrfInvalidError,
-		contractAPINotFoundError,
-		contractAPIIdempotencyInProgressError,
-		contractAPIIdempotencyKeyReusedError,
-		contractAPIInternalError,
-		contractAPIPreconditionRequiredError,
-		contractAPIPreconditionFailedError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
-		{Role: seampact.RefusalIdempotencyInProgress, Error: contractAPIIdempotencyInProgressError},
-		{Role: seampact.RefusalIdempotencyKeyReused, Error: contractAPIIdempotencyKeyReusedError},
-		{Role: seampact.RefusalPreconditionRequired, Error: contractAPIPreconditionRequiredError},
-		{Role: seampact.RefusalPreconditionFailed, Error: contractAPIPreconditionFailedError},
-	},
-	VersionHeader: &seampact.VersionHeader{
-		Name:        "if-match",
-		IsEntityTag: true,
-	},
-	Idempotency: &seampact.IdempotencyContract{
-		Path:         "/v1/me/drafts/{draftId}",
-		KeyHeader:    "idempotency-key",
-		ReplayHeader: "Idempotency-Replayed",
-		Lifetime:     86400000 * time.Millisecond,
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-			Envelope: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("data"),
-						Value: seampact.TemplateSlot{Slot: "payload"},
-					},
-				},
-			},
-		},
-	},
-}
-
-var operationGetChannel = &seampact.Operation{
-	ID:     "getChannel",
-	Method: "GET",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/channels/{channelId}",
-		Path: []seampact.Parameter{
-			{Name: "channelId"},
-		},
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPINotFoundError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-			Envelope: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("data"),
-						Value: seampact.TemplateSlot{Slot: "payload"},
-					},
-				},
-			},
-		},
-	},
-}
-
-var operationGetDraft = &seampact.Operation{
-	ID:     "getDraft",
-	Method: "GET",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/me/drafts/{draftId}",
-		Path: []seampact.Parameter{
-			{Name: "draftId"},
-		},
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPINotFoundError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-			Envelope: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("data"),
-						Value: seampact.TemplateSlot{Slot: "payload"},
-					},
-				},
-			},
-		},
-	},
-}
-
-var operationGetPreferences = &seampact.Operation{
-	ID:     "getPreferences",
-	Method: "GET",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/me/preferences",
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-			{Name: "if-none-match"},
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPINotFoundError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-			Envelope: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("data"),
-						Value: seampact.TemplateSlot{Slot: "payload"},
-					},
-				},
-			},
-			ETag:           true,
-			SuccessHeaders: []string{"Deprecation"},
-		},
-	},
-}
-
-var operationGetTask = &seampact.Operation{
-	ID:     "getTask",
-	Method: "GET",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/channels/{channelId}/tasks/{taskId}",
-		Path: []seampact.Parameter{
-			{Name: "channelId"},
-			{Name: "taskId"},
-		},
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPINotFoundError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-			Envelope: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("data"),
-						Value: seampact.TemplateSlot{Slot: "payload"},
-					},
-				},
-			},
-		},
-	},
-}
-
-var operationGetTasksBatch = &seampact.Operation{
-	ID:     "getTasksBatch",
-	Method: "POST",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/channels/{channelId}/tasks/batch",
-		Path: []seampact.Parameter{
-			{Name: "channelId"},
-		},
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-		},
-		Body: &seampact.BodyContract{
-			Media:      "application/json",
-			LimitBytes: 2097152,
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPINotFoundError,
-		contractAPIPayloadTooLargeError,
-		contractAPIUnsupportedMediaTypeError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-		{
-			Role:  seampact.RefusalPayloadTooLarge,
-			Error: contractAPIPayloadTooLargeError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("limitBytes"),
-						Value: seampact.TemplateSlot{Slot: "limitBytes"},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-		},
-	},
-}
-
-var operationHealth = &seampact.Operation{
-	ID:     "health",
-	Method: "GET",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/health",
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-			Envelope: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("data"),
-						Value: seampact.TemplateSlot{Slot: "payload"},
-					},
-				},
-			},
-		},
-	},
-}
-
-var operationListChannels = &seampact.Operation{
-	ID:     "listChannels",
-	Method: "GET",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/channels",
-		Query: []seampact.Parameter{
-			{Name: "cursor"},
-			{Name: "limit", Scalar: seampact.ScalarNumber},
-		},
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-		},
-	},
-}
-
-var operationListTasks = &seampact.Operation{
-	ID:     "listTasks",
-	Method: "GET",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/channels/{channelId}/tasks",
-		Path: []seampact.Parameter{
-			{Name: "channelId"},
-		},
-		Query: []seampact.Parameter{
-			{Name: "state", List: seampact.RepeatedList},
-			{Name: "cursor"},
-			{Name: "limit", Scalar: seampact.ScalarNumber},
-			{Name: "sort", List: seampact.CommaList},
-		},
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPINotFoundError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-		},
-	},
-}
-
-var operationPayments = &seampact.Operation{
-	ID:     "payments",
-	Method: "POST",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/hooks/payments",
-		Headers: []seampact.Parameter{
-			{Name: "stripe-signature"},
-		},
-		Body: &seampact.BodyContract{
-			Media:      "application/json",
-			LimitBytes: 1048576,
-			KeepRaw:    true,
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPIPayloadTooLargeError,
-		contractAPIUnsupportedMediaTypeError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-		{
-			Role:  seampact.RefusalPayloadTooLarge,
-			Error: contractAPIPayloadTooLargeError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("limitBytes"),
-						Value: seampact.TemplateSlot{Slot: "limitBytes"},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 204,
-		},
-	},
-}
-
 var operationPurgeTask = &seampact.Operation{
 	ID:     "purgeTask",
 	Method: "POST",
@@ -1228,314 +1688,29 @@ var operationPurgeTask = &seampact.Operation{
 	},
 }
 
-var operationSearchTasks = &seampact.Operation{
-	ID:     "searchTasks",
-	Method: "POST",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/channels/{channelId}/tasks/search",
-		Path: []seampact.Parameter{
-			{Name: "channelId"},
-		},
-		Query: []seampact.Parameter{
-			{Name: "count", Scalar: seampact.ScalarNumber},
-			{Name: "labels", List: seampact.RepeatedList},
-			{Name: "since"},
-			{Name: "note"},
-			{Name: "token"},
-		},
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-			{Name: "x-csrf-token"},
-		},
-		Body: &seampact.BodyContract{
-			Media:      "application/json",
-			LimitBytes: 1048576,
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPICsrfInvalidError,
-		contractAPIForbiddenError,
-		contractAPINotFoundError,
-		contractAPIPayloadTooLargeError,
-		contractAPIUnsupportedMediaTypeError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
-		{
-			Role:  seampact.RefusalForbidden,
-			Error: contractAPIForbiddenError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("pointer"),
-						Value: seampact.TemplateSlot{Slot: "pointer"},
-					},
-				},
-			},
-		},
-		{
-			Role:  seampact.RefusalPayloadTooLarge,
-			Error: contractAPIPayloadTooLargeError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("limitBytes"),
-						Value: seampact.TemplateSlot{Slot: "limitBytes"},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-			Envelope: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("data"),
-						Value: seampact.TemplateSlot{Slot: "payload"},
-					},
-				},
-			},
-		},
-	},
-}
-
-var operationUpdatePreferences = &seampact.Operation{
-	ID:     "updatePreferences",
-	Method: "PATCH",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/me/preferences",
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-			{Name: "x-csrf-token"},
-			{Name: "idempotency-key"},
-		},
-		Body: &seampact.BodyContract{
-			Media:      "application/json",
-			LimitBytes: 1048576,
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPICsrfInvalidError,
-		contractAPINotFoundError,
-		contractAPIIdempotencyInProgressError,
-		contractAPIPayloadTooLargeError,
-		contractAPIUnsupportedMediaTypeError,
-		contractAPIIdempotencyKeyReusedError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
-		{Role: seampact.RefusalIdempotencyInProgress, Error: contractAPIIdempotencyInProgressError},
-		{
-			Role:  seampact.RefusalPayloadTooLarge,
-			Error: contractAPIPayloadTooLargeError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("limitBytes"),
-						Value: seampact.TemplateSlot{Slot: "limitBytes"},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
-		{Role: seampact.RefusalIdempotencyKeyReused, Error: contractAPIIdempotencyKeyReusedError},
-	},
-	Idempotency: &seampact.IdempotencyContract{
-		Path:         "/v1/me/preferences",
-		KeyHeader:    "idempotency-key",
-		ReplayHeader: "Idempotency-Replayed",
-		Lifetime:     86400000 * time.Millisecond,
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-			Envelope: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("data"),
-						Value: seampact.TemplateSlot{Slot: "payload"},
-					},
-				},
-			},
-		},
-	},
-}
-
-var operationUpdateTask = &seampact.Operation{
-	ID:     "updateTask",
-	Method: "PATCH",
-	Request: seampact.RequestContract{
-		Template: "/api/v1/channels/{channelId}/tasks/{taskId}",
-		Path: []seampact.Parameter{
-			{Name: "channelId"},
-			{Name: "taskId"},
-		},
-		Headers: []seampact.Parameter{
-			{Name: "authorization"},
-			{Name: "x-csrf-token"},
-			{Name: "idempotency-key"},
-		},
-		Body: &seampact.BodyContract{
-			Media:      "application/json",
-			LimitBytes: 1048576,
-		},
-	},
-	ErrorFormat: errorFormat,
-	Errors: []*seampact.ErrorContract{
-		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
-		contractAPICsrfInvalidError,
-		contractAPIForbiddenError,
-		contractAPINotFoundError,
-		contractAPIIdempotencyInProgressError,
-		contractStateConflictError,
-		contractAPIPayloadTooLargeError,
-		contractAPIUnsupportedMediaTypeError,
-		contractAPIIdempotencyKeyReusedError,
-		contractAPIInternalError,
-	},
-	Refusals: []seampact.RefusalContract{
-		{
-			Role:  seampact.RefusalSchemaInvalid,
-			Error: contractAPISchemaInvalidError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name: seampact.TemplateText("issues"),
-						Value: seampact.TemplateEach{
-							Of: "issues",
-							Item: seampact.TemplateObject{
-								Members: []seampact.TemplateMember{
-									{
-										Name:  seampact.TemplateText("pointer"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
-									},
-									{
-										Name:  seampact.TemplateText("rule"),
-										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
-		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
-		{
-			Role:  seampact.RefusalForbidden,
-			Error: contractAPIForbiddenError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("pointer"),
-						Value: seampact.TemplateSlot{Slot: "pointer"},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalIdempotencyInProgress, Error: contractAPIIdempotencyInProgressError},
-		{
-			Role:  seampact.RefusalPayloadTooLarge,
-			Error: contractAPIPayloadTooLargeError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("limitBytes"),
-						Value: seampact.TemplateSlot{Slot: "limitBytes"},
-					},
-				},
-			},
-		},
-		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
-		{Role: seampact.RefusalIdempotencyKeyReused, Error: contractAPIIdempotencyKeyReusedError},
-	},
-	Idempotency: &seampact.IdempotencyContract{
-		Path:         "/v1/channels/{channelId}/tasks/{taskId}",
-		KeyHeader:    "idempotency-key",
-		ReplayHeader: "Idempotency-Replayed",
-		Lifetime:     86400000 * time.Millisecond,
-	},
-	Responses: []seampact.ResponseContract{
-		{
-			Status: 200,
-			Media:  "application/json",
-			Envelope: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("data"),
-						Value: seampact.TemplateSlot{Slot: "payload"},
-					},
-				},
-			},
-		},
+var api = &seampact.API{
+	ID:            "tasks",
+	BasePaths:     []string{"/api/v1", "/api/v1/hooks"},
+	ErrorFormat:   errorFormat,
+	InternalError: contractAPIInternalError,
+	NotFound:      contractAPINotFoundError,
+	Operations: []*seampact.Operation{
+		operationHealth,
+		operationListChannels,
+		operationGetPreferences,
+		operationPayments,
+		operationUpdatePreferences,
+		operationDeleteDraft,
+		operationGetDraft,
+		operationGetChannel,
+		operationCreateTask,
+		operationListTasks,
+		operationGetTasksBatch,
+		operationSearchTasks,
+		operationGetTask,
+		operationUpdateTask,
+		operationArchiveTask,
+		operationAssignTask,
+		operationPurgeTask,
 	},
 }

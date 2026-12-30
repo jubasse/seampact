@@ -311,7 +311,6 @@ sym	crates/family-node-server/src/refusal_code.rs	OPTIONS_COMPRESSION_INVALID	co
 sym	crates/family-node-server/src/refusal_code.rs	RUNTIME_MISSING	constant	pub		The runtime package is not installed for the entry.
 sym	crates/family-node-server/src/refusal_code.rs	RUNTIME_VERSION_MISMATCH	constant	pub		The installed runtime is not one the generator writes for.
 sym	crates/family-node-server/src/refusal_code.rs	SCHEME_SIGNATURE_HEADER	constant	pub		A signature scheme names no header.
-sym	crates/family-node-server/src/refusal_code.rs	SCHEME_UNRESOLVED	constant	pub		An operation's scheme is not declared or not known.
 file	crates/family-node-server/src/requirement_entries.rs	The route table entry of a right or rule an operation asks.
 sym	crates/family-node-server/src/requirement_entries.rs	bucket_value	function	private	2	
 sym	crates/family-node-server/src/requirement_entries.rs	error_codes_value	function	private	3	

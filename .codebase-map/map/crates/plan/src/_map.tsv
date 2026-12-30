@@ -150,6 +150,7 @@ sym	crates/plan/src/refusal_code.rs	SCALAR_PATTERN_MISPLACED	constant	pub		A `pa
 sym	crates/plan/src/refusal_code.rs	SCHEMA_DIRECTION_MISSING	constant	pub		A schema reference in a direction the schema's `directions` do not list.
 sym	crates/plan/src/refusal_code.rs	SCHEMA_REF_UNRESOLVED	constant	pub		A reference to a schema the IR does not declare.
 sym	crates/plan/src/refusal_code.rs	SCHEMA_UNDECLARED	constant	pub		A schema a native server target meets in the IR but the IR does not declare.
+sym	crates/plan/src/refusal_code.rs	SCHEME_UNRESOLVED	constant	pub		A security scheme the IR does not declare, or one this release does not know.
 sym	crates/plan/src/refusal_code.rs	SUCCESS_ITEMS_COUNT	constant	pub		A page body that writes `$items` other than once.
 sym	crates/plan/src/refusal_code.rs	SUCCESS_PAYLOAD_COUNT	constant	pub		A success body that writes `$payload` other than once.
 sym	crates/plan/src/refusal_code.rs	WIRE_NAME_PROTO_UNSUPPORTED	constant	pub		A wire name `__proto__`, which a generated object literal cannot hold as a plain key.

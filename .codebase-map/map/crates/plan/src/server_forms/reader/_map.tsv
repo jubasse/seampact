@@ -18,7 +18,6 @@ sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_signature
 sym	crates/plan/src/server_forms/reader/access.rs	RequirementKind	enum	private		The declaration a requirement names, which holds the params schema and the extensions.
 sym	crates/plan/src/server_forms/reader/access.rs	RequirementKind.member	method	private		
 sym	crates/plan/src/server_forms/reader/access.rs	RequirementKind.singular	method	private		
-sym	crates/plan/src/server_forms/reader/access.rs	SCHEME_UNRESOLVED	constant	private		A signature scheme the IR does not declare; the code `family-node-server` lists too.
 file	crates/plan/src/server_forms/reader/format.rs	The wire format forms of an operation: the success envelope, the page templates and headers a paging style writes, and the member URL slo...
 sym	crates/plan/src/server_forms/reader/format.rs	ENVELOPE_SLOTS	constant	private		The slots an item, table or list envelope may write that the boundary fills.
 sym	crates/plan/src/server_forms/reader/format.rs	ITEM_SELF_SLOT	constant	private		The member URL slot a page's items write.

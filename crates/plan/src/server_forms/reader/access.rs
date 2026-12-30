@@ -8,7 +8,7 @@ use seampact_ir::{
 };
 use seampact_target::IrLocation;
 
-use crate::refusal_code::{BUCKET_UNDECLARED, IDENTITY_UNDECLARED};
+use crate::refusal_code::{BUCKET_UNDECLARED, IDENTITY_UNDECLARED, SCHEME_UNRESOLVED};
 use crate::server_forms::reader::KeptFormsReader;
 use crate::server_forms::{Delivery, PendingForm, PrincipalReading};
 
@@ -18,9 +18,6 @@ const BUCKET_KEY_SOURCES: [ValueSourceIn; 3] = [
     ValueSourceIn::Scope,
     ValueSourceIn::Principal,
 ];
-
-/// A signature scheme the IR does not declare; the code `family-node-server` lists too.
-const SCHEME_UNRESOLVED: &str = "scheme.unresolved";
 
 /// The declaration a requirement names, which holds the params schema and the extensions.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

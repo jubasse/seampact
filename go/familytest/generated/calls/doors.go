@@ -6,7 +6,17 @@ import "github.com/jubasse/seampact/go/seampact/v2"
 
 // Operations are the contract's operations.
 func Operations() []*seampact.Operation {
-	return []*seampact.Operation{operationArchiveTask, operationAssignTask, operationCreateTask, operationDeleteDraft, operationGetChannel, operationGetDraft, operationGetPreferences, operationGetTask, operationGetTasksBatch, operationHealth, operationListChannels, operationListTasks, operationPayments, operationPurgeTask, operationSearchTasks, operationUpdatePreferences, operationUpdateTask}
+	return api.Operations
+}
+
+// API is what the contract says of the api.
+func API() *seampact.API {
+	return api
+}
+
+// CreateTaskIdentity is the identity createTask reads.
+func CreateTaskIdentity() seampact.IdentityContract {
+	return identityCreateTask
 }
 
 // VetUserPrincipal checks a principal.
