@@ -391,6 +391,7 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 |---|---|---|
 | `generate`, axum and actix-web | `frameworkRoutes` on the entry (`frameworkRoutes.unsupported`), or `artefacts.bootCheck.frameworkRoutes` other than `false` (`artefacts.bootCheck.frameworkRoutes.unsupported`) | remove it; test `OPERATIONS` on actix-web |
 | `generate` | `artefacts.bootCheck.hooks` at `warn` or `off` (`artefacts.bootCheck.hooks.<level>.unsupported`) | remove it: a missing hook does not compile |
+| `generate` | `bootCheck: false` (`artefacts.bootCheck.unsupported`), until an app needs it | remove it |
 | `generate` | `responses`, `bodyValidation`, `frameworkEtag`, the naming options, `handlers` other than `perResource` (`options.<name>.unsupported`) | remove the option |
 | `generate` | a link on the entry (`link.kind.not-consumed`) | remove it: the target writes its own types and checks |
 | `generate` | a literal segment with `{` or `}` (`path.segment.literal.unsupported`), or one a client sends percent-encoded (`path.segment.encoded.unsupported`) | rename the segment |
