@@ -4,7 +4,7 @@ use indexmap::{IndexMap, IndexSet};
 use seampact_code_model::{
     RequirementMember, identity_of, requirement_declarations, scope_ids, split_wire_name,
 };
-use seampact_ir::{ContractIr, Name};
+use seampact_ir::{ContractIr, IdentityId, Name};
 use seampact_naming::Role;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
@@ -92,7 +92,7 @@ pub(crate) fn hook_names(
         .operations
         .iter()
         .filter_map(identity_of)
-        .map(|identity| identity.as_str())
+        .map(IdentityId::as_str)
         .collect();
     let used_scopes: IndexSet<&str> = ir.operations.iter().flat_map(scope_ids).collect();
     let mut add = |hooks: &mut IndexMap<String, HookMethodNames>, hook: &NamedHook<'_>| {

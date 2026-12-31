@@ -146,6 +146,10 @@ sym	crates/family-go/src/go_file.rs	GoImports.declaration	method	private	2	The i
 sym	crates/family-go/src/go_file.rs	GoImports.module	method	pub	2	Imports the package `path` of a module: a runtime, a framework or the app itself, whose path may look like one of the standard library.
 sym	crates/family-go/src/go_file.rs	GoImports.standard	method	pub	3	Imports the package `path` of the standard library.
 sym	crates/family-go/src/go_file.rs	go_file	function	pub		The file of `package` that holds `declarations`, below the package's `comment` in the one file that carries it.
+file	crates/family-go/src/go_framework.rs	What the shared files name of a target's framework.
+sym	crates/family-go/src/go_framework.rs	GoFramework	struct	pub		The framework of a target, as the hooks see it.
+sym	crates/family-go/src/go_framework.rs	GoPackage	enum	pub	2	The import path of a package.
+sym	crates/family-go/src/go_framework.rs	GoPackage.add_to	method	pub(crate)		
 file	crates/family-go/src/go_literal.rs	Go string literals and struct tags.
 sym	crates/family-go/src/go_literal.rs	string_literal	function	pub		`text` as a Go string literal, on one line.
 file	crates/family-go/src/go_names.rs	The Go names of one api: a type per schema and per enum, a field per member of an object, a constant per value of an enum, and a wrapper ...
@@ -185,11 +189,12 @@ sym	crates/family-go/src/go_types.rs	GoTypes.leads_back	method	private	3	Whether
 sym	crates/family-go/src/go_types.rs	GoTypes.member_shape	method	pub(crate)	2	How a field holds the member `property` of the object `owner`.
 sym	crates/family-go/src/go_types.rs	GoTypes.member_type	method	pub(crate)		The type of the member `property` of the object `owner`, according to its presence.
 sym	crates/family-go/src/go_types.rs	GoTypes.new	method	pub		The types of `ir`, under `names`, as the package `schemas` names them.
-sym	crates/family-go/src/go_types.rs	GoTypes.nil_of	method	private	3	
+sym	crates/family-go/src/go_types.rs	GoTypes.nil_of	method	private	4	
 sym	crates/family-go/src/go_types.rs	GoTypes.of_schemas	method	private		The type `name` of the package `schemas`, as the file names it.
+sym	crates/family-go/src/go_types.rs	GoTypes.optional_type	method	pub(crate)		The type of a value of `type_use` that may be missing: nil is its absence.
 sym	crates/family-go/src/go_types.rs	GoTypes.param_shape	method	pub(crate)	2	How a field holds the parameter `param`.
 sym	crates/family-go/src/go_types.rs	GoTypes.param_type	method	pub(crate)		The type of the parameter `param`, according to its presence.
-sym	crates/family-go/src/go_types.rs	GoTypes.plain_type	method	pub(crate)	4	The type of `type_use` when it is not `null`.
+sym	crates/family-go/src/go_types.rs	GoTypes.plain_type	method	pub(crate)	5	The type of `type_use` when it is not `null`.
 sym	crates/family-go/src/go_types.rs	GoTypes.schema	method	private	7	
 sym	crates/family-go/src/go_types.rs	GoTypes.schema_type	method	pub(crate)		The type of the schema `id`.
 sym	crates/family-go/src/go_types.rs	GoTypes.shape_under	method	private	3	How a field holds a value of `type_use` under `presence`; `is_endless` tells whether it leads back to its struct.
@@ -201,7 +206,7 @@ sym	crates/family-go/src/go_types.rs	OPAQUE	constant	private
 sym	crates/family-go/src/go_types.rs	Presence	enum	private	17	
 sym	crates/family-go/src/go_types.rs	Presence.holds_its_value	method	private	2	Whether the struct holds the value of such a member itself, not a pointer to it.
 sym	crates/family-go/src/go_types.rs	Presence.new	method	private	5	
-sym	crates/family-go/src/go_types.rs	Presence.of	method	private	26	
+sym	crates/family-go/src/go_types.rs	Presence.of	method	private	27	
 sym	crates/family-go/src/go_types.rs	Presence.of_param	method	private	3	
 sym	crates/family-go/src/go_types.rs	RUNTIME_PACKAGE	constant	pub		The import path of the runtime every generated package calls.
 sym	crates/family-go/src/go_types.rs	Shape	enum	pub(crate)		How Go holds a value of a contract's type.
@@ -268,6 +273,37 @@ sym	crates/family-go/src/hook_names.rs	REQUEST_SUFFIX	constant	private		The end 
 sym	crates/family-go/src/hook_names.rs	SUBJECT_ID_FIELD	constant	pub(crate)		The field of a request that holds the id of the resource a right is asked on.
 sym	crates/family-go/src/hook_names.rs	hook_names	function	pub(crate)		The names of the hooks of `ir`, whose requests are taken from `server`, the scope of their package.
 sym	crates/family-go/src/hook_names.rs	scope_fields	function	private	3	The field of each of `scopes`; one a request has for something else is refused.
+file	crates/family-go/src/hooks_module.rs	The file of the hooks the app answers: one method per identity, right, rule and scope the operations use, and the struct each is asked with.
+sym	crates/family-go/src/hooks_module.rs	CREDENTIALS_FIELD	constant	private		
+sym	crates/family-go/src/hooks_module.rs	Caller	struct	private		The type of the caller of some operations.
+sym	crates/family-go/src/hooks_module.rs	DECISION	constant	private		
+sym	crates/family-go/src/hooks_module.rs	HOOKS_INTERFACE	constant	pub(crate)		The interface the app implements.
+sym	crates/family-go/src/hooks_module.rs	Hook	struct	private		A method of the interface.
+sym	crates/family-go/src/hooks_module.rs	Hook.write_method	method	private	2	
+sym	crates/family-go/src/hooks_module.rs	HooksModule	struct	private	2	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.caller	method	private	14	The caller of `operations`, which ask the declaration `id` of the `kind` given; none when they are all public.
+sym	crates/family-go/src/hooks_module.rs	HooksModule.credentials	method	private	2	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.decision	method	private	3	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.error_types	method	private	5	The types of the errors of `codes`.
+sym	crates/family-go/src/hooks_module.rs	HooksModule.held	method	private	4	A member that holds a value of `type_use`, nil when `presence` lets it be missing.
+sym	crates/family-go/src/hooks_module.rs	HooksModule.identities	method	private	2	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.operation_scopes	method	private	3	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.params	method	private	4	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.principal	method	private	4	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.proof	method	private	4	The proof a rule reads from the body; no server reads one from another place.
+sym	crates/family-go/src/hooks_module.rs	HooksModule.raw_body	method	private	2	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.requirements	method	private	2	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.resolved_scopes	method	private	3	A member per scope of `resolved`, a list per operation.
+sym	crates/family-go/src/hooks_module.rs	HooksModule.right_members	method	private	2	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.rule_members	method	private	2	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.scope_members	method	private	2	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.scopes	method	private	2	
+sym	crates/family-go/src/hooks_module.rs	RAW_BODY_FIELD	constant	private		
+sym	crates/family-go/src/hooks_module.rs	RESOLVED_SCOPE	constant	private		
+sym	crates/family-go/src/hooks_module.rs	hooks_module	function	pub		The file `hooks.go` of `package`: the interface `Hooks`, then what each of its methods is asked.
+sym	crates/family-go/src/hooks_module.rs	member	function	private	17	A member whose comment is its name, then `comment`.
+sym	crates/family-go/src/hooks_module.rs	operation_member	function	private	5	
+sym	crates/family-go/src/hooks_module.rs	with_text	function	private	3	
 file	crates/family-go/src/lib.rs	The Go server library the echo and gin targets share: the names of an api's package, its types, and the layout of the source it writes.
 sym	crates/family-go/src/lib.rs	aligned_rows	module	private		
 sym	crates/family-go/src/lib.rs	check_functions	module	private		
@@ -277,6 +313,7 @@ sym	crates/family-go/src/lib.rs	contract_tables	module	private
 sym	crates/family-go/src/lib.rs	doc_comment	module	private		
 sym	crates/family-go/src/lib.rs	errors_module	module	private		
 sym	crates/family-go/src/lib.rs	go_file	module	private		
+sym	crates/family-go/src/lib.rs	go_framework	module	private		
 sym	crates/family-go/src/lib.rs	go_literal	module	private		
 sym	crates/family-go/src/lib.rs	go_names	module	private		
 sym	crates/family-go/src/lib.rs	go_pattern	module	private		
@@ -285,6 +322,7 @@ sym	crates/family-go/src/lib.rs	go_value	module	private
 sym	crates/family-go/src/lib.rs	go_writer	module	private		
 sym	crates/family-go/src/lib.rs	handlers_module	module	private		
 sym	crates/family-go/src/lib.rs	hook_names	module	private		
+sym	crates/family-go/src/lib.rs	hooks_module	module	private		
 sym	crates/family-go/src/lib.rs	name_scope	module	private		
 sym	crates/family-go/src/lib.rs	new_checks	module	private		
 sym	crates/family-go/src/lib.rs	operation_names	module	private		
@@ -293,6 +331,7 @@ sym	crates/family-go/src/lib.rs	reached_schemas	module	private
 sym	crates/family-go/src/lib.rs	redaction	module	private		
 sym	crates/family-go/src/lib.rs	rules_module	module	private		
 sym	crates/family-go/src/lib.rs	schemas_module	module	private		
+sym	crates/family-go/src/lib.rs	struct_member	module	private		
 sym	crates/family-go/src/lib.rs	value_walk	module	private		
 file	crates/family-go/src/name_scope.rs	The names one Go package or struct already holds.
 sym	crates/family-go/src/name_scope.rs	COLLISION_CODE	constant	pub(crate)		The refusal code of two items of one scope that give one Go name.
@@ -308,7 +347,7 @@ sym	crates/family-go/src/name_scope.rs	status_identifier	function	pub(crate)	2	[
 sym	crates/family-go/src/name_scope.rs	wire_identifier	function	pub(crate)		The Go identifier of the item of `kind` the contract calls `wire_name`; none when it has no word, which is refused.
 file	crates/family-go/src/new_checks.rs	What `New` refuses whatever the framework, as a declaration of the file that declares `New`.
 sym	crates/family-go/src/new_checks.rs	write_new_checks	function	pub		Writes `newProblems`, which `New` calls with the version of the generator.
-sym	crates/family-go/src/new_checks.rs	write_nil_check	function	private	3	Adds the problem `message` when `argument` is nil, or holds a nil pointer.
+sym	crates/family-go/src/new_checks.rs	write_nil_check	function	private	4	Adds the problem `message` when `argument` is nil, or holds a nil pointer.
 file	crates/family-go/src/operation_names.rs	The Go names of the types of an api's operations and errors, in the package its server is written to.
 sym	crates/family-go/src/operation_names.rs	BODY_FIELD	constant	pub(crate)		The field of a response that holds its body.
 sym	crates/family-go/src/operation_names.rs	ENDPOINTS_KIND	constant	private		
@@ -343,17 +382,14 @@ sym	crates/family-go/src/operation_names.rs	take_method_names	function	private	2
 file	crates/family-go/src/operations_module.rs	The file of what the handler of each operation receives and answers: its input, a struct per part of the request, and its successes behin...
 sym	crates/family-go/src/operations_module.rs	InputPart	struct	private		A part of a request beside its body: what the contract declares, and what the handler reads of it.
 sym	crates/family-go/src/operations_module.rs	OperationsModule	struct	private	2	
-sym	crates/family-go/src/operations_module.rs	OperationsModule.answered_member	method	private		A member that holds a value of `type_use`, as the Go type `type_text`.
 sym	crates/family-go/src/operations_module.rs	OperationsModule.body	method	private	3	
 sym	crates/family-go/src/operations_module.rs	OperationsModule.input	method	private	4	
 sym	crates/family-go/src/operations_module.rs	OperationsModule.operation_ids	method	private	2	Writes `OperationID` and the constant of each operation.
 sym	crates/family-go/src/operations_module.rs	OperationsModule.part	method	private	6	Writes the struct of `part`; its value is the member of the input that holds it.
 sym	crates/family-go/src/operations_module.rs	OperationsModule.principal	method	private	2	Who calls, a pointer where a caller without credentials is let in; none on a public operation.
 sym	crates/family-go/src/operations_module.rs	OperationsModule.scopes	method	private	4	
-sym	crates/family-go/src/operations_module.rs	OperationsModule.structure	method	private	4	Writes the struct `type_name`, with the methods that hide what is secret in it.
+sym	crates/family-go/src/operations_module.rs	OperationsModule.structure	method	private	4	
 sym	crates/family-go/src/operations_module.rs	ServerPackage	struct	pub		The package an api's server is written to.
-sym	crates/family-go/src/operations_module.rs	StructMember	struct	private		A field of a struct of the package, as the struct prints it.
-sym	crates/family-go/src/operations_module.rs	StructMember.new	method	private	2	
 sym	crates/family-go/src/operations_module.rs	operations_module	function	pub		The file `operations.go` of `package`, in the order of the contract's operations.
 sym	crates/family-go/src/operations_module.rs	results	module	private		
 sym	crates/family-go/src/operations_module.rs	write_part_copy	function	private	2	Writes the method that copies a part of an input with the statements `copies`; none when an assignment copies it.
@@ -405,6 +441,11 @@ sym	crates/family-go/src/schemas_module.rs	refuse_unwritable_name	function	pub(c
 sym	crates/family-go/src/schemas_module.rs	schema_sentence	function	private	3	
 sym	crates/family-go/src/schemas_module.rs	schemas_module	function	pub		The file of the package `schemas` of `ir`: its enums, then its schemas, each kind in the order of its ids.
 sym	crates/family-go/src/schemas_module.rs	write_wrapper	function	private	2	Writes the wrapper of a variant: the schema is also used where nothing tells its tag, so the wrapper alone writes it.
+file	crates/family-go/src/struct_member.rs	A struct of the package of an api, with the methods that hide what is secret in it.
+sym	crates/family-go/src/struct_member.rs	StructMember	struct	pub(crate)		A field of a struct of the package, as the struct prints it.
+sym	crates/family-go/src/struct_member.rs	StructMember.holding	method	pub(crate)		A member that holds a value of `type_use`, as the Go type `type_text`.
+sym	crates/family-go/src/struct_member.rs	StructMember.new	method	pub(crate)		
+sym	crates/family-go/src/struct_member.rs	write_struct	function	pub(crate)		Writes the struct `type_name`, with the methods that hide what is secret in it.
 file	crates/family-go/src/value_walk.rs	The way through a value of the package `schemas`: which types a walk enters, the function of each, and the Go expressions that lead to wh...
 sym	crates/family-go/src/value_walk.rs	HELD	constant	private		The variable that takes the value of a `seampact.Optional`.
 sym	crates/family-go/src/value_walk.rs	Held	struct	pub(crate)		The value a place holds, once its presence is known.

@@ -4,7 +4,7 @@
 mod results;
 
 use seampact_code_model::{access_identity, principal_schema};
-use seampact_ir::{Access, ContractIr, Operation, Param, TypeUse};
+use seampact_ir::{Access, ContractIr, Operation, Param};
 use seampact_plan::server_forms::{
     Delivery, Refusals, handler_headers, is_signed, param_location, refuse_restricted_sort_keys,
 };
@@ -16,10 +16,11 @@ use crate::go_file::{GoImports, go_file};
 use crate::go_literal::string_literal;
 use crate::go_names::GoNames;
 use crate::go_types::{GoTypes, RUNTIME_PACKAGE};
-use crate::go_writer::{GoConstant, GoField, GoWriter};
+use crate::go_writer::{GoConstant, GoWriter};
 use crate::operation_names::{MemberNames, OPERATION_ID_TYPE, OperationNames};
-use crate::redaction::{MemberDisplay, PrintedMember, SensitiveSchemas, write_redacted_methods};
+use crate::redaction::{MemberDisplay, SensitiveSchemas};
 use crate::schemas_module::{SCHEMAS_PACKAGE, json_tag, refuse_unwritable_name};
+use crate::struct_member::{StructMember, write_struct};
 use crate::value_walk::{Place, VALUE};
 
 /// The package an api's server is written to.
@@ -102,32 +103,6 @@ struct InputPart<'run> {
     at: IrLocation,
     /// How a rule of the app names the parameters.
     wire_name: fn(&str) -> String,
-}
-
-/// A field of a struct of the package, as the struct prints it.
-struct StructMember {
-    field: GoField,
-    printed: PrintedMember,
-    leads_to_a_secret: bool,
-}
-
-impl StructMember {
-    fn new(name: &str, type_text: String, display: MemberDisplay) -> Self {
-        Self {
-            field: GoField {
-                comment: Vec::new(),
-                name: Some(name.to_owned()),
-                type_text,
-                tag: None,
-            },
-            printed: PrintedMember {
-                field: name.to_owned(),
-                log_key: name.to_lowercase(),
-                display,
-            },
-            leads_to_a_secret: display != MemberDisplay::Value,
-        }
-    }
 }
 
 impl<'run> OperationsModule<'_, 'run> {
@@ -368,37 +343,14 @@ impl<'run> OperationsModule<'_, 'run> {
         self.structure(&names.type_name, &[comment], members);
     }
 
-    /// Writes the struct `type_name`, with the methods that hide what is secret in it.
     fn structure(&mut self, type_name: &str, comment: &[String], members: Vec<StructMember>) {
-        let is_redacted = members.iter().any(|member| member.leads_to_a_secret);
-        let (fields, printed): (Vec<GoField>, Vec<PrintedMember>) = members
-            .into_iter()
-            .map(|member| (member.field, member.printed))
-            .unzip();
-
-        self.writer.blank_line();
-        self.writer.lines(comment);
-        self.writer.structure(type_name, &fields);
-
-        if is_redacted {
-            write_redacted_methods(
-                &mut self.writer,
-                &mut self.imports,
-                type_name,
-                None,
-                &printed,
-            );
-        }
-    }
-
-    /// A member that holds a value of `type_use`, as the Go type `type_text`.
-    fn answered_member(&self, field: &str, type_text: String, type_use: &TypeUse) -> StructMember {
-        let display = self.sensitive.display_of_use(type_use, &type_text);
-
-        StructMember {
-            leads_to_a_secret: self.sensitive.is_reached_by(type_use),
-            ..StructMember::new(field, type_text, display)
-        }
+        write_struct(
+            &mut self.writer,
+            &mut self.imports,
+            type_name,
+            comment,
+            members,
+        );
     }
 }
 

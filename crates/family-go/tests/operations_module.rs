@@ -6,9 +6,10 @@ mod familytest;
 use indexmap::IndexSet;
 use seampact_code_model::{access_identity, principal_schema};
 use seampact_family_go::{
-    CheckFunctions, CloneFunctions, GoImports, GoNames, GoWriter, RUNTIME_PACKAGE, ReadFunctions,
-    ServerPackage, contract_tables, errors_module, go_file, go_names, handlers_module,
-    operations_module, rules_module, schemas_module, write_new_checks,
+    CheckFunctions, CloneFunctions, GoFramework, GoImports, GoNames, GoPackage, GoWriter,
+    RUNTIME_PACKAGE, ReadFunctions, ServerPackage, contract_tables, errors_module, go_file,
+    go_names, handlers_module, hooks_module, operations_module, rules_module, schemas_module,
+    write_new_checks,
 };
 use seampact_ir::{ContractIr, SchemaId};
 use seampact_plan::server_forms::Refusals;
@@ -27,10 +28,17 @@ const PACKAGE: ServerPackage<'static> = ServerPackage {
     schemas_path: "github.com/jubasse/seampact/go/familytest/generated/calls/schemas",
 };
 
+/// A framework whose context is the request itself.
+const FRAMEWORK: GoFramework<'static> = GoFramework {
+    context_type: "*http.Request",
+    context_package: GoPackage::Standard("net/http"),
+};
+
 /// The files of a generated package.
 struct Printed {
     operations: String,
     handlers: String,
+    hooks: String,
     rules: String,
     errors: String,
     functions: String,
@@ -58,6 +66,7 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
         doors: doors(ir, &names, &operations, &principals),
         reads,
         handlers: handlers_module(ir, &names, PACKAGE),
+        hooks: hooks_module(ir, &names, PACKAGE, FRAMEWORK, &mut refusals),
         rules: rules_module(ir, &names, PACKAGE, &mut refusals),
         errors: errors_module(ir, &names, PACKAGE, &mut refusals),
         functions: go_file(PACKAGE.name, &[], &imports, writer),
@@ -112,13 +121,13 @@ fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[Strin
     let mut writer = GoWriter::new();
 
     imports.module(RUNTIME_PACKAGE);
-    write_new_checks(ir, &mut imports, &mut writer);
+    write_new_checks(ir, names, &mut imports, &mut writer);
 
     writer.blank_line();
     writer.line("// NewProblems is one error of every problem New finds whatever the framework.");
     writer.block(
-        "func NewProblems(generator string, handlers Handlers, store seampact.IdempotencyStore) error",
-        |body| body.line("return errors.Join(newProblems(generator, handlers, store)...)"),
+        "func NewProblems(generator string, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore) error",
+        |body| body.line("return errors.Join(newProblems(generator, handlers, hooks, store)...)"),
     );
 
     writer.blank_line();
@@ -448,6 +457,7 @@ fn the_committed_package_has_every_call() -> TestResult {
 
     familytest::assert_committed("calls/operations.go", &files.operations)?;
     familytest::assert_committed("calls/handlers.go", &files.handlers)?;
+    familytest::assert_committed("calls/hooks.go", &files.hooks)?;
     familytest::assert_committed("calls/rules.go", &files.rules)?;
     familytest::assert_committed("calls/errors.go", &files.errors)?;
     familytest::assert_committed("calls/contracts.go", &files.contracts)?;
@@ -528,20 +538,22 @@ fn ask_a_copy(
     id: &str,
     (operation_id, asks, key): (&str, &str, &str),
 ) -> TestResult {
-    let mut declaration = json_at_mut(document, &format!("/{member}/{copied}"))?.clone();
+    let declaration = json_at_mut(document, &format!("/{member}/{copied}"))?.clone();
+    let declarations = json_at_mut(document, &format!("/{member}"))?;
 
-    declaration["id"] = json!(id);
-    json_at_mut(document, &format!("/{member}"))?[id] = declaration;
+    *declarations = with_members(
+        declarations.clone(),
+        &json!({ id: with_members(declaration, &json!({ "id": id })) }),
+    );
 
     let asked = json_items_at_mut(operation_mut(document, operation_id)?, asks)?;
-    let mut copy = asked
+    let ask = asked
         .iter()
         .find(|each| each[key] == copied)
         .ok_or("the operation does not ask it")?
         .clone();
 
-    copy[key] = json!(id);
-    asked.push(copy);
+    asked.push(with_members(ask, &json!({ key: id })));
 
     Ok(())
 }

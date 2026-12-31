@@ -4,14 +4,21 @@ use seampact_ir::{ContractIr, Idempotency};
 
 use crate::go_file::GoImports;
 use crate::go_literal::string_literal;
+use crate::go_names::GoNames;
 use crate::go_types::RUNTIME_PACKAGE;
 use crate::go_writer::GoWriter;
 use crate::handlers_module::HANDLERS_INTERFACE;
+use crate::hooks_module::HOOKS_INTERFACE;
 
 /// Writes `newProblems`, which `New` calls with the version of the generator.
 ///
 /// The version of the core comes first. The version of the adapter and what the framework needs are the caller's.
-pub fn write_new_checks(ir: &ContractIr, imports: &mut GoImports, writer: &mut GoWriter) {
+pub fn write_new_checks(
+    ir: &ContractIr,
+    names: &GoNames,
+    imports: &mut GoImports,
+    writer: &mut GoWriter,
+) {
     let api = ir.api.id.as_str();
     let idempotent: Vec<&str> = ir
         .operations
@@ -25,7 +32,8 @@ pub fn write_new_checks(ir: &ContractIr, imports: &mut GoImports, writer: &mut G
     writer.line("// newProblems are what New refuses whatever the framework, the version of the runtime first.");
     writer.block(
         &format!(
-            "func newProblems(generator string, handlers {HANDLERS_INTERFACE}, store seampact.IdempotencyStore) []error"
+            "func newProblems(generator string, handlers {HANDLERS_INTERFACE}, hooks {HOOKS_INTERFACE}, \
+             store seampact.IdempotencyStore) []error"
         ),
         |body| {
             body.line("var problems []error");
@@ -44,6 +52,14 @@ pub fn write_new_checks(ir: &ContractIr, imports: &mut GoImports, writer: &mut G
             );
 
             write_nil_check(body, imports, "handlers", &no_handlers);
+
+            if !names.hooks.is_empty() {
+                let no_hooks = format!(
+                    "api \"{api}\": the hooks are nil: give New the value that implements {HOOKS_INTERFACE}"
+                );
+
+                write_nil_check(body, imports, "hooks", &no_hooks);
+            }
 
             if !idempotent.is_empty() {
                 let no_store = format!(

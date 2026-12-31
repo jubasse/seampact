@@ -9,7 +9,7 @@ import (
 )
 
 // newProblems are what New refuses whatever the framework, the version of the runtime first.
-func newProblems(generator string, handlers Handlers, store seampact.IdempotencyStore) []error {
+func newProblems(generator string, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore) []error {
 	var problems []error
 
 	if err := seampact.CheckVersion("github.com/jubasse/seampact/go/seampact/v2", seampact.Version, "tasks", generator); err != nil {
@@ -20,6 +20,10 @@ func newProblems(generator string, handlers Handlers, store seampact.Idempotency
 		problems = append(problems, errors.New("api \"tasks\": the handlers are nil: give New the value that implements Handlers"))
 	}
 
+	if seampact.IsNil(hooks) {
+		problems = append(problems, errors.New("api \"tasks\": the hooks are nil: give New the value that implements Hooks"))
+	}
+
 	if seampact.IsNil(store) {
 		problems = append(problems, errors.New("api \"tasks\": Options.IdempotencyStore is nil, which a retry of archiveTask, assignTask, createTask, deleteDraft, purgeTask, updatePreferences, updateTask needs: set it to the app's seampact.IdempotencyStore"))
 	}
@@ -28,8 +32,8 @@ func newProblems(generator string, handlers Handlers, store seampact.Idempotency
 }
 
 // NewProblems is one error of every problem New finds whatever the framework.
-func NewProblems(generator string, handlers Handlers, store seampact.IdempotencyStore) error {
-	return errors.Join(newProblems(generator, handlers, store)...)
+func NewProblems(generator string, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore) error {
+	return errors.Join(newProblems(generator, handlers, hooks, store)...)
 }
 
 // Operations are the contract's operations.

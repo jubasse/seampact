@@ -114,6 +114,23 @@ impl<'run> GoTypes<'run> {
         plain
     }
 
+    /// The type of a value of `type_use` that may be missing: nil is its absence.
+    pub(crate) fn optional_type(
+        self,
+        type_use: &TypeUse,
+        at: &IrLocation,
+        imports: &mut GoImports,
+        refusals: &mut Refusals,
+    ) -> String {
+        let plain = self.plain_type(type_use, at, imports, refusals);
+
+        if self.nil_of(type_use) == Nil::Never {
+            return format!("*{plain}");
+        }
+
+        plain
+    }
+
     /// The type of the member `property` of the object `owner`, according to its presence.
     pub(crate) fn member_type(
         self,

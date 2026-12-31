@@ -8,13 +8,14 @@ use seampact_plan::server_forms::{
 };
 use seampact_target::IrLocation;
 
-use super::{OperationsModule, StructMember};
+use super::OperationsModule;
 use crate::doc_comment::declaration_comment;
 use crate::go_literal::string_literal;
 use crate::go_types::RUNTIME_PACKAGE;
 use crate::go_value::one_line_value;
 use crate::go_writer::GoWriter;
 use crate::operation_names::{BODY_FIELD, OperationNames, ResponseNames};
+use crate::struct_member::StructMember;
 use crate::value_walk::{Place, VALUE};
 
 const HTTP_PACKAGE: &str = "net/http";
@@ -89,7 +90,12 @@ impl<'run> OperationsModule<'_, 'run> {
                 Holds::Table => format!("map[string]{item_type}"),
             };
 
-            members.push(self.answered_member(BODY_FIELD, type_text, item));
+            members.push(StructMember::holding(
+                BODY_FIELD,
+                type_text,
+                item,
+                &self.sensitive,
+            ));
         }
 
         let mut written_headers = GoWriter::new();
@@ -197,7 +203,7 @@ impl<'run> OperationsModule<'_, 'run> {
 
             format!("*{plain}")
         };
-        let mut member = self.answered_member(field, type_text, &header.r#type);
+        let mut member = StructMember::holding(field, type_text, &header.r#type, &self.sensitive);
 
         member.printed.log_key.clone_from(&header.name);
 
