@@ -202,3 +202,33 @@ func TestTheRightOfARestrictedMemberIsAskedWithTheCheckedInput(t *testing.T) {
 		}
 	})
 }
+
+func TestTheRightOfARestrictedMemberIsAskedOnceForAListOfBodies(t *testing.T) {
+	bodies := map[string]struct {
+		body   string
+		isSent bool
+	}{
+		"in no item":            {`[{"title":"First"},{"title":"Second"}]`, false},
+		"without an item":       {`[]`, false},
+		"in the second item":    {`[{"title":"First"},{"title":"Second","effort":3}]`, true},
+		"as null in the second": {`[{"title":"First"},{"title":"Second","effort":null}]`, true},
+		"in two items":          {`[{"title":"First","effort":2},{"title":"Second","effort":3}]`, true},
+	}
+
+	for name, each := range bodies {
+		t.Run(name, func(t *testing.T) {
+			hooks := &scriptedHooks{decideEffort: denies[seampact.Decision](calls.APIForbiddenError{})}
+			reply := servedAccess(t, writeRequest("importTasks", tasksPath+"/import", each.body), calls.CheckImportTasksInput, hooks)
+
+			if !each.isSent {
+				assertLetIn(t, reply)
+				assertAsked(t, hooks, "identity", "channel", "throttle", "roles")
+
+				return
+			}
+
+			assertStopped(t, reply, http.StatusForbidden, "api.forbidden")
+			assertAsked(t, hooks, "identity", "channel", "throttle", "roles", "roles for /effort")
+		})
+	}
+}

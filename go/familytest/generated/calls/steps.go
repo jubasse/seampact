@@ -1012,6 +1012,105 @@ func (value *UpdateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 	return nil
 }
 
+// access tells who calls importTasks, then asks its scopes, rights and rules in the order of the contract.
+func (value *ImportTasksInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	credentials, err := x.RequiredCredentials(identityImportTasks)
+	if err != nil {
+		return err
+	}
+
+	principal, err := hooks.AuthenticateUser(c, AuthenticateUserRequest{
+		Operation:   OperationIDImportTasks,
+		Credentials: credentials,
+	})
+	principal, err = seampact.Answered(principal, err, "api.unauthenticated")
+	if err != nil {
+		return err
+	}
+
+	err = identityImportTasks.CheckPrincipal(principal, func(at seampact.Cursor) { vetUserPrincipal(at) })
+	if err != nil {
+		return err
+	}
+
+	value.Principal = *principal
+
+	issues := new(seampact.Issues)
+	var pathChannelID string
+
+	if member, isPresent := x.Path(issues).Required("channelId"); isPresent {
+		pathChannelID = member.Text(ruleUUID)
+	}
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	resolvedChannel, err := hooks.ResolveChannel(c, ResolveChannelRequest{
+		Operation: OperationIDImportTasks,
+		ID:        pathChannelID,
+		Principal: new(value.Principal),
+	})
+	resolvedChannel, err = seampact.Answered(resolvedChannel, err, "api.not_found")
+	if err != nil {
+		return err
+	}
+
+	value.Scopes.Channel = *resolvedChannel
+
+	bucketKey, err := x.ThrottleKey("write", value.Principal.UserID)
+	if err != nil {
+		return err
+	}
+
+	decision, err := hooks.DecideRuleThrottle(c, DecideRuleThrottleRequest{
+		Operation: OperationIDImportTasks,
+		Principal: value.Principal,
+		Bucket:    seampact.ThrottleBucket{ID: "write", Key: bucketKey, Limit: 60, Window: 60000 * time.Millisecond},
+		Channel:   value.Scopes.Channel,
+	})
+	if err = seampact.Decide(decision, err, "api.rate_limited"); err != nil {
+		return err
+	}
+
+	decision, err = hooks.DecideRightRoles(c, DecideRightRolesRequest{
+		Operation: OperationIDImportTasks,
+		Principal: value.Principal,
+		Params:    schemas.RolesParams{Allowed: []schemas.Role{schemas.RoleOwner, schemas.RoleEditor}},
+		Channel:   value.Scopes.Channel,
+	})
+	if err = seampact.Decide(decision, err, "api.forbidden"); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+// check reads the input of importTasks for its handler, or refuses the request with all its issues. It follows access.
+func (value *ImportTasksInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	if sendsMember(x, "effort") {
+		decision, err := hooks.DecideRightRoles(c, DecideRightRolesRequest{
+			Operation: OperationIDImportTasks,
+			Principal: value.Principal,
+			Params:    schemas.RolesParams{Allowed: []schemas.Role{schemas.RoleOwner}},
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldInput},
+		})
+		if err = seampact.DecideField("/effort", decision, err, "api.forbidden"); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // sendsMember tells whether the body has the member name, a null included, or one of its items does when it is a list.
 func sendsMember(x *seampact.Exchange, name string) bool {
 	// The body is checked already: these issues are of the values that are no object or no list.

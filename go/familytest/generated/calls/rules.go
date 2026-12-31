@@ -105,6 +105,13 @@ type UpdateTaskInputRules struct {
 	Body    func(ctx context.Context, body schemas.UpdateTask) ([]seampact.Violation, error)
 }
 
+// ImportTasksInputRules are the app's own rules of importTasks, none for a part left nil.
+type ImportTasksInputRules struct {
+	Path    func(ctx context.Context, path ImportTasksPath) ([]seampact.Violation, error)
+	Headers func(ctx context.Context, headers ImportTasksHeaders) ([]seampact.Violation, error)
+	Body    func(ctx context.Context, body []schemas.CreateTask) ([]seampact.Violation, error)
+}
+
 // InputRules are the app's own rules of the api tasks, by operation.
 type InputRules struct {
 	ArchiveTask       ArchiveTaskInputRules
@@ -123,4 +130,5 @@ type InputRules struct {
 	SearchTasks       SearchTasksInputRules
 	UpdatePreferences UpdatePreferencesInputRules
 	UpdateTask        UpdateTaskInputRules
+	ImportTasks       ImportTasksInputRules
 }

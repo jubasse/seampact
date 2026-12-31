@@ -37,6 +37,7 @@ const (
 	OperationIDSearchTasks       OperationID = "searchTasks"
 	OperationIDUpdatePreferences OperationID = "updatePreferences"
 	OperationIDUpdateTask        OperationID = "updateTask"
+	OperationIDImportTasks       OperationID = "importTasks"
 )
 
 // ArchiveTaskPath holds the path parameters of archiveTask.
@@ -1446,6 +1447,122 @@ func (r UpdateTaskResponse200) updateTaskResult() (seampact.Reply, error) {
 func (r UpdateTaskResponse200) check() error {
 	if err := checkTask(r.Body); err != nil {
 		return fmt.Errorf("the body of the 200 of updateTask at #%w", err)
+	}
+
+	return nil
+}
+
+// ImportTasksPath holds the path parameters of importTasks.
+type ImportTasksPath struct {
+	ChannelID string `json:"channelId"`
+}
+
+// ImportTasksHeaders holds the headers of importTasks.
+type ImportTasksHeaders struct {
+	IdempotencyKey string `json:"idempotency-key"`
+}
+
+// ImportTasksScopes holds the resolved scopes of importTasks.
+type ImportTasksScopes struct {
+	Channel seampact.ResolvedScope
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (ImportTasksScopes) String() string {
+	return "ImportTasksScopes{Channel:[redacted]}"
+}
+
+// GoString is the text of String.
+func (v ImportTasksScopes) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v ImportTasksScopes) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (ImportTasksScopes) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.String("channel", "[redacted]"),
+	)
+}
+
+// ImportTasksInput is what the handler of importTasks receives.
+type ImportTasksInput struct {
+	Path      ImportTasksPath
+	Headers   ImportTasksHeaders
+	Body      []schemas.CreateTask
+	Principal schemas.UserPrincipal
+	Scopes    ImportTasksScopes
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (v ImportTasksInput) String() string {
+	return fmt.Sprintf(
+		"ImportTasksInput{Path:%+v Headers:%+v Body:%+v Principal:[redacted] Scopes:[redacted]}",
+		v.Path,
+		v.Headers,
+		v.Body,
+	)
+}
+
+// GoString is the text of String.
+func (v ImportTasksInput) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v ImportTasksInput) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (v ImportTasksInput) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.Any("path", v.Path),
+		slog.Any("headers", v.Headers),
+		slog.Any("body", v.Body),
+		slog.String("principal", "[redacted]"),
+		slog.String("scopes", "[redacted]"),
+	)
+}
+
+// ImportTasksResult is a success of importTasks: one of the responses below.
+type ImportTasksResult interface {
+	importTasksResult() (seampact.Reply, error)
+}
+
+// ImportTasksResponse201 is the 201 of importTasks.
+//
+// The task and where it is.
+type ImportTasksResponse201 struct {
+	Body     schemas.Task
+	Location string
+	XRank    *int64
+	XFirst   *bool
+}
+
+func (r ImportTasksResponse201) importTasksResult() (seampact.Reply, error) {
+	header := http.Header{}
+	header.Set("Location", r.Location)
+
+	if r.XRank != nil {
+		header.Set("X-Rank", strconv.FormatInt(*r.XRank, 10))
+	}
+
+	if r.XFirst != nil {
+		header.Set("X-First", strconv.FormatBool(*r.XFirst))
+	}
+
+	return seampact.Reply{Status: 201, Header: header, Body: r.Body}, r.check()
+}
+
+// check refuses what the contract does not allow in the body.
+func (r ImportTasksResponse201) check() error {
+	if err := checkTask(r.Body); err != nil {
+		return fmt.Errorf("the body of the 201 of importTasks at #%w", err)
 	}
 
 	return nil

@@ -75,6 +75,9 @@ type TasksEndpoints interface {
 
 	// UpdateTask is the handler of updateTask.
 	UpdateTask(ctx context.Context, in UpdateTaskInput) (UpdateTaskResult, error)
+
+	// ImportTasks is the handler of importTasks.
+	ImportTasks(ctx context.Context, in ImportTasksInput) (ImportTasksResult, error)
 }
 
 // Handlers holds the handler of every operation of the api tasks.

@@ -488,6 +488,42 @@ func (value *UpdateTaskInput) read(x *seampact.Exchange, issues *seampact.Issues
 	}
 }
 
+// read checks a request of importTasks and converts it, all its issues at once.
+func (value *ImportTasksInput) read(x *seampact.Exchange, issues *seampact.Issues) {
+	path := x.Path(issues)
+
+	if member, isPresent := path.Required("channelId"); isPresent {
+		value.Path.ChannelID = member.Text(ruleUUID)
+	}
+
+	x.Query(issues).RefuseUnknown()
+
+	headers := x.Headers(issues)
+
+	if member, isPresent := headers.Optional("authorization"); isPresent {
+		_ = member.Text()
+	}
+
+	if member, isPresent := headers.Optional("x-csrf-token"); isPresent {
+		_ = member.Text()
+	}
+
+	if member, isPresent := headers.Required("idempotency-key"); isPresent {
+		value.Headers.IdempotencyKey = member.Text()
+	}
+
+	if sent, isPresent := x.RequiredBody(issues); isPresent {
+		items := sent.Items()
+		values := make([]schemas.CreateTask, len(items))
+
+		for index, item := range items {
+			values[index] = readCreateTask(item)
+		}
+
+		value.Body = values
+	}
+}
+
 var ruleUUID = seampact.UUID()
 
 var ruleMinLength1 = seampact.MinLength(1)

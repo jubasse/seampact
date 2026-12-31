@@ -426,6 +426,20 @@ fn accept_no_effort(document: &mut Value) -> TestResult {
     Ok(())
 }
 
+/// Adds `importTasks`, a copy of `createTask` whose body is a list of what `createTask` takes.
+fn import_tasks(document: &mut Value) -> TestResult {
+    let mut import = operation_mut(document, "createTask")?.clone();
+    let body = json_at_mut(&mut import, "/input/schema")?;
+
+    *body = json!({ "kind": "array", "items": body.clone() });
+    *json_at_mut(&mut import, "/id")? = json!("importTasks");
+    *json_at_mut(&mut import, "/name/segments")? = json!(["import", "tasks"]);
+    *json_at_mut(&mut import, "/path")? = json!("/v1/channels/{channelId}/tasks/import");
+    json_items_at_mut(document, "/operations")?.push(import);
+
+    Ok(())
+}
+
 /// Leaves the reference's cached operation with its `ETag` alone, the one cache header the runtime writes.
 fn keep_the_etag_alone(document: &mut Value) -> TestResult {
     let cache = json_at_mut(operation_mut(document, "getPreferences")?, "/cache")?;
@@ -513,6 +527,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
         add_header_version(document, "deleteDraft")?;
         clamp_the_limit(document, "listTasks")?;
         accept_no_effort(document)?;
+        import_tasks(document)?;
         add_proof(document, "updateTask")?;
         add_proof_beside_a_union(document)?;
         add_empty_variant_to_a_principal(document)?;

@@ -136,6 +136,14 @@ var contractAPIRateLimitedErrorOfCreateTask = &seampact.ErrorContract{
 	DelayHeader:    &seampact.DelayHeader{Name: "Retry-After", Parameter: "retryAfterMs"},
 }
 
+var contractAPIRateLimitedErrorOfImportTasks = &seampact.ErrorContract{
+	Code:           "api.rate_limited",
+	Status:         429,
+	Nature:         "unavailable",
+	RequiredParams: []string{"retryAfterMs"},
+	DelayHeader:    &seampact.DelayHeader{Name: "Retry-After", Parameter: "retryAfterMs"},
+}
+
 var contractStateConflictError = &seampact.ErrorContract{
 	Code:   "state.conflict",
 	Status: 409,
@@ -238,6 +246,16 @@ var identityGetTasksBatch = seampact.IdentityContract{
 }
 
 var identitySearchTasks = seampact.IdentityContract{
+	ID:              "user",
+	PrincipalSchema: "UserPrincipal",
+	Sources: []seampact.CredentialSource{
+		{Scheme: "bearer"},
+		{Scheme: "sessionCookie", Place: seampact.CredentialInCookie, Name: "__Host-session"},
+	},
+	CSRFHeader: "X-Csrf-Token",
+}
+
+var identityImportTasks = seampact.IdentityContract{
 	ID:              "user",
 	PrincipalSchema: "UserPrincipal",
 	Sources: []seampact.CredentialSource{
@@ -1215,6 +1233,129 @@ var operationSearchTasks = &seampact.Operation{
 	},
 }
 
+var operationImportTasks = &seampact.Operation{
+	ID:     "importTasks",
+	Method: "POST",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/channels/{channelId}/tasks/import",
+		Path: []seampact.Parameter{
+			{Name: "channelId"},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "authorization"},
+			{Name: "x-csrf-token"},
+			{Name: "idempotency-key"},
+		},
+		Body: &seampact.BodyContract{
+			Media:      "application/json",
+			LimitBytes: 1048576,
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPIUnauthenticatedError,
+		contractAPICsrfInvalidError,
+		contractAPIForbiddenError,
+		contractAPINotFoundError,
+		contractAPIIdempotencyInProgressError,
+		contractAPIPayloadTooLargeError,
+		contractAPIUnsupportedMediaTypeError,
+		contractAPIIdempotencyKeyReusedError,
+		contractAPIRateLimitedErrorOfImportTasks,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
+		{
+			Role:  seampact.RefusalForbidden,
+			Error: contractAPIForbiddenError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("pointer"),
+						Value: seampact.TemplateSlot{Slot: "pointer"},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalIdempotencyInProgress, Error: contractAPIIdempotencyInProgressError},
+		{
+			Role:  seampact.RefusalPayloadTooLarge,
+			Error: contractAPIPayloadTooLargeError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("limitBytes"),
+						Value: seampact.TemplateSlot{Slot: "limitBytes"},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
+		{Role: seampact.RefusalIdempotencyKeyReused, Error: contractAPIIdempotencyKeyReusedError},
+		{
+			Role:  seampact.RefusalRateLimited,
+			Error: contractAPIRateLimitedErrorOfImportTasks,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("retryAfterMs"),
+						Value: seampact.TemplateSlot{Slot: "retryAfterMs"},
+					},
+				},
+			},
+		},
+	},
+	Idempotency: &seampact.IdempotencyContract{
+		Path:         "/v1/channels/{channelId}/tasks/import",
+		KeyHeader:    "idempotency-key",
+		ReplayHeader: "Idempotency-Replayed",
+		Lifetime:     86400000 * time.Millisecond,
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 201,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
+}
+
 var operationGetTask = &seampact.Operation{
 	ID:     "getTask",
 	Method: "GET",
@@ -1711,6 +1852,7 @@ var api = &seampact.API{
 		operationListTasks,
 		operationGetTasksBatch,
 		operationSearchTasks,
+		operationImportTasks,
 		operationGetTask,
 		operationUpdateTask,
 		operationArchiveTask,

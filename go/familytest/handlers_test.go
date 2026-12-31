@@ -76,6 +76,10 @@ func (tasksHandlers) CreateTask(context.Context, calls.CreateTaskInput) (calls.C
 	return nil, errNotServed
 }
 
+func (tasksHandlers) ImportTasks(context.Context, calls.ImportTasksInput) (calls.ImportTasksResult, error) {
+	return nil, errNotServed
+}
+
 func (tasksHandlers) GetTask(_ context.Context, in calls.GetTaskInput) (calls.GetTaskResult, error) {
 	return calls.GetTaskResponse200{Body: schemas.Task{TaskID: in.Path.TaskID}}, nil
 }

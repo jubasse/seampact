@@ -26,7 +26,7 @@ func newProblems(generator string, handlers Handlers, hooks Hooks, store seampac
 	}
 
 	if seampact.IsNil(store) {
-		problems = append(problems, errors.New("api \"tasks\": Options.IdempotencyStore is nil, which a retry of archiveTask, assignTask, createTask, deleteDraft, purgeTask, updatePreferences, updateTask needs: set it to the app's seampact.IdempotencyStore"))
+		problems = append(problems, errors.New("api \"tasks\": Options.IdempotencyStore is nil, which a retry of archiveTask, assignTask, createTask, deleteDraft, purgeTask, updatePreferences, updateTask, importTasks needs: set it to the app's seampact.IdempotencyStore"))
 	}
 
 	return problems
@@ -675,4 +675,39 @@ func CheckUpdateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (U
 // ReplyUpdateTaskResult is the reply of a UpdateTaskResult.
 func ReplyUpdateTaskResult(result UpdateTaskResult) (seampact.Reply, error) {
 	return result.updateTaskResult()
+}
+
+// ReadImportTasksInput reads the ImportTasksInput of a request.
+func ReadImportTasksInput(x *seampact.Exchange, issues *seampact.Issues) ImportTasksInput {
+	var input ImportTasksInput
+
+	input.read(x, issues)
+
+	return input
+}
+
+// AccessImportTasksInput is the ImportTasksInput of a request once the hooks let its caller through.
+func AccessImportTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ImportTasksInput, error) {
+	var input ImportTasksInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckImportTasksInput is the ImportTasksInput of a request its access steps let in, once it is checked.
+func CheckImportTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ImportTasksInput, error) {
+	input, err := AccessImportTasksInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
+
+	return input, err
+}
+
+// ReplyImportTasksResult is the reply of a ImportTasksResult.
+func ReplyImportTasksResult(result ImportTasksResult) (seampact.Reply, error) {
+	return result.importTasksResult()
 }
