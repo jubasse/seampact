@@ -290,6 +290,18 @@ fn add_error(document: &mut Value, code: &str, added: &Value) -> TestResult {
     Ok(())
 }
 
+/// Makes the caller of the operation `id` optional, with `on_refused` for a credential its hook refuses.
+fn open_to_guests(document: &mut Value, id: &str, on_refused: &str) -> TestResult {
+    let access = json_at_mut(operation_mut(document, id)?, "/access")?;
+
+    *access = with_members(
+        access.clone(),
+        &json!({ "kind": "optional", "reason": "Anyone may look.", "onRefused": on_refused }),
+    );
+
+    Ok(())
+}
+
 /// Makes the operation `id` refuse a credential with a code that the other operations of its identity do not declare.
 fn refuse_a_credential_with_another_code(document: &mut Value, id: &str) -> TestResult {
     const CODE: &str = "session.expired";
@@ -447,12 +459,8 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
         add_proof_beside_a_union(document)?;
         add_empty_variant_to_a_principal(document)?;
 
-        let access = json_at_mut(operation_mut(document, "getChannel")?, "/access")?;
-
-        *access = with_members(
-            access.clone(),
-            &json!({ "kind": "optional", "reason": "Anyone may look.", "onRefused": "anonymous" }),
-        );
+        open_to_guests(document, "getChannel", "anonymous")?;
+        open_to_guests(document, "listChannels", "reject")?;
         // A refused credential answers nothing there, so a compiled contract declares no code for it.
         json_items_at_mut(operation_mut(document, "getChannel")?, "/errors")?
             .retain(|error| error["code"] != "api.unauthenticated");

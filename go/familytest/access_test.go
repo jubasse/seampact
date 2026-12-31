@@ -357,6 +357,62 @@ func TestAnOperationOpenToGuestsKnowsWhoCalls(t *testing.T) {
 	}
 }
 
+func TestAnOperationOpenToGuestsMayRefuseABadCredential(t *testing.T) {
+	callers := map[string]struct {
+		headers      map[string]string
+		authenticate func() (*schemas.UserPrincipal, error)
+		asked        []string
+		want         *schemas.UserPrincipal
+		// status is 0 for a caller who is let in.
+		status int
+		code   string
+	}{
+		"no credential":   {},
+		"a blank one":     {headers: map[string]string{"Authorization": "Bearer "}},
+		"an accepted one": {headers: bearer(), asked: []string{"identity"}, want: user()},
+		"a denied one": {
+			headers: bearer(), authenticate: denies[*schemas.UserPrincipal](calls.SessionExpiredError{}),
+			asked: []string{"identity"}, status: http.StatusUnauthorized, code: "session.expired",
+		},
+		"a denial with the code of another operation": {
+			headers: bearer(), authenticate: denies[*schemas.UserPrincipal](calls.APIUnauthenticatedError{}),
+			asked: []string{"identity"}, status: http.StatusInternalServerError, code: "api.internal",
+		},
+		"a hook that fails": {
+			headers: bearer(), authenticate: denies[*schemas.UserPrincipal](errStoreDown),
+			asked: []string{"identity"}, status: http.StatusInternalServerError, code: "api.internal",
+		},
+		"neither a principal nor an error": {
+			headers: bearer(), authenticate: denies[*schemas.UserPrincipal](nil),
+			asked: []string{"identity"}, status: http.StatusInternalServerError, code: "api.internal",
+		},
+		"a principal off its schema": {
+			headers:      bearer(),
+			authenticate: func() (*schemas.UserPrincipal, error) { return &schemas.UserPrincipal{}, nil },
+			asked:        []string{"identity"}, status: http.StatusInternalServerError, code: "api.internal",
+		},
+	}
+
+	for name, each := range callers {
+		t.Run(name, func(t *testing.T) {
+			hooks := &scriptedHooks{authenticateUser: each.authenticate}
+			sent := accessRequest{operation: "listChannels", path: "/api/v1/channels", headers: each.headers}
+
+			reply := servedAccess(t, sent, calls.AccessListChannelsInput, hooks)
+
+			assertAsked(t, hooks, each.asked...)
+
+			if each.status != 0 {
+				assertStopped(t, reply, each.status, each.code)
+
+				return
+			}
+
+			assertSamePrincipal(t, assertLetIn(t, reply).Principal, each.want)
+		})
+	}
+}
+
 func assertSamePrincipal(t *testing.T, got, want *schemas.UserPrincipal) {
 	t.Helper()
 

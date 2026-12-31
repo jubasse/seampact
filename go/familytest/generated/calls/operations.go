@@ -855,7 +855,7 @@ func (value ListChannelsQuery) clone() ListChannelsQuery {
 // ListChannelsInput is what the handler of listChannels receives.
 type ListChannelsInput struct {
 	Query     ListChannelsQuery
-	Principal schemas.UserPrincipal
+	Principal *schemas.UserPrincipal
 }
 
 // String is the text of the value, without what is sensitive in it.

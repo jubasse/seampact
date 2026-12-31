@@ -428,26 +428,28 @@ func (value *HealthInput) access(c *http.Request, x *seampact.Exchange, hooks Ho
 
 // access tells who calls listChannels, then asks its scopes, rights and rules in the order of the contract.
 func (value *ListChannelsInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
-	credentials, err := x.RequiredCredentials(identityListChannels)
+	credentials, isKnown, err := x.Credentials(identityListChannels)
 	if err != nil {
 		return err
 	}
 
-	principal, err := hooks.AuthenticateUser(c, AuthenticateUserRequest{
-		Operation:   OperationIDListChannels,
-		Credentials: credentials,
-	})
-	principal, err = seampact.Answered(principal, err, "session.expired")
-	if err != nil {
-		return err
-	}
+	if isKnown {
+		principal, err := hooks.AuthenticateUser(c, AuthenticateUserRequest{
+			Operation:   OperationIDListChannels,
+			Credentials: credentials,
+		})
+		principal, err = seampact.Answered(principal, err, "session.expired")
+		if err != nil {
+			return err
+		}
 
-	err = identityListChannels.CheckPrincipal(principal, func(at seampact.Cursor) { vetUserPrincipal(at) })
-	if err != nil {
-		return err
-	}
+		err = identityListChannels.CheckPrincipal(principal, func(at seampact.Cursor) { vetUserPrincipal(at) })
+		if err != nil {
+			return err
+		}
 
-	value.Principal = *principal
+		value.Principal = principal
+	}
 
 	return nil
 }
