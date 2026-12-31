@@ -5,10 +5,10 @@ use seampact_family_validators::ValidatorsOptions;
 use seampact_ir::ContractIr;
 use seampact_json::JsonObject;
 use seampact_target::{
-    ArtefactDeclaration, ArtefactId, BasePathRouting, CompatibilityKey, FrameworkRouteCheck,
-    ImportSpecifierStyle, LinkKind, LinkNeed, LinkNeeds, LinkStyle, MissingNeed,
-    NATIVE_DOCS_ARTEFACT, Refusal, RefusalCodeLists, TargetFailure, TargetId, TargetMetadata,
-    TargetRole, TunableBootCheck, current_ir_support,
+    ArtefactDeclaration, ArtefactId, BasePathRouting, CompatibilityKey, FrameworkDocsOff,
+    FrameworkRouteCheck, ImportSpecifierStyle, LinkKind, LinkNeed, LinkNeeds, LinkStyle,
+    MissingNeed, NATIVE_DOCS_ARTEFACT, Refusal, RefusalCodeLists, TargetFailure, TargetId,
+    TargetMetadata, TargetRole, TunableBootCheck, current_ir_support,
 };
 
 use crate::boundary_files::{
@@ -119,7 +119,9 @@ pub const fn node_server_metadata(row: &FrameworkRow) -> TargetMetadata {
         artefacts,
         consumes: row.consumes,
         boot_checks: NODE_SERVER_BOOT_CHECKS,
-        framework_docs_off_fix: row.framework_docs_off_fix,
+        framework_docs_off: FrameworkDocsOff::Refused {
+            fix: row.framework_docs_off_fix,
+        },
         import_specifiers: row.import_specifiers,
         base_paths: row.base_paths,
         runtime_packages: &[SERVER_RUNTIME_PACKAGE],

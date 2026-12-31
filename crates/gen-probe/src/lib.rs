@@ -14,9 +14,9 @@ pub use probe_options::ProbeOptions;
 pub use unsupported_kind_switch::UnsupportedKindSwitch;
 
 use seampact_target::{
-    ArtefactDeclaration, ArtefactId, BasePathRouting, Generator, ImportSpecifierStyle, LinkKind,
-    LinkNeed, LinkNeeds, LinkOffers, LinkStyle, MissingNeed, TargetId, TargetMetadata, TargetRole,
-    TunableBootCheck, current_ir_support,
+    ArtefactDeclaration, ArtefactId, BasePathRouting, FrameworkDocsOff, Generator,
+    ImportSpecifierStyle, LinkKind, LinkNeed, LinkNeeds, LinkOffers, LinkStyle, MissingNeed,
+    TargetId, TargetMetadata, TargetRole, TunableBootCheck, current_ir_support,
 };
 
 /// The package version of every twin.
@@ -47,7 +47,9 @@ pub static PROBE_SERVER: Probe = Probe::new(TargetMetadata {
         LinkNeed::listed(&[LinkStyle::StandardSchema, LinkStyle::ClassValidator]).optional("ajv"),
     )]),
     boot_checks: &[TunableBootCheck::FrameworkRoutes, TunableBootCheck::Hooks],
-    framework_docs_off_fix: Some("Remove the `probe.docs()` call."),
+    framework_docs_off: FrameworkDocsOff::Refused {
+        fix: Some("Remove the `probe.docs()` call."),
+    },
     base_paths: BasePathRouting::Exclusive,
     runtime_packages: &["probe-runtime"],
     ..TargetMetadata::BASE

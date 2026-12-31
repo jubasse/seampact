@@ -4,8 +4,9 @@
 use seampact_code_model::DeclarationIdioms;
 use seampact_plan::server_forms::FormRelease;
 use seampact_target::{
-    BasePathRouting, CodeLanguage, CompatibilityKey, GenerateInput, Generated, RefusalCodeLists,
-    TargetFailure, TargetId, TargetMetadata, TargetRole, TunableBootCheck, current_ir_support,
+    BasePathRouting, CodeLanguage, CompatibilityKey, FrameworkDocsOff, GenerateInput, Generated,
+    RefusalCodeLists, TargetFailure, TargetId, TargetMetadata, TargetRole, TunableBootCheck,
+    current_ir_support,
 };
 
 use crate::artefact_switches::{
@@ -97,7 +98,9 @@ pub const fn php_server_metadata(row: &PhpFrameworkRow) -> TargetMetadata {
         ir_support: current_ir_support(KINDS),
         artefacts,
         boot_checks: PHP_SERVER_BOOT_CHECKS,
-        framework_docs_off_fix: row.framework_docs_off_fix,
+        framework_docs_off: FrameworkDocsOff::Refused {
+            fix: row.framework_docs_off_fix,
+        },
         base_paths: row.base_paths,
         compatibility: Some(CompatibilityKey::Native {
             language: CodeLanguage::Php,

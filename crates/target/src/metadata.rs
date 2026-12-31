@@ -5,8 +5,8 @@ use std::fmt;
 use seampact_ir::{IR_REVISION, IR_VERSION, IrSupport};
 
 use crate::{
-    ArtefactDeclaration, CompatibilityKey, ImportSpecifierStyle, LinkNeeds, LinkOffers,
-    TunableBootCheck,
+    ArtefactDeclaration, CompatibilityKey, FrameworkDocsOff, ImportSpecifierStyle, LinkNeeds,
+    LinkOffers, TunableBootCheck,
 };
 
 /// The version every generator of this binary reports, the package version of the TypeScript.
@@ -104,9 +104,8 @@ pub struct TargetMetadata {
     pub provides: LinkOffers,
     /// The boot checks an app config entry may tune.
     pub boot_checks: &'static [TunableBootCheck],
-    /// The fix stated when the app config sets `frameworkDocs: off` for a target that knows no
-    /// switch for its framework's own docs.
-    pub framework_docs_off_fix: Option<&'static str>,
+    /// What the target does when the app config sets `frameworkDocs: off`.
+    pub framework_docs_off: FrameworkDocsOff,
     /// How the relative imports of the target's files, and of its linked providers' files for it,
     /// name their modules; `js` when absent.
     pub import_specifiers: Option<ImportSpecifierStyle>,
@@ -160,7 +159,7 @@ impl TargetMetadata {
         consumes: LinkNeeds::NONE,
         provides: LinkOffers::NONE,
         boot_checks: &[],
-        framework_docs_off_fix: None,
+        framework_docs_off: FrameworkDocsOff::Refused { fix: None },
         import_specifiers: None,
         code_style: CodeStyle::Standard,
         base_paths: BasePathRouting::Shared,

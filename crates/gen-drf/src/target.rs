@@ -1,7 +1,7 @@
 //! The `drf` target as the registry holds it: its framework row over the Python server adapter.
 
 use seampact_family_python::{PythonFramework, PythonFrameworkRow, PythonServer};
-use seampact_target::TargetId;
+use seampact_target::{FrameworkDocsOff, TargetId};
 
 use crate::generate::generate_drf;
 
@@ -15,7 +15,9 @@ const DRF_ROW: PythonFrameworkRow = PythonFrameworkRow {
     id: DRF_ID,
     compatibility_package: COMPATIBILITY_PACKAGE,
     own_refusal_codes: &[],
-    framework_docs_off_fix: Some(FRAMEWORK_DOCS_OFF_FIX),
+    framework_docs_off: FrameworkDocsOff::Refused {
+        fix: Some(FRAMEWORK_DOCS_OFF_FIX),
+    },
     generate: generate_drf,
 };
 

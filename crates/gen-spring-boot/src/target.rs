@@ -6,8 +6,9 @@ use seampact_plan::server_forms::{
     Delivery, FormArrival, FormRelease, PendingForm, PrincipalReading, SchemaReading,
 };
 use seampact_target::{
-    CodeLanguage, CompatibilityKey, GenerateInput, Generated, RefusalCodeLists, TargetDefinition,
-    TargetFailure, TargetId, TargetMetadata, TargetRole, TunableBootCheck, current_ir_support,
+    CodeLanguage, CompatibilityKey, FrameworkDocsOff, GenerateInput, Generated, RefusalCodeLists,
+    TargetDefinition, TargetFailure, TargetId, TargetMetadata, TargetRole, TunableBootCheck,
+    current_ir_support,
 };
 
 use crate::artefact_switches::ARTEFACTS;
@@ -61,6 +62,7 @@ const SPRING_BOOT_METADATA: TargetMetadata = TargetMetadata {
     ir_support: current_ir_support(KINDS),
     artefacts: ARTEFACTS,
     boot_checks: BOOT_CHECKS,
+    framework_docs_off: FrameworkDocsOff::Switched,
     compatibility: Some(CompatibilityKey::Native {
         language: CodeLanguage::Java,
         package: COMPATIBILITY_PACKAGE,

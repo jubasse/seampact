@@ -4,7 +4,7 @@
 use seampact_cli_config::{
     CliProblem, FrameworkDocsSwitch, TargetEntrySettings, entry_where, located_problem,
 };
-use seampact_target::{Generator, TargetRole};
+use seampact_target::{FrameworkDocsOff, Generator, TargetRole};
 
 const NO_SWITCH_FIX: &str = "Remove `frameworkDocs: off` from the entry: this target writes no switch for its framework's own document.";
 
@@ -36,13 +36,17 @@ pub fn framework_docs_problems(
         return Vec::new();
     }
 
+    let FrameworkDocsOff::Refused { fix } = metadata.framework_docs_off else {
+        return Vec::new();
+    };
+
     vec![located_problem(
         "config.frameworkDocs.unsupported",
         format!(
             "The target '{}' cannot switch its framework's own OpenAPI document off.",
             entry.use_name
         ),
-        metadata.framework_docs_off_fix.unwrap_or(NO_SWITCH_FIX),
+        fix.unwrap_or(NO_SWITCH_FIX),
         entry_where(&entry.id, None),
     )]
 }

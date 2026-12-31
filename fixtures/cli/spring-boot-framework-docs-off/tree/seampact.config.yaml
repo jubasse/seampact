@@ -1,0 +1,6 @@
+outDir: src/main/java
+openapi: none
+sources:
+  contract: { path: ./contract }
+targets:
+  - {"id":"api","use":"spring-boot","api":"notes","frameworkDocs":"off","options":{"package":"com.example.api"}}
