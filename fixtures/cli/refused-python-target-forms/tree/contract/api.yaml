@@ -1,0 +1,50 @@
+# api.yaml: forms the fastapi, drf and ninja targets refuse by name: a union, a file download and the
+# complete fact of a changes feed (a redirect has its own cases)
+api:
+  name: notes
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: Notes with forms the Python targets do not generate.
+
+pagings:
+  changes:
+    request:
+      since: { query: since }
+      limit: { query: limit }
+    response:
+      body: { items: $items, next: $nextSince, complete: $complete }
+
+schemas:
+  NoteId: { type: string, format: uuid }
+  NoteTarget:
+    discriminator: kind
+    oneOf:
+      page: { type: object, required: [url], properties: { url: { type: string } } }
+      attachment: { type: object, required: [name], properties: { name: { type: string } } }
+  CreateNote:
+    type: object
+    required: [title, target]
+    properties:
+      title: { type: string }
+      target: NoteTarget
+  Note:
+    type: object
+    required: [noteId]
+    properties: { noteId: NoteId }
+
+surfaces:
+  app:
+    prefix: /v{version}
+    access: { public: "Anyone may call this api: it has no accounts." }
+    routes:
+      notes:
+        kind: collection
+        id: { noteId: NoteId }
+        item: Note
+        ops:
+          create: { input: CreateNote }
+          list: { paging: { changes: { maxLimit: 10 } } }
+      export:
+        method: get
+        output: { file: { media: [application/pdf] } }

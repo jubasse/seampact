@@ -1,0 +1,78 @@
+# api.yaml: forms the seven native targets refuse by name: a response header the route writes, a degradable
+# operation, a query list in brackets form, a right on a nested input field, a form body and a multipart body
+api:
+  name: notes
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: Notes with forms the native targets do not generate.
+
+schemes:
+  bearer: { kind: bearer }
+
+identities:
+  user:
+    schemes: { read: [bearer], write: [bearer] }
+    principal: UserPrincipal
+
+rights:
+  notes.cost: {}
+
+conventions:
+  degradedHeader: X-Degraded
+  query: { lists: brackets }
+
+schemas:
+  NoteId: { type: string, format: uuid }
+  UserPrincipal:
+    type: object
+    required: [userId]
+    properties: { userId: { type: string } }
+  Note:
+    type: object
+    required: [noteId]
+    properties: { noteId: NoteId, summary: { type: string } }
+  CreateNote:
+    type: object
+    required: [title]
+    properties: { title: { type: string } }
+  PriceNote:
+    type: object
+    required: [title, pricing]
+    properties:
+      title: { type: string }
+      pricing:
+        type: object
+        properties: { cost: { type: integer, restrictedTo: notes.cost } }
+
+surfaces:
+  app:
+    prefix: /v{version}
+    identity: user
+    routes:
+      traced:
+        method: get
+        responses:
+          200: { body: Note, headers: { X-Trace: { type: string } } }
+      digest:
+        method: get
+        degradable: [summary]
+        output: Note
+      search:
+        method: get
+        query: { tags?: { type: array, items: { type: string } } }
+        output: Note
+      price:
+        method: post
+        input: PriceNote
+        responses: { 204: {} }
+      feedback:
+        method: post
+        inputMedia: form
+        input: CreateNote
+        responses: { 204: {} }
+      attach:
+        method: post
+        inputMedia: multipart
+        input: CreateNote
+        responses: { 204: {} }

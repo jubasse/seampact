@@ -1,0 +1,12 @@
+outDir: app/Generated
+openapi: none
+sources:
+  contract: { path: ./contract }
+targets:
+  - {"id":"spring-boot","use":"spring-boot","api":"notes","options":{"package":"com.example.api"}}
+  - {"id":"laravel","use":"laravel","api":"notes","out":"Laravel"}
+  - {"id":"symfony","use":"symfony","api":"notes","out":"Symfony"}
+  - {"id":"api-platform","use":"api-platform","api":"notes","out":"ApiPlatform"}
+  - {"id":"fastapi","use":"fastapi","api":"notes"}
+  - {"id":"drf","use":"drf","api":"notes"}
+  - {"id":"ninja","use":"ninja","api":"notes"}
