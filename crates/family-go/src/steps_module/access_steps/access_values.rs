@@ -3,7 +3,7 @@
 
 use seampact_code_model::{is_nullable, principal_schema};
 use seampact_diagnostics::InternalError;
-use seampact_ir::{Access, Schema, ValueSource, ValueSourceIn};
+use seampact_ir::{Access, Schema, TypeUse, ValueSource, ValueSourceIn};
 use seampact_plan::server_forms::Delivery;
 use seampact_target::IrLocation;
 
@@ -12,7 +12,7 @@ use crate::go_file::GoImports;
 use crate::go_literal::string_literal;
 use crate::go_types::GoTypes;
 use crate::go_value::one_line_value;
-use crate::steps_module::access_steps::{AccessSteps, Given, Variable};
+use crate::steps_module::access_steps::{AccessSteps, Given, Moment, Variable};
 use crate::steps_module::nameless;
 use crate::value_walk::VALUE;
 
@@ -74,8 +74,8 @@ impl AccessSteps<'_, '_> {
     ) -> Result<Option<Given>, InternalError> {
         let name = source.name.as_deref().unwrap_or_default();
         let value = match &source.r#in {
-            ValueSourceIn::Path => Some(Given::typed(self.path_value(name)?)),
-            ValueSourceIn::Scope => self.scope_id(name)?.map(Given::typed),
+            ValueSourceIn::Path => Some(self.path_value(name)?),
+            ValueSourceIn::Scope => self.scope_id(name)?,
             ValueSourceIn::Principal => self.principal_member(name)?,
             // The request is not validated yet, so these are not checked.
             ValueSourceIn::Query
@@ -107,7 +107,7 @@ impl AccessSteps<'_, '_> {
     }
 
     /// The checked id of the scope `id`; none when the operation has no such scope in its path.
-    fn scope_id(&mut self, id: &str) -> Result<Option<Variable>, InternalError> {
+    fn scope_id(&mut self, id: &str) -> Result<Option<Given>, InternalError> {
         let source = self
             .operation
             .scopes
@@ -148,35 +148,58 @@ impl AccessSteps<'_, '_> {
             .get(schema.as_str())
             .and_then(|fields| fields.get(name))
             .ok_or_else(|| nameless("member", name))?;
+
+        Ok(Some(self.input_member(
+            format!("{VALUE}.Principal.{field}"),
+            &property.r#type,
+        )))
+    }
+
+    /// The member `place` of the input, of the type `type_use`.
+    fn input_member(&mut self, place: String, type_use: &TypeUse) -> Given {
         // The type is only compared: the file does not name it.
         let type_text = GoTypes::beside_schemas(self.ir, self.names, self.schemas_path).type_text(
-            &property.r#type,
+            type_use,
             &self.at,
             &mut GoImports::default(),
             self.refusals,
         );
 
-        Ok(Some(Given {
+        Given {
             type_text: Some(type_text),
-            ..Given::held(format!("{VALUE}.Principal.{field}"))
-        }))
+            ..Given::held(place)
+        }
     }
 
-    /// The variable of the path parameter `name`, checked where it is first needed.
-    pub(super) fn path_value(&mut self, name: &str) -> Result<Variable, InternalError> {
+    /// The path parameter `name`: a variable, checked where it is first needed, or the member of a checked input.
+    pub(super) fn path_value(&mut self, name: &str) -> Result<Given, InternalError> {
         let field = self
             .operation_names
             .path
             .as_ref()
             .and_then(|path| path.fields.get(name))
             .ok_or_else(|| nameless("path parameter", name))?;
+
+        if self.moment == Moment::InputChecked {
+            let param = self
+                .operation
+                .params
+                .path
+                .iter()
+                .find(|param| param.name == name)
+                .ok_or_else(|| nameless("path parameter", name))?;
+
+            return Ok(self.input_member(format!("{VALUE}.Path.{field}"), &param.r#type));
+        }
+
         let variable = format!("path{field}");
 
         if let Some(checked) = self.declared.iter().find(|each| each.name == variable) {
-            return Ok(checked.clone());
+            return Ok(Given::typed(checked.clone()));
         }
 
         self.early_value(EarlyMember::Path(name), variable)
+            .map(Given::typed)
     }
 
     /// Writes the check of `member`, whose issues alone answer the request, and keeps its value in `variable`.

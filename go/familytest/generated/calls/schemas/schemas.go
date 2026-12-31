@@ -10,6 +10,8 @@ import (
 	"io"
 	"log/slog"
 	"time"
+
+	"github.com/jubasse/seampact/go/seampact/v2"
 )
 
 // ReauthIntent is the enum ReauthIntent of the contract.
@@ -196,8 +198,8 @@ type Channel struct {
 
 // CreateTask is the schema CreateTask of the contract.
 type CreateTask struct {
-	Title  string `json:"title"`
-	Effort *int64 `json:"effort,omitzero"`
+	Title  string                   `json:"title"`
+	Effort seampact.Optional[int64] `json:"effort,omitzero"`
 }
 
 // Draft is the schema Draft of the contract.

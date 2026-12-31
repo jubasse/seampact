@@ -2,7 +2,13 @@ dir	crates/family-go/src/steps_module/access_steps
 file	crates/family-go/src/steps_module/access_steps/access_values.rs	The values the hooks are asked with: the bucket, the path parameters, the scope ids, the members of the principal and the proofs, each ch...
 sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.bucket	method	pub(super)	3	The bucket `id`, with the key of this request, written before it; none when a source of its key is refused.
 sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.early_value	method	pub(super)	2	Writes the check of `member`, whose issues alone answer the request, and keeps its value in `variable`.
-sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.path_value	method	pub(super)	3	The variable of the path parameter `name`, checked where it is first needed.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.input_member	method	private	2	The member `place` of the input, of the type `type_use`.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.path_value	method	pub(super)	3	The path parameter `name`: a variable, checked where it is first needed, or the member of a checked input.
 sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.principal_member	method	private	2	The member `name` of the principal; none when a caller may have no value for it.
 sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.scope_id	method	private	2	The checked id of the scope `id`; none when the operation has no such scope in its path.
 sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.source_value	method	pub(super)	2	The value `source` names, checked before it is read; none when this library reads none there, refused as `form`.
+file	crates/family-go/src/steps_module/access_steps/restricted_members.rs	The rights of the members of the request only some callers may send, asked once the whole request is checked.
+sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	AccessSteps.restricted_members	method	pub(incrate::steps_module)	2	Writes the question of each restricted member that was sent, in the order of the contract.
+sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	SENT_MEMBER_FUNCTIONS	constant	private		The functions the questions of [`AccessSteps::restricted_members`] call.
+sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	member_name	function	private	2	The member of the body, or of each of its items, a field right restricts.
+sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	write_sent_member_functions	function	pub(incrate::steps_module)		Writes the functions that look for a restricted member, when one of `operations` has any.

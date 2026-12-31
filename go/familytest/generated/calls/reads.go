@@ -576,7 +576,11 @@ func readCreateTask(at seampact.Cursor) schemas.CreateTask {
 	}
 
 	if member, isPresent := object.Optional("effort"); isPresent {
-		value.Effort = new(member.Integer(ruleMinimum0))
+		value.Effort = seampact.Null[int64]()
+
+		if !member.IsNull() {
+			value.Effort = seampact.Some(member.Integer(ruleMinimum0))
+		}
 	}
 
 	object.RefuseUnknown("title", "effort")

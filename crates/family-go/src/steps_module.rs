@@ -5,6 +5,8 @@ mod access_steps;
 mod input_steps;
 mod params_literal;
 
+use std::mem;
+
 use seampact_diagnostics::InternalError;
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
@@ -18,13 +20,13 @@ use crate::go_types::{GoTypes, RUNTIME_PACKAGE};
 use crate::go_writer::GoWriter;
 use crate::hooks_module::{HOOKS_INTERFACE, asked_fields};
 use crate::operations_module::ServerPackage;
-use crate::steps_module::access_steps::AccessSteps;
+use crate::steps_module::access_steps::{AccessSteps, Moment, write_sent_member_functions};
 use crate::steps_module::input_steps::InputSteps;
 use crate::value_walk::VALUE;
 
 /// The file `steps.go` of `package`: the method `access` of each operation's input, which tells who calls, then asks the
 /// scopes, rights and rules of the operation, and keeps the caller and the scopes for the handler; and the method
-/// `check`, called after it, which reads the rest of the input.
+/// `check`, called after it, which reads the rest of the input and asks the rights of the restricted members it sends.
 ///
 /// It is written after the other files, once none of them refused a form: a contract with a refusal gets no step. The
 /// functions its checks call are added to `reads`, whose [`ReadFunctions::write_functions`] comes later.
@@ -72,11 +74,12 @@ pub fn steps_module<'run>(
             imports: &mut imports,
             body: GoWriter::new(),
             declared: Vec::new(),
+            moment: Moment::Received,
         };
 
         steps.write()?;
 
-        let body = steps.body.finish();
+        let body = mem::take(&mut steps.body).finish();
 
         writer.blank_line();
         writer.line(&format!(
@@ -98,8 +101,6 @@ pub fn steps_module<'run>(
             },
         );
 
-        let mut body = GoWriter::new();
-
         InputSteps {
             ir,
             types: GoTypes::beside_schemas(ir, names, package.schemas_path),
@@ -107,7 +108,10 @@ pub fn steps_module<'run>(
             operation_names,
             at: IrLocation::operation_location(index, id.clone()),
         }
-        .write(refusals, &mut body)?;
+        .write(steps.refusals, &mut steps.body)?;
+        steps.restricted_members()?;
+
+        let body = steps.body.finish();
 
         writer.blank_line();
         writer.line(&format!(
@@ -119,12 +123,14 @@ pub fn steps_module<'run>(
                 operation_names.input, framework.context_type
             ),
             |method| {
-                method.line(body.finish().trim_matches('\n'));
+                method.line(body.trim_matches('\n'));
                 method.blank_line();
                 method.line("return nil");
             },
         );
     }
+
+    write_sent_member_functions(&ir.operations, &mut imports, &mut writer);
 
     Ok(go_file(package.name, &[], &imports, writer))
 }

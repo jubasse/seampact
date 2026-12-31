@@ -415,6 +415,17 @@ fn clamp_the_limit(document: &mut Value, id: &str) -> TestResult {
     Ok(())
 }
 
+/// Lets a caller send null for the member of `createTask` a right restricts.
+fn accept_no_effort(document: &mut Value) -> TestResult {
+    for property in json_items_at_mut(document, "/schemas/CreateTask/properties")? {
+        if property["name"] == "effort" {
+            property["type"]["nullable"] = json!(true);
+        }
+    }
+
+    Ok(())
+}
+
 /// Leaves the reference's cached operation with its `ETag` alone, the one cache header the runtime writes.
 fn keep_the_etag_alone(document: &mut Value) -> TestResult {
     let cache = json_at_mut(operation_mut(document, "getPreferences")?, "/cache")?;
@@ -501,6 +512,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
         *json_at_mut(draft, "/responses/0/body")? = reference("Key");
         add_header_version(document, "deleteDraft")?;
         clamp_the_limit(document, "listTasks")?;
+        accept_no_effort(document)?;
         add_proof(document, "updateTask")?;
         add_proof_beside_a_union(document)?;
         add_empty_variant_to_a_principal(document)?;

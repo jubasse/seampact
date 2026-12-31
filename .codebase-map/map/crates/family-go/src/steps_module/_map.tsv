@@ -2,31 +2,36 @@ dir	crates/family-go/src/steps_module
 sub	crates/family-go/src/steps_module/access_steps	
 file	crates/family-go/src/steps_module/access_steps.rs	The steps of the method `access`: the caller, the scopes, the outermost first, then the rights and rules in their declared order.
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps	struct	pub(super)		What the steps of one operation are written from, and to.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.ask_right	method	private	2	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.assign	method	private	5	Writes `variables, err` from `call`, declared with the first call that sets one of them.
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.authentication	method	private	3	Writes to `body` the question to the hook of the identity `id`, whose answer is `principal` or `err`.
-sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.caller	method	private	3	Writes who calls: nobody for a public operation, a guest or a principal for an optional access.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.caller	method	private	4	Writes who calls: nobody for a public operation, a guest or a principal for an optional access.
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.declare	method	private	5	Records a variable no hook is asked with as it stands.
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.denial_codes	method	private	2	The codes the hook of the identity `id` may deny with: those this operation declares, since it answers one.
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.fields_of	method	private	3	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.is_declared	method	private	2	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.question	method	private	9	What `hook` is asked with: `given`, the caller and the ids of `resolved`; none when a value has another type.
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.requirement	method	private	13	Writes the question to the hook of a right or a rule, which lets the caller through or stops the request.
-sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.right	method	private	2	
-sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.rule	method	private	2	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.right	method	private	5	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.rule	method	private	3	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.scope	method	private	3	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.scope_field	method	private	3	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.stop_on_error	method	private	4	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.write	method	pub(super)		
+sym	crates/family-go/src/steps_module/access_steps.rs	AskedRight	struct	private		A right the caller needs, for the operation or for a member of its body.
 sym	crates/family-go/src/steps_module/access_steps.rs	Given	struct	private		A value a hook is asked with.
 sym	crates/family-go/src/steps_module/access_steps.rs	Given.held	method	private		
 sym	crates/family-go/src/steps_module/access_steps.rs	Given.typed	method	private		
-sym	crates/family-go/src/steps_module/access_steps.rs	GivenFields	typedef	private		
+sym	crates/family-go/src/steps_module/access_steps.rs	GivenFields	typedef	private	2	
+sym	crates/family-go/src/steps_module/access_steps.rs	Moment	enum	pub(super)	2	What a request has gone through when a hook is asked.
 sym	crates/family-go/src/steps_module/access_steps.rs	PRINCIPAL_VARIABLE	constant	private		
+sym	crates/family-go/src/steps_module/access_steps.rs	Requested	struct	private		What the hook of a right or a rule is asked.
 sym	crates/family-go/src/steps_module/access_steps.rs	Variable	struct	pub(super)	2	A variable of the method.
 sym	crates/family-go/src/steps_module/access_steps.rs	access_values	module	private		
 sym	crates/family-go/src/steps_module/access_steps.rs	code_arguments	function	private	4	`codes` as the last arguments of a call.
 sym	crates/family-go/src/steps_module/access_steps.rs	named	function	private	5	
-sym	crates/family-go/src/steps_module/access_steps.rs	str	variable	private	3	
+sym	crates/family-go/src/steps_module/access_steps.rs	restricted_members	module	private		
+sym	crates/family-go/src/steps_module/access_steps.rs	str	variable	private	6	
 sym	crates/family-go/src/steps_module/access_steps.rs	write_principal_check	function	private	4	Writes the check of a principal by the function `check`, before anything uses it.
 sym	crates/family-go/src/steps_module/access_steps.rs	write_return_on_error	function	private	4	
 file	crates/family-go/src/steps_module/input_steps.rs	The steps of the method `check`: every issue of the request in one refusal, then the version and the limit the handler gets in place of t...

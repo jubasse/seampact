@@ -1,7 +1,11 @@
 //! The steps of the method `access`: the caller, the scopes, the outermost first, then the rights and rules in their
-//! declared order. Each stops the request at its first refusal.
+//! declared order. Each stops the request at its first refusal. The rights of the members it sends are asked by the method
+//! `check`, with the same questions.
 
 mod access_values;
+mod restricted_members;
+
+pub(super) use restricted_members::write_sent_member_functions;
 
 use indexmap::IndexMap;
 use seampact_code_model::{
@@ -10,7 +14,7 @@ use seampact_code_model::{
 use seampact_diagnostics::InternalError;
 use seampact_ir::{
     Access, ContractIr, ErrorCode, Identity, Operation, OperationScope, RefusedCredential,
-    Requirement, RightRequirement, RuleRequirement, SchemaId,
+    Requirement, RightId, RightRequirement, RuleRequirement, SchemaId, ValueSource,
 };
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::{Delivery, Refusals};
@@ -20,7 +24,7 @@ use crate::checks_module::{EarlyMember, ReadFunctions};
 use crate::go_file::GoImports;
 use crate::go_literal::string_literal;
 use crate::go_names::GoNames;
-use crate::go_value::keyed_value;
+use crate::go_value::{keyed_value, one_line_value};
 use crate::go_writer::GoWriter;
 use crate::hook_names::{
     BUCKET_FIELD, HookMethodNames, ID_FIELD, OPERATION_FIELD, PARAMS_FIELD, PRINCIPAL_FIELD,
@@ -51,6 +55,37 @@ pub(super) struct AccessSteps<'run, 'out> {
     pub(super) body: GoWriter,
     /// The variables of the method so far, each with its type when a hook is asked with it.
     pub(super) declared: Vec<Variable>,
+    /// When the questions are asked.
+    pub(super) moment: Moment,
+}
+
+/// What a request has gone through when a hook is asked.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Moment {
+    /// Nothing: a value is checked where a hook first needs it.
+    Received,
+    /// The check of its whole input, which holds its values.
+    InputChecked,
+}
+
+/// A right the caller needs, for the operation or for a member of its body.
+struct AskedRight<'run> {
+    right: &'run RightId,
+    params: Option<&'run JsonValue>,
+    /// Where the id it is asked on comes from.
+    source: Option<&'run ValueSource>,
+    /// The member of the body it guards; none for the whole operation.
+    guarded_pointer: Option<&'run str>,
+}
+
+/// What the hook of a right or a rule is asked.
+struct Requested<'run> {
+    member: RequirementMember,
+    id: &'run str,
+    hook: &'run HookMethodNames,
+    params: Option<&'run JsonValue>,
+    given: GivenFields,
+    guarded_pointer: Option<&'run str>,
 }
 
 /// A variable of the method.
@@ -268,7 +303,7 @@ impl<'run> AccessSteps<'run, '_> {
         let name = scope.source.name.as_deref().unwrap_or_default();
         // The hooks refuse an id read from another place.
         let checked = self.path_value(name)?;
-        let given = GivenFields::from([(ID_FIELD, Given::typed(checked))]);
+        let given = GivenFields::from([(ID_FIELD, checked)]);
         let Some(question) = self.question(hook, given, earlier)? else {
             return Ok(());
         };
@@ -298,7 +333,18 @@ impl<'run> AccessSteps<'run, '_> {
         requirement: &'run RightRequirement,
         at: &IrLocation,
     ) -> Result<(), InternalError> {
-        let id = requirement.right.as_str();
+        let asked = AskedRight {
+            right: &requirement.right,
+            params: requirement.params.as_ref(),
+            source: requirement.subject.as_ref().map(|subject| &subject.source),
+            guarded_pointer: None,
+        };
+
+        self.ask_right(asked, at)
+    }
+
+    fn ask_right(&mut self, asked: AskedRight<'run>, at: &IrLocation) -> Result<(), InternalError> {
+        let id = asked.right.as_str();
         let hook = named(&self.names.hooks.rights, "right", id)?;
         let is_asked_on_an_id = self
             .fields_of(hook)?
@@ -306,10 +352,9 @@ impl<'run> AccessSteps<'run, '_> {
             .any(|field| field.name == SUBJECT_ID_FIELD);
         let mut given = GivenFields::new();
 
-        if let Some(subject) = requirement.subject.as_ref().filter(|_| is_asked_on_an_id) {
+        if let Some(source) = asked.source.filter(|_| is_asked_on_an_id) {
             let source_at = at.below(&["subject", "source"]);
-            let Some(subject_id) =
-                self.source_value("right.subject.source", &subject.source, &source_at)?
+            let Some(subject_id) = self.source_value("right.subject.source", source, &source_at)?
             else {
                 return Ok(());
             };
@@ -317,14 +362,16 @@ impl<'run> AccessSteps<'run, '_> {
             given.insert(SUBJECT_ID_FIELD, subject_id);
         }
 
-        self.requirement(
-            RequirementMember::Rights,
+        let requested = Requested {
+            member: RequirementMember::Rights,
             id,
             hook,
-            requirement.params.as_ref(),
+            params: asked.params,
             given,
-            at,
-        )
+            guarded_pointer: asked.guarded_pointer,
+        };
+
+        self.requirement(requested, at)
     }
 
     fn rule(
@@ -352,26 +399,32 @@ impl<'run> AccessSteps<'run, '_> {
             given.insert(PROOF_FIELD, Given::typed(checked));
         }
 
-        self.requirement(
-            RequirementMember::Rules,
+        let requested = Requested {
+            member: RequirementMember::Rules,
             id,
             hook,
-            requirement.params.as_ref(),
+            params: requirement.params.as_ref(),
             given,
-            at,
-        )
+            guarded_pointer: None,
+        };
+
+        self.requirement(requested, at)
     }
 
     /// Writes the question to the hook of a right or a rule, which lets the caller through or stops the request.
     fn requirement(
         &mut self,
-        member: RequirementMember,
-        id: &str,
-        hook: &'run HookMethodNames,
-        params: Option<&JsonValue>,
-        mut given: GivenFields,
+        requested: Requested<'run>,
         at: &IrLocation,
     ) -> Result<(), InternalError> {
+        let Requested {
+            member,
+            id,
+            hook,
+            params,
+            mut given,
+            guarded_pointer,
+        } = requested;
         let declaration = requirement_declarations(self.ir)
             .into_iter()
             .find(|asked| asked.member == member && asked.name == id)
@@ -387,15 +440,31 @@ impl<'run> AccessSteps<'run, '_> {
             given.insert(PARAMS_FIELD, Given::held(literal));
         }
 
+        if let Some(pointer) = guarded_pointer {
+            let purpose = [
+                ("Pointer".to_owned(), string_literal(pointer)),
+                ("Direction".to_owned(), "seampact.FieldInput".to_owned()),
+            ];
+
+            given.insert(
+                PURPOSE_FIELD,
+                Given::held(one_line_value("seampact.Purpose", &purpose)),
+            );
+        }
+
         let scopes = &self.operation.scopes;
         let Some(question) = self.question(hook, given, scopes)? else {
             return Ok(());
         };
         let codes = code_arguments(declaration.codes.iter().map(String::as_str));
+        let decide = guarded_pointer.map_or_else(
+            || "seampact.Decide(".to_owned(),
+            |pointer| format!("seampact.DecideField({}, ", string_literal(pointer)),
+        );
 
         self.assign("decision", &format!("hooks.{}(c, {question})", hook.method));
         self.body.block(
-            &format!("if err = seampact.Decide(decision, err{codes}); err != nil"),
+            &format!("if err = {decide}decision, err{codes}); err != nil"),
             |denied| denied.line("return err"),
         );
         self.body.blank_line();

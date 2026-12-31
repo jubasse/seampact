@@ -36,8 +36,10 @@ type scriptedHooks struct {
 	authenticateUser   func() (*schemas.UserPrincipal, error)
 	resolveChannel     func() (*seampact.ResolvedScope, error)
 	decideRoles        func() (seampact.Decision, error)
-	decideThrottle     func() (seampact.Decision, error)
-	decideRecentAuth   func() (seampact.Decision, error)
+	// decideEffort answers for the restricted member alone.
+	decideEffort     func() (seampact.Decision, error)
+	decideThrottle   func() (seampact.Decision, error)
+	decideRecentAuth func() (seampact.Decision, error)
 }
 
 func answered[T any](hooks *scriptedHooks, request any, scripted func() (T, error), otherwise T) (T, error) {
@@ -73,7 +75,17 @@ func (h *scriptedHooks) ResolveChannel(
 func (h *scriptedHooks) DecideRightRoles(
 	_ *http.Request, req calls.DecideRightRolesRequest,
 ) (seampact.Decision, error) {
+	if req.Purpose.Pointer == effortPointer {
+		return answered(h, req, h.decideEffort, seampact.Allow)
+	}
+
 	return answered(h, req, h.decideRoles, seampact.Allow)
+}
+
+func (h *scriptedHooks) DecideRightTasksSeeEffort(
+	_ *http.Request, req calls.DecideRightTasksSeeEffortRequest,
+) (seampact.Decision, error) {
+	return answered(h, req, h.decideEffort, seampact.Allow)
 }
 
 func (h *scriptedHooks) DecideRuleThrottle(
@@ -92,13 +104,19 @@ func (h *scriptedHooks) DecideRuleRecentAuth(
 func hookName(t *testing.T, request any) string {
 	t.Helper()
 
-	switch request.(type) {
+	switch asked := request.(type) {
 	case calls.AuthenticateStripeRequest, calls.AuthenticateUserRequest:
 		return "identity"
 	case calls.ResolveChannelRequest:
 		return "channel"
 	case calls.DecideRightRolesRequest:
+		if asked.Purpose != (seampact.Purpose{}) {
+			return "roles for " + asked.Purpose.Pointer
+		}
+
 		return "roles"
+	case calls.DecideRightTasksSeeEffortRequest:
+		return "seeEffort for " + asked.Purpose.Pointer
 	case calls.DecideRuleThrottleRequest:
 		return "throttle"
 	case calls.DecideRuleRecentAuthRequest:

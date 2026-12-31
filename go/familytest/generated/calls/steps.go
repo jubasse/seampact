@@ -4,6 +4,7 @@ package calls
 
 import (
 	"net/http"
+	"slices"
 	"time"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
@@ -223,6 +224,19 @@ func (value *CreateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 
 	if issues.Any() {
 		return x.Invalid(issues)
+	}
+
+	if sendsMember(x, "effort") {
+		decision, err := hooks.DecideRightRoles(c, DecideRightRolesRequest{
+			Operation: OperationIDCreateTask,
+			Principal: value.Principal,
+			Params:    schemas.RolesParams{Allowed: []schemas.Role{schemas.RoleOwner}},
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldInput},
+		})
+		if err = seampact.DecideField("/effort", decision, err, "api.forbidden"); err != nil {
+			return err
+		}
 	}
 
 	return nil
@@ -890,6 +904,17 @@ func (value *UpdatePreferencesInput) check(c *http.Request, x *seampact.Exchange
 		return x.Invalid(issues)
 	}
 
+	if sendsMember(x, "digest") {
+		decision, err := hooks.DecideRightPreferencesDigest(c, DecideRightPreferencesDigestRequest{
+			Operation: OperationIDUpdatePreferences,
+			Principal: value.Principal,
+			Purpose:   seampact.Purpose{Pointer: "/digest", Direction: seampact.FieldInput},
+		})
+		if err = seampact.DecideField("/digest", decision, err, "api.forbidden"); err != nil {
+			return err
+		}
+	}
+
 	return nil
 }
 
@@ -971,5 +996,36 @@ func (value *UpdateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 		return x.Invalid(issues)
 	}
 
+	if sendsMember(x, "effort") {
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDUpdateTask,
+			Principal: value.Principal,
+			SubjectID: new(value.Path.TaskID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldInput},
+		})
+		if err = seampact.DecideField("/effort", decision, err, "api.forbidden"); err != nil {
+			return err
+		}
+	}
+
 	return nil
+}
+
+// sendsMember tells whether the body has the member name, a null included, or one of its items does when it is a list.
+func sendsMember(x *seampact.Exchange, name string) bool {
+	// The body is checked already: these issues are of the values that are no object or no list.
+	body, isSent := x.OptionalBody(new(seampact.Issues))
+
+	return isSent && hasMember(body, name)
+}
+
+func hasMember(sent seampact.Cursor, name string) bool {
+	if object, isObject := sent.Object(); isObject {
+		_, isPresent := object.Optional(name)
+
+		return isPresent
+	}
+
+	return slices.ContainsFunc(sent.Items(), func(item seampact.Cursor) bool { return hasMember(item, name) })
 }

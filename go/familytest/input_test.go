@@ -2,10 +2,17 @@ package familytest_test
 
 import (
 	"net/http"
+	"slices"
+	"strings"
 	"testing"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls"
+	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
+	"github.com/jubasse/seampact/go/seampact/v2"
 )
+
+// effortPointer is the member of a task only some callers may send.
+const effortPointer = "/effort"
 
 func TestEveryIssueOfARequestIsInOneAnswer(t *testing.T) {
 	hooks := &scriptedHooks{}
@@ -103,4 +110,95 @@ func assertLimit(t *testing.T, got *int64, want int64) {
 	if *got != want {
 		t.Errorf("the handler gets the limit %d, want %d", *got, want)
 	}
+}
+
+// writeRequest is a request with the headers of a write.
+func writeRequest(operation, path, body string) accessRequest {
+	headers := bearer()
+	headers["Idempotency-Key"] = "key-1"
+
+	return accessRequest{operation: operation, path: path, headers: headers, body: body}
+}
+
+func TestTheRightOfARestrictedMemberIsAskedWhenItIsSent(t *testing.T) {
+	let := []string{"identity", "channel", "throttle", "roles"}
+	asked := append(slices.Clone(let), "roles for /effort")
+	refused := denies[seampact.Decision](calls.APIForbiddenError{})
+
+	requests := map[string]struct {
+		body   string
+		decide func() (seampact.Decision, error)
+		asked  []string
+		status int
+		code   string
+	}{
+		"absent":              {body: `{"title":"Plain"}`, decide: refused, asked: let},
+		"sent":                {body: `{"title":"Hard","effort":3}`, asked: asked},
+		"sent as null":        {body: `{"title":"Plain","effort":null}`, asked: asked},
+		"denied":              {`{"title":"Hard","effort":3}`, refused, asked, http.StatusForbidden, "api.forbidden"},
+		"denied as null":      {`{"title":"Plain","effort":null}`, refused, asked, http.StatusForbidden, "api.forbidden"},
+		"beside a bad member": {`{"title":"","effort":3}`, refused, let, http.StatusBadRequest, "api.schema_invalid"},
+		"a hook that fails": {
+			`{"title":"Hard","effort":3}`, denies[seampact.Decision](errStoreDown), asked, http.StatusInternalServerError, "api.internal",
+		},
+		"undecided": {
+			`{"title":"Hard","effort":3}`, denies[seampact.Decision](nil), asked, http.StatusInternalServerError, "api.internal",
+		},
+	}
+
+	for name, each := range requests {
+		t.Run(name, func(t *testing.T) {
+			hooks := &scriptedHooks{decideEffort: each.decide}
+			reply := servedAccess(t, writeRequest("createTask", tasksPath, each.body), calls.CheckCreateTaskInput, hooks)
+
+			assertAsked(t, hooks, each.asked...)
+
+			if each.status == 0 {
+				assertLetIn(t, reply)
+
+				return
+			}
+
+			assertStopped(t, reply, each.status, each.code)
+
+			// The caller is told which member they may not send, and nothing of a failure.
+			isNamed := strings.Contains(string(reply.response.Body), `"pointer":"/effort"`)
+			if isNamed != (each.status == http.StatusForbidden) {
+				t.Errorf("the answer is %s", reply.response.Body)
+			}
+		})
+	}
+}
+
+func TestTheRightOfARestrictedMemberIsAskedWithTheCheckedInput(t *testing.T) {
+	purpose := seampact.Purpose{Pointer: effortPointer, Direction: seampact.FieldInput}
+
+	t.Run("its parameters", func(t *testing.T) {
+		hooks := &scriptedHooks{}
+
+		assertLetIn(t, servedAccess(t, writeRequest("createTask", tasksPath, `{"title":"Hard","effort":3}`), calls.CheckCreateTaskInput, hooks))
+
+		asked, _ := hooks.asked[len(hooks.asked)-1].(calls.DecideRightRolesRequest)
+
+		if asked.Purpose != purpose || !slices.Equal(asked.Params.Allowed, []schemas.Role{schemas.RoleOwner}) {
+			t.Errorf("the right is asked for %+v among %q", asked.Purpose, asked.Params.Allowed)
+		}
+
+		if asked.Operation != calls.OperationIDCreateTask || asked.Principal != *user() || asked.Channel.ID != channelID {
+			t.Errorf("the right is asked with %v of %+v in %q", asked.Operation, asked.Principal, asked.Channel.ID)
+		}
+	})
+
+	t.Run("its subject", func(t *testing.T) {
+		hooks := &scriptedHooks{}
+		sent := writeRequest("updateTask", tasksPath+"/"+taskID, `{"expectedVersion":1,"effort":3,"reauthToken":"token-2"}`)
+
+		assertLetIn(t, servedAccess(t, sent, calls.CheckUpdateTaskInput, hooks))
+
+		asked := askedWith[calls.DecideRightTasksSeeEffortRequest](t, hooks)
+
+		if asked.Purpose != purpose || asked.SubjectID == nil || *asked.SubjectID != taskID {
+			t.Errorf("the right is asked for %+v on %v", asked.Purpose, asked.SubjectID)
+		}
+	})
 }
