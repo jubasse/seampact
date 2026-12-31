@@ -39,6 +39,9 @@ class AccessStepsTest {
     private static final JsonMapper MAPPER = JsonMapper.builder().build();
     private static final String PROJECT_ID = "p1";
 
+    // The last one: the empty values of a repeated header, as a proxy joins them.
+    private static final List<String> EMPTY_CREDENTIALS = List.of("", "  ", ", ");
+
     private static final String TABLE = """
             {"api": {"id": "tasks"},
              "errors": {
@@ -48,7 +51,7 @@ class AccessStepsTest {
                "api.project_missing": {"code": "api.project_missing", "family": "api", "nature": "refused", "http": {"status": 404}},
                "api.internal": {"code": "api.internal", "family": "api", "nature": "failed", "http": {"status": 500}, "default": "undeclaredStatus"}},
              "identities": {"session": {"kind": "bearer"}},
-             "schemes": {"token": {"kind": "bearer"}, "sid": {"kind": "cookie", "name": "sid"}},
+             "schemes": {"token": {"kind": "bearer"}, "sid": {"kind": "cookie", "name": "sid"}, "apiKey": {"kind": "header", "name": "X-Api-Key"}},
              "scopes": {"project": {"idSchema": {"kind": "scalar", "refinements": {}, "type": "string"}}},
              "rights": {"canRead": {"errors": ["api.forbidden"]}},
              "buckets": {"perProject": {"key": [{"in": "path", "name": "projectId"}], "limit": 5, "windowMs": 60000}},
@@ -66,6 +69,10 @@ class AccessStepsTest {
                 "errors": [{"code": "api.unauthenticated"}, {"code": "api.internal"}]},
                {"id": "writeSession", "method": "post", "path": "/session", "safe": false, "format": "bare",
                 "access": {"kind": "required", "identity": "session", "schemes": ["sid"]},
+                "csrf": {"header": "X-Csrf"},
+                "errors": [{"code": "api.unauthenticated"}, {"code": "api.csrf_invalid"}, {"code": "api.internal"}]},
+               {"id": "importTasks", "method": "post", "path": "/imports", "safe": false, "format": "bare",
+                "access": {"kind": "required", "identity": "session", "schemes": ["apiKey", "sid"]},
                 "csrf": {"header": "X-Csrf"},
                 "errors": [{"code": "api.unauthenticated"}, {"code": "api.csrf_invalid"}, {"code": "api.internal"}]},
                {"id": "throttled", "method": "get", "path": "/throttled/{projectId}", "safe": true, "format": "bare",
@@ -172,6 +179,63 @@ class AccessStepsTest {
 
         assertEquals(Optional.of("token-1"), fixture.csrfToken);
         assertEquals("abc", fixture.credentials.path("sid").asString());
+    }
+
+    @Test
+    void anEmptyApiKeyBesideTheCookieLeavesTheCsrfHeaderRequired() {
+        for (String empty : EMPTY_CREDENTIALS) {
+            Fixture fixture = new Fixture("importTasks");
+            fixture.request.setCookies(new Cookie("sid", "abc"));
+            fixture.request.addHeader("X-Api-Key", empty);
+
+            ContractRefusal refusal = assertThrows(ContractRefusal.class, fixture::run, "'" + empty + "'");
+
+            assertEquals("api.csrf_invalid", refusal.code());
+            assertFalse(fixture.hookCalled);
+        }
+    }
+
+    @Test
+    void anEmptyApiKeyAloneIsUnauthenticated() {
+        for (String empty : EMPTY_CREDENTIALS) {
+            Fixture fixture = new Fixture("importTasks");
+            fixture.request.addHeader("X-Api-Key", empty);
+
+            assertEquals("api.unauthenticated", assertThrows(ContractRefusal.class, fixture::run, "'" + empty + "'").code());
+            assertFalse(fixture.hookCalled);
+        }
+    }
+
+    @Test
+    void anEmptyCookieAloneIsUnauthenticated() {
+        for (String empty : List.of("", "  ")) {
+            Fixture fixture = new Fixture("importTasks");
+            fixture.request.setCookies(new Cookie("sid", empty));
+
+            assertEquals("api.unauthenticated", assertThrows(ContractRefusal.class, fixture::run, "'" + empty + "'").code());
+            assertFalse(fixture.hookCalled);
+        }
+    }
+
+    @Test
+    void anEmptyCookieIsLeftOutOfTheCredentialsTheHookReceives() {
+        Fixture fixture = new Fixture("importTasks");
+        fixture.request.setCookies(new Cookie("sid", ""));
+        fixture.request.addHeader("X-Api-Key", "key-1");
+
+        fixture.run();
+
+        assertEquals(MAPPER.readTree("{\"apiKey\": \"key-1\"}"), fixture.credentials);
+    }
+
+    @Test
+    void anEmptyCsrfHeaderBesideTheCookieIsTheCsrfInvalidRefusal() {
+        Fixture fixture = new Fixture("writeSession");
+        fixture.request.setCookies(new Cookie("sid", "abc"));
+        fixture.request.addHeader("X-Csrf", "");
+
+        assertEquals("api.csrf_invalid", assertThrows(ContractRefusal.class, fixture::run).code());
+        assertFalse(fixture.hookCalled);
     }
 
     @Test
