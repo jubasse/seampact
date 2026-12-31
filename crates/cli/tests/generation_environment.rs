@@ -1,4 +1,4 @@
-//! The binary writes the same bytes for a PHP, a Java and a Python entry whatever the time zone and
+//! The binary writes the same bytes for every PHP, Java and Python target whatever the time zone and
 //! the locale of the machine.
 
 use std::collections::BTreeMap;
@@ -20,13 +20,25 @@ openapi: none
 sources:
   contract: { path: ./contract }
 targets:
-  - { id: php, use: symfony, out: php, api: tasks }
-  - { id: java, use: spring-boot, out: java, api: tasks, options: { package: com.example.api } }
-  - { id: python, use: fastapi, out: python, api: tasks }
+  - { id: laravel, use: laravel, out: laravel, api: tasks }
+  - { id: symfony, use: symfony, out: symfony, api: tasks }
+  - { id: api-platform, use: api-platform, out: platform, api: tasks }
+  - { id: spring-boot, use: spring-boot, out: spring-boot, api: tasks, options: { package: com.example.api } }
+  - { id: fastapi, use: fastapi, out: fastapi, api: tasks }
+  - { id: drf, use: drf, out: drf, api: tasks }
+  - { id: ninja, use: ninja, out: ninja, api: tasks }
 ";
 
 /// Each entry's output directory and the extension of its sources.
-const ENTRY_SOURCES: [(&str, &str); 3] = [("php/", ".php"), ("java/", ".java"), ("python/", ".py")];
+const ENTRY_SOURCES: [(&str, &str); 7] = [
+    ("laravel/", ".php"),
+    ("symfony/", ".php"),
+    ("platform/", ".php"),
+    ("spring-boot/", ".java"),
+    ("fastapi/", ".py"),
+    ("drf/", ".py"),
+    ("ninja/", ".py"),
+];
 
 const FIRST_ENVIRONMENT: [(&str, &str); 3] = [("TZ", "UTC"), ("LANG", "C"), ("LC_ALL", "C")];
 const SECOND_ENVIRONMENT: [(&str, &str); 3] = [
