@@ -6,6 +6,7 @@ sym	packages/runtime/server-runtime/src/access-checks.ts	COOKIE_SEPARATOR	consta
 sym	packages/runtime/server-runtime/src/access-checks.ts	CSRF_INVALID_ROLE	constant	private		
 sym	packages/runtime/server-runtime/src/access-checks.ts	CheckState	interface	export		What every check step reads: the api, the matched route, the request and the registered hooks.
 sym	packages/runtime/server-runtime/src/access-checks.ts	DecideQuestion	interface	export		One requirement asked of its decider: undefined when allowed, else the denial to raise.
+sym	packages/runtime/server-runtime/src/access-checks.ts	EMPTY_CREDENTIAL	constant	private		An empty value, or the empty values of a repeated header as Node joins them (`, `).
 sym	packages/runtime/server-runtime/src/access-checks.ts	OnceValidated	interface	private		
 sym	packages/runtime/server-runtime/src/access-checks.ts	UNAUTHENTICATED_ROLE	constant	private		
 sym	packages/runtime/server-runtime/src/access-checks.ts	authenticate	function	private	3	

@@ -12,7 +12,7 @@ macro_rules! case_file {
 }
 
 /// Every case file by id, in file name order.
-const CASE_FILES: [(&str, &str); 129] = [
+const CASE_FILES: [(&str, &str); 130] = [
     case_file!("absolute-urls-from-public-origin"),
     case_file!("allow-listed-framework-route-boots"),
     case_file!("authenticate-hook-throws-answers-internal-error"),
@@ -35,6 +35,7 @@ const CASE_FILES: [(&str, &str); 129] = [
     case_file!("deprecated-route-headers"),
     case_file!("derived-errors-default-codes"),
     case_file!("device-token-authenticates-device"),
+    case_file!("empty-bearer-beside-cookie-needs-csrf"),
     case_file!("empty-title-names-pointer-and-rule"),
     case_file!("etag-and-not-modified"),
     case_file!("every-cache-directive"),
