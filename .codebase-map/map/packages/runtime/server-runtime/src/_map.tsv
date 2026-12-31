@@ -21,6 +21,7 @@ sym	packages/runtime/server-runtime/src/access-checks.ts	loadedRecord	function	p
 sym	packages/runtime/server-runtime/src/access-checks.ts	missingRawBodyMessage	function	private	2	
 sym	packages/runtime/server-runtime/src/access-checks.ts	onceValidated	function	private	2	The request validated at most once, and only when a scope id or a body proof needs it before step 6.
 sym	packages/runtime/server-runtime/src/access-checks.ts	operationRef	function	export		The operation as hooks receive it.
+sym	packages/runtime/server-runtime/src/access-checks.ts	readsRefusedAsVisitor	function	private	2	
 sym	packages/runtime/server-runtime/src/access-checks.ts	requestView	function	export		The read-only request view every hook receives.
 sym	packages/runtime/server-runtime/src/access-checks.ts	resolveScopes	function	private	2	
 sym	packages/runtime/server-runtime/src/access-checks.ts	sourceValue	function	private	3	

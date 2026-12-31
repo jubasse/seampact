@@ -226,7 +226,18 @@ async function authenticate(state: CheckState): Promise<Omit<AccessGrant, "scope
     };
   }
 
-  throw denialOf(state.route, result, declaredCodes(state.route));
+  const denial = denialOf(state.route, result, declaredCodes(state.route));
+
+  // Only a declared denial makes a visitor: a hook that fails or answers something else stays a 500.
+  if (denial.unexpectedCause === undefined && readsRefusedAsVisitor(access)) {
+    return { principal: null };
+  }
+
+  throw denial;
+}
+
+function readsRefusedAsVisitor(access: Extract<AccessEntry, { kind: "identity" }>): boolean {
+  return access.anonymousAllowed && access.signed === undefined && access.onRefused === "anonymous";
 }
 
 // A principal off its schema is the app's bug: a 500 reported to the hook, never a caller let in.
