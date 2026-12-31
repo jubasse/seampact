@@ -87,6 +87,16 @@ def test_an_empty_api_key_beside_the_cookie_leaves_the_csrf_header_required(
 
 
 @_EMPTY_VALUES
+def test_an_empty_csrf_header_beside_the_cookie_is_refused(
+    import_contract: ApiContract, hook_caller: HookCaller, value: str
+) -> None:
+    with pytest.raises(ContractRefusal) as refused:
+        _run(import_contract, {"cookie": ("sid=abc",), "x-csrf": (value,)}, hook_caller)
+
+    assert refused.value.code == "api.csrf_invalid"
+
+
+@_EMPTY_VALUES
 @pytest.mark.parametrize(("header", "prefix"), [("cookie", "sid="), ("x-api-key", "")], ids=["cookie", "api key"])
 def test_an_empty_credential_alone_is_unauthenticated(
     import_contract: ApiContract, hook_caller: HookCaller, header: str, prefix: str, value: str

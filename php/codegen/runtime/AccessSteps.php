@@ -134,7 +134,7 @@ final class AccessSteps
 
         $csrfHeader = Ir::string(Ir::map($operation, 'csrf'), 'header');
         $csrfToken = $csrfHeader === null ? null : $request->headers->get($csrfHeader);
-        if ($csrfHeader !== null && $onlyCookies && ($csrfToken === null || $csrfToken === '')) {
+        if ($csrfHeader !== null && $onlyCookies && ($csrfToken === null || preg_match(self::EMPTY_CREDENTIAL, $csrfToken) === 1)) {
             throw self::roleRefusal($state, self::CSRF_INVALID_ROLE);
         }
 

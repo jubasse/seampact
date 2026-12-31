@@ -232,7 +232,7 @@ class AccessStepsTest {
     void anEmptyCsrfHeaderBesideTheCookieIsTheCsrfInvalidRefusal() {
         Fixture fixture = new Fixture("writeSession");
         fixture.request.setCookies(new Cookie("sid", "abc"));
-        fixture.request.addHeader("X-Csrf", "");
+        fixture.request.addHeader("X-Csrf", ", ");
 
         assertEquals("api.csrf_invalid", assertThrows(ContractRefusal.class, fixture::run).code());
         assertFalse(fixture.hookCalled);

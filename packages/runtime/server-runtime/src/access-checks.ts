@@ -329,7 +329,7 @@ function authenticateRequest(
     !byOtherLocation &&
     !state.route.safe &&
     access.csrfHeader !== undefined &&
-    (csrfToken === undefined || csrfToken === "")
+    (csrfToken === undefined || EMPTY_CREDENTIAL.test(csrfToken))
   ) {
     throw roleError(state.route, CSRF_INVALID_ROLE);
   }

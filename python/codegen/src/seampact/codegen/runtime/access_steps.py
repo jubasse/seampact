@@ -164,7 +164,7 @@ async def _authenticate(state: AccessState, hooks: AccessHooks, call: HookCaller
     csrf_header = ir_string(ir_map(operation, "csrf"), "header")
     csrf_token = None if csrf_header is None else _first(state.request, csrf_header)
 
-    if csrf_header is not None and only_cookies and not csrf_token:
+    if csrf_header is not None and only_cookies and not (csrf_token or "").strip(_EMPTY_CREDENTIAL_CHARACTERS):
         raise role_refusal(state.contract, state.operation_id, CSRF_INVALID_ROLE)
 
     signed_scheme = ir_string(state.contract.declaration("identities", identity), "signed")

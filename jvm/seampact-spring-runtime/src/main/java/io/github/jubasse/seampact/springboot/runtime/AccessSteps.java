@@ -78,7 +78,7 @@ final class AccessSteps {
         Optional<String> csrfToken = Optional.empty();
         JsonNode csrf = route.operation().path("csrf");
         if (csrf.has("header")) {
-            csrfToken = Optional.ofNullable(request.getHeader(csrf.path("header").asString())).filter(token -> !token.isEmpty());
+            csrfToken = Optional.ofNullable(request.getHeader(csrf.path("header").asString())).filter(token -> !EMPTY_CREDENTIAL.matcher(token).matches());
             if (onlyCookies && csrfToken.isEmpty()) {
                 throw new ContractRefusal(BoundaryFilter.roleCode(route, CSRF_INVALID_ROLE), MissingNode.getInstance());
             }

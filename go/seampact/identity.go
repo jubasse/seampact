@@ -43,7 +43,7 @@ func (c IdentityContract) credentials(header http.Header) (Credentials, bool, er
 	found.csrfToken, found.hasCSRF = headerText(header, c.CSRFHeader)
 
 	hasOther := slices.ContainsFunc(found.carried, func(each carriedCredential) bool { return !isCookie(each) })
-	if !hasOther && found.csrfToken == "" {
+	if !hasOther && isBlank(found.csrfToken) {
 		return Credentials{}, false, &refusedError{role: RefusalCSRFInvalid}
 	}
 

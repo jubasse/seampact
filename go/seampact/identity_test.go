@@ -86,6 +86,8 @@ func TestIdentityContract_CSRFToken(t *testing.T) {
 	for _, header := range []http.Header{
 		{"Cookie": {"sid=1"}},
 		{"Cookie": {"sid=1"}, "X-Csrf-Token": {""}},
+		{"Cookie": {"sid=1"}, "X-Csrf-Token": {"", ""}},
+		{"Cookie": {"sid=1"}, "X-Csrf-Token": {" , "}},
 		{"Cookie": {"sid=1"}, "X-Api-Key": {""}},
 		{"Cookie": {"sid=1"}, "X-Api-Key": {"", ""}},
 		{"Cookie": {"sid=1"}, "Authorization": {"Bearer "}},

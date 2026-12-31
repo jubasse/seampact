@@ -184,6 +184,7 @@ final class AccessStepsTest extends TestCase
         $state = self::state(self::hooks());
 
         self::assertSame('api.csrf_invalid', self::refusal($state, self::requestWith(['Cookie' => 'sid=abc', 'X-Csrf-Token' => '']))->contractCode);
+        self::assertSame('api.csrf_invalid', self::refusal($state, self::requestWith(['Cookie' => 'sid=abc', 'X-Csrf-Token' => ', ']))->contractCode);
     }
 
     public function testABearerTokenBesideTheCookieNeedsNoCsrfHeader(): void

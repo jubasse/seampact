@@ -83,6 +83,18 @@ async function refusedCode(
 }
 
 describe("an empty credential", () => {
+  test.each(["", " ", ", "])(
+    "a CSRF header sent as '%s' beside a session cookie is refused",
+    async (value) => {
+      const seen: unknown[] = [];
+
+      expect(await refusedCode({ cookie: SESSION_COOKIE, "x-csrf-token": value }, seen)).toBe(
+        CSRF_CODE,
+      );
+      expect(seen).toEqual([]);
+    },
+  );
+
   test.each([
     ["an api key header", { "x-api-key": "" }],
     ["a repeated api key header", { "x-api-key": ", " }],
