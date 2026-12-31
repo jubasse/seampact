@@ -55,6 +55,8 @@ _HEADER: Final = "header"
 _BEARER: Final = "bearer"
 _RULE: Final = "rule"
 _SIGNATURE: Final = "signature"
+# What a blank value holds, or the empty values of a repeated header as a server joins them (`, `).
+_EMPTY_CREDENTIAL_CHARACTERS: Final = ", \t"
 
 
 class HookCaller(Protocol):
@@ -262,7 +264,8 @@ def _credentials(state: AccessState, access: IrMap) -> tuple[dict[str, str], boo
                 "reads; leave the operation out with the entry's `operations` filter."
             )
 
-        if not value:
+        # An empty credential is absent: beside a cookie, it must not lift the CSRF check.
+        if value is None or not value.strip(_EMPTY_CREDENTIAL_CHARACTERS):
             continue
 
         credentials[scheme_id] = value

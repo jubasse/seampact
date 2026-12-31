@@ -1,8 +1,8 @@
-"""Field rights (ADR 0012 section 6, Restricted fields): step 7 refuses a restricted top-level input member sent
-without its right, or leaves it out under `inputPolicy: strip`; before a success is written, each restricted output
-member whose right the decider denies for its holder is left out, one decision per right, use-site params, pointer and
-subject, and a member the contract never sends on the operation (`always: absent`) is left out without a decision. Each
-returns a copy; the tree it reads is never changed."""
+"""Field rights (ADR 0012 section 6, Restricted fields): step 7 refuses a restricted input member sent without its
+right, at the top level of the body or of an item of a list body, or leaves it out under `inputPolicy: strip`; before a
+success is written, each restricted output member whose right the decider denies for its holder is left out, one
+decision per right, use-site params, pointer and subject, and a member the contract never sends on the operation
+(`always: absent`) is left out without a decision. Each returns a copy; the tree it reads is never changed."""
 
 import copy
 import json
@@ -41,10 +41,8 @@ async def checked_input_fields(state: AccessState, hooks: AccessHooks, call: Hoo
 
     Raises `ContractRefusal` with the denial's code, its params joined by the `forbidden` role's `pointer`, for a
     denied member under `reject`."""
-    if not isinstance(state.body, Mapping):
-        return state.body
-
-    body = copy.deepcopy(dict(state.body))
+    body = copy.deepcopy(dict(state.body) if isinstance(state.body, Mapping) else state.body)
+    body_objects = _body_objects(body)
 
     for field_right in ir_maps(state.contract.operation(state.operation_id), "fieldRights"):
         if ir_string(field_right, "direction") != _INPUT:
@@ -53,7 +51,9 @@ async def checked_input_fields(state: AccessState, hooks: AccessHooks, call: Hoo
         pointer = ir_string(field_right, "pointer") or ""
         member = "/".join(_pointer_segments(pointer))
 
-        if member not in body:
+        senders = [body_object for body_object in body_objects if member in body_object]
+
+        if not senders:
             continue
 
         right = ir_string(field_right, "right") or ""
@@ -64,7 +64,9 @@ async def checked_input_fields(state: AccessState, hooks: AccessHooks, call: Hoo
             continue
 
         if ir_string(field_right, "inputPolicy") == _STRIP:
-            del body[member]
+            for sender in senders:
+                del sender[member]
+
             continue
 
         raise _forbidden_field(state, answer, pointer)
@@ -134,6 +136,18 @@ async def _allowed(
 def _pointer_segments(pointer: str) -> list[str]:
     """The member names a JSON pointer walks, `~1` and `~0` unescaped."""
     return [segment.replace("~1", "/").replace("~0", "~") for segment in pointer[1:].split("/")]
+
+
+def _body_objects(body: object) -> list[dict[str, object]]:
+    """The objects an input pointer starts at: the body, or each object of a list body. The schema check refuses the
+    other items."""
+    if isinstance(body, dict):
+        return [body]
+
+    if not isinstance(body, list):
+        return []
+
+    return [body_object for item in body for body_object in _body_objects(item)]
 
 
 def _instances(body: object, shape: str | None) -> list[object]:

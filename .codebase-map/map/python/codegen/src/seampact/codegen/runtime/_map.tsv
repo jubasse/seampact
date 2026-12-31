@@ -17,6 +17,7 @@ sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_ANONYMOUS	varia
 sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_BEARER	variable	protected		
 sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_BEARER_PREFIX	variable	protected		
 sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_COOKIE	variable	protected		
+sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_EMPTY_CREDENTIAL_CHARACTERS	variable	protected		What a blank value holds, or the empty values of a repeated header as a server joins them (`, `).
 sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_HEADER	variable	protected		
 sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_OPTIONAL_ACCESS	variable	protected		
 sym	python/codegen/src/seampact/codegen/runtime/access_steps.py	_RULE	variable	protected		
@@ -111,7 +112,7 @@ file	python/codegen/src/seampact/codegen/runtime/failures.py	What stops a contra
 sym	python/codegen/src/seampact/codegen/runtime/failures.py	BoundaryFailureError	class	public		A fault of the generated code or the handler that the boundary answers with the api's 500, logged with the
 sym	python/codegen/src/seampact/codegen/runtime/failures.py	ContractRefusal	class	public		A request the boundary answers with `code` of `api`, its params rendered from the code's role binding.
 sym	python/codegen/src/seampact/codegen/runtime/failures.py	failure_place	function	public		The exception's class and where it was raised; the boundary's own failures name no input and keep their
-file	python/codegen/src/seampact/codegen/runtime/field_rights.py	Field rights (ADR 0012 section 6, Restricted fields): step 7 refuses a restricted top-level input member sent
+file	python/codegen/src/seampact/codegen/runtime/field_rights.py	Field rights (ADR 0012 section 6, Restricted fields): step 7 refuses a restricted input member sent without its
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_ABSENT	variable	protected		
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_FORBIDDEN_ROLE	variable	protected		
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_HOLDER_FIELD	variable	protected		
@@ -122,6 +123,7 @@ sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_STRIP	variable	
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_TABLE_SHAPE	variable	protected		
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_WILDCARD	variable	protected		
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_allowed	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_body_objects	function	protected	2	The objects an input pointer starts at: the body, or each object of a list body.
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_forbidden_field	function	protected	2	
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_holders	function	protected	2	The objects a pointer's parent segments reach, `*` standing for every item of an array.
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_instances	function	protected	2	A table's values and a list's or page's items are each an instance of the body's schema.

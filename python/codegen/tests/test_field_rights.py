@@ -266,6 +266,90 @@ def test_an_allowed_or_absent_input_member_keeps_the_body(tasks_contract: ApiCon
     assert len(decider.asked) == 1
 
 
+def _checked_create_task(contract: ApiContract, body: object, decider: _Decider, call: HookCaller) -> object:
+    return asyncio.run(checked_input_fields(_state(contract, "createTask", body), _hooks("roles", decider), call))
+
+
+def _with_stripped_input(contract: ApiContract) -> ApiContract:
+    """`createTask` with its input field rights under `inputPolicy: strip`."""
+    ir_view: dict[str, IrJson] = copy.deepcopy(dict(contract.ir_view))
+    operations = ir_view["operations"]
+    assert isinstance(operations, list)
+    create_task = next(op for op in operations if isinstance(op, dict) and op["id"] == "createTask")
+    assert isinstance(create_task, dict)
+    field_rights = create_task["fieldRights"]
+    assert isinstance(field_rights, list)
+
+    for field_right in field_rights:
+        if isinstance(field_right, dict) and field_right["direction"] == "input":
+            field_right["inputPolicy"] = "strip"
+
+    return dataclasses.replace(contract, ir_view=ir_view)
+
+
+@pytest.mark.parametrize(
+    "body",
+    [[{"title": "Write"}, {"title": "Read", "effort": 3}, {"effort": 5}], [[{"effort": 3}]]],
+    ids=["an item", "an item of an inner list"],
+)
+def test_a_denied_input_member_of_a_list_body_is_refused_with_the_contracts_pointer(
+    tasks_contract: ApiContract, hook_caller: HookCaller, body: object
+) -> None:
+    decider = _Decider(allowed=frozenset())
+
+    with pytest.raises(ContractRefusal) as refused:
+        _checked_create_task(tasks_contract, body, decider, hook_caller)
+
+    assert refused.value.code == _FORBIDDEN
+    assert refused.value.params == {"pointer": "/effort"}
+    assert len(decider.asked) == 1
+
+
+def test_a_stripped_input_member_leaves_every_item_of_a_list_body_after_one_decision(
+    tasks_contract: ApiContract, hook_caller: HookCaller
+) -> None:
+    decider = _Decider(allowed=frozenset())
+    sent = [{"title": "Write", "effort": 3}, {"title": "Read"}, {"effort": 5}]
+
+    kept = _checked_create_task(_with_stripped_input(tasks_contract), sent, decider, hook_caller)
+
+    assert kept == [{"title": "Write"}, {"title": "Read"}, {}]
+    assert sent == [{"title": "Write", "effort": 3}, {"title": "Read"}, {"effort": 5}]
+    assert len(decider.asked) == 1
+
+
+def test_an_allowed_input_member_stays_in_every_item_of_a_list_body_after_one_decision(
+    tasks_contract: ApiContract, hook_caller: HookCaller
+) -> None:
+    decider = _Decider()
+    sent = [{"effort": 3}, {"effort": 5}]
+
+    assert _checked_create_task(tasks_contract, sent, decider, hook_caller) == sent
+    assert len(decider.asked) == 1
+
+
+@pytest.mark.parametrize("body", [None, "effort", ["effort", 1, None], []])
+def test_a_body_without_an_object_asks_no_decision(
+    tasks_contract: ApiContract, hook_caller: HookCaller, body: object
+) -> None:
+    decider = _Decider(allowed=frozenset())
+
+    assert _checked_create_task(tasks_contract, body, decider, hook_caller) == body
+    assert decider.asked == []
+
+
+class _FailingDecider(_Decider):
+    def decide(self, request: RequirementRequest, /) -> Decision:
+        raise RuntimeError("policy down")
+
+
+def test_a_decider_that_fails_on_a_list_body_fails_the_request_instead_of_keeping_the_member(
+    tasks_contract: ApiContract, hook_caller: HookCaller
+) -> None:
+    with pytest.raises(RuntimeError, match="policy down"):
+        _checked_create_task(_with_stripped_input(tasks_contract), [{"effort": 3}], _FailingDecider(), hook_caller)
+
+
 def _output(
     contract: ApiContract, body: object, decider: _Decider, call: HookCaller, shape: str | None = None
 ) -> object:
