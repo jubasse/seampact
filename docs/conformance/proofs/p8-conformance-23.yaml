@@ -25,7 +25,7 @@ proofs:
   - id: CHK-158
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/AbsentVersusNullTest.kt#anOptionalAndNullableMemberIsAFieldOfItsValueType'
+      - 'spring-boot: crates/gen-spring-boot/tests/field_members.rs#an_optional_and_nullable_member_is_a_field_of_its_value_type'
       - 'spring-boot: jvm/seampact-spring-runtime/src/test/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapperTest.java#readsAbsentNullAndAValueAsThreeStates'
       - 'spring-boot: jvm/seampact-spring-runtime/src/test/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapperTest.java#readsTheValueWithItsDeclaredType'
   - id: CHK-159

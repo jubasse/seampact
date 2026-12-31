@@ -34,9 +34,9 @@ proofs:
   - id: CHK-077
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'fastapi: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
-      - 'drf: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
-      - 'ninja: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'fastapi: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
+      - 'drf: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
+      - 'ninja: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'fastapi: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - 'drf: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - 'ninja: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
@@ -68,9 +68,9 @@ proofs:
   - id: CHK-103
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'fastapi: python/codegen/tests/test_generated_tree_determinism.py#test_a_target_writes_the_same_bytes_under_another_hash_seed_time_zone_and_locale'
-      - 'drf: python/codegen/tests/test_generated_tree_determinism.py#test_a_target_writes_the_same_bytes_under_another_hash_seed_time_zone_and_locale'
-      - 'ninja: python/codegen/tests/test_generated_tree_determinism.py#test_a_target_writes_the_same_bytes_under_another_hash_seed_time_zone_and_locale'
+      - 'fastapi: crates/cli/tests/generation_environment.rs#another_time_zone_and_locale_give_the_same_bytes'
+      - 'drf: crates/cli/tests/generation_environment.rs#another_time_zone_and_locale_give_the_same_bytes'
+      - 'ninja: crates/cli/tests/generation_environment.rs#another_time_zone_and_locale_give_the_same_bytes'
       - 'fastapi: fixtures/expected/cli/native-fastapi-tasks/cli/02-transcript.json#match the committed ones'
       - 'drf: fixtures/expected/cli/native-drf-tasks/cli/02-transcript.json#match the committed ones'
       - 'ninja: fixtures/expected/cli/native-ninja-tasks/cli/02-transcript.json#match the committed ones'

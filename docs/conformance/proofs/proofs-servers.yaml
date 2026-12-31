@@ -32,7 +32,7 @@ proofs:
   - id: CHK-024
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#schema.union.unsupported'
-      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#an_open_enum_a_union_a_map_and_kept_unknown_keys_are_refused_by_name'
+      - 'api-platform: crates/generators/tests/registry.rs#the_php_and_spring_servers_refuse_a_union_a_binary_and_a_redirect'
   - id: CHK-027
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#degradable.unsupported'
@@ -81,11 +81,11 @@ proofs:
   - id: CHK-152
     refusals:
       - 'nextjs: crates/family-node-server/src/route_entry/tests.rs#serves_five_response_shapes_and_refuses_the_others_by_name'
-      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
+      - 'api-platform: crates/generators/tests/registry.rs#the_php_and_spring_servers_refuse_a_union_a_binary_and_a_redirect'
   - id: CHK-153
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-bodies/cli/01-transcript.json#response.shape.unsupported'
-      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
+      - 'api-platform: crates/generators/tests/registry.rs#the_php_and_spring_servers_refuse_a_union_a_binary_and_a_redirect'
   - id: CHK-160
     refusals:
       - 'nextjs: crates/family-node-server/src/param_rules/tests.rs#refuses_a_list_sent_as_brackets_and_a_style_other_than_form'

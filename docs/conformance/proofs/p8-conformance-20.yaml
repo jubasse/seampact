@@ -42,9 +42,9 @@ proofs:
       - 'express: crates/family-node-server/src/route_entry/tests.rs#serves_five_response_shapes_and_refuses_the_others_by_name'
       - 'adonis: crates/family-node-server/src/route_entry/tests.rs#serves_five_response_shapes_and_refuses_the_others_by_name'
       - 'hono: crates/family-node-server/src/route_entry/tests.rs#serves_five_response_shapes_and_refuses_the_others_by_name'
-      - 'spring-boot: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
-      - 'laravel: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
-      - 'symfony: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
+      - 'spring-boot: crates/generators/tests/registry.rs#the_php_and_spring_servers_refuse_a_union_a_binary_and_a_redirect'
+      - 'laravel: crates/generators/tests/registry.rs#the_php_and_spring_servers_refuse_a_union_a_binary_and_a_redirect'
+      - 'symfony: crates/generators/tests/registry.rs#the_php_and_spring_servers_refuse_a_union_a_binary_and_a_redirect'
       - "fastapi: fixtures/expected/cli/refused-python-target-forms/cli/transcript.json#response.binary.unsupported: entry 'fastapi'"
       - "drf: fixtures/expected/cli/refused-python-target-forms/cli/transcript.json#response.binary.unsupported: entry 'drf'"
       - "ninja: fixtures/expected/cli/refused-python-target-forms/cli/transcript.json#response.binary.unsupported: entry 'ninja'"

@@ -8,7 +8,7 @@ proofs:
       - 'nextjs: scripts/consumers/targets/nestjs/src/contract-exception-types.mts#api.unknown'
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks/cli/01-transcript.json#export const ErrorCode'
       - 'api-platform: fixtures/expected/native/api-platform/tasks/app/Generated/Api/.seampact-manifest.json#ApiRateLimitedParams.php'
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
+      - "api-platform: crates/gen-api-platform/tests/symfony_files.rs#every_other_file_is_the_symfony_target_s"
   - id: CHK-061
     tests:
       - 'nextjs: scripts/consumers/targets/server-types/src/contract-types.mts#UndeclaredCode'
@@ -17,16 +17,16 @@ proofs:
       - "api-platform: php/symfony/tests/HandlerReturnTypeTest.php#testAHandlerReturningItsOperationsResultLoads"
       - "api-platform: php/symfony/tests/HandlerReturnTypeTest.php#testAHandlerReturningAnotherTypeThanItsOperationsResultIsRefusedWhenTheClassLoads"
       - "api-platform: php/symfony/tests/HandlerReturnTypeTest.php#testAHandlerReturningAnotherOperationsResultIsRefusedWhenTheClassLoads"
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
+      - "api-platform: crates/gen-api-platform/tests/symfony_files.rs#every_other_file_is_the_symfony_target_s"
   - id: CHK-066
     tests:
       - 'nextjs: scripts/consumers/template/src/hooks.mts#createMemoryIdempotencyStore'
   - id: CHK-077
     tests:
-      - 'nextjs: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'nextjs: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'nextjs: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - 'nextjs: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
-      - 'api-platform: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'api-platform: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'api-platform: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
   - id: CHK-078
     tests:
@@ -43,7 +43,7 @@ proofs:
       - "api-platform: php/symfony/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARightCarriesItsGeneratedParamsClass"
       - "api-platform: php/symfony/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARuleCarriesItsGeneratedParamsClass"
       - "api-platform: php/symfony/tests/TypedRequirementParamsTest.php#testTheDecideRequestOfARightWithoutParamsCarriesNone"
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
+      - "api-platform: crates/gen-api-platform/tests/symfony_files.rs#every_other_file_is_the_symfony_target_s"
   - id: CHK-099
     tests:
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks/cli/01-transcript.json#hookCheck'
@@ -65,7 +65,7 @@ proofs:
       - 'api-platform: crates/writer/tests/writer/check_generated_paths.rs#an_unsafe_path_is_refused_by_name_and_never_clashes_with_a_later_one'
   - id: CHK-103
     tests:
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testASecondRunUnderAnotherTimeZoneWritesTheSameTree"
+      - "api-platform: crates/cli/tests/generation_environment.rs#another_time_zone_and_locale_give_the_same_bytes"
       - 'api-platform: fixtures/expected/cli/native-api-platform-tasks/cli/02-transcript.json#match the committed ones'
       - "nextjs: scripts/determinism/generation-matrix.test.ts#generation determinism nextjs generates the same bytes on every run, under another TZ and LANG, and from the included form"
   - id: CHK-155
@@ -75,29 +75,29 @@ proofs:
       - 'api-platform: fixtures/expected/native/api-platform/tasks/app/Generated/Api/.seampact-manifest.json#Symfony/TasksControllerPass.php'
       - "api-platform: php/symfony/tests/GeneratedPlacementTest.php#testTheLoaderServesItsOwnApiAndRegistersALiteralSegmentBeforeAPlaceholder"
       - "api-platform: php/symfony/tests/GeneratedPlacementTest.php#testTheControllerPassRunsBeforeTheControllerLocatorIsBuilt"
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
+      - "api-platform: crates/gen-api-platform/tests/symfony_files.rs#every_other_file_is_the_symfony_target_s"
   - id: CHK-158
     tests:
       - "api-platform: php/symfony/tests/AbsentVersusNullTest.php#testAnAbsentMemberReachesTheHandlerAsAbsentAndAnExplicitNullAsNull"
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
+      - "api-platform: crates/gen-api-platform/tests/symfony_files.rs#every_other_file_is_the_symfony_target_s"
   - id: CHK-159
     tests:
       - "api-platform: php/symfony/tests/Runtime/InputConstraintTest.php#testAnObjectInPlaceOfAListIsATypeIssueAtTheMemberAndAnEmptyListPasses"
       - "api-platform: php/symfony/tests/Runtime/InputConstraintTest.php#testAnUnknownKeyIsAnIssueAtItsOwnPointerUnlessTheObjectKeepsIt"
       - "api-platform: php/symfony/tests/Runtime/InputConstraintTest.php#testAnIntegerTakesAWholeNumberInTheSafeRangeAndRefusesALargerOneAsItsBound"
       - "api-platform: php/codegen/tests/Runtime/WireCodecTest.php#testAnEmptyTableAndAnEmptyObjectAreWrittenAsBracesAndAnEmptyListAsBrackets"
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
+      - "api-platform: crates/gen-api-platform/tests/symfony_files.rs#every_other_file_is_the_symfony_target_s"
   - id: CHK-162
     tests:
       - "api-platform: php/symfony/tests/GeneratedPlacementTest.php#testEachAccessKindHasARequestMatcherServiceThatMatchesOnlyItsOperations"
       - "api-platform: php/symfony/tests/Runtime/ExceptionRolesTest.php#testAnHttpExceptionOf401403404429Or503TakesTheRoleOfItsStatus"
       - "api-platform: php/symfony/tests/Runtime/ExceptionRolesTest.php#testTheRateLimitersDelayComesBeforeTheResponsesRetryAfter"
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
+      - "api-platform: crates/gen-api-platform/tests/symfony_files.rs#every_other_file_is_the_symfony_target_s"
   - id: CHK-168
     tests:
       - "api-platform: php/symfony/tests/RedactionTest.php#testVarDumpShowsNoSecret"
       - "api-platform: php/symfony/tests/RedactionTest.php#testPrintRShowsNoSecret"
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"
+      - "api-platform: crates/gen-api-platform/tests/symfony_files.rs#every_other_file_is_the_symfony_target_s"
   - id: CHK-174
     tests:
       - "api-platform: php/api-platform/tests/OperationProcessorTest.php#testAProcessorRefusesARequestTheBoundaryDidNotAdmit"

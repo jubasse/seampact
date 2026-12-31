@@ -39,11 +39,11 @@ proofs:
   - id: CHK-077
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'spring-boot: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'spring-boot: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'spring-boot: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
-      - 'laravel: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'laravel: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'laravel: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
-      - 'symfony: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'symfony: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'symfony: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
   - id: CHK-078
     fixtures: [fixtures/golden/reference]
@@ -72,10 +72,10 @@ proofs:
     fixtures: [fixtures/golden/reference]
     tests:
       - 'spring-boot: fixtures/expected/cli/native-spring-boot-tasks/cli/02-transcript.json#match the committed ones'
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootGoldenTest.kt#generatesTheSameTreeUnderAnotherTimeZoneAndLocale'
-      - 'laravel: php/laravel/tests/GoldenTest.php#testASecondRunUnderAnotherTimeZoneWritesTheSameTree'
+      - 'spring-boot: crates/cli/tests/generation_environment.rs#another_time_zone_and_locale_give_the_same_bytes'
+      - 'laravel: crates/cli/tests/generation_environment.rs#another_time_zone_and_locale_give_the_same_bytes'
       - 'laravel: fixtures/expected/cli/native-laravel-tasks/cli/02-transcript.json#match the committed ones'
-      - 'symfony: php/symfony/tests/GoldenTest.php#testASecondRunUnderAnotherTimeZoneWritesTheSameTree'
+      - 'symfony: crates/cli/tests/generation_environment.rs#another_time_zone_and_locale_give_the_same_bytes'
       - 'symfony: fixtures/expected/cli/native-symfony-tasks/cli/02-transcript.json#match the committed ones'
   - id: CHK-104
     tests:
@@ -151,7 +151,8 @@ proofs:
   - id: CHK-168
     tests:
       - 'spring-boot: jvm/seampact-spring-runtime/src/generatedCode/java/com/example/redaction/GoldenRedactionTest.java#credentialsRecordHidesEveryMember'
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootGoldenTest.kt#redactsSensitiveScalarsInParamsAndArrayItems'
+      - 'spring-boot: crates/gen-spring-boot/tests/redaction.rs#a_sensitive_scalar_in_array_items_is_redacted'
+      - 'spring-boot: crates/gen-spring-boot/tests/redaction.rs#a_sensitive_path_parameter_is_redacted'
       - 'spring-boot: jvm/seampact-hooks/src/test/java/io/github/jubasse/seampact/hooks/RedactedToStringTest.java#requestViewHidesHeaderValues'
       - 'laravel: php/laravel/tests/RedactionTest.php#testVarDumpShowsNoSecret'
       - 'laravel: php/laravel/tests/RedactionTest.php#testPrintRShowsNoSecret'

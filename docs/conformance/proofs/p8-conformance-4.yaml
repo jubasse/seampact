@@ -34,6 +34,7 @@ proofs:
     fixtures: [packages/core/spec/schemas/ir/examples/unknown-kind-and-feature.ir.json]
     tests:
       - 'core: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'core: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'core: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - 'core: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
   - id: CHK-095

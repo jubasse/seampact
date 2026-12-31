@@ -43,19 +43,19 @@ proofs:
   - id: CHK-077
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'nestjs: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'nestjs: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'nestjs: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - 'nestjs: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
-      - 'fastify: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'fastify: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'fastify: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - 'fastify: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
-      - 'express: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'express: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'express: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - 'express: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
-      - 'adonis: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'adonis: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'adonis: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - 'adonis: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
-      - 'hono: crates/ir/src/support.rs#an_unsupported_version_is_returned_alone_with_the_json_text_found'
+      - 'hono: crates/generators/tests/registry.rs#every_generator_refuses_a_newer_ir_version_and_revision'
       - 'hono: crates/ir/src/support.rs#lists_that_are_missing_or_not_arrays_are_named_and_the_rest_is_still_checked'
       - 'hono: crates/generators/tests/registry.rs#every_generator_but_laravel_refuses_the_relationships_feature_by_name'
   - id: CHK-078
