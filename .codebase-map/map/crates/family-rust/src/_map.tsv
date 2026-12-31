@@ -9,12 +9,9 @@ sym	crates/family-rust/src/access_types.rs	AccessTypes	struct	pub(crate)
 sym	crates/family-rust/src/access_types.rs	AccessTypes.new	method	pub(crate)		
 sym	crates/family-rust/src/access_types.rs	AccessTypes.principal	method	pub(crate)		The caller of `operations`; none when they are all public.
 sym	crates/family-rust/src/access_types.rs	AccessTypes.scopes	method	pub(crate)	3	The scopes in `resolved`, a list per operation, in the order first met.
-sym	crates/family-rust/src/access_types.rs	Presence	enum	pub(crate)		Whether a value is there on each operation that reads it.
-sym	crates/family-rust/src/access_types.rs	Presence.always_if	method	pub(crate)		
-sym	crates/family-rust/src/access_types.rs	Presence.wrap	method	pub(crate)		`type_text`, an `Option` for a value that may be missing.
 sym	crates/family-rust/src/access_types.rs	PrincipalType	struct	pub(crate)		The caller of some operations.
 sym	crates/family-rust/src/access_types.rs	ScopeUse	struct	pub(crate)		A scope some operations resolve.
-sym	crates/family-rust/src/access_types.rs	scope_ids	function	pub(crate)		The scopes `operation` resolves, in its order.
+sym	crates/family-rust/src/access_types.rs	optional_unless_always	function	pub(crate)		`type_text`, an `Option` for a value that may be missing.
 sym	crates/family-rust/src/access_types.rs	write_scope_type	function	pub(crate)		Writes the associated type `type_name` of a trait of the app: its value of the scope `id`.
 file	crates/family-rust/src/contract_module.rs	The `contract` module: what the contract says of the api and of each operation, as the tables the runtime's steps read.
 sym	crates/family-rust/src/contract_module.rs	Addition	struct	private	2	A call `value.method(argument)`, which adds to a table's value.

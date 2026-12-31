@@ -1,9 +1,10 @@
 //! The context of each operation: the caller and the resolved scopes, as its handler receives them.
 
+use seampact_code_model::scope_ids;
 use seampact_ir::Operation;
 
 use super::OperationsModule;
-use crate::access_types::scope_ids;
+use crate::access_types::optional_unless_always;
 use crate::rust_names::OperationOutcomeNames;
 use crate::rust_writer::RustWriter;
 
@@ -20,7 +21,7 @@ impl OperationsModule<'_> {
             fields.push((
                 "Who calls.",
                 "principal",
-                principal.presence.wrap(principal.type_text),
+                optional_unless_always(principal.presence, principal.type_text),
             ));
         }
 
@@ -32,7 +33,7 @@ impl OperationsModule<'_> {
             fields.push((
                 "The app's value of the scope.",
                 scope.names.field.as_str(),
-                scope.presence.wrap(value.clone()),
+                optional_unless_always(scope.presence, value.clone()),
             ));
             parameters.push(value.clone());
         }

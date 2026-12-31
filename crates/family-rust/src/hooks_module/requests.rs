@@ -1,26 +1,24 @@
 //! What each hook is asked: a struct that borrows from the request.
 
-use seampact_code_model::{RequirementName, is_nullable};
-use seampact_ir::{
-    FieldRight, Identity, Operation, ProofPlacement, Requirement, Right, RightSubject, Rule,
-    RuleProof, Schema, Scheme, SchemeId, Scope, ScopeId, SignatureVerify, TypeUse, ValueSource,
-    ValueSourceIn,
+use seampact_code_model::{
+    AccessPresence, RequirementName, is_nullable, refuse_other_scopes, refuse_scope_sources,
+    refuse_several_principals, right_asks, scope_ids, subject_presence,
 };
-use seampact_json::pointer_segments;
+use seampact_ir::{
+    Identity, Operation, ProofPlacement, Requirement, Right, RightSubject, Rule, RuleProof, Scheme,
+    SchemeId, Scope, SignatureVerify, TypeUse,
+};
 use seampact_plan::server_forms::Delivery;
 use seampact_target::IrLocation;
 
 use super::HooksModule;
-use crate::access_types::{Presence, ScopeUse, scope_ids};
+use crate::access_types::{ScopeUse, optional_unless_always};
 use crate::rust_names::HookMethodNames;
 use crate::rust_types::TEXT;
 use crate::rust_writer::RustWriter;
 
 /// The type of a text a question borrows.
 const BORROWED_TEXT: &str = "&'request str";
-
-/// The segment of a field pointer that stands for each item of a list or each value of a map.
-pub const EACH_VALUE: &str = "*";
 
 /// The struct a hook is asked with.
 pub struct HookRequest {
@@ -48,7 +46,7 @@ pub struct HookRequestField {
     name: String,
     /// The type of its value.
     type_text: String,
-    presence: Presence,
+    presence: AccessPresence,
 }
 
 impl HookRequestField {
@@ -82,9 +80,9 @@ impl HookRequestField {
         };
 
         match (self.presence, value) {
-            (Presence::Always, value) => value,
-            (Presence::Sometimes, Some(value)) => Some(format!("Some({value})")),
-            (Presence::Sometimes, None) => Some("None".to_owned()),
+            (AccessPresence::Always, value) => value,
+            (AccessPresence::Sometimes, Some(value)) => Some(format!("Some({value})")),
+            (AccessPresence::Sometimes, None) => Some("None".to_owned()),
         }
     }
 }
@@ -120,7 +118,10 @@ impl HookRequest {
             |body| {
                 for field in &self.fields {
                     body.line(&format!("/// {}", field.comment));
-                    body.field(&field.name, &field.presence.wrap(field.type_text.clone()));
+                    body.field(
+                        &field.name,
+                        &optional_unless_always(field.presence, field.type_text.clone()),
+                    );
                 }
             },
         );
@@ -128,12 +129,12 @@ impl HookRequest {
 
     /// Adds a field every operation fills.
     fn add(&mut self, name: &str, type_text: impl Into<String>, comment: &str) {
-        self.add_when(Presence::Always, name, type_text, comment);
+        self.add_when(AccessPresence::Always, name, type_text, comment);
     }
 
     fn add_when(
         &mut self,
-        presence: Presence,
+        presence: AccessPresence,
         name: &str,
         type_text: impl Into<String>,
         comment: &str,
@@ -155,8 +156,8 @@ impl HookRequest {
                 &scope.names.field,
                 format!("&'request {value}"),
                 match scope.presence {
-                    Presence::Always => "The app's value of the scope.",
-                    Presence::Sometimes => {
+                    AccessPresence::Always => "The app's value of the scope.",
+                    AccessPresence::Sometimes => {
                         "The app's value of the scope, on an operation that has it."
                     }
                 },
@@ -164,16 +165,6 @@ impl HookRequest {
             self.scope_values.push(value.clone());
         }
     }
-}
-
-/// One ask of a right by an operation.
-struct RightAsk<'run> {
-    operation: &'run Operation,
-    source: Option<&'run ValueSource>,
-    has_params: bool,
-    /// The field the right guards, when it guards one.
-    field_right: Option<&'run FieldRight>,
-    at: IrLocation,
 }
 
 impl<'run> HooksModule<'run> {
@@ -268,7 +259,7 @@ impl<'run> HooksModule<'run> {
         let at = IrLocation::root().below(&["scopes", id]);
         let mut request = self.request(format!("Which is the scope `{id}` of the path?"));
 
-        self.refuse_scope_sources(id);
+        refuse_scope_sources(self.ir, id, self.refusals);
         request.add(
             "id",
             self.borrowed(&scope.id_schema, &at.below(&["idSchema"])),
@@ -290,24 +281,6 @@ impl<'run> HooksModule<'run> {
         request
     }
 
-    /// Refuses each id of the scope `id` that is not in the path.
-    fn refuse_scope_sources(&mut self, id: &str) {
-        for (operation_index, operation) in self.ir.operations.iter().enumerate() {
-            let at = IrLocation::operation_location(operation_index, operation.id.clone());
-
-            for (index, scope) in operation.scopes.iter().enumerate() {
-                if scope.scope.as_str() == id && scope.source.r#in != ValueSourceIn::Path {
-                    self.refusals.waiting(
-                        "scope.source",
-                        &format!("A scope id read from '{}'", scope.source.r#in),
-                        &at.below_index("scopes", index).below(&["source"]),
-                        Delivery::AfterOneZero,
-                    );
-                }
-            }
-        }
-    }
-
     pub(super) fn right_request(
         &mut self,
         asked: &RequirementName<'run>,
@@ -315,20 +288,22 @@ impl<'run> HooksModule<'run> {
     ) -> HookRequest {
         let id = asked.name.as_str();
         let at = IrLocation::root().below(&["rights", id]);
-        let asks = self.right_asks(id);
+        let asks = right_asks(self.ir, id);
         let mut request = self.request(format!("Does the caller have the right `{id}`?"));
 
         self.add_principal(&mut request, "right", id, &asked.operations, &at);
 
-        let has_params = Presence::always_if(asks.iter().all(|ask| ask.has_params));
+        let has_params = AccessPresence::always_if(asks.iter().all(|ask| ask.has_params));
 
         self.add_params(&mut request, asked, has_params);
 
         match &right.subject {
             RightSubject::NoSubject(_) => {}
-            RightSubject::Scope(subject) => self.refuse_other_scopes(&subject.scope, &asks),
+            RightSubject::Scope(subject) => {
+                refuse_other_scopes(&subject.scope, &asks, self.refusals);
+            }
             RightSubject::Resource(subject) => {
-                let presence = self.subject_presence(&asks);
+                let presence = subject_presence(self.ir, &asks, self.refusals);
                 let type_text =
                     self.borrowed(&subject.id_schema, &at.below(&["subject", "idSchema"]));
 
@@ -361,7 +336,7 @@ impl<'run> HooksModule<'run> {
     ) -> HookRequest {
         let id = asked.name.as_str();
         let at = IrLocation::root().below(&["rules", id]);
-        let has_params = Presence::always_if(
+        let has_params = AccessPresence::always_if(
             asked
                 .operations
                 .iter()
@@ -405,22 +380,15 @@ impl<'run> HooksModule<'run> {
             return;
         };
 
-        if principal.schemas.len() > 1 {
-            self.refusals.waiting(
-                &format!("{kind}.principals"),
-                &format!("The {kind} '{id}', which callers of different principals ask,"),
-                at,
-                Delivery::Consumer,
-            );
-        }
+        refuse_several_principals(&principal.schemas, kind, id, at, self.refusals);
 
         request.add_when(
             principal.presence,
             "principal",
             format!("&'request {}", principal.type_text),
             match principal.presence {
-                Presence::Always => "The caller.",
-                Presence::Sometimes => "The caller, none for a guest.",
+                AccessPresence::Always => "The caller.",
+                AccessPresence::Sometimes => "The caller, none for a guest.",
             },
         );
     }
@@ -429,7 +397,7 @@ impl<'run> HooksModule<'run> {
     fn add_proof(&mut self, request: &mut HookRequest, proof: &RuleProof, at: &IrLocation) {
         match &proof.r#in {
             ProofPlacement::Body => {
-                let presence = Presence::always_if(!is_nullable(&proof.schema));
+                let presence = AccessPresence::always_if(!is_nullable(&proof.schema));
 
                 request.add_when(
                     presence,
@@ -454,7 +422,7 @@ impl<'run> HooksModule<'run> {
         &mut self,
         request: &mut HookRequest,
         asked: &RequirementName<'_>,
-        presence: Presence,
+        presence: AccessPresence,
     ) {
         if let Some(params) = &asked.params {
             let type_text = self
@@ -476,185 +444,6 @@ impl<'run> HooksModule<'run> {
         request.add_scopes(&self.access.scopes(&resolved));
     }
 
-    fn right_asks(&self, id: &str) -> Vec<RightAsk<'run>> {
-        let mut asks = Vec::new();
-
-        for (index, operation) in self.ir.operations.iter().enumerate() {
-            let at = IrLocation::operation_location(index, operation.id.clone());
-
-            for (index, requirement) in operation.requires.iter().enumerate() {
-                if let Requirement::Right(right) = requirement
-                    && right.right.as_str() == id
-                {
-                    asks.push(RightAsk {
-                        operation,
-                        source: right.subject.as_ref().map(|subject| &subject.source),
-                        has_params: right.params.is_some(),
-                        field_right: None,
-                        at: at.below_index("requires", index),
-                    });
-                }
-            }
-
-            for (index, field_right) in operation.field_rights.iter().enumerate() {
-                if field_right.right.as_str() == id {
-                    asks.push(field_right_ask(
-                        operation,
-                        field_right,
-                        at.below_index("fieldRights", index),
-                    ));
-                }
-            }
-        }
-
-        asks
-    }
-
-    /// Refuses each ask whose subject is not the resolved scope the request holds.
-    fn refuse_other_scopes(&mut self, scope_id: &ScopeId, asks: &[RightAsk<'_>]) {
-        for ask in asks {
-            let is_resolved_scope = ask.source.is_some_and(|source| {
-                source.r#in == ValueSourceIn::Scope
-                    && source.name.as_deref() == Some(scope_id.as_str())
-            });
-
-            if !is_resolved_scope {
-                self.refusals.waiting(
-                    "right.subject.source",
-                    &format!("A right on the scope '{scope_id}' asked of another value"),
-                    &ask.at.below(&["subject", "source"]),
-                    Delivery::Consumer,
-                );
-            }
-        }
-    }
-
-    /// Whether each of `asks` has the id of its subject.
-    fn subject_presence(&mut self, asks: &[RightAsk<'_>]) -> Presence {
-        let mut is_always_there = true;
-
-        for ask in asks {
-            is_always_there &= self.has_subject(ask);
-        }
-
-        Presence::always_if(is_always_there)
-    }
-
-    /// Whether each request that brings `ask` has the id of its subject.
-    fn has_subject(&mut self, ask: &RightAsk<'_>) -> bool {
-        let Some(source) = ask.source else {
-            return false;
-        };
-        let operation = ask.operation;
-        let name = source.name.as_deref().unwrap_or_default();
-        let source_at = ask.at.below(&["subject", "source", "in"]);
-
-        match &source.r#in {
-            ValueSourceIn::Path | ValueSourceIn::Scope => true,
-            ValueSourceIn::Query => is_required_param(&operation.params.query, name),
-            ValueSourceIn::Header => is_required_param(&operation.params.header, name),
-            ValueSourceIn::Body => operation.input.as_ref().is_some_and(|input| {
-                matches!(&input.schema, TypeUse::Ref(body)
-                    if !is_nullable(&input.schema) && self.has_member(body.schema.as_str(), name))
-            }),
-            ValueSourceIn::Principal => self
-                .access
-                .principal(&[operation], self.refusals)
-                .is_some_and(|principal| {
-                    principal.presence == Presence::Always
-                        && principal
-                            .schemas
-                            .iter()
-                            .all(|schema| self.has_member(schema.as_str(), name))
-                }),
-            ValueSourceIn::HolderField => ask
-                .field_right
-                .is_some_and(|field_right| self.has_holder_member(field_right, name)),
-            ValueSourceIn::Host
-            | ValueSourceIn::Subdomain
-            | ValueSourceIn::Address
-            | ValueSourceIn::Resolver => {
-                self.refusals.waiting(
-                    "right.subject.source",
-                    &format!("The subject of a right read from '{}'", source.r#in),
-                    &source_at,
-                    Delivery::Consumer,
-                );
-
-                false
-            }
-            ValueSourceIn::Unknown(unknown) => {
-                self.refusals.unknown_value(&source_at, unknown.as_str());
-
-                false
-            }
-        }
-    }
-
-    /// Whether every object that holds the field of `field_right` has the member `name`.
-    fn has_holder_member(&self, field_right: &FieldRight, name: &str) -> bool {
-        pointer_segments(&field_right.pointer).is_some_and(|segments| {
-            self.every_holder_has(field_right.schema.as_str(), &segments, name)
-        })
-    }
-
-    /// Whether every object in a value of the schema `schema_id` that holds the field `segments` lead to has the member
-    /// `name`.
-    fn every_holder_has(&self, schema_id: &str, segments: &[String], name: &str) -> bool {
-        let Some((segment, rest)) = segments.split_first() else {
-            return false;
-        };
-
-        match self.ir.schemas.get(schema_id) {
-            Some(Schema::Object(_)) if rest.is_empty() => self.has_member(schema_id, name),
-            Some(Schema::Object(object)) => object
-                .properties
-                .iter()
-                .find(|property| property.name == *segment)
-                .is_some_and(|property| self.every_held_has(&property.r#type, rest, name)),
-            Some(Schema::Map(map)) => {
-                segment == EACH_VALUE && self.every_held_has(&map.values, rest, name)
-            }
-            Some(Schema::Union(union)) => union
-                .variants
-                .iter()
-                .all(|variant| self.every_holder_has(variant.schema.as_str(), segments, name)),
-            Some(Schema::Unknown(_)) | None => false,
-        }
-    }
-
-    /// The same for a value of `type_use`, in which `*` stands for each item of a list.
-    fn every_held_has(&self, type_use: &TypeUse, segments: &[String], name: &str) -> bool {
-        match type_use {
-            TypeUse::Array(list) => segments.split_first().is_some_and(|(segment, rest)| {
-                segment == EACH_VALUE && self.every_held_has(&list.items, rest, name)
-            }),
-            TypeUse::Ref(held) => self.every_holder_has(held.schema.as_str(), segments, name),
-            TypeUse::Scalar(_)
-            | TypeUse::Enum(_)
-            | TypeUse::Opaque(_)
-            | TypeUse::File(_)
-            | TypeUse::Unknown(_) => false,
-        }
-    }
-
-    /// Whether every value of the schema `schema_id` has the member `name`.
-    fn has_member(&self, schema_id: &str, name: &str) -> bool {
-        match self.ir.schemas.get(schema_id) {
-            Some(Schema::Object(object)) => object.properties.iter().any(|property| {
-                property.name == name
-                    && !property.optional
-                    && property.default.is_none()
-                    && !is_nullable(&property.r#type)
-            }),
-            Some(Schema::Union(union)) => union
-                .variants
-                .iter()
-                .all(|variant| self.has_member(variant.schema.as_str(), name)),
-            Some(Schema::Map(_) | Schema::Unknown(_)) | None => false,
-        }
-    }
-
     /// The type of a value of `type_use` the request lends to a hook.
     fn borrowed(&mut self, type_use: &TypeUse, at: &IrLocation) -> String {
         let plain = self.types.plain_type(type_use, at, self.refusals);
@@ -665,24 +454,4 @@ impl<'run> HooksModule<'run> {
             _ => format!("&'request {plain}"),
         }
     }
-}
-
-fn field_right_ask<'run>(
-    operation: &'run Operation,
-    field_right: &'run FieldRight,
-    at: IrLocation,
-) -> RightAsk<'run> {
-    RightAsk {
-        operation,
-        source: field_right.subject.as_ref().map(|subject| &subject.source),
-        has_params: field_right.params.is_some(),
-        field_right: Some(field_right),
-        at,
-    }
-}
-
-fn is_required_param(params: &[seampact_ir::Param], name: &str) -> bool {
-    params
-        .iter()
-        .any(|param| param.name == name && param.required)
 }

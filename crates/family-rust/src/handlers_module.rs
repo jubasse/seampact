@@ -1,8 +1,9 @@
 //! The `handlers` module: a trait per resource, with the method the app writes for each of its operations.
 
+use seampact_code_model::scope_ids;
 use seampact_ir::{ContractIr, Operation};
 
-use crate::access_types::{AccessTypes, scope_ids, write_scope_type};
+use crate::access_types::{AccessTypes, write_scope_type};
 use crate::doc_comment::declaration_comment;
 use crate::rust_names::{EndpointsNames, RustNames};
 use crate::rust_writer::RustWriter;

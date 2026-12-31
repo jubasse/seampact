@@ -4,6 +4,7 @@
 //! its language's [`LanguageRules`] ([`PHP`], [`PYTHON`], [`JAVA`]); the 1.x layout of each
 //! language is kept until its formatting change.
 
+mod access_facts;
 mod api_declarations;
 mod api_interface;
 mod api_layout;
@@ -23,6 +24,11 @@ mod string_literal;
 mod tree;
 mod type_mapping;
 
+pub use access_facts::{
+    AccessPresence, EACH_VALUE, PrincipalFacts, RightAsk, principal_facts, refuse_other_scopes,
+    refuse_scope_sources, refuse_several_principals, right_asks, scope_ids, scope_presences,
+    subject_presence,
+};
 pub use api_declarations::declaration_parts::{
     class_declaration, class_members, doc_lines, interface_declaration, method, parameter,
     positional, public_constant, public_method, self_constant, this_member,

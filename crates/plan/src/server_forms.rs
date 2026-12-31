@@ -39,6 +39,7 @@ pub use operation_member_refusals::{
 };
 pub use param_location::param_location;
 pub use pending_form::{Delivery, FormArrival, FormRelease, PendingForm, refuse_pending_form};
+pub use reader::read_signature_scheme;
 pub use redacted_members::{REDACTED, is_sensitive};
 pub use refusals::{
     ABSOLUTE_URLS_FIX, ARTEFACT_SWITCH_FIX, ERROR_NO_STORE_FIX, EXTENSION_KEYS_FIX, OPERATION_FIX,

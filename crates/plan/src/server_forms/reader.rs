@@ -9,6 +9,8 @@ mod path_segments;
 mod record_wire;
 mod types;
 
+pub use access::read_signature_scheme;
+
 use std::collections::HashSet;
 
 use indexmap::{IndexMap, IndexSet};

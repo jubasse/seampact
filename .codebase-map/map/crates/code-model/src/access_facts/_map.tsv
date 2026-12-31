@@ -1,0 +1,24 @@
+dir	crates/code-model/src/access_facts		
+file	crates/code-model/src/access_facts/held_members.rs	Whether the objects a contract names, or those a field pointer leads to, always have a member.
+sym	crates/code-model/src/access_facts/held_members.rs	EACH_VALUE	constant	pub		The segment of a field pointer that stands for each item of a list or each value of a map.
+sym	crates/code-model/src/access_facts/held_members.rs	every_held_has	function	private	3	The same for a value of `type_use`, in which `*` stands for each item of a list.
+sym	crates/code-model/src/access_facts/held_members.rs	every_holder_has	function	private	2	Whether every object in a value of the schema `schema_id` that holds the field `segments` lead to has the member `name`.
+sym	crates/code-model/src/access_facts/held_members.rs	has_holder_member	function	pub(super)		Whether every object that holds the field of `field_right` has the member `name`.
+sym	crates/code-model/src/access_facts/held_members.rs	has_member	function	pub(super)	2	Whether every value of the schema `schema_id` has the member `name`.
+file	crates/code-model/src/access_facts/presence.rs	Whether the caller and each resolved scope are there on every operation that reads them.
+sym	crates/code-model/src/access_facts/presence.rs	AccessPresence	enum	pub		Whether a value is there on each operation that reads it.
+sym	crates/code-model/src/access_facts/presence.rs	AccessPresence.always_if	method	pub		`Always` for a value nothing lets be missing.
+sym	crates/code-model/src/access_facts/presence.rs	PrincipalFacts	struct	pub		The caller of some operations.
+sym	crates/code-model/src/access_facts/presence.rs	principal_facts	function	pub		The caller of `operations`; none when they are all public.
+sym	crates/code-model/src/access_facts/presence.rs	refuse_several_principals	function	pub		Refuses the right or rule `id`, of the `kind` given, asked by callers of different principals: its hook has no one type for them.
+sym	crates/code-model/src/access_facts/presence.rs	scope_ids	function	pub		The scopes `operation` resolves, in its order.
+sym	crates/code-model/src/access_facts/presence.rs	scope_presences	function	pub		Each scope of `resolved`, a list per operation, in the order first met.
+file	crates/code-model/src/access_facts/right_asks.rs	How the operations ask a right, and what each ask tells a hook of its subject.
+sym	crates/code-model/src/access_facts/right_asks.rs	RightAsk	struct	pub		One ask of a right by an operation.
+sym	crates/code-model/src/access_facts/right_asks.rs	field_right_ask	function	private	2	
+sym	crates/code-model/src/access_facts/right_asks.rs	has_subject	function	private	2	Whether each request that brings `ask` has the id of its subject.
+sym	crates/code-model/src/access_facts/right_asks.rs	is_required_param	function	private	3	
+sym	crates/code-model/src/access_facts/right_asks.rs	refuse_other_scopes	function	pub		Refuses each ask whose subject is not the resolved scope the request holds.
+sym	crates/code-model/src/access_facts/right_asks.rs	refuse_scope_sources	function	pub		Refuses each id of the scope `scope_id` that is not in the path.
+sym	crates/code-model/src/access_facts/right_asks.rs	right_asks	function	pub		The asks of the right `right_id`, by the requirements and the field rights of each operation.
+sym	crates/code-model/src/access_facts/right_asks.rs	subject_presence	function	pub		Whether each of `asks` has the id of its subject.

@@ -1,9 +1,9 @@
 //! What the router needs of one operation, and the refusal of the forms it does not serve yet.
 
 use indexmap::IndexMap;
-use seampact_code_model::principal_schema;
+use seampact_code_model::{EACH_VALUE, principal_schema};
 use seampact_family_rust::{
-    EACH_VALUE, HookMethodNames, HookRequest, OperationOutcomeNames, RustNames, ScopeValueNames,
+    HookMethodNames, HookRequest, OperationOutcomeNames, RustNames, ScopeValueNames,
     takes_input_rules,
 };
 use seampact_ir::{

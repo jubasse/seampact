@@ -1,6 +1,6 @@
 //! The variant of a union that sends a member without the restriction another variant puts on it.
 
-use seampact_family_rust::EACH_VALUE;
+use seampact_code_model::EACH_VALUE;
 use seampact_ir::{ContractIr, Schema, TypeUse};
 
 /// The variant of a union whose member at the end of `segments` below `schema_id` asks no right. The router finds the

@@ -16,7 +16,7 @@ use crate::doc_comment::doc_comment;
 use crate::rust_names::{HookMethodNames, RustNames};
 use crate::rust_types::RustTypes;
 use crate::rust_writer::RustWriter;
-pub use requests::{EACH_VALUE, HookRequest, HookRequestField, HookValue};
+pub use requests::{HookRequest, HookRequestField, HookValue};
 
 /// `Future` is imported for an app whose edition has it in no prelude.
 const IMPORTS: &str = "\
