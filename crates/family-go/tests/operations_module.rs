@@ -174,53 +174,7 @@ fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[Strin
     for operation in names.operations.values() {
         let input = &operation.input;
 
-        writer.blank_line();
-        writer.line(&format!("// Read{input} reads the {input} of a request."));
-        writer.block(
-            &format!("func Read{input}(x *seampact.Exchange, issues *seampact.Issues) {input}"),
-            |body| {
-                body.line(&format!("var input {input}"));
-                body.blank_line();
-                body.line("input.read(x, issues)");
-                body.blank_line();
-                body.line("return input");
-            },
-        );
-
-        writer.blank_line();
-        writer.line(&format!(
-            "// Access{input} is the {input} of a request once the hooks let its caller through."
-        ));
-        writer.block(
-            &format!(
-                "func Access{input}(c *http.Request, x *seampact.Exchange, hooks Hooks) ({input}, error)"
-            ),
-            |body| {
-                body.line(&format!("var input {input}"));
-                body.blank_line();
-                body.line("err := input.access(c, x, hooks)");
-                body.blank_line();
-                body.line("return input, err");
-            },
-        );
-
-        writer.blank_line();
-        writer.line(&format!(
-            "// Check{input} is the {input} of a request its access steps let in, once it is checked."
-        ));
-        writer.block(
-            &format!(
-                "func Check{input}(c *http.Request, x *seampact.Exchange, hooks Hooks) ({input}, error)"
-            ),
-            |body| {
-                body.line(&format!("input, err := Access{input}(c, x, hooks)"));
-                body.block("if err != nil", |stopped| stopped.line("return input, err"));
-                body.blank_line();
-                body.line("err = input.check(c, x, hooks)");
-                body.blank_line();
-                body.line("return input, err");
-            },
-        );
+        input_doors(input, &mut writer);
 
         let result = &operation.result;
         let (first, others) = result.split_at_checked(1).unwrap_or((result, ""));
@@ -249,6 +203,57 @@ fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[Strin
     }
 
     go_file(PACKAGE.name, &[], &imports, writer)
+}
+
+/// The functions that run the steps of one operation, each up to the one it is named after.
+fn input_doors(input: &str, writer: &mut GoWriter) {
+    writer.blank_line();
+    writer.line(&format!("// Read{input} reads the {input} of a request."));
+    writer.block(
+        &format!("func Read{input}(x *seampact.Exchange, issues *seampact.Issues) {input}"),
+        |body| {
+            body.line(&format!("var input {input}"));
+            body.blank_line();
+            body.line("input.read(x, issues)");
+            body.blank_line();
+            body.line("return input");
+        },
+    );
+
+    writer.blank_line();
+    writer.line(&format!(
+        "// Access{input} is the {input} of a request once the hooks let its caller through."
+    ));
+    writer.block(
+        &format!(
+            "func Access{input}(c *http.Request, x *seampact.Exchange, hooks Hooks) ({input}, error)"
+        ),
+        |body| {
+            body.line(&format!("var input {input}"));
+            body.blank_line();
+            body.line("err := input.access(c, x, hooks)");
+            body.blank_line();
+            body.line("return input, err");
+        },
+    );
+
+    writer.blank_line();
+    writer.line(&format!(
+        "// Check{input} is the {input} of a request its access steps let in, once it is checked."
+    ));
+    writer.block(
+        &format!(
+            "func Check{input}(c *http.Request, x *seampact.Exchange, hooks Hooks) ({input}, error)"
+        ),
+        |body| {
+            body.line(&format!("input, err := Access{input}(c, x, hooks)"));
+            body.block("if err != nil", |stopped| stopped.line("return input, err"));
+            body.blank_line();
+            body.line("err = input.check(c, x, hooks)");
+            body.blank_line();
+            body.line("return input, err");
+        },
+    );
 }
 
 fn param(name: &str, type_use: &Value, required: bool) -> Value {
@@ -402,7 +407,7 @@ fn clamp_the_limit(document: &mut Value, id: &str) -> TestResult {
 
     for param in json_items_at_mut(list, "/params/query")? {
         if param["name"] == "limit" {
-            param["type"]["refinements"] = json!({ "minimum": "1" });
+            *json_at_mut(param, "/type/refinements")? = json!({ "minimum": "1" });
         }
     }
 
