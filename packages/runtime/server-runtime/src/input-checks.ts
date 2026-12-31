@@ -81,7 +81,7 @@ export async function checkRestrictedInput(
 
   if (inputRights.length === 0 || !isPlainObject(input) || input.body === undefined) return input;
 
-  let body = input.body;
+  let body: unknown = input.body;
 
   for (const fieldRight of inputRights) {
     let stripped: Promise<boolean> | undefined;
