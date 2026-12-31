@@ -422,7 +422,6 @@ sym	packages/runtime/server-runtime/src/handler-reply.ts	JSON_MEDIA	constant	pri
 sym	packages/runtime/server-runtime/src/handler-reply.ts	NOT_MODIFIED	constant	private		
 sym	packages/runtime/server-runtime/src/handler-reply.ts	appendCacheHeaders	function	private	2	
 sym	packages/runtime/server-runtime/src/handler-reply.ts	declaredHandlerError	function	private	2	
-sym	packages/runtime/server-runtime/src/handler-reply.ts	dropDeniedField	function	private	2	Walks a field pointer (`/items/*/effort`, `*` for each array item) and removes the member from each holder the decider denies.
 sym	packages/runtime/server-runtime/src/handler-reply.ts	handlerReply	function	export		The reply of a handler's result, or the contract error it names; `input` is the validated request it answers.
 sym	packages/runtime/server-runtime/src/handler-reply.ts	ifNoneMatchHolds	function	private	2	
 sym	packages/runtime/server-runtime/src/handler-reply.ts	project	function	private	4	Keeps the declared members of each object, and drops a restricted output field the caller has no right to.
@@ -430,7 +429,6 @@ sym	packages/runtime/server-runtime/src/handler-reply.ts	projectObject	function	
 sym	packages/runtime/server-runtime/src/handler-reply.ts	projectPayload	function	private	3	The body shape is the item's: a list or page projects each item, a table each value under its id.
 sym	packages/runtime/server-runtime/src/handler-reply.ts	renderedBody	function	private	2	The projected payload in its format's envelope, or a page with the body and headers of its paging style.
 sym	packages/runtime/server-runtime/src/handler-reply.ts	successReply	function	private	2	
-sym	packages/runtime/server-runtime/src/handler-reply.ts	unescapePointer	function	private	2	
 sym	packages/runtime/server-runtime/src/handler-reply.ts	unexpectedPayload	function	private	3	
 file	packages/runtime/server-runtime/src/hono.ts	The Hono placement of the shared request checks (ADR 0020): `registerRoutes` wraps the app's `fetch` once with a request slot and the out...
 sym	packages/runtime/server-runtime/src/hono.ts	CLIENT_ADDRESS_EXAMPLE	constant	private		
@@ -482,8 +480,8 @@ file	packages/runtime/server-runtime/src/input-checks.ts	Steps 6 and 7 of the ch
 sym	packages/runtime/server-runtime/src/input-checks.ts	FORBIDDEN_ROLE	constant	private		
 sym	packages/runtime/server-runtime/src/input-checks.ts	checkRestrictedInput	function	export		Step 7: a restricted input field sent without its right is refused with its pointer, or stripped.
 sym	packages/runtime/server-runtime/src/input-checks.ts	forbiddenParams	function	private	2	The decider's params, with the restricted field's pointer when the code binds the `forbidden` role's data.
+sym	packages/runtime/server-runtime/src/input-checks.ts	isStrippedField	function	private	2	False when the caller has the right, true when the field is to strip; a field to reject throws its denial.
 sym	packages/runtime/server-runtime/src/input-checks.ts	servedLimitOf	function	private	2	The limit to hand over in place of the sent one, or undefined to keep the sent one.
-sym	packages/runtime/server-runtime/src/input-checks.ts	topLevelMember	function	export	2	The member a top-level pointer such as `/effort` names.
 sym	packages/runtime/server-runtime/src/input-checks.ts	validateRequestInput	function	export		Step 6: the validated input `{ path, query, headers, body }`, or a 400 with every issue.
 sym	packages/runtime/server-runtime/src/input-checks.ts	withSentVersion	function	private	2	The version header as the handler compares it: `"7"` and `W/"7"` both hand over `7`.
 sym	packages/runtime/server-runtime/src/input-checks.ts	withServedLimit	function	private	2	The paging limit the handler receives: the contract's default when the client sent none, and the clamped limit for a larger one under `ov...
@@ -858,6 +856,12 @@ sym	packages/runtime/server-runtime/src/response-headers.ts	encodedPathSegment	f
 sym	packages/runtime/server-runtime/src/response-headers.ts	successorLink	function	export	3	RFC 8288: `<target>; rel="<rel>"`, the target the successor's path with each param the request's param of the same name, its decoded valu...
 sym	packages/runtime/server-runtime/src/response-headers.ts	unreadableVersion	function	private	2	
 sym	packages/runtime/server-runtime/src/response-headers.ts	versionEntityTag	function	private	2	The item's version as a strong entity tag, `"7"`: the field's integer or text, as the client sends it back.
+file	packages/runtime/server-runtime/src/restricted-field.ts	Where a restricted field sits in a value: the walk of a field right's pointer that both the input step (step 7) and the output projection...
+sym	packages/runtime/server-runtime/src/restricted-field.ts	EACH_VALUE	constant	private		
+sym	packages/runtime/server-runtime/src/restricted-field.ts	FieldDenialTest	alias	export		Whether the caller is denied the field of this holder; asked only of an object that has the field.
+sym	packages/runtime/server-runtime/src/restricted-field.ts	unescapePointer	function	private	2	
+sym	packages/runtime/server-runtime/src/restricted-field.ts	withoutDeniedField	function	export		The value without the member a field pointer names, in each object the test denies.
+sym	packages/runtime/server-runtime/src/restricted-field.ts	withoutDeniedMember	function	private	2	
 file	packages/runtime/server-runtime/src/retry-after.ts	The delay a throttler's `Retry-After` names, read from the reply headers it set or the headers its exception carries, as the facts of the...
 sym	packages/runtime/server-runtime/src/retry-after.ts	ASCTIME_DATE	constant	private		
 sym	packages/runtime/server-runtime/src/retry-after.ts	CENTURY	constant	private		

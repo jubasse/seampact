@@ -154,7 +154,7 @@ export interface ScopeEntry {
 
 export interface FieldRightEntry {
   readonly direction: "input" | "output";
-  /** A top-level member of the schema, as `/effort`. */
+  // A member of the schema: `/effort`, or `/items/*/effort` where `*` is each array item or map value.
   readonly pointer: string;
   readonly right: string;
   readonly schema: string;

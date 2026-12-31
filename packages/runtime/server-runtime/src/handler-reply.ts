@@ -18,6 +18,7 @@ import { handlerPage, renderedPage } from "./page-reply.js";
 import { isPlainObject } from "./plain-object.js";
 import { CACHE_CONTROL_HEADER, NO_STORE_DIRECTIVE, WEAK_ETAG_PREFIX } from "./reply-headers.js";
 import { derivedResponseHeaders } from "./response-headers.js";
+import { withoutDeniedField } from "./restricted-field.js";
 import { sha256Base64Url } from "./sha256.js";
 
 const JSON_MEDIA = "application/json";
@@ -247,12 +248,12 @@ async function projectObject(
   shape: Extract<ValueShape, { kind: "object" }>,
   value: Readonly<Record<string, unknown>>,
   schema: string | undefined,
-): Promise<Record<string, unknown>> {
-  const projected: Record<string, unknown> = {};
+): Promise<unknown> {
+  const declared: Record<string, unknown> = {};
 
   for (const [member, memberShape] of Object.entries(shape.properties)) {
     if (Object.hasOwn(value, member)) {
-      projected[member] = await project(state, grant, memberShape, value[member]);
+      declared[member] = await project(state, grant, memberShape, value[member]);
     }
   }
 
@@ -260,10 +261,10 @@ async function projectObject(
     (fieldRight) => fieldRight.direction === "output" && fieldRight.schema === schema,
   );
 
-  for (const fieldRight of outputRights) {
-    const segments = fieldRight.pointer.split("/").slice(1).map(unescapePointer);
+  let permitted: unknown = declared;
 
-    await dropDeniedField(projected, segments, async (holder) => {
+  for (const fieldRight of outputRights) {
+    permitted = await withoutDeniedField(permitted, fieldRight.pointer, async (holder) => {
       const denial = await decide(state, grant, {
         kind: "right",
         name: fieldRight.right,
@@ -281,39 +282,5 @@ async function projectObject(
     });
   }
 
-  return projected;
-}
-
-// Walks a field pointer (`/items/*/effort`, `*` for each array item) and removes the member from each holder
-// the decider denies.
-async function dropDeniedField(
-  value: unknown,
-  segments: readonly string[],
-  isDenied: (holder: Readonly<Record<string, unknown>>) => Promise<boolean>,
-): Promise<void> {
-  const [segment, ...rest] = segments;
-
-  if (segment === undefined) return;
-
-  if (segment === "*") {
-    if (Array.isArray(value)) {
-      for (const item of value) await dropDeniedField(item, rest, isDenied);
-    }
-
-    return;
-  }
-
-  if (!isPlainObject(value) || !Object.hasOwn(value, segment)) return;
-
-  if (rest.length > 0) {
-    await dropDeniedField(value[segment], rest, isDenied);
-
-    return;
-  }
-
-  if (await isDenied(value)) delete value[segment];
-}
-
-function unescapePointer(segment: string): string {
-  return segment.replaceAll("~1", "/").replaceAll("~0", "~");
+  return permitted;
 }

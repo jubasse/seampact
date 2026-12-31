@@ -2,9 +2,10 @@
 // then restricted input fields.
 import { type AccessGrant, type CheckState, decide } from "./access-checks.js";
 import { ContractError, roleParams } from "./contract-error.js";
-import type { ContractRoute, PagingEntry } from "./contract-route.js";
+import type { ContractRoute, FieldRightEntry, PagingEntry } from "./contract-route.js";
 import { schemaInvalidError, validateRequest } from "./input-issues.js";
 import { isPlainObject } from "./plain-object.js";
+import { withoutDeniedField } from "./restricted-field.js";
 import { sentVersion } from "./version-header.js";
 
 const FORBIDDEN_ROLE = "forbidden";
@@ -78,43 +79,47 @@ export async function checkRestrictedInput(
     (fieldRight) => fieldRight.direction === "input",
   );
 
-  if (inputRights.length === 0 || !isPlainObject(input) || !isPlainObject(input.body)) return input;
+  if (inputRights.length === 0 || !isPlainObject(input) || input.body === undefined) return input;
 
-  const body: Record<string, unknown> = { ...input.body };
+  let body = input.body;
 
   for (const fieldRight of inputRights) {
-    const member = topLevelMember(fieldRight.pointer);
+    let stripped: Promise<boolean> | undefined;
 
-    if (!Object.hasOwn(body, member)) continue;
+    // The right is asked once, at the first place the field is sent: its answer holds for the whole body.
+    body = await withoutDeniedField(body, fieldRight.pointer, () => {
+      stripped ??= isStrippedField(state, grant, fieldRight);
 
-    const denial = await decide(state, grant, {
-      kind: "right",
-      name: fieldRight.right,
-      params: fieldRight.params,
-      subject: fieldRight.subject,
-      errors: fieldRight.errors,
-      purpose: { kind: "field", pointer: fieldRight.pointer, direction: "input" },
+      return stripped;
     });
-
-    if (denial === undefined) continue;
-
-    // A decider failure is a 500 reported to the hook, never a denial to strip or to render with the pointer.
-    if (denial.unexpectedCause !== undefined) throw denial;
-
-    if (fieldRight.inputPolicy === "strip") {
-      delete body[member];
-      continue;
-    }
-
-    throw new ContractError(denial.code, forbiddenParams(state.route, denial, fieldRight.pointer));
   }
 
   return { ...input, body };
 }
 
-/** The member a top-level pointer such as `/effort` names. */
-export function topLevelMember(pointer: string): string {
-  return pointer.slice(1).replaceAll("~1", "/").replaceAll("~0", "~");
+// False when the caller has the right, true when the field is to strip; a field to reject throws its denial.
+async function isStrippedField(
+  state: CheckState,
+  grant: AccessGrant,
+  fieldRight: FieldRightEntry,
+): Promise<boolean> {
+  const denial = await decide(state, grant, {
+    kind: "right",
+    name: fieldRight.right,
+    params: fieldRight.params,
+    subject: fieldRight.subject,
+    errors: fieldRight.errors,
+    purpose: { kind: "field", pointer: fieldRight.pointer, direction: "input" },
+  });
+
+  if (denial === undefined) return false;
+
+  // A decider failure is a 500 reported to the hook, never a denial to strip or to render with the pointer.
+  if (denial.unexpectedCause !== undefined) throw denial;
+
+  if (fieldRight.inputPolicy === "strip") return true;
+
+  throw new ContractError(denial.code, forbiddenParams(state.route, denial, fieldRight.pointer));
 }
 
 // The decider's params, with the restricted field's pointer when the code binds the `forbidden` role's data.
