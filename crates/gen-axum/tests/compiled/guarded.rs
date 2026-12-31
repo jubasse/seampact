@@ -232,6 +232,14 @@ impl TasksEndpoints for App {
         Ok(task(ADA.to_owned(), title).into())
     }
 
+    async fn import(
+        &self,
+        _: ImportContext<Membership>,
+        input: ImportInput,
+    ) -> Result<ImportResult, ImportErrors> {
+        Ok(task(ADA.to_owned(), format!("{} imported", input.body.len())).into())
+    }
+
     async fn announce(
         &self,
         _: AnnounceContext,
@@ -987,6 +995,31 @@ async fn the_right_of_a_restricted_member_is_asked_when_it_is_sent() -> TestResu
     assert_eq!(owner.asked[1..], [ROLES_ASKED, NEW_EFFORT_ASKED]);
     assert_member_refused(&editor, "/effort");
     assert_eq!(editor.asked[1..], [ROLES_ASKED, NEW_EFFORT_ASKED]);
+    assert_eq!(not_sent.status, 201, "{}", not_sent.body);
+    assert_eq!(not_sent.asked[1..], [ROLES_ASKED]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn the_right_of_a_restricted_member_is_asked_once_when_an_item_of_a_list_body_sends_it()
+-> TestResult {
+    let with_effort = || {
+        Some(json!([
+            { "title": "Plain" },
+            { "title": "First", "effort": 3 },
+            { "title": "Second", "effort": 5 }
+        ]))
+    };
+    let without_effort = Some(json!([{ "title": "Plain" }]));
+    let owner = answer("POST", &format!("{CHANNEL}/tasks/import"), with_effort()).await?;
+    let path = format!("{EDITED_CHANNEL}/tasks/import");
+    let editor = answer("POST", &path, with_effort()).await?;
+    let not_sent = answer("POST", &path, without_effort).await?;
+
+    assert_eq!(owner.status, 201, "{}", owner.body);
+    assert_eq!(owner.asked[1..], [ROLES_ASKED, NEW_EFFORT_ASKED]);
+    assert_member_refused(&editor, "/effort");
     assert_eq!(not_sent.status, 201, "{}", not_sent.body);
     assert_eq!(not_sent.asked[1..], [ROLES_ASKED]);
 

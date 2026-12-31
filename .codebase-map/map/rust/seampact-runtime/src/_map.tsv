@@ -477,6 +477,7 @@ file	rust/seampact-runtime/src/restricted_field.rs	Step 7 of the check order: a 
 sym	rust/seampact-runtime/src/restricted_field.rs	DecodedRequest.sends_member	method	pub		Whether the body has the member at that JSON Pointer, `null` included, so that its right has to be decided.
 sym	rust/seampact-runtime/src/restricted_field.rs	OperationContract.check_restricted_field	method	pub		Refuses a request that sends the member at `pointer` when the app's hook denies its right.
 sym	rust/seampact-runtime/src/restricted_field.rs	OperationContract.with_field_pointer	method	private	2	
+sym	rust/seampact-runtime/src/restricted_field.rs	has_member	function	private	2	
 sym	rust/seampact-runtime/src/restricted_field.rs	merged	function	private	2	The parameters of a denial, joined by those the contract's template writes, which win.
 file	rust/seampact-runtime/src/strict_json.rs	A request body read as JSON, stricter than `serde_json` alone.
 sym	rust/seampact-runtime/src/strict_json.rs	MAX_DEPTH	constant	private		The deepest nesting read, the default of .NET's `System.Text.Json`: every later step recurses over the value, and the typed readers of a ...

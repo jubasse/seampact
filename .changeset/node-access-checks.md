@@ -11,3 +11,5 @@ The Node server runtime can read a credential the authenticate hook denies as a 
 The PHP, Python and Spring server runtimes ask the right of a restricted input field in each item of a list body, where the field used to pass unchecked.
 
 The PHP, Python and Spring server runtimes read a blank credential as an absent one, and Spring an empty one and an empty CSRF header too, so none of them lifts the CSRF check of a write beside a session cookie.
+
+An axum server asks the right of a restricted input field in each item of a list body, where the field used to pass unchecked.
