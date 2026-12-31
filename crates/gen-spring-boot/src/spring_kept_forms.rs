@@ -1,14 +1,12 @@
 //! The kept forms of the shared plan, completed as the Spring target reads them (`KeptForms.kt`).
 //!
-//! The shared plan sorts the errors by code and leaves the principal schema of each identity to
-//! the PHP identity module; the Spring target keeps the errors in the order the operations first
-//! declare them (the order of the sealed `permits`) and generates a record for each principal.
+//! The shared plan sorts the errors by code; the Spring target keeps them in the order the
+//! operations first declare them (the order of the sealed `permits`).
 
-use seampact_code_model::{identity_of, principal_schema};
 use seampact_ir::{ContractIr, ErrorCode};
 use seampact_plan::server_forms::KeptForms;
 
-/// `kept` with its errors in declaration order and the principal schemas among its objects.
+/// `kept` with its errors in declaration order.
 #[must_use]
 pub fn spring_kept_forms(ir: &ContractIr, mut kept: KeptForms) -> KeptForms {
     let mut errors: Vec<ErrorCode> = Vec::new();
@@ -34,19 +32,6 @@ pub fn spring_kept_forms(ir: &ContractIr, mut kept: KeptForms) -> KeptForms {
             .collect::<Vec<_>>(),
     );
     kept.errors = errors;
-
-    for kept_operation in &kept.operations.clone() {
-        let principal = ir
-            .operations
-            .get(kept_operation.index)
-            .and_then(identity_of)
-            .and_then(|identity| principal_schema(ir, identity))
-            .cloned();
-
-        if let Some(schema) = principal.filter(|schema| !kept.objects.contains(schema)) {
-            kept.objects.push(schema);
-        }
-    }
 
     kept
 }

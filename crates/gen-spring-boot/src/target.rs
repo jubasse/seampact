@@ -2,7 +2,9 @@
 //! the base metadata and no library.
 
 use seampact_json::JsonValue;
-use seampact_plan::server_forms::{Delivery, FormArrival, FormRelease, PendingForm};
+use seampact_plan::server_forms::{
+    Delivery, FormArrival, FormRelease, PendingForm, PrincipalReading,
+};
 use seampact_target::{
     CodeLanguage, CompatibilityKey, GenerateInput, Generated, RefusalCodeLists, TargetDefinition,
     TargetFailure, TargetId, TargetMetadata, TargetRole, TunableBootCheck, current_ir_support,
@@ -42,6 +44,12 @@ pub const RELEASES: &[FormRelease] = &[
     later(PendingForm::RedirectResponse, Delivery::Consumer),
     later(PendingForm::Union, Delivery::AfterOneZero),
 ];
+
+/// The principal's record is a schema's record, so its whole schema is read. `long`, `LocalDate` and
+/// `BigDecimal` hold every value of their format.
+pub const PRINCIPALS: PrincipalReading = PrincipalReading::Schema {
+    typed_formats: &["int64", "date", "decimal"],
+};
 
 const SPRING_BOOT_METADATA: TargetMetadata = TargetMetadata {
     id: SPRING_BOOT_ID,

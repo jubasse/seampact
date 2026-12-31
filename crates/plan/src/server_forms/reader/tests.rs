@@ -15,7 +15,7 @@ use serde_json::{Value, json};
 use super::*;
 use crate::server_forms::{
     ABSOLUTE_URLS_FIX, ERROR_NO_STORE_FIX, FormArrival, FormRelease, KeptForms, KeptFormsRequest,
-    OPERATION_FIX, PendingForm, plan_kept_forms,
+    OPERATION_FIX, PendingForm, PrincipalReading, plan_kept_forms, plan_kept_forms_with_principals,
 };
 
 const TARGET: TargetId = TargetId::new("test");
@@ -1807,6 +1807,146 @@ fn a_schema_invalid_binding_reading_other_issue_members_is_accepted_on_every_tar
     let collected = plan_for_target(TARGET, "pointer")?;
 
     assert_eq!(codes_of(&collected), Vec::<&str>::new());
+
+    Ok(())
+}
+
+const WHOLE_PRINCIPAL: PrincipalReading = PrincipalReading::Schema {
+    typed_formats: &["int64"],
+};
+
+fn string_of_format(format: &str) -> Value {
+    json!({"kind": "scalar", "type": "string", "format": format, "refinements": {}})
+}
+
+// `getTask` with members added to its principal; the member at index 0 is `userId`.
+fn plan_principal(
+    principals: PrincipalReading,
+    members: Vec<(&str, Value)>,
+    edit: impl FnOnce(&mut Value) -> TestResult,
+) -> TestResult<Collected<KeptForms>> {
+    let ir = reference_ir_with("tasks", |document| {
+        keep(document, Kept::Only(&["getTask"]))?;
+
+        let properties = json_at_mut(document, "/schemas/UserPrincipal/properties")?
+            .as_array_mut()
+            .ok_or("the principal has no properties")?;
+        let template = properties
+            .first()
+            .cloned()
+            .ok_or("the principal is empty")?;
+
+        for (name, changes) in members {
+            let mut property = template.clone();
+
+            property["name"] = json!(name);
+
+            for (key, value) in changes.as_object().ok_or("the changes are no object")? {
+                property[key] = value.clone();
+            }
+
+            properties.push(property);
+        }
+
+        edit(document)
+    })?;
+    let request = KeptFormsRequest {
+        target: TARGET,
+        releases: &[],
+    };
+
+    Ok(plan_kept_forms_with_principals(&ir, &request, principals)?)
+}
+
+#[test]
+fn a_principal_read_whole_is_kept_and_refused_as_the_schema_of_a_body() -> TestResult {
+    let members = vec![
+        ("email", json!({"type": string_of_format("email")})),
+        ("theme", json!({"default": "light"})),
+        (
+            "labels",
+            json!({"type": {"kind": "ref", "schema": "Labels"}}),
+        ),
+    ];
+    let collected = plan_principal(WHOLE_PRINCIPAL, members, |document| {
+        let mut labels = json_at_mut(document, "/schemas/UserPrincipal")?.clone();
+
+        labels["id"] = json!("Labels");
+        labels["kind"] = json!("map");
+        labels["values"] = string_of_format("uuid");
+
+        put(document, "/schemas", "Labels", labels)
+    })?;
+
+    assert_refused_at(
+        &collected,
+        "format.string.unsupported",
+        "/schemas/UserPrincipal/properties/1/type/format",
+    )?;
+    assert_refused_at(
+        &collected,
+        "property.default.unsupported",
+        "/schemas/UserPrincipal/properties/2/default",
+    )?;
+    assert_refused_at(&collected, "schema.map.unsupported", "/schemas/Labels")?;
+    assert_eq!(collected.refusals.len(), 3, "{:?}", codes_of(&collected));
+
+    let principals = collected
+        .plan
+        .objects
+        .iter()
+        .filter(|id| id.as_str() == "UserPrincipal")
+        .count();
+
+    assert_eq!(principals, 1);
+
+    Ok(())
+}
+
+#[test]
+fn a_format_a_principal_keeps_is_still_refused_in_a_body_of_the_same_schema() -> TestResult {
+    let account = || {
+        vec![(
+            "account",
+            json!({"type": {"kind": "scalar", "type": "integer", "format": "int64", "refinements": {}}}),
+        )]
+    };
+    let principal_only = plan_principal(WHOLE_PRINCIPAL, account(), unedited)?;
+    let answered_too = plan_principal(WHOLE_PRINCIPAL, account(), |document| {
+        put(
+            document,
+            "/operations/0/responses/0",
+            "body",
+            json!({"kind": "ref", "schema": "UserPrincipal"}),
+        )
+    })?;
+
+    assert_eq!(codes_of(&principal_only), Vec::<&str>::new());
+    assert_refused_at(
+        &answered_too,
+        "format.wide.unsupported",
+        "/schemas/UserPrincipal/properties/1/type/format",
+    )?;
+
+    Ok(())
+}
+
+#[test]
+fn a_principal_read_for_its_enums_leaves_its_members_to_the_target() -> TestResult {
+    let members = || {
+        vec![
+            ("email", json!({"type": string_of_format("email")})),
+            ("theme", json!({"default": "light"})),
+        ]
+    };
+    let enums = plan_principal(PrincipalReading::Enums, members(), unedited)?;
+    let with_defaults = plan_principal(PrincipalReading::EnumsAndDefaults, members(), unedited)?;
+
+    assert_eq!(codes_of(&enums), Vec::<&str>::new());
+    assert_eq!(
+        codes_of(&with_defaults),
+        vec!["property.default.unsupported"]
+    );
 
     Ok(())
 }

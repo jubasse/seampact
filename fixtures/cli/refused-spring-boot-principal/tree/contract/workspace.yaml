@@ -1,0 +1,4 @@
+# workspace.yaml: one api whose caller has members the target does not generate
+workspace:
+  apis:
+    notes: ./api.yaml

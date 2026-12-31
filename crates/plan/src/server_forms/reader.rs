@@ -24,8 +24,9 @@ use crate::server_forms::handler_forms::refuse_response_headers;
 use crate::server_forms::response_header_entries::ResponseHeaderEntries;
 use crate::server_forms::{
     ABSOLUTE_URLS_FIX, Delivery, EXTENSION_KEYS_FIX, FormRelease, KeptForms, KeptFormsRequest,
-    KeptOperation, OPERATION_FIX, PendingForm, Refusals, ResponseHeaderEntry, StatusHeaders,
-    arrival_of, handler_headers, refuse_after_one_zero_members, refuse_waiting_members,
+    KeptOperation, OPERATION_FIX, PendingForm, PrincipalReading, Refusals, ResponseHeaderEntry,
+    StatusHeaders, arrival_of, handler_headers, refuse_after_one_zero_members,
+    refuse_waiting_members,
 };
 
 /// Which parameters of an operation a read covers.
@@ -51,9 +52,13 @@ pub(super) struct KeptFormsReader<'run> {
     ir: &'run ContractIr,
     target: TargetId,
     releases: &'run [FormRelease],
+    principals: PrincipalReading,
+    in_principal: bool,
     refusals: Refusals,
     operations: Vec<KeptOperation>,
     objects: IndexSet<SchemaId>,
+    // Apart from `objects`: a schema a body holds too is read again with the rules of a body.
+    principal_objects: IndexSet<SchemaId>,
     maps: IndexSet<SchemaId>,
     unions: IndexSet<SchemaId>,
     in_object_property: bool,
@@ -68,14 +73,21 @@ pub(super) struct KeptFormsReader<'run> {
 }
 
 impl<'run> KeptFormsReader<'run> {
-    pub(super) fn new(ir: &'run ContractIr, request: &KeptFormsRequest<'run>) -> Self {
+    pub(super) fn new(
+        ir: &'run ContractIr,
+        request: &KeptFormsRequest<'run>,
+        principals: PrincipalReading,
+    ) -> Self {
         Self {
             ir,
             target: request.target,
             releases: request.releases,
+            principals,
+            in_principal: false,
             refusals: Refusals::new(request.target),
             operations: Vec::new(),
             objects: IndexSet::new(),
+            principal_objects: IndexSet::new(),
             maps: IndexSet::new(),
             unions: IndexSet::new(),
             in_object_property: false,
@@ -131,7 +143,9 @@ impl<'run> KeptFormsReader<'run> {
     }
 
     // The ids come out sorted in byte order, as the 1.x `ksort` leaves them.
-    fn into_collected(self) -> Collected<KeptForms> {
+    fn into_collected(mut self) -> Collected<KeptForms> {
+        self.objects.append(&mut self.principal_objects);
+
         let mut objects: Vec<SchemaId> = self.objects.into_iter().collect();
         let mut maps: Vec<SchemaId> = self.maps.into_iter().collect();
         let mut unions: Vec<SchemaId> = self.unions.into_iter().collect();

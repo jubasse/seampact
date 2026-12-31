@@ -50,12 +50,14 @@ sym	crates/plan/src/server_forms/kept_forms.rs	FORMAT_UUID	constant	pub		The for
 sym	crates/plan/src/server_forms/kept_forms.rs	KeptForms	struct	pub	2	The forms an entry keeps: its operations, and the schemas, enums and errors they reach.
 sym	crates/plan/src/server_forms/kept_forms.rs	KeptFormsRequest	struct	pub		What a target asks of the kept-forms plan.
 sym	crates/plan/src/server_forms/kept_forms.rs	KeptOperation	struct	pub		One kept operation and its index in the IR.
+sym	crates/plan/src/server_forms/kept_forms.rs	PrincipalReading	enum	pub		What a target reads of the principal an identity's authenticate hook returns.
 sym	crates/plan/src/server_forms/kept_forms.rs	ResponseHeaderEntry	struct	pub		One header a response writes.
 sym	crates/plan/src/server_forms/kept_forms.rs	ResponseHeaderValue	enum	pub		What a header a response writes from its own IR header carries.
 sym	crates/plan/src/server_forms/kept_forms.rs	StatusHeaders	struct	pub		The headers the response of one status writes.
 sym	crates/plan/src/server_forms/kept_forms.rs	handler_headers	function	pub		The header params of `operation` that reach the handler.
 sym	crates/plan/src/server_forms/kept_forms.rs	is_consumed_by	function	private	2	
-sym	crates/plan/src/server_forms/kept_forms.rs	plan_kept_forms	function	pub		The kept forms of `ir`, with the refusals of the forms the target does not generate.
+sym	crates/plan/src/server_forms/kept_forms.rs	plan_kept_forms	function	pub		The kept forms of `ir`, with the refusals of the forms the target does not generate; of a principal, the enums only.
+sym	crates/plan/src/server_forms/kept_forms.rs	plan_kept_forms_with_principals	function	pub	2	[`plan_kept_forms`], with what `principals` reads of each identity's principal.
 file	crates/plan/src/server_forms/member_route.rs	The member route of a resource beside an operation (`php/codegen/runtime/MemberRoute.php`, which the generator calls to refuse a format t...
 sym	crates/plan/src/server_forms/member_route.rs	MemberRoute	struct	pub(super)	2	The member route found beside an operation: the path through the id placeholder.
 sym	crates/plan/src/server_forms/member_route.rs	RouteCandidate	struct	pub(super)		One operation of the contract, as the member route search reads it.
@@ -80,7 +82,7 @@ sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.into_collected	method
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.new	method	pub(super)		
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.pending	method	private		
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.pending_with_fix	method	private	3	
-sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read	method	pub(super)	2	Walks every operation of the IR and returns what the entry keeps with the refusals found.
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read	method	pub(super)	3	Walks every operation of the IR and returns what the entry keeps with the refusals found.
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_after_one_zero_members	method	private	2	Forms no boundary runtime of the reference contract runs, refused by name as on the Node and Spring targets.
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_operation	method	private	2	
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_operation_errors	method	private	2	

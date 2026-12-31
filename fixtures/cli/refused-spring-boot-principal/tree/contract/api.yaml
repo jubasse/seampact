@@ -1,0 +1,61 @@
+# api.yaml: a principal with a union, a map, two checked strings and a default, refused by name on
+# the spring-boot target; account, birthday and credit have a Java type of their own and are kept
+api:
+  name: notes
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: Notes of a signed-in user.
+
+schemes:
+  bearer: { kind: bearer }
+
+identities:
+  user:
+    schemes: { read: [bearer], write: [bearer] }
+    principal: UserPrincipal
+
+schemas:
+  NoteId: { type: string, format: uuid }
+  Plan:
+    discriminator: kind
+    oneOf:
+      free: { type: object, required: [since], properties: { since: { type: string } } }
+      paid: { type: object, required: [invoice], properties: { invoice: { type: string } } }
+  Labels: { type: object, additionalProperties: { type: string } }
+  Profile:
+    type: object
+    required: [website]
+    properties:
+      website: { type: string, format: uri }
+  UserPrincipal:
+    type: object
+    required: [userId, account, birthday, credit, email, plan, labels, profile]
+    properties:
+      userId: { type: string, format: uuid }
+      account: { type: integer, format: int64 }
+      birthday: { type: string, format: date }
+      credit: { type: string, format: decimal }
+      email: { type: string, format: email }
+      plan: Plan
+      labels: Labels
+      profile: Profile
+      theme: { type: string, default: light }
+  Note:
+    type: object
+    required: [noteId, title]
+    properties:
+      noteId: NoteId
+      title: { type: string }
+
+surfaces:
+  app:
+    prefix: /v{version}
+    identity: user
+    routes:
+      notes:
+        kind: collection
+        id: { noteId: NoteId }
+        item: Note
+        ops:
+          get: {}

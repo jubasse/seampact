@@ -93,7 +93,24 @@ pub struct KeptFormsRequest<'run> {
     pub releases: &'run [FormRelease],
 }
 
-/// The kept forms of `ir`, with the refusals of the forms the target does not generate.
+/// What a target reads of the principal an identity's authenticate hook returns.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PrincipalReading {
+    /// The enums of its members; the target checks the members itself.
+    Enums,
+    /// The enums of its members, and a member's default, which is refused; the target checks the
+    /// member types itself.
+    EnumsAndDefaults,
+    /// Its whole schema, kept and refused as the schema of a body.
+    Schema {
+        /// The formats a body refuses and a principal keeps: the target has a type that holds
+        /// their values, and the app, not the wire, builds them.
+        typed_formats: &'static [&'static str],
+    },
+}
+
+/// The kept forms of `ir`, with the refusals of the forms the target does not generate; of a
+/// principal, the enums only.
 ///
 /// The IR holds the operations the entry keeps. A form no kept operation carries is neither
 /// generated nor refused; the schemas, enums and errors the kept operations reach are collected.
@@ -106,7 +123,20 @@ pub fn plan_kept_forms(
     ir: &ContractIr,
     request: &KeptFormsRequest<'_>,
 ) -> Result<Collected<KeptForms>, TargetFailure> {
-    KeptFormsReader::new(ir, request).read()
+    plan_kept_forms_with_principals(ir, request, PrincipalReading::Enums)
+}
+
+/// [`plan_kept_forms`], with what `principals` reads of each identity's principal.
+///
+/// # Errors
+///
+/// Those of [`plan_kept_forms`].
+pub fn plan_kept_forms_with_principals(
+    ir: &ContractIr,
+    request: &KeptFormsRequest<'_>,
+    principals: PrincipalReading,
+) -> Result<Collected<KeptForms>, TargetFailure> {
+    KeptFormsReader::new(ir, request, principals).read()
 }
 
 /// The header params of `operation` that reach the handler.
