@@ -10,7 +10,7 @@ use seampact_target::{
     ArtefactSet, BasePathRouting, CodeLanguage, CompatibilityKey, GenerateRequest, Generated,
     GeneratedFile, Generator, Refused, TargetDefinition, TargetFailure, TargetId,
 };
-use seampact_target_testing::{TestResult, reference_ir};
+use seampact_target_testing::{TestResult, json_at_mut, reference_ir, reference_ir_with};
 
 const OWN_CODES: &[&str] = &["options.routes.invalid"];
 
@@ -114,6 +114,35 @@ fn a_waiting_switch_is_refused_before_anything_is_written() -> TestResult {
     assert_eq!(
         refusals[0].member.as_deref(),
         Some("/artefacts/accessHooks")
+    );
+
+    Ok(())
+}
+
+#[test]
+fn the_default_of_a_principal_member_is_refused() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        json_at_mut(document, "/schemas/UserPrincipal/properties/0")?["default"] = "ada".into();
+
+        Ok(())
+    })?;
+    let everything = every_artefact();
+    let failure = Generator::generate(
+        &SERVER,
+        &GenerateRequest::new(&ir)
+            .with_artefacts(&everything)
+            .with_output_namespace(Some("App\\Generated")),
+    )
+    .expect_err("no generated class fills the default in");
+    let TargetFailure::Refused(Refused(refusals)) = failure else {
+        panic!("expected a refusal, got {failure:?}");
+    };
+
+    assert_eq!(refusals.len(), 1, "{refusals:?}");
+    assert_eq!(refusals[0].code, "property.default.unsupported");
+    assert_eq!(
+        refusals[0].member.as_deref(),
+        Some("/schemas/UserPrincipal/properties/0/default")
     );
 
     Ok(())
