@@ -35,6 +35,7 @@ file	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradl
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	Companion.DSL_NAME	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	Companion.NAME	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	SeampactExtension	class	public		`seampact { }`: the app config's keys (A42, ADR 0011 "The app config"), with the schema and problem codes of `seampact.config.yaml`, and ...
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	SeampactExtension.Companion	class	internal	-	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	SeampactExtension.allowLocal	constant	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	SeampactExtension.binary	constant	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactExtension.kt	SeampactExtension.binary	method	public	3	
@@ -79,6 +80,7 @@ sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.TASK_GROUP	constant	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	Companion.TEMPORARY_DIRECTORY	constant	public	2	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin	class	public		Applies seampact to a project: the app is the project directory, its config `seampact.config.yaml` or the `seampact { }` block.
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin.Companion	class	private	-	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin.apply	method	public		
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin.binaryConfiguration	method	private	2	The pinned binary's artefact; nothing to resolve when the pin is the consumer's own build or is refused (the task then reports why).
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/SeampactPlugin.kt	SeampactPlugin.bundleConfiguration	method	private	2	

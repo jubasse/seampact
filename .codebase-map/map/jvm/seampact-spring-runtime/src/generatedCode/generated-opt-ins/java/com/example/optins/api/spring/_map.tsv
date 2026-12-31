@@ -1,14 +1,18 @@
 dir	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/BrowseTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/BrowseTask.java	BrowseTask	interface	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/BrowseTask.java	BrowseTask.access	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/BrowseTask.java	BrowseTask.operationId	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/GetTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/GetTask.java	GetTask	interface	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/GetTask.java	GetTask.access	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/GetTask.java	GetTask.operationId	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/PeekTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/PeekTask.java	PeekTask	interface	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/PeekTask.java	PeekTask.access	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/PeekTask.java	PeekTask.operationId	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/SignTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/SignTask.java	SignTask	interface	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/SignTask.java	SignTask.access	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/SignTask.java	SignTask.operationId	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/spring/TasksServiceContractTable.java	

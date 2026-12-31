@@ -2,6 +2,13 @@ dir	scripts/runtime-comparison		The random comparison of what a server runtime r
 file	scripts/runtime-comparison/README.md	The random comparison of what a server runtime reads with what the Node server runtime reads, run by hand: its use is at the top of compa...
 file	scripts/runtime-comparison/compare-with-node.mjs	Checks what another server runtime reads against the Node server runtime, from one JSON line {kind, input, got} per case.
 sym	scripts/runtime-comparison/compare-with-node.mjs	AGREES	constant	private		By kind of case, whether Node reads the input as the other runtime did.
+sym	scripts/runtime-comparison/compare-with-node.mjs	AGREES.createHash	method	public	2	
+sym	scripts/runtime-comparison/compare-with-node.mjs	AGREES.decodeQueryMembers	method	public	2	
+sym	scripts/runtime-comparison/compare-with-node.mjs	AGREES.form	method	public		A Node server answers 400 to a raw non-ASCII byte in a URL, so it only ever reads one percent-encoded.
+sym	scripts/runtime-comparison/compare-with-node.mjs	AGREES.json	method	public	2	The digest is the one place the canonical text is compared: an idempotency key crosses servers.
+sym	scripts/runtime-comparison/compare-with-node.mjs	AGREES.number	method	public		Node reads 1e999 as Infinity, which its validator reports; the other runtimes keep the text for theirs.
+sym	scripts/runtime-comparison/compare-with-node.mjs	AGREES.path	method	public		Node keeps what it cannot decode, for the validator to report.
+sym	scripts/runtime-comparison/compare-with-node.mjs	AGREES.utf8	method	public		
 sym	scripts/runtime-comparison/compare-with-node.mjs	NON_ASCII_RUN	constant	private		
 sym	scripts/runtime-comparison/compare-with-node.mjs	bodyDecoder	constant	private		As the Node servers decode a body.
 sym	scripts/runtime-comparison/compare-with-node.mjs	caseCounts	constant	private		

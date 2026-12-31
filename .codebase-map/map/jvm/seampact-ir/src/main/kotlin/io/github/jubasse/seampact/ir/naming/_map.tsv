@@ -18,6 +18,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/IrName.
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	Companion.ofWire	method	public		The language written [wire] in a vector, or null.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	NamingLanguage	class	public		The languages this naming serves: Kotlin, and Java for the Java callers of the same model (the `kotlin` and `java` columns of the shared ...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	NamingLanguage.Companion	class	public	-	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	NamingLanguage.isReserved	method	internal		Whether [identifier], the final identifier of a name with [role], is a keyword or a shadowed name here.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	NamingLanguage.reserved	constant	public		The languages this naming serves: Kotlin, and Java for the Java callers of the same model (the `kotlin` and `java` columns of the shared ...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingLanguage.kt	NamingLanguage.styleOf	method	internal		
@@ -26,6 +27,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingL
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	Companion.ofWire	method	public		The role written [wire] in a vector or an IR, or null for a role this version does not know.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	NamingRole	class	public		The roles of a name (ADR 0007 section 1).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	NamingRole.Companion	class	public	-	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	NamingRole.isType	constant	public	2	The roles of a name (ADR 0007 section 1).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	NamingRole.suffixWord	constant	public	2	The roles of a name (ADR 0007 section 1).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/naming/NamingRole.kt	NamingRole.wire	constant	public		The roles of a name (ADR 0007 section 1).

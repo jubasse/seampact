@@ -3,8 +3,12 @@ file	python/ir/src/seampact/ir/naming/__init__.py	The native naming of ADR 0007:
 sym	python/ir/src/seampact/ir/naming/__init__.py	__all__	variable	protected		
 file	python/ir/src/seampact/ir/naming/name.py	A name as the IR stores it (ADR 0007 section 1): word segments, a role and, for `response`, a status.
 sym	python/ir/src/seampact/ir/naming/name.py	IrName	class	public		Raises `ValueError` for a segment outside `[a-z0-9]+`, or a status missing, out of range or on a role other
+sym	python/ir/src/seampact/ir/naming/name.py	IrName.__post_init__	method	public		
+sym	python/ir/src/seampact/ir/naming/name.py	IrName.words	method	public		The segments, then the suffix words of the role (the status follows `response`).
 sym	python/ir/src/seampact/ir/naming/name.py	NameSource	class	public		Where a written name comes from; it decides what a name without any segment means.
 sym	python/ir/src/seampact/ir/naming/name.py	NamingRole	class	public		The roles of a name; the value is the role as written in the IR and in the vectors.
+sym	python/ir/src/seampact/ir/naming/name.py	NamingRole.is_type	method	public		Whether the identifier is a type, so that the shadowed type names apply to it.
+sym	python/ir/src/seampact/ir/naming/name.py	NamingRole.suffix_word	method	public		The default word appended after the segments, `None` for none.
 sym	python/ir/src/seampact/ir/naming/name.py	OperationIdCase	class	public		The case of an operation id, `conventions.operationIds.case` (ADR 0002 section 13).
 sym	python/ir/src/seampact/ir/naming/name.py	_MAX_RESPONSE_STATUS	variable	protected		
 sym	python/ir/src/seampact/ir/naming/name.py	_MIN_RESPONSE_STATUS	variable	protected		
@@ -21,6 +25,7 @@ sym	python/ir/src/seampact/ir/naming/python_identifier.py	_joined	function	prote
 sym	python/ir/src/seampact/ir/naming/python_identifier.py	python_identifier	function	public		Raises `ValueError` for a name without any word.
 file	python/ir/src/seampact/ir/naming/python_reserved.py	The Python list of ADR 0007 section 5, read from the copy of `@seampact/spec`'s `reserved-words.json` this package
 sym	python/ir/src/seampact/ir/naming/python_reserved.py	PythonReservedWords	class	public		
+sym	python/ir/src/seampact/ir/naming/python_reserved.py	PythonReservedWords.reserves	method	public		Whether `identifier` collides with a keyword, or, by role, a shadowed name; compared case-sensitively.
 sym	python/ir/src/seampact/ir/naming/python_reserved.py	_MEMBER_ROLES	variable	protected		
 sym	python/ir/src/seampact/ir/naming/python_reserved.py	_PYTHON	variable	protected		
 sym	python/ir/src/seampact/ir/naming/python_reserved.py	_RESERVED_WORDS_FILE	variable	protected		

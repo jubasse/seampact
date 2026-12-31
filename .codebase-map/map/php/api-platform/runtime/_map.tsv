@@ -1,9 +1,14 @@
 dir	php/api-platform/runtime		
 file	php/api-platform/runtime/ApiPlatformBoundarySubscriber.php	
 sym	php/api-platform/runtime/ApiPlatformBoundarySubscriber.php	ApiPlatformBoundarySubscriber	class	public		The boundary of an api served by API Platform (ADR 0029 "The operation marker"): the resolved controller is always API Platform's main co...
+sym	php/api-platform/runtime/ApiPlatformBoundarySubscriber.php	ApiPlatformBoundarySubscriber.OPERATION_NAME_ATTRIBUTE	constant	private		
 sym	php/api-platform/runtime/ApiPlatformBoundarySubscriber.php	ApiPlatformBoundarySubscriber.markedOperation	method	protected		Only a route API Platform registered is marked by the route; any other route keeps the handler attribute's mark.
 file	php/api-platform/runtime/OperationMetadataCheck.php	
 sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck	class	public		The metadata part of the api's boot check (ADR 0029 "The boot check"), run by `cache:warmup`: API Platform's final metadata of each gener...
+sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.INPUT_RULES_REFUSAL	constant	public		
+sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.INPUT_RULES_RELEASE	constant	public		
+sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.INPUT_RULES_TAG_SUFFIX	constant	public		
+sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.SWITCH_READERS	constant	private		
 sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.__construct	method	public		
 sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.inputRulesProblems	method	private	2	
 sym	php/api-platform/runtime/OperationMetadataCheck.php	OperationMetadataCheck.isOptional	method	public		

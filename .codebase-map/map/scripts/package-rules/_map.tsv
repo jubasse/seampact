@@ -57,9 +57,9 @@ sym	scripts/package-rules/rules.ts	checkWorkflows	function	private
 sym	scripts/package-rules/rules.ts	depNames	function	private		
 sym	scripts/package-rules/rules.ts	formatViolation	function	export		
 sym	scripts/package-rules/rules.ts	hasReadme	function	private	2	
-sym	scripts/package-rules/rules.ts	indentOf	constant	private		
+sym	scripts/package-rules/rules.ts	indentOf	function	private		
 sym	scripts/package-rules/rules.ts	isAcceptedReleasePublish	function	private	2	
-sym	scripts/package-rules/rules.ts	isRec	constant	private		
+sym	scripts/package-rules/rules.ts	isRec	function	private		
 sym	scripts/package-rules/rules.ts	listDirs	function	private		
 sym	scripts/package-rules/rules.ts	loadNpm	function	private		
 sym	scripts/package-rules/rules.ts	privateFieldProblem	function	private	2	

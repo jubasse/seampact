@@ -3,6 +3,20 @@ sub	scripts/consumers/targets/symfony/src/Controller
 sub	scripts/consumers/targets/symfony/src/Suite	
 file	scripts/consumers/targets/symfony/src/Kernel.php	
 sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel	class	public	3	The consumer app: FrameworkBundle, SecurityBundle with one lazy `http_basic` firewall on the tasks api's paths, its `login_throttling` an...
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.ADMIN_ROLE	constant	private		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.CACHE_VARIABLE	constant	private		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.CONTROL_STATE_FILE	constant	private		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.CREDENTIALS_FILE	constant	private		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.IDENTITY_PROBE_HEADER	constant	public		The header of the `access_control` rule on the generated identity matcher; public routes never match it.
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.IDENTITY_PROBE_MATCHER	constant	private		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.LEFT_OUT_BY_VARIANT	constant	private		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.LOGIN_ATTEMPTS	constant	public		Failed `http_basic` logins of one user name a client may send per window before `login_throttling` answers 429.
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.LOGIN_WINDOW	constant	private		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.PUBLIC_ORIGIN	constant	private		The origin the tasksAbsoluteUrls api writes its absolute URLs from, never the request's Host.
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.RESPONSES_VARIABLE	constant	private		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.SUITE_PASSWORD	constant	public		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.SUITE_USER	constant	public		
+sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.USER_HOOKS_OUTSIDE_TASKS	constant	private		The user hook's generated interfaces outside the tasks api, keyed by api id.
 sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.boot	method	public	3	
 sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.configureContainer	method	private		
 sym	scripts/consumers/targets/symfony/src/Kernel.php	Kernel.configureRoutes	method	private		

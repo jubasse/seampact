@@ -47,14 +47,24 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskErrors.java	GetTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskErrors.java	GetTaskErrors.ApiDeadlineExceeded	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskErrors.java	GetTaskErrors.ApiForbidden	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskErrors.java	GetTaskErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskErrors.java	GetTaskErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskErrors.java	GetTaskErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskErrors.java	GetTaskErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskHeaders.java	GetTaskHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskHeaders.java	GetTaskHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskInput.java	GetTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskInput.java	GetTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskPath.java	GetTaskPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskPath.java	GetTaskPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskResult.java	GetTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskResult.java	GetTaskErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/GetTaskResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/InternalEndpoints.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/InternalEndpoints.java	InternalEndpoints	interface	public		The handlers a controller implements; each returns a declared success or error, or throws a declared error.
@@ -62,10 +72,12 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/ServiceAuthenticateHook.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/ServiceAuthenticateHook.java	ServiceAuthenticateHook	interface	public		The authenticate hook of the identity 'service': register one bean implementing it.
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/ServiceAuthenticateRequest.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/ServiceAuthenticateRequest.java	ServiceAuthenticateRequest	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/ServiceAuthenticateRequest.java	ServiceAuthenticateRequest.identity	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/ServiceAuthenticateRequest.java	ServiceAuthenticateRequest.signature	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/ServiceAuthenticateRequest.java	ServiceAuthenticateRequest.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/ServiceCredentials.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/ServiceCredentials.java	ServiceCredentials	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/ServiceCredentials.java	ServiceCredentials.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/TasksServiceContractException.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/TasksServiceContractException.java	TasksServiceContractException	class	public		A contract error a handler throws; the boundary renders it in the api's format.

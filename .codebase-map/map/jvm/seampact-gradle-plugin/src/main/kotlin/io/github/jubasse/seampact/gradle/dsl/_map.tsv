@@ -56,6 +56,7 @@ sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	DocumentSpec.toJson	method	internal	3	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec	class	public		The app config's `openapi` (ADR 0011 "Which OpenAPI documents exist"): `none()`, or the documents of each api, `api("tasks", "openapi/tas...
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.ApiDocuments	interface	private	2	
+sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.Companion	class	private	-	
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.api	method	public	8	The one document of [api] at [path].
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.api	method	public	11	The document or documents of [api], with their emitter options.
 sym	jvm/seampact-gradle-plugin/src/main/kotlin/io/github/jubasse/seampact/gradle/dsl/OpenApiSpec.kt	OpenApiSpec.apis	constant	private		

@@ -61,21 +61,21 @@ sym	scripts/bench/project/baselines/validators/vinejs.mts	Part	alias	private
 sym	scripts/bench/project/baselines/validators/vinejs.mts	STATES	constant	private		
 sym	scripts/bench/project/baselines/validators/vinejs.mts	TITLE_MAX	constant	private		
 sym	scripts/bench/project/baselines/validators/vinejs.mts	UUID	constant	private		
-sym	scripts/bench/project/baselines/validators/vinejs.mts	channelPath	constant	private		
-sym	scripts/bench/project/baselines/validators/vinejs.mts	effort	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	channelPath	function	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	effort	function	private		
 sym	scripts/bench/project/baselines/validators/vinejs.mts	isSchema	function	private		VineJS's own types do not take an optional schema where a schema is expected once `exactOptionalPropertyTypes` is on, although it is one:...
 sym	scripts/bench/project/baselines/validators/vinejs.mts	messagesOf	function	private		
-sym	scripts/bench/project/baselines/validators/vinejs.mts	noQuery	constant	private		
-sym	scripts/bench/project/baselines/validators/vinejs.mts	optional	constant	private	2	
+sym	scripts/bench/project/baselines/validators/vinejs.mts	noQuery	function	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	optional	function	private	2	
 sym	scripts/bench/project/baselines/validators/vinejs.mts	requestSchemas	constant	private		
 sym	scripts/bench/project/baselines/validators/vinejs.mts	responseSchemas	constant	private		The success body of each route that answers one; VineJS drops the keys the contract does not declare, as the generated runtime's projecti...
 sym	scripts/bench/project/baselines/validators/vinejs.mts	responseValidators	constant	private		
 sym	scripts/bench/project/baselines/validators/vinejs.mts	schemaOf	function	private		
 sym	scripts/bench/project/baselines/validators/vinejs.mts	strictObject	function	private		An object that reports every key it does not declare, which VineJS otherwise drops silently, and every opaque member listed as required t...
-sym	scripts/bench/project/baselines/validators/vinejs.mts	task	constant	private		
-sym	scripts/bench/project/baselines/validators/vinejs.mts	taskPath	constant	private		
-sym	scripts/bench/project/baselines/validators/vinejs.mts	title	constant	private		
-sym	scripts/bench/project/baselines/validators/vinejs.mts	uuid	constant	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	task	function	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	taskPath	function	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	title	function	private		
+sym	scripts/bench/project/baselines/validators/vinejs.mts	uuid	function	private		
 sym	scripts/bench/project/baselines/validators/vinejs.mts	validateRouteInput	function	export		The issues of a request's path, query and body against the route's schemas; none when it is valid.
 sym	scripts/bench/project/baselines/validators/vinejs.mts	validateRouteOutput	function	export		The success body of a route checked against its response schema and cut to the declared shape.
 sym	scripts/bench/project/baselines/validators/vinejs.mts	validators	constant	private		

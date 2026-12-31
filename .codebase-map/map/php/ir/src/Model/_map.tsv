@@ -1,6 +1,8 @@
 dir	php/ir/src/Model		
 file	php/ir/src/Model/Absent.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/Absent.php	Absent	class	public		
+sym	php/ir/src/Model/Absent.php	Absent.Null	constant	public		
+sym	php/ir/src/Model/Absent.php	Absent.Omit	constant	public		
 sym	php/ir/src/Model/Absent.php	Absent.__construct	method	private		
 sym	php/ir/src/Model/Absent.php	Absent.fromJson	method	public		
 sym	php/ir/src/Model/Absent.php	Absent.isKnown	method	public	2	
@@ -36,6 +38,8 @@ sym	php/ir/src/Model/ApiDocument.php	ApiDocument.fromJson	method	public
 sym	php/ir/src/Model/ApiDocument.php	ApiDocument.toJson	method	public		
 file	php/ir/src/Model/ApiKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/ApiKind.php	ApiKind	class	public		A product api or a service api.
+sym	php/ir/src/Model/ApiKind.php	ApiKind.Product	constant	public		
+sym	php/ir/src/Model/ApiKind.php	ApiKind.Service	constant	public		
 sym	php/ir/src/Model/ApiKind.php	ApiKind.__construct	method	private		
 sym	php/ir/src/Model/ApiKind.php	ApiKind.fromJson	method	public		
 sym	php/ir/src/Model/ApiKind.php	ApiKind.isKnown	method	public	2	
@@ -44,6 +48,7 @@ sym	php/ir/src/Model/ApiKind.php	ApiKind.of	method	public		A value this IR revis
 sym	php/ir/src/Model/ApiKind.php	ApiKind.toJson	method	public		
 file	php/ir/src/Model/ApiRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/ApiRole.php	ApiRole	class	public		The role of an api.
+sym	php/ir/src/Model/ApiRole.php	ApiRole.Gateway	constant	public		
 sym	php/ir/src/Model/ApiRole.php	ApiRole.__construct	method	private		
 sym	php/ir/src/Model/ApiRole.php	ApiRole.fromJson	method	public		
 sym	php/ir/src/Model/ApiRole.php	ApiRole.isKnown	method	public	2	
@@ -129,6 +134,8 @@ sym	php/ir/src/Model/CacheDirectives.php	CacheDirectives.fromJson	method	public
 sym	php/ir/src/Model/CacheDirectives.php	CacheDirectives.toJson	method	public		
 file	php/ir/src/Model/CacheVisibility.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility	class	public		Whether a shared cache may store an anonymous response.
+sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility.Private	constant	public		
+sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility.Public	constant	public		
 sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility.__construct	method	private		
 sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility.fromJson	method	public		
 sym	php/ir/src/Model/CacheVisibility.php	CacheVisibility.isKnown	method	public	2	
@@ -142,6 +149,8 @@ sym	php/ir/src/Model/CallerCacheControl.php	CallerCacheControl.fromJson	method	p
 sym	php/ir/src/Model/CallerCacheControl.php	CallerCacheControl.toJson	method	public		
 file	php/ir/src/Model/CallerKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/CallerKind.php	CallerKind	class	public		
+sym	php/ir/src/Model/CallerKind.php	CallerKind.Anonymous	constant	public		
+sym	php/ir/src/Model/CallerKind.php	CallerKind.Identified	constant	public		
 sym	php/ir/src/Model/CallerKind.php	CallerKind.__construct	method	private		
 sym	php/ir/src/Model/CallerKind.php	CallerKind.fromJson	method	public		
 sym	php/ir/src/Model/CallerKind.php	CallerKind.isKnown	method	public	2	
@@ -161,6 +170,8 @@ sym	php/ir/src/Model/Compat.php	Compat.fromJson	method	public
 sym	php/ir/src/Model/Compat.php	Compat.toJson	method	public		
 file	php/ir/src/Model/CompatPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy	class	public		The compatibility policy the diff checks.
+sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy.AdditiveOnly	constant	public		
+sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy.None	constant	public		
 sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy.__construct	method	private		
 sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy.fromJson	method	public		
 sym	php/ir/src/Model/CompatPolicy.php	CompatPolicy.isKnown	method	public	2	
@@ -213,6 +224,7 @@ sym	php/ir/src/Model/CsrfUnknown.php	CsrfUnknown.tag	method	public	2
 sym	php/ir/src/Model/CsrfUnknown.php	CsrfUnknown.toJson	method	public		
 file	php/ir/src/Model/DeclarationKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind	class	public		A declaration kind (ADR 0004 section 2, ADR 0014).
+sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind.HttpOperation	constant	public		
 sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind.__construct	method	private		
 sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind.fromJson	method	public		
 sym	php/ir/src/Model/DeclarationKind.php	DeclarationKind.isKnown	method	public	2	
@@ -248,6 +260,8 @@ sym	php/ir/src/Model/DerivedIdempotency.php	DerivedIdempotency.tag	method	public
 sym	php/ir/src/Model/DerivedIdempotency.php	DerivedIdempotency.toJson	method	public		
 file	php/ir/src/Model/Direction.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/Direction.php	Direction	class	public		
+sym	php/ir/src/Model/Direction.php	Direction.Input	constant	public		
+sym	php/ir/src/Model/Direction.php	Direction.Output	constant	public		
 sym	php/ir/src/Model/Direction.php	Direction.__construct	method	private		
 sym	php/ir/src/Model/Direction.php	Direction.fromJson	method	public		
 sym	php/ir/src/Model/Direction.php	Direction.isKnown	method	public	2	
@@ -304,6 +318,26 @@ sym	php/ir/src/Model/ErrorHttp.php	ErrorHttp.fromJson	method	public
 sym	php/ir/src/Model/ErrorHttp.php	ErrorHttp.toJson	method	public		
 file	php/ir/src/Model/ErrorRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/ErrorRole.php	ErrorRole	class	public		A role of ADR 0006 section 6.
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.CsrfInvalid	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.DeadlineExceeded	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.Forbidden	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.Gone	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.IdempotencyInProgress	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.IdempotencyKeyReused	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.NotFound	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.PayloadTooLarge	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.PreconditionFailed	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.PreconditionRequired	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.RateLimited	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.SchemaInvalid	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.ServiceUnavailable	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.SortKeyForbidden	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.StateConflict	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.Unauthenticated	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.UndeclaredStatus	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.UnsupportedMediaType	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.UpstreamTimeout	constant	public		
+sym	php/ir/src/Model/ErrorRole.php	ErrorRole.UpstreamUnavailable	constant	public		
 sym	php/ir/src/Model/ErrorRole.php	ErrorRole.__construct	method	private		
 sym	php/ir/src/Model/ErrorRole.php	ErrorRole.fromJson	method	public		
 sym	php/ir/src/Model/ErrorRole.php	ErrorRole.isKnown	method	public	2	
@@ -339,6 +373,13 @@ sym	php/ir/src/Model/ExtensionKeyDecl.php	ExtensionKeyDecl.fromJson	method	publi
 sym	php/ir/src/Model/ExtensionKeyDecl.php	ExtensionKeyDecl.toJson	method	public		
 file	php/ir/src/Model/ExtensionPlace.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace	class	public		Where an extension key may appear (ADR 0002 section 12).
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.Api	constant	public		
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.Operation	constant	public		
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.Property	constant	public		
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.Right	constant	public		
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.Rule	constant	public		
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.Schema	constant	public		
+sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.Scope	constant	public		
 sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.__construct	method	private		
 sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.fromJson	method	public		
 sym	php/ir/src/Model/ExtensionPlace.php	ExtensionPlace.isKnown	method	public	2	
@@ -357,6 +398,7 @@ sym	php/ir/src/Model/FieldRight.php	FieldRight.fromJson	method	public
 sym	php/ir/src/Model/FieldRight.php	FieldRight.toJson	method	public		
 file	php/ir/src/Model/FieldRightAlways.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways	class	public		An outcome that needs no decide call: 'absent', the field is never sent on this operation (ADR 0003 section 6).
+sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways.Absent	constant	public		
 sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways.__construct	method	private		
 sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways.fromJson	method	public		
 sym	php/ir/src/Model/FieldRightAlways.php	FieldRightAlways.isKnown	method	public	2	
@@ -375,6 +417,13 @@ sym	php/ir/src/Model/FieldWire.php	FieldWire.fromJson	method	public
 sym	php/ir/src/Model/FieldWire.php	FieldWire.toJson	method	public		
 file	php/ir/src/Model/FieldWireKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind	class	public		How a form or multipart field is written: a query wire kind, 'file' or 'json'.
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.Boolean	constant	public		
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.File	constant	public		
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.Json	constant	public		
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.List	constant	public		
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.Number	constant	public		
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.Object	constant	public		
+sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.Text	constant	public		
 sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.__construct	method	private		
 sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.fromJson	method	public		
 sym	php/ir/src/Model/FieldWireKind.php	FieldWireKind.isKnown	method	public	2	
@@ -411,6 +460,12 @@ sym	php/ir/src/Model/GroupTemplate.php	GroupTemplate.tag	method	public	3
 sym	php/ir/src/Model/GroupTemplate.php	GroupTemplate.toJson	method	public		
 file	php/ir/src/Model/HandlerResultMember.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember	class	public		What a handler returns beside a page's items.
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.Complete	constant	public		
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.More	constant	public		
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.NextCursor	constant	public		
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.NextSince	constant	public		
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.PreviousCursor	constant	public		
+sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.Total	constant	public		
 sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.__construct	method	private		
 sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.fromJson	method	public		
 sym	php/ir/src/Model/HandlerResultMember.php	HandlerResultMember.isKnown	method	public	2	
@@ -430,6 +485,10 @@ sym	php/ir/src/Model/HeaderScheme.php	HeaderScheme.tag	method	public	3
 sym	php/ir/src/Model/HeaderScheme.php	HeaderScheme.toJson	method	public		
 file	php/ir/src/Model/HeaderSemantic.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic	class	public		What an identity header carries (ADR 0002 section 9).
+sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.ActorSurface	constant	public		
+sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.Deadline	constant	public		
+sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.TraceContext	constant	public		
+sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.VersionToken	constant	public		
 sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.__construct	method	private		
 sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.fromJson	method	public		
 sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.isKnown	method	public	2	
@@ -438,6 +497,8 @@ sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.of	method	public		A value
 sym	php/ir/src/Model/HeaderSemantic.php	HeaderSemantic.toJson	method	public		
 file	php/ir/src/Model/HeaderSide.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/HeaderSide.php	HeaderSide	class	public		The message a header travels in.
+sym	php/ir/src/Model/HeaderSide.php	HeaderSide.Request	constant	public		
+sym	php/ir/src/Model/HeaderSide.php	HeaderSide.Response	constant	public		
 sym	php/ir/src/Model/HeaderSide.php	HeaderSide.__construct	method	private		
 sym	php/ir/src/Model/HeaderSide.php	HeaderSide.fromJson	method	public		
 sym	php/ir/src/Model/HeaderSide.php	HeaderSide.isKnown	method	public	2	
@@ -457,6 +518,9 @@ sym	php/ir/src/Model/HeaderUnionTag.php	HeaderUnionTag.tag	method	public	3
 sym	php/ir/src/Model/HeaderUnionTag.php	HeaderUnionTag.toJson	method	public		
 file	php/ir/src/Model/HeaderUseFor.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor	class	public		The operations an identity header applies to.
+sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.All	constant	public		
+sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.Reads	constant	public		
+sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.Writes	constant	public		
 sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.__construct	method	private		
 sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.fromJson	method	public		
 sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.isKnown	method	public	2	
@@ -465,6 +529,11 @@ sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.of	method	public		A value thi
 sym	php/ir/src/Model/HeaderUseFor.php	HeaderUseFor.toJson	method	public		
 file	php/ir/src/Model/HttpMethod.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/HttpMethod.php	HttpMethod	class	public		
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod.Delete	constant	public		
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod.Get	constant	public		
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod.Patch	constant	public		
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod.Post	constant	public		
+sym	php/ir/src/Model/HttpMethod.php	HttpMethod.Put	constant	public		
 sym	php/ir/src/Model/HttpMethod.php	HttpMethod.__construct	method	private		
 sym	php/ir/src/Model/HttpMethod.php	HttpMethod.fromJson	method	public		
 sym	php/ir/src/Model/HttpMethod.php	HttpMethod.isKnown	method	public	2	
@@ -478,6 +547,8 @@ sym	php/ir/src/Model/Idempotency.php	Idempotency.tag	method	public	3	The tag mem
 sym	php/ir/src/Model/Idempotency.php	Idempotency.toJson	method	public		
 file	php/ir/src/Model/IdempotencyEnforcement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement	class	public		Where the idempotency key is enforced.
+sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement.Boundary	constant	public		
+sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement.None	constant	public		
 sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement.__construct	method	private		
 sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement.fromJson	method	public		
 sym	php/ir/src/Model/IdempotencyEnforcement.php	IdempotencyEnforcement.isKnown	method	public	2	
@@ -526,6 +597,7 @@ sym	php/ir/src/Model/IgnoreUnknownQuery.php	IgnoreUnknownQuery.tag	method	public
 sym	php/ir/src/Model/IgnoreUnknownQuery.php	IgnoreUnknownQuery.toJson	method	public		
 file	php/ir/src/Model/IncludePlacement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement	class	public		Where the include request role is read.
+sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement.Query	constant	public		
 sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement.__construct	method	private		
 sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement.fromJson	method	public		
 sym	php/ir/src/Model/IncludePlacement.php	IncludePlacement.isKnown	method	public	2	
@@ -539,6 +611,8 @@ sym	php/ir/src/Model/IncludeRole.php	IncludeRole.fromJson	method	public
 sym	php/ir/src/Model/IncludeRole.php	IncludeRole.toJson	method	public		
 file	php/ir/src/Model/IncludeStyle.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle	class	public		How the include list is written: 'comma' (include=a,b) or 'repeat' (include=a&include=b).
+sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle.Comma	constant	public		
+sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle.Repeat	constant	public		
 sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle.__construct	method	private		
 sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle.fromJson	method	public		
 sym	php/ir/src/Model/IncludeStyle.php	IncludeStyle.isKnown	method	public	2	
@@ -552,6 +626,9 @@ sym	php/ir/src/Model/InputField.php	InputField.fromJson	method	public
 sym	php/ir/src/Model/InputField.php	InputField.toJson	method	public		
 file	php/ir/src/Model/InputMediaType.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/InputMediaType.php	InputMediaType	class	public		The media type of a request body.
+sym	php/ir/src/Model/InputMediaType.php	InputMediaType.ApplicationJson	constant	public		
+sym	php/ir/src/Model/InputMediaType.php	InputMediaType.ApplicationXWwwFormUrlencoded	constant	public		
+sym	php/ir/src/Model/InputMediaType.php	InputMediaType.MultipartFormData	constant	public		
 sym	php/ir/src/Model/InputMediaType.php	InputMediaType.__construct	method	private		
 sym	php/ir/src/Model/InputMediaType.php	InputMediaType.fromJson	method	public		
 sym	php/ir/src/Model/InputMediaType.php	InputMediaType.isKnown	method	public	2	
@@ -560,6 +637,8 @@ sym	php/ir/src/Model/InputMediaType.php	InputMediaType.of	method	public	2	A valu
 sym	php/ir/src/Model/InputMediaType.php	InputMediaType.toJson	method	public		
 file	php/ir/src/Model/InputPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/InputPolicy.php	InputPolicy	class	public		What the boundary does with a restricted input field sent without the right (A21).
+sym	php/ir/src/Model/InputPolicy.php	InputPolicy.Reject	constant	public		
+sym	php/ir/src/Model/InputPolicy.php	InputPolicy.Strip	constant	public		
 sym	php/ir/src/Model/InputPolicy.php	InputPolicy.__construct	method	private		
 sym	php/ir/src/Model/InputPolicy.php	InputPolicy.fromJson	method	public		
 sym	php/ir/src/Model/InputPolicy.php	InputPolicy.isKnown	method	public	2	
@@ -573,6 +652,8 @@ sym	php/ir/src/Model/InputProof.php	InputProof.fromJson	method	public
 sym	php/ir/src/Model/InputProof.php	InputProof.toJson	method	public		
 file	php/ir/src/Model/Int64Wire.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/Int64Wire.php	Int64Wire	class	public		How an int64 value is sent: its string form, or a JSON number.
+sym	php/ir/src/Model/Int64Wire.php	Int64Wire.Number	constant	public		
+sym	php/ir/src/Model/Int64Wire.php	Int64Wire.String	constant	public		
 sym	php/ir/src/Model/Int64Wire.php	Int64Wire.__construct	method	private		
 sym	php/ir/src/Model/Int64Wire.php	Int64Wire.fromJson	method	public		
 sym	php/ir/src/Model/Int64Wire.php	Int64Wire.isKnown	method	public	2	
@@ -581,6 +662,8 @@ sym	php/ir/src/Model/Int64Wire.php	Int64Wire.of	method	public		A value this IR r
 sym	php/ir/src/Model/Int64Wire.php	Int64Wire.toJson	method	public		
 file	php/ir/src/Model/InternalPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy	class	public		Whether a document lists internal operations.
+sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.Exclude	constant	public		
+sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.Include	constant	public		
 sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.__construct	method	private		
 sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.fromJson	method	public		
 sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.isKnown	method	public	2	
@@ -589,6 +672,7 @@ sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.of	method	public		A value
 sym	php/ir/src/Model/InternalPolicy.php	InternalPolicy.toJson	method	public		
 file	php/ir/src/Model/IrHydration.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/IrHydration.php	IrHydration	class	public		Reads the output of json_decode($text) (objects as stdClass, no associative mode) into the model and writes the model back as data json_e...
+sym	php/ir/src/Model/IrHydration.php	IrHydration.MAX_SAFE_INTEGER	constant	private		The largest IR integer, 2^53 - 1: IR integers are in the safe range of I-JSON (RFC 7493).
 sym	php/ir/src/Model/IrHydration.php	IrHydration.boolean	method	public	2	
 sym	php/ir/src/Model/IrHydration.php	IrHydration.copy	method	public	2	A deep copy of decoded JSON, so that the model never shares a value with its caller.
 sym	php/ir/src/Model/IrHydration.php	IrHydration.copyObject	method	public	2	
@@ -609,12 +693,20 @@ file	php/ir/src/Model/IrModelException.php	Generated from packages/core/spec/sch
 sym	php/ir/src/Model/IrModelException.php	IrModelException	class	public		The JSON does not have the shape of the IR model: the message names the definition and member, never a value.
 file	php/ir/src/Model/IrModelVersion.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/IrModelVersion.php	IrModelVersion	class	public		The IR versions this model was generated for (ADR 0005 section 2).
+sym	php/ir/src/Model/IrModelVersion.php	IrModelVersion.IR_REVISION	constant	public		
+sym	php/ir/src/Model/IrModelVersion.php	IrModelVersion.IR_VERSION	constant	public		
 file	php/ir/src/Model/IrOpaque.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/IrOpaque.php	IrOpaque	class	public	2	An optional opaque member that is present.
 sym	php/ir/src/Model/IrOpaque.php	IrOpaque.__construct	method	public		
 sym	php/ir/src/Model/IrOpaque.php	IrOpaque.value	method	public	4	A copy: the kept value cannot be changed through it.
 file	php/ir/src/Model/IrShape.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/IrShape.php	IrShape	class	public		The shape of the IR the reader walks on the raw JSON to find an unknown tag or value of a must-act definition (ADR 0005 section 3): a def...
+sym	php/ir/src/Model/IrShape.php	IrShape.ITEMS	constant	public		
+sym	php/ir/src/Model/IrShape.php	IrShape.NAMED	constant	public		
+sym	php/ir/src/Model/IrShape.php	IrShape.OPEN_ENUM	constant	public		
+sym	php/ir/src/Model/IrShape.php	IrShape.STRUCT	constant	public		
+sym	php/ir/src/Model/IrShape.php	IrShape.UNION	constant	public		
+sym	php/ir/src/Model/IrShape.php	IrShape.VALUES	constant	public		
 sym	php/ir/src/Model/IrShape.php	IrShape.__construct	method	private		
 sym	php/ir/src/Model/IrShape.php	IrShape.items	method	public	2	
 sym	php/ir/src/Model/IrShape.php	IrShape.named	method	public	2	
@@ -634,6 +726,7 @@ sym	php/ir/src/Model/JsonContent.php	JsonContent.fromJson	method	public
 sym	php/ir/src/Model/JsonContent.php	JsonContent.toJson	method	public		
 file	php/ir/src/Model/JsonMediaType.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType	class	public		The media type of a JSON text field.
+sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType.ApplicationJson	constant	public		
 sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType.__construct	method	private		
 sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType.fromJson	method	public		
 sym	php/ir/src/Model/JsonMediaType.php	JsonMediaType.isKnown	method	public	2	
@@ -680,6 +773,9 @@ sym	php/ir/src/Model/LintRule.php	LintRule.fromJson	method	public
 sym	php/ir/src/Model/LintRule.php	LintRule.toJson	method	public		
 file	php/ir/src/Model/LintSeverity.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/LintSeverity.php	LintSeverity	class	public		A lint severity.
+sym	php/ir/src/Model/LintSeverity.php	LintSeverity.Disabled	constant	public		
+sym	php/ir/src/Model/LintSeverity.php	LintSeverity.Error	constant	public		
+sym	php/ir/src/Model/LintSeverity.php	LintSeverity.Warning	constant	public		
 sym	php/ir/src/Model/LintSeverity.php	LintSeverity.__construct	method	private		
 sym	php/ir/src/Model/LintSeverity.php	LintSeverity.fromJson	method	public		
 sym	php/ir/src/Model/LintSeverity.php	LintSeverity.isKnown	method	public	2	
@@ -701,6 +797,9 @@ sym	php/ir/src/Model/MapSchema.php	MapSchema.tag	method	public	3
 sym	php/ir/src/Model/MapSchema.php	MapSchema.toJson	method	public		
 file	php/ir/src/Model/Maturity.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/Maturity.php	Maturity	class	public		
+sym	php/ir/src/Model/Maturity.php	Maturity.Experimental	constant	public		
+sym	php/ir/src/Model/Maturity.php	Maturity.Provisional	constant	public		
+sym	php/ir/src/Model/Maturity.php	Maturity.Stable	constant	public		
 sym	php/ir/src/Model/Maturity.php	Maturity.__construct	method	private		
 sym	php/ir/src/Model/Maturity.php	Maturity.fromJson	method	public		
 sym	php/ir/src/Model/Maturity.php	Maturity.isKnown	method	public	2	
@@ -709,6 +808,9 @@ sym	php/ir/src/Model/Maturity.php	Maturity.of	method	public		A value this IR rev
 sym	php/ir/src/Model/Maturity.php	Maturity.toJson	method	public		
 file	php/ir/src/Model/MaturitySource.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/MaturitySource.php	MaturitySource	class	public		Where an operation's maturity comes from.
+sym	php/ir/src/Model/MaturitySource.php	MaturitySource.Api	constant	public		
+sym	php/ir/src/Model/MaturitySource.php	MaturitySource.Stated	constant	public		
+sym	php/ir/src/Model/MaturitySource.php	MaturitySource.Upstream	constant	public		
 sym	php/ir/src/Model/MaturitySource.php	MaturitySource.__construct	method	private		
 sym	php/ir/src/Model/MaturitySource.php	MaturitySource.fromJson	method	public		
 sym	php/ir/src/Model/MaturitySource.php	MaturitySource.isKnown	method	public	2	
@@ -728,6 +830,11 @@ sym	php/ir/src/Model/MemberNameUnknown.php	MemberNameUnknown.tag	method	public	2
 sym	php/ir/src/Model/MemberNameUnknown.php	MemberNameUnknown.toJson	method	public		
 file	php/ir/src/Model/MetaFill.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/MetaFill.php	MetaFill	class	public		Who fills a $meta member; 'source' reads the member 'source'.
+sym	php/ir/src/Model/MetaFill.php	MetaFill.Degraded	constant	public		
+sym	php/ir/src/Model/MetaFill.php	MetaFill.Handler	constant	public		
+sym	php/ir/src/Model/MetaFill.php	MetaFill.Now	constant	public		
+sym	php/ir/src/Model/MetaFill.php	MetaFill.Source	constant	public		
+sym	php/ir/src/Model/MetaFill.php	MetaFill.TraceId	constant	public		
 sym	php/ir/src/Model/MetaFill.php	MetaFill.__construct	method	private		
 sym	php/ir/src/Model/MetaFill.php	MetaFill.fromJson	method	public		
 sym	php/ir/src/Model/MetaFill.php	MetaFill.isKnown	method	public	2	
@@ -746,6 +853,24 @@ sym	php/ir/src/Model/Name.php	Name.fromJson	method	public
 sym	php/ir/src/Model/Name.php	Name.toJson	method	public		
 file	php/ir/src/Model/NameRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/NameRole.php	NameRole	class	public		The role of a name (ADR 0007 section 1).
+sym	php/ir/src/Model/NameRole.php	NameRole.Endpoints	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.EnumMember	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Error	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Errors	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Headers	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Input	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Item	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Member	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Operation	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Output	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Params	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Path	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Property	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Query	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Response	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Schema	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Value	constant	public		
+sym	php/ir/src/Model/NameRole.php	NameRole.Variant	constant	public		
 sym	php/ir/src/Model/NameRole.php	NameRole.__construct	method	private		
 sym	php/ir/src/Model/NameRole.php	NameRole.fromJson	method	public		
 sym	php/ir/src/Model/NameRole.php	NameRole.isKnown	method	public	2	
@@ -759,6 +884,9 @@ sym	php/ir/src/Model/NamedTemplate.php	NamedTemplate.fromJson	method	public
 sym	php/ir/src/Model/NamedTemplate.php	NamedTemplate.toJson	method	public		
 file	php/ir/src/Model/NatureBase.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/NatureBase.php	NatureBase	class	public		A base nature: every client's retry rule reads it.
+sym	php/ir/src/Model/NatureBase.php	NatureBase.Failed	constant	public		
+sym	php/ir/src/Model/NatureBase.php	NatureBase.Refused	constant	public		
+sym	php/ir/src/Model/NatureBase.php	NatureBase.Unavailable	constant	public		
 sym	php/ir/src/Model/NatureBase.php	NatureBase.__construct	method	private		
 sym	php/ir/src/Model/NatureBase.php	NatureBase.fromJson	method	public		
 sym	php/ir/src/Model/NatureBase.php	NatureBase.isKnown	method	public	2	
@@ -801,6 +929,12 @@ sym	php/ir/src/Model/ObjectTemplateMember.php	ObjectTemplateMember.fromJson	meth
 sym	php/ir/src/Model/ObjectTemplateMember.php	ObjectTemplateMember.toJson	method	public		
 file	php/ir/src/Model/OpShorthand.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/OpShorthand.php	OpShorthand	class	public		The ops shorthand an operation came from.
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.Batch	constant	public		
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.Create	constant	public		
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.Delete	constant	public		
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.Get	constant	public		
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.List	constant	public		
+sym	php/ir/src/Model/OpShorthand.php	OpShorthand.Update	constant	public		
 sym	php/ir/src/Model/OpShorthand.php	OpShorthand.__construct	method	private		
 sym	php/ir/src/Model/OpShorthand.php	OpShorthand.fromJson	method	public		
 sym	php/ir/src/Model/OpShorthand.php	OpShorthand.isKnown	method	public	2	
@@ -872,6 +1006,8 @@ sym	php/ir/src/Model/Origin.php	Origin.fromJson	method	public
 sym	php/ir/src/Model/Origin.php	Origin.toJson	method	public		
 file	php/ir/src/Model/OutputEnumForm.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm	class	public		Whether an output enum is closed, or open with a fallback a client keeps.
+sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.Enum	constant	public		
+sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.Open	constant	public		
 sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.__construct	method	private		
 sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.fromJson	method	public		
 sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.isKnown	method	public	2	
@@ -880,6 +1016,8 @@ sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.of	method	public		A value
 sym	php/ir/src/Model/OutputEnumForm.php	OutputEnumForm.toJson	method	public		
 file	php/ir/src/Model/OverLimitPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy	class	public		What a limit above maxLimit does.
+sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy.Clamp	constant	public		
+sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy.Reject	constant	public		
 sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy.__construct	method	private		
 sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy.fromJson	method	public		
 sym	php/ir/src/Model/OverLimitPolicy.php	OverLimitPolicy.isKnown	method	public	2	
@@ -893,6 +1031,7 @@ sym	php/ir/src/Model/Owner.php	Owner.fromJson	method	public
 sym	php/ir/src/Model/Owner.php	Owner.toJson	method	public		
 file	php/ir/src/Model/OwnerKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/OwnerKind.php	OwnerKind	class	public		Who owns the resource an operation writes.
+sym	php/ir/src/Model/OwnerKind.php	OwnerKind.Caller	constant	public		
 sym	php/ir/src/Model/OwnerKind.php	OwnerKind.__construct	method	private		
 sym	php/ir/src/Model/OwnerKind.php	OwnerKind.fromJson	method	public		
 sym	php/ir/src/Model/OwnerKind.php	OwnerKind.isKnown	method	public	2	
@@ -916,6 +1055,8 @@ sym	php/ir/src/Model/PagingLink.php	PagingLink.fromJson	method	public
 sym	php/ir/src/Model/PagingLink.php	PagingLink.toJson	method	public		
 file	php/ir/src/Model/PagingParamPlacement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement	class	public		Where a paging request parameter is read.
+sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.Header	constant	public		
+sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.Query	constant	public		
 sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.__construct	method	private		
 sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.fromJson	method	public		
 sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.isKnown	method	public	2	
@@ -924,6 +1065,10 @@ sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.of	method	pub
 sym	php/ir/src/Model/PagingParamPlacement.php	PagingParamPlacement.toJson	method	public		
 file	php/ir/src/Model/PagingParamStyle.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle	class	public		How a sort parameter is written.
+sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.Keyed	constant	public		
+sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.Pair	constant	public		
+sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.Signed	constant	public		
+sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.Split	constant	public		
 sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.__construct	method	private		
 sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.fromJson	method	public		
 sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.isKnown	method	public	2	
@@ -932,6 +1077,10 @@ sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.of	method	public		A v
 sym	php/ir/src/Model/PagingParamStyle.php	PagingParamStyle.toJson	method	public		
 file	php/ir/src/Model/PagingPosition.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/PagingPosition.php	PagingPosition	class	public		How a paging style positions a page.
+sym	php/ir/src/Model/PagingPosition.php	PagingPosition.Cursor	constant	public		
+sym	php/ir/src/Model/PagingPosition.php	PagingPosition.Offset	constant	public		
+sym	php/ir/src/Model/PagingPosition.php	PagingPosition.Page	constant	public		
+sym	php/ir/src/Model/PagingPosition.php	PagingPosition.Since	constant	public		
 sym	php/ir/src/Model/PagingPosition.php	PagingPosition.__construct	method	private		
 sym	php/ir/src/Model/PagingPosition.php	PagingPosition.fromJson	method	public		
 sym	php/ir/src/Model/PagingPosition.php	PagingPosition.isKnown	method	public	2	
@@ -950,6 +1099,14 @@ sym	php/ir/src/Model/PagingResponse.php	PagingResponse.fromJson	method	public
 sym	php/ir/src/Model/PagingResponse.php	PagingResponse.toJson	method	public		
 file	php/ir/src/Model/PagingRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/PagingRole.php	PagingRole	class	public		The role of a paging request parameter.
+sym	php/ir/src/Model/PagingRole.php	PagingRole.After	constant	public		
+sym	php/ir/src/Model/PagingRole.php	PagingRole.Before	constant	public		
+sym	php/ir/src/Model/PagingRole.php	PagingRole.Cursor	constant	public		
+sym	php/ir/src/Model/PagingRole.php	PagingRole.Limit	constant	public		
+sym	php/ir/src/Model/PagingRole.php	PagingRole.Offset	constant	public		
+sym	php/ir/src/Model/PagingRole.php	PagingRole.Page	constant	public		
+sym	php/ir/src/Model/PagingRole.php	PagingRole.Since	constant	public		
+sym	php/ir/src/Model/PagingRole.php	PagingRole.Sort	constant	public		
 sym	php/ir/src/Model/PagingRole.php	PagingRole.__construct	method	private		
 sym	php/ir/src/Model/PagingRole.php	PagingRole.fromJson	method	public		
 sym	php/ir/src/Model/PagingRole.php	PagingRole.isKnown	method	public	2	
@@ -963,6 +1120,8 @@ sym	php/ir/src/Model/PagingStyle.php	PagingStyle.fromJson	method	public
 sym	php/ir/src/Model/PagingStyle.php	PagingStyle.toJson	method	public		
 file	php/ir/src/Model/PagingToken.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/PagingToken.php	PagingToken	class	public		What a paging token holds.
+sym	php/ir/src/Model/PagingToken.php	PagingToken.Instant	constant	public		
+sym	php/ir/src/Model/PagingToken.php	PagingToken.Opaque	constant	public		
 sym	php/ir/src/Model/PagingToken.php	PagingToken.__construct	method	private		
 sym	php/ir/src/Model/PagingToken.php	PagingToken.fromJson	method	public		
 sym	php/ir/src/Model/PagingToken.php	PagingToken.isKnown	method	public	2	
@@ -992,6 +1151,8 @@ sym	php/ir/src/Model/PathVersion.php	PathVersion.fromJson	method	public
 sym	php/ir/src/Model/PathVersion.php	PathVersion.toJson	method	public		
 file	php/ir/src/Model/PathVersionMode.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode	class	public		Whether paths carry the version prefix.
+sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode.None	constant	public		
+sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode.Prefix	constant	public		
 sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode.__construct	method	private		
 sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode.fromJson	method	public		
 sym	php/ir/src/Model/PathVersionMode.php	PathVersionMode.isKnown	method	public	2	
@@ -1033,6 +1194,8 @@ sym	php/ir/src/Model/PrincipalUnknown.php	PrincipalUnknown.tag	method	public	2
 sym	php/ir/src/Model/PrincipalUnknown.php	PrincipalUnknown.toJson	method	public		
 file	php/ir/src/Model/ProofPlacement.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement	class	public		Where a rule proof is read.
+sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement.Body	constant	public		
+sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement.Header	constant	public		
 sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement.__construct	method	private		
 sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement.fromJson	method	public		
 sym	php/ir/src/Model/ProofPlacement.php	ProofPlacement.isKnown	method	public	2	
@@ -1059,6 +1222,8 @@ sym	php/ir/src/Model/QueryScheme.php	QueryScheme.tag	method	public	3
 sym	php/ir/src/Model/QueryScheme.php	QueryScheme.toJson	method	public		
 file	php/ir/src/Model/QueryStyle.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/QueryStyle.php	QueryStyle	class	public		The OpenAPI style of a query value.
+sym	php/ir/src/Model/QueryStyle.php	QueryStyle.DeepObject	constant	public		
+sym	php/ir/src/Model/QueryStyle.php	QueryStyle.Form	constant	public		
 sym	php/ir/src/Model/QueryStyle.php	QueryStyle.__construct	method	private		
 sym	php/ir/src/Model/QueryStyle.php	QueryStyle.fromJson	method	public		
 sym	php/ir/src/Model/QueryStyle.php	QueryStyle.isKnown	method	public	2	
@@ -1072,6 +1237,11 @@ sym	php/ir/src/Model/QueryWire.php	QueryWire.fromJson	method	public
 sym	php/ir/src/Model/QueryWire.php	QueryWire.toJson	method	public		
 file	php/ir/src/Model/QueryWireKind.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind	class	public		How a query value is written (FR-30).
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.Boolean	constant	public		
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.List	constant	public		
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.Number	constant	public		
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.Object	constant	public		
+sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.Text	constant	public		
 sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.__construct	method	private		
 sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.fromJson	method	public		
 sym	php/ir/src/Model/QueryWireKind.php	QueryWireKind.isKnown	method	public	2	
@@ -1097,6 +1267,8 @@ sym	php/ir/src/Model/RefuseUnknownQuery.php	RefuseUnknownQuery.tag	method	public
 sym	php/ir/src/Model/RefuseUnknownQuery.php	RefuseUnknownQuery.toJson	method	public		
 file	php/ir/src/Model/RefusedCredential.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential	class	public		What an optional-auth operation does with a refused credential: serve it as anonymous, or answer 401.
+sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.Anonymous	constant	public		
+sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.Reject	constant	public		
 sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.__construct	method	private		
 sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.fromJson	method	public		
 sym	php/ir/src/Model/RefusedCredential.php	RefusedCredential.isKnown	method	public	2	
@@ -1147,6 +1319,13 @@ sym	php/ir/src/Model/ResponseHeader.php	ResponseHeader.fromJson	method	public
 sym	php/ir/src/Model/ResponseHeader.php	ResponseHeader.toJson	method	public		
 file	php/ir/src/Model/ResponseHeaderSemantic.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic	class	public		What a response header carries: an identity header's semantic (declarations HeaderSemantic) or a deprecation header (ADR 0004 section 7).
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.ActorSurface	constant	public		
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.Deadline	constant	public		
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.Deprecation	constant	public		
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.SuccessorLink	constant	public		
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.Sunset	constant	public		
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.TraceContext	constant	public		
+sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.VersionToken	constant	public		
 sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.__construct	method	private		
 sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.fromJson	method	public		
 sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.isKnown	method	public	2	
@@ -1155,6 +1334,13 @@ sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.of	method
 sym	php/ir/src/Model/ResponseHeaderSemantic.php	ResponseHeaderSemantic.toJson	method	public		
 file	php/ir/src/Model/ResponseShape.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/ResponseShape.php	ResponseShape	class	public		The format shape of a response; 'binary' and 'redirect' bypass the format (ADR 0004 section 8).
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.Binary	constant	public		
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.Empty	constant	public		
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.Item	constant	public		
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.List	constant	public		
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.Page	constant	public		
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.Redirect	constant	public		
+sym	php/ir/src/Model/ResponseShape.php	ResponseShape.Table	constant	public		
 sym	php/ir/src/Model/ResponseShape.php	ResponseShape.__construct	method	private		
 sym	php/ir/src/Model/ResponseShape.php	ResponseShape.fromJson	method	public		
 sym	php/ir/src/Model/ResponseShape.php	ResponseShape.isKnown	method	public	2	
@@ -1168,6 +1354,8 @@ sym	php/ir/src/Model/RetryHeader.php	RetryHeader.fromJson	method	public
 sym	php/ir/src/Model/RetryHeader.php	RetryHeader.toJson	method	public		
 file	php/ir/src/Model/RetryUnit.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/RetryUnit.php	RetryUnit	class	public		The unit of a retry header; 's' rounds the millisecond delay up.
+sym	php/ir/src/Model/RetryUnit.php	RetryUnit.Ms	constant	public		
+sym	php/ir/src/Model/RetryUnit.php	RetryUnit.S	constant	public		
 sym	php/ir/src/Model/RetryUnit.php	RetryUnit.__construct	method	private		
 sym	php/ir/src/Model/RetryUnit.php	RetryUnit.fromJson	method	public		
 sym	php/ir/src/Model/RetryUnit.php	RetryUnit.isKnown	method	public	2	
@@ -1221,6 +1409,10 @@ sym	php/ir/src/Model/Scalar.php	Scalar.fromJson	method	public
 sym	php/ir/src/Model/Scalar.php	Scalar.toJson	method	public		
 file	php/ir/src/Model/ScalarType.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/ScalarType.php	ScalarType	class	public		The JSON type of a scalar.
+sym	php/ir/src/Model/ScalarType.php	ScalarType.Boolean	constant	public		
+sym	php/ir/src/Model/ScalarType.php	ScalarType.Integer	constant	public		
+sym	php/ir/src/Model/ScalarType.php	ScalarType.Number	constant	public		
+sym	php/ir/src/Model/ScalarType.php	ScalarType.String	constant	public		
 sym	php/ir/src/Model/ScalarType.php	ScalarType.__construct	method	private		
 sym	php/ir/src/Model/ScalarType.php	ScalarType.fromJson	method	public		
 sym	php/ir/src/Model/ScalarType.php	ScalarType.isKnown	method	public	2	
@@ -1296,6 +1488,8 @@ sym	php/ir/src/Model/Shape.php	Shape.fromJson	method	public
 sym	php/ir/src/Model/Shape.php	Shape.toJson	method	public		
 file	php/ir/src/Model/SignatureEncoding.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding	class	public		How a signature is encoded.
+sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding.Base64	constant	public		
+sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding.Hex	constant	public		
 sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding.__construct	method	private		
 sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding.fromJson	method	public		
 sym	php/ir/src/Model/SignatureEncoding.php	SignatureEncoding.isKnown	method	public	2	
@@ -1462,6 +1656,9 @@ sym	php/ir/src/Model/UnknownKeys.php	UnknownKeys.fromJson	method	public
 sym	php/ir/src/Model/UnknownKeys.php	UnknownKeys.toJson	method	public		
 file	php/ir/src/Model/UnknownKeysPolicy.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy	class	public		What an input use does with unknown keys (ADR 0003 section 4).
+sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.Ignore	constant	public		
+sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.Keep	constant	public		
+sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.Refuse	constant	public		
 sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.__construct	method	private		
 sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.fromJson	method	public		
 sym	php/ir/src/Model/UnknownKeysPolicy.php	UnknownKeysPolicy.isKnown	method	public	2	
@@ -1481,6 +1678,8 @@ sym	php/ir/src/Model/UnknownQueryUnknown.php	UnknownQueryUnknown.tag	method	publ
 sym	php/ir/src/Model/UnknownQueryUnknown.php	UnknownQueryUnknown.toJson	method	public		
 file	php/ir/src/Model/UrlForm.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/UrlForm.php	UrlForm	class	public		Whether a URL a target writes is a relative reference, or absolute from one configured public origin.
+sym	php/ir/src/Model/UrlForm.php	UrlForm.Absolute	constant	public		
+sym	php/ir/src/Model/UrlForm.php	UrlForm.Relative	constant	public		
 sym	php/ir/src/Model/UrlForm.php	UrlForm.__construct	method	private		
 sym	php/ir/src/Model/UrlForm.php	UrlForm.fromJson	method	public		
 sym	php/ir/src/Model/UrlForm.php	UrlForm.isKnown	method	public	2	
@@ -1489,6 +1688,11 @@ sym	php/ir/src/Model/UrlForm.php	UrlForm.of	method	public		A value this IR revis
 sym	php/ir/src/Model/UrlForm.php	UrlForm.toJson	method	public		
 file	php/ir/src/Model/UrlRole.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/UrlRole.php	UrlRole	class	public		
+sym	php/ir/src/Model/UrlRole.php	UrlRole.First	constant	public		
+sym	php/ir/src/Model/UrlRole.php	UrlRole.Last	constant	public		
+sym	php/ir/src/Model/UrlRole.php	UrlRole.Next	constant	public		
+sym	php/ir/src/Model/UrlRole.php	UrlRole.Previous	constant	public		
+sym	php/ir/src/Model/UrlRole.php	UrlRole.Self	constant	public		
 sym	php/ir/src/Model/UrlRole.php	UrlRole.__construct	method	private		
 sym	php/ir/src/Model/UrlRole.php	UrlRole.fromJson	method	public		
 sym	php/ir/src/Model/UrlRole.php	UrlRole.isKnown	method	public	2	
@@ -1508,6 +1712,17 @@ sym	php/ir/src/Model/ValueSource.php	ValueSource.fromJson	method	public
 sym	php/ir/src/Model/ValueSource.php	ValueSource.toJson	method	public		
 file	php/ir/src/Model/ValueSourceIn.php	Generated from packages/core/spec/schemas/ir by scripts/ir-models for IR revision 6.
 sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn	class	public		Where a value is read (ADR 0002 section 4); 'resolver' only as a scope source, 'holderField' only as a field right's subject source.
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.Address	constant	public		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.Body	constant	public		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.Header	constant	public		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.HolderField	constant	public		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.Host	constant	public		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.Path	constant	public		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.Principal	constant	public		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.Query	constant	public		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.Resolver	constant	public		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.Scope	constant	public		
+sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.Subdomain	constant	public		
 sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.__construct	method	private		
 sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.fromJson	method	public		
 sym	php/ir/src/Model/ValueSourceIn.php	ValueSourceIn.isKnown	method	public	2	

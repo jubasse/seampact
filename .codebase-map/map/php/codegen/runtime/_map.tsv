@@ -1,6 +1,15 @@
 dir	php/codegen/runtime		
 file	php/codegen/runtime/AccessSteps.php	
 sym	php/codegen/runtime/AccessSteps.php	AccessSteps	class	public		Steps 2 to 5 of the check order (ADR 0012 "The check order"): authenticate with the identity's hook (and the CSRF header a cookie credent...
+sym	php/codegen/runtime/AccessSteps.php	AccessSteps.ANONYMOUS	constant	private		
+sym	php/codegen/runtime/AccessSteps.php	AccessSteps.BEARER_PREFIX	constant	private		
+sym	php/codegen/runtime/AccessSteps.php	AccessSteps.COOKIE	constant	private		
+sym	php/codegen/runtime/AccessSteps.php	AccessSteps.CSRF_INVALID_ROLE	constant	private		
+sym	php/codegen/runtime/AccessSteps.php	AccessSteps.EMPTY_CREDENTIAL	constant	private		A blank value, or the empty values of a repeated header as a server joins them (`, `).
+sym	php/codegen/runtime/AccessSteps.php	AccessSteps.OPTIONAL_ACCESS	constant	private		
+sym	php/codegen/runtime/AccessSteps.php	AccessSteps.SCHEMA_INVALID_ROLE	constant	private		
+sym	php/codegen/runtime/AccessSteps.php	AccessSteps.SIGNATURE	constant	private		
+sym	php/codegen/runtime/AccessSteps.php	AccessSteps.UNAUTHENTICATED_ROLE	constant	private		
 sym	php/codegen/runtime/AccessSteps.php	AccessSteps.__construct	method	private		
 sym	php/codegen/runtime/AccessSteps.php	AccessSteps.authenticate	method	private	3	
 sym	php/codegen/runtime/AccessSteps.php	AccessSteps.decide	method	public		Asks the decider of `$name`; the framework's access denial (HookLookup::isAccessDenial()) is its first declared code, or the operation's ...
@@ -13,6 +22,12 @@ sym	php/codegen/runtime/AccessSteps.php	AccessSteps.schemaInvalid	method	public	
 sym	php/codegen/runtime/AccessSteps.php	AccessSteps.signedRequest	method	private	2	A signed route's signature, parsed from its header over the raw body step 1 kept; a missing or malformed header is the unauthenticated re...
 file	php/codegen/runtime/ApiContract.php	
 sym	php/codegen/runtime/ApiContract.php	ApiContract	class	public		The api's contract as the boundary reads it: the IR view of the kept operations and the declarations they read, which the generated contr...
+sym	php/codegen/runtime/ApiContract.php	ApiContract.ERRORS_RESULT	constant	public		The status a result class maps to when it is the operation's errors result.
+sym	php/codegen/runtime/ApiContract.php	ApiContract.GET	constant	private		
+sym	php/codegen/runtime/ApiContract.php	ApiContract.HEAD	constant	private		
+sym	php/codegen/runtime/ApiContract.php	ApiContract.NOT_FOUND_ROLE	constant	public		
+sym	php/codegen/runtime/ApiContract.php	ApiContract.STRICT_SCOPE	constant	private		
+sym	php/codegen/runtime/ApiContract.php	ApiContract.UNDECLARED_STATUS_ROLE	constant	public		
 sym	php/codegen/runtime/ApiContract.php	ApiContract.__construct	method	private		
 sym	php/codegen/runtime/ApiContract.php	ApiContract.basePaths	method	public	3	
 sym	php/codegen/runtime/ApiContract.php	ApiContract.basePathsCover	method	public		Whether a catch-all under one of `$claimingBasePaths` answers paths under one of `$basePaths`: a claiming base path that is empty, equal ...
@@ -38,6 +53,10 @@ sym	php/codegen/runtime/ApiContract.php	ApiContract.statusOf	method	public
 sym	php/codegen/runtime/ApiContract.php	ApiContract.valueClasses	method	public		Every generated class the contract names that may hold a request or reply value: the schemas, each operation's input, parameter parts and...
 file	php/codegen/runtime/AppRuleName.php	
 sym	php/codegen/runtime/AppRuleName.php	AppRuleName	class	public		The rule name an app input rule renders on the wire (ADR 0028 "The answer"): `app.<name>`, so it never collides with a contract rule.
+sym	php/codegen/runtime/AppRuleName.php	AppRuleName.INVALID	constant	public		
+sym	php/codegen/runtime/AppRuleName.php	AppRuleName.PREFIX	constant	private		
+sym	php/codegen/runtime/AppRuleName.php	AppRuleName.USABLE_NAME	constant	private		
+sym	php/codegen/runtime/AppRuleName.php	AppRuleName.UUID_SHAPE	constant	private		
 sym	php/codegen/runtime/AppRuleName.php	AppRuleName.__construct	method	private		
 sym	php/codegen/runtime/AppRuleName.php	AppRuleName.isUsable	method	public		
 sym	php/codegen/runtime/AppRuleName.php	AppRuleName.isUuidShaped	method	public	2	Symfony's built-in constraints set a UUID as their violation code; it is no name an app gave.
@@ -60,15 +79,22 @@ sym	php/codegen/runtime/BodyRead.php	BodyRead.bytes	method	public	2
 sym	php/codegen/runtime/BodyRead.php	BodyRead.refused	method	public		
 file	php/codegen/runtime/BodyReader.php	
 sym	php/codegen/runtime/BodyReader.php	BodyReader	class	public		Step 1's bounded body read: a declared `Content-Length` above the route's limit is refused before reading; the body is read in chunks, `g...
+sym	php/codegen/runtime/BodyReader.php	BodyReader.CHUNK_BYTES	constant	private		
+sym	php/codegen/runtime/BodyReader.php	BodyReader.CORRUPT	constant	public		
+sym	php/codegen/runtime/BodyReader.php	BodyReader.TOO_LARGE	constant	public		
+sym	php/codegen/runtime/BodyReader.php	BodyReader.UNSUPPORTED_ENCODING	constant	public		
 sym	php/codegen/runtime/BodyReader.php	BodyReader.__construct	method	private		
 sym	php/codegen/runtime/BodyReader.php	BodyReader.inflateChunk	method	private	2	Decodes one chunk onto `$bytes`, starting a new context for each `gzip` member the chunk begins; the context the next chunk goes on with,...
 sym	php/codegen/runtime/BodyReader.php	BodyReader.read	method	public	5	The decoded bytes, or the role of the refusal: `payloadTooLarge`, `unsupportedMediaType` or `schemaInvalid`.
 sym	php/codegen/runtime/BodyReader.php	BodyReader.startInflate	method	private	3	
 file	php/codegen/runtime/BoundaryFailure.php	
 sym	php/codegen/runtime/BoundaryFailure.php	BoundaryFailure	class	public		A failure of the boundary's own steps on a contract request (a missing or failing hook, a handler result that is not the operation's): th...
+sym	php/codegen/runtime/BoundaryFailure.php	BoundaryFailure.DEFAULT_REASON	constant	public		
 sym	php/codegen/runtime/BoundaryFailure.php	BoundaryFailure.__construct	method	public		
 file	php/codegen/runtime/BoundaryLog.php	
 sym	php/codegen/runtime/BoundaryLog.php	BoundaryLog	class	public		The boundary's own log lines, written to the app's PSR-3 logger, and the unexpected-error listener: a line carries the api, the operation...
+sym	php/codegen/runtime/BoundaryLog.php	BoundaryLog.MAX_LOGGED_MESSAGE_BYTES	constant	public	2	
+sym	php/codegen/runtime/BoundaryLog.php	BoundaryLog.MAX_LOGGED_POINTER_BYTES	constant	public	2	
 sym	php/codegen/runtime/BoundaryLog.php	BoundaryLog.__construct	method	private		
 sym	php/codegen/runtime/BoundaryLog.php	BoundaryLog.escaped	method	private	4	
 sym	php/codegen/runtime/BoundaryLog.php	BoundaryLog.failure	method	private	2	The exception class; in debug only, also its message and where it was thrown, which may hold an input value.
@@ -77,6 +103,7 @@ sym	php/codegen/runtime/BoundaryLog.php	BoundaryLog.pointer	method	public	4
 sym	php/codegen/runtime/BoundaryLog.php	BoundaryLog.unexpected	method	public	2	
 file	php/codegen/runtime/BoundaryState.php	
 sym	php/codegen/runtime/BoundaryState.php	BoundaryState	class	public		What the boundary knows of one contract request, in a request attribute named after the api: the operation the raw path matched, its raw ...
+sym	php/codegen/runtime/BoundaryState.php	BoundaryState.HEAD	constant	private		
 sym	php/codegen/runtime/BoundaryState.php	BoundaryState.__construct	method	public		
 sym	php/codegen/runtime/BoundaryState.php	BoundaryState.__debugInfo	method	public		The state without the request's values: the body, raw and decoded, the typed input, the query and the idempotency key may hold a sensitiv...
 sym	php/codegen/runtime/BoundaryState.php	BoundaryState.attributeName	method	public		
@@ -87,6 +114,14 @@ sym	php/codegen/runtime/BoundaryState.php	BoundaryState.of	method	public	2
 sym	php/codegen/runtime/BoundaryState.php	BoundaryState.required	method	public		
 file	php/codegen/runtime/CacheHeaders.php	
 sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders	class	public		The cache headers of a success the boundary writes (ADR 0012 step 10): `Cache-Control` by caller kind, `Vary`, and the strong ETag over t...
+sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders.ANONYMOUS	constant	private		
+sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders.ANY_TAG	constant	private		
+sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders.ETAG_HEADER	constant	private		
+sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders.IDENTIFIED	constant	private		
+sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders.IF_NONE_MATCH_HEADER	constant	private		
+sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders.NOT_MODIFIED	constant	public		
+sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders.VARY_HEADER	constant	private		
+sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders.WEAK_ETAG_PREFIX	constant	private		
 sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders.__construct	method	private		
 sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders.cacheControlOf	method	private	2	
 sym	php/codegen/runtime/CacheHeaders.php	CacheHeaders.ifNoneMatchHolds	method	private	2	
@@ -99,6 +134,7 @@ sym	php/codegen/runtime/ContractRefusal.php	ContractRefusal.__construct	method	p
 sym	php/codegen/runtime/ContractRefusal.php	ContractRefusal.render	method	public	2	
 file	php/codegen/runtime/ContractRoute.php	
 sym	php/codegen/runtime/ContractRoute.php	ContractRoute	class	public		One contract operation as the boundary matches it: its method and its path template split into segments.
+sym	php/codegen/runtime/ContractRoute.php	ContractRoute.PARAMETER	constant	private		
 sym	php/codegen/runtime/ContractRoute.php	ContractRoute.__construct	method	private		
 sym	php/codegen/runtime/ContractRoute.php	ContractRoute.match	method	public	2	The raw path parameters when `$rawSegments` match the template: a literal segment matches its text exactly, undecoded; a parameter matche...
 sym	php/codegen/runtime/ContractRoute.php	ContractRoute.mostSpecificFirst	method	public		Literal segments sort before parameters at the first segment where two templates differ.
@@ -108,6 +144,7 @@ sym	php/codegen/runtime/DebugLookup.php	DebugLookup	interface	public		A hook loo
 sym	php/codegen/runtime/DebugLookup.php	DebugLookup.isDebug	method	public		
 file	php/codegen/runtime/Decider.php	
 sym	php/codegen/runtime/Decider.php	Decider	interface	public		A decide hook of the api, registered as the target's guide says (HookLookup::deciders()): it serves the rights and rules `names()` lists,...
+sym	php/codegen/runtime/Decider.php	Decider.EVERY_NAME	constant	public	2	
 sym	php/codegen/runtime/Decider.php	Decider.names	method	public	2	
 file	php/codegen/runtime/DecodedInput.php	
 sym	php/codegen/runtime/DecodedInput.php	DecodedInput	class	public		The params step 1 decoded by the IR's wire form, by name; the body stays in the boundary state.
@@ -119,6 +156,14 @@ sym	php/codegen/runtime/Denial.php	Denial.code	method	public	2
 sym	php/codegen/runtime/Denial.php	Denial.params	method	public	2	
 file	php/codegen/runtime/Digests.php	
 sym	php/codegen/runtime/Digests.php	Digests	class	public		The SHA-256 digests of the boundary (the idempotency key and fingerprint, the throttle bucket key, the strong ETag), over the text `JSON....
+sym	php/codegen/runtime/Digests.php	Digests.DECIMAL_TEXT	constant	private		
+sym	php/codegen/runtime/Digests.php	Digests.FLOAT_FLAGS	constant	private		
+sym	php/codegen/runtime/Digests.php	Digests.INDEX_NAME	constant	private		
+sym	php/codegen/runtime/Digests.php	Digests.MAX_SAFE_INTEGER	constant	private		2^53 - 1: an integer past it is written as the double JavaScript reads it as, so its decimal text would differ.
+sym	php/codegen/runtime/Digests.php	Digests.NOT_AN_INDEX	constant	private		2^32 - 1, the first integer that is not an array index in JavaScript.
+sym	php/codegen/runtime/Digests.php	Digests.PLAIN_LOWER_EXPONENT	constant	private		
+sym	php/codegen/runtime/Digests.php	Digests.PLAIN_UPPER_EXPONENT	constant	private		`JSON.stringify` writes an exponent from 1e21 up and below 1e-6.
+sym	php/codegen/runtime/Digests.php	Digests.STRING_FLAGS	constant	private		
 sym	php/codegen/runtime/Digests.php	Digests.__construct	method	private		
 sym	php/codegen/runtime/Digests.php	Digests.arrayIndexOf	method	private	2	
 sym	php/codegen/runtime/Digests.php	Digests.base64Url	method	private	3	
@@ -131,11 +176,17 @@ sym	php/codegen/runtime/Digests.php	Digests.number	method	private	4	A number as 
 sym	php/codegen/runtime/Digests.php	Digests.object	method	private	5	
 file	php/codegen/runtime/DumpRedaction.php	
 sym	php/codegen/runtime/DumpRedaction.php	DumpRedaction	class	public		Symfony VarDumper, behind `dump()` and `dd()`, reads an object's properties rather than its `__debugInfo()`: a caster on each generated v...
+sym	php/codegen/runtime/DumpRedaction.php	DumpRedaction.RUNTIME_HOLDERS	constant	private		The runtime and `seampact/hooks` classes whose `__debugInfo()` hides a credential, a body or a signature.
 sym	php/codegen/runtime/DumpRedaction.php	DumpRedaction.__construct	method	private		
 sym	php/codegen/runtime/DumpRedaction.php	DumpRedaction.cast	method	public	2	
 sym	php/codegen/runtime/DumpRedaction.php	DumpRedaction.register	method	public	2	
 file	php/codegen/runtime/FieldRights.php	
 sym	php/codegen/runtime/FieldRights.php	FieldRights	class	public		Field rights (ADR 0012 section 6, Restricted fields): step 7 refuses a restricted input member sent without its right, at the top level o...
+sym	php/codegen/runtime/FieldRights.php	FieldRights.FORBIDDEN_ROLE	constant	private		
+sym	php/codegen/runtime/FieldRights.php	FieldRights.INPUT	constant	private		
+sym	php/codegen/runtime/FieldRights.php	FieldRights.OUTPUT	constant	private		
+sym	php/codegen/runtime/FieldRights.php	FieldRights.STRIP	constant	private		
+sym	php/codegen/runtime/FieldRights.php	FieldRights.WILDCARD	constant	private		
 sym	php/codegen/runtime/FieldRights.php	FieldRights.__construct	method	private		
 sym	php/codegen/runtime/FieldRights.php	FieldRights.allowed	method	private	2	
 sym	php/codegen/runtime/FieldRights.php	FieldRights.bodyObjects	method	private	2	The objects an input pointer starts at: the body, or each object of a list body.
@@ -146,6 +197,25 @@ sym	php/codegen/runtime/FieldRights.php	FieldRights.instances	method	private	2
 sym	php/codegen/runtime/FieldRights.php	FieldRights.output	method	public	3	
 file	php/codegen/runtime/FrameworkRefusal.php	
 sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal	class	public		The one rule both PHP targets map a framework exception on a contract route with (ADR 0023 and 0024 "Exceptions on contract routes"): the...
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.ASCTIME_DATE	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.CENTURY	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.CLOCK	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.DELTA_SECONDS	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.HTTP_EXCEPTION	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.IMF_FIXDATE	constant	private		The three HTTP-date forms of RFC 9110 section 5.6.7, each read as UTC.
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.LONG_DAYS	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.MAXIMUM_DELAY_MS	constant	private		The schema maximum of `retryAfterMs`: a longer delay is capped, as JavaScript's largest safe integer.
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.MAXIMUM_DELAY_SECONDS_DIGITS	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.MILLISECONDS_PER_SECOND	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.MONTHS	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.MONTH_NAMES	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.RATE_LIMITED_ROLE	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.RETRY_AFTER	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.RETRY_AFTER_SLOT	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.RFC_850_DATE	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.RFC_850_FUTURE_LIMIT_YEARS	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.SHORT_DAYS	constant	private		
+sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.STATUS_ROLES	constant	private		
 sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.__construct	method	private		
 sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.answerOf	method	public		The code and params that answer the refusal, null when the operation declares none the rule picks: the role's code first, else the operat...
 sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.byNameParams	method	private	2	
@@ -166,6 +236,16 @@ sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.statusRoleOf	metho
 sym	php/codegen/runtime/FrameworkRefusal.php	FrameworkRefusal.utcSeconds	method	private	4	The date as UTC seconds; null when a field overflows (31 Feb, 25:00), so no date is invented.
 file	php/codegen/runtime/FrameworkRoutes.php	
 sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes	class	public		The entry's `frameworkRoutes` allow-list as the boot check reads it (FR-25): an entry takes a route when its path pattern matches the rou...
+sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.ANY_SEGMENTS	constant	private		
+sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.CATCH_ALL_SEGMENT	constant	private		A segment `withCatchAlls` writes as a catch-all: `{name*}` or `{*}`.
+sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.CLASS_CONTENT	constant	private		
+sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.HEAD	constant	private	2	
+sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.ONE_SEGMENT	constant	private		
+sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.ONE_SEGMENT_PATTERN	constant	private		What a placeholder pattern may hold and still keep to one segment once `\d`, `\w` and `(?:` are read: letters, digits, `_`, `-`, alternat...
+sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.OPTIONAL_PLACEHOLDER_SEPARATORS	constant	private		The characters Symfony's route compiler leaves out with an optional placeholder they precede.
+sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.PLACEHOLDER	constant	private		
+sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.TRAILING_PLACEHOLDER	constant	private		
+sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.UNREAD_CATCH_ALL	constant	private		
 sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.__construct	method	private		
 sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.allows	method	public		Whether entries of `$frameworkRoutes` take the route at `$uri` answering `$methods`: every path it serves, the one without its optional t...
 sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.anyEntryTakes	method	private	2	
@@ -181,6 +261,9 @@ sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.servedPaths	method	p
 sym	php/codegen/runtime/FrameworkRoutes.php	FrameworkRoutes.withCatchAlls	method	public	4	The route path with each segment that may take a `/` written as a catch-all, as `overlapsAny` reads it: one holding a placeholder whose p...
 file	php/codegen/runtime/HandlerAccess.php	
 sym	php/codegen/runtime/HandlerAccess.php	HandlerAccess	class	public		Who is calling, as the handler reads it (ADR 0012 "Open tenancy"): the principal and the scopes the boundary's access step resolved for t...
+sym	php/codegen/runtime/HandlerAccess.php	HandlerAccess.INPUT_PRINCIPAL	constant	private		
+sym	php/codegen/runtime/HandlerAccess.php	HandlerAccess.INPUT_SCOPES	constant	private		
+sym	php/codegen/runtime/HandlerAccess.php	HandlerAccess.OPTIONAL_ACCESS	constant	private		
 sym	php/codegen/runtime/HandlerAccess.php	HandlerAccess.__construct	method	private		
 sym	php/codegen/runtime/HandlerAccess.php	HandlerAccess.assertReadable	method	private	3	
 sym	php/codegen/runtime/HandlerAccess.php	HandlerAccess.authenticatedPrincipal	method	public		The principal of a route that requires its identity.
@@ -190,6 +273,7 @@ sym	php/codegen/runtime/HandlerAccess.php	HandlerAccess.principal	method	public	
 sym	php/codegen/runtime/HandlerAccess.php	HandlerAccess.scopes	method	public	5	The scopes the operation runs in, outermost first, each as its resolver answered it.
 file	php/codegen/runtime/HookCheck.php	
 sym	php/codegen/runtime/HookCheck.php	HookCheck	class	public		The hook problems of the boot check (ADR 0016 "The boot check"): an identity without its authenticate hook, a scope without its resolver,...
+sym	php/codegen/runtime/HookCheck.php	HookCheck.BOUNDARY_ENFORCED	constant	private		
 sym	php/codegen/runtime/HookCheck.php	HookCheck.__construct	method	private		
 sym	php/codegen/runtime/HookCheck.php	HookCheck.claimedTwice	method	private	2	
 sym	php/codegen/runtime/HookCheck.php	HookCheck.idempotencyStoreProblems	method	public		The problem of an api whose operations the boundary enforces idempotency on, when the app registers no store or one of the wrong type.
@@ -210,6 +294,17 @@ sym	php/codegen/runtime/HookSelection.php	HookSelection.decider	method	public	2
 sym	php/codegen/runtime/HookSelection.php	HookSelection.scopeResolver	method	public		
 file	php/codegen/runtime/IdempotencyStep.php	
 sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep	class	public		Idempotency at the boundary (ADR 0012 obligations): after step 8, the claim's fixed-size key and fingerprint, the replay, running and mis...
+sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.AUTHORIZATION_HEADER	constant	private		
+sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.BOUNDARY	constant	private		
+sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.CLIENT_ERROR_FLOOR	constant	private		
+sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.CONTENT_HEADER_PREFIX	constant	private		
+sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.CONTENT_TYPE	constant	private		
+sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.DERIVED	constant	private		
+sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.IN_PROGRESS_ROLE	constant	private		
+sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.KEY_REUSED_ROLE	constant	private		
+sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.REPLAYED	constant	private		
+sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.SERVER_ERROR_FLOOR	constant	private		
+sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.UNION_TAG_DERIVATION	constant	private		
 sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.__construct	method	private		
 sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.abandon	method	public		Releases the key this request claimed and clears it, so the reply's settle stores nothing: after a failure, and when an app input rule re...
 sym	php/codegen/runtime/IdempotencyStep.php	IdempotencyStep.begin	method	public		Claims the request's key: the stored reply when it is replayed and the handler must not run, else null.
@@ -229,6 +324,11 @@ sym	php/codegen/runtime/IdempotencyStoreLookup.php	IdempotencyStoreLookup	interf
 sym	php/codegen/runtime/IdempotencyStoreLookup.php	IdempotencyStoreLookup.idempotencyStore	method	public		The store the app registered for the api, null when it registers none.
 file	php/codegen/runtime/IncludeParam.php	
 sym	php/codegen/runtime/IncludeParam.php	IncludeParam	class	public		The include request role of a format (grammar 07): the relationship names a request asks the boundary to render, read in the role's style...
+sym	php/codegen/runtime/IncludeParam.php	IncludeParam.COMMA_STYLE	constant	private		
+sym	php/codegen/runtime/IncludeParam.php	IncludeParam.PATTERN_RULE	constant	private		
+sym	php/codegen/runtime/IncludeParam.php	IncludeParam.QUERY_PART	constant	private		
+sym	php/codegen/runtime/IncludeParam.php	IncludeParam.TYPE_RULE	constant	private		
+sym	php/codegen/runtime/IncludeParam.php	IncludeParam.UNKNOWN_KEYS_RULE	constant	private		
 sym	php/codegen/runtime/IncludeParam.php	IncludeParam.__construct	method	private		
 sym	php/codegen/runtime/IncludeParam.php	IncludeParam.issue	method	private	4	
 sym	php/codegen/runtime/IncludeParam.php	IncludeParam.queryName	method	public		The query key of the include role of the operation's format; null when the format declares none.
@@ -236,12 +336,18 @@ sym	php/codegen/runtime/IncludeParam.php	IncludeParam.requested	method	public	2	
 sym	php/codegen/runtime/IncludeParam.php	IncludeParam.role	method	private	6	
 file	php/codegen/runtime/InputDecoding.php	
 sym	php/codegen/runtime/InputDecoding.php	InputDecoding	class	public		Step 1's decoding: the path parameters percent-decoded from the raw path, the query from the raw query string, the declared headers, and ...
+sym	php/codegen/runtime/InputDecoding.php	InputDecoding.MAX_JSON_DEPTH	constant	private		
+sym	php/codegen/runtime/InputDecoding.php	InputDecoding.PAYLOAD_TOO_LARGE_ROLE	constant	private		
+sym	php/codegen/runtime/InputDecoding.php	InputDecoding.UNSUPPORTED_MEDIA_TYPE_ROLE	constant	private		
 sym	php/codegen/runtime/InputDecoding.php	InputDecoding.__construct	method	private		
 sym	php/codegen/runtime/InputDecoding.php	InputDecoding.body	method	private	3	
 sym	php/codegen/runtime/InputDecoding.php	InputDecoding.carriesBody	method	private	2	
 sym	php/codegen/runtime/InputDecoding.php	InputDecoding.read	method	public	2	
 file	php/codegen/runtime/InputRuleCheck.php	
 sym	php/codegen/runtime/InputRuleCheck.php	InputRuleCheck	class	public		The input rule problems of the boot check (ADR 0028 "The boot check"): a registered service that is no rule set, rules for an operation t...
+sym	php/codegen/runtime/InputRuleCheck.php	InputRuleCheck.BODY	constant	private		
+sym	php/codegen/runtime/InputRuleCheck.php	InputRuleCheck.BODY_KINDS_WITH_MEMBERS	constant	private		
+sym	php/codegen/runtime/InputRuleCheck.php	InputRuleCheck.LISTED_PARTS	constant	private		
 sym	php/codegen/runtime/InputRuleCheck.php	InputRuleCheck.__construct	method	private		
 sym	php/codegen/runtime/InputRuleCheck.php	InputRuleCheck.bodyProblem	method	private	2	
 sym	php/codegen/runtime/InputRuleCheck.php	InputRuleCheck.partsWithInput	method	private	2	
@@ -267,6 +373,9 @@ sym	php/codegen/runtime/Ir.php	Ir.strings	method	public
 sym	php/codegen/runtime/Ir.php	Ir.true	method	public		
 file	php/codegen/runtime/IssueMembers.php	
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers	class	public		The `field` and `message` members of a schema issue, which a `schemaInvalid` binding reads by path (`$item.field`, `$item.message`): each...
+sym	php/codegen/runtime/IssueMembers.php	IssueMembers.ITEM_SLOT	constant	private		
+sym	php/codegen/runtime/IssueMembers.php	IssueMembers.MEMBERS	constant	private		
+sym	php/codegen/runtime/IssueMembers.php	IssueMembers.POINTER_ESCAPES	constant	private		
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.__construct	method	private		
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.fieldOf	method	public	2	The input's name as Laravel writes it: the dotted path of a body field (`tags.0.name`), a parameter's name outside the body, the part's n...
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.forTemplate	method	public		The issues with the members the template reads filled (a `message` already set is kept) and the others dropped.
@@ -276,12 +385,15 @@ sym	php/codegen/runtime/MemberRoute.php	MemberRoute	class	public		The member rou
 sym	php/codegen/runtime/MemberRoute.php	MemberRoute.__construct	method	private		
 sym	php/codegen/runtime/MemberRoute.php	MemberRoute.find	method	public		
 file	php/codegen/runtime/Nullability.php	
+sym	php/codegen/runtime/Nullability.php	Nullability	enum	public		Whether a member may be sent as JSON null.
 file	php/codegen/runtime/OpaqueValue.php	
 sym	php/codegen/runtime/OpaqueValue.php	OpaqueValue	class	public		An opaque value of the contract, any JSON the body holds: only a number beyond the float range, which decodes to an infinity, breaks its ...
 sym	php/codegen/runtime/OpaqueValue.php	OpaqueValue.__construct	method	private		
 sym	php/codegen/runtime/OpaqueValue.php	OpaqueValue.isFiniteThroughout	method	public		
 file	php/codegen/runtime/OutgoingCheck.php	
 sym	php/codegen/runtime/OutgoingCheck.php	OutgoingCheck	class	public		Step 10, the outgoing response check (ADR 0016): a reply the boundary wrote passes; a success it did not write is a violation; a declared...
+sym	php/codegen/runtime/OutgoingCheck.php	OutgoingCheck.ERROR_FLOOR	constant	private		
+sym	php/codegen/runtime/OutgoingCheck.php	OutgoingCheck.MAX_CHECKED_ERROR_BODY_BYTES	constant	public	2	
 sym	php/codegen/runtime/OutgoingCheck.php	OutgoingCheck.__construct	method	private		
 sym	php/codegen/runtime/OutgoingCheck.php	OutgoingCheck.codeMember	method	private	2	The top-level member of the format's error body that the `code` slot fills.
 sym	php/codegen/runtime/OutgoingCheck.php	OutgoingCheck.declaredCodes	method	private	2	
@@ -292,6 +404,20 @@ sym	php/codegen/runtime/PageReader.php	PageReader	interface	public		Reads the pa
 sym	php/codegen/runtime/PageReader.php	PageReader.factsOf	method	public		The page's items and facts by name, as the generated page class holds them; null when `$page` is not one of the framework's page classes.
 file	php/codegen/runtime/PageReply.php	
 sym	php/codegen/runtime/PageReply.php	PageReply	class	public		The page a paged list answers (ADR 0002 section 14): the limit the handler receives, then the body, headers and `Link` relations the pagi...
+sym	php/codegen/runtime/PageReply.php	PageReply.AFTER_ROLE	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.BEFORE_ROLE	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.CLAMP	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.CURSOR	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.DEFAULT_PAGE_BASE	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.EXCLUSIVE_CURSORS_RULE	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.FIRST_OFFSET	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.LIMIT_ROLE	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.LINK_HEADER	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.NULL_ABSENT	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.OFFSET	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.PAGE	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.QUERY_PART	constant	private		
+sym	php/codegen/runtime/PageReply.php	PageReply.SINCE	constant	private		
 sym	php/codegen/runtime/PageReply.php	PageReply.__construct	method	private		
 sym	php/codegen/runtime/PageReply.php	PageReply.cursorIssues	method	public		A style whose cursors travel in an `after` and a `before` parameter takes one of them: both sent is one `exclusiveCursors` issue at the `...
 sym	php/codegen/runtime/PageReply.php	PageReply.effectiveLimit	method	private	3	The limit the handler works with: the default for none sent, `maxLimit` for a larger one under `clamp`.
@@ -313,6 +439,7 @@ sym	php/codegen/runtime/PageReply.php	PageReply.withFilledLimit	method	public		T
 sym	php/codegen/runtime/PageReply.php	PageReply.withQueryMember	method	private	6	
 sym	php/codegen/runtime/PageReply.php	PageReply.withoutQueryMembers	method	private	3	
 file	php/codegen/runtime/Presence.php	
+sym	php/codegen/runtime/Presence.php	Presence	enum	public		Whether a member must be sent.
 file	php/codegen/runtime/PrincipalMembers.php	
 sym	php/codegen/runtime/PrincipalMembers.php	PrincipalMembers	class	public		The members of an authenticated principal the boundary reads (ADR 0023 "Keys"): only those the contract declares, through the accessors o...
 sym	php/codegen/runtime/PrincipalMembers.php	PrincipalMembers.__construct	method	private		
@@ -321,6 +448,10 @@ sym	php/codegen/runtime/PrincipalMembers.php	PrincipalMembers.byAccessor	method	
 sym	php/codegen/runtime/PrincipalMembers.php	PrincipalMembers.read	method	public		
 file	php/codegen/runtime/PublicOrigin.php	
 sym	php/codegen/runtime/PublicOrigin.php	PublicOrigin	class	public		The origin absolute URLs start with (`api.wire.urls: absolute`): a scheme, a host and an optional port, from the app's configuration.
+sym	php/codegen/runtime/PublicOrigin.php	PublicOrigin.ABSOLUTE_URLS	constant	private		
+sym	php/codegen/runtime/PublicOrigin.php	PublicOrigin.HIGHEST_PORT	constant	private		
+sym	php/codegen/runtime/PublicOrigin.php	PublicOrigin.SCHEMES	constant	private		
+sym	php/codegen/runtime/PublicOrigin.php	PublicOrigin.SCHEME_HOST_AND_PORT	constant	private		What Java's `URI` reads as a server authority: a DNS name or IPv4 address, or a bracketed IPv6 address, then an optional port of digits.
 sym	php/codegen/runtime/PublicOrigin.php	PublicOrigin.__construct	method	private		
 sym	php/codegen/runtime/PublicOrigin.php	PublicOrigin.bootProblem	method	public		The boot check's problem with the origin set in `$setting`: one set under relative URLs, or a missing or invalid one under absolute URLs.
 sym	php/codegen/runtime/PublicOrigin.php	PublicOrigin.isOrigin	method	public		Whether `$configured` is an origin the boot check accepts: a scheme (http or https), a host and an optional port.
@@ -329,6 +460,7 @@ sym	php/codegen/runtime/PublicOrigin.php	PublicOrigin.problemOf	method	private	4
 sym	php/codegen/runtime/PublicOrigin.php	PublicOrigin.writesAbsoluteUrls	method	public		
 file	php/codegen/runtime/RawTarget.php	
 sym	php/codegen/runtime/RawTarget.php	RawTarget	class	public		The raw request target as the client sent it: `REQUEST_URI` without its query, minus the front controller's base path computed from the s...
+sym	php/codegen/runtime/RawTarget.php	RawTarget.PREFLIGHT_METHOD	constant	private		
 sym	php/codegen/runtime/RawTarget.php	RawTarget.__construct	method	private		
 sym	php/codegen/runtime/RawTarget.php	RawTarget.isPreflight	method	public		A CORS preflight, which the app's CORS handling answers after the boundary.
 sym	php/codegen/runtime/RawTarget.php	RawTarget.path	method	public	2	
@@ -337,6 +469,13 @@ sym	php/codegen/runtime/RawTarget.php	RawTarget.rooted	method	private	3
 sym	php/codegen/runtime/RawTarget.php	RawTarget.view	method	public		What the hooks see of the request: its method, raw path, headers and client address.
 file	php/codegen/runtime/RelationshipSlots.php	
 sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots	class	public		The relationship slots of a success body (grammar 13) on an operation with the include parameter: the relationship fields leave the prima...
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.INCLUDED_SLOT	constant	public		
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.ITEM_COLLECTION_SLOT	constant	public		
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.ITEM_RELATIONSHIPS_SLOT	constant	public		
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.KEY_SEPARATOR	constant	private		
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.LINKAGE_SLOT	constant	public		
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.NULL_ABSENT	constant	private		
+sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.RELATIONSHIPS_SLOT	constant	public		
 sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.__construct	method	private		
 sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.fields	method	public	4	The relationship fields of the operation's resource, which leave its records; none on an operation without the include parameter, where t...
 sym	php/codegen/runtime/RelationshipSlots.php	RelationshipSlots.fieldsOf	method	private	3	
@@ -361,6 +500,17 @@ sym	php/codegen/runtime/Rendered.php	Rendered.missing	method	public	2
 sym	php/codegen/runtime/Rendered.php	Rendered.of	method	public		
 file	php/codegen/runtime/Replies.php	
 sym	php/codegen/runtime/Replies.php	Replies	class	public		Writes every contract reply: a declared success from a generated result, and a contract error in the api's format, serialized by the boun...
+sym	php/codegen/runtime/Replies.php	Replies.CACHE_CONTROL_HEADER	constant	public		
+sym	php/codegen/runtime/Replies.php	Replies.ITEM_SHAPE	constant	private		
+sym	php/codegen/runtime/Replies.php	Replies.JSON_FLAGS	constant	public		
+sym	php/codegen/runtime/Replies.php	Replies.JSON_MEDIA	constant	public		
+sym	php/codegen/runtime/Replies.php	Replies.MILLISECONDS_PER_SECOND	constant	private		
+sym	php/codegen/runtime/Replies.php	Replies.NO_CONTENT	constant	private		
+sym	php/codegen/runtime/Replies.php	Replies.NO_STORE_DIRECTIVE	constant	public		
+sym	php/codegen/runtime/Replies.php	Replies.NULL_ABSENT	constant	private		
+sym	php/codegen/runtime/Replies.php	Replies.PAGE_SHAPE	constant	private		
+sym	php/codegen/runtime/Replies.php	Replies.PAYLOAD_SLOT	constant	private		
+sym	php/codegen/runtime/Replies.php	Replies.SECONDS_UNIT	constant	private		
 sym	php/codegen/runtime/Replies.php	Replies.__construct	method	private		
 sym	php/codegen/runtime/Replies.php	Replies.declaredResponse	method	private	2	
 sym	php/codegen/runtime/Replies.php	Replies.encodedParams	method	public	3	The params of `$code` as the wire writes them.
@@ -378,6 +528,9 @@ sym	php/codegen/runtime/Replies.php	Replies.thrown	method	public		The reply of a
 sym	php/codegen/runtime/Replies.php	Replies.writeRetryHeader	method	private	2	The delay param of a refusal, in integer milliseconds, written in its retry header's unit (`Retry-After`).
 file	php/codegen/runtime/ReplyVerdict.php	
 sym	php/codegen/runtime/ReplyVerdict.php	ReplyVerdict	class	public		The verdict on a contract route's reply (ADR 0016), once the target has found where the reply and its exception came from: a native refus...
+sym	php/codegen/runtime/ReplyVerdict.php	ReplyVerdict.INTERNAL_STATUS	constant	private		
+sym	php/codegen/runtime/ReplyVerdict.php	ReplyVerdict.KEEP	constant	private		
+sym	php/codegen/runtime/ReplyVerdict.php	ReplyVerdict.STRICT	constant	private		
 sym	php/codegen/runtime/ReplyVerdict.php	ReplyVerdict.__construct	method	private		
 sym	php/codegen/runtime/ReplyVerdict.php	ReplyVerdict.checked	method	public		Step 10 on a reply that no exception rule answered.
 sym	php/codegen/runtime/ReplyVerdict.php	ReplyVerdict.internalError	method	public	3	The api's 500, logged and told to the unexpected-error listener.
@@ -405,6 +558,15 @@ sym	php/codegen/runtime/RequirementParams.php	RequirementParams.__construct	meth
 sym	php/codegen/runtime/RequirementParams.php	RequirementParams.of	method	public		Null for a right or rule that declares no params.
 file	php/codegen/runtime/ResourceIris.php	
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris	class	public		The slots a format writes about the resource a body describes (ADR 0002 section 13): `$resource`, the item schema's type name, `$collecti...
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.COLLECTION_SLOT	constant	public		
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.FIELDS_SLOT	constant	public		
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.ID_SLOT	constant	public		
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.ITEM_FIELDS_SLOT	constant	public		
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.ITEM_ID_SLOT	constant	public		
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.ITEM_SELF_SLOT	constant	public		
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.ITEM_SHAPE	constant	private		
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.RESOURCE_SLOT	constant	public		
+sym	php/codegen/runtime/ResourceIris.php	ResourceIris.SELF_SLOT	constant	public		
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris.__construct	method	private		
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris.collectionName	method	public	2	The resource type of the operation's collection or single (`$collection`); null for a route of no resource.
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris.memberRoute	method	public	3	The member route of the operation's resource, read once per reply.
@@ -418,6 +580,13 @@ sym	php/codegen/runtime/ResourceIris.php	ResourceIris.resourceName	method	public
 sym	php/codegen/runtime/ResourceIris.php	ResourceIris.successSlots	method	public		`$self`, `$resource`, `$collection`, and for an item `$id` and `$fields`, of a success body.
 file	php/codegen/runtime/ResponseHeaders.php	
 sym	php/codegen/runtime/ResponseHeaders.php	ResponseHeaders	class	public		The response headers the generated table derives (ADR 0004 section 7): a deprecated operation's Deprecation and Sunset texts and its succ...
+sym	php/codegen/runtime/ResponseHeaders.php	ResponseHeaders.ENTITY_TAG	constant	private		
+sym	php/codegen/runtime/ResponseHeaders.php	ResponseHeaders.ENTITY_TAG_TEXT	constant	private		RFC 9110 section 8.8.3 `etagc`: a version whose text holds another character makes no strong entity tag.
+sym	php/codegen/runtime/ResponseHeaders.php	ResponseHeaders.MAX_SAFE_INTEGER	constant	private		2^53 - 1: a JavaScript client, and the Node and Spring targets, hold no larger integer exactly.
+sym	php/codegen/runtime/ResponseHeaders.php	ResponseHeaders.PATH_PARAM	constant	private		
+sym	php/codegen/runtime/ResponseHeaders.php	ResponseHeaders.SUCCESSOR_LINK	constant	private		
+sym	php/codegen/runtime/ResponseHeaders.php	ResponseHeaders.TEXT	constant	private		
+sym	php/codegen/runtime/ResponseHeaders.php	ResponseHeaders.UNRESERVED_OCTET	constant	private		RFC 3986 `unreserved`: every other octet of a path param's UTF-8 bytes is percent-encoded, `%` included.
 sym	php/codegen/runtime/ResponseHeaders.php	ResponseHeaders.__construct	method	private		
 sym	php/codegen/runtime/ResponseHeaders.php	ResponseHeaders.encodedPathSegment	method	public		Every octet of the value's UTF-8 bytes outside RFC 3986 `unreserved` percent-encoded.
 sym	php/codegen/runtime/ResponseHeaders.php	ResponseHeaders.entityTag	method	public	3	The entity tag of the `$status` success, `[name, "<version>"]` from the encoded item's version field; null when the response writes none.
@@ -433,6 +602,9 @@ sym	php/codegen/runtime/RouteMatch.php	RouteMatch.operation	method	public	3
 sym	php/codegen/runtime/RouteMatch.php	RouteMatch.unserved	method	public		
 file	php/codegen/runtime/RuntimeVersion.php	
 sym	php/codegen/runtime/RuntimeVersion.php	RuntimeVersion	class	public		The version of the installed PHP runtime and of the generators shipped with it (one package, one version): the generators stamp it into e...
+sym	php/codegen/runtime/RuntimeVersion.php	RuntimeVersion.GENERATED_FOR_OTHER_VERSION	constant	public		
+sym	php/codegen/runtime/RuntimeVersion.php	RuntimeVersion.PATTERN	constant	private		
+sym	php/codegen/runtime/RuntimeVersion.php	RuntimeVersion.VERSION	constant	public		
 sym	php/codegen/runtime/RuntimeVersion.php	RuntimeVersion.__construct	method	private		
 sym	php/codegen/runtime/RuntimeVersion.php	RuntimeVersion.accepts	method	public	2	The same version, or the same `major.minor` and a patch at or above the generator's; a pre-release (the development version) matches only...
 sym	php/codegen/runtime/RuntimeVersion.php	RuntimeVersion.refuseOtherVersion	method	public		
@@ -449,10 +621,16 @@ sym	php/codegen/runtime/ScopeResolver.php	ScopeResolver	interface	public		The re
 sym	php/codegen/runtime/ScopeResolver.php	ScopeResolver.scope	method	public	2	
 file	php/codegen/runtime/SignatureHeader.php	
 sym	php/codegen/runtime/SignatureHeader.php	SignatureHeader	class	public		A template scheme's signature header parsed by its format (ADR 0013 "Test vectors"), as the Node and Spring targets parse it: comma-separ...
+sym	php/codegen/runtime/SignatureHeader.php	SignatureHeader.DIGITS	constant	private		
+sym	php/codegen/runtime/SignatureHeader.php	SignatureHeader.PAIR_FORMAT	constant	private		
+sym	php/codegen/runtime/SignatureHeader.php	SignatureHeader.SIGNATURE_SLOT	constant	private		
+sym	php/codegen/runtime/SignatureHeader.php	SignatureHeader.TIMESTAMP_SLOT	constant	private		
 sym	php/codegen/runtime/SignatureHeader.php	SignatureHeader.__construct	method	private		
 sym	php/codegen/runtime/SignatureHeader.php	SignatureHeader.parse	method	public	2	Null for a missing or malformed header: no signature, a timestamp that is not digits, a repeated timestamp, or a pair that is not `name=v...
 file	php/codegen/runtime/Templates.php	
 sym	php/codegen/runtime/Templates.php	Templates	class	public		Renders an IR template (ADR 0004 section 8) over its slots: the format's error body and a role's params.
+sym	php/codegen/runtime/Templates.php	Templates.ITEM_SLOT	constant	private		The slot `$each` binds to each element, and the slots of the page reply derived from each (`$itemSelf`).
+sym	php/codegen/runtime/Templates.php	Templates.ITEM_SLOTS	constant	public		The per-element slots of each `of` list, by list slot then index: not a template slot, read only by `$each`.
 sym	php/codegen/runtime/Templates.php	Templates.__construct	method	private		
 sym	php/codegen/runtime/Templates.php	Templates.array	method	private	10	
 sym	php/codegen/runtime/Templates.php	Templates.each	method	private	4	
@@ -476,12 +654,25 @@ sym	php/codegen/runtime/UnexpectedFailure.php	UnexpectedFailure	class	public		On
 sym	php/codegen/runtime/UnexpectedFailure.php	UnexpectedFailure.__construct	method	public		
 file	php/codegen/runtime/VersionHeader.php	
 sym	php/codegen/runtime/VersionHeader.php	VersionHeader	class	public		The version a write sends in a request header (grammar section 6), read before the input is validated: a missing or empty one answers the...
+sym	php/codegen/runtime/VersionHeader.php	VersionHeader.ANY_ENTITY_TAG	constant	private		
+sym	php/codegen/runtime/VersionHeader.php	VersionHeader.ENTITY_TAG	constant	private		
+sym	php/codegen/runtime/VersionHeader.php	VersionHeader.HEADER_SOURCE	constant	private		
+sym	php/codegen/runtime/VersionHeader.php	VersionHeader.IF_MATCH_HEADER	constant	private		
+sym	php/codegen/runtime/VersionHeader.php	VersionHeader.PRECONDITION_FAILED_ROLE	constant	private		
+sym	php/codegen/runtime/VersionHeader.php	VersionHeader.PRECONDITION_REQUIRED_ROLE	constant	private		
 sym	php/codegen/runtime/VersionHeader.php	VersionHeader.__construct	method	private		
 sym	php/codegen/runtime/VersionHeader.php	VersionHeader.handedOver	method	public		The validated headers with the `If-Match` value as the handler compares it: `"7"` and `W/"7"` both hand over `7`.
 sym	php/codegen/runtime/VersionHeader.php	VersionHeader.headerName	method	private	3	
 sym	php/codegen/runtime/VersionHeader.php	VersionHeader.sent	method	public		The version an `If-Match` tag carries, null for another header source or none.
 file	php/codegen/runtime/WireCodec.php	
 sym	php/codegen/runtime/WireCodec.php	WireCodec	class	public		Turns the decoded wire tree into the generated PHP values and back, by the IR's type uses and the classes the generator wrote for each sc...
+sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME	constant	private		
+sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME_MICROSECONDS	constant	private		
+sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME_OFFSET	constant	private		
+sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME_SECONDS	constant	private		
+sym	php/codegen/runtime/WireCodec.php	WireCodec.OPAQUE	constant	private		
+sym	php/codegen/runtime/WireCodec.php	WireCodec.RESOURCE_RECORD_METHOD	constant	private		
+sym	php/codegen/runtime/WireCodec.php	WireCodec.SECONDS_PER_MINUTE	constant	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.__construct	method	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.arguments	method	public	2	Named constructor arguments of a generated class from wire members: `$members` maps each wire name to its PHP property, `$declared` lists...
 sym	php/codegen/runtime/WireCodec.php	WireCodec.dateTimeText	method	public		RFC 3339 with the fraction the value holds, without trailing zeros (ADR 0003 section 8).
@@ -496,6 +687,16 @@ sym	php/codegen/runtime/WireCodec.php	WireCodec.resourceRecord	method	private	2	
 sym	php/codegen/runtime/WireCodec.php	WireCodec.schemaClass	method	private	3	
 file	php/codegen/runtime/WireValues.php	
 sym	php/codegen/runtime/WireValues.php	WireValues	class	public		The IR's wire form of path, query and header values (ADR 0003): each is text on the wire, read as the integer, number or boolean its type...
+sym	php/codegen/runtime/WireValues.php	WireValues.ALPHANUMERIC	constant	private		
+sym	php/codegen/runtime/WireValues.php	WireValues.COMPONENT_SAFE	constant	private		`encodeURIComponent` keeps the unreserved set and `!*'()`; the RFC 3986 query set adds the sub-delims, `:@/?`.
+sym	php/codegen/runtime/WireValues.php	WireValues.DECIMAL_DIGITS_MAX	constant	private		`Number#toString` writes plain digits while the decimal point sits at most 21 digits right and 6 zeros left.
+sym	php/codegen/runtime/WireValues.php	WireValues.DECIMAL_ZEROS_MIN	constant	private		
+sym	php/codegen/runtime/WireValues.php	WireValues.INTEGER	constant	private		
+sym	php/codegen/runtime/WireValues.php	WireValues.NUMBER	constant	private		
+sym	php/codegen/runtime/WireValues.php	WireValues.PATH_SAFE	constant	private		
+sym	php/codegen/runtime/WireValues.php	WireValues.QUERY_SAFE	constant	private		
+sym	php/codegen/runtime/WireValues.php	WireValues.SHORTEST_NUMBER	constant	private		
+sym	php/codegen/runtime/WireValues.php	WireValues.UUID	constant	private		
 sym	php/codegen/runtime/WireValues.php	WireValues.__construct	method	private		
 sym	php/codegen/runtime/WireValues.php	WireValues.componentEncoded	method	public		`$text` as `encodeURIComponent` writes it: every byte outside the unreserved set and `!*'()` percent-encoded.
 sym	php/codegen/runtime/WireValues.php	WireValues.decodedSegment	method	public		A raw path segment percent-decoded, or null when its bytes are not UTF-8.

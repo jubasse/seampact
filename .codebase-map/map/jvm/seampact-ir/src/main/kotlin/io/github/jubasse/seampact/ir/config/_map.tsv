@@ -41,7 +41,9 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConf
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	Read.config	constant	public	9	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	Refused.problems	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	TargetEcosystem	class	public		The runner a target entry's `use` belongs to: the forms cannot be confused (ADR 0011).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfig.kt	TargetEcosystem.Companion	class	public	-	
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	AppConfigReader	class	public		Reads an app config (ADR 0011 "The app config") as the Node CLI's `read-app-config.ts` does, with the same problem codes: from `seampact....
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	AppConfigReader.FILE_NAME	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	AppConfigReader.readDsl	method	public		Reads the app config a build plugin's DSL writes, as its JSON tree [dsl]; [dslName] names the block in problems (`build.gradle.kts seampa...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/AppConfigReader.kt	AppConfigReader.readFile	method	public		Reads the app config file [file]; [displayName] names it in problems.
@@ -72,6 +74,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigP
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	ConfigProblem.fix	constant	public	2	Why an app config, or a target entry's view of the IR, is refused: the same [code] as the Node CLI gives for the same case, a [message] a...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	ConfigProblem.message	constant	public	2	Why an app config, or a target entry's view of the IR, is refused: the same [code] as the Node CLI gives for the same case, a [message] a...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	ConfigProblem.where	constant	public	2	Why an app config, or a target entry's view of the IR, is refused: the same [code] as the Node CLI gives for the same case, a [message] a...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	KeyPath	alias	public		A key path into a config value: member names and array indexes.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigProblem.kt	formatKeyPath	method	public		A key path as the config problems print it: `targets[1].link.validators`, as the Node CLI prints it.
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigSchemaCheck.kt	<lambda>	method	private	-	
@@ -169,6 +172,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/ConfigY
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	ApiRef.api	constant	private	26	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	ApiRef.source	constant	private	23	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView	class	public		Each target entry's view of the IR (ADR 0011 "The app config"), as the Node CLI builds it before a target's generate reads it (`api-refs....
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.ApiRef	class	private		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.SOURCE_SEPARATOR	constant	private		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/EntryView.kt	EntryView.duplicateApiProblem	method	private	2	ADR 0011 places each api under `<out>/<api>`, so two items of one entry cannot share an api name.
@@ -209,6 +213,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/LocalSo
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/LocalSourcePolicy.kt	Companion.of	method	public	2	The policy of a config whose `allowLocal` is [configured], under [environment].
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/LocalSourcePolicy.kt	Companion.refusalReason	method	public		Which setting refuses local sources, for a message: the environment variable wins.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/LocalSourcePolicy.kt	LocalSourcePolicy	class	public		Refusing local sources on shared branches (ADR 0011): `allowLocal` in the config, true when absent, and the environment variable `SEAMPAC...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/LocalSourcePolicy.kt	LocalSourcePolicy.Companion	class	public	-	
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/MavenSource.kt	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/MavenSource.kt	LATEST_PREFIX	constant	private		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/config/MavenSource.kt	RANGE_CHARACTERS	constant	private		

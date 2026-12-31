@@ -18,6 +18,7 @@ file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webho
 sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignaturePayloadInvalidException.java	SignaturePayloadInvalidException	class	public		The signed payload does not hold `{rawBody}` exactly once and `{ts}` at most once (grammar section 09): a payload without the body would ...
 sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignaturePayloadInvalidException.java	SignaturePayloadInvalidException.SignaturePayloadInvalidException	method	public	2	
 file	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureScheme.java	
+sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureScheme.java	SignatureScheme	class	public		A template signature scheme (ADR 0013): the MAC algorithm, the signed payload template with its `{ts}` and `{rawBody}` placeholders, the ...
 sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureScheme.java	SignatureScheme.SignatureScheme	method	public	2	A scheme checked against its template.
 sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureScheme.java	SignatureScheme.SignatureScheme	method	public	3	A scheme with no timestamp tolerance.
 sym	jvm/seampact-signed-webhooks/src/main/java/io/github/jubasse/seampact/webhooks/SignatureScheme.java	SignatureScheme.occurrences	method	private	3	

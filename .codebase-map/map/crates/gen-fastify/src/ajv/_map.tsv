@@ -17,7 +17,7 @@ sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	issuesOf	function	private		A va
 sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	messageOf	function	private		
 sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	pathOf	function	private		
 sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	validate	constant	private	3	
-sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	validateIntegerMultiple	constant	private		
+sym	crates/gen-fastify/src/ajv/ajv_support.ts.in	validateIntegerMultiple	function	private		
 file	crates/gen-fastify/src/ajv/json_schema.rs	The JSON Schema 2020-12 (Ajv strict mode) of each planned validator.
 sym	crates/gen-fastify/src/ajv/json_schema.rs	body_schema	function	private	2	
 sym	crates/gen-fastify/src/ajv/json_schema.rs	check_messages	function	private	2	

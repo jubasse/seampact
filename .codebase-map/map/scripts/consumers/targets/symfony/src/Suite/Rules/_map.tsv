@@ -4,9 +4,13 @@ sym	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStart.php	EndAfter
 sym	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStart.php	EndAfterStart.getTargets	method	public		
 file	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStartValidator.php	
 sym	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStartValidator.php	EndAfterStartValidator	class	public		Checks the end of a window against its start, and records the call so the case sees the rule ran.
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStartValidator.php	EndAfterStartValidator.HOOK	constant	private		
 sym	scripts/consumers/targets/symfony/src/Suite/Rules/EndAfterStartValidator.php	EndAfterStartValidator.validate	method	public		
 file	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	
 sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules	class	public		The rules of the body of `scheduleTask`.
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.MAX_DAYS	constant	private		
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.SECONDS_PER_DAY	constant	private		
+sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.UNNAMED_NOTE	constant	public		
 sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.constraints	method	public		
 sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.operationId	method	public		
 sym	scripts/consumers/targets/symfony/src/Suite/Rules/ScheduleTaskBodyRules.php	ScheduleTaskBodyRules.part	method	public		

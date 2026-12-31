@@ -2,6 +2,7 @@ dir	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Generated from packages/core/spec/schemas/ir/common.schema.json by scripts/ir-models for IR revision 6.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ADDRESS.value	constant	public	66	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	BODY.value	constant	public	61	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	BucketId	alias	public		The id of a rate-limit bucket: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Companion.<lambda>	method	public	-	The values this IR revision knows, in the schema's order.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Companion.<lambda>	method	public	-	The values this IR revision knows, in the schema's order.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Companion.<lambda>	method	public	-	The values this IR revision knows, in the schema's order.
@@ -18,44 +19,90 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.k
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Companion.of	method	public	17	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Companion.of	method	public	33	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DeclarationKind	interface	public		A declaration kind (ADR 0004 section 2, ADR 0014).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DeclarationKind.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DeclarationKind.HTTP_OPERATION	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DeclarationKind.Unknown	class	public		A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DeclarationKind.value	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DeclarationKindSerializer	class	internal	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DerivationId	alias	public		A derivation id of the derivation table (ADR 0006 section 5), 'pack.<pack>.<entry>' for a pack entry.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DerivedFrom	class	public		Present on, and only on, an element the compiler derived (ADR 0004 section 6).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DerivedFrom.derivation	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DerivedFrom.from	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Direction	interface	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Direction.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Direction.INPUT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Direction.OUTPUT	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Direction.Unknown	class	public	4	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Direction.value	constant	public	9	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DirectionSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Docs	class	public		Resolved documentation text.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Docs.description	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Docs.summary	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	DocumentId	alias	public		The id of an api document: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ENDPOINTS.value	constant	public	44	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ENUM_MEMBER.value	constant	public	47	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ERROR.value	constant	public	38	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ERRORS.value	constant	public	39	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	EXPERIMENTAL.value	constant	public	20	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	EnumId	alias	public		The id of an enum: its catalogue key, the name as written or the canonical identifier of a derived name (ADR 0004 section 9, ADR 0002 sec...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ErrorCode	alias	public		An error code, the key of the errors catalogue (ADR 0004 section 4, ADR 0002 section 4).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ExtensionKey	alias	public		An extension key under its prefix (ADR 0002 section 4).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ExtensionKeyId	alias	public		A declared extension key, written '<prefix>-<key>' (ADR 0002 sections 4 and 12).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ExtensionPrefix	alias	public		An extension prefix (ADR 0002 section 4); the compiler refuses 'seampact', which is reserved.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Extensions	alias	public		The extension slot: { '<prefix>': { '<key>': value } } (ADR 0004 section 3).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Feature	alias	public		A must-understand feature name (ADR 0005 section 3); none is defined at irRevision 2.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	FormatId	alias	public		The id of a wire format: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	HEADER.value	constant	public	60	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	HEADERS.value	constant	public	34	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	HOLDER_FIELD.value	constant	public	68	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	HOST.value	constant	public	64	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	HTTP_OPERATION.value	constant	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	HeaderId	alias	public		The id of an identity header: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	INPUT.value	constant	public	10	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	INPUT.value	constant	public	31	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ITEM.value	constant	public	41	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	IdentityId	alias	public		The id of an identity: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	MEMBER.value	constant	public	46	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Maturity	interface	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Maturity.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Maturity.EXPERIMENTAL	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Maturity.PROVISIONAL	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Maturity.STABLE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Maturity.Unknown	class	public	7	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Maturity.value	constant	public	19	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	MaturitySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Name	class	public		A canonical name: word segments plus a role, never a final identifier (ADR 0007 section 1 and its amendment).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Name.role	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Name.segments	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Name.status	constant	public	2	The HTTP success or redirect status of a 'response' name; present if and only if role is 'response' (invariant ir.name.status, ADR 0004 s...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole	interface	public	2	The role of a name (ADR 0007 section 1).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.ENDPOINTS	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.ENUM_MEMBER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.ERROR	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.ERRORS	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.HEADERS	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.INPUT	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.ITEM	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.MEMBER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.OPERATION	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.OUTPUT	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.PARAMS	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.PATH	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.PROPERTY	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.QUERY	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.RESPONSE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.SCHEMA	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.Unknown	class	public	10	A value this IR revision does not know; a known value is always its constant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.VALUE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.VARIANT	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRole.value	constant	public	29	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NameRoleSerializer	class	internal	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	NatureId	alias	public		The id of a contract nature: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	OPERATION.value	constant	public	45	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	OUTPUT.value	constant	public	11	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	OUTPUT.value	constant	public	32	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	OperationId	alias	public		An operation id (ADR 0004 section 7).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Origin	class	public	2	Where an element was declared: a JSON Pointer into the merged authoring tree of its layer (ADR 0004 section 6).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Origin.api	constant	public	3	Set on an element copied from another api by a relay route.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Origin.layer	constant	public	2	'api', 'shared', 'base', 'pack:<name>', 'core' for a declaration the compiler supplies (its pointer starts with its entry of formats, err...
@@ -66,14 +113,25 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.k
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	PRINCIPAL.value	constant	public	62	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	PROPERTY.value	constant	public	40	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	PROVISIONAL.value	constant	public	21	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	PagingId	alias	public		The id of a paging style: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	QUERY.value	constant	public	33	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	QUERY.value	constant	public	59	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	RESOLVER.value	constant	public	67	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	RESPONSE.value	constant	public	36	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Reason	alias	public		The written reason of an exception: non-empty, without leading or trailing white space (A36, ADR 0002 section 4).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	RightId	alias	public		The id of a right: its catalogue key, the name its library uses, without line breaks or leading or trailing space (ADR 0002 section 4).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	RuleId	alias	public		The id of a rule: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	SCHEMA.value	constant	public	30	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	SCOPE.value	constant	public	63	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	STABLE.value	constant	public	22	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	SUBDOMAIN.value	constant	public	65	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ScalarId	alias	public		The id of a named format: its catalogue key (ADR 0003 section 8, ADR 0002 section 4).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	SchemaId	alias	public		The id of a named schema: its catalogue key, the name as written or the canonical identifier of a derived name (ADR 0004 section 9, ADR 0...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	SchemaRef	alias	public		A reference by id to a named object, map or union schema of the schemas catalogue (ADR 0004 section 4).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	SchemeId	alias	public		The id of a security scheme: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ScopeId	alias	public		The id of a scope: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ServiceId	alias	public		The id of a service: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	SurfaceId	alias	public		The id of an api surface: its catalogue key (ADR 0004 section 9, ADR 0002 section 4).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Unknown.value	constant	public	4	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Unknown.value	constant	public	13	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	Unknown.value	constant	public	24	A value this IR revision does not know; a known value is always its constant.
@@ -86,8 +144,22 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.k
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSource.name	constant	public	10	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSource.prefixBits	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn	interface	public	2	Where a value is read (ADR 0002 section 4); 'resolver' only as a scope source, 'holderField' only as a field right's subject source.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.ADDRESS	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.BODY	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.HEADER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.HOLDER_FIELD	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.HOST	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.PATH	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.PRINCIPAL	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.QUERY	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.RESOLVER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.SCOPE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.SUBDOMAIN	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.Unknown	class	public	13	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceIn.value	constant	public	57	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	ValueSourceInSerializer	class	internal	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Common.kt	VariantId	alias	public		The id of a principal variant: its catalogue key (ADR 0004 section 9).
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	Generated from packages/core/spec/schemas/ir/declarations.schema.json by scripts/ir-models for IR revision 6.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ACTOR_SURFACE.value	constant	public	37	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ALL.value	constant	public	55	
@@ -166,6 +238,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarat
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	EnumSource	interface	public	3	Where an enum's values come from: a shared vocabulary or another enum.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	EnumSource.Unknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	EnumSource.kind	constant	public	12	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	EnumSourceSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	EnumSourceSerializer.decodeKnown	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	EnumSourceSerializer.encode	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	EnumSourceSerializer.unknown	method	public		
@@ -196,8 +269,30 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarat
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorHttp	class	public	2	The HTTP attributes of an error code (ADR 0014).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorHttp.status	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole	interface	public	2	A role of ADR 0006 section 6.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.CSRF_INVALID	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.DEADLINE_EXCEEDED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.FORBIDDEN	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.GONE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.IDEMPOTENCY_IN_PROGRESS	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.IDEMPOTENCY_KEY_REUSED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.NOT_FOUND	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.PAYLOAD_TOO_LARGE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.PRECONDITION_FAILED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.PRECONDITION_REQUIRED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.RATE_LIMITED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.SCHEMA_INVALID	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.SERVICE_UNAVAILABLE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.SORT_KEY_FORBIDDEN	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.STATE_CONFLICT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.UNAUTHENTICATED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.UNDECLARED_STATUS	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.UNSUPPORTED_MEDIA_TYPE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.UPSTREAM_TIMEOUT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.UPSTREAM_UNAVAILABLE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.Unknown	class	public	6	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRole.value	constant	public	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ErrorRoleSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	FAILED.value	constant	public	75	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	FORBIDDEN.value	constant	public	19	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	GONE.value	constant	public	23	
@@ -218,14 +313,29 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarat
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderScheme.name	constant	public	7	The header name.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderScheme.origin	constant	public	9	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSemantic	interface	public	2	What an identity header carries (ADR 0002 section 9).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSemantic.ACTOR_SURFACE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSemantic.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSemantic.DEADLINE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSemantic.TRACE_CONTEXT	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSemantic.Unknown	class	public	9	A value this IR revision does not know; a known value is always its constant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSemantic.VERSION_TOKEN	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSemantic.value	constant	public	34	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSemanticSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSide	interface	public	2	The message a header travels in.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSide.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSide.REQUEST	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSide.RESPONSE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSide.Unknown	class	public	12	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSide.value	constant	public	45	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderSideSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderUseFor	interface	public		The operations an identity header applies to.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderUseFor.ALL	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderUseFor.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderUseFor.READS	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderUseFor.Unknown	class	public	15	A value this IR revision does not know; a known value is always its constant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderUseFor.WRITES	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderUseFor.value	constant	public	54	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	HeaderUseForSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	IDEMPOTENCY_IN_PROGRESS.value	constant	public	14	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	IDEMPOTENCY_KEY_REUSED.value	constant	public	13	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	Identity	interface	public	2	An identity (ADR 0004 section 4), tagged on its kind.
@@ -239,6 +349,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarat
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	IdentityHeaderUse.required	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	IdentityHeaderUse.schema	constant	public	7	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	IdentityHeaderUse.stale	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	IdentitySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	IdentitySerializer.decodeKnown	method	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	IdentitySerializer.encode	method	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	IdentitySerializer.unknown	method	public	3	
@@ -251,13 +362,19 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarat
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	KeysPolicy	interface	public	3	Unknown keys of a signed identity's payload: ignored or kept, with the reason.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	KeysPolicy.Unknown	class	public	24	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	KeysPolicy.policy	constant	public	6	The tag member 'policy': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	KeysPolicySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	KeysPolicySerializer.decodeKnown	method	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	KeysPolicySerializer.encode	method	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	KeysPolicySerializer.unknown	method	public	5	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NOT_FOUND.value	constant	public	18	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NatureBase	interface	public	2	A base nature: every client's retry rule reads it.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NatureBase.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NatureBase.FAILED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NatureBase.REFUSED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NatureBase.UNAVAILABLE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NatureBase.Unknown	class	public	29	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NatureBase.value	constant	public	72	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NatureBaseSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NatureDecl	class	public		A nature of the contract (ADR 0002 section 11).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NatureDecl.base	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	NatureDecl.docs	constant	public	4	
@@ -273,12 +390,17 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarat
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	Principal	interface	public	2	The principal schema: one schema, or one per credential variant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	Principal.Unknown	class	public	32	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	Principal.kind	constant	public	29	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	PrincipalSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	PrincipalSerializer.decodeKnown	method	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	PrincipalSerializer.encode	method	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	PrincipalSerializer.unknown	method	public	6	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ProofPlacement	interface	public		Where a rule proof is read.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ProofPlacement.BODY	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ProofPlacement.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ProofPlacement.HEADER	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ProofPlacement.Unknown	class	public	37	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ProofPlacement.value	constant	public	86	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	ProofPlacementSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	QueryScheme	class	public		A credential in a query parameter.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	QueryScheme.id	constant	public	10	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	QueryScheme.kind	constant	public	34	
@@ -307,6 +429,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarat
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	RightSubject	interface	public	4	The subject a right is checked against.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	RightSubject.Unknown	class	public	40	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	RightSubject.kind	constant	public	39	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	RightSubjectSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	RightSubjectSerializer.decodeKnown	method	public	5	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	RightSubjectSerializer.encode	method	public	5	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	RightSubjectSerializer.unknown	method	public	8	
@@ -336,9 +459,11 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarat
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SchemeKey	interface	public	2	The key a signature is verified with: an id the application resolves to its secret, never the secret itself, written as a value or read f...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SchemeKey.Unknown	class	public	50	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SchemeKey.kind	constant	public	54	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SchemeKeySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SchemeKeySerializer.decodeKnown	method	public	7	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SchemeKeySerializer.encode	method	public	7	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SchemeKeySerializer.unknown	method	public	12	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SchemeSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SchemeSerializer.decodeKnown	method	public	6	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SchemeSerializer.encode	method	public	6	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SchemeSerializer.unknown	method	public	10	
@@ -358,8 +483,12 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarat
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	Service.maturity	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	Service.origin	constant	public	16	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureEncoding	interface	public		How a signature is encoded.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureEncoding.BASE64	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureEncoding.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureEncoding.HEX	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureEncoding.Unknown	class	public	55	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureEncoding.value	constant	public	115	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureEncodingSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureScheme	class	public	3	A signed request, verified as 'signature' says.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureScheme.id	constant	public	16	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureScheme.kind	constant	public	61	
@@ -369,6 +498,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarat
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureVerify	interface	public	3	How a signature is verified (ADR 0004 section 4).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureVerify.Unknown	class	public	58	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureVerify.verify	constant	public	4	The tag member 'verify': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureVerifySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureVerifySerializer.decodeKnown	method	public	8	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureVerifySerializer.encode	method	public	8	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarations.kt	SignatureVerifySerializer.unknown	method	public	14	
@@ -438,8 +568,12 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Declarat
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Generated from packages/core/spec/schemas/ir/formats.schema.json by scripts/ir-models for IR revision 6.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	AFTER.value	constant	public	97	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Absent	interface	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Absent.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Absent.NULL	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Absent.OMIT	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Absent.Unknown	class	public		A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Absent.value	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	AbsentSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	ArrayTemplate	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	ArrayTemplate.items	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	ArrayTemplate.kind	constant	public		
@@ -493,6 +627,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	GroupKey	interface	public		The member name of a group template: a slot or a text template over slots.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	GroupKey.Unknown	class	public	4	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	GroupKey.kind	constant	public	6	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	GroupKeySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	GroupKeySerializer.decodeKnown	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	GroupKeySerializer.encode	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	GroupKeySerializer.unknown	method	public		
@@ -504,21 +639,36 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HANDLER.value	constant	public	54	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HEADER.value	constant	public	66	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HandlerResultMember	interface	public		What a handler returns beside a page's items.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HandlerResultMember.COMPLETE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HandlerResultMember.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HandlerResultMember.MORE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HandlerResultMember.NEXT_CURSOR	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HandlerResultMember.NEXT_SINCE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HandlerResultMember.PREVIOUS_CURSOR	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HandlerResultMember.TOTAL	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HandlerResultMember.Unknown	class	public	9	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HandlerResultMember.value	constant	public	14	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HandlerResultMemberSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HeaderTemplate	class	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HeaderTemplate.name	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	HeaderTemplate.value	constant	public	27	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludePlacement	interface	public		Where the include request role is read.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludePlacement.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludePlacement.QUERY	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludePlacement.Unknown	class	public	12	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludePlacement.value	constant	public	28	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludePlacementSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludeRole	class	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludeRole.in_	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludeRole.name	constant	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludeRole.style	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludeStyle	interface	public	2	How the include list is written: 'comma' (include=a,b) or 'repeat' (include=a&include=b).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludeStyle.COMMA	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludeStyle.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludeStyle.REPEAT	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludeStyle.Unknown	class	public	15	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludeStyle.value	constant	public	36	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	IncludeStyleSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	KEYED.value	constant	public	76	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	LAST.value	constant	public	128	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	LIMIT.value	constant	public	102	
@@ -529,12 +679,20 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MemberName	interface	public		The name of an object template member: literal text, or a slot.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MemberName.Unknown	class	public	18	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MemberName.kind	constant	public	16	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MemberNameSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MemberNameSerializer.decodeKnown	method	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MemberNameSerializer.encode	method	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MemberNameSerializer.unknown	method	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaFill	interface	public		Who fills a $meta member; 'source' reads the member 'source'.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaFill.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaFill.DEGRADED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaFill.HANDLER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaFill.NOW	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaFill.SOURCE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaFill.TRACE_ID	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaFill.Unknown	class	public	23	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaFill.value	constant	public	50	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaFillSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaMember	class	public		A member of the format's $meta: 'source' set if and only if 'fill' is 'source' (invariant ir.meta.source).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaMember.fill	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	MetaMember.source	constant	public	5	
@@ -566,14 +724,30 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingLink.rel	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingLink.role	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamPlacement	interface	public		Where a paging request parameter is read.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamPlacement.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamPlacement.HEADER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamPlacement.QUERY	class	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamPlacement.Unknown	class	public	26	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamPlacement.value	constant	public	64	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamPlacementSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamStyle	interface	public		How a sort parameter is written.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamStyle.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamStyle.KEYED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamStyle.PAIR	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamStyle.SIGNED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamStyle.SPLIT	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamStyle.Unknown	class	public	29	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamStyle.value	constant	public	73	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingParamStyleSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingPosition	interface	public		How a paging style positions a page.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingPosition.CURSOR	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingPosition.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingPosition.OFFSET	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingPosition.PAGE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingPosition.SINCE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingPosition.Unknown	class	public	32	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingPosition.value	constant	public	84	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingPositionSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRequestRole	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRequestRole.base	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRequestRole.direction	constant	public	2	With style 'split': the direction parameter's name.
@@ -587,8 +761,18 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingResponse.links	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingResponse.meta	constant	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole	interface	public	2	The role of a paging request parameter.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole.AFTER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole.BEFORE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole.CURSOR	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole.LIMIT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole.OFFSET	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole.PAGE	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole.SINCE	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole.SORT	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole.Unknown	class	public	35	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRole.value	constant	public	95	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingRoleSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingStyle	class	public		A paging style (A31).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingStyle.absent	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	PagingStyle.handlerResult	constant	public		
@@ -616,6 +800,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Shape	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Shape.body	constant	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Shape.headers	constant	public	3	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Slot	alias	public	4	A slot of the template language (ADR 0002 sections 13 and 14), without its '$'.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	SlotGroupKey	class	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	SlotGroupKey.kind	constant	public	27	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	SlotGroupKey.path	constant	public		
@@ -641,6 +826,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Template	interface	public	16	A template of the template language (ADR 0002 sections 13 and 14).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Template.Unknown	class	public	38	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Template.kind	constant	public	36	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	TemplateSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	TemplateSerializer.decodeKnown	method	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	TemplateSerializer.encode	method	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	TemplateSerializer.unknown	method	public	3	
@@ -650,6 +836,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	TextPart	interface	public	4	A part of a text template: literal text, or a slot with its path.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	TextPart.Unknown	class	public	43	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	TextPart.kind	constant	public	44	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	TextPartSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	TextPartSerializer.decodeKnown	method	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	TextPartSerializer.encode	method	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	TextPartSerializer.unknown	method	public	4	
@@ -675,8 +862,15 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Unknown.value	constant	public	105	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	Unknown.value	constant	public	130	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	UrlRole	interface	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	UrlRole.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	UrlRole.FIRST	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	UrlRole.LAST	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	UrlRole.NEXT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	UrlRole.PREVIOUS	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	UrlRole.SELF	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	UrlRole.Unknown	class	public	48	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	UrlRole.value	constant	public	123	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	UrlRoleSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	WireFormat	class	public		A wire format (A30, ADR 0008).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	WireFormat.absent	constant	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Formats.kt	WireFormat.error	constant	public		
@@ -715,14 +909,22 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Ap
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiDocument.internal	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiDocument.surfaces	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiKind	interface	public	2	A product api or a service api.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiKind.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiKind.PRODUCT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiKind.SERVICE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiKind.Unknown	class	public		A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiKind.value	constant	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiKindSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiRole	interface	public	2	The role of an api.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiRole.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiRole.GATEWAY	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiRole.Unknown	class	public	4	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiRole.value	constant	public	10	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiRoleSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiVersion	interface	public	2	The api version: the path version number, or a label when every surface's pathVersion is 'none'.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiVersion.Unknown	class	public	7	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiVersion.kind	constant	public	3	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiVersionSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiVersionSerializer.decodeKnown	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiVersionSerializer.encode	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ApiVersionSerializer.unknown	method	public		
@@ -763,8 +965,12 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Co
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Compat	class	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Compat.policy	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	CompatPolicy	interface	public	2	The compatibility policy the diff checks.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	CompatPolicy.ADDITIVE_ONLY	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	CompatPolicy.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	CompatPolicy.NONE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	CompatPolicy.Unknown	class	public	12	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	CompatPolicy.value	constant	public	22	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	CompatPolicySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ContractIR	class	public		One IR document per api (ADR 0004 sections 1 and 2).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ContractIR.api	constant	public	7	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ContractIR.buckets	constant	public		
@@ -794,6 +1000,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Co
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ConventionValue	class	public		A resolved convention value with the origin of the node that set it.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ConventionValue.origin	constant	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ConventionValue.value	constant	public	32	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Conventions	alias	public	2	Resolved conventions, keyed by the dotted path of the convention under 'conventions' (for example 'pathVersion', 'idempotency.header').
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	DISABLED.value	constant	public	67	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ENUM.value	constant	public	77	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ERROR.value	constant	public	69	
@@ -806,16 +1013,33 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Ex
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionKeyDecl.prefix	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionKeyDecl.schema	constant	public	5	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlace	interface	public	2	Where an extension key may appear (ADR 0002 section 12).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlace.API	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlace.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlace.OPERATION	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlace.PROPERTY	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlace.RIGHT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlace.RULE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlace.SCHEMA	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlace.SCOPE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlace.Unknown	class	public	15	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlace.value	constant	public	33	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	ExtensionPlaceSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	GATEWAY.value	constant	public	11	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	INCLUDE.value	constant	public	58	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Int64Wire	interface	public	2	How an int64 value is sent: its string form, or a JSON number.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Int64Wire.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Int64Wire.NUMBER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Int64Wire.STRING	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Int64Wire.Unknown	class	public	18	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Int64Wire.value	constant	public	48	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Int64WireSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	InternalPolicy	interface	public	2	Whether a document lists internal operations.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	InternalPolicy.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	InternalPolicy.EXCLUDE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	InternalPolicy.INCLUDE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	InternalPolicy.Unknown	class	public	21	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	InternalPolicy.value	constant	public	57	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	InternalPolicySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LabelApiVersion	class	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LabelApiVersion.kind	constant	public	8	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LabelApiVersion.label	constant	public	5	
@@ -831,16 +1055,25 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Li
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LintRule.origin	constant	public	5	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LintRule.severity	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LintSeverity	interface	public	2	A lint severity.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LintSeverity.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LintSeverity.DISABLED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LintSeverity.ERROR	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LintSeverity.Unknown	class	public	24	A value this IR revision does not know; a known value is always its constant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LintSeverity.WARNING	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LintSeverity.value	constant	public	66	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	LintSeveritySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	NONE.value	constant	public	24	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	NONE.value	constant	public	88	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	NUMBER.value	constant	public	50	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	OPEN.value	constant	public	78	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	OPERATION.value	constant	public	35	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	OutputEnumForm	interface	public	2	Whether an output enum is closed, or open with a fallback a client keeps.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	OutputEnumForm.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	OutputEnumForm.ENUM	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	OutputEnumForm.OPEN	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	OutputEnumForm.Unknown	class	public	27	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	OutputEnumForm.value	constant	public	76	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	OutputEnumFormSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PREFIX.value	constant	public	87	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PRODUCT.value	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PROPERTY.value	constant	public	37	
@@ -854,8 +1087,12 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Pa
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PathVersion.origin	constant	public	6	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PathVersion.value	constant	public	85	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PathVersionMode	interface	public	2	Whether paths carry the version prefix.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PathVersionMode.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PathVersionMode.NONE	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PathVersionMode.PREFIX	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PathVersionMode.Unknown	class	public	30	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PathVersionMode.value	constant	public	86	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	PathVersionModeSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	RELATIVE.value	constant	public	96	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	RIGHT.value	constant	public	38	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	RULE.value	constant	public	39	
@@ -881,21 +1118,28 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Un
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Unknown.value	constant	public	90	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	Unknown.value	constant	public	99	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	UrlForm	interface	public	2	Whether a URL a target writes is a relative reference, or absolute from one configured public origin.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	UrlForm.ABSOLUTE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	UrlForm.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	UrlForm.RELATIVE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	UrlForm.Unknown	class	public	33	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	UrlForm.value	constant	public	95	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	UrlFormSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Ir.kt	WARNING.value	constant	public	68	
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	Generated from scripts/ir-models/kotlin.ts by scripts/ir-models for IR revision 6.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	<lambda>	method	public	-	The JSON configuration of the IR model: unknown members are tolerated and dropped (ADR 0005 section 3).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IR_INTEGER_MAX	constant	internal		The largest IR integer, 2^53 - 1: IR integers are in the safe range of I-JSON (RFC 7493).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IR_SHOWN_LITERAL_MAX_LENGTH	constant	internal		The longest number literal a message shows; a longer one is cut, as other untrusted text is.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrIntegerSerializer	class	internal		An IR integer as a `Long`, from -(2^53 - 1) to 2^53 - 1.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrIntegerSerializer.descriptor	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrIntegerSerializer.deserialize	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrIntegerSerializer.notALiteral	method	private	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrIntegerSerializer.serialize	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrJson	constant	public		The JSON configuration of the IR model: unknown members are tolerated and dropped (ADR 0005 section 3).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrModelVersion	class	public		The IR versions this model was generated for (ADR 0005 section 2).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrModelVersion.IR_REVISION	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrModelVersion.IR_VERSION	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrOpenEnumSerializer	class	internal		An open enum: a known value maps to its constant, any other string to the enum's `Unknown`.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrOptionalOpaqueSerializer	class	internal		An optional opaque member: absent is `null`, a JSON `null` is [JsonNull].
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrOptionalOpaqueSerializer.descriptor	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrOptionalOpaqueSerializer.deserialize	method	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/IrSerialization.kt	IrOptionalOpaqueSerializer.serialize	method	public	2	
@@ -955,6 +1199,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Access	interface	public		Who may call the operation.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Access.Unknown	class	public		A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Access.kind	constant	public	2	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	AccessSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	AccessSerializer.decodeKnown	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	AccessSerializer.encode	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	AccessSerializer.unknown	method	public	2	
@@ -989,14 +1234,22 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CacheDirectives.staleIfErrorMs	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CacheDirectives.staleWhileRevalidateMs	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CacheVisibility	interface	public	2	Whether a shared cache may store an anonymous response.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CacheVisibility.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CacheVisibility.PRIVATE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CacheVisibility.PUBLIC	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CacheVisibility.Unknown	class	public	6	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CacheVisibility.value	constant	public	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CacheVisibilitySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CallerCacheControl	class	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CallerCacheControl.cacheControl	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CallerCacheControl.caller	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CallerKind	interface	public	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CallerKind.ANONYMOUS	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CallerKind.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CallerKind.IDENTIFIED	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CallerKind.Unknown	class	public	9	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CallerKind.value	constant	public	16	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CallerKindSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Companion.<lambda>	method	public	-	The values this IR revision knows, in the schema's order.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Companion.<lambda>	method	public	-	The values this IR revision knows, in the schema's order.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Companion.<lambda>	method	public	-	The values this IR revision knows, in the schema's order.
@@ -1058,6 +1311,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Csrf	interface	public		The CSRF check of an unsafe operation reached through a cookie scheme: the derived header, or an exemption with its reason (invariant ir....
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Csrf.Unknown	class	public	12	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Csrf.kind	constant	public	8	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CsrfSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CsrfSerializer.decodeKnown	method	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CsrfSerializer.encode	method	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	CsrfSerializer.unknown	method	public	4	
@@ -1113,8 +1367,11 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldRight.schema	constant	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldRight.subject	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldRightAlways	interface	public	2	An outcome that needs no decide call: 'absent', the field is never sent on this operation (ADR 0003 section 6).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldRightAlways.ABSENT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldRightAlways.Companion	class	public	-	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldRightAlways.Unknown	class	public	17	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldRightAlways.value	constant	public	30	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldRightAlwaysSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldRightSubject	class	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldRightSubject.source	constant	public		Where the subject is read; 'in: holderField' names the holder's property on output.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWire	class	public		The wire form of a form or multipart field: a query wire kind with style, explode and brackets, or kind 'file' or 'json' alone (invariant...
@@ -1123,13 +1380,29 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWire.kind	constant	public	22	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWire.style	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKind	interface	public	2	How a form or multipart field is written: a query wire kind, 'file' or 'json'.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKind.BOOLEAN	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKind.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKind.FILE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKind.JSON	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKind.LIST	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKind.NUMBER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKind.OBJECT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKind.TEXT	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKind.Unknown	class	public	20	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKind.value	constant	public	38	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	FieldWireKindSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	GET.value	constant	public	53	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	GET.value	constant	public	99	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	HttpMethod	interface	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	HttpMethod.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	HttpMethod.DELETE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	HttpMethod.GET	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	HttpMethod.PATCH	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	HttpMethod.POST	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	HttpMethod.PUT	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	HttpMethod.Unknown	class	public	23	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	HttpMethod.value	constant	public	52	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	HttpMethodSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IDENTIFIED.value	constant	public	18	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	INSTANT.value	constant	public	131	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ITEM.value	constant	public	191	
@@ -1137,8 +1410,13 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Idempotency.Unknown	class	public	26	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Idempotency.kind	constant	public	25	The tag member 'kind': it picks the variant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IdempotencyEnforcement	interface	public	2	Where the idempotency key is enforced.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IdempotencyEnforcement.BOUNDARY	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IdempotencyEnforcement.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IdempotencyEnforcement.NONE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IdempotencyEnforcement.Unknown	class	public	31	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IdempotencyEnforcement.value	constant	public	68	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IdempotencyEnforcementSerializer	class	internal	2	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IdempotencySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IdempotencySerializer.decodeKnown	method	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IdempotencySerializer.encode	method	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	IdempotencySerializer.unknown	method	public	7	
@@ -1155,8 +1433,13 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputField.name	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputField.wire	constant	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputMediaType	interface	public		The media type of a request body.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputMediaType.APPLICATION_JSON	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputMediaType.APPLICATION_X_WWW_FORM_URLENCODED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputMediaType.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputMediaType.MULTIPART_FORM_DATA	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputMediaType.Unknown	class	public	34	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputMediaType.value	constant	public	77	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputMediaTypeSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputProof	class	public		A body field the compiler adds to the input for a rule proof read in the body (derivation 'rule.proof'): required and sensitive (ADR 0002...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputProof.derivedFrom	constant	public	6	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	InputProof.name	constant	public	3	
@@ -1170,8 +1453,13 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	MS.value	constant	public	206	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	MULTIPART_FORM_DATA.value	constant	public	80	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	MaturitySource	interface	public		Where an operation's maturity comes from.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	MaturitySource.API	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	MaturitySource.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	MaturitySource.STATED	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	MaturitySource.UPSTREAM	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	MaturitySource.Unknown	class	public	37	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	MaturitySource.value	constant	public	87	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	MaturitySourceSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	NONE.value	constant	public	70	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	NUMBER.value	constant	public	39	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	NUMBER.value	constant	public	150	
@@ -1179,8 +1467,16 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OBJECT.value	constant	public	154	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OPAQUE.value	constant	public	130	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OpShorthand	interface	public		The ops shorthand an operation came from.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OpShorthand.BATCH	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OpShorthand.CREATE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OpShorthand.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OpShorthand.DELETE	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OpShorthand.GET	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OpShorthand.LIST	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OpShorthand.UPDATE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OpShorthand.Unknown	class	public	40	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OpShorthand.value	constant	public	97	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OpShorthandSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Operation	class	public		An HTTP operation (ADR 0004 section 7).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Operation.access	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Operation.bindings	constant	public		
@@ -1275,14 +1571,21 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OptionalAccess.reason	constant	public	7	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OptionalAccess.schemes	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OverLimitPolicy	interface	public		What a limit above maxLimit does.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OverLimitPolicy.CLAMP	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OverLimitPolicy.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OverLimitPolicy.REJECT	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OverLimitPolicy.Unknown	class	public	43	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OverLimitPolicy.value	constant	public	112	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OverLimitPolicySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Owner	class	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Owner.kind	constant	public	38	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Owner.origin	constant	public	15	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OwnerKind	interface	public	2	Who owns the resource an operation writes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OwnerKind.CALLER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OwnerKind.Companion	class	public	-	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OwnerKind.Unknown	class	public	46	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OwnerKind.value	constant	public	121	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	OwnerKindSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	PAGE.value	constant	public	194	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	PATCH.value	constant	public	56	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	POST.value	constant	public	54	
@@ -1298,8 +1601,12 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Paging.style	constant	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Paging.token	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	PagingToken	interface	public	2	What a paging token holds.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	PagingToken.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	PagingToken.INSTANT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	PagingToken.OPAQUE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	PagingToken.Unknown	class	public	49	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	PagingToken.value	constant	public	129	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	PagingTokenSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Param	class	public		A path, query or header parameter, declared (origin) or derived (derivedFrom).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Param.default	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Param.derivedFrom	constant	public	11	
@@ -1320,24 +1627,39 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	PublicAccess.origin	constant	public	20	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	PublicAccess.reason	constant	public	8	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryStyle	interface	public	2	The OpenAPI style of a query value.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryStyle.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryStyle.DEEP_OBJECT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryStyle.FORM	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryStyle.Unknown	class	public	52	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryStyle.value	constant	public	139	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryStyleSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWire	class	public	2	The wire form of a query parameter (FR-30).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWire.brackets	constant	public	3	A list sent as 'name[]'.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWire.explode	constant	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWire.kind	constant	public	41	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWire.style	constant	public	6	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWireKind	interface	public	2	How a query value is written (FR-30).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWireKind.BOOLEAN	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWireKind.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWireKind.LIST	class	public	7	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWireKind.NUMBER	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWireKind.OBJECT	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWireKind.TEXT	class	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWireKind.Unknown	class	public	55	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWireKind.value	constant	public	149	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	QueryWireKindSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	REDIRECT.value	constant	public	197	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	REJECT.value	constant	public	113	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	REJECT.value	constant	public	164	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RefuseUnknownQuery	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RefuseUnknownQuery.policy	constant	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RefusedCredential	interface	public	2	What an optional-auth operation does with a refused credential: serve it as anonymous, or answer 401.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RefusedCredential.ANONYMOUS	class	public	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RefusedCredential.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RefusedCredential.REJECT	class	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RefusedCredential.Unknown	class	public	58	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RefusedCredential.value	constant	public	162	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RefusedCredentialSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Relationship	class	public	2	A relationship of a resource (invariants ir.relationship.field and ir.relationship.target): 'field' is the optional item property that ca...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Relationship.field	constant	public	10	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Relationship.many	constant	public	2	
@@ -1353,6 +1675,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Requirement	interface	public	2	A requirement, in declared order (FR-5).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Requirement.Unknown	class	public	61	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	Requirement.kind	constant	public	43	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RequirementSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RequirementSerializer.decodeKnown	method	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RequirementSerializer.encode	method	public	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RequirementSerializer.unknown	method	public	10	
@@ -1376,19 +1699,41 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeader.semantic	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeader.type	constant	public	6	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemantic	interface	public	2	What a response header carries: an identity header's semantic (declarations HeaderSemantic) or a deprecation header (ADR 0004 section 7).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemantic.ACTOR_SURFACE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemantic.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemantic.DEADLINE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemantic.DEPRECATION	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemantic.SUCCESSOR_LINK	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemantic.SUNSET	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemantic.TRACE_CONTEXT	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemantic.Unknown	class	public	66	A value this IR revision does not know; a known value is always its constant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemantic.VERSION_TOKEN	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemantic.value	constant	public	176	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseHeaderSemanticSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShape	interface	public	2	The format shape of a response; 'binary' and 'redirect' bypass the format (ADR 0004 section 8).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShape.BINARY	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShape.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShape.EMPTY	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShape.ITEM	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShape.LIST	class	public	10	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShape.PAGE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShape.REDIRECT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShape.TABLE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShape.Unknown	class	public	69	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShape.value	constant	public	190	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	ResponseShapeSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryHeader	class	public	2	The retry header of a 429 from a bucket rule (grammar 13, rateLimit).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryHeader.derivedFrom	constant	public	14	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryHeader.name	constant	public	10	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryHeader.param	constant	public	2	The required member of the code's params holding the delay in integer milliseconds.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryHeader.unit	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryUnit	interface	public	2	The unit of a retry header; 's' rounds the millisecond delay up.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryUnit.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryUnit.MS	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryUnit.S	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryUnit.Unknown	class	public	72	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryUnit.value	constant	public	204	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RetryUnitSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RightRequirement	class	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RightRequirement.derivedFrom	constant	public	15	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	RightRequirement.entry	constant	public	2	The 'requirements' entry it was written through.
@@ -1453,6 +1798,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operatio
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	UnknownQuery	interface	public	4	Undeclared query keys.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	UnknownQuery.Unknown	class	public	75	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	UnknownQuery.policy	constant	public	6	The tag member 'policy': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	UnknownQuerySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	UnknownQuerySerializer.decodeKnown	method	public	5	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	UnknownQuerySerializer.encode	method	public	5	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Operation.kt	UnknownQuerySerializer.unknown	method	public	12	
@@ -1483,6 +1829,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	Companion.of	method	public	10	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	Companion.of	method	public	19	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	Companion.of	method	public	27	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	DecimalLiteral	alias	public		A number written as a decimal literal string, so an int64 or decimal bound and a long multipleOf keep every digit in every language (ADR ...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	EnumNarrowing	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	EnumNarrowing.reason	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	EnumNarrowing.values	constant	public	2	
@@ -1511,14 +1858,21 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	IGNORE.value	constant	public	58	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	INTEGER.value	constant	public	27	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	InputPolicy	interface	public	2	What the boundary does with a restricted input field sent without the right (A21).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	InputPolicy.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	InputPolicy.REJECT	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	InputPolicy.STRIP	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	InputPolicy.Unknown	class	public		A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	InputPolicy.value	constant	public	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	InputPolicySerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	JsonContent	class	public		A form or multipart text field holding JSON.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	JsonContent.media	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	JsonContent.schema	constant	public	6	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	JsonMediaType	interface	public	2	The media type of a JSON text field.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	JsonMediaType.APPLICATION_JSON	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	JsonMediaType.Companion	class	public	-	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	JsonMediaType.Unknown	class	public	4	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	JsonMediaType.value	constant	public	14	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	JsonMediaTypeSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	KEEP.value	constant	public	59	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	MapSchema	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	MapSchema.deprecated	constant	public	2	The schema is deprecated (ADR 0003 section 1); absent means false.
@@ -1599,8 +1953,14 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	Scalar.origin	constant	public	6	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	Scalar.type	constant	public	10	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarType	interface	public		The JSON type of a scalar.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarType.BOOLEAN	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarType.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarType.INTEGER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarType.NUMBER	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarType.STRING	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarType.Unknown	class	public	7	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarType.value	constant	public	25	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarTypeSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarTypeUse	class	public	2	A scalar use.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarTypeUse.content	constant	public	6	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	ScalarTypeUse.docs	constant	public	21	The docs written at the position of this use (today the compiler writes them on array items, map keys or values and JSON content schemas).
@@ -1615,12 +1975,14 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	Schema	interface	public	3	A named schema: objects, maps and unions are always named (ADR 0004 section 5).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	Schema.Unknown	class	public	10	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	Schema.kind	constant	public	18	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	SchemaSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	SchemaSerializer.decodeKnown	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	SchemaSerializer.encode	method	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	SchemaSerializer.unknown	method	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	TypeUse	interface	public	12	What a property, item, body or parameter is (ADR 0004 section 5).
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	TypeUse.Unknown	class	public	15	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	TypeUse.kind	constant	public	24	The tag member 'kind': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	TypeUseSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	TypeUseSerializer.decodeKnown	method	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	TypeUseSerializer.encode	method	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	TypeUseSerializer.unknown	method	public	3	
@@ -1640,6 +2002,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnionTag	interface	public	4	Where a union's tag is read; 'header' only for a route's whole input.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnionTag.Unknown	class	public	20	A variant this IR revision does not know, kept raw; its tag is the raw object's.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnionTag.in_	constant	public	5	The tag member 'in': it picks the variant.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnionTagSerializer	class	internal	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnionTagSerializer.decodeKnown	method	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnionTagSerializer.encode	method	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnionTagSerializer.unknown	method	public	4	
@@ -1663,8 +2026,13 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnknownKeys.policy	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnknownKeys.reason	constant	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnknownKeysPolicy	interface	public	2	What an input use does with unknown keys (ADR 0003 section 4).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnknownKeysPolicy.Companion	class	public	-	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnknownKeysPolicy.IGNORE	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnknownKeysPolicy.KEEP	class	public		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnknownKeysPolicy.REFUSE	class	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnknownKeysPolicy.Unknown	class	public	26	A value this IR revision does not know; a known value is always its constant.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnknownKeysPolicy.value	constant	public	56	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/Schemas.kt	UnknownKeysPolicySerializer	class	internal	2	
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/SourceMap.kt	Generated from packages/core/spec/schemas/ir/source-map.schema.json by scripts/ir-models for IR revision 6.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/SourceMap.kt	SourceLocation	class	public		A location in a source file.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/model/SourceMap.kt	SourceLocation.column	constant	public		

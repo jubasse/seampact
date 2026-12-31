@@ -38,6 +38,7 @@ sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleEntry	class	internal		One regular file of a bundle tarball: its path and bytes.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleEntry.bytes	constant	internal	2	One regular file of a bundle tarball: its path and bytes.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleEntry.path	constant	internal	2	One regular file of a bundle tarball: its path and bytes.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleTarball	class	internal		The bundle tarball reader (`schemas/bundle/README.md`, "Tarball"), with the JDK's gzip only.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleTarball.TEMPORARY_PREFIX	constant	private		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleTarball.extract	method	public		Extracts a bundle tarball into a new directory under [parent], which the caller removes, or refuses it whole.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle/BundleTarball.kt	BundleTarball.read	method	public	3	

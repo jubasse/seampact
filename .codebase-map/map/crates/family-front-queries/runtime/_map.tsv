@@ -39,6 +39,7 @@ sym	crates/family-front-queries/runtime/query-runtime.ts	linkParam	function	priv
 sym	crates/family-front-queries/runtime/query-runtime.ts	memberOf	function	private	4	
 sym	crates/family-front-queries/runtime/query-runtime.ts	nextPageRequest	function	export		The request of the page after `page`, read with `request`, or undefined when no next-page fact says a page follows.
 sym	crates/family-front-queries/runtime/query-runtime.ts	numberOf	function	private	5	
+sym	crates/family-front-queries/runtime/query-runtime.ts	onAbort	function	private		
 sym	crates/family-front-queries/runtime/query-runtime.ts	pageFacts	function	private	2	
 sym	crates/family-front-queries/runtime/query-runtime.ts	pagesReadThrough	function	private	2	The pages read up to this one: a page list counts from its base, an offset list divides by the page size.
 sym	crates/family-front-queries/runtime/query-runtime.ts	plainRejection	function	export	3	A rejection as a plain value: the name and message of the thrown error.

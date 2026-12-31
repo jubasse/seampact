@@ -7,4 +7,5 @@ sub	examples/laravel-vue/api/bootstrap
 sub	examples/laravel-vue/api/config	
 sub	examples/laravel-vue/api/public	
 file	examples/laravel-vue/api/artisan	
+sym	examples/laravel-vue/api/artisan	LARAVEL_START	constant	public		
 sym	examples/laravel-vue/api/artisan	app	variable	public		

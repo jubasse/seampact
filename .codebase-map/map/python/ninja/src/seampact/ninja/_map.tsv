@@ -4,6 +4,10 @@ file	python/ninja/src/seampact/ninja/__init__.py	The Django Ninja target of seam
 file	python/ninja/src/seampact/ninja/generator.py	The `seampact-ninja` generator (ADR 0027 "Ninja"), the class the `seampact.generators` entry point names.
 sym	python/ninja/src/seampact/ninja/generator.py	DISTRIBUTION	variable	public		
 sym	python/ninja/src/seampact/ninja/generator.py	NinjaGenerator	class	public		
+sym	python/ninja/src/seampact/ninja/generator.py	NinjaGenerator.framework_docs_off_fix	method	public		
+sym	python/ninja/src/seampact/ninja/generator.py	NinjaGenerator.generate	method	public		
+sym	python/ninja/src/seampact/ninja/generator.py	NinjaGenerator.handler_warnings	method	public	2	
+sym	python/ninja/src/seampact/ninja/generator.py	NinjaGenerator.ir_support	method	public		
 sym	python/ninja/src/seampact/ninja/generator.py	TARGET	variable	public		
 sym	python/ninja/src/seampact/ninja/generator.py	_BOUNDARY_BASE	variable	protected		
 sym	python/ninja/src/seampact/ninja/generator.py	_HTTP_OPERATION	variable	protected		

@@ -33,6 +33,9 @@ sym	php/hooks/src/ErrorCodeWithParams.php	ErrorCodeWithParams.code	method	public
 sym	php/hooks/src/ErrorCodeWithParams.php	ErrorCodeWithParams.params	method	public	3	The code's params, null for a code that declares none.
 file	php/hooks/src/Field.php	
 sym	php/hooks/src/Field.php	Field	class	public		A property that is both optional and nullable (ADR 0003 section 5): absent, null, or a value, three distinct states, so `{}` and `{"publi...
+sym	php/hooks/src/Field.php	Field.STATE_ABSENT	constant	private		
+sym	php/hooks/src/Field.php	Field.STATE_NULL	constant	private		
+sym	php/hooks/src/Field.php	Field.STATE_PRESENT	constant	private		
 sym	php/hooks/src/Field.php	Field.__construct	method	private		
 sym	php/hooks/src/Field.php	Field.absent	method	public	3	The property is not in the payload.
 sym	php/hooks/src/Field.php	Field.isAbsent	method	public		
@@ -42,6 +45,7 @@ sym	php/hooks/src/Field.php	Field.of	method	public		The property holds a value; 
 sym	php/hooks/src/Field.php	Field.ofNull	method	public		The property is in the payload as null.
 sym	php/hooks/src/Field.php	Field.value	method	public	5	The value, when present.
 file	php/hooks/src/FieldDirection.php	
+sym	php/hooks/src/FieldDirection.php	FieldDirection	enum	public		Whether a field-level requirement guards a request field or a response field.
 file	php/hooks/src/IdempotencyBegin.php	
 sym	php/hooks/src/IdempotencyBegin.php	IdempotencyBegin	interface	public	2	What the store answers when an idempotent write begins; only the classes under IdempotencyBegin implement it.
 file	php/hooks/src/IdempotencyClaim.php	
@@ -59,12 +63,14 @@ file	php/hooks/src/Purpose.php
 sym	php/hooks/src/Purpose.php	Purpose	interface	public	2	Why the boundary asks: the route, a field, or a sort key; only the classes under Purpose implement it.
 file	php/hooks/src/Redaction.php	
 sym	php/hooks/src/Redaction.php	Redaction	class	public		What a debug dump prints in place of a value that may carry a secret, so a logged object never leaks it.
+sym	php/hooks/src/Redaction.php	Redaction.REDACTED	constant	public		
 sym	php/hooks/src/Redaction.php	Redaction.__construct	method	private		
 file	php/hooks/src/RequestView.php	
 sym	php/hooks/src/RequestView.php	RequestView	class	public		A read-only view of the request a hook is called for; its headers never reach a debug dump.
 sym	php/hooks/src/RequestView.php	RequestView.__construct	method	public		
 sym	php/hooks/src/RequestView.php	RequestView.__debugInfo	method	public		
 file	php/hooks/src/RequirementKind.php	
+sym	php/hooks/src/RequirementKind.php	RequirementKind	enum	public		Whether a requirement is a right or a rule.
 file	php/hooks/src/RequirementRequest.php	
 sym	php/hooks/src/RequirementRequest.php	RequirementRequest	interface	public	2	What the decide hook receives for one right or rule; the generated request class narrows each member.
 sym	php/hooks/src/RequirementRequest.php	RequirementRequest.bucket	method	public		Present for a throttle rule.
@@ -97,6 +103,7 @@ sym	php/hooks/src/ScopeIdSource.php	ScopeIdSource	interface	public	2	Where a sco
 file	php/hooks/src/ScopeResolution.php	
 sym	php/hooks/src/ScopeResolution.php	ScopeResolution	interface	public	2	The resolved scope, or a denial naming one of the scope's declared codes; only the classes under ScopeResolution implement it.
 file	php/hooks/src/SignatureEncoding.php	
+sym	php/hooks/src/SignatureEncoding.php	SignatureEncoding	enum	public		How a signature scheme writes its MAC in the header.
 file	php/hooks/src/SignatureTemplate.php	
 sym	php/hooks/src/SignatureTemplate.php	SignatureTemplate	class	public		A template signature scheme (ADR 0013): the MAC algorithm, the signed payload template and the encoding.
 sym	php/hooks/src/SignatureTemplate.php	SignatureTemplate.__construct	method	public		

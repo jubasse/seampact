@@ -3,6 +3,11 @@ file	python/ir/src/seampact/ir/https/__init__.py	The HTTPS download both release
 sym	python/ir/src/seampact/ir/https/__init__.py	__all__	variable	protected		
 file	python/ir/src/seampact/ir/https/download.py	A download over HTTPS, streamed chunk by chunk to a sink.
 sym	python/ir/src/seampact/ir/https/download.py	HttpsDownload	class	public		
+sym	python/ir/src/seampact/ir/https/download.py	HttpsDownload.__init__	method	public	4	
+sym	python/ir/src/seampact/ir/https/download.py	HttpsDownload._capped_body	method	protected	2	
+sym	python/ir/src/seampact/ir/https/download.py	HttpsDownload._get	method	protected	2	
+sym	python/ir/src/seampact/ir/https/download.py	HttpsDownload._took_too_long	method	protected	4	
+sym	python/ir/src/seampact/ir/https/download.py	HttpsDownload.stream	method	public		Streams the body `url` answers into `sink`, or says why it stopped; the sink may have received part of it.
 sym	python/ir/src/seampact/ir/https/download.py	HttpsFailure	class	public		Why a download stopped: the URL that failed (after redirects), what happened to it, and, for a body over the
 sym	python/ir/src/seampact/ir/https/download.py	_CHUNK_BYTES	variable	protected		
 sym	python/ir/src/seampact/ir/https/download.py	_CONTROL_OR_SPACE	variable	protected		What `http.client` refuses in a request target; `urlsplit` drops tab and newline silently, so the raw text is checked.
@@ -13,9 +18,15 @@ sym	python/ir/src/seampact/ir/https/download.py	_REDIRECTS_MAX	variable	protecte
 sym	python/ir/src/seampact/ir/https/download.py	_REDIRECT_STATUSES	variable	protected		
 sym	python/ir/src/seampact/ir/https/download.py	_SEVERAL_LOCATIONS	variable	protected		
 sym	python/ir/src/seampact/ir/https/download.py	_SinkError	class	protected		What the sink raised, carried past the network `except` so it reaches the caller unchanged.
+sym	python/ir/src/seampact/ir/https/download.py	_SinkError.__init__	method	public		
 sym	python/ir/src/seampact/ir/https/download.py	_WATCHDOG_POLL_SECONDS	variable	protected		
 sym	python/ir/src/seampact/ir/https/download.py	_Watchdog	class	protected		Shuts the connection's socket down once the deadline passes, so a server that sends a byte now and then cannot
+sym	python/ir/src/seampact/ir/https/download.py	_Watchdog.__init__	method	public	3	
+sym	python/ir/src/seampact/ir/https/download.py	_Watchdog._shut_down_socket	method	protected	2	Whether the socket is down; false while the connection has none yet.
+sym	python/ir/src/seampact/ir/https/download.py	_Watchdog._watch	method	protected	2	
+sym	python/ir/src/seampact/ir/https/download.py	_Watchdog.stop	method	public		
 sym	python/ir/src/seampact/ir/https/download.py	_WatchedConnection	class	protected		Keeps the connected socket after the response drops `sock` (a response that closes the connection does it as
+sym	python/ir/src/seampact/ir/https/download.py	_WatchedConnection.connect	method	public		
 sym	python/ir/src/seampact/ir/https/download.py	_ended_early	function	protected	3	
 sym	python/ir/src/seampact/ir/https/download.py	_without_url	function	protected	2	Error texts may repeat the URL, which may hold a token; the printable form replaces it.
 sym	python/ir/src/seampact/ir/https/download.py	is_https_url	function	public	3	

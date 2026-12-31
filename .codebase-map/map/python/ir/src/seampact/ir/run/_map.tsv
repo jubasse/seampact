@@ -14,6 +14,14 @@ sym	python/ir/src/seampact/ir/run/command.py	main	function	public		The `seampact
 sym	python/ir/src/seampact/ir/run/command.py	run	function	public	4	
 file	python/ir/src/seampact/ir/run/contract_apis.py	Gets the IR of each source the Python entries use (ADR 0010 "How a native plugin gets the IR"): a bundle source
 sym	python/ir/src/seampact/ir/run/contract_apis.py	ContractApis	class	public		
+sym	python/ir/src/seampact/ir/run/contract_apis.py	ContractApis.__init__	method	public		
+sym	python/ir/src/seampact/ir/run/contract_apis.py	ContractApis._compiled	method	protected	2	
+sym	python/ir/src/seampact/ir/run/contract_apis.py	ContractApis._fetched	method	protected	2	
+sym	python/ir/src/seampact/ir/run/contract_apis.py	ContractApis._local_refusal	method	protected	2	
+sym	python/ir/src/seampact/ir/run/contract_apis.py	ContractApis.binary	method	public	6	The binary is installed once, on the first `path` source or the documents, and only then (ADR 0010
+sym	python/ir/src/seampact/ir/run/contract_apis.py	ContractApis.handed_bundles	method	public		The checked cache entry of each bundle source this run read, by source name, for the binary's documents
+sym	python/ir/src/seampact/ir/run/contract_apis.py	ContractApis.local_refusals	method	public		The refusal of each `path` source among `names` that local sources are refused for, without compiling it:
+sym	python/ir/src/seampact/ir/run/contract_apis.py	ContractApis.read	method	public		
 sym	python/ir/src/seampact/ir/run/contract_apis.py	_COMPILE_ENTRY_ID	variable	protected		
 sym	python/ir/src/seampact/ir/run/contract_apis.py	_COMPILE_PREFIX	variable	protected		
 sym	python/ir/src/seampact/ir/run/contract_apis.py	_compile_config	function	protected	2	The binary compiles the sources its config's entries name: one source, named by one entry, and no document, so
@@ -38,6 +46,7 @@ sym	python/ir/src/seampact/ir/run/documents.py	documents_sources	function	public
 sym	python/ir/src/seampact/ir/run/documents.py	run_documents	function	public		
 file	python/ir/src/seampact/ir/run/entry_plan.py	One entry's plan: the writer's plan of its files, or why it does not generate.
 sym	python/ir/src/seampact/ir/run/entry_plan.py	EntryPlan	class	public		
+sym	python/ir/src/seampact/ir/run/entry_plan.py	EntryPlan.all_problems	method	public		
 file	python/ir/src/seampact/ir/run/framework_docs.py	The `frameworkDocs` switch of a Python target entry (ADR 0011 "Which OpenAPI documents exist"), as the Node CLI
 sym	python/ir/src/seampact/ir/run/framework_docs.py	_OFF	variable	protected		
 sym	python/ir/src/seampact/ir/run/framework_docs.py	framework_docs_problems	function	public		
@@ -46,7 +55,12 @@ sym	python/ir/src/seampact/ir/run/generator.py	ENTRY_POINT_GROUP	variable	public
 sym	python/ir/src/seampact/ir/run/generator.py	FrameworkDocs	class	public		An entry's `frameworkDocs` (ADR 0011 "Which OpenAPI documents exist"): `keep` leaves the framework's own
 sym	python/ir/src/seampact/ir/run/generator.py	FrameworkRoute	class	public		One item of an entry's `frameworkRoutes`: an app route the boot check lets through, its `path` a pattern where
 sym	python/ir/src/seampact/ir/run/generator.py	GenerationRefusedError	class	public	2	A generator refuses what it reads (a contract form, an option), each refusal named with its code and fix.
+sym	python/ir/src/seampact/ir/run/generator.py	GenerationRefusedError.__init__	method	public		
 sym	python/ir/src/seampact/ir/run/generator.py	Generator	class	public		
+sym	python/ir/src/seampact/ir/run/generator.py	Generator.framework_docs_off_fix	method	public		The fix `seampact` states when an entry sets `frameworkDocs: off` on a target that cannot switch its
+sym	python/ir/src/seampact/ir/run/generator.py	Generator.generate	method	public	3	The files of one api of `entry`, each path relative to `entry.output_directory`.
+sym	python/ir/src/seampact/ir/run/generator.py	Generator.handler_warnings	method	public	2	The forms of one api of `entry` the generated boundary leaves to the handler, each a warning `seampact`
+sym	python/ir/src/seampact/ir/run/generator.py	Generator.ir_support	method	public	2	The IR versions, revision, declaration kinds and must-understand features this target reads.
 sym	python/ir/src/seampact/ir/run/generator.py	NativeDocsDocument	class	public		The seampact OpenAPI document an entry's `nativeDocs` follows (ADR 0011 "Which OpenAPI documents exist"): the
 sym	python/ir/src/seampact/ir/run/generator.py	TargetEntry	class	public		One api of a target entry, as a generator receives it: the entry's `id` and `use`, the api, the entry's
 file	python/ir/src/seampact/ir/run/matrix_check.py	The compatibility check of the Python entries (ADR 0011 "The app config", ADR 0009), as the Node CLI and the JVM
@@ -62,6 +76,12 @@ sym	python/ir/src/seampact/ir/run/matrix_check.py	_where	function	protected	3
 sym	python/ir/src/seampact/ir/run/matrix_check.py	check_matrix	function	public		
 file	python/ir/src/seampact/ir/run/matrix_framework.py	A Python target's frameworks as the compatibility matrix records them (`compatibility/python-targets.json` of
 sym	python/ir/src/seampact/ir/run/matrix_framework.py	MatrixFramework	class	public		
+sym	python/ir/src/seampact/ir/run/matrix_framework.py	MatrixFramework.accepted_units	method	public		The units `generate` accepts: the tested ones, then those the entry's `allowUntested` names.
+sym	python/ir/src/seampact/ir/run/matrix_framework.py	MatrixFramework.is_below_floor	method	public		
+sym	python/ir/src/seampact/ir/run/matrix_framework.py	MatrixFramework.is_untested_minor	method	public		A minor outside the recorded tested minors, within a tested major.
+sym	python/ir/src/seampact/ir/run/matrix_framework.py	MatrixFramework.tested_items	method	public		The `allowUntested` items that name a tested unit.
+sym	python/ir/src/seampact/ir/run/matrix_framework.py	MatrixFramework.tested_text	method	public		
+sym	python/ir/src/seampact/ir/run/matrix_framework.py	MatrixFramework.unit_of	method	public		
 sym	python/ir/src/seampact/ir/run/matrix_framework.py	MatrixTarget	class	public		A target's `use` and the frameworks it is checked against: the one it serves, then its companions.
 sym	python/ir/src/seampact/ir/run/matrix_framework.py	VersionUnit	class	public		
 sym	python/ir/src/seampact/ir/run/matrix_framework.py	_FLOOR_PATTERN	variable	protected		
@@ -73,6 +93,7 @@ sym	python/ir/src/seampact/ir/run/matrix_framework.py	python_targets	function	pu
 file	python/ir/src/seampact/ir/run/native_docs_document.py	The seampact OpenAPI document each api of a `nativeDocs` entry follows (ADR 0011 "Which OpenAPI documents exist"),
 sym	python/ir/src/seampact/ir/run/native_docs_document.py	NATIVE_DOCS_ARTEFACT	variable	public		
 sym	python/ir/src/seampact/ir/run/native_docs_document.py	NativeDocsRequest	class	public		One api of a `nativeDocs` entry: the api's document `name` (None when the api declares none) and the emitter
+sym	python/ir/src/seampact/ir/run/native_docs_document.py	NativeDocsRequest.key	method	public		
 sym	python/ir/src/seampact/ir/run/native_docs_document.py	_CONFIG_FILE	variable	protected		
 sym	python/ir/src/seampact/ir/run/native_docs_document.py	_PATH	variable	protected		
 sym	python/ir/src/seampact/ir/run/native_docs_document.py	_SCRATCH_PREFIX	variable	protected		
@@ -98,6 +119,7 @@ sym	python/ir/src/seampact/ir/run/report.py	RunReport	class	public		`compiler_wa
 sym	python/ir/src/seampact/ir/run/report.py	refused_report	function	public		
 file	python/ir/src/seampact/ir/run/runner.py	`seampact generate` and `check`: reads the app config, gets the IR of each source the Python entries use, then
 sym	python/ir/src/seampact/ir/run/runner.py	RunSettings	class	public		What one `seampact` run reads besides the app config: the project directory (the root project's), the app
+sym	python/ir/src/seampact/ir/run/runner.py	RunSettings.default_config_file	method	public		
 sym	python/ir/src/seampact/ir/run/runner.py	_DISABLED	variable	protected		
 sym	python/ir/src/seampact/ir/run/runner.py	_ERROR	variable	protected		
 sym	python/ir/src/seampact/ir/run/runner.py	_GENERATE_FIX	variable	protected		

@@ -45,6 +45,7 @@ sym	python/ir/src/seampact/ir/write/safe_path.py	_DRIVE_PREFIX	variable	protecte
 sym	python/ir/src/seampact/ir/write/safe_path.py	unsafe_path_reason	function	public		Why `path` is not a relative POSIX path that stays inside the output directory, or None when it is.
 file	python/ir/src/seampact/ir/write/writer.py	Writes a target's files into its output directory (ADR 0015 "Writing files"), as the Node writer
 sym	python/ir/src/seampact/ir/write/writer.py	PlannedWrite	class	public		A write whose checks all passed, not yet done.
+sym	python/ir/src/seampact/ir/write/writer.py	PlannedWrite.changed	method	public		The paths a commit writes: each planned file whose bytes differ from the file on disk, or that is missing.
 sym	python/ir/src/seampact/ir/write/writer.py	WrittenFiles	class	public		
 sym	python/ir/src/seampact/ir/write/writer.py	_BYTE_ORDER_MARK	variable	protected		
 sym	python/ir/src/seampact/ir/write/writer.py	_HAND_EDIT_FIX	variable	protected		

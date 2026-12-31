@@ -13,11 +13,13 @@ file	python/ir/src/seampact/ir/hydration.py	The helpers the generated IR model r
 sym	python/ir/src/seampact/ir/hydration.py	FrozenJson	variable	public		A JSON value the model keeps: an opaque value or an extension slot, frozen.
 sym	python/ir/src/seampact/ir/hydration.py	IrModelError	class	public		The JSON does not have the shape of the IR model: the message names the definition and member.
 sym	python/ir/src/seampact/ir/hydration.py	JsonEncodable	class	public		
+sym	python/ir/src/seampact/ir/hydration.py	JsonEncodable.to_json	method	public	3	
 sym	python/ir/src/seampact/ir/hydration.py	JsonValue	variable	public		Data `json.dumps` writes: what `to_json` returns.
 sym	python/ir/src/seampact/ir/hydration.py	MAX_SAFE_INTEGER	variable	public		The largest IR integer, 2^53 - 1: IR integers are in the safe range of I-JSON (RFC 7493).
 sym	python/ir/src/seampact/ir/hydration.py	OMITTED	variable	public	2	
 sym	python/ir/src/seampact/ir/hydration.py	Omitted	class	public		An optional opaque member the document does not have, apart from one that is JSON null.
 sym	python/ir/src/seampact/ir/hydration.py	UnknownEnumValue	class	public		A value of an open enum this IR revision does not know, kept raw.
+sym	python/ir/src/seampact/ir/hydration.py	UnknownEnumValue.to_json	method	public	2	
 sym	python/ir/src/seampact/ir/hydration.py	UnknownVariant	class	public		A variant of a tagged union this IR revision does not know: every union's `Unknown` class mixes it in.
 sym	python/ir/src/seampact/ir/hydration.py	boolean_reader	function	public		
 sym	python/ir/src/seampact/ir/hydration.py	copy_list	function	public		

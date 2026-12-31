@@ -8,22 +8,55 @@ sym	scripts/consumers/targets/drf/app/control.py	load_script	function	public
 sym	scripts/consumers/targets/drf/app/control.py	log_lines	function	public		
 file	scripts/consumers/targets/drf/app/drf_auth.py	The consumer's own DRF token authentication, which `SEAMPACT["tasks"]["access"]` names for the `identity` access
 sym	scripts/consumers/targets/drf/app/drf_auth.py	SuiteTokenAuthentication	class	public		
+sym	scripts/consumers/targets/drf/app/drf_auth.py	SuiteTokenAuthentication.authenticate	method	public		
+sym	scripts/consumers/targets/drf/app/drf_auth.py	SuiteTokenAuthentication.authenticate_header	method	public		
 sym	scripts/consumers/targets/drf/app/drf_auth.py	_BEARER_CHALLENGE	variable	protected		
 sym	scripts/consumers/targets/drf/app/drf_auth.py	_BEARER_PREFIX	variable	protected		
 file	scripts/consumers/targets/drf/app/handlers.py	The developer's handlers of every operation of the reference contract's apis, each answering the loaded script
 sym	scripts/consumers/targets/drf/app/handlers.py	ChannelsHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	ChannelsHandlers.get_channel	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	ChannelsHandlers.list_channels	method	public		
 sym	scripts/consumers/targets/drf/app/handlers.py	DevicesHandlers	class	public		The `tasksDevices` api's handlers: the status of the device the boundary authenticated.
+sym	scripts/consumers/targets/drf/app/handlers.py	DevicesHandlers.status	method	public	2	
 sym	scripts/consumers/targets/drf/app/handlers.py	DraftsHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	DraftsHandlers.delete_draft	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	DraftsHandlers.get_draft	method	public		
 sym	scripts/consumers/targets/drf/app/handlers.py	HooksHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	HooksHandlers.payments	method	public		
 sym	scripts/consumers/targets/drf/app/handlers.py	InternalHandlers	class	public		The `tasksService` api's handlers; the boundary refuses a request whose deadline has passed.
+sym	scripts/consumers/targets/drf/app/handlers.py	InternalHandlers.get_task	method	public	2	
 sym	scripts/consumers/targets/drf/app/handlers.py	InternalWritesHandlers	class	public		The `tasksServiceWrites` api's handlers: the relayed write creates the task it is given.
+sym	scripts/consumers/targets/drf/app/handlers.py	InternalWritesHandlers.create_task	method	public	2	
 sym	scripts/consumers/targets/drf/app/handlers.py	NotesHandlers	class	public		The `tasksAbsoluteUrls` api's handlers; the boundary writes their page links from the public origin.
+sym	scripts/consumers/targets/drf/app/handlers.py	NotesHandlers.get_note	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	NotesHandlers.list_notes	method	public		
 sym	scripts/consumers/targets/drf/app/handlers.py	PreferencesHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	PreferencesHandlers.get_preferences	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	PreferencesHandlers.update_preferences	method	public		
 sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesHandlers	class	public		The `tasksResponses` api's public digest.
+sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesHandlers.digest	method	public	8	
 sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesMemosHandlers	class	public		The `tasksResponses` api's memos: one memo at its first version, which a delete with another expected version
+sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesMemosHandlers.delete_memo	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesMemosHandlers.get_memo	method	public		
 sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesNotesHandlers	class	public		The `tasksResponses` api's notes: one note at its first revision, saved as 200 when it exists and 201
+sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesNotesHandlers.get_note	method	public	2	
+sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesNotesHandlers.key_note	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesNotesHandlers.legacy_note	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesNotesHandlers.save_note	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	ResponsesNotesHandlers.update_note	method	public		
 sym	scripts/consumers/targets/drf/app/handlers.py	TasksHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	TasksHandlers.archive_task	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	TasksHandlers.assign_task	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	TasksHandlers.create_task	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	TasksHandlers.get_task	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	TasksHandlers.get_tasks_batch	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	TasksHandlers.list_tasks	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	TasksHandlers.purge_task	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	TasksHandlers.search_tasks	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	TasksHandlers.update_task	method	public		
 sym	scripts/consumers/targets/drf/app/handlers.py	WelcomeHandlers	class	public		The `tasksOptionalAuth` api's handlers: a caller is signed in when the boundary hands it a principal.
+sym	scripts/consumers/targets/drf/app/handlers.py	WelcomeHandlers.greeting	method	public		
+sym	scripts/consumers/targets/drf/app/handlers.py	WelcomeHandlers.strict_greeting	method	public		
 sym	scripts/consumers/targets/drf/app/handlers.py	_CREATED	variable	protected		
 sym	scripts/consumers/targets/drf/app/handlers.py	_DEFAULT_DIGEST	variable	protected		
 sym	scripts/consumers/targets/drf/app/handlers.py	_DEFAULT_LOCALE	variable	protected		
@@ -62,6 +95,7 @@ sym	scripts/consumers/targets/drf/app/handlers.py	tasks_handlers	function	public
 sym	scripts/consumers/targets/drf/app/handlers.py	welcome_handlers	function	public		
 file	scripts/consumers/targets/drf/app/health_handlers.py	The developer's handlers of the `tasks` api's `health` operation and their factory, in a module of their own: the app
 sym	scripts/consumers/targets/drf/app/health_handlers.py	AppHandlers	class	public		
+sym	scripts/consumers/targets/drf/app/health_handlers.py	AppHandlers.health	method	public	3	
 sym	scripts/consumers/targets/drf/app/health_handlers.py	_HEALTHY	variable	protected		
 sym	scripts/consumers/targets/drf/app/health_handlers.py	_OK	variable	protected		
 sym	scripts/consumers/targets/drf/app/health_handlers.py	_health_of	function	protected		
@@ -80,10 +114,14 @@ sym	scripts/consumers/targets/drf/app/hooks.py	unexpected_errors	function	public
 sym	scripts/consumers/targets/drf/app/hooks.py	user_hook	function	public		
 file	scripts/consumers/targets/drf/app/input_rules_app.py	The `inputRules` api of the http suite's `input-rules` case, for the DRF consumer: the developer's rules on the body
 sym	scripts/consumers/targets/drf/app/input_rules_app.py	InputRulesHandlers	class	public		The `app` group of the `inputRules` api: it schedules the window the app's input rules let through.
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	InputRulesHandlers.schedule_task	method	public		
 sym	scripts/consumers/targets/drf/app/input_rules_app.py	InputRulesUserHook	class	public		The `user` identity of the `inputRules` api: the bearer token the framework's authentication signed in.
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	InputRulesUserHook.__init__	method	public		
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	InputRulesUserHook.authenticate	method	public		
 sym	scripts/consumers/targets/drf/app/input_rules_app.py	MAX_WINDOW_DAYS	variable	public		
 sym	scripts/consumers/targets/drf/app/input_rules_app.py	SCHEDULED_TASK_ID	variable	public		
 sym	scripts/consumers/targets/drf/app/input_rules_app.py	ScheduleTaskBodyRules	class	public		The rules of the body of `scheduleTask`: the end comes after the start (named `app.endAfterStart`, on `/end`),
+sym	scripts/consumers/targets/drf/app/input_rules_app.py	ScheduleTaskBodyRules.validate	method	public		
 sym	scripts/consumers/targets/drf/app/input_rules_app.py	_API	variable	protected		
 sym	scripts/consumers/targets/drf/app/input_rules_app.py	_END_AFTER_START_HOOK	variable	protected		The script gives this hook a failure to prove that a rule that throws answers the api's 500.
 sym	scripts/consumers/targets/drf/app/input_rules_app.py	_OPERATION	variable	protected		

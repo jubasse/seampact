@@ -1,6 +1,7 @@
 dir	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read		
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrMalformedException	class	public		The text is not JSON, or its JSON is not an IR of this model's shape.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrReader	class	public		Reads an IR document into the generated model.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrReader.causeOf	method	private	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrReader.parse	method	private	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrReader.kt	IrReader.read	method	public	3	
@@ -24,6 +25,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrRefusalCode	class	public		The codes of `checkIrSupport`, then two codes local to the native readers: an unknown tag or value of a must-act definition, and a docume...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrRefusalCode.code	constant	public		The codes of `checkIrSupport`, then two codes local to the native readers: an unknown tag or value of a must-act definition, and a docume...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrSupport	class	public	2	What a reader declares it reads (ADR 0005 sections 2 and 3), mirroring `IrSupport` of `@seampact/spec/ir`: the `irVersion` values, the ex...
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrSupport.Companion	class	public	-	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrSupport.features	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrSupport.irRevision	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/read/IrSupport.kt	IrSupport.irVersions	constant	public		

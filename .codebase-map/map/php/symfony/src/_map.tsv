@@ -11,6 +11,7 @@ sym	php/symfony/src/ApiIdentityFiles.php	ApiIdentityFiles.files	method	public
 sym	php/symfony/src/ApiIdentityFiles.php	ApiIdentityFiles.operationAttribute	method	private	2	
 file	php/symfony/src/BundleFiles.php	
 sym	php/symfony/src/BundleFiles.php	BundleFiles	class	public		The api's bundle (ADR 0024 "Options and registration"), which the app lists in `config/bundles.php`: its configuration under `seampact_<a...
+sym	php/symfony/src/BundleFiles.php	BundleFiles.SERVICE_ROLES	constant	private		The bundle's constants naming the id of each service it registers, and the role ending the id.
 sym	php/symfony/src/BundleFiles.php	BundleFiles.__construct	method	public		
 sym	php/symfony/src/BundleFiles.php	BundleFiles.boundary	method	private	7	
 sym	php/symfony/src/BundleFiles.php	BundleFiles.bundle	method	private	4	
@@ -21,6 +22,7 @@ sym	php/symfony/src/BundleFiles.php	BundleFiles.settings	method	private	5
 sym	php/symfony/src/BundleFiles.php	BundleFiles.writesAbsoluteUrls	method	private	4	
 file	php/symfony/src/BundleWiredClass.php	
 sym	php/symfony/src/BundleWiredClass.php	BundleWiredClass	class	public		A generated class the api's bundle registers itself, marked `#[Exclude]`: an app's resource import, such as the skeleton's `App\: resourc...
+sym	php/symfony/src/BundleWiredClass.php	BundleWiredClass.EXCLUDE_ATTRIBUTE	constant	private		
 sym	php/symfony/src/BundleWiredClass.php	BundleWiredClass.excludeFromResourceLoading	method	public		
 file	php/symfony/src/EndpointsInterfaces.php	
 sym	php/symfony/src/EndpointsInterfaces.php	EndpointsInterfaces	class	public		The controller interfaces in their Symfony form (ADR 0024 "Placement"): one per resource, each method taking the operation's input, which...
@@ -28,11 +30,15 @@ sym	php/symfony/src/EndpointsInterfaces.php	EndpointsInterfaces.__construct	meth
 sym	php/symfony/src/EndpointsInterfaces.php	EndpointsInterfaces.files	method	public		
 file	php/symfony/src/GenerateCommand.php	
 sym	php/symfony/src/GenerateCommand.php	GenerateCommand	class	public		`bin/console seampact:generate`: runs the seampact binary's `generate` from the app's project directory through the launcher of `seampact...
+sym	php/symfony/src/GenerateCommand.php	GenerateCommand.PACKAGE_MISSING	constant	private		
 sym	php/symfony/src/GenerateCommand.php	GenerateCommand.__construct	method	public		
 sym	php/symfony/src/GenerateCommand.php	GenerateCommand.configure	method	protected		
 sym	php/symfony/src/GenerateCommand.php	GenerateCommand.execute	method	protected		
 file	php/symfony/src/InputConstraintFiles.php	
 sym	php/symfony/src/InputConstraintFiles.php	InputConstraintFiles	class	public		Each operation's generated input constraint and its validator (ADR 0024 "Types and validation"): the validator declares the operation's i...
+sym	php/symfony/src/InputConstraintFiles.php	InputConstraintFiles.CONSISTENT_PATTERN_MODIFIERS	constant	public		
+sym	php/symfony/src/InputConstraintFiles.php	InputConstraintFiles.CONSTRAINTS	constant	private		
+sym	php/symfony/src/InputConstraintFiles.php	InputConstraintFiles.NATIVE_PATTERN_MODIFIERS	constant	public		
 sym	php/symfony/src/InputConstraintFiles.php	InputConstraintFiles.__construct	method	public		
 sym	php/symfony/src/InputConstraintFiles.php	InputConstraintFiles.construct	method	private	5	A constructor call on one line, or one argument per line indented by `$depth` tabs; `-1` keeps one line.
 sym	php/symfony/src/InputConstraintFiles.php	InputConstraintFiles.enumValues	method	private	2	
@@ -58,12 +64,16 @@ sym	php/symfony/src/InputResolverFile.php	InputResolverFile.__construct	method	p
 sym	php/symfony/src/InputResolverFile.php	InputResolverFile.file	method	public		
 file	php/symfony/src/NumberBounds.php	
 sym	php/symfony/src/NumberBounds.php	NumberBounds	class	public		The number bounds of a member (`minimum` and the like) and the Symfony comparison constraint that checks each.
+sym	php/symfony/src/NumberBounds.php	NumberBounds.CONSTRAINTS	constant	public		The Symfony constraint of each bound, one per bound and never `Range`, so each violation carries its own rule.
+sym	php/symfony/src/NumberBounds.php	NumberBounds.DECIMAL_LITERAL	constant	private		
 sym	php/symfony/src/NumberBounds.php	NumberBounds.__construct	method	private		
 sym	php/symfony/src/NumberBounds.php	NumberBounds.declared	method	public	2	The bounds `$refinements` declares, by rule, as written in the IR.
 sym	php/symfony/src/NumberBounds.php	NumberBounds.isDecimal	method	public	2	Whether `$literal` is a decimal literal PHP reads as a number.
 sym	php/symfony/src/NumberBounds.php	NumberBounds.of	method	public	4	The bounds of `$refinements` by rule, each a decimal literal PHP reads as a number; one that is not is refused at `$at` and left out.
 file	php/symfony/src/PlainSymfony.php	
 sym	php/symfony/src/PlainSymfony.php	PlainSymfony	class	public		The Symfony target itself: no file or service beyond the placement's, and the runtime boundary subscriber.
+sym	php/symfony/src/PlainSymfony.php	PlainSymfony.PACKAGE	constant	public		
+sym	php/symfony/src/PlainSymfony.php	PlainSymfony.TARGET	constant	public		
 sym	php/symfony/src/PlainSymfony.php	PlainSymfony.boundaryParent	method	public		
 sym	php/symfony/src/PlainSymfony.php	PlainSymfony.bundleStatements	method	public		
 sym	php/symfony/src/PlainSymfony.php	PlainSymfony.files	method	public		
@@ -74,6 +84,8 @@ sym	php/symfony/src/PlainSymfony.php	PlainSymfony.refusesInputRules	method	publi
 sym	php/symfony/src/PlainSymfony.php	PlainSymfony.target	method	public	2	
 file	php/symfony/src/RouteLoaderFile.php	
 sym	php/symfony/src/RouteLoaderFile.php	RouteLoaderFile	class	public		The api's route loader (ADR 0024 "Routes"), tagged `routing.loader`: it serves the `seampact` type for its own api key only and registers...
+sym	php/symfony/src/RouteLoaderFile.php	RouteLoaderFile.PLACEHOLDER_INSIDE	constant	private		
+sym	php/symfony/src/RouteLoaderFile.php	RouteLoaderFile.ROUTE_SYNTAX_CHARACTERS	constant	private		
 sym	php/symfony/src/RouteLoaderFile.php	RouteLoaderFile.__construct	method	public		
 sym	php/symfony/src/RouteLoaderFile.php	RouteLoaderFile.file	method	public		
 sym	php/symfony/src/RouteLoaderFile.php	RouteLoaderFile.ordered	method	private	3	
@@ -82,6 +94,9 @@ sym	php/symfony/src/RouteLoaderFile.php	RouteLoaderFile.refuse	method	private	3
 sym	php/symfony/src/RouteLoaderFile.php	RouteLoaderFile.symfonyPath	method	private	2	
 file	php/symfony/src/SchemaConstraints.php	
 sym	php/symfony/src/SchemaConstraints.php	SchemaConstraints	class	public		Symfony Validator attributes on the members of the generated schema classes, for the app's own `validate()` calls (ADR 0024 "Options").
+sym	php/symfony/src/SchemaConstraints.php	SchemaConstraints.CONSTRAINTS_ALIAS	constant	private		
+sym	php/symfony/src/SchemaConstraints.php	SchemaConstraints.CONSTRAINTS_NAMESPACE	constant	private		
+sym	php/symfony/src/SchemaConstraints.php	SchemaConstraints.VALID	constant	private		
 sym	php/symfony/src/SchemaConstraints.php	SchemaConstraints.__construct	method	public		
 sym	php/symfony/src/SchemaConstraints.php	SchemaConstraints.addTo	method	public		
 sym	php/symfony/src/SchemaConstraints.php	SchemaConstraints.constraints	method	private	4	The constraints of a value of `$type`, each its short name and its named arguments as PHP code.
@@ -105,12 +120,18 @@ sym	php/symfony/src/SymfonyFlavour.php	SymfonyFlavour.refusesInputRules	method	p
 sym	php/symfony/src/SymfonyFlavour.php	SymfonyFlavour.target	method	public	4	The target id, as the entry's refusals name it.
 file	php/symfony/src/SymfonyGenerator.php	
 sym	php/symfony/src/SymfonyGenerator.php	SymfonyGenerator	class	public		The symfony target (ADR 0024), which `vendor/bin/seampact` finds through `extra.seampact.generator`: per api, the shared value types, inp...
+sym	php/symfony/src/SymfonyGenerator.php	SymfonyGenerator.HOOK_REGISTRATION	constant	private		
+sym	php/symfony/src/SymfonyGenerator.php	SymfonyGenerator.HTTP_OPERATION	constant	private		
+sym	php/symfony/src/SymfonyGenerator.php	SymfonyGenerator.PACKAGE	constant	public		
+sym	php/symfony/src/SymfonyGenerator.php	SymfonyGenerator.TARGET	constant	public		
 sym	php/symfony/src/SymfonyGenerator.php	SymfonyGenerator.__construct	method	public		
 sym	php/symfony/src/SymfonyGenerator.php	SymfonyGenerator.generate	method	public		
 sym	php/symfony/src/SymfonyGenerator.php	SymfonyGenerator.handlerWarnings	method	public		
 sym	php/symfony/src/SymfonyGenerator.php	SymfonyGenerator.irSupport	method	public		
 file	php/symfony/src/SymfonyPlacement.php	
 sym	php/symfony/src/SymfonyPlacement.php	SymfonyPlacement	class	public		The names of one api's Symfony placement (ADR 0024 "Placement"), claimed beside the shared names of `ApiLayout`: its classes under `<name...
+sym	php/symfony/src/SymfonyPlacement.php	SymfonyPlacement.RUNTIME_DIRECTORY	constant	private		
+sym	php/symfony/src/SymfonyPlacement.php	SymfonyPlacement.RUNTIME_NAMESPACE	constant	private		
 sym	php/symfony/src/SymfonyPlacement.php	SymfonyPlacement.__construct	method	public		
 sym	php/symfony/src/SymfonyPlacement.php	SymfonyPlacement.apiKeyOf	method	public	2	The api key of an api name's segments: lower-case words joined by `_`.
 sym	php/symfony/src/SymfonyPlacement.php	SymfonyPlacement.constraintsOf	method	private	3	

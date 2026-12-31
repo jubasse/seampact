@@ -28,10 +28,10 @@ sym	scripts/consumers/targets/adonis/src/responses-controllers.mts	MemosControll
 sym	scripts/consumers/targets/adonis/src/responses-controllers.mts	NotesController	class	export		
 sym	scripts/consumers/targets/adonis/src/responses-controllers.mts	ResponsesController	class	export		
 file	scripts/consumers/targets/adonis/src/routes.mts	The consumer's start/routes: the http suite's control routes, the framework-route boot variants' route, and each api's routes with the sh...
-sym	scripts/consumers/targets/adonis/src/routes.mts	controllers	constant	private		
-sym	scripts/consumers/targets/adonis/src/routes.mts	inputRulesControllers	constant	private		
-sym	scripts/consumers/targets/adonis/src/routes.mts	pagingControllers	constant	private		
+sym	scripts/consumers/targets/adonis/src/routes.mts	controllers	function	private		
+sym	scripts/consumers/targets/adonis/src/routes.mts	inputRulesControllers	function	private		
+sym	scripts/consumers/targets/adonis/src/routes.mts	pagingControllers	function	private		
 sym	scripts/consumers/targets/adonis/src/routes.mts	registerContractRoutes	function	export		
 sym	scripts/consumers/targets/adonis/src/routes.mts	registerTasksRoutes	function	private	3	
-sym	scripts/consumers/targets/adonis/src/routes.mts	responsesControllers	constant	private		
+sym	scripts/consumers/targets/adonis/src/routes.mts	responsesControllers	function	private		
 sym	scripts/consumers/targets/adonis/src/routes.mts	sendControlReply	function	private	4	

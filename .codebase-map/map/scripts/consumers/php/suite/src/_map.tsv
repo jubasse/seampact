@@ -1,6 +1,11 @@
 dir	scripts/consumers/php/suite/src		
 file	scripts/consumers/php/suite/src/BootVariant.php	
 sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant	class	public		The boot variant a boot case starts the app with (`SEAMPACT_SUITE_BOOT_VARIANT`, ADR 0015 "Boot tests"); unset, the app boots as configured.
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.HOOK_CHECK_OFF_APP_VARIANTS	constant	private	2	
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.MISMATCHED_MOUNT	constant	public		The framework prefix the `mount-mismatch` variant serves the `tasks` api under; its entry states no mount.
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.PATTERNED_ROUTE	constant	public		The framework route the `pattern-allow-listed-framework-route` variant serves, allow-listed by `/v1/patterned/**`.
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.VARIABLE	constant	private		
+sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.VARIANTS	constant	private		
 sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.__construct	method	private		
 sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.current	method	public	5	
 sym	scripts/consumers/php/suite/src/BootVariant.php	BootVariant.is	method	public		
@@ -21,6 +26,7 @@ sym	scripts/consumers/php/suite/src/DecisionPurpose.php	DecisionPurpose.__constr
 sym	scripts/consumers/php/suite/src/DecisionPurpose.php	DecisionPurpose.name	method	public		
 file	scripts/consumers/php/suite/src/FileIdempotencyStore.php	
 sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore	class	public		The app's idempotency store for the suite: one file beside the suite's control state, since each request of PHP's built-in server starts ...
+sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore.MILLISECONDS_PER_SECOND	constant	private		
 sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore.abandon	method	public		
 sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore.begin	method	public		
 sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore.changed	method	private	4	Runs `$change` on the entries under an exclusive lock and writes what it returns.
@@ -29,6 +35,13 @@ sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStor
 sym	scripts/consumers/php/suite/src/FileIdempotencyStore.php	FileIdempotencyStore.storedOf	method	private	2	
 file	scripts/consumers/php/suite/src/SampleData.php	
 sym	scripts/consumers/php/suite/src/SampleData.php	SampleData	class	public		The values the handlers answer without a script, and the scripted bodies read into the generated types.
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.CREATED_AT	constant	private		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.FIRST_NOTE_ID	constant	public		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.FIRST_VERSION	constant	public		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.GENERAL_CHANNEL_ID	constant	public		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.NEW_TASK_ID	constant	public		
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.NON_MEMBER_CHANNEL_ID	constant	public		The channel the sample user is not a member of: its scope resolver denies it, so no handler runs for it.
+sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.SEEDED_TASK_ID	constant	private		
 sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.__construct	method	private		
 sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.channel	method	public	3	
 sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.channelOf	method	public		
@@ -46,6 +59,7 @@ sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.taskTableOf	method
 sym	scripts/consumers/php/suite/src/SampleData.php	SampleData.text	method	public	7	
 file	scripts/consumers/php/suite/src/ScriptedAnswers.php	
 sym	scripts/consumers/php/suite/src/ScriptedAnswers.php	ScriptedAnswers	class	public		What a handler answers in place of its own result when the loaded script says so: its declared success built from the script's body, one ...
+sym	scripts/consumers/php/suite/src/ScriptedAnswers.php	ScriptedAnswers.DEFAULT_API	constant	private		
 sym	scripts/consumers/php/suite/src/ScriptedAnswers.php	ScriptedAnswers.__construct	method	private		
 sym	scripts/consumers/php/suite/src/ScriptedAnswers.php	ScriptedAnswers.answer	method	public	2	
 file	scripts/consumers/php/suite/src/ScriptedReply.php	
@@ -60,10 +74,16 @@ sym	scripts/consumers/php/suite/src/ServiceTokens.php	ServiceTokens.__construct	
 sym	scripts/consumers/php/suite/src/ServiceTokens.php	ServiceTokens.serviceNameOf	method	public		The service a token names, null for any other token.
 file	scripts/consumers/php/suite/src/StripeSignature.php	
 sym	scripts/consumers/php/suite/src/StripeSignature.php	StripeSignature	class	public		The `stripe` identity's check: `seampact/signed-webhooks` verifies the signature over the raw body with the suite's `stripeSecret`, the o...
+sym	scripts/consumers/php/suite/src/StripeSignature.php	StripeSignature.ACCOUNT	constant	public		The account the verified sender is.
+sym	scripts/consumers/php/suite/src/StripeSignature.php	StripeSignature.KEY_ID	constant	private		
 sym	scripts/consumers/php/suite/src/StripeSignature.php	StripeSignature.secretsFor	method	public		
 sym	scripts/consumers/php/suite/src/StripeSignature.php	StripeSignature.verified	method	public	2	
 file	scripts/consumers/php/suite/src/SuiteControl.php	
 sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl	class	public		The sample app's side of the suite's control routes (ADR 0015 "The shared black-box HTTP suite"): the script a case loads, the hook calls...
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.HOLD_HOOK	constant	private		
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.HOLD_LIMIT_MICROSECONDS	constant	private		Below the suite's request timeout, so a hold the suite never releases still answers.
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.HOLD_POLL_MICROSECONDS	constant	private		
+sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.SCRIPT_MEMBERS	constant	private		
 sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.__construct	method	private		
 sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.decode	method	private	3	
 sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.denialCode	method	private	3	
@@ -85,6 +105,7 @@ sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.waitForRelease
 sym	scripts/consumers/php/suite/src/SuiteControl.php	SuiteControl.writeLogLine	method	public		
 file	scripts/consumers/php/suite/src/SuiteFiles.php	
 sym	scripts/consumers/php/suite/src/SuiteFiles.php	SuiteFiles	class	public		The files the suite doubles read and write, given by the app at boot since the framework knows where they live; the idempotency store's f...
+sym	scripts/consumers/php/suite/src/SuiteFiles.php	SuiteFiles.IDEMPOTENCY_STORE_FILE	constant	private		
 sym	scripts/consumers/php/suite/src/SuiteFiles.php	SuiteFiles.__construct	method	private		
 sym	scripts/consumers/php/suite/src/SuiteFiles.php	SuiteFiles.configure	method	public		
 sym	scripts/consumers/php/suite/src/SuiteFiles.php	SuiteFiles.controlStatePath	method	public		

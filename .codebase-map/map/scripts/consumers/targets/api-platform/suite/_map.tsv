@@ -7,7 +7,7 @@ sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	app	constan
 sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	bootAppDirectoryOf	constant	private		
 sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	bootCacheRoot	constant	private		A boot is `cache:warmup` into a cache directory of its own, which builds the container (the boot check's compiler pass) and loads the rou...
 sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	consumerSuite	constant	private		
-sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	requiredPath	constant	private		Absolute, since the command and its apps run in the app directories.
+sym	scripts/consumers/targets/api-platform/suite/http-suite.suite.ts	requiredPath	function	private		Absolute, since the command and its apps run in the app directories.
 file	scripts/consumers/targets/api-platform/suite/native-security.suite.ts	API Platform's `security` on a contract operation (ADR 0029 "Native security"): the consumer's metadata decorator secures `createTask` wi...
 sym	scripts/consumers/targets/api-platform/suite/native-security.suite.ts	CREATE_TASK_PATH	constant	private		
 sym	scripts/consumers/targets/api-platform/suite/native-security.suite.ts	FORBIDDEN_CODE	constant	private		

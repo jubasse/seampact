@@ -3,6 +3,7 @@ file	go/seampact/README.md	The framework-free runtime of seampact's Go server ta
 file	go/seampact/app_log.go	
 sym	go/seampact/app_log.go	logUnexpected	function	private		
 sym	go/seampact/app_log.go	loggedPlace	struct	private	2	loggedPlace is what a line is about.
+sym	go/seampact/app_log.go	maxLoggedOnce	constant	private	2	maxLoggedOnce bounds the memory of an app that builds its names at run time.
 sym	go/seampact/app_log.go	onceLog	struct	private	2	onceLog remembers what is logged, so that a request does not write a line each time.
 sym	go/seampact/app_log.go	onceLog.isFirst	method	private		
 sym	go/seampact/app_log.go	writeLog	function	private	2	writeLog writes a line to the app's logger.
@@ -14,6 +15,7 @@ sym	go/seampact/body.go	BodyContract.parse	method	private	2
 sym	go/seampact/body.go	BodyContract.read	method	private	3	
 sym	go/seampact/body.go	BodyContract.tooLarge	method	private	4	
 sym	go/seampact/body.go	Request.isOverAppLimit	method	private	3	isOverAppLimit recognises the limit an app middleware put on the body before the boundary.
+sym	go/seampact/body.go	charsetParameter	constant	private		
 sym	go/seampact/body.go	decodedBody	struct	private		
 sym	go/seampact/body.go	isUTF8Charset	function	private	3	isUTF8Charset is true for media type parameters without a charset.
 sym	go/seampact/body.go	malformedBody	function	private	4	
@@ -26,6 +28,7 @@ sym	go/seampact/canonical_json.go	appendNumber	function	private	3	appendNumber w
 sym	go/seampact/canonical_json.go	arrayIndex	function	private	4	arrayIndex is the array index a name spells: an integer below 2^32 - 1 without a leading zero.
 sym	go/seampact/canonical_json.go	compareNames	function	private	3	compareNames puts array-index names first in numeric order, as a JavaScript object keeps its own keys, then the others by UTF-16 code uni...
 sym	go/seampact/canonical_json.go	compareUTF16	function	private	2	
+sym	go/seampact/canonical_json.go	firstSurrogate	constant	private	2	firstSurrogate starts, in UTF-16, every character past the basic plane.
 sym	go/seampact/canonical_json.go	firstUnit	function	private	3	firstUnit orders a character among those of the basic plane; two past it compare by their own order.
 file	go/seampact/check.go	
 sym	go/seampact/check.go	Check	type	export	2	Check is one rule of the contract on a value of its type.
@@ -48,18 +51,33 @@ sym	go/seampact/check.go	T.bool	method	private	8
 sym	go/seampact/check.go	T.bool	method	private	9	
 sym	go/seampact/check.go	UUID	function	export	2	UUID is the uuid format, in either case.
 sym	go/seampact/check.go	checked	function	private	2	checked records every rule the value breaks, and gives the value back.
+sym	go/seampact/check.go	dateTimeText	variable	private	2	dateTimeText leaves the day to time.Parse.
+sym	go/seampact/check.go	int64Digits	variable	private		
 sym	go/seampact/check.go	isDate	function	private	2	
 sym	go/seampact/check.go	isExactMultiple	function	private	3	isExactMultiple holds for divisors of any size, and costs far more than isMultipleOf.
 sym	go/seampact/check.go	parseDateTime	function	private		
 sym	go/seampact/check.go	shortDecimal	function	private	2	
+sym	go/seampact/check.go	uuidText	variable	private	2	
 file	go/seampact/content_coding.go	
+sym	go/seampact/content_coding.go	codingDeflate	constant	private	2	codingDeflate is a zlib stream, what HTTP names deflate.
+sym	go/seampact/content_coding.go	codingGzip	constant	private		
+sym	go/seampact/content_coding.go	codingIdentity	constant	private		
 sym	go/seampact/content_coding.go	contentCoding	type	private	2	contentCoding is a Content-Encoding the boundary reads.
 sym	go/seampact/content_coding.go	contentCoding.decode	method	private	2	decode undoes the coding.
+sym	go/seampact/content_coding.go	errNotGzip	variable	private		
+sym	go/seampact/content_coding.go	errOverLimit	variable	private		
+sym	go/seampact/content_coding.go	errTooManyMembers	variable	private		
+sym	go/seampact/content_coding.go	errTrailingBytes	variable	private		
 sym	go/seampact/content_coding.go	gunzip	function	private	2	
+sym	go/seampact/content_coding.go	gzipMagic	variable	private		
 sym	go/seampact/content_coding.go	inflate	function	private	2	
+sym	go/seampact/content_coding.go	maxGzipMembers	constant	private	2	maxGzipMembers bounds the members of one gzip body: each costs a new decoder, and twenty bytes are enough to send one.
 sym	go/seampact/content_coding.go	parseContentCoding	function	private	2	parseContentCoding is false for a coding, or a list of them, that the boundary does not read.
 sym	go/seampact/content_coding.go	readAtMost	function	private	4	readAtMost reads to the end, or fails past the limit, where io.LimitReader alone would cut in silence.
 file	go/seampact/credentials.go	
+sym	go/seampact/credentials.go	CredentialInBearer	constant	export	2	CredentialInBearer is the Authorization header, after Bearer.
+sym	go/seampact/credentials.go	CredentialInCookie	constant	export	2	CredentialInCookie is the cookie of the source's name.
+sym	go/seampact/credentials.go	CredentialInHeader	constant	export	2	CredentialInHeader is the header of the source's name.
 sym	go/seampact/credentials.go	CredentialPlace	type	export	2	CredentialPlace is where a request carries a credential.
 sym	go/seampact/credentials.go	CredentialSource	struct	export	2	CredentialSource is a security scheme of the contract and where its credential is.
 sym	go/seampact/credentials.go	CredentialSource.read	method	private	2	read counts a blank credential as none: a blank header would otherwise stand for a second credential beside a cookie, which then needs no...
@@ -68,9 +86,12 @@ sym	go/seampact/credentials.go	Credentials.CSRFToken	method	export	2	CSRFToken i
 sym	go/seampact/credentials.go	Credentials.Get	method	export	2	Get is the credential of a scheme, each of its bytes read as Latin-1; it is false when the request has none.
 sym	go/seampact/credentials.go	Credentials.WithCSRFToken	method	export	2	WithCSRFToken are the same credentials with a CSRF header, for the test of an app's hook.
 sym	go/seampact/credentials.go	NewCredentials	function	export	2	NewCredentials are those a test gives an app's hook, by scheme.
+sym	go/seampact/credentials.go	bearerScheme	constant	private		
 sym	go/seampact/credentials.go	bearerToken	function	private	3	bearerToken is empty when the request has none.
+sym	go/seampact/credentials.go	blankCharacters	constant	private	2	blankCharacters are all a blank value holds: what a proxy joins the empty values of a repeated header with.
 sym	go/seampact/credentials.go	carriedCredential	struct	private	2	
 sym	go/seampact/credentials.go	cookie	function	private	8	cookie is the first of that name, empty when there is none.
+sym	go/seampact/credentials.go	headerWhitespace	constant	private	2	headerWhitespace may stand around the value of a header (RFC 9110 section 5.5), and around the name and the value of a cookie (RFC 6265 s...
 sym	go/seampact/credentials.go	isBlank	function	private	2	
 file	go/seampact/cursor.go	
 sym	go/seampact/cursor.go	Cursor	struct	export	2	Cursor is a value of a request, its place, and where its issues go.
@@ -99,11 +120,20 @@ sym	go/seampact/cursor.go	ObjectCursor.Optional	method	export	2	Optional reads a
 sym	go/seampact/cursor.go	ObjectCursor.RefuseMember	method	export	3	RefuseMember records the rule the absence of a member breaks.
 sym	go/seampact/cursor.go	ObjectCursor.RefuseUnknown	method	export	2	RefuseUnknown refuses each member the contract does not name.
 sym	go/seampact/cursor.go	ObjectCursor.Required	method	export	2	Required reads a member and refuses its absence.
+sym	go/seampact/cursor.go	maxSafeInteger	constant	private	2	maxSafeInteger is the largest whole number every server and client reads exactly; a larger one needs int64.
+sym	go/seampact/cursor.go	ruleFormat	constant	private		
+sym	go/seampact/cursor.go	ruleMaximum	constant	private		
+sym	go/seampact/cursor.go	ruleMinimum	constant	private		
+sym	go/seampact/cursor.go	ruleMultipleOf	constant	private		
+sym	go/seampact/cursor.go	ruleRequired	constant	private		
+sym	go/seampact/cursor.go	ruleUnknownKeys	constant	private		
 file	go/seampact/decimal.go	
 sym	go/seampact/decimal.go	decimal	struct	private	2	decimal is coefficient * 10^exponent.
 sym	go/seampact/decimal.go	decimal.isMultipleOf	method	private	2	isMultipleOf costs a few integer operations whatever the exponents: a body may hold a million numbers.
+sym	go/seampact/decimal.go	decimalBase	constant	private		
 sym	go/seampact/decimal.go	decimalOf	function	private	2	decimalOf is false for a number whose digits do not fit in an int64.
 sym	go/seampact/decimal.go	magnitude	function	private	2	
+sym	go/seampact/decimal.go	maxDecimalShift	constant	private	2	maxDecimalShift is the largest power of ten an int64 holds.
 sym	go/seampact/decimal.go	multiplyModulo	function	private	5	multiplyModulo takes factors under the modulus.
 sym	go/seampact/decimal.go	powerOfTen	function	private	2	
 sym	go/seampact/decimal.go	powerOfTenModulo	function	private	2	
@@ -123,6 +153,8 @@ sym	go/seampact/engines.go	Engine.forget	method	private	2
 sym	go/seampact/engines.go	Engines	type	export	2	Engines lists the apis checked on each engine of a framework, and keeps no engine alive.
 file	go/seampact/error_contract.go	
 sym	go/seampact/error_contract.go	DelayHeader	struct	export	2	DelayHeader is a header that repeats a delay an error carries, such as Retry-After.
+sym	go/seampact/error_contract.go	DelayInMilliseconds	constant	export	2	DelayInMilliseconds writes the delay as it is.
+sym	go/seampact/error_contract.go	DelayInSeconds	constant	export	2	DelayInSeconds writes whole seconds, rounded up.
 sym	go/seampact/error_contract.go	DelayUnit	type	export	2	DelayUnit is the unit a header writes a delay in.
 sym	go/seampact/error_contract.go	DelayUnit.text	method	private	2	
 sym	go/seampact/error_contract.go	ErrorContract	struct	export	2	ErrorContract is an error code of the contract.
@@ -131,8 +163,11 @@ sym	go/seampact/error_contract.go	ErrorFormat.header	method	private	5
 sym	go/seampact/error_contract.go	ErrorFormat.reply	method	private	3	
 sym	go/seampact/error_contract.go	errorData	struct	private	2	errorData is what one error adds to its code.
 sym	go/seampact/error_contract.go	errorData.delayMs	method	private	4	delayMs reads the parameter, which the contract may leave optional, then the delay the app gave beside it.
+sym	go/seampact/error_contract.go	millisecondsPerSecond	constant	private		
+sym	go/seampact/error_contract.go	retryAfter	variable	private	2	retryAfter carries ErrorDetail.RetryAfterMs for a code the contract gives no header of its own.
 file	go/seampact/errors.go	
 sym	go/seampact/errors.go	ContractError	interface	export	2	ContractError is an error the contract declares.
+sym	go/seampact/errors.go	ContractError.ContractError	method	export	3	
 sym	go/seampact/errors.go	ErrorDetail	struct	export	3	ErrorDetail is what the boundary renders of a contract error.
 sym	go/seampact/errors.go	Failure	struct	export	2	Failure says where an unexpected error happened.
 file	go/seampact/exchange.go	
@@ -171,17 +206,24 @@ sym	go/seampact/framework_route.go	FrameworkRoute	struct	export	2	FrameworkRoute
 sym	go/seampact/framework_route.go	FrameworkRoute.String	method	export	3	String is the route as Check names it.
 sym	go/seampact/framework_route.go	FrameworkRoute.allows	method	private	5	
 sym	go/seampact/framework_route.go	FrameworkRouteCheck	type	export	2	FrameworkRouteCheck is which of the app's routes Check reads.
+sym	go/seampact/framework_route.go	FrameworkRoutesOff	constant	export	2	FrameworkRoutesOff reads none.
+sym	go/seampact/framework_route.go	FrameworkRoutesStrict	constant	export	2	FrameworkRoutesStrict reads every one.
+sym	go/seampact/framework_route.go	FrameworkRoutesUnderBasePaths	constant	export	2	FrameworkRoutesUnderBasePaths reads those that can serve a path under one of the api's base paths.
+sym	go/seampact/framework_route.go	anySegments	constant	private		
 sym	go/seampact/framework_route.go	areInOrder	function	private	3	areInOrder takes each text at its first place, which leaves the most room for the next.
+sym	go/seampact/framework_route.go	catchAllMark	constant	private		
 sym	go/seampact/framework_route.go	isSameLiteral	function	private	3	isSameLiteral reads both percent-decoded and without case, since frameworks differ on these: a doubt is checked.
 sym	go/seampact/framework_route.go	overlaps	function	private	3	overlaps tells whether a route can serve a path at or under a base path.
 sym	go/seampact/framework_route.go	pathSegments	function	private	4	
 sym	go/seampact/framework_route.go	segmentMatches	function	private	3	segmentMatches never takes a segment that stands for the rest of the path: only ** does.
 sym	go/seampact/framework_route.go	segmentsMatch	function	private	3	segmentsMatch takes one step per pattern segment and never goes back, however many ** it has: ends[index] says that the pattern so far ca...
+sym	go/seampact/framework_route.go	star	constant	private		
 file	go/seampact/header.go	
 sym	go/seampact/header.go	decodeHeaders	function	private	2	decodeHeaders gives the declared headers by their lower-case name.
 sym	go/seampact/header.go	headerText	function	private	3	headerText joins the values of a header.
 sym	go/seampact/header.go	latin1Text	function	private	3	latin1Text reads each byte as Latin-1, as Node reads a header: the request fingerprints of the two servers have to agree.
 file	go/seampact/hook.go	
+sym	go/seampact/hook.go	Allow	constant	export		
 sym	go/seampact/hook.go	Answered	function	export	2	Answered is the principal or the scope a hook returns, a pointer or an interface.
 sym	go/seampact/hook.go	Decide	function	export	2	Decide lets a caller go on when a deciding hook answers Allow alone.
 sym	go/seampact/hook.go	Decision	type	export	2	Decision is the answer of a hook that decides a right or a rule.
@@ -189,10 +231,13 @@ sym	go/seampact/hook.go	IsDenial	function	export	2	IsDenial is true for what Dec
 sym	go/seampact/hook.go	IsNil	function	export	3	IsNil also finds the nil pointer an interface holds.
 sym	go/seampact/hook.go	ResolvedScope	struct	export	2	ResolvedScope is a scope the app resolved.
 sym	go/seampact/hook.go	ScopeValue	function	export	3	ScopeValue is the value the app attached to a scope; it is false for another type than T.
+sym	go/seampact/hook.go	Undecided	constant	export		
 sym	go/seampact/hook.go	appCallError	struct	private	2	appCallError is a 500 too, for what the app gives besides its hooks: a store or an input rule.
 sym	go/seampact/hook.go	appCallError.Error	method	export	2	
 sym	go/seampact/hook.go	appCallError.Unwrap	method	export	2	
 sym	go/seampact/hook.go	denial	function	private	5	
+sym	go/seampact/hook.go	errNoAnswer	variable	private		
+sym	go/seampact/hook.go	errTwoAnswers	variable	private		
 sym	go/seampact/hook.go	hookError	struct	private	2	hookError is a 500, whatever it wraps: a hook may only deny with the codes of its requirement.
 sym	go/seampact/hook.go	hookError.Error	method	export		
 sym	go/seampact/hook.go	hookError.Unwrap	method	export		
@@ -208,17 +253,28 @@ sym	go/seampact/idempotency.go	Exchange.reportStoreFailure	method	private	3
 sym	go/seampact/idempotency.go	Exchange.settleClaim	method	private	2	settleClaim ends the claim with the reply that goes out, before it does.
 sym	go/seampact/idempotency.go	IdempotencyContract	struct	export	2	IdempotencyContract is what the contract says of an operation whose retries are safe.
 sym	go/seampact/idempotency.go	IdempotencyContract.replay	method	private	3	replay marks a success only, as on every seampact server.
+sym	go/seampact/idempotency.go	claimKeptAdvice	constant	private		
+sym	go/seampact/idempotency.go	idempotencyStoreName	constant	private		
 sym	go/seampact/idempotency.go	isKeptForReplay	function	private	3	isKeptForReplay also keeps a success marked no-store: without it, a retry would write twice.
+sym	go/seampact/idempotency.go	noStoreDirective	constant	private		
 sym	go/seampact/idempotency.go	runningClaim	struct	private	2	runningClaim is a key this request owns, or may own while the store records it.
 sym	go/seampact/idempotency.go	runningClaim.call	method	private	7	call runs one call of the store to its end, whatever becomes of the client.
 sym	go/seampact/idempotency.go	saysNoStore	function	private	2	
+sym	go/seampact/idempotency.go	storeCallTimeout	constant	private	2	storeCallTimeout is the deadline each call of an idempotency store is given, since no disconnect ends it.
 file	go/seampact/idempotency_store.go	
 sym	go/seampact/idempotency_store.go	ClaimID	struct	export	4	ClaimID names one claim: the digest of the caller's key and a random token of the request that owns it.
 sym	go/seampact/idempotency_store.go	IdempotencyBegin	struct	export	3	IdempotencyBegin is the store's answer to a claim.
 sym	go/seampact/idempotency_store.go	IdempotencyBegin.LogValue	method	export	2	LogValue shows the state and the reply's status: slog's JSON handler does not ask the reply itself.
 sym	go/seampact/idempotency_store.go	IdempotencyClaim	struct	export	3	IdempotencyClaim is what a request asks the store to record.
+sym	go/seampact/idempotency_store.go	IdempotencyMismatch	constant	export	2	IdempotencyMismatch is a key used for a request with another fingerprint.
+sym	go/seampact/idempotency_store.go	IdempotencyReplay	constant	export	3	IdempotencyReplay is a key with its reply.
+sym	go/seampact/idempotency_store.go	IdempotencyRunning	constant	export	2	IdempotencyRunning is a key another request owns, without a reply yet.
+sym	go/seampact/idempotency_store.go	IdempotencyStarted	constant	export	2	IdempotencyStarted is a key the request now owns.
 sym	go/seampact/idempotency_store.go	IdempotencyState	type	export	3	IdempotencyState is what a store found under a key.
 sym	go/seampact/idempotency_store.go	IdempotencyStore	interface	export	2	IdempotencyStore keeps the claims and the replies of the app's idempotent operations.
+sym	go/seampact/idempotency_store.go	IdempotencyStore.Abandon	method	export	3	Abandon frees the key.
+sym	go/seampact/idempotency_store.go	IdempotencyStore.Begin	method	export	2	Begin claims the key, atomically, or says why it cannot.
+sym	go/seampact/idempotency_store.go	IdempotencyStore.Complete	method	export	3	Complete keeps the reply to replay.
 file	go/seampact/identity.go	
 sym	go/seampact/identity.go	IdentityContract	struct	export	2	IdentityContract is what the contract says of the caller of an operation.
 sym	go/seampact/identity.go	IdentityContract.CheckPrincipal	method	export	2	CheckPrincipal runs the generated check of its schema on the principal a hook returned.
@@ -229,8 +285,19 @@ sym	go/seampact/input_rule.go	Exchange.ApplyRule	method	export	2	ApplyRule gives
 sym	go/seampact/input_rule.go	Exchange.pointerOnTheWire	method	private	3	pointerOnTheWire is empty for a text that is no JSON Pointer.
 sym	go/seampact/input_rule.go	Exchange.ruleOnTheWire	method	private	2	
 sym	go/seampact/input_rule.go	Violation	struct	export	2	Violation is what an app's own input rule refuses in the part of the request it reads.
+sym	go/seampact/input_rule.go	appRulePrefix	constant	private		
+sym	go/seampact/input_rule.go	jsonPointer	variable	private		
+sym	go/seampact/input_rule.go	loggedPointers	variable	private	2	loggedRules and loggedPointers are the rules already logged for their name and for a pointer.
+sym	go/seampact/input_rule.go	loggedRules	variable	private	2	loggedRules and loggedPointers are the rules already logged for their name and for a pointer.
+sym	go/seampact/input_rule.go	maxShownRule	constant	private		
 sym	go/seampact/input_rule.go	shownRule	function	private	3	
+sym	go/seampact/input_rule.go	unnamedAppRule	constant	private		
+sym	go/seampact/input_rule.go	usableRule	variable	private		
 file	go/seampact/issue.go	
+sym	go/seampact/issue.go	InBody	constant	export		
+sym	go/seampact/issue.go	InHeader	constant	export		
+sym	go/seampact/issue.go	InPath	constant	export		
+sym	go/seampact/issue.go	InQuery	constant	export		
 sym	go/seampact/issue.go	Issues	struct	export	2	Issues collects what a request gets wrong, in the order it is found.
 sym	go/seampact/issue.go	Issues.Any	method	export	2	Any tells whether the request breaks a rule.
 sym	go/seampact/issue.go	Issues.add	method	private		
@@ -238,7 +305,11 @@ sym	go/seampact/issue.go	Issues.isFull	method	private
 sym	go/seampact/issue.go	Issues.value	method	private	6	value is the `issues` datum of an invalid request.
 sym	go/seampact/issue.go	RequestPart	type	export	2	RequestPart is the part of a request an issue is about, as a reply names it.
 sym	go/seampact/issue.go	issue	struct	private	3	issue is one rule of the contract a request breaks.
+sym	go/seampact/issue.go	maxPointerBytes	constant	private	2	maxPointerBytes ends the list once its pointers hold as much.
+sym	go/seampact/issue.go	maxReportedIssues	constant	private	2	maxReportedIssues is the most issues a reply reports, as on every seampact server.
+sym	go/seampact/issue.go	pointerEscapes	variable	private		
 sym	go/seampact/issue.go	pointerStep	function	private	2	pointerStep is a name as one step of a JSON Pointer.
+sym	go/seampact/issue.go	ruleType	constant	private	2	ruleType is the rule a value breaks when it is not of the contract's type, or cannot be read at all.
 file	go/seampact/json_encoding.go	
 sym	go/seampact/json_encoding.go	appendJSON	function	private	2	appendJSON writes a value with its members and its numbers as they are.
 sym	go/seampact/json_encoding.go	encodeJSON	function	private	3	encodeJSON sorts the names of a map, so that equal replies have equal bytes, and one strong ETag.
@@ -247,15 +318,26 @@ file	go/seampact/json_number.go
 sym	go/seampact/json_number.go	isDigit	function	private	3	
 sym	go/seampact/json_number.go	jsonValue.Float64	method	export	2	Float64 is the double nearest to a number; it is false for another value.
 sym	go/seampact/json_number.go	jsonValue.Int64	method	export	2	Int64 is the exact value of a whole number; it is false for another value, and past an int64.
+sym	go/seampact/json_number.go	maxInt64Digits	constant	private	2	maxInt64Digits is the length of the largest int64.
 sym	go/seampact/json_number.go	numberValue	function	private	2	numberValue keeps the text of a number in JSON's grammar.
 sym	go/seampact/json_number.go	parseNumber	function	private	2	parseNumber reads a parameter's text; it is false for what JSON does not write as a number, such as +1 or 0x10.
 sym	go/seampact/json_number.go	wholeDigits	function	private	3	wholeDigits writes a number without fraction nor exponent; it is false for one that is not whole or has more digits than an int64.
 file	go/seampact/json_value.go	
 sym	go/seampact/json_value.go	decodeJSON	function	private	2	decodeJSON reads one JSON value: bytes after it, a name twice, a lone surrogate, a number past every double or a nesting past maxJSONDept...
+sym	go/seampact/json_value.go	errNotStrictJSON	variable	private		
+sym	go/seampact/json_value.go	errTooDeep	variable	private		
 sym	go/seampact/json_value.go	findMember	function	private		
 sym	go/seampact/json_value.go	integerValue	function	private		
 sym	go/seampact/json_value.go	jsonValue	struct	private	2	jsonValue is one decoded JSON value of a request, which the generated checks read.
 sym	go/seampact/json_value.go	jsonValue.readChild	method	private	2	
+sym	go/seampact/json_value.go	kindArray	constant	private		
+sym	go/seampact/json_value.go	kindFalse	constant	private		
+sym	go/seampact/json_value.go	kindNull	constant	private		
+sym	go/seampact/json_value.go	kindNumber	constant	private		
+sym	go/seampact/json_value.go	kindObject	constant	private		
+sym	go/seampact/json_value.go	kindText	constant	private		
+sym	go/seampact/json_value.go	kindTrue	constant	private		
+sym	go/seampact/json_value.go	maxJSONDepth	constant	private	2	maxJSONDepth is the deepest nesting read, as on the other servers: every later step recurses over the value.
 sym	go/seampact/json_value.go	member	struct	private	3	member is one member of an object.
 sym	go/seampact/json_value.go	readContainer	function	private	2	
 sym	go/seampact/json_value.go	readValue	function	private	2	
@@ -295,14 +377,25 @@ sym	go/seampact/optional.go	T.LogValue	method	export	2	LogValue is the value as 
 sym	go/seampact/optional.go	T.MarshalJSONTo	method	export	2	MarshalJSONTo writes the value, or null without one.
 sym	go/seampact/optional.go	T.UnmarshalJSONFrom	method	export	2	UnmarshalJSONFrom reads null as a present null.
 sym	go/seampact/optional.go	T.ValidatorValue	method	export	2	ValidatorValue is what the validator library reads in place of the member: a pointer to a copy of the value, nil when the member is absen...
+sym	go/seampact/optional.go	absentText	constant	private		
+sym	go/seampact/optional.go	optionalAbsent	constant	private		
+sym	go/seampact/optional.go	optionalNull	constant	private		
 sym	go/seampact/optional.go	optionalState	type	private	2	
+sym	go/seampact/optional.go	optionalValue	constant	private		
 file	go/seampact/parameter.go	
+sym	go/seampact/parameter.go	CommaList	constant	export	2	CommaList is one member whose items are separated by commas, as tag=a,b.
 sym	go/seampact/parameter.go	ListForm	type	export	2	ListForm is how a parameter writes a list.
+sym	go/seampact/parameter.go	NoList	constant	export	2	NoList is one value.
 sym	go/seampact/parameter.go	Parameter	struct	export	2	Parameter is a path, query or header parameter the contract declares.
 sym	go/seampact/parameter.go	Parameter.decode	method	private	3	decode reads one occurrence of the parameter; of a repeated list, one item.
+sym	go/seampact/parameter.go	RepeatedList	constant	export	2	RepeatedList is a query member per item, as tag=a&tag=b.
+sym	go/seampact/parameter.go	ScalarBoolean	constant	export		
 sym	go/seampact/parameter.go	ScalarForm	type	export	2	ScalarForm is how a parameter writes one value.
 sym	go/seampact/parameter.go	ScalarForm.decode	method	private	6	
+sym	go/seampact/parameter.go	ScalarNumber	constant	export		
+sym	go/seampact/parameter.go	ScalarText	constant	export		
 sym	go/seampact/parameter.go	findParameter	function	private	2	findParameter is the zero Parameter, one text, for a name the contract does not declare.
+sym	go/seampact/parameter.go	listSeparator	constant	private		
 file	go/seampact/path.go	
 sym	go/seampact/path.go	between	function	private	3	between is the text, never empty, that has these two around it.
 sym	go/seampact/path.go	decodePath	function	private	2	decodePath gives the parameters of a matched path as an object.
@@ -310,6 +403,7 @@ sym	go/seampact/path.go	decodePathText	function	private	3	decodePathText keeps a
 sym	go/seampact/path.go	matchPath	function	private	2	matchPath finds the parameters of a contract path, such as /v1/tasks/{taskId}, in the path as received.
 sym	go/seampact/path.go	rawParameter	struct	private	2	rawParameter is a path parameter as received, still encoded.
 file	go/seampact/percent.go	
+sym	go/seampact/percent.go	escapeLength	constant	private		
 sym	go/seampact/percent.go	escapedByte	function	private	2	
 sym	go/seampact/percent.go	hexDigit	function	private	3	
 sym	go/seampact/percent.go	percentDecoded	function	private	2	percentDecoded undoes the escapes of a text.
@@ -320,12 +414,24 @@ file	go/seampact/redacted.go
 sym	go/seampact/redacted.go	redacted	struct	private	3	redacted hides from fmt and slog the struct that embeds it: a request may hold credentials.
 sym	go/seampact/redacted.go	redacted.Format	method	export	2	Format writes no value, whatever the verb.
 sym	go/seampact/redacted.go	redacted.LogValue	method	export	2	LogValue shows no value to slog.
+sym	go/seampact/redacted.go	redactedText	constant	private		
 sym	go/seampact/redacted.go	writeText	function	private	2	
 file	go/seampact/refusal.go	
 sym	go/seampact/refusal.go	Issues.refusal	method	private	3	refusal is the error of a request that breaks its schemas.
+sym	go/seampact/refusal.go	RefusalCSRFInvalid	constant	export	2	RefusalCSRFInvalid is a write whose only credential is a cookie, without its CSRF value.
 sym	go/seampact/refusal.go	RefusalContract	struct	export	2	RefusalContract is the code an operation answers a refusal with.
 sym	go/seampact/refusal.go	RefusalContract.data	method	private		
+sym	go/seampact/refusal.go	RefusalForbidden	constant	export	2	RefusalForbidden is a 403 of the app's middleware, or of a right the caller lacks.
+sym	go/seampact/refusal.go	RefusalIdempotencyInProgress	constant	export	2	RefusalIdempotencyInProgress is an idempotency key whose first request still runs.
+sym	go/seampact/refusal.go	RefusalIdempotencyKeyReused	constant	export	2	RefusalIdempotencyKeyReused is an idempotency key of a different request.
+sym	go/seampact/refusal.go	RefusalPayloadTooLarge	constant	export	2	RefusalPayloadTooLarge is a body over the contract's limit.
+sym	go/seampact/refusal.go	RefusalPreconditionFailed	constant	export	2	RefusalPreconditionFailed is a write whose entity tag can match no version.
+sym	go/seampact/refusal.go	RefusalPreconditionRequired	constant	export	2	RefusalPreconditionRequired is a write without the version it read.
+sym	go/seampact/refusal.go	RefusalRateLimited	constant	export	2	RefusalRateLimited is a 429 of the app's middleware.
 sym	go/seampact/refusal.go	RefusalRole	type	export	2	RefusalRole is why a request is refused outside the hooks and the handler, as the contract names it.
+sym	go/seampact/refusal.go	RefusalSchemaInvalid	constant	export	2	RefusalSchemaInvalid is a request that breaks its schemas.
+sym	go/seampact/refusal.go	RefusalUnauthenticated	constant	export	2	RefusalUnauthenticated is a request without the credentials the operation requires.
+sym	go/seampact/refusal.go	RefusalUnsupportedMediaType	constant	export	2	RefusalUnsupportedMediaType is a media type, a charset or a content coding the operation does not read.
 sym	go/seampact/refusal.go	refusalOf	function	private	2	refusalOf is false for an error that is not a refusal of the boundary.
 sym	go/seampact/refusal.go	refusedError	struct	private	2	refusedError ends a request the boundary refuses after step 1.
 sym	go/seampact/refusal.go	refusedError.Error	method	export	2	
@@ -341,6 +447,9 @@ sym	go/seampact/request.go	Request.announcesBody	method	private
 sym	go/seampact/request.go	RequestContract	struct	export	2	RequestContract is what the contract says of an operation's request.
 sym	go/seampact/request.go	RequestContract.decode	method	private	2	decode is step 1 of the check order.
 sym	go/seampact/request.go	decodedRequest	struct	private	2	decodedRequest is a request in the contract's types, not checked yet.
+sym	go/seampact/request.go	errNotUTF8	variable	private		
+sym	go/seampact/request.go	errUnknownRoute	variable	private	2	errUnknownRoute is the 404 of a path that is not the operation's.
+sym	go/seampact/request.go	errUnsupportedMedia	variable	private	2	errUnsupportedMedia is the 415 of a media type, a charset or a content coding the operation does not read.
 sym	go/seampact/request.go	malformedError	struct	private	3	malformedError is the 400 of a path parameter or a body that cannot be read at all.
 sym	go/seampact/request.go	malformedError.Error	method	export	2	
 sym	go/seampact/request.go	malformedError.Unwrap	method	export		
@@ -363,9 +472,12 @@ sym	go/seampact/serve.go	Serve	function	export	2	Serve runs an operation in the 
 sym	go/seampact/serve.go	isCancellationAlone	function	private	3	isCancellationAlone looks at each error the tree ends with: a failure joined to a cancellation stays a failure.
 sym	go/seampact/serve.go	isFinalStatus	function	private	3	isFinalStatus is false for a reply no step filled, and for the statuses that announce another reply.
 sym	go/seampact/serve.go	isLeavingClient	function	private	3	isLeavingClient is true for an error that only says the client left.
+sym	go/seampact/serve.go	loggedGzip	variable	private	2	loggedGzip are the operations already logged for a body that is not the gzip it announces.
+sym	go/seampact/serve.go	maxStatus	constant	private		
 sym	go/seampact/serve.go	panicError	function	private	2	
 file	go/seampact/template.go	
 sym	go/seampact/template.go	Template	interface	export	2	Template is the JSON a wire format of the contract writes, filled with the slots of one reply.
+sym	go/seampact/template.go	Template.render	method	private	2	render is false for no value.
 sym	go/seampact/template.go	TemplateBool	type	export	2	TemplateBool is a fixed boolean.
 sym	go/seampact/template.go	TemplateBool.render	method	private	8	
 sym	go/seampact/template.go	TemplateEach	struct	export	3	TemplateEach is a list of what Item writes for each element of the slot Of, read as the slot "item".
@@ -385,12 +497,14 @@ sym	go/seampact/template.go	TemplateNumber.render	method	private	7
 sym	go/seampact/template.go	TemplateObject	struct	export	2	TemplateObject is an object.
 sym	go/seampact/template.go	TemplateObject.render	method	private	11	
 sym	go/seampact/template.go	TemplatePart	interface	export	2	TemplatePart is a piece of a text a template composes, or the name of a member: a TemplateText or a TemplateSlot.
+sym	go/seampact/template.go	TemplatePart.text	method	private	3	text is false for no value.
 sym	go/seampact/template.go	TemplateSlot	struct	export	3	TemplateSlot is a value of the reply as it is: a slot, then the members that lead from it to the value.
 sym	go/seampact/template.go	TemplateSlot.render	method	private	4	
 sym	go/seampact/template.go	TemplateSlot.text	method	private	7	text writes a string as it is, a number or a boolean as JavaScript does.
 sym	go/seampact/template.go	TemplateText	type	export	3	TemplateText is a fixed text.
 sym	go/seampact/template.go	TemplateText.render	method	private	6	
 sym	go/seampact/template.go	TemplateText.text	method	private	9	
+sym	go/seampact/template.go	itemSlot	constant	private	2	itemSlot is the slot TemplateEach and TemplateGroup bind to the element they are at.
 sym	go/seampact/template.go	renderBody	function	private	2	renderBody is the value at the top of a body or of an error's parameters: {} when the template has none.
 sym	go/seampact/template.go	replaceMember	function	private	3	
 sym	go/seampact/template.go	templateScope	struct	private	4	templateScope is what a template reads.
@@ -402,8 +516,13 @@ sym	go/seampact/utf8_repair.go	invalidSequenceLength	function	private	3	invalidS
 sym	go/seampact/utf8_repair.go	repairedUTF8	function	private	2	repairedUTF8 replaces what is not UTF-8 by U+FFFD, as the WHATWG decoder of the Node servers does: one for each start of a character that...
 file	go/seampact/version.go	
 sym	go/seampact/version.go	CheckVersion	function	export	2	CheckVersion refuses the code of an api that a module at the installed version does not serve.
+sym	go/seampact/version.go	Version	constant	export	2	Version is the version of this module, which the release stamps with the generators' own.
+sym	go/seampact/version.go	generatedForOtherVersion	constant	private	2	generatedForOtherVersion is the rule id of a refusal to run code generated by another version.
+sym	go/seampact/version.go	releaseVersion	variable	private		
 sym	go/seampact/version.go	servesVersion	function	private	3	servesVersion lets a prerelease serve itself only.
 file	go/seampact/version_header.go	
 sym	go/seampact/version_header.go	Exchange.SentVersion	method	export	2	SentVersion is the version a write sends in a header, without the quotes of an entity tag.
 sym	go/seampact/version_header.go	Exchange.handedRequest	method	private	2	handedRequest is the request as the handler reads it, with the version of its entity tag.
 sym	go/seampact/version_header.go	VersionHeader	struct	export	2	VersionHeader is the declared header in which a write sends the version it read.
+sym	go/seampact/version_header.go	anyEntityTag	constant	private	2	anyEntityTag matches every version, so it names none.
+sym	go/seampact/version_header.go	entityTag	variable	private	2	entityTag also reads a weak tag: a server or a proxy that compresses weakens the tag of the same version.
