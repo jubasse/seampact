@@ -72,6 +72,8 @@ const UNAUTHENTICATED_ROLE = "unauthenticated";
 const CSRF_INVALID_ROLE = "csrfInvalid";
 const BEARER_PREFIX = /^Bearer[ ]+/i;
 const COOKIE_SEPARATOR = ";";
+// An empty value, or the empty values of a repeated header as Node joins them (`, `).
+const EMPTY_CREDENTIAL = /^[, ]*$/;
 
 /** Steps 2 to 5; throws a `ContractError` at the first refusal. */
 export async function authorizeRequest(state: CheckState): Promise<AccessGrant> {
@@ -224,7 +226,18 @@ async function authenticate(state: CheckState): Promise<Omit<AccessGrant, "scope
     };
   }
 
-  throw denialOf(state.route, result, declaredCodes(state.route));
+  const denial = denialOf(state.route, result, declaredCodes(state.route));
+
+  // Only a declared denial makes a visitor: a hook that fails or answers something else stays a 500.
+  if (denial.unexpectedCause === undefined && readsRefusedAsVisitor(access)) {
+    return { principal: null };
+  }
+
+  throw denial;
+}
+
+function readsRefusedAsVisitor(access: Extract<AccessEntry, { kind: "identity" }>): boolean {
+  return access.anonymousAllowed && access.signed === undefined && access.onRefused === "anonymous";
 }
 
 // A principal off its schema is the app's bug: a 500 reported to the hook, never a caller let in.
@@ -295,7 +308,8 @@ function authenticateRequest(
   for (const source of access.credentials) {
     const value = credentialValue(state.request, source.in, source.name);
 
-    if (value === undefined) continue;
+    // An empty credential is absent: beside a cookie, it must not lift the CSRF check.
+    if (value === undefined || EMPTY_CREDENTIAL.test(value)) continue;
 
     credentials[source.scheme] = value;
     byCookie ||= source.in === "cookie";
@@ -315,7 +329,7 @@ function authenticateRequest(
     !byOtherLocation &&
     !state.route.safe &&
     access.csrfHeader !== undefined &&
-    (csrfToken === undefined || csrfToken === "")
+    (csrfToken === undefined || EMPTY_CREDENTIAL.test(csrfToken))
   ) {
     throw roleError(state.route, CSRF_INVALID_ROLE);
   }

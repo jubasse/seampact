@@ -135,9 +135,10 @@ sym	php/codegen/runtime/DumpRedaction.php	DumpRedaction.__construct	method	priva
 sym	php/codegen/runtime/DumpRedaction.php	DumpRedaction.cast	method	public	2	
 sym	php/codegen/runtime/DumpRedaction.php	DumpRedaction.register	method	public	2	
 file	php/codegen/runtime/FieldRights.php	
-sym	php/codegen/runtime/FieldRights.php	FieldRights	class	public		Field rights (ADR 0012 section 6, Restricted fields): step 7 refuses a restricted top-level input member sent without its right, or remov...
+sym	php/codegen/runtime/FieldRights.php	FieldRights	class	public		Field rights (ADR 0012 section 6, Restricted fields): step 7 refuses a restricted input member sent without its right, at the top level o...
 sym	php/codegen/runtime/FieldRights.php	FieldRights.__construct	method	private		
 sym	php/codegen/runtime/FieldRights.php	FieldRights.allowed	method	private	2	
+sym	php/codegen/runtime/FieldRights.php	FieldRights.bodyObjects	method	private	2	The objects an input pointer starts at: the body, or each object of a list body.
 sym	php/codegen/runtime/FieldRights.php	FieldRights.call	method	private	3	
 sym	php/codegen/runtime/FieldRights.php	FieldRights.holders	method	private	2	
 sym	php/codegen/runtime/FieldRights.php	FieldRights.input	method	public	3	

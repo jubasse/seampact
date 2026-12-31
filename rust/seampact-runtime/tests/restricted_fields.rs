@@ -69,6 +69,10 @@ fn a_member_is_sent_when_the_body_names_it() {
         (json!({ "a/b~c": 1 }), "/a~1b~0c", true),
         (json!({ "title": "effort" }), EFFORT, false),
         (json!([1]), "/0", false),
+        (json!([{ "title": "a" }, { "effort": 3 }]), EFFORT, true),
+        (json!([[{ "effort": null }]]), EFFORT, true),
+        (json!([{ "title": "effort" }, "effort"]), EFFORT, false),
+        (json!([]), EFFORT, false),
     ] {
         assert_eq!(sends_member(&body, pointer), Ok(is_sent), "{body}");
     }

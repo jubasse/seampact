@@ -55,6 +55,8 @@ _HEADER: Final = "header"
 _BEARER: Final = "bearer"
 _RULE: Final = "rule"
 _SIGNATURE: Final = "signature"
+# What a blank value holds, or the empty values of a repeated header as a server joins them (`, `).
+_EMPTY_CREDENTIAL_CHARACTERS: Final = ", \t"
 
 
 class HookCaller(Protocol):
@@ -162,7 +164,7 @@ async def _authenticate(state: AccessState, hooks: AccessHooks, call: HookCaller
     csrf_header = ir_string(ir_map(operation, "csrf"), "header")
     csrf_token = None if csrf_header is None else _first(state.request, csrf_header)
 
-    if csrf_header is not None and only_cookies and not csrf_token:
+    if csrf_header is not None and only_cookies and not (csrf_token or "").strip(_EMPTY_CREDENTIAL_CHARACTERS):
         raise role_refusal(state.contract, state.operation_id, CSRF_INVALID_ROLE)
 
     signed_scheme = ir_string(state.contract.declaration("identities", identity), "signed")
@@ -262,7 +264,8 @@ def _credentials(state: AccessState, access: IrMap) -> tuple[dict[str, str], boo
                 "reads; leave the operation out with the entry's `operations` filter."
             )
 
-        if not value:
+        # An empty credential is absent: beside a cookie, it must not lift the CSRF check.
+        if value is None or not value.strip(_EMPTY_CREDENTIAL_CHARACTERS):
             continue
 
         credentials[scheme_id] = value

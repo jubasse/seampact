@@ -206,6 +206,22 @@ fn add_guest_copies(operations: &mut Vec<Value>) -> TestResult {
     Ok(())
 }
 
+/// Adds `import`, a copy of `createTask` whose body is a list of what `createTask` takes.
+fn add_list_copy(operations: &mut Vec<Value>) -> TestResult {
+    let mut import = renamed(
+        &operation_named(operations, "createTask")?,
+        "import",
+        "post",
+        "/v1/channels/{channelId}/tasks/import",
+    )?;
+    let body = json_at_mut(&mut import, "/input/schema")?;
+
+    *body = json!({ "kind": "array", "items": body.clone() });
+    operations.push(import);
+
+    Ok(())
+}
+
 /// Adds `revise`, a copy of `updateTask` whose version is in the `If-Match` header, as that of `updateNote` is, and which
 /// is deprecated as `legacyNote` is, with the headers of its success; its successor is `updateTask`.
 fn add_versioned_copy(document: &mut Value) -> TestResult {
@@ -304,8 +320,8 @@ fn exempt_purge_from_idempotency(operations: &mut [Value]) -> TestResult {
     Ok(())
 }
 
-/// The operations inside a scope with the copies of `add_requirement_copies`, `add_guest_copies` and
-/// `add_versioned_copy`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
+/// The operations inside a scope with the copies of `add_requirement_copies`, `add_guest_copies`,
+/// `add_list_copy` and `add_versioned_copy`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
 fn guarded_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let mut workspace = json_at_mut(document, "/scopes/channel")?.clone();
@@ -330,6 +346,7 @@ fn guarded_ir() -> TestResult<ContractIr> {
 
         add_requirement_copies(operations)?;
         add_guest_copies(operations)?;
+        add_list_copy(operations)?;
         exempt_purge_from_idempotency(operations)?;
 
         let mut nested = renamed(

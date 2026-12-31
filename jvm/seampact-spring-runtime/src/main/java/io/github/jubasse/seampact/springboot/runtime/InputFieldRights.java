@@ -7,6 +7,7 @@ import io.github.jubasse.seampact.hooks.RequestView;
 import io.github.jubasse.seampact.hooks.RequirementKind;
 import io.github.jubasse.seampact.hooks.RequirementRequest;
 import io.github.jubasse.seampact.hooks.SubjectRef;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -15,7 +16,8 @@ import tools.jackson.databind.node.ObjectNode;
 
 /**
  * Step 7 of the check order (ADR 0012 section 6, Restricted fields): a restricted input field sent without its right is refused
- * with its pointer, or removed from the body under `inputPolicy: strip`. Only top-level members are restricted.
+ * with its pointer, or removed from the body under `inputPolicy: strip`. Only top-level members are restricted, of the body
+ * or of each item of a list body.
  */
 final class InputFieldRights {
     private static final String INPUT = "input";
@@ -25,25 +27,35 @@ final class InputFieldRights {
     private InputFieldRights() {}
 
     static void apply(SeampactBoundary boundary, BoundaryExchange exchange, RequestView view, JsonNode body) {
-        if (!(body instanceof ObjectNode members)) return;
+        List<ObjectNode> bodyObjects = new ArrayList<>();
+        collectBodyObjects(body, bodyObjects);
 
         for (JsonNode fieldRight : exchange.route().operation().path("fieldRights")) {
             if (!INPUT.equals(fieldRight.path("direction").asString())) continue;
 
             String pointer = fieldRight.path("pointer").asString();
             String member = topLevelMember(pointer);
-            if (!members.has(member)) continue;
+            List<ObjectNode> senders = bodyObjects.stream().filter(bodyObject -> bodyObject.has(member)).toList();
+            if (senders.isEmpty()) continue;
 
             Decision<Denial> decision = decide(boundary, exchange, view, fieldRight, pointer);
             if (!(decision instanceof Decision.Denied<Denial> denied)) continue;
 
             if (STRIP.equals(fieldRight.path("inputPolicy").asString())) {
-                members.remove(member);
+                senders.forEach(sender -> sender.remove(member));
                 continue;
             }
 
             throw forbiddenRefusal(boundary, exchange.route(), denied.deny(), pointer);
         }
+    }
+
+    // The objects an input pointer starts at: the body, or each object of a list body. The schema check refuses the other items.
+    private static void collectBodyObjects(JsonNode body, List<ObjectNode> found) {
+        if (body instanceof ObjectNode bodyObject) found.add(bodyObject);
+        if (!body.isArray()) return;
+
+        for (JsonNode item : body) collectBodyObjects(item, found);
     }
 
     private static Decision<Denial> decide(SeampactBoundary boundary, BoundaryExchange exchange, RequestView view, JsonNode fieldRight, String pointer) {

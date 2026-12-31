@@ -17,6 +17,9 @@ const BEARER_SCHEME: &str = "Bearer";
 /// Around the name and the value of a cookie (RFC 6265 section 5.2).
 const COOKIE_WHITESPACE: [char; 2] = [' ', '\t'];
 
+/// All a blank value holds: what a proxy joins the empty values of a repeated header with.
+const BLANK_CHARACTERS: [char; 3] = [' ', '\t', ','];
+
 /// Where a request carries a credential.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[non_exhaustive]
@@ -30,15 +33,15 @@ pub enum CredentialLocation {
 }
 
 impl CredentialLocation {
-    /// An empty credential is none: it would otherwise lift the CSRF check of the cookie beside it.
+    /// A blank credential is none: it would otherwise lift the CSRF check of the cookie beside it.
     fn read(self, headers: &Headers) -> Option<String> {
         let credential = match self {
             Self::Bearer => bearer_token(&headers.text("authorization")?),
             Self::Cookie(name) => cookie(headers, name),
-            Self::Header(name) => header(headers, name),
+            Self::Header(name) => headers.text(name),
         };
 
-        credential.filter(|value| !value.is_empty())
+        credential.filter(|value| !is_blank(value))
     }
 }
 
@@ -92,12 +95,12 @@ impl IdentityContract {
 
     /// The credentials of the request, on an operation that also serves an anonymous caller.
     ///
-    /// None when the request carries none, or empty ones only: the caller is anonymous.
+    /// None when the request carries none, or blank ones only: the caller is anonymous.
     ///
     /// # Errors
     ///
     /// [`RefusalRole::CsrfInvalid`] when the only credential of a write is a cookie and its CSRF header is
-    /// missing or empty. The authenticate hook checks the value itself.
+    /// missing or blank. The authenticate hook checks the value itself.
     pub fn credentials(&self, headers: &Headers) -> Result<Option<Credentials>, Failure> {
         let carried: Vec<(CredentialSource, String)> = self
             .sources
@@ -184,7 +187,7 @@ impl IdentityContract {
 
         let token = headers.text(csrf_header);
 
-        if others.is_empty() && token.as_deref().unwrap_or_default().is_empty() {
+        if others.is_empty() && token.as_deref().is_none_or(is_blank) {
             return Err(Failure::refused(RefusalRole::CsrfInvalid, Map::new()));
         }
 
@@ -204,12 +207,12 @@ pub struct Credentials {
 impl Credentials {
     /// The credential of each scheme, for the test of an app's hook.
     ///
-    /// An empty one is left out, as from a request.
+    /// A blank one is left out, as from a request.
     #[must_use]
     pub fn new(value_by_scheme: impl IntoIterator<Item = (&'static str, String)>) -> Self {
         let values = value_by_scheme
             .into_iter()
-            .filter(|(_, value)| !value.is_empty())
+            .filter(|(_, value)| !is_blank(value))
             .collect();
 
         Self {
@@ -253,11 +256,8 @@ impl fmt::Debug for Credentials {
     }
 }
 
-/// None when every field of that name is empty, whose joined text is not.
-fn header(headers: &Headers, name: &str) -> Option<String> {
-    let is_sent = headers.texts(name).any(|field| !field.is_empty());
-
-    headers.text(name).filter(|_| is_sent)
+fn is_blank(value: &str) -> bool {
+    value.trim_matches(BLANK_CHARACTERS).is_empty()
 }
 
 fn bearer_token(authorization: &str) -> Option<String> {

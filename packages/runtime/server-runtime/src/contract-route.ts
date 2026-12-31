@@ -107,6 +107,8 @@ export type AccessEntry =
       readonly kind: "identity";
       readonly identity: string;
       readonly anonymousAllowed: boolean;
+      /** With `anonymousAllowed`: a credential the hook denies is a visitor's, or answers the denial; absent: `reject`. */
+      readonly onRefused?: "anonymous" | "reject";
       readonly credentials: readonly CredentialSource[];
       readonly signed?: SignedSource;
       /** The CSRF companion header read on a write authenticated by a cookie scheme. */
@@ -154,7 +156,7 @@ export interface ScopeEntry {
 
 export interface FieldRightEntry {
   readonly direction: "input" | "output";
-  /** A top-level member of the schema, as `/effort`. */
+  // A member of the schema: `/effort`, or `/items/*/effort` where `*` is each array item or map value.
   readonly pointer: string;
   readonly right: string;
   readonly schema: string;

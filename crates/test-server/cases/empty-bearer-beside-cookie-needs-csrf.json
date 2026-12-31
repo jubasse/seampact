@@ -1,0 +1,28 @@
+{
+  "id": "empty-bearer-beside-cookie-needs-csrf",
+  "title": "403 for a cookie write without its CSRF header, even beside an empty bearer",
+  "checks": ["CHK-007"],
+  "profiles": ["default", "hand-written"],
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/channels/10000000-0000-4000-8000-000000000001/tasks",
+        "headers": {
+          "authorization": "Bearer ",
+          "cookie": "__Host-session=session-1",
+          "idempotency-key": "{{uuid:create}}"
+        },
+        "body": {
+          "title": "Cookie write beside an empty bearer"
+        }
+      },
+      "expect": {
+        "status": 403,
+        "body": {
+          "code": "api.csrf_invalid"
+        }
+      }
+    }
+  ]
+}

@@ -9,11 +9,11 @@ use crate::request::DecodedRequest;
 
 impl DecodedRequest {
     /// Whether the body has the member at that JSON Pointer, `null` included, so that its right has to be decided.
+    ///
+    /// The pointer starts at the schema of an item when the body is a list: one item that has the member is enough.
     #[must_use]
     pub fn sends_member(&self, pointer: &str) -> bool {
-        self.body()
-            .filter(|body| body.is_object())
-            .is_some_and(|body| body.pointer(pointer).is_some())
+        self.body().is_some_and(|body| has_member(body, pointer))
     }
 }
 
@@ -48,6 +48,14 @@ impl OperationContract {
                 params: merged(params, rendered),
             },
         }
+    }
+}
+
+fn has_member(value: &Value, pointer: &str) -> bool {
+    match value {
+        Value::Array(items) => items.iter().any(|item| has_member(item, pointer)),
+        Value::Object(_) => value.pointer(pointer).is_some(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => false,
     }
 }
 

@@ -7,7 +7,7 @@ sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springb
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.authenticateSigned	method	private	2	A signed route: the signature parsed from its header over the held raw body; a missing or malformed header is the unauthenticated refusal...
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.bearerToken	method	private	2	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.bucketKeyValue	method	private	2	A key value as JSON: a path param decoded and checked by its type, a resolved scope's id, a principal member.
-sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.cookie	method	private	5	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.cookie	method	private	6	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.decide	method	package	2	Asks the decider of [name]; Spring Security's `AccessDeniedException` is the right's first declared code.
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.decideRequirements	method	private	2	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/AccessSteps.java	AccessSteps.deciderFor	method	package	2	
@@ -348,6 +348,7 @@ file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/spring
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights	class	package		Step 7 of the check order (ADR 0012 section 6, Restricted fields): a restricted input field sent without its right is refused with its po...
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.InputFieldRights	method	private	2	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.apply	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.collectBodyObjects	method	private	2	The objects an input pointer starts at: the body, or each object of a list body.
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.decide	method	private	2	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.forbiddenRefusal	method	private	2	The decider's params, with the field's pointer when the code binds the `forbidden` role's data.
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.topLevelMember	method	private	2	

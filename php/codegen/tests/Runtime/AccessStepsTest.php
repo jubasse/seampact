@@ -184,6 +184,7 @@ final class AccessStepsTest extends TestCase
         $state = self::state(self::hooks());
 
         self::assertSame('api.csrf_invalid', self::refusal($state, self::requestWith(['Cookie' => 'sid=abc', 'X-Csrf-Token' => '']))->contractCode);
+        self::assertSame('api.csrf_invalid', self::refusal($state, self::requestWith(['Cookie' => 'sid=abc', 'X-Csrf-Token' => ', ']))->contractCode);
     }
 
     public function testABearerTokenBesideTheCookieNeedsNoCsrfHeader(): void
@@ -193,6 +194,31 @@ final class AccessStepsTest extends TestCase
         AccessSteps::run(self::requestWith(['Cookie' => 'sid=abc', 'Authorization' => 'Bearer t']), $state);
 
         self::assertNotNull($state->principal);
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function emptyCredentials(): iterable
+    {
+        yield 'an empty value' => [''];
+        yield 'a blank value' => ['  '];
+        yield 'the empty values of a repeated header, joined' => [', '];
+    }
+
+    #[DataProvider('emptyCredentials')]
+    public function testAnEmptyApiKeyBesideTheCookieLeavesTheCsrfHeaderRequired(string $value): void
+    {
+        $state = self::state(self::hooks(), 'importTasks');
+
+        self::assertSame('api.csrf_invalid', self::refusal($state, self::requestWith(['Cookie' => 'sid=abc', 'X-Api-Key' => $value]))->contractCode);
+    }
+
+    #[DataProvider('emptyCredentials')]
+    public function testAnEmptyCredentialAloneIsUnauthenticated(string $value): void
+    {
+        $state = self::state(self::hooks(), 'importTasks');
+
+        self::assertSame('api.unauthenticated', self::refusal($state, self::requestWith(['Cookie' => "sid={$value}"]))->contractCode);
+        self::assertSame('api.unauthenticated', self::refusal($state, self::requestWith(['X-Api-Key' => $value]))->contractCode);
     }
 
     public function testAnOptionalOperationWithoutCredentialsRunsAnonymously(): void

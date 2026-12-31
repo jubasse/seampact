@@ -68,7 +68,10 @@ func TestIdentityContract_CredentialsOfNoOne(t *testing.T) {
 		{"Cookie": {"sid= \t; sid=2"}},
 		{"X-Api-Key": {""}},
 		{"X-Api-Key": {"", ""}},
+		{"X-Api-Key": {", ,\t"}},
 		{"Authorization": {"Bearer "}},
+		{"Authorization": {"Bearer , "}},
+		{"Cookie": {"sid=,"}},
 	} {
 		if _, isSent, err := staffIdentity.credentials(header); isSent || err != nil {
 			t.Errorf("%v: got %v and %v, want an anonymous caller", header, isSent, err)
@@ -83,9 +86,13 @@ func TestIdentityContract_CSRFToken(t *testing.T) {
 	for _, header := range []http.Header{
 		{"Cookie": {"sid=1"}},
 		{"Cookie": {"sid=1"}, "X-Csrf-Token": {""}},
+		{"Cookie": {"sid=1"}, "X-Csrf-Token": {"", ""}},
+		{"Cookie": {"sid=1"}, "X-Csrf-Token": {" , "}},
 		{"Cookie": {"sid=1"}, "X-Api-Key": {""}},
 		{"Cookie": {"sid=1"}, "X-Api-Key": {"", ""}},
 		{"Cookie": {"sid=1"}, "Authorization": {"Bearer "}},
+		{"Cookie": {"sid=1"}, "X-Api-Key": {",\t"}},
+		{"Cookie": {"sid=1"}, "Authorization": {"Bearer ,"}},
 	} {
 		_, err := staffIdentity.requiredCredentials(header)
 		assertRefusedAs(t, err, RefusalCSRFInvalid)
@@ -123,7 +130,7 @@ func TestIdentityContract_CSRFToken(t *testing.T) {
 }
 
 func TestNewCredentials(t *testing.T) {
-	credentials := NewCredentials(map[string]string{"session": "s1", "token": "t1", "apiKey": ""})
+	credentials := NewCredentials(map[string]string{"session": "s1", "token": "t1", "apiKey": ", "})
 
 	for scheme, want := range map[string]string{"session": "s1", "token": "t1", "apiKey": "", "other": ""} {
 		if value, isSent := credentials.Get(scheme); value != want || isSent != (want != "") {

@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.regex.Pattern;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ArrayNode;
@@ -37,6 +38,8 @@ import tools.jackson.databind.node.ObjectNode;
  */
 final class AccessSteps {
     private static final String BEARER_PREFIX = "bearer ";
+    // A blank value, or the empty values of a repeated header as a proxy joins them (`, `).
+    private static final Pattern EMPTY_CREDENTIAL = Pattern.compile("[, \\t]*");
     private static final String UNAUTHENTICATED_ROLE = "unauthenticated";
     private static final String CSRF_INVALID_ROLE = "csrfInvalid";
     private static final String ACCESS_DENIED = "org.springframework.security.access.AccessDeniedException";
@@ -75,7 +78,7 @@ final class AccessSteps {
         Optional<String> csrfToken = Optional.empty();
         JsonNode csrf = route.operation().path("csrf");
         if (csrf.has("header")) {
-            csrfToken = Optional.ofNullable(request.getHeader(csrf.path("header").asString()));
+            csrfToken = Optional.ofNullable(request.getHeader(csrf.path("header").asString())).filter(token -> !EMPTY_CREDENTIAL.matcher(token).matches());
             if (onlyCookies && csrfToken.isEmpty()) {
                 throw new ContractRefusal(BoundaryFilter.roleCode(route, CSRF_INVALID_ROLE), MissingNode.getInstance());
             }
@@ -132,7 +135,8 @@ final class AccessSteps {
                 default -> throw new IllegalStateException("seampact: the credential scheme kind '" + scheme.path("kind").asString() + "' is not one the boundary reads");
             };
 
-            if (value.isEmpty()) continue;
+            // An empty credential is absent: beside a cookie, it must not lift the CSRF check.
+            if (value.isEmpty() || EMPTY_CREDENTIAL.matcher(value.get()).matches()) continue;
             credentials.put(schemeId.asString(), value.get());
             if (!"cookie".equals(scheme.path("kind").asString())) onlyCookies = false;
         }
