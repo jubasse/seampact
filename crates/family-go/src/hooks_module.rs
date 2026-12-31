@@ -152,6 +152,8 @@ struct Hook<'run> {
     docs: &'run Docs,
     /// The types of the errors it denies with.
     denials: Vec<&'run str>,
+    /// Whether some of the operations that ask it do not declare every one of those errors.
+    has_codes_of_some_operations: bool,
     answer: String,
     members: Vec<AskedMember>,
 }
@@ -164,7 +166,12 @@ impl Hook<'_> {
         } else {
             format!(" It denies with {}.", self.denials.join(" or "))
         };
-        let sentence = format!("{method} {}.{denials}", self.summary);
+        let restriction = if self.has_codes_of_some_operations {
+            " An operation that refuses the caller answers only a code it declares; another is an unexpected error."
+        } else {
+            ""
+        };
+        let sentence = format!("{method} {}.{denials}{restriction}", self.summary);
 
         body.blank_line();
         body.lines(&declaration_comment(&sentence, self.docs, None));
@@ -233,11 +240,15 @@ impl<'run> HooksModule<'_, 'run> {
                 continue;
             };
 
+            let codes = unauthenticated_codes(ir, id);
+
             hooks.push(Hook {
                 names,
                 summary: format!("tells who calls under the identity {id}"),
                 docs,
-                denials: self.error_types(&unauthenticated_codes(ir, id)),
+                denials: self.error_types(&codes),
+                // One code is that of every operation that answers a denial.
+                has_codes_of_some_operations: codes.len() > 1,
                 answer: format!("*{SCHEMAS_PACKAGE}.{}", caller.type_name),
                 members: vec![operation_member(), evidence],
             });
@@ -264,6 +275,7 @@ impl<'run> HooksModule<'_, 'run> {
                             summary: format!("decides whether the caller has the right {id}"),
                             docs: &right.docs,
                             denials: self.error_types(&asked.codes),
+                            has_codes_of_some_operations: false,
                             answer: self.decision(),
                             members: self.right_members(&asked, right),
                         });
@@ -278,6 +290,7 @@ impl<'run> HooksModule<'_, 'run> {
                             summary: format!("decides whether the request meets the rule {id}"),
                             docs: &rule.docs,
                             denials: self.error_types(&asked.codes),
+                            has_codes_of_some_operations: false,
                             answer: self.decision(),
                             members: self.rule_members(&asked, rule),
                         });
@@ -308,6 +321,7 @@ impl<'run> HooksModule<'_, 'run> {
                 summary: format!("finds the scope {id} of the path"),
                 docs: &scope.docs,
                 denials: self.error_types(&codes),
+                has_codes_of_some_operations: false,
                 answer: format!("*{RESOLVED_SCOPE}"),
                 members: self.scope_members(id, scope),
             });

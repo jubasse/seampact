@@ -230,7 +230,7 @@ func (value *GetChannelInput) access(c *http.Request, x *seampact.Exchange, hook
 			Operation:   OperationIDGetChannel,
 			Credentials: credentials,
 		})
-		principal, err = seampact.Answered(principal, err, "api.unauthenticated")
+		principal, err = seampact.Answered(principal, err, "api.unauthenticated", "session.expired")
 		if err != nil && !seampact.IsDenial(err) {
 			return err
 		}
@@ -437,7 +437,7 @@ func (value *ListChannelsInput) access(c *http.Request, x *seampact.Exchange, ho
 		Operation:   OperationIDListChannels,
 		Credentials: credentials,
 	})
-	principal, err = seampact.Answered(principal, err, "api.unauthenticated")
+	principal, err = seampact.Answered(principal, err, "session.expired")
 	if err != nil {
 		return err
 	}

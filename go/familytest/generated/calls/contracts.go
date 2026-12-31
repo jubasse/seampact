@@ -62,6 +62,12 @@ var contractAPIInternalError = &seampact.ErrorContract{
 	Nature: "failed",
 }
 
+var contractSessionExpiredError = &seampact.ErrorContract{
+	Code:   "session.expired",
+	Status: 401,
+	Nature: "refused",
+}
+
 var contractAPIUnauthenticatedError = &seampact.ErrorContract{
 	Code:   "api.unauthenticated",
 	Status: 401,
@@ -361,7 +367,7 @@ var operationListChannels = &seampact.Operation{
 	ErrorFormat: errorFormat,
 	Errors: []*seampact.ErrorContract{
 		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
+		contractSessionExpiredError,
 		contractAPIInternalError,
 	},
 	Refusals: []seampact.RefusalContract{
@@ -391,7 +397,7 @@ var operationListChannels = &seampact.Operation{
 				},
 			},
 		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
+		{Role: seampact.RefusalUnauthenticated, Error: contractSessionExpiredError},
 	},
 	Responses: []seampact.ResponseContract{
 		{
@@ -796,7 +802,6 @@ var operationGetChannel = &seampact.Operation{
 	ErrorFormat: errorFormat,
 	Errors: []*seampact.ErrorContract{
 		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
 		contractAPINotFoundError,
 		contractAPIInternalError,
 	},
@@ -827,7 +832,6 @@ var operationGetChannel = &seampact.Operation{
 				},
 			},
 		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
 	},
 	Responses: []seampact.ResponseContract{
 		{

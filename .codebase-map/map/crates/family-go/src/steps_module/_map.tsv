@@ -6,6 +6,7 @@ sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.assign	method	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.authentication	method	private	3	Writes to `body` the question to the hook of the identity `id`, whose answer is `principal` or `err`.
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.caller	method	private	3	Writes who calls: nobody for a public operation, a guest or a principal for an optional access.
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.declare	method	private	5	Records a variable no hook is asked with as it stands.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.denial_codes	method	private	2	The codes the hook of the identity `id` may deny with: those this operation declares, since it answers one.
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.fields_of	method	private	3	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.is_declared	method	private	2	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.question	method	private	9	What `hook` is asked with: `given`, the caller and the ids of `resolved`; none when a value has another type.

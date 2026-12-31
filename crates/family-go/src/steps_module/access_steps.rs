@@ -219,7 +219,7 @@ impl<'run> AccessSteps<'run, '_> {
         let Some(question) = self.question(hook, GivenFields::from([evidence]), &[])? else {
             return Ok(());
         };
-        let codes = unauthenticated_codes(self.ir, id);
+        let codes = self.denial_codes(id);
 
         body.blank_line();
         body.line(&format!(
@@ -232,6 +232,29 @@ impl<'run> AccessSteps<'run, '_> {
         ));
 
         Ok(())
+    }
+
+    /// The codes the hook of the identity `id` may deny with: those this operation declares, since it answers one.
+    ///
+    /// A denial that makes a guest answers nothing, and such an operation declares no code for it: the hook has all the
+    /// codes of its identity there.
+    fn denial_codes(&self, id: &str) -> Vec<String> {
+        let mut codes = unauthenticated_codes(self.ir, id);
+        let makes_a_guest = matches!(
+            &self.operation.access,
+            Access::Optional(optional) if optional.on_refused == RefusedCredential::Anonymous
+        );
+
+        if !makes_a_guest {
+            codes.retain(|code| {
+                self.operation
+                    .errors
+                    .iter()
+                    .any(|error| error.code.as_str() == code)
+            });
+        }
+
+        codes
     }
 
     fn scope(

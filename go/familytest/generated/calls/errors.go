@@ -235,6 +235,21 @@ func (e KeySealedError) LogValue() slog.Value {
 	return slog.StringValue(e.Error())
 }
 
+// SessionExpiredError is the error session.expired of the contract.
+type SessionExpiredError struct {
+	Params schemas.APIForbiddenParams
+}
+
+// Error is the code of the error.
+func (SessionExpiredError) Error() string {
+	return "session.expired"
+}
+
+// ContractError is what the boundary answers.
+func (e SessionExpiredError) ContractError() seampact.ErrorDetail {
+	return seampact.ErrorDetail{API: "tasks", Code: "session.expired", Params: e.Params}
+}
+
 // StateConflictError is the error state.conflict of the contract.
 type StateConflictError struct{}
 

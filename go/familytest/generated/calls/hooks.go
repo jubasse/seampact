@@ -17,7 +17,7 @@ type Hooks interface {
 	// AuthenticateStripe tells who calls under the identity stripe. It denies with APIUnauthenticatedError.
 	AuthenticateStripe(c *http.Request, req AuthenticateStripeRequest) (*schemas.WebhookCaller, error)
 
-	// AuthenticateUser tells who calls under the identity user. It denies with APIUnauthenticatedError.
+	// AuthenticateUser tells who calls under the identity user. It denies with APIUnauthenticatedError or SessionExpiredError. An operation that refuses the caller answers only a code it declares; another is an unexpected error.
 	AuthenticateUser(c *http.Request, req AuthenticateUserRequest) (*schemas.UserPrincipal, error)
 
 	// DecideRightTasksSeeEffort decides whether the caller has the right tasks.seeEffort. It denies with APIForbiddenError.

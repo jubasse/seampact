@@ -290,6 +290,19 @@ fn add_error(document: &mut Value, code: &str, added: &Value) -> TestResult {
     Ok(())
 }
 
+/// Makes the operation `id` refuse a credential with a code that the other operations of its identity do not declare.
+fn refuse_a_credential_with_another_code(document: &mut Value, id: &str) -> TestResult {
+    const CODE: &str = "session.expired";
+
+    for error in json_items_at_mut(operation_mut(document, id)?, "/errors")? {
+        if error["code"] == "api.unauthenticated" {
+            error["code"] = json!(CODE);
+        }
+    }
+
+    add_error(document, CODE, &json!({ "http": { "status": 401 } }))
+}
+
 /// Gives the webhook's principal a union one of whose variants holds its tag alone.
 fn add_empty_variant_to_a_principal(document: &mut Value) -> TestResult {
     let union = json!({
@@ -440,6 +453,11 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
             access.clone(),
             &json!({ "kind": "optional", "reason": "Anyone may look.", "onRefused": "anonymous" }),
         );
+        // A refused credential answers nothing there, so a compiled contract declares no code for it.
+        json_items_at_mut(operation_mut(document, "getChannel")?, "/errors")?
+            .retain(|error| error["code"] != "api.unauthenticated");
+
+        refuse_a_credential_with_another_code(document, "listChannels")?;
 
         add_error(document, "key.sealed", &json!({ "params": "Key" }))
     })
