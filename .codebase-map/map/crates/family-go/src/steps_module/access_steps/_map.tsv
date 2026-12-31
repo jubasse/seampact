@@ -1,0 +1,8 @@
+dir	crates/family-go/src/steps_module/access_steps		
+file	crates/family-go/src/steps_module/access_steps/access_values.rs	The values the hooks are asked with: the bucket, the path parameters, the scope ids, the members of the principal and the proofs, each ch...
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.bucket	method	pub(super)	3	The bucket `id`, with the key of this request, written before it; none when a source of its key is refused.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.early_value	method	pub(super)	2	Writes the check of `member`, whose issues alone answer the request, and keeps its value in `variable`.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.path_value	method	pub(super)	3	The variable of the path parameter `name`, checked where it is first needed.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.principal_member	method	private	2	The member `name` of the principal; none when a caller may have no value for it.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.scope_id	method	private	2	The checked id of the scope `id`; none when the operation has no such scope in its path.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.source_value	method	pub(super)	2	The value `source` names, checked before it is read; none when this library reads none there, refused as `form`.
