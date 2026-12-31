@@ -9,7 +9,7 @@ use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
 
 /// The refusal code of two items of one scope that give one Go name.
-const COLLISION_CODE: &str = "name.collision";
+pub(crate) const COLLISION_CODE: &str = "name.collision";
 /// The refusal code of a name with no word to write an identifier from.
 const NO_SEGMENT_CODE: &str = "name.segment.missing";
 /// The refusal code of a name ADR 0007 builds no identifier from.

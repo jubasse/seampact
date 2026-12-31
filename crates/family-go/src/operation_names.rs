@@ -13,7 +13,7 @@ use seampact_target::{IrLocation, TargetFailure};
 use crate::name_scope::{NameScope, status_identifier, wire_identifier};
 
 const PARAMETER_KIND: &str = "parameter";
-const SCOPE_KIND: &str = "scope";
+pub(crate) const SCOPE_KIND: &str = "scope";
 const HEADER_KIND: &str = "response header";
 const ERROR_KIND: &str = "error type";
 const HANDLER_KIND: &str = "handler";

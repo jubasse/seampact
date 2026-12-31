@@ -156,7 +156,7 @@ sym	crates/family-go/src/go_names.rs	TYPE_KIND	constant	private
 sym	crates/family-go/src/go_names.rs	VARIANT_KIND	constant	private		
 sym	crates/family-go/src/go_names.rs	VARIANT_SUFFIX	constant	private		The end of a wrapper's name.
 sym	crates/family-go/src/go_names.rs	enum_constants	function	private	4	
-sym	crates/family-go/src/go_names.rs	go_names	function	pub		The names of `ir`'s schemas, enums, operations and errors.
+sym	crates/family-go/src/go_names.rs	go_names	function	pub		The names of `ir`'s schemas, enums, operations, errors and hooks.
 sym	crates/family-go/src/go_names.rs	object_fields	function	private	2	
 sym	crates/family-go/src/go_names.rs	union_variants	function	private	4	
 file	crates/family-go/src/go_pattern.rs	A normalised pattern of the contract in the syntax of Go's `regexp`, with the limits of that package.
@@ -248,6 +248,26 @@ sym	crates/family-go/src/handlers_module.rs	HANDLERS_INTERFACE	constant	pub(crat
 sym	crates/family-go/src/handlers_module.rs	handlers_module	function	pub		The file `handlers.go` of `package`: the interfaces in the order of their names, as `Handlers` embeds them, and the methods of each in th...
 sym	crates/family-go/src/handlers_module.rs	operations_of	function	private	2	The operations whose handlers `interface` holds.
 sym	crates/family-go/src/handlers_module.rs	write_handler	function	private	2	
+file	crates/family-go/src/hook_names.rs	The Go names of the hooks of an api: a method and its request per identity, right, rule and scope its operations use.
+sym	crates/family-go/src/hook_names.rs	BUCKET_FIELD	constant	pub(crate)		The field of a request that holds the bucket a rule counts in.
+sym	crates/family-go/src/hook_names.rs	FIELDS_BESIDE_SCOPES	constant	private		The fields a request may hold beside its scopes.
+sym	crates/family-go/src/hook_names.rs	HOOK_KIND	constant	private		
+sym	crates/family-go/src/hook_names.rs	HookMethodNames	struct	pub	5	The names of one hook.
+sym	crates/family-go/src/hook_names.rs	HookNames	struct	pub		The names of the hooks of an api, which are those its operations use.
+sym	crates/family-go/src/hook_names.rs	HookNames.is_empty	method	pub		Whether the operations use no hook.
+sym	crates/family-go/src/hook_names.rs	ID_FIELD	constant	pub(crate)		The field of a request that holds the id of a scope to resolve.
+sym	crates/family-go/src/hook_names.rs	NamedHook	struct	private	7	A declaration of the contract the app answers for.
+sym	crates/family-go/src/hook_names.rs	NamedHook.names	method	private	13	Two hooks of one method are refused with their requests, named after it.
+sym	crates/family-go/src/hook_names.rs	NamedHook.new	method	private	6	
+sym	crates/family-go/src/hook_names.rs	OPERATION_FIELD	constant	pub(crate)		The field of a request that holds the id of the operation.
+sym	crates/family-go/src/hook_names.rs	PARAMS_FIELD	constant	pub(crate)		The field of a request that holds the parameters the contract gives where it asks.
+sym	crates/family-go/src/hook_names.rs	PRINCIPAL_FIELD	constant	pub(crate)		The field of a request that holds the caller.
+sym	crates/family-go/src/hook_names.rs	PROOF_FIELD	constant	pub(crate)		The field of a request that holds the proof a rule checks.
+sym	crates/family-go/src/hook_names.rs	PURPOSE_FIELD	constant	pub(crate)		The field of a request that tells why a right is asked.
+sym	crates/family-go/src/hook_names.rs	REQUEST_SUFFIX	constant	private		The end of the type of what a hook is asked.
+sym	crates/family-go/src/hook_names.rs	SUBJECT_ID_FIELD	constant	pub(crate)		The field of a request that holds the id of the resource a right is asked on.
+sym	crates/family-go/src/hook_names.rs	hook_names	function	pub(crate)		The names of the hooks of `ir`, whose requests are taken from `server`, the scope of their package.
+sym	crates/family-go/src/hook_names.rs	scope_fields	function	private	3	The field of each of `scopes`; one a request has for something else is refused.
 file	crates/family-go/src/lib.rs	The Go server library the echo and gin targets share: the names of an api's package, its types, and the layout of the source it writes.
 sym	crates/family-go/src/lib.rs	aligned_rows	module	private		
 sym	crates/family-go/src/lib.rs	check_functions	module	private		
@@ -264,6 +284,7 @@ sym	crates/family-go/src/lib.rs	go_types	module	private
 sym	crates/family-go/src/lib.rs	go_value	module	private		
 sym	crates/family-go/src/lib.rs	go_writer	module	private		
 sym	crates/family-go/src/lib.rs	handlers_module	module	private		
+sym	crates/family-go/src/lib.rs	hook_names	module	private		
 sym	crates/family-go/src/lib.rs	name_scope	module	private		
 sym	crates/family-go/src/lib.rs	new_checks	module	private		
 sym	crates/family-go/src/lib.rs	operation_names	module	private		
@@ -274,7 +295,7 @@ sym	crates/family-go/src/lib.rs	rules_module	module	private
 sym	crates/family-go/src/lib.rs	schemas_module	module	private		
 sym	crates/family-go/src/lib.rs	value_walk	module	private		
 file	crates/family-go/src/name_scope.rs	The names one Go package or struct already holds.
-sym	crates/family-go/src/name_scope.rs	COLLISION_CODE	constant	private		The refusal code of two items of one scope that give one Go name.
+sym	crates/family-go/src/name_scope.rs	COLLISION_CODE	constant	pub(crate)		The refusal code of two items of one scope that give one Go name.
 sym	crates/family-go/src/name_scope.rs	INVALID_CODE	constant	private		The refusal code of a name ADR 0007 builds no identifier from.
 sym	crates/family-go/src/name_scope.rs	NO_SEGMENT_CODE	constant	private		The refusal code of a name with no word to write an identifier from.
 sym	crates/family-go/src/name_scope.rs	NameScope	struct	pub(crate)		The names of a package or a struct, each with what took it.
@@ -314,7 +335,7 @@ sym	crates/family-go/src/operation_names.rs	OperationTypes.scopes_type	method	pr
 sym	crates/family-go/src/operation_names.rs	OperationTypes.type_at	method	private	2	
 sym	crates/family-go/src/operation_names.rs	PARAMETER_KIND	constant	private		
 sym	crates/family-go/src/operation_names.rs	ResponseNames	struct	pub	2	The struct of one success.
-sym	crates/family-go/src/operation_names.rs	SCOPE_KIND	constant	private		
+sym	crates/family-go/src/operation_names.rs	SCOPE_KIND	constant	pub(crate)		
 sym	crates/family-go/src/operation_names.rs	endpoints_interfaces	function	pub(crate)		The operations of each interface of handlers, by the name of the interface: one per resource, and one per surface for the operations with...
 sym	crates/family-go/src/operation_names.rs	error_types	function	pub(crate)		The type of each error code of `ir`, taken from `server`.
 sym	crates/family-go/src/operation_names.rs	operation_names	function	pub(crate)		The types of the operations of `ir`, taken from `server`, the scope of their package.

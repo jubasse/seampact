@@ -520,6 +520,61 @@ fn two_types_with_one_go_name_are_refused_naming_both() -> TestResult {
     Ok(())
 }
 
+/// Declares the `member` `id` as a copy of `copied`, and has the operation `operation_id` ask it as it asks `copied`.
+fn ask_a_copy(
+    document: &mut Value,
+    member: &str,
+    copied: &str,
+    id: &str,
+    (operation_id, asks, key): (&str, &str, &str),
+) -> TestResult {
+    let mut declaration = json_at_mut(document, &format!("/{member}/{copied}"))?.clone();
+
+    declaration["id"] = json!(id);
+    json_at_mut(document, &format!("/{member}"))?[id] = declaration;
+
+    let asked = json_items_at_mut(operation_mut(document, operation_id)?, asks)?;
+    let mut copy = asked
+        .iter()
+        .find(|each| each[key] == copied)
+        .ok_or("the operation does not ask it")?
+        .clone();
+
+    copy[key] = json!(id);
+    asked.push(copy);
+
+    Ok(())
+}
+
+#[test]
+fn a_hook_whose_name_or_field_is_taken_is_refused() -> TestResult {
+    let messages = refused(|document| {
+        let search_requires = ("searchTasks", "/requires", "right");
+        let search_scopes = ("searchTasks", "/scopes", "scope");
+
+        ask_a_copy(
+            document,
+            "rights",
+            "tasks.read",
+            "tasks_read",
+            search_requires,
+        )?;
+        ask_a_copy(document, "scopes", "channel", "principal", search_scopes)
+    })?;
+
+    assert_eq!(
+        messages,
+        [
+            "name.collision: The hook at /rights/tasks.read and the hook at /rights/tasks_read both \
+             give the Go name 'DecideRightTasksReadRequest'.",
+            "name.collision: The scope at /scopes/principal gives the Go name 'Principal', which \
+             the requests of the hooks keep for a field of their own.",
+        ]
+    );
+
+    Ok(())
+}
+
 #[test]
 fn the_forms_no_app_needs_yet_are_refused_by_name() -> TestResult {
     let messages = refused(|document| {

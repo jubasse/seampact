@@ -8,6 +8,7 @@ use seampact_naming::Role;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
 
+use crate::hook_names::{HookNames, hook_names};
 use crate::name_scope::{NameScope, planned_identifier, wire_identifier};
 use crate::operation_names::{OperationNames, endpoints_interfaces, error_types, operation_names};
 
@@ -37,9 +38,11 @@ pub struct GoNames {
     pub endpoints: IndexMap<String, Vec<String>>,
     /// The type of each error, by code.
     pub error_types: IndexMap<String, String>,
+    /// The hooks the app answers.
+    pub hooks: HookNames,
 }
 
-/// The names of `ir`'s schemas, enums, operations and errors.
+/// The names of `ir`'s schemas, enums, operations, errors and hooks.
 ///
 /// Two names of one package or of one struct that are equal once written in Go are refused as `name.collision`, naming
 /// both.
@@ -105,6 +108,7 @@ pub fn go_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<GoNames, Tar
     names.operations = operation_names(ir, &mut server, refusals)?;
     names.endpoints = endpoints_interfaces(ir, &mut server, refusals)?;
     names.error_types = error_types(ir, &mut server, refusals)?;
+    names.hooks = hook_names(ir, &mut server, refusals)?;
 
     Ok(names)
 }
