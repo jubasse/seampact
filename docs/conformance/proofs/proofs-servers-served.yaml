@@ -58,9 +58,11 @@ proofs:
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks/cli/01-transcript.json#export interface TasksEndpoints'
       - 'nextjs: scripts/consumers/targets/nextjs/src/next-routes.mts#TasksEndpoints: tasksHandlers'
       - 'nextjs: fixtures/expected/cli/family-nextjs-tasks/cli/01-transcript.json#src/__generated__/server/tasks/handlers.ts'
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testTheGeneratedTreeIsTheCommittedGolden"
-      - "api-platform: php/ir/tests/Config/ConfigReaderTest.php#testAnAppWithoutAnOutDirWritesEachTargetUnderGenerated"
-      - "api-platform: php/ir/tests/Write/GeneratedWriterTest.php#testRefusesPathsThatLeaveTheOutputDirectory"
+      - 'api-platform: fixtures/expected/native/api-platform/tasks/app/Generated/Api/.seampact-manifest.json#TasksEndpoints.php'
+      - 'api-platform: fixtures/expected/cli/native-api-platform-tasks/cli/01-transcript.json#0 removed (<root>/app/Generated/Api).'
+      - 'api-platform: fixtures/expected/cli/generate-upgrade-from-1x/cli/01-transcript.json#__generated__/server/a.ts'
+      - 'api-platform: crates/writer/tests/writer/generated_write.rs#a_directory_that_links_outside_the_output_directory_is_refused'
+      - 'api-platform: crates/writer/tests/writer/check_generated_paths.rs#an_unsafe_path_is_refused_by_name_and_never_clashes_with_a_later_one'
   - id: CHK-103
     tests:
       - "api-platform: php/api-platform/tests/GoldenTest.php#testASecondRunUnderAnotherTimeZoneWritesTheSameTree"
@@ -68,7 +70,9 @@ proofs:
       - "nextjs: scripts/determinism/generation-matrix.test.ts#generation determinism nextjs generates the same bytes on every run, under another TZ and LANG, and from the included form"
   - id: CHK-155
     tests:
-      - "api-platform: php/api-platform/tests/GoldenTest.php#testTheGeneratedTreeIsTheCommittedGolden"
+      - 'api-platform: fixtures/expected/native/api-platform/tasks/app/Generated/Api/.seampact-manifest.json#ApiPlatform/TasksResource.php'
+      - 'api-platform: fixtures/expected/native/api-platform/tasks/app/Generated/Api/.seampact-manifest.json#ApiPlatform/ArchiveTaskProcessor.php'
+      - 'api-platform: fixtures/expected/native/api-platform/tasks/app/Generated/Api/.seampact-manifest.json#Symfony/TasksControllerPass.php'
       - "api-platform: php/symfony/tests/GeneratedPlacementTest.php#testTheLoaderServesItsOwnApiAndRegistersALiteralSegmentBeforeAPlaceholder"
       - "api-platform: php/symfony/tests/GeneratedPlacementTest.php#testTheControllerPassRunsBeforeTheControllerLocatorIsBuilt"
       - "api-platform: php/api-platform/tests/GoldenTest.php#testEveryOtherFileIsTheSymfonyTargets"

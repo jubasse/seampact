@@ -17,12 +17,12 @@ proofs:
       - 'hono: crates/gen-ts/tests/generated_types.rs#a_response_header_the_route_writes_itself_is_refused_by_name'
       - 'fetch: fixtures/expected/cli/family-fetch-golden-bodies/cli/01-transcript.json#response.header.unsupported'
       - 'axios: fixtures/expected/cli/family-axios-golden-bodies/cli/01-transcript.json#response.header.unsupported'
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootResponseFormsRefusalsTest.kt#refusesAResponseHeaderTheRouteWrites'
-      - 'laravel: php/laravel/tests/LaravelRefusalsTest.php#testAResponseHeaderTheRouteWritesIsRefusedByName'
-      - 'symfony: php/symfony/tests/SymfonyRefusalsTest.php#testAResponseHeaderTheRouteWritesIsRefusedByName'
-      - 'fastapi: python/codegen/tests/test_kept_forms.py#test_a_response_header_the_route_writes_and_a_degradable_operation_are_refused_by_name'
-      - 'drf: python/codegen/tests/test_kept_forms.py#test_a_response_header_the_route_writes_and_a_degradable_operation_are_refused_by_name'
-      - 'ninja: python/codegen/tests/test_kept_forms.py#test_a_response_header_the_route_writes_and_a_degradable_operation_are_refused_by_name'
+      - "spring-boot: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#response.header.unsupported: entry 'spring-boot'"
+      - "laravel: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#response.header.unsupported: entry 'laravel'"
+      - "symfony: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#response.header.unsupported: entry 'symfony'"
+      - "fastapi: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#response.header.unsupported: entry 'fastapi'"
+      - "drf: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#response.header.unsupported: entry 'drf'"
+      - "ninja: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#response.header.unsupported: entry 'ninja'"
   - id: CHK-024
     refusals:
       - 'nestjs: fixtures/expected/cli/family-nestjs-golden-extensions/cli/01-transcript.json#schema.union.unsupported'
@@ -33,12 +33,12 @@ proofs:
       - 'zod: fixtures/expected/cli/family-zod-golden-extensions/cli/01-transcript.json#schema.union.unsupported'
       - 'fetch: fixtures/expected/cli/family-fetch-golden-extensions/cli/01-transcript.json#schema.union.unsupported'
       - 'axios: fixtures/expected/cli/family-axios-golden-extensions/cli/01-transcript.json#schema.union.unsupported'
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootResponseFormsRefusalsTest.kt#refusesAUnion'
+      - 'spring-boot: fixtures/expected/cli/refused-spring-boot-union/cli/transcript.json#schema.union.unsupported'
       - 'laravel: crates/plan/src/server_forms/reader/tests.rs#an_open_enum_a_union_a_map_and_kept_unknown_keys_are_refused_by_name'
       - 'symfony: crates/plan/src/server_forms/reader/tests.rs#an_open_enum_a_union_a_map_and_kept_unknown_keys_are_refused_by_name'
-      - 'fastapi: python/fastapi/fastapi_tests/test_generator.py#test_a_union_and_a_redirect_response_are_refused_by_name'
-      - 'drf: python/drf/drf_tests/test_drf_generator.py#test_a_union_schema_is_refused_by_name_and_no_file_is_written'
-      - 'ninja: python/ninja/ninja_tests/test_generator.py#test_a_union_and_a_redirect_response_are_refused_by_name'
+      - "fastapi: fixtures/expected/cli/refused-python-target-forms/cli/transcript.json#schema.union.unsupported: entry 'fastapi'"
+      - "drf: fixtures/expected/cli/refused-python-target-forms/cli/transcript.json#schema.union.unsupported: entry 'drf'"
+      - "ninja: fixtures/expected/cli/refused-python-target-forms/cli/transcript.json#schema.union.unsupported: entry 'ninja'"
   - id: CHK-027
     refusals:
       - 'nestjs: fixtures/expected/cli/family-nestjs-golden-extensions/cli/01-transcript.json#degradable.unsupported'
@@ -48,12 +48,12 @@ proofs:
       - 'hono: fixtures/expected/cli/family-hono-golden-extensions/cli/01-transcript.json#degradable.unsupported'
       - 'fetch: fixtures/expected/cli/family-fetch-golden-extensions/cli/01-transcript.json#degradable.header.unsupported'
       - 'axios: fixtures/expected/cli/family-axios-golden-extensions/cli/01-transcript.json#degradable.header.unsupported'
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootResponseFormsRefusalsTest.kt#refusesADegradableOperation'
-      - 'laravel: php/laravel/tests/LaravelRefusalsTest.php#testADegradableOperationWaitsForAConsumerAfterOneZero'
-      - 'symfony: php/symfony/tests/SymfonyRefusalsTest.php#testADegradableOperationIsRefusedByName'
-      - 'fastapi: python/codegen/tests/test_kept_forms.py#test_a_response_header_the_route_writes_and_a_degradable_operation_are_refused_by_name'
-      - 'drf: python/codegen/tests/test_kept_forms.py#test_a_response_header_the_route_writes_and_a_degradable_operation_are_refused_by_name'
-      - 'ninja: python/codegen/tests/test_kept_forms.py#test_a_response_header_the_route_writes_and_a_degradable_operation_are_refused_by_name'
+      - "spring-boot: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#degradable.unsupported: entry 'spring-boot'"
+      - "laravel: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#degradable.unsupported: entry 'laravel'"
+      - "symfony: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#degradable.unsupported: entry 'symfony'"
+      - "fastapi: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#degradable.unsupported: entry 'fastapi'"
+      - "drf: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#degradable.unsupported: entry 'drf'"
+      - "ninja: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#degradable.unsupported: entry 'ninja'"
   - id: CHK-058
     refusals:
       - 'fetch: fixtures/expected/cli/family-fetch-tasks-responses/cli/01-transcript.json#deprecated.unsupported'
@@ -70,6 +70,6 @@ proofs:
       - 'spring-boot: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
       - 'laravel: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
       - 'symfony: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
-      - 'fastapi: python/fastapi/fastapi_tests/test_generator.py#test_a_union_and_a_redirect_response_are_refused_by_name'
-      - 'drf: python/drf/drf_tests/test_drf_generator.py#test_a_redirect_response_is_refused_by_name'
-      - 'ninja: python/ninja/ninja_tests/test_generator.py#test_a_union_and_a_redirect_response_are_refused_by_name'
+      - 'fastapi: fixtures/expected/cli/refused-fastapi-redirect/cli/transcript.json#response.redirect.unsupported'
+      - 'drf: fixtures/expected/cli/refused-drf-redirect/cli/transcript.json#response.redirect.unsupported'
+      - 'ninja: fixtures/expected/cli/refused-ninja-redirect/cli/transcript.json#response.redirect.unsupported'

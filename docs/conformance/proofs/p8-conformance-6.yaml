@@ -111,9 +111,9 @@ proofs:
       - 'express: crates/generators/tests/node_server_refusals.rs#a_field_right_below_the_top_level_is_refused_on_every_node_server'
       - 'adonis: crates/generators/tests/node_server_refusals.rs#a_field_right_below_the_top_level_is_refused_on_every_node_server'
       - 'hono: crates/generators/tests/node_server_refusals.rs#a_field_right_below_the_top_level_is_refused_on_every_node_server'
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootGoldenTest.kt#refusesAnInputFieldRightBelowTheTopLevel'
-      - 'laravel: php/laravel/tests/LaravelRefusalsTest.php#testAnInputFieldRightBelowTheTopLevelWaitsForAConsumer'
-      - 'symfony: php/symfony/tests/SymfonyRefusalsTest.php#testAnInputFieldRightBelowTheTopLevelWaitsForAConsumer'
-      - 'fastapi: python/fastapi/fastapi_tests/test_nested_input_field_right_refusal.py#test_an_input_field_right_below_the_top_level_is_refused_by_name_at_its_place'
-      - 'drf: python/drf/drf_tests/test_nested_input_field_right_refusal.py#test_an_input_field_right_below_the_top_level_is_refused_by_name_at_its_place'
-      - 'ninja: python/ninja/ninja_tests/test_nested_input_field_right_refusal.py#test_an_input_field_right_below_the_top_level_is_refused_by_name_at_its_place'
+      - "spring-boot: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#fieldRight.nestedPointer.unsupported: entry 'spring-boot'"
+      - "laravel: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#fieldRight.nestedPointer.unsupported: entry 'laravel'"
+      - "symfony: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#fieldRight.nestedPointer.unsupported: entry 'symfony'"
+      - "fastapi: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#fieldRight.nestedPointer.unsupported: entry 'fastapi'"
+      - "drf: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#fieldRight.nestedPointer.unsupported: entry 'drf'"
+      - "ninja: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#fieldRight.nestedPointer.unsupported: entry 'ninja'"

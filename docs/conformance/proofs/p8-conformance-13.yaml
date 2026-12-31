@@ -91,25 +91,35 @@ proofs:
       - 'spring-boot: crates/gen-spring-boot/tests/schema_types.rs#every_kept_object_schema_prints_as_its_oracle_record'
   - id: CHK-146
     refusals:
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptionsTest.kt#refusesTheLayoutHandlersAndNamingOptionsItDoesNotServe'
+      - 'spring-boot: fixtures/expected/cli/refused-spring-boot-options/cli/transcript.json#options.layout.unsupported'
+      - 'spring-boot: fixtures/expected/cli/refused-spring-boot-options/cli/transcript.json#options.handlers.unsupported'
+      - 'spring-boot: fixtures/expected/cli/refused-spring-boot-options/cli/transcript.json#options.naming.unsupported'
       - 'laravel: crates/family-php/src/options.rs#each_refused_option_is_named'
   - id: CHK-154
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootGoldenTest.kt#generatesTheGoldenTree'
-      - 'spring-boot: jvm/seampact-ir/src/test/kotlin/io/github/jubasse/seampact/ir/config/ConfigReaderTest.kt#readsTheDslTreeAndRefusesAFileBesideIt'
-      - 'spring-boot: jvm/seampact-ir/src/test/kotlin/io/github/jubasse/seampact/ir/write/GeneratedWriterTest.kt#refusesPathsThatLeaveTheOutputDirectory'
-      - 'laravel: php/laravel/tests/GoldenTest.php#testTheGeneratedTreeIsTheCommittedGolden'
-      - 'laravel: php/ir/tests/Config/ConfigReaderTest.php#testAnAppWithoutAnOutDirWritesEachTargetUnderGenerated'
-      - 'laravel: php/ir/tests/Write/GeneratedWriterTest.php#testRefusesPathsThatLeaveTheOutputDirectory'
-      - 'symfony: php/symfony/tests/GoldenTest.php#testTheGeneratedTreeIsTheCommittedGolden'
-      - 'symfony: php/ir/tests/Config/ConfigReaderTest.php#testAnAppWithoutAnOutDirWritesEachTargetUnderGenerated'
-      - 'symfony: php/ir/tests/Write/GeneratedWriterTest.php#testRefusesPathsThatLeaveTheOutputDirectory'
+      - 'spring-boot: fixtures/expected/native/spring-boot/tasks/src/main/java/api/.seampact-manifest.json#com/example/api/TasksEndpoints.java'
+      - 'spring-boot: fixtures/expected/cli/native-spring-boot-tasks/cli/01-transcript.json#0 removed (<root>/src/main/java/api).'
+      - 'spring-boot: fixtures/expected/cli/generate-upgrade-from-1x/cli/01-transcript.json#__generated__/server/a.ts'
+      - 'spring-boot: crates/writer/tests/writer/generated_write.rs#a_directory_that_links_outside_the_output_directory_is_refused'
+      - 'spring-boot: crates/writer/tests/writer/check_generated_paths.rs#an_unsafe_path_is_refused_by_name_and_never_clashes_with_a_later_one'
+      - 'laravel: fixtures/expected/native/laravel/tasks/app/Generated/Api/.seampact-manifest.json#TasksEndpoints.php'
+      - 'laravel: fixtures/expected/cli/native-laravel-tasks/cli/01-transcript.json#0 removed (<root>/app/Generated/Api).'
+      - 'laravel: fixtures/expected/cli/generate-upgrade-from-1x/cli/01-transcript.json#__generated__/server/a.ts'
+      - 'laravel: crates/writer/tests/writer/generated_write.rs#a_directory_that_links_outside_the_output_directory_is_refused'
+      - 'laravel: crates/writer/tests/writer/check_generated_paths.rs#an_unsafe_path_is_refused_by_name_and_never_clashes_with_a_later_one'
+      - 'symfony: fixtures/expected/native/symfony/tasks/app/Generated/Api/.seampact-manifest.json#TasksEndpoints.php'
+      - 'symfony: fixtures/expected/cli/native-symfony-tasks/cli/01-transcript.json#0 removed (<root>/app/Generated/Api).'
+      - 'symfony: fixtures/expected/cli/generate-upgrade-from-1x/cli/01-transcript.json#__generated__/server/a.ts'
+      - 'symfony: crates/writer/tests/writer/generated_write.rs#a_directory_that_links_outside_the_output_directory_is_refused'
+      - 'symfony: crates/writer/tests/writer/check_generated_paths.rs#an_unsafe_path_is_refused_by_name_and_never_clashes_with_a_later_one'
   - id: CHK-155
     fixtures: [fixtures/golden/reference]
     tests:
-      - 'spring-boot: jvm/seampact-spring-boot/src/test/kotlin/io/github/jubasse/seampact/springboot/SpringBootGoldenTest.kt#generatesTheGoldenTree'
-      - 'laravel: php/laravel/tests/GoldenTest.php#testTheGeneratedTreeIsTheCommittedGolden'
+      - 'spring-boot: fixtures/expected/native/spring-boot/tasks/src/main/java/api/.seampact-manifest.json#com/example/api/spring/GetTask.java'
+      - 'laravel: fixtures/expected/native/laravel/tasks/app/Generated/Api/.seampact-manifest.json#Laravel/TasksRoutes.php'
+      - 'laravel: fixtures/expected/native/laravel/tasks/app/Generated/Api/.seampact-manifest.json#Laravel/TasksAccessMiddleware.php'
+      - 'laravel: fixtures/expected/native/laravel/tasks/app/Generated/Api/.seampact-manifest.json#GetTaskRequest.php'
       - 'laravel: php/laravel/tests/ContractRoutesTest.php#testEachRouteNameConstantNamesOneRegisteredRoute'
       - 'symfony: php/symfony/tests/GeneratedPlacementTest.php#testTheLoaderServesItsOwnApiAndRegistersALiteralSegmentBeforeAPlaceholder'
       - 'symfony: php/symfony/tests/GeneratedPlacementTest.php#testTheControllerPassRunsBeforeTheControllerLocatorIsBuilt'
