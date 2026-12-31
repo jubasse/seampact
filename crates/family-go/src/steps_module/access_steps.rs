@@ -69,6 +69,7 @@ pub(super) enum Moment {
 }
 
 /// A right the caller needs, for the operation or for a member of its body.
+#[derive(Debug, Clone, Copy)]
 struct AskedRight<'run> {
     right: &'run RightId,
     params: Option<&'run JsonValue>,

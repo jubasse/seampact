@@ -419,7 +419,7 @@ fn clamp_the_limit(document: &mut Value, id: &str) -> TestResult {
 fn accept_no_effort(document: &mut Value) -> TestResult {
     for property in json_items_at_mut(document, "/schemas/CreateTask/properties")? {
         if property["name"] == "effort" {
-            property["type"]["nullable"] = json!(true);
+            json_at_mut(property, "/type")?["nullable"] = json!(true);
         }
     }
 
