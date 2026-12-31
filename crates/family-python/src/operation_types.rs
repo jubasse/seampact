@@ -468,7 +468,11 @@ impl Emission<'_, '_> {
             python_repr(operation.id.as_str())
         );
         let Some(body_type) = &response.body else {
-            if response.shape != ResponseShape::Empty {
+            // A redirect has no body either, and the kept forms refuse it by its own code.
+            if !matches!(
+                response.shape,
+                ResponseShape::Empty | ResponseShape::Redirect
+            ) {
                 self.refusals.inconsistent(
                     "response.body.missing",
                     "A response with a shape has no body",

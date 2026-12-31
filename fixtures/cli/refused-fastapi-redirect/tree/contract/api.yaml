@@ -1,0 +1,16 @@
+# api.yaml: a redirect, which the fastapi target does not generate
+api:
+  name: links
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: Short links.
+
+surfaces:
+  app:
+    prefix: /v{version}
+    access: { public: "Anyone may follow a link: it has no accounts." }
+    routes:
+      latest:
+        method: get
+        responses: { 302: {} }
