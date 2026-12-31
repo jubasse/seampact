@@ -9,8 +9,8 @@ use seampact_target::{
     artefact_declaration_problems,
 };
 use seampact_target_testing::{
-    TestResult, add_object, add_schema, operation_mut, property, reference, reference_ir,
-    reference_ir_with, text,
+    TestResult, add_object, add_schema, json_at_mut, operation_mut, property, reference,
+    reference_ir, reference_ir_with, refusals_of, text,
 };
 use serde_json::{Value, json};
 
@@ -132,13 +132,15 @@ fn every_generator_but_laravel_refuses_the_relationships_feature_by_name() {
 }
 
 /// The refusals `generator` answers `request` with.
-fn refusals_of_request(generator: &dyn Generator, request: &GenerateRequest<'_>) -> Vec<Refusal> {
+fn refusals_of_request(
+    generator: &dyn Generator,
+    request: &GenerateRequest<'_>,
+) -> TestResult<Vec<Refusal>> {
     let id = generator.metadata().id;
 
     match generator.generate(request) {
-        Err(TargetFailure::Refused(refused)) => refused.0,
-        Err(TargetFailure::Internal(error)) => panic!("generator {id}: {error}"),
-        Ok(_) => panic!("generator {id} generated an IR it must refuse"),
+        Err(failure) => refusals_of(failure),
+        Ok(_) => Err(format!("generator {id} generated an IR it must refuse").into()),
     }
 }
 
@@ -155,7 +157,7 @@ fn every_generator_refuses_a_newer_ir_version_and_revision() -> TestResult {
         (&newer_revision, "ir.revision.mismatch"),
     ] {
         for generator in registry().generators() {
-            let refusals = refusals_of_request(generator, &GenerateRequest::new(ir));
+            let refusals = refusals_of_request(generator, &GenerateRequest::new(ir))?;
             let id = generator.metadata().id;
 
             assert!(
@@ -197,13 +199,17 @@ fn answer_a_union(document: &mut Value) -> TestResult {
             ],
         }),
     )?;
-    operation_mut(document, "getTask")?["responses"][0]["body"] = reference("Notice");
+    let get_task = operation_mut(document, "getTask")?;
+
+    *json_at_mut(get_task, "/responses/0/body")? = reference("Notice");
 
     Ok(())
 }
 
 fn answer_the_shape(document: &mut Value, shape: &str) -> TestResult {
-    operation_mut(document, "getTask")?["responses"][0]["shape"] = json!(shape);
+    let get_task = operation_mut(document, "getTask")?;
+
+    *json_at_mut(get_task, "/responses/0/shape")? = json!(shape);
 
     Ok(())
 }
@@ -239,7 +245,7 @@ fn the_php_and_spring_servers_refuse_a_union_a_binary_and_a_redirect() -> TestRe
             // Spring Boot has no default package and refuses before reading the contract.
             let options = (target == SPRING_BOOT_TARGET_ID).then_some(&spring_options);
             let refusals =
-                refusals_of_request(generator, &GenerateRequest::new(ir).with_options(options));
+                refusals_of_request(generator, &GenerateRequest::new(ir).with_options(options))?;
 
             assert!(
                 refusals

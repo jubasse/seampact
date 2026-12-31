@@ -6,7 +6,9 @@ use seampact_code_model::{JAVA, print_source_file};
 use seampact_gen_spring_boot::{GeneratedType, OperationTypes, object_record};
 use seampact_ir::Schema;
 use seampact_target::IrLocation;
-use seampact_target_testing::{TestResult, json_at_mut, operation_index, reference_ir_with};
+use seampact_target_testing::{
+    TestResult, json_at_mut, operation_index, reference_ir_with, with_members,
+};
 use serde_json::{Value, json};
 
 use support::{NoSpringPages, layout, reference_of, refusals};
@@ -39,7 +41,9 @@ fn mark_the_task_id_of_get_task_sensitive(document: &mut Value) -> TestResult {
     let parameter = json_at_mut(document, &format!("/operations/{index}/params/path/1"))?;
 
     assert_eq!(parameter["name"], "taskId");
-    parameter["type"]["sensitive"] = json!(true);
+    let type_use = json_at_mut(parameter, "/type")?;
+
+    *type_use = with_members(type_use.take(), &json!({ "sensitive": true }));
 
     Ok(())
 }

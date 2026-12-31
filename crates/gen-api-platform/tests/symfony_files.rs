@@ -23,7 +23,7 @@ fn files_of(generator: &dyn Generator) -> TestResult<BTreeMap<String, String>> {
     Ok(generated
         .files
         .into_iter()
-        .map(|file| (file.path.to_string(), file.contents))
+        .map(|file| (file.path, file.contents))
         .collect())
 }
 
