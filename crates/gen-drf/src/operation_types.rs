@@ -514,6 +514,13 @@ impl Emission<'_, '_> {
             return Vec::new();
         }
 
+        // Refused before its body is read: a redirect has none.
+        if *shape == ResponseShape::Redirect {
+            self.refuse_shape(shape, at);
+
+            return Vec::new();
+        }
+
         let Some(body) = body else {
             self.parts.refusals.inconsistent(
                 "response.body.missing",
@@ -545,16 +552,20 @@ impl Emission<'_, '_> {
                 vec![field(BODY_MEMBER, TypeUse::named(page), None)]
             }
             _ => {
-                self.parts.refusals.waiting(
-                    &format!("response.{}", shape.as_str()),
-                    &format!("A '{}' response", shape.as_str()),
-                    at,
-                    Delivery::Consumer,
-                );
+                self.refuse_shape(shape, at);
 
                 Vec::new()
             }
         }
+    }
+
+    fn refuse_shape(&mut self, shape: &ResponseShape, at: &IrLocation) {
+        self.parts.refusals.waiting(
+            &format!("response.{}", shape.as_str()),
+            &format!("A '{}' response", shape.as_str()),
+            at,
+            Delivery::Consumer,
+        );
     }
 
     // The page a paged list's handler returns: its items and the facts its paging style reads,

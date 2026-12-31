@@ -117,6 +117,7 @@ sym	crates/gen-drf/src/operation_types.rs	Emission.params_class	method	private	2
 sym	crates/gen-drf/src/operation_types.rs	Emission.part	method	private	5	
 sym	crates/gen-drf/src/operation_types.rs	Emission.principal	method	private	5	
 sym	crates/gen-drf/src/operation_types.rs	Emission.protocols	method	private	3	
+sym	crates/gen-drf/src/operation_types.rs	Emission.refuse_shape	method	private	3	
 sym	crates/gen-drf/src/operation_types.rs	Emission.response_body	method	private	2	
 sym	crates/gen-drf/src/operation_types.rs	Emission.results	method	private	2	
 sym	crates/gen-drf/src/operation_types.rs	Emission.schemas	method	private	2	
