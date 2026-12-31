@@ -5,12 +5,12 @@
 use std::fs;
 
 use seampact_code_model::{JAVA, print_source_file};
-use seampact_gen_spring_boot::{GeneratedType, SCHEMAS, SpringLayout};
-use seampact_ir::ContractIr;
+use seampact_gen_spring_boot::{GeneratedType, PageForms, SCHEMAS, SpringLayout};
+use seampact_ir::{ContractIr, Operation, Response};
 use seampact_plan::server_forms::{
     KeptForms, KeptFormsRequest, Refusals, plan_kept_forms_with_reading,
 };
-use seampact_target::TargetId;
+use seampact_target::{TargetFailure, TargetId};
 use seampact_target_testing::{TestResult, reference_ir};
 
 pub const PACKAGE: &str = "com.example.api";
@@ -56,6 +56,24 @@ pub fn layout(reference: &Reference) -> TestResult<SpringLayout<'_>> {
     assert_eq!(refusals.into_refusals(), Vec::new(), "layout refusals");
 
     Ok(layout)
+}
+
+/// No paging style is the Spring one, and the page records are the paging module's.
+pub struct NoSpringPages;
+
+impl PageForms for NoSpringPages {
+    fn is_spring_page_list(&self, _operation: &Operation) -> bool {
+        false
+    }
+
+    fn page_record(
+        &self,
+        _operation: &Operation,
+        _response: &Response,
+        _layout: &SpringLayout<'_>,
+    ) -> Result<Option<GeneratedType>, TargetFailure> {
+        Ok(None)
+    }
 }
 
 /// A fresh set of refusals for a builder under test.

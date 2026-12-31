@@ -3,36 +3,17 @@
 
 mod support;
 
-use seampact_gen_spring_boot::{GeneratedType, OperationTypes, PageForms, SpringLayout};
-use seampact_ir::{Operation, Response};
-use seampact_target::{IrLocation, TargetFailure};
+use seampact_gen_spring_boot::OperationTypes;
+use seampact_target::IrLocation;
 use seampact_target_testing::TestResult;
 
-use support::{assert_prints_as_oracle, layout, reference, refusals};
-
-// No paging style is the Spring one, and the page records are the paging module's.
-struct GeneratedPages;
-
-impl PageForms for GeneratedPages {
-    fn is_spring_page_list(&self, _operation: &Operation) -> bool {
-        false
-    }
-
-    fn page_record(
-        &self,
-        _operation: &Operation,
-        _response: &Response,
-        _layout: &SpringLayout<'_>,
-    ) -> Result<Option<GeneratedType>, TargetFailure> {
-        Ok(None)
-    }
-}
+use support::{NoSpringPages, assert_prints_as_oracle, layout, reference, refusals};
 
 #[test]
 fn every_kept_operation_prints_its_inputs_and_results_as_the_oracle_files() -> TestResult {
     let reference = reference()?;
     let layout = layout(&reference)?;
-    let pages = GeneratedPages;
+    let pages = NoSpringPages;
     let builder = OperationTypes::new(&layout, &pages);
     let mut refusals = refusals();
     let mut printed = 0;
