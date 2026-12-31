@@ -11,8 +11,8 @@ use Seampact\Hooks\RequirementKind;
 use Seampact\Hooks\SubjectRef;
 
 /**
- * Field rights (ADR 0012 section 6, Restricted fields): step 7 refuses a restricted top-level input member sent without its right,
- * or removes it under `inputPolicy: strip`; before a success is written, each restricted output member whose right
+ * Field rights (ADR 0012 section 6, Restricted fields): step 7 refuses a restricted input member sent without its right,
+ * at the top level of the body or of an item of a list body, or removes it under `inputPolicy: strip`; before a success is written, each restricted output member whose right
  * the decider denies for its holder is removed, one decision per right, use-site params, pointer and subject.
  */
 final class FieldRights
@@ -29,10 +29,7 @@ final class FieldRights
 
     public static function input(BoundaryState $state): void
     {
-        $body = $state->body;
-        if (!$body instanceof \stdClass) {
-            return;
-        }
+        $bodyObjects = self::bodyObjects($state->body);
 
         foreach (Ir::maps($state->contract->operation($state->operationId), 'fieldRights') as $fieldRight) {
             if (Ir::string($fieldRight, 'direction') !== self::INPUT) {
@@ -40,7 +37,8 @@ final class FieldRights
             }
             $pointer = Ir::string($fieldRight, 'pointer') ?? '';
             $member = str_replace(['~1', '~0'], ['/', '~'], substr($pointer, 1));
-            if (!property_exists($body, $member)) {
+            $senders = array_filter($bodyObjects, static fn (\stdClass $object): bool => property_exists($object, $member));
+            if ($senders === []) {
                 continue;
             }
 
@@ -50,7 +48,9 @@ final class FieldRights
                 continue;
             }
             if (Ir::string($fieldRight, 'inputPolicy') === self::STRIP) {
-                unset($body->{$member});
+                foreach ($senders as $sender) {
+                    unset($sender->{$member});
+                }
                 continue;
             }
 
@@ -62,6 +62,21 @@ final class FieldRights
             }
             throw new ContractRefusal($state->contract->api, $refusal->contractCode, $params);
         }
+    }
+
+    /**
+     * The objects an input pointer starts at: the body, or each object of a list body. The schema check refuses the
+     * other items.
+     *
+     * @return list<\stdClass>
+     */
+    private static function bodyObjects(mixed $body): array
+    {
+        if ($body instanceof \stdClass) {
+            return [$body];
+        }
+
+        return is_array($body) ? array_merge(...array_map(self::bodyObjects(...), array_values($body))) : [];
     }
 
     /** @param array<array-key, mixed> $response */

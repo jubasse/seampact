@@ -32,6 +32,8 @@ final class AccessSteps
     private const OPTIONAL_ACCESS = 'optional';
     private const ANONYMOUS = 'anonymous';
     private const COOKIE = 'cookie';
+    // A blank value, or the empty values of a repeated header as a server joins them (`, `).
+    private const EMPTY_CREDENTIAL = '/^[, \t]*$/D';
     private const SIGNATURE = 'signature';
 
     private function __construct()
@@ -221,7 +223,8 @@ final class AccessSteps
                 'header', self::SIGNATURE => $request->headers->get($name),
                 default => throw new \LogicException('seampact: the credential scheme kind ' . var_export(Ir::string($scheme, 'kind'), true) . ' is not one the boundary reads.'),
             };
-            if ($value === null || $value === '') {
+            // An empty credential is absent: beside a cookie, it must not lift the CSRF check.
+            if ($value === null || preg_match(self::EMPTY_CREDENTIAL, $value) === 1) {
                 continue;
             }
             $credentials[$schemeId] = $value;

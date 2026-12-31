@@ -74,14 +74,63 @@ final class InputFieldRightsTest extends TestCase
         self::assertSame(['/effort'], $asked);
     }
 
-    public function testABodyThatIsNotAnObjectAsksNoDecision(): void
+    public function testARestrictedMemberInAnyItemOfAListBodyIsRefusedWithTheContractsPointer(): void
     {
         $asked = [];
-        $state = self::state([['effort' => 1]], denied: ['/effort'], asked: $asked);
+        $state = self::state([(object) ['title' => 't'], (object) ['effort' => 5]], denied: ['/effort'], asked: $asked);
+
+        self::assertEquals((object) ['field' => '/effort'], self::refusal($state)->params);
+        self::assertSame(['/effort'], $asked);
+    }
+
+    public function testAMemberUnderTheStripPolicyIsRemovedFromEveryItemOfAListBodyAfterOneDecision(): void
+    {
+        $asked = [];
+        $state = self::state([(object) ['note' => 'a', 'title' => 't'], (object) ['title' => 'u'], (object) ['note' => 'b']], denied: ['/note'], asked: $asked);
 
         FieldRights::input($state);
 
-        self::assertSame([], $asked);
+        self::assertEquals([(object) ['title' => 't'], (object) ['title' => 'u'], new \stdClass()], $state->body);
+        self::assertSame(['/note'], $asked);
+    }
+
+    public function testAnAllowedMemberIsKeptInEveryItemOfAListBodyAfterOneDecision(): void
+    {
+        $asked = [];
+        $state = self::state([(object) ['effort' => 1], (object) ['effort' => 2]], denied: [], asked: $asked);
+
+        FieldRights::input($state);
+
+        self::assertEquals([(object) ['effort' => 1], (object) ['effort' => 2]], $state->body);
+        self::assertSame(['/effort'], $asked);
+    }
+
+    public function testAMemberInAListInsideAListBodyIsRefused(): void
+    {
+        $state = self::state([[(object) ['effort' => 1]]], denied: ['/effort']);
+
+        self::assertEquals((object) ['field' => '/effort'], self::refusal($state)->params);
+    }
+
+    public function testABodyWithoutAnObjectAsksNoDecision(): void
+    {
+        foreach ([null, 'effort', ['effort', 1, null], []] as $body) {
+            $asked = [];
+            $state = self::state($body, denied: ['/effort'], asked: $asked);
+
+            FieldRights::input($state);
+
+            self::assertSame([], $asked);
+            self::assertSame($body, $state->body);
+        }
+    }
+
+    public function testADeciderThatThrowsOnAListBodyRefusesTheRequestInsteadOfKeepingTheMember(): void
+    {
+        $state = self::state([(object) ['note' => 'n']], denied: [], decide: static fn () => throw new \RuntimeException('policy down'));
+
+        $this->expectException(\RuntimeException::class);
+        FieldRights::input($state);
     }
 
     public function testADeciderThatThrowsRefusesTheRequestInsteadOfKeepingTheMember(): void

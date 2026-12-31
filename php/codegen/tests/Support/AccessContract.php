@@ -8,7 +8,8 @@ use Seampact\Codegen\Runtime\RuntimeVersion;
 
 /**
  * A generated contract class with one identity read from a bearer token or a session cookie, a scope read from an
- * integer path param, and a rule; `getTask` requires the identity, `listPublic` accepts an anonymous caller.
+ * integer path param, and a rule; `getTask` requires the identity, `importTasks` reads it from an api key or the
+ * session cookie, `listPublic` accepts an anonymous caller.
  */
 final class AccessContract
 {
@@ -18,6 +19,7 @@ final class AccessContract
         'schemes' => [
             'bearer' => ['kind' => 'bearer', 'name' => 'Authorization'],
             'session' => ['kind' => 'cookie', 'name' => 'sid'],
+            'apiKey' => ['kind' => 'header', 'name' => 'X-Api-Key'],
         ],
         'identities' => ['user' => []],
         'scopes' => ['channel' => ['idSchema' => ['kind' => 'scalar', 'type' => 'integer']]],
@@ -38,6 +40,12 @@ final class AccessContract
                 'scopes' => [['scope' => 'channel', 'source' => ['in' => 'path', 'name' => 'channelId']]],
                 'requires' => [['kind' => 'rule', 'rule' => 'tasks.owner']],
                 'errors' => [['code' => 'api.unauthenticated'], ['code' => 'api.csrf_invalid'], ['code' => 'api.invalid'], ['code' => 'tasks.not_owner']],
+            ],
+            [
+                'id' => 'importTasks',
+                'access' => ['kind' => 'required', 'identity' => 'user', 'schemes' => ['apiKey', 'session']],
+                'csrf' => ['header' => 'X-Csrf-Token'],
+                'errors' => [['code' => 'api.unauthenticated'], ['code' => 'api.csrf_invalid']],
             ],
             [
                 'id' => 'listPublic',
