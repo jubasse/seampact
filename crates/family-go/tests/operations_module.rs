@@ -745,6 +745,56 @@ fn a_member_of_a_caller_who_may_be_absent_is_refused() -> TestResult {
 }
 
 #[test]
+fn an_identity_whose_every_denial_makes_a_guest_has_the_code_of_a_refused_credential() -> TestResult
+{
+    let ir = reference_ir_with("tasks", |document| {
+        answer_every_written_form(document)?;
+        keep_the_etag_alone(document)?;
+
+        let visitor = with_members(
+            json_at_mut(document, "/identities/user")?.clone(),
+            &json!({ "id": "visitor" }),
+        );
+
+        json_at_mut(document, "/identities")?["visitor"] = visitor;
+        json_at_mut(operation_mut(document, "getChannel")?, "/access")?["identity"] =
+            json!("visitor");
+        open_to_guests(document, "getChannel", "anonymous")?;
+        json_items_at_mut(operation_mut(document, "getChannel")?, "/errors")?
+            .retain(|error| error["code"] != "api.unauthenticated");
+
+        Ok(())
+    })?;
+    let (files, refusals) = printed(&ir)?;
+
+    assert_eq!(refusals, []);
+
+    let (_, steps) = files
+        .steps
+        .split_once("hooks.AuthenticateVisitor(")
+        .ok_or("no step asks who calls under the identity")?;
+    let answer = steps
+        .lines()
+        .find(|line| line.contains("seampact.Answered("))
+        .ok_or("the answer of the hook is not checked")?;
+
+    assert_eq!(
+        answer.trim(),
+        "principal, err = seampact.Answered(principal, err, \"api.unauthenticated\")"
+    );
+
+    let (docs, _) = files
+        .hooks
+        .split_once("\tAuthenticateVisitor(")
+        .ok_or("no hook tells who calls under the identity")?;
+    let (_, docs) = docs.rsplit_once("\n\n").unwrap_or(("", docs));
+
+    assert!(docs.contains("APIUnauthenticatedError"), "{docs}");
+
+    Ok(())
+}
+
+#[test]
 fn a_guest_beside_signed_callers_is_refused() -> TestResult {
     let messages = refused(|document| open_to_guests(document, "payments", "anonymous"))?;
 

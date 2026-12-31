@@ -3,9 +3,10 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    AccessPresence, RequirementMember, RequirementName, identity_of, is_nullable, principal_facts,
-    refuse_other_scopes, refuse_scope_sources, refuse_several_principals, requirement_declarations,
-    right_asks, scope_ids, scope_presences, subject_presence, unauthenticated_codes,
+    AccessPresence, RequirementMember, RequirementName, api_unauthenticated_codes, identity_of,
+    is_nullable, principal_facts, refuse_other_scopes, refuse_scope_sources,
+    refuse_several_principals, requirement_declarations, right_asks, scope_ids, scope_presences,
+    subject_presence, unauthenticated_codes,
 };
 use seampact_ir::{
     ContractIr, Docs, Identity, Operation, ProofPlacement, Requirement, Right, RightSubject, Rule,
@@ -240,7 +241,7 @@ impl<'run> HooksModule<'_, 'run> {
                 continue;
             };
 
-            let codes = unauthenticated_codes(ir, id);
+            let codes = identity_denial_codes(ir, id);
 
             hooks.push(Hook {
                 names,
@@ -697,6 +698,18 @@ impl<'run> HooksModule<'_, 'run> {
             .map(String::as_str)
             .collect()
     }
+}
+
+/// The codes the hook of the identity `id` denies with: those its operations declare, or else the api's own when each of
+/// them makes a guest of a refused caller.
+pub(crate) fn identity_denial_codes(ir: &ContractIr, id: &str) -> Vec<String> {
+    let codes = unauthenticated_codes(ir, id);
+
+    if codes.is_empty() {
+        return api_unauthenticated_codes(ir);
+    }
+
+    codes
 }
 
 fn operation_member() -> AskedMember {

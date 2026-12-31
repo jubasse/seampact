@@ -340,6 +340,11 @@ func TestAnOperationOpenToGuestsKnowsWhoCalls(t *testing.T) {
 			headers: bearer(), authenticate: denies[*schemas.UserPrincipal](calls.APIUnauthenticatedError{}),
 			asked: []string{"identity", "channel"},
 		},
+		// The operation declares no code of a refused credential: any code of the identity makes a guest.
+		"one denied with the code of another operation": {
+			headers: bearer(), authenticate: denies[*schemas.UserPrincipal](calls.SessionExpiredError{}),
+			asked: []string{"identity", "channel"},
+		},
 		"an accepted one": {headers: bearer(), asked: []string{"identity", "channel"}, want: user()},
 	}
 

@@ -6,7 +6,6 @@ mod access_values;
 use indexmap::IndexMap;
 use seampact_code_model::{
     AccessPresence, RequirementMember, access_identity, principal_schema, requirement_declarations,
-    unauthenticated_codes,
 };
 use seampact_diagnostics::InternalError;
 use seampact_ir::{
@@ -27,7 +26,7 @@ use crate::hook_names::{
     BUCKET_FIELD, HookMethodNames, ID_FIELD, OPERATION_FIELD, PARAMS_FIELD, PRINCIPAL_FIELD,
     PROOF_FIELD, PURPOSE_FIELD, SUBJECT_ID_FIELD,
 };
-use crate::hooks_module::{AskedField, CREDENTIALS_FIELD, RAW_BODY_FIELD};
+use crate::hooks_module::{AskedField, CREDENTIALS_FIELD, RAW_BODY_FIELD, identity_denial_codes};
 use crate::operation_names::OperationNames;
 use crate::steps_module::nameless;
 use crate::value_walk::VALUE;
@@ -239,7 +238,7 @@ impl<'run> AccessSteps<'run, '_> {
     /// A denial that makes a guest answers nothing, and such an operation declares no code for it: the hook has all the
     /// codes of its identity there.
     fn denial_codes(&self, id: &str) -> Vec<String> {
-        let mut codes = unauthenticated_codes(self.ir, id);
+        let mut codes = identity_denial_codes(self.ir, id);
         let makes_a_guest = matches!(
             &self.operation.access,
             Access::Optional(optional) if optional.on_refused == RefusedCredential::Anonymous

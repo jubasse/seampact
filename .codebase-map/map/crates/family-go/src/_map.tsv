@@ -307,6 +307,7 @@ sym	crates/family-go/src/hooks_module.rs	RAW_BODY_FIELD	constant	pub(crate)
 sym	crates/family-go/src/hooks_module.rs	RESOLVED_SCOPE	constant	private		
 sym	crates/family-go/src/hooks_module.rs	asked_fields	function	pub(crate)		The fields of what each hook is asked with, by the name of its request, for the code that asks it.
 sym	crates/family-go/src/hooks_module.rs	hooks_module	function	pub		The file `hooks.go` of `package`: the interface `Hooks`, then what each of its methods is asked.
+sym	crates/family-go/src/hooks_module.rs	identity_denial_codes	function	pub(crate)	2	The codes the hook of the identity `id` denies with: those its operations declare, or else the api's own when each of them makes a guest ...
 sym	crates/family-go/src/hooks_module.rs	member	function	private	23	A member whose comment is its name, then `comment`.
 sym	crates/family-go/src/hooks_module.rs	operation_member	function	private	5	
 sym	crates/family-go/src/hooks_module.rs	with_text	function	private	3	
