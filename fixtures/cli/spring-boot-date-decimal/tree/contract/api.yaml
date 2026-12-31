@@ -1,0 +1,58 @@
+# api.yaml: dates and decimals in a path parameter, a query filter, a body and a response, which the
+# spring-boot target types LocalDate and BigDecimal
+api:
+  name: notes
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: Notes of the days that cost something.
+
+schemes:
+  bearer: { kind: bearer }
+
+identities:
+  user:
+    schemes: { read: [bearer], write: [bearer] }
+    principal: UserPrincipal
+
+schemas:
+  UserPrincipal:
+    type: object
+    required: [userId]
+    properties:
+      userId: { type: string, format: uuid }
+  NoteDay: { type: string, format: date }
+  NoteCreate:
+    type: object
+    required: [day, price]
+    properties:
+      day: NoteDay
+      price: { type: string, format: decimal, minimum: 0 }
+      discount: { type: string, format: decimal }
+      dueOn: { type: string, format: date, nullable: true }
+  Note:
+    type: object
+    required: [day, price, reminders, parts]
+    properties:
+      day: NoteDay
+      price: { type: string, format: decimal }
+      reminders: { type: array, items: { type: string, format: date } }
+      parts: { type: array, items: { type: string, format: decimal } }
+
+surfaces:
+  app:
+    prefix: /v{version}
+    identity: user
+    routes:
+      notes:
+        kind: collection
+        id: { day: NoteDay }
+        item: Note
+        ops:
+          list:
+            paging: none
+            query:
+              paidOn?: { type: string, format: date }
+              prices?: { type: array, items: { type: string, format: decimal } }
+          get: {}
+          create: { input: NoteCreate }

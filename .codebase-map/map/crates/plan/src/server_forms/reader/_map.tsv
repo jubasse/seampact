@@ -107,6 +107,7 @@ sym	crates/plan/src/server_forms/reader/tests.rs	unedited	function	private
 sym	crates/plan/src/server_forms/reader/tests.rs	write_member_urls	function	private		What `a_member_url_slot_needs_a_member_route` edits: the format writes `$self` on an item, and the cursor style writes `$itemSelf` on eac...
 sym	crates/plan/src/server_forms/reader/tests.rs	write_resource_objects	function	private		The JSON:API shapes of `pack-jsonapi`: a resource object for an item and for each element of a page, over the `bare` format and the `curs...
 file	crates/plan/src/server_forms/reader/types.rs	The data forms of an operation: its input, parameters, responses and errors, and the types, enums and schemas they reach.
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.is_typed_string	method	private	2	Whether the target has a type for every value of `format`, which only a string carries.
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_enum	method	pub(super)	2	
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_error	method	pub(super)		
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_input	method	pub(super)		

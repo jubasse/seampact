@@ -3,7 +3,7 @@
 
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::{
-    Delivery, FormArrival, FormRelease, PendingForm, PrincipalReading,
+    Delivery, FormArrival, FormRelease, PendingForm, PrincipalReading, SchemaReading,
 };
 use seampact_target::{
     CodeLanguage, CompatibilityKey, GenerateInput, Generated, RefusalCodeLists, TargetDefinition,
@@ -45,10 +45,14 @@ pub const RELEASES: &[FormRelease] = &[
     later(PendingForm::Union, Delivery::AfterOneZero),
 ];
 
-/// The principal's record is a schema's record, so its whole schema is read. `long`, `LocalDate` and
-/// `BigDecimal` hold every value of their format.
-pub const PRINCIPALS: PrincipalReading = PrincipalReading::Schema {
-    typed_formats: &["int64", "date", "decimal"],
+/// `LocalDate` and `BigDecimal` hold every value of their format, and the runtime checks both on the
+/// wire. The principal's record is a schema's record, so its whole schema is read; the app builds
+/// it, so an `int64` there is a `long`, which a wire value past the safe integers is not.
+pub const SCHEMAS: SchemaReading = SchemaReading {
+    principals: PrincipalReading::Schema {
+        typed_formats: &["int64"],
+    },
+    typed_string_formats: &["date", "decimal"],
 };
 
 const SPRING_BOOT_METADATA: TargetMetadata = TargetMetadata {

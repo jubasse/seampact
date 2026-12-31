@@ -29,8 +29,8 @@ pub use hook_artefact_refusals::{
 pub use integer_step::{integer_step_of, integer_step_of_member, is_nonzero_decimal};
 pub use kept_forms::{
     FORMAT_DATE_TIME, FORMAT_UUID, KeptForms, KeptFormsRequest, KeptOperation, PrincipalReading,
-    ResponseHeaderEntry, ResponseHeaderValue, StatusHeaders, handler_headers, plan_kept_forms,
-    plan_kept_forms_with_principals,
+    ResponseHeaderEntry, ResponseHeaderValue, SchemaReading, StatusHeaders, handler_headers,
+    plan_kept_forms, plan_kept_forms_with_reading,
 };
 pub use operation_member_refusals::{refuse_after_one_zero_members, refuse_waiting_members};
 pub use param_location::param_location;

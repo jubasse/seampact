@@ -24,7 +24,7 @@ use crate::server_forms::handler_forms::refuse_response_headers;
 use crate::server_forms::response_header_entries::ResponseHeaderEntries;
 use crate::server_forms::{
     ABSOLUTE_URLS_FIX, Delivery, EXTENSION_KEYS_FIX, FormRelease, KeptForms, KeptFormsRequest,
-    KeptOperation, OPERATION_FIX, PendingForm, PrincipalReading, Refusals, ResponseHeaderEntry,
+    KeptOperation, OPERATION_FIX, PendingForm, Refusals, ResponseHeaderEntry, SchemaReading,
     StatusHeaders, arrival_of, handler_headers, refuse_after_one_zero_members,
     refuse_waiting_members,
 };
@@ -52,7 +52,7 @@ pub(super) struct KeptFormsReader<'run> {
     ir: &'run ContractIr,
     target: TargetId,
     releases: &'run [FormRelease],
-    principals: PrincipalReading,
+    reading: SchemaReading,
     in_principal: bool,
     refusals: Refusals,
     operations: Vec<KeptOperation>,
@@ -76,13 +76,13 @@ impl<'run> KeptFormsReader<'run> {
     pub(super) fn new(
         ir: &'run ContractIr,
         request: &KeptFormsRequest<'run>,
-        principals: PrincipalReading,
+        reading: SchemaReading,
     ) -> Self {
         Self {
             ir,
             target: request.target,
             releases: request.releases,
-            principals,
+            reading,
             in_principal: false,
             refusals: Refusals::new(request.target),
             operations: Vec::new(),

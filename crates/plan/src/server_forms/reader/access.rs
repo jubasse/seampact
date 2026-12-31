@@ -140,7 +140,7 @@ impl KeptFormsReader<'_> {
     }
 
     fn read_principal(&mut self, schema_id: &SchemaId, identity_at: &IrLocation) {
-        match self.principals {
+        match self.reading.principals {
             PrincipalReading::Enums | PrincipalReading::EnumsAndDefaults => {
                 self.read_principal_members(schema_id);
             }
@@ -154,7 +154,7 @@ impl KeptFormsReader<'_> {
 
     // Whether the value read is in a principal whose class has a type for `format`.
     pub(super) fn is_typed_in_principal(&self, format: &str) -> bool {
-        match self.principals {
+        match self.reading.principals {
             PrincipalReading::Schema { typed_formats } => {
                 self.in_principal && typed_formats.contains(&format)
             }
@@ -174,7 +174,7 @@ impl KeptFormsReader<'_> {
                 .below(&["schemas", schema_id.as_str(), "properties"])
                 .at_index(index);
 
-            if self.principals == PrincipalReading::EnumsAndDefaults {
+            if self.reading.principals == PrincipalReading::EnumsAndDefaults {
                 self.refuse_default(property, &at);
             }
 

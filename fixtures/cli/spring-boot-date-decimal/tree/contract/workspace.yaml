@@ -1,0 +1,4 @@
+# workspace.yaml: one api with date and decimal strings
+workspace:
+  apis:
+    notes: ./api.yaml

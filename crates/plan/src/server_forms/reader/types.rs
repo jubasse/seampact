@@ -288,10 +288,9 @@ impl KeptFormsReader<'_> {
                 .unknown_value(&at.below(&["type"]), unknown.as_str());
         }
 
-        let untyped_format = scalar
-            .format
-            .as_deref()
-            .filter(|format| !self.is_typed_in_principal(format));
+        let untyped_format = scalar.format.as_deref().filter(|format| {
+            !self.is_typed_string(scalar, format) && !self.is_typed_in_principal(format)
+        });
 
         if let Some(format) = untyped_format {
             let format_at = at.below(&["format"]);
@@ -331,6 +330,11 @@ impl KeptFormsReader<'_> {
                 at,
             );
         }
+    }
+
+    // Whether the target has a type for every value of `format`, which only a string carries.
+    fn is_typed_string(&self, scalar: &ScalarTypeUse, format: &str) -> bool {
+        scalar.r#type == ScalarType::String && self.reading.typed_string_formats.contains(&format)
     }
 
     pub(super) fn read_enum(&mut self, enum_use: &EnumTypeUse, at: &IrLocation) {

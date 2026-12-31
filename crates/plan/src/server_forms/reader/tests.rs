@@ -15,7 +15,8 @@ use serde_json::{Value, json};
 use super::*;
 use crate::server_forms::{
     ABSOLUTE_URLS_FIX, ERROR_NO_STORE_FIX, FormArrival, FormRelease, KeptForms, KeptFormsRequest,
-    OPERATION_FIX, PendingForm, PrincipalReading, plan_kept_forms, plan_kept_forms_with_principals,
+    OPERATION_FIX, PendingForm, PrincipalReading, SchemaReading, plan_kept_forms,
+    plan_kept_forms_with_reading,
 };
 
 const TARGET: TargetId = TargetId::new("test");
@@ -1855,7 +1856,49 @@ fn plan_principal(
         releases: &[],
     };
 
-    Ok(plan_kept_forms_with_principals(&ir, &request, principals)?)
+    let reading = SchemaReading {
+        principals,
+        typed_string_formats: &[],
+    };
+
+    Ok(plan_kept_forms_with_reading(&ir, &request, reading)?)
+}
+
+#[test]
+fn a_string_format_the_target_types_is_kept_in_a_parameter_and_only_on_a_string() -> TestResult {
+    for (format, ty, code) in [
+        ("date", "string", None),
+        ("decimal", "string", None),
+        ("date", "integer", Some("format.string.unsupported")),
+        ("int64", "integer", Some("format.wide.unsupported")),
+    ] {
+        let ir = reference_ir_with("tasks", |document| {
+            keep(document, Kept::Only(&["getTask"]))?;
+            put(
+                document,
+                "/operations/0/params/path/0",
+                "type",
+                json!({"kind": "scalar", "type": ty, "format": format, "refinements": {}}),
+            )
+        })?;
+        let request = KeptFormsRequest {
+            target: TARGET,
+            releases: &[],
+        };
+        let reading = SchemaReading {
+            principals: WHOLE_PRINCIPAL,
+            typed_string_formats: &["date", "decimal"],
+        };
+        let collected = plan_kept_forms_with_reading(&ir, &request, reading)?;
+
+        assert_eq!(
+            codes_of(&collected),
+            Vec::from_iter(code),
+            "{ty} of format {format}"
+        );
+    }
+
+    Ok(())
 }
 
 #[test]

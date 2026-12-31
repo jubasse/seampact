@@ -1,5 +1,6 @@
 package io.github.jubasse.seampact.springboot.runtime;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -25,6 +26,7 @@ final class ScalarValues {
             case "uuid" -> UUID.fromString(text);
             case "date-time" -> OffsetDateTime.parse(text);
             case "date" -> LocalDate.parse(text);
+            case "decimal" -> new BigDecimal(text);
             default -> text;
         };
     }

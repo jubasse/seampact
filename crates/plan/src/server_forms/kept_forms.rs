@@ -93,6 +93,16 @@ pub struct KeptFormsRequest<'run> {
     pub releases: &'run [FormRelease],
 }
 
+/// What a target reads of the schemas its operations and its identities reach.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SchemaReading {
+    /// What it reads of an identity's principal.
+    pub principals: PrincipalReading,
+    /// The string formats it types beyond `uuid` and `date-time`, wherever a value is read or
+    /// written; every other target refuses them.
+    pub typed_string_formats: &'static [&'static str],
+}
+
 /// What a target reads of the principal an identity's authenticate hook returns.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PrincipalReading {
@@ -104,7 +114,8 @@ pub enum PrincipalReading {
     /// Its whole schema, kept and refused as the schema of a body.
     Schema {
         /// The formats a body refuses and a principal keeps: the target has a type that holds
-        /// their values, and the app, not the wire, builds them.
+        /// their values, and the app, not the wire, builds them. Beside those of
+        /// [`SchemaReading::typed_string_formats`].
         typed_formats: &'static [&'static str],
     },
 }
@@ -123,20 +134,25 @@ pub fn plan_kept_forms(
     ir: &ContractIr,
     request: &KeptFormsRequest<'_>,
 ) -> Result<Collected<KeptForms>, TargetFailure> {
-    plan_kept_forms_with_principals(ir, request, PrincipalReading::Enums)
+    let reading = SchemaReading {
+        principals: PrincipalReading::Enums,
+        typed_string_formats: &[],
+    };
+
+    plan_kept_forms_with_reading(ir, request, reading)
 }
 
-/// [`plan_kept_forms`], with what `principals` reads of each identity's principal.
+/// [`plan_kept_forms`], with what the target reads of the schemas.
 ///
 /// # Errors
 ///
 /// Those of [`plan_kept_forms`].
-pub fn plan_kept_forms_with_principals(
+pub fn plan_kept_forms_with_reading(
     ir: &ContractIr,
     request: &KeptFormsRequest<'_>,
-    principals: PrincipalReading,
+    reading: SchemaReading,
 ) -> Result<Collected<KeptForms>, TargetFailure> {
-    KeptFormsReader::new(ir, request, principals).read()
+    KeptFormsReader::new(ir, request, reading).read()
 }
 
 /// The header params of `operation` that reach the handler.

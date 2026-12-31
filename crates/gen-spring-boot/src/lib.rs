@@ -55,4 +55,4 @@ pub use spring_layout::{
 pub use spring_pattern::spring_pattern;
 pub use springdoc::Springdoc;
 pub use springdoc_forms::SpringdocForms;
-pub use target::{PRINCIPALS, SPRING_BOOT, SpringBootServer};
+pub use target::{SCHEMAS, SPRING_BOOT, SpringBootServer};

@@ -5,10 +5,10 @@
 use std::fs;
 
 use seampact_code_model::{JAVA, print_source_file};
-use seampact_gen_spring_boot::{GeneratedType, PRINCIPALS, SpringLayout};
+use seampact_gen_spring_boot::{GeneratedType, SCHEMAS, SpringLayout};
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::{
-    KeptForms, KeptFormsRequest, Refusals, plan_kept_forms_with_principals,
+    KeptForms, KeptFormsRequest, Refusals, plan_kept_forms_with_reading,
 };
 use seampact_target::TargetId;
 use seampact_target_testing::{TestResult, reference_ir};
@@ -35,13 +35,13 @@ pub fn reference() -> TestResult<Reference> {
 
 /// `ir` and the forms its operations keep.
 pub fn reference_of(ir: ContractIr) -> TestResult<Reference> {
-    let kept = plan_kept_forms_with_principals(
+    let kept = plan_kept_forms_with_reading(
         &ir,
         &KeptFormsRequest {
             target: TARGET,
             releases: &[],
         },
-        PRINCIPALS,
+        SCHEMAS,
     )?
     .plan;
 
