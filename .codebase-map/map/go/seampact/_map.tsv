@@ -62,15 +62,16 @@ sym	go/seampact/content_coding.go	readAtMost	function	private	4	readAtMost reads
 file	go/seampact/credentials.go	
 sym	go/seampact/credentials.go	CredentialPlace	type	export	2	CredentialPlace is where a request carries a credential.
 sym	go/seampact/credentials.go	CredentialSource	struct	export	2	CredentialSource is a security scheme of the contract and where its credential is.
-sym	go/seampact/credentials.go	CredentialSource.read	method	private	2	read counts an empty credential as none: an empty header would otherwise stand for a second credential beside a cookie, which then needs ...
+sym	go/seampact/credentials.go	CredentialSource.read	method	private	2	read counts a blank credential as none: a blank header would otherwise stand for a second credential beside a cookie, which then needs no...
 sym	go/seampact/credentials.go	Credentials	struct	export	2	Credentials are those of a request, by the security scheme of each, for the hook to check.
 sym	go/seampact/credentials.go	Credentials.CSRFToken	method	export	2	CSRFToken is the CSRF header of a write that carries a cookie.
 sym	go/seampact/credentials.go	Credentials.Get	method	export	2	Get is the credential of a scheme, each of its bytes read as Latin-1; it is false when the request has none.
 sym	go/seampact/credentials.go	Credentials.WithCSRFToken	method	export	2	WithCSRFToken are the same credentials with a CSRF header, for the test of an app's hook.
 sym	go/seampact/credentials.go	NewCredentials	function	export	2	NewCredentials are those a test gives an app's hook, by scheme.
-sym	go/seampact/credentials.go	bearerToken	function	private	2	
+sym	go/seampact/credentials.go	bearerToken	function	private	3	bearerToken is empty when the request has none.
 sym	go/seampact/credentials.go	carriedCredential	struct	private	2	
-sym	go/seampact/credentials.go	cookie	function	private	8	cookie is the first of that name.
+sym	go/seampact/credentials.go	cookie	function	private	8	cookie is the first of that name, empty when there is none.
+sym	go/seampact/credentials.go	isBlank	function	private	2	
 file	go/seampact/cursor.go	
 sym	go/seampact/cursor.go	Cursor	struct	export	2	Cursor is a value of a request, its place, and where its issues go.
 sym	go/seampact/cursor.go	Cursor.Boolean	method	export	2	Boolean reads a boolean.

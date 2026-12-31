@@ -7,8 +7,8 @@ import (
 
 const bearerScheme = "Bearer"
 
-// emptyList is what stands between the values of a header sent more than once, all of them empty.
-const emptyList = ", "
+// blankCharacters are all a blank value holds: what a proxy joins the empty values of a repeated header with.
+const blankCharacters = " \t,"
 
 // headerWhitespace may stand around the value of a header (RFC 9110 section 5.5), and around the name and the value of a
 // cookie (RFC 6265 section 5.2).
@@ -35,20 +35,28 @@ type CredentialSource struct {
 	Name string
 }
 
-// read counts an empty credential as none: an empty header would otherwise stand for a second credential beside a
+// read counts a blank credential as none: a blank header would otherwise stand for a second credential beside a
 // cookie, which then needs no CSRF header.
 func (s CredentialSource) read(header http.Header) (string, bool) {
+	var value string
+
 	switch s.Place {
 	case CredentialInCookie:
-		return cookie(header, s.Name)
+		value = cookie(header, s.Name)
 	case CredentialInHeader:
-		text, _ := headerText(header, s.Name)
-
-		return text, strings.Trim(text, emptyList) != ""
+		value, _ = headerText(header, s.Name)
 	default:
-		return bearerToken(header)
+		value = bearerToken(header)
 	}
+
+	if isBlank(value) {
+		return "", false
+	}
+
+	return value, true
 }
+
+func isBlank(value string) bool { return strings.Trim(value, blankCharacters) == "" }
 
 // Credentials are those of a request, by the security scheme of each, for the hook to check. They print as
 // [redacted].
@@ -65,12 +73,12 @@ type carriedCredential struct {
 	value  string
 }
 
-// NewCredentials are those a test gives an app's hook, by scheme. An empty one counts as none, as in a request.
+// NewCredentials are those a test gives an app's hook, by scheme. A blank one counts as none, as in a request.
 func NewCredentials(valueByScheme map[string]string) Credentials {
 	var built Credentials
 
 	for scheme, value := range valueByScheme {
-		if value != "" {
+		if !isBlank(value) {
 			built.carried = append(built.carried, carriedCredential{source: CredentialSource{Scheme: scheme}, value: value})
 		}
 	}
@@ -99,32 +107,29 @@ func (c Credentials) Get(scheme string) (string, bool) {
 // CSRFToken is the CSRF header of a write that carries a cookie. The boundary only asks for one: the hook checks it.
 func (c Credentials) CSRFToken() (string, bool) { return c.csrfToken, c.hasCSRF }
 
-func bearerToken(header http.Header) (string, bool) {
+// bearerToken is empty when the request has none.
+func bearerToken(header http.Header) string {
 	authorization, _ := headerText(header, "Authorization")
 
 	scheme, token, hasToken := strings.Cut(authorization, " ")
 	if !hasToken || !strings.EqualFold(scheme, bearerScheme) {
-		return "", false
+		return ""
 	}
 
-	token = strings.TrimLeft(token, " ")
-
-	return token, token != ""
+	return strings.TrimLeft(token, " ")
 }
 
-// cookie is the first of that name. HTTP/2 may send one Cookie field per cookie.
-func cookie(header http.Header, name string) (string, bool) {
+// cookie is the first of that name, empty when there is none. HTTP/2 may send one Cookie field per cookie.
+func cookie(header http.Header, name string) string {
 	for _, field := range header.Values("Cookie") {
 		for pair := range strings.SplitSeq(field, ";") {
 			sentName, value, isPair := strings.Cut(pair, "=")
 
 			if isPair && strings.Trim(sentName, headerWhitespace) == name {
-				text := latin1Text(strings.Trim(value, headerWhitespace))
-
-				return text, text != ""
+				return latin1Text(strings.Trim(value, headerWhitespace))
 			}
 		}
 	}
 
-	return "", false
+	return ""
 }

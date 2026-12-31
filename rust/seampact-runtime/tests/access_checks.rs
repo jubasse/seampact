@@ -110,7 +110,7 @@ fn each_credential_is_read_where_its_scheme_puts_it() {
 
 #[test]
 fn a_request_without_a_credential_is_anonymous_or_refused() {
-    let cases: [Fields; 12] = [
+    let cases: [Fields; 15] = [
         &[],
         &[("authorization", "Bearer")],
         &[("authorization", "Basic dTpw")],
@@ -121,6 +121,9 @@ fn a_request_without_a_credential_is_anonymous_or_refused() {
         &[("X-API-KEY", "")],
         &[("x-api-key", ""), ("x-api-key", "")],
         &[("authorization", "Bearer ")],
+        &[("x-api-key", ", ,\t")],
+        &[("authorization", "Bearer , ")],
+        &[("cookie", "sid=,")],
         &[("cookie", "sid=")],
         &[("cookie", "sid= ; sid=2")],
     ];
@@ -145,10 +148,16 @@ fn a_request_without_a_credential_is_anonymous_or_refused() {
 fn a_write_by_cookie_alone_needs_its_csrf_header() {
     let without = Headers::from_iter([("cookie", "sid=s1")]);
     let empty = Headers::from_iter([("cookie", "sid=s1"), ("x-csrf-token", "")]);
+    let blank = Headers::from_iter([
+        ("cookie", "sid=s1"),
+        ("x-csrf-token", ""),
+        ("x-csrf-token", ""),
+    ]);
     let with = Headers::from_iter([("cookie", "sid=s1"), ("x-csrf-token", "c1")]);
 
     assert_eq!(status(WRITER.credentials(&without)), Some(403));
     assert_eq!(status(WRITER.required_credentials(&empty)), Some(403));
+    assert_eq!(status(WRITER.required_credentials(&blank)), Some(403));
 
     let credentials = WRITER.required_credentials(&with).expect("credentials");
 
@@ -157,10 +166,12 @@ fn a_write_by_cookie_alone_needs_its_csrf_header() {
 
 #[test]
 fn an_empty_credential_does_not_lift_the_csrf_check_of_a_cookie_nor_ask_for_it() {
-    let beside_a_cookie: [Fields; 3] = [
+    let beside_a_cookie: [Fields; 5] = [
         &[("cookie", "sid=s1"), ("x-api-key", "")],
         &[("cookie", "sid=s1"), ("x-api-key", ""), ("x-api-key", "")],
         &[("cookie", "sid=s1"), ("authorization", "Bearer ")],
+        &[("cookie", "sid=s1"), ("x-api-key", ", ")],
+        &[("cookie", "sid=s1"), ("authorization", "Bearer ,")],
     ];
 
     for fields in beside_a_cookie {
@@ -206,7 +217,7 @@ fn a_test_builds_the_credentials_a_request_carries() {
         ("x-api-key", ""),
         ("x-csrf-token", "c1"),
     ]);
-    let built = Credentials::new([("session", "s1".to_owned()), ("apiKey", String::new())]);
+    let built = Credentials::new([("session", "s1".to_owned()), ("apiKey", ", ".to_owned())]);
 
     assert_eq!(carried(&built), [None, Some("s1"), None]);
     assert_eq!(built.csrf_token(), None);
