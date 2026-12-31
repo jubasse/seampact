@@ -120,11 +120,7 @@ impl<'run> ContractTables<'_, 'run> {
         let Some(names) = self.names.operations.get(operation.id.as_str()) else {
             return Ok(());
         };
-        let stem = names
-            .input
-            .strip_suffix("Input")
-            .unwrap_or(&names.input)
-            .to_owned();
+        let stem = names.stem().to_owned();
         let name = format!("operation{stem}");
         let version = self.version_header(operation, at);
         let idempotency = self.idempotency(operation, at);

@@ -18,6 +18,7 @@ use seampact_plan::validators::{
 };
 use seampact_target::{IrLocation, NotGeneratedForm, TargetFailure};
 
+pub(crate) use crate::checks_module::operation_reads::EarlyMember;
 use crate::checks_module::operation_reads::quoted_keys;
 use crate::go_file::GoImports;
 use crate::go_literal::string_literal;

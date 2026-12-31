@@ -1,10 +1,15 @@
 dir	crates/family-go/src/checks_module		
 file	crates/family-go/src/checks_module/operation_reads.rs	The method that reads the input of an operation: the four parts of a request, all their issues at once.
+sym	crates/family-go/src/checks_module/operation_reads.rs	EarlyCheck	struct	pub(crate)		The type a variable needs to hold a checked member, and the statements that check it.
+sym	crates/family-go/src/checks_module/operation_reads.rs	EarlyMember	enum	pub(crate)		A member of a request that is checked before the others, for a hook to read.
+sym	crates/family-go/src/checks_module/operation_reads.rs	IS_BODY_PRESENT	constant	private		
+sym	crates/family-go/src/checks_module/operation_reads.rs	ReadFunctions.early_check	method	pub(crate)		The check of `member` alone, one of the operation at `index` in the contract, whose converted value goes to `variable` and whose issues g...
 sym	crates/family-go/src/checks_module/operation_reads.rs	ReadFunctions.write_input_methods	method	pub		Writes the method `read` of the input of each operation, which checks the request and keeps what it holds.
 sym	crates/family-go/src/checks_module/operation_reads.rs	ReadPart	struct	private		A part of a request beside its body.
 sym	crates/family-go/src/checks_module/operation_reads.rs	SENT	constant	private		The variable of a body as it was sent.
-sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.body	method	private	9	
+sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.body	method	private	11	
 sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.body_with_proofs	method	private	2	Writes the checks of a body and of the proofs sent as its members, which no type of the package holds.
-sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.input	method	private	7	
-sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.params	method	private	8	
+sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.input	method	private	9	
+sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.params	method	private	10	
 sym	crates/family-go/src/checks_module/operation_reads.rs	quoted_keys	function	pub(super)	3	The names of `fields` in the JSON, as Go literals.
+sym	crates/family-go/src/checks_module/operation_reads.rs	write_object_check	function	private	3	Writes `statements`, which read the members of a body; one that is no object is refused once, for its type.

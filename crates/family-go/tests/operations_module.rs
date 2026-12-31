@@ -9,7 +9,7 @@ use seampact_family_go::{
     CheckFunctions, CloneFunctions, GoFramework, GoImports, GoNames, GoPackage, GoWriter,
     RUNTIME_PACKAGE, ReadFunctions, ServerPackage, contract_tables, errors_module, go_file,
     go_names, handlers_module, hooks_module, operations_module, rules_module, schemas_module,
-    write_new_checks,
+    steps_module, write_new_checks,
 };
 use seampact_ir::{ContractIr, SchemaId};
 use seampact_plan::server_forms::Refusals;
@@ -43,6 +43,7 @@ struct Printed {
     errors: String,
     functions: String,
     reads: String,
+    steps: String,
     doors: String,
     schemas: String,
     contracts: String,
@@ -61,10 +62,10 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
     clones.write_functions(&mut imports, &mut writer);
     checks.write_functions(&mut imports, &mut writer);
 
-    let (reads, principals) = printed_reads(ir, &names, &mut refusals)?;
-    let files = Printed {
-        doors: doors(ir, &names, &operations, &principals),
-        reads,
+    let mut files = Printed {
+        doors: String::new(),
+        reads: String::new(),
+        steps: String::new(),
         handlers: handlers_module(ir, &names, PACKAGE),
         hooks: hooks_module(ir, &names, PACKAGE, FRAMEWORK, &mut refusals),
         rules: rules_module(ir, &names, PACKAGE, &mut refusals),
@@ -81,16 +82,21 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
         )?,
         operations,
     };
+    let (reads, steps, principals) = printed_reads(ir, &names, &mut refusals)?;
+
+    files.doors = doors(ir, &names, &files.operations, &principals);
+    files.reads = reads;
+    files.steps = steps;
 
     Ok((files, refusals.into_refusals()))
 }
 
-/// The file of the functions that read a request, and the names of those that check a principal.
+/// The files of the functions that read a request and of the steps that call them, and the names of those that check a principal.
 fn printed_reads(
     ir: &ContractIr,
     names: &GoNames,
     refusals: &mut Refusals,
-) -> TestResult<(String, Vec<String>)> {
+) -> TestResult<(String, String, Vec<String>)> {
     let mut reads = ReadFunctions::try_new(ir, names, PACKAGE.schemas_path, refusals)?;
     let principal_schemas: IndexSet<&SchemaId> = ir
         .operations
@@ -106,13 +112,16 @@ fn printed_reads(
 
     let mut imports = GoImports::default();
     let mut writer = GoWriter::new();
+    let steps = steps_module(ir, names, PACKAGE, FRAMEWORK, &mut reads, refusals)?;
 
     if refusals.is_empty() {
         reads.write_input_methods(&mut imports, refusals, &mut writer)?;
         reads.write_functions(&mut imports, refusals, &mut writer)?;
     }
 
-    Ok((go_file(PACKAGE.name, &[], &imports, writer), principals))
+    let reads = go_file(PACKAGE.name, &[], &imports, writer);
+
+    Ok((reads, steps, principals))
 }
 
 /// The exported functions through which the tests of `go/familytest` reach the unexported methods.
@@ -121,6 +130,7 @@ fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[Strin
     let mut writer = GoWriter::new();
 
     imports.module(RUNTIME_PACKAGE);
+    imports.standard("net/http");
     write_new_checks(ir, names, &mut imports, &mut writer);
 
     writer.blank_line();
@@ -174,6 +184,23 @@ fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[Strin
                 body.line("input.read(x, issues)");
                 body.blank_line();
                 body.line("return input");
+            },
+        );
+
+        writer.blank_line();
+        writer.line(&format!(
+            "// Access{input} is the {input} of a request once the hooks let its caller through."
+        ));
+        writer.block(
+            &format!(
+                "func Access{input}(c *http.Request, x *seampact.Exchange, hooks Hooks) ({input}, error)"
+            ),
+            |body| {
+                body.line(&format!("var input {input}"));
+                body.blank_line();
+                body.line("err := input.access(c, x, hooks)");
+                body.blank_line();
+                body.line("return input, err");
             },
         );
 
@@ -463,6 +490,7 @@ fn the_committed_package_has_every_call() -> TestResult {
     familytest::assert_committed("calls/contracts.go", &files.contracts)?;
     familytest::assert_committed("calls/functions.go", &files.functions)?;
     familytest::assert_committed("calls/reads.go", &files.reads)?;
+    familytest::assert_committed("calls/steps.go", &files.steps)?;
     familytest::assert_committed("calls/doors.go", &files.doors)?;
     familytest::assert_committed("calls/schemas/schemas.go", &files.schemas)
 }

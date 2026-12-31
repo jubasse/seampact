@@ -4,6 +4,7 @@ package calls
 
 import (
 	"errors"
+	"net/http"
 
 	"github.com/jubasse/seampact/go/seampact/v2"
 )
@@ -70,6 +71,15 @@ func ReadArchiveTaskInput(x *seampact.Exchange, issues *seampact.Issues) Archive
 	return input
 }
 
+// AccessArchiveTaskInput is the ArchiveTaskInput of a request once the hooks let its caller through.
+func AccessArchiveTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ArchiveTaskInput, error) {
+	var input ArchiveTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyArchiveTaskResult is the reply of a ArchiveTaskResult.
 func ReplyArchiveTaskResult(result ArchiveTaskResult) (seampact.Reply, error) {
 	return result.archiveTaskResult()
@@ -82,6 +92,15 @@ func ReadAssignTaskInput(x *seampact.Exchange, issues *seampact.Issues) AssignTa
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessAssignTaskInput is the AssignTaskInput of a request once the hooks let its caller through.
+func AccessAssignTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (AssignTaskInput, error) {
+	var input AssignTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
 }
 
 // ReplyAssignTaskResult is the reply of a AssignTaskResult.
@@ -98,6 +117,15 @@ func ReadCreateTaskInput(x *seampact.Exchange, issues *seampact.Issues) CreateTa
 	return input
 }
 
+// AccessCreateTaskInput is the CreateTaskInput of a request once the hooks let its caller through.
+func AccessCreateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (CreateTaskInput, error) {
+	var input CreateTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyCreateTaskResult is the reply of a CreateTaskResult.
 func ReplyCreateTaskResult(result CreateTaskResult) (seampact.Reply, error) {
 	return result.createTaskResult()
@@ -110,6 +138,15 @@ func ReadDeleteDraftInput(x *seampact.Exchange, issues *seampact.Issues) DeleteD
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessDeleteDraftInput is the DeleteDraftInput of a request once the hooks let its caller through.
+func AccessDeleteDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (DeleteDraftInput, error) {
+	var input DeleteDraftInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
 }
 
 // ReplyDeleteDraftResult is the reply of a DeleteDraftResult.
@@ -126,6 +163,15 @@ func ReadGetChannelInput(x *seampact.Exchange, issues *seampact.Issues) GetChann
 	return input
 }
 
+// AccessGetChannelInput is the GetChannelInput of a request once the hooks let its caller through.
+func AccessGetChannelInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetChannelInput, error) {
+	var input GetChannelInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyGetChannelResult is the reply of a GetChannelResult.
 func ReplyGetChannelResult(result GetChannelResult) (seampact.Reply, error) {
 	return result.getChannelResult()
@@ -140,6 +186,15 @@ func ReadGetDraftInput(x *seampact.Exchange, issues *seampact.Issues) GetDraftIn
 	return input
 }
 
+// AccessGetDraftInput is the GetDraftInput of a request once the hooks let its caller through.
+func AccessGetDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetDraftInput, error) {
+	var input GetDraftInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyGetDraftResult is the reply of a GetDraftResult.
 func ReplyGetDraftResult(result GetDraftResult) (seampact.Reply, error) {
 	return result.getDraftResult()
@@ -152,6 +207,15 @@ func ReadGetPreferencesInput(x *seampact.Exchange, issues *seampact.Issues) GetP
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessGetPreferencesInput is the GetPreferencesInput of a request once the hooks let its caller through.
+func AccessGetPreferencesInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetPreferencesInput, error) {
+	var input GetPreferencesInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
 }
 
 // ReplyGetPreferencesResult is the reply of a GetPreferencesResult.
@@ -173,6 +237,15 @@ func ReadGetTaskInput(x *seampact.Exchange, issues *seampact.Issues) GetTaskInpu
 	return input
 }
 
+// AccessGetTaskInput is the GetTaskInput of a request once the hooks let its caller through.
+func AccessGetTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetTaskInput, error) {
+	var input GetTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyGetTaskResult is the reply of a GetTaskResult.
 func ReplyGetTaskResult(result GetTaskResult) (seampact.Reply, error) {
 	return result.getTaskResult()
@@ -185,6 +258,15 @@ func ReadGetTasksBatchInput(x *seampact.Exchange, issues *seampact.Issues) GetTa
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessGetTasksBatchInput is the GetTasksBatchInput of a request once the hooks let its caller through.
+func AccessGetTasksBatchInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetTasksBatchInput, error) {
+	var input GetTasksBatchInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
 }
 
 // ReplyGetTasksBatchResult is the reply of a GetTasksBatchResult.
@@ -201,6 +283,15 @@ func ReadHealthInput(x *seampact.Exchange, issues *seampact.Issues) HealthInput 
 	return input
 }
 
+// AccessHealthInput is the HealthInput of a request once the hooks let its caller through.
+func AccessHealthInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (HealthInput, error) {
+	var input HealthInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyHealthResult is the reply of a HealthResult.
 func ReplyHealthResult(result HealthResult) (seampact.Reply, error) {
 	return result.healthResult()
@@ -213,6 +304,15 @@ func ReadListChannelsInput(x *seampact.Exchange, issues *seampact.Issues) ListCh
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessListChannelsInput is the ListChannelsInput of a request once the hooks let its caller through.
+func AccessListChannelsInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ListChannelsInput, error) {
+	var input ListChannelsInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
 }
 
 // ReplyListChannelsResult is the reply of a ListChannelsResult.
@@ -234,6 +334,15 @@ func ReadListTasksInput(x *seampact.Exchange, issues *seampact.Issues) ListTasks
 	return input
 }
 
+// AccessListTasksInput is the ListTasksInput of a request once the hooks let its caller through.
+func AccessListTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ListTasksInput, error) {
+	var input ListTasksInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyListTasksResult is the reply of a ListTasksResult.
 func ReplyListTasksResult(result ListTasksResult) (seampact.Reply, error) {
 	return result.listTasksResult()
@@ -253,6 +362,15 @@ func ReadPaymentsInput(x *seampact.Exchange, issues *seampact.Issues) PaymentsIn
 	return input
 }
 
+// AccessPaymentsInput is the PaymentsInput of a request once the hooks let its caller through.
+func AccessPaymentsInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (PaymentsInput, error) {
+	var input PaymentsInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyPaymentsResult is the reply of a PaymentsResult.
 func ReplyPaymentsResult(result PaymentsResult) (seampact.Reply, error) {
 	return result.paymentsResult()
@@ -267,6 +385,15 @@ func ReadPurgeTaskInput(x *seampact.Exchange, issues *seampact.Issues) PurgeTask
 	return input
 }
 
+// AccessPurgeTaskInput is the PurgeTaskInput of a request once the hooks let its caller through.
+func AccessPurgeTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (PurgeTaskInput, error) {
+	var input PurgeTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyPurgeTaskResult is the reply of a PurgeTaskResult.
 func ReplyPurgeTaskResult(result PurgeTaskResult) (seampact.Reply, error) {
 	return result.purgeTaskResult()
@@ -279,6 +406,15 @@ func ReadSearchTasksInput(x *seampact.Exchange, issues *seampact.Issues) SearchT
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessSearchTasksInput is the SearchTasksInput of a request once the hooks let its caller through.
+func AccessSearchTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (SearchTasksInput, error) {
+	var input SearchTasksInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
 }
 
 // ReplySearchTasksResult is the reply of a SearchTasksResult.
@@ -300,6 +436,15 @@ func ReadUpdatePreferencesInput(x *seampact.Exchange, issues *seampact.Issues) U
 	return input
 }
 
+// AccessUpdatePreferencesInput is the UpdatePreferencesInput of a request once the hooks let its caller through.
+func AccessUpdatePreferencesInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (UpdatePreferencesInput, error) {
+	var input UpdatePreferencesInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyUpdatePreferencesResult is the reply of a UpdatePreferencesResult.
 func ReplyUpdatePreferencesResult(result UpdatePreferencesResult) (seampact.Reply, error) {
 	return result.updatePreferencesResult()
@@ -312,6 +457,15 @@ func ReadUpdateTaskInput(x *seampact.Exchange, issues *seampact.Issues) UpdateTa
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessUpdateTaskInput is the UpdateTaskInput of a request once the hooks let its caller through.
+func AccessUpdateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (UpdateTaskInput, error) {
+	var input UpdateTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
 }
 
 // ReplyUpdateTaskResult is the reply of a UpdateTaskResult.

@@ -54,6 +54,13 @@ pub struct OperationNames {
     pub responses: IndexMap<i64, ResponseNames>,
 }
 
+impl OperationNames {
+    /// The words of the operation, as its types and its contract variables hold them.
+    pub(crate) fn stem(&self) -> &str {
+        self.input.strip_suffix("Input").unwrap_or(&self.input)
+    }
+}
+
 /// A struct and its fields.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MemberNames {

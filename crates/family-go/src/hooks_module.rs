@@ -1,6 +1,7 @@
 //! The file of the hooks the app answers: one method per identity, right, rule and scope the operations use, and the
 //! struct each is asked with.
 
+use indexmap::IndexMap;
 use seampact_code_model::{
     AccessPresence, RequirementMember, RequirementName, identity_of, is_nullable, principal_facts,
     refuse_other_scopes, refuse_scope_sources, refuse_several_principals, requirement_declarations,
@@ -32,8 +33,8 @@ use crate::struct_member::{StructMember, write_struct};
 /// The interface the app implements.
 pub(crate) const HOOKS_INTERFACE: &str = "Hooks";
 
-const CREDENTIALS_FIELD: &str = "Credentials";
-const RAW_BODY_FIELD: &str = "RawBody";
+pub(crate) const CREDENTIALS_FIELD: &str = "Credentials";
+pub(crate) const RAW_BODY_FIELD: &str = "RawBody";
 const DECISION: &str = "seampact.Decision";
 const RESOLVED_SCOPE: &str = "seampact.ResolvedScope";
 
@@ -57,11 +58,7 @@ pub fn hooks_module(
         refusals,
         imports: GoImports::default(),
     };
-    let mut hooks = module.identities();
-
-    hooks.extend(module.requirements());
-    hooks.extend(module.scopes());
-
+    let hooks = module.hooks();
     let mut imports = module.imports;
     let mut writer = GoWriter::new();
 
@@ -91,11 +88,60 @@ pub fn hooks_module(
             &mut imports,
             &hook.names.request,
             &[comment],
-            hook.members,
+            hook.members.into_iter().map(|asked| asked.member).collect(),
         );
     }
 
     go_file(package.name, &[], &imports, writer)
+}
+
+/// The fields of what each hook is asked with, by the name of its request, for the code that asks it.
+///
+/// [`hooks_module`] reports the forms refused here.
+pub(crate) fn asked_fields(
+    ir: &ContractIr,
+    names: &GoNames,
+    schemas_path: &str,
+    refusals: &mut Refusals,
+) -> IndexMap<String, Vec<AskedField>> {
+    let mut module = HooksModule {
+        ir,
+        names,
+        types: GoTypes::beside_schemas(ir, names, schemas_path),
+        schemas_path,
+        sensitive: SensitiveSchemas::of(ir),
+        refusals,
+        imports: GoImports::default(),
+    };
+
+    module
+        .hooks()
+        .into_iter()
+        .map(|hook| {
+            let fields = hook.members.into_iter().map(|asked| AskedField {
+                name: asked.member.printed.field,
+                type_text: asked.member.field.type_text,
+                presence: asked.presence,
+            });
+
+            (hook.names.request.clone(), fields.collect())
+        })
+        .collect()
+}
+
+/// A field of what a hook is asked with.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct AskedField {
+    pub(crate) name: String,
+    pub(crate) type_text: String,
+    /// Whether each operation that asks the hook gives it.
+    pub(crate) presence: AccessPresence,
+}
+
+/// A member of a request, with whether each operation that asks the hook gives it.
+struct AskedMember {
+    member: StructMember,
+    presence: AccessPresence,
 }
 
 /// A method of the interface.
@@ -107,7 +153,7 @@ struct Hook<'run> {
     /// The types of the errors it denies with.
     denials: Vec<&'run str>,
     answer: String,
-    members: Vec<StructMember>,
+    members: Vec<AskedMember>,
 }
 
 impl Hook<'_> {
@@ -147,6 +193,15 @@ struct Caller {
 
 // A hook `GoNames` lacks was refused there.
 impl<'run> HooksModule<'_, 'run> {
+    fn hooks(&mut self) -> Vec<Hook<'run>> {
+        let mut hooks = self.identities();
+
+        hooks.extend(self.requirements());
+        hooks.extend(self.scopes());
+
+        hooks
+    }
+
     fn identities(&mut self) -> Vec<Hook<'run>> {
         let ir = self.ir;
         let mut hooks = Vec::new();
@@ -261,7 +316,7 @@ impl<'run> HooksModule<'_, 'run> {
         hooks
     }
 
-    fn credentials(&mut self) -> StructMember {
+    fn credentials(&mut self) -> AskedMember {
         self.imports.module(RUNTIME_PACKAGE);
 
         member(
@@ -273,7 +328,7 @@ impl<'run> HooksModule<'_, 'run> {
         )
     }
 
-    fn raw_body(&mut self, signed: &SignedIdentity, at: &IrLocation) -> StructMember {
+    fn raw_body(&mut self, signed: &SignedIdentity, at: &IrLocation) -> AskedMember {
         read_signature_scheme(
             self.ir,
             &signed.signed,
@@ -290,7 +345,7 @@ impl<'run> HooksModule<'_, 'run> {
         )
     }
 
-    fn scope_members(&mut self, id: &str, scope: &Scope) -> Vec<StructMember> {
+    fn scope_members(&mut self, id: &str, scope: &Scope) -> Vec<AskedMember> {
         let at = IrLocation::root().below(&["scopes", id]);
         let operations: Vec<&Operation> = self
             .ir
@@ -327,7 +382,7 @@ impl<'run> HooksModule<'_, 'run> {
         members
     }
 
-    fn right_members(&mut self, asked: &RequirementName<'run>, right: &Right) -> Vec<StructMember> {
+    fn right_members(&mut self, asked: &RequirementName<'run>, right: &Right) -> Vec<AskedMember> {
         let id = asked.name.as_str();
         let at = IrLocation::root().below(&["rights", id]);
         let asks = right_asks(self.ir, id);
@@ -377,7 +432,7 @@ impl<'run> HooksModule<'_, 'run> {
         members
     }
 
-    fn rule_members(&mut self, asked: &RequirementName<'run>, rule: &Rule) -> Vec<StructMember> {
+    fn rule_members(&mut self, asked: &RequirementName<'run>, rule: &Rule) -> Vec<AskedMember> {
         let id = asked.name.as_str();
         let at = IrLocation::root().below(&["rules", id]);
         let has_params = AccessPresence::always_if(
@@ -416,7 +471,7 @@ impl<'run> HooksModule<'_, 'run> {
     }
 
     /// The proof a rule reads from the body; no server reads one from another place.
-    fn proof(&mut self, proof: &RuleProof, at: &IrLocation) -> Option<StructMember> {
+    fn proof(&mut self, proof: &RuleProof, at: &IrLocation) -> Option<AskedMember> {
         match &proof.r#in {
             ProofPlacement::Body => {
                 let comment = if is_nullable(&proof.schema) {
@@ -434,8 +489,8 @@ impl<'run> HooksModule<'_, 'run> {
                 );
 
                 // A proof is a secret, such as a password, whether or not its schema says so.
-                member.printed.display = MemberDisplay::Redacted;
-                member.leads_to_a_secret = true;
+                member.member.printed.display = MemberDisplay::Redacted;
+                member.member.leads_to_a_secret = true;
 
                 return Some(member);
             }
@@ -457,7 +512,7 @@ impl<'run> HooksModule<'_, 'run> {
         &mut self,
         asked: &RequirementName<'_>,
         presence: AccessPresence,
-    ) -> Option<StructMember> {
+    ) -> Option<AskedMember> {
         let params = asked.params.as_ref()?;
         let type_name = self
             .types
@@ -482,16 +537,17 @@ impl<'run> HooksModule<'_, 'run> {
 
         self.imports.module(self.schemas_path);
 
-        Some(StructMember {
-            leads_to_a_secret: is_secret,
-            ..member(
-                PARAMS_FIELD,
-                "params",
-                format!("{pointer}{SCHEMAS_PACKAGE}.{type_name}"),
-                display,
-                comment,
-            )
-        })
+        let mut params = member(
+            PARAMS_FIELD,
+            "params",
+            format!("{pointer}{SCHEMAS_PACKAGE}.{type_name}"),
+            display,
+            comment,
+        );
+
+        params.member.leads_to_a_secret = is_secret;
+
+        Some(params.given(presence))
     }
 
     fn principal(
@@ -500,20 +556,22 @@ impl<'run> HooksModule<'_, 'run> {
         id: &str,
         operations: &[&Operation],
         at: &IrLocation,
-    ) -> Option<StructMember> {
+    ) -> Option<AskedMember> {
         let caller = self.caller(kind, id, operations, at)?;
         let (pointer, comment) = match caller.presence {
             AccessPresence::Always => ("", "is the caller."),
             AccessPresence::Sometimes => ("*", "is the caller, nil for a guest."),
         };
 
-        Some(member(
+        let principal = member(
             PRINCIPAL_FIELD,
             "principal",
             format!("{pointer}{SCHEMAS_PACKAGE}.{}", caller.type_name),
             MemberDisplay::Redacted,
             comment,
-        ))
+        );
+
+        Some(principal.given(caller.presence))
     }
 
     /// The caller of `operations`, which ask the declaration `id` of the `kind` given; none when they are all public.
@@ -548,14 +606,14 @@ impl<'run> HooksModule<'_, 'run> {
         })
     }
 
-    fn operation_scopes(&mut self, operations: &[&Operation]) -> Vec<StructMember> {
+    fn operation_scopes(&mut self, operations: &[&Operation]) -> Vec<AskedMember> {
         let resolved: Vec<Vec<&str>> = operations.iter().copied().map(scope_ids).collect();
 
         self.resolved_scopes(&resolved)
     }
 
     /// A member per scope of `resolved`, a list per operation.
-    fn resolved_scopes(&mut self, resolved: &[Vec<&str>]) -> Vec<StructMember> {
+    fn resolved_scopes(&mut self, resolved: &[Vec<&str>]) -> Vec<AskedMember> {
         let mut members = Vec::new();
 
         for (scope_id, presence) in scope_presences(resolved) {
@@ -572,13 +630,15 @@ impl<'run> HooksModule<'_, 'run> {
             };
 
             self.imports.module(RUNTIME_PACKAGE);
-            members.push(member(
+            let scope = member(
                 field,
                 scope_id,
                 format!("{pointer}{RESOLVED_SCOPE}"),
                 MemberDisplay::Redacted,
                 &comment,
-            ));
+            );
+
+            members.push(scope.given(presence));
         }
 
         members
@@ -593,7 +653,7 @@ impl<'run> HooksModule<'_, 'run> {
         presence: AccessPresence,
         at: &IrLocation,
         comment: &str,
-    ) -> StructMember {
+    ) -> AskedMember {
         let type_text = match presence {
             AccessPresence::Always => {
                 self.types
@@ -606,7 +666,7 @@ impl<'run> HooksModule<'_, 'run> {
         };
         let held = StructMember::holding(field, type_text, type_use, &self.sensitive);
 
-        with_text(held, log_key, comment)
+        with_text(held, log_key, comment).given(presence)
     }
 
     fn decision(&mut self) -> String {
@@ -625,7 +685,7 @@ impl<'run> HooksModule<'_, 'run> {
     }
 }
 
-fn operation_member() -> StructMember {
+fn operation_member() -> AskedMember {
     member(
         OPERATION_FIELD,
         "operation",
@@ -642,7 +702,7 @@ fn member(
     type_text: String,
     display: MemberDisplay,
     comment: &str,
-) -> StructMember {
+) -> AskedMember {
     with_text(
         StructMember::new(field, type_text, display),
         log_key,
@@ -650,9 +710,18 @@ fn member(
     )
 }
 
-fn with_text(mut member: StructMember, log_key: &str, comment: &str) -> StructMember {
+fn with_text(mut member: StructMember, log_key: &str, comment: &str) -> AskedMember {
     member.field.comment = vec![format!("// {} {comment}", member.printed.field)];
     log_key.clone_into(&mut member.printed.log_key);
 
-    member
+    AskedMember {
+        member,
+        presence: AccessPresence::Always,
+    }
+}
+
+impl AskedMember {
+    fn given(self, presence: AccessPresence) -> Self {
+        Self { presence, ..self }
+    }
 }

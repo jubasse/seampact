@@ -27,6 +27,7 @@ mod reached_schemas;
 mod redaction;
 mod rules_module;
 mod schemas_module;
+mod steps_module;
 mod struct_member;
 mod value_walk;
 
@@ -51,4 +52,5 @@ pub use operation_names::{MemberNames, OperationNames, ResponseNames};
 pub use operations_module::{ServerPackage, operations_module};
 pub use rules_module::rules_module;
 pub use schemas_module::schemas_module;
+pub use steps_module::steps_module;
 pub use value_walk::Place;
