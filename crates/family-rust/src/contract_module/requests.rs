@@ -236,7 +236,8 @@ impl ContractModule<'_> {
 }
 
 /// Whether a value of `type_use` is one text, sent as it is.
-pub(super) fn is_one_text(type_use: &TypeUse) -> bool {
+#[must_use]
+pub fn is_one_text(type_use: &TypeUse) -> bool {
     match type_use {
         TypeUse::Scalar(scalar) => scalar.r#type == ScalarType::String,
         TypeUse::Enum(_) => true,

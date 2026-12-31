@@ -19,7 +19,7 @@ sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.p
 sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.proof_readers	method	private	2	Writes, for each rule of `operation` with a proof, the function that reads the proof alone: the rule is asked before the body is validated.
 sym	crates/family-rust/src/validate_module/operation_readers.rs	ValidateModule.refuse_nullable_body_with_proofs	method	private	2	The proofs are read from the members of the body: a `null` body would be accepted without them.
 sym	crates/family-rust/src/validate_module/operation_readers.rs	object_of	function	private	6	
-sym	crates/family-rust/src/validate_module/operation_readers.rs	path_params_of_hooks	function	private	2	The path parameters the hooks of `operation` are asked with: the ids of its scopes, and the subjects of its rights, those on a member of ...
+sym	crates/family-rust/src/validate_module/operation_readers.rs	path_params_of_hooks	function	private	2	The path parameters the hooks of `operation` are asked with: the ids of its scopes, the subjects of its rights, those on a member of the ...
 sym	crates/family-rust/src/validate_module/operation_readers.rs	rules_with_proofs	function	private	2	The rules `operation` asks with a proof, each once, with the name of the proof.
 sym	crates/family-rust/src/validate_module/operation_readers.rs	write_body_read	function	private	2	
 sym	crates/family-rust/src/validate_module/operation_readers.rs	write_broken_call	function	private	3	

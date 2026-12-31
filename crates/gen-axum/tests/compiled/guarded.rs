@@ -4,6 +4,7 @@
 use std::collections::HashMap;
 use std::error::Error;
 use std::sync::{Arc, Mutex};
+use std::time::Duration;
 
 use axum::Router;
 use axum::body::{Body, to_bytes};
@@ -12,7 +13,7 @@ use seampact_axum::Options;
 use seampact_runtime::{
     Authentication, BoxError, ClaimId, Decision, FieldDirection, IdempotencyBegin,
     IdempotencyClaim, IdempotencyStore, Purpose, RequestPart, ScopeResolution, StoredReply,
-    UnexpectedError, Violation,
+    ThrottleBucket, UnexpectedError, Violation,
 };
 use serde_json::{Value, json};
 use served_api::guarded::handlers::*;
@@ -21,7 +22,7 @@ use served_api::guarded::operations::*;
 use served_api::guarded::router::router;
 use served_api::guarded::rules::{InputRuleResult, TasksInputRules};
 use served_api::guarded::schemas::{
-    ApiForbiddenParams, Channel, Role, Task, TaskState, UserPrincipal,
+    ApiForbiddenParams, ApiRateLimitedParams, Channel, Role, Task, TaskState, UserPrincipal,
 };
 use tokio::sync::Notify;
 use tower::ServiceExt;
@@ -50,6 +51,12 @@ const READ_ONLY: &str = "the read-only channel";
 const ROLELESS: &str = "the roleless channel";
 const EDITED: &str = "the edited channel";
 const ADA: &str = "00000000-0000-4000-8000-000000000001";
+/// A caller who has a team.
+const GRACE: &str = "00000000-0000-4000-8000-000000000003";
+/// A caller whose bucket is full.
+const THROTTLED: &str = "00000000-0000-4000-8000-000000000029";
+/// A caller whose bucket the app cannot read.
+const UNCOUNTED: &str = "00000000-0000-4000-8000-000000000050";
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -58,6 +65,8 @@ type TestResult = Result<(), Box<dyn Error>>;
 struct Shared {
     /// What the hooks that follow the authentication were asked, and the failures the last one heard.
     asked: Mutex<Vec<String>>,
+    /// The buckets the throttle rule was asked with.
+    buckets: Mutex<Vec<ThrottleBucket>>,
     /// The titles the handlers were given.
     handled: Mutex<Vec<String>>,
     /// Told when a handler waits.
@@ -206,6 +215,14 @@ impl TasksEndpoints for App {
         let channel = context.channel_scope.channel_name;
 
         Ok(task(input.path.task_id, format!("for {assignee} in {channel}")).into())
+    }
+
+    async fn tally(
+        &self,
+        _: TallyContext<Membership>,
+        input: TallyInput,
+    ) -> Result<TallyResult, TallyErrors> {
+        Ok(task(input.path.task_id, "counted".to_owned()).into())
     }
 
     async fn create_task(
@@ -364,6 +381,7 @@ impl TasksHooks for Hooks {
         match token {
             Some(user_id) => Authentication::Authenticated(UserPrincipal {
                 user_id: user_id.to_owned(),
+                team: (user_id == GRACE).then(|| "red".to_owned()),
             }),
             None => Authentication::Denied(UserDenial::ApiUnauthenticated),
         }
@@ -445,6 +463,24 @@ impl TasksHooks for Hooks {
 
         match request.proof {
             "expired" => Decision::Deny(RuleRecentAuthDenial::ApiReauthenticationRequired),
+            _ => Decision::Allow,
+        }
+    }
+
+    async fn decide_rule_throttle(
+        &self,
+        request: DecideRuleThrottle<'_, Membership>,
+    ) -> Decision<RuleThrottleDenial> {
+        self.hear(format!("throttle {}", request.bucket.id));
+        add(&self.shared.buckets, request.bucket.clone());
+
+        match request.principal.map(|principal| principal.user_id.as_str()) {
+            Some(THROTTLED) => {
+                Decision::Deny(RuleThrottleDenial::ApiRateLimited(ApiRateLimitedParams {
+                    retry_after_ms: 1500,
+                }))
+            }
+            Some(UNCOUNTED) => Decision::Internal("the counters are gone".into()),
             _ => Decision::Allow,
         }
     }
@@ -731,6 +767,7 @@ async fn the_outermost_scope_is_resolved_first_and_lent_to_the_next() -> TestRes
 
 const CHANNEL_ASKED: &str = "false channel 01 for 01 in None";
 const ROLES_ASKED: &str = "roles [Owner, Editor]";
+const THROTTLE_ASKED: &str = "throttle write";
 const NEW_EFFORT_ASKED: &str = "roles [Owner] to send /effort";
 const TITLE_ASKED: &str = "roles [Owner] to send /title";
 
@@ -992,11 +1029,11 @@ async fn the_right_of_a_restricted_member_is_asked_when_it_is_sent() -> TestResu
     let not_sent = answer("POST", &format!("{EDITED_CHANNEL}/tasks"), without_effort).await?;
 
     assert_eq!(owner.status, 201, "{}", owner.body);
-    assert_eq!(owner.asked[1..], [ROLES_ASKED, NEW_EFFORT_ASKED]);
+    assert_eq!(owner.asked[1..], [THROTTLE_ASKED, ROLES_ASKED, NEW_EFFORT_ASKED]);
     assert_member_refused(&editor, "/effort");
-    assert_eq!(editor.asked[1..], [ROLES_ASKED, NEW_EFFORT_ASKED]);
+    assert_eq!(editor.asked[1..], [THROTTLE_ASKED, ROLES_ASKED, NEW_EFFORT_ASKED]);
     assert_eq!(not_sent.status, 201, "{}", not_sent.body);
-    assert_eq!(not_sent.asked[1..], [ROLES_ASKED]);
+    assert_eq!(not_sent.asked[1..], [THROTTLE_ASKED, ROLES_ASKED]);
 
     Ok(())
 }
@@ -1018,10 +1055,10 @@ async fn the_right_of_a_restricted_member_is_asked_once_when_an_item_of_a_list_b
     let not_sent = answer("POST", &path, without_effort).await?;
 
     assert_eq!(owner.status, 201, "{}", owner.body);
-    assert_eq!(owner.asked[1..], [ROLES_ASKED, NEW_EFFORT_ASKED]);
+    assert_eq!(owner.asked[1..], [THROTTLE_ASKED, ROLES_ASKED, NEW_EFFORT_ASKED]);
     assert_member_refused(&editor, "/effort");
     assert_eq!(not_sent.status, 201, "{}", not_sent.body);
-    assert_eq!(not_sent.asked[1..], [ROLES_ASKED]);
+    assert_eq!(not_sent.asked[1..], [THROTTLE_ASKED, ROLES_ASKED]);
 
     Ok(())
 }
@@ -1040,7 +1077,7 @@ async fn a_restricted_member_is_refused_between_the_400_of_the_body_and_the_rule
     let issue = json!({ "pointer": "/title", "rule": "required" });
 
     assert_refused(&wrong_body, 400, "api.schema_invalid", Some(issue));
-    assert_eq!(wrong_body.asked[1..], [ROLES_ASKED]);
+    assert_eq!(wrong_body.asked[1..], [THROTTLE_ASKED, ROLES_ASKED]);
     assert_member_refused(&frozen, "/effort");
     assert_eq!(only_frozen.status, 400, "{}", only_frozen.body);
 
@@ -1075,6 +1112,141 @@ async fn a_hook_of_a_restricted_member_that_fails_is_the_500() -> TestResult {
 
     assert_refused(&answer, 500, "api.internal", None);
     assert!(!answer.body.to_string().contains("effort"));
+
+    Ok(())
+}
+
+/// The keys the Node server's `authorizeRequest` gave its decide hook for the same api, buckets, sources and values:
+/// `write` for `ADA` and for a guest, `tally` for `ADA` and for `GRACE`, on `CHANNEL` and `TASK`.
+const NODE_WRITE_KEY_OF_ADA: &str =
+    "aed64bbf90872b4ff10a3b72fc989a8b403ff5b07dd90a2371446c1b0d5ea4f4";
+const NODE_WRITE_KEY_OF_A_GUEST: &str =
+    "de08692c567cc9158ec86676a1dec95606132002ac00cb6310980fff74840dd5";
+const NODE_TALLY_KEY_OF_ADA: &str =
+    "c772c45a4416d7fa806a8b1a6476f5403c3187aa075ced4d178c44abd553e403";
+const NODE_TALLY_KEY_OF_GRACE: &str =
+    "cb2d9efd3265b13ccd96c0c4fe6b4e8243a596145aa5569dc2e69598a875be9b";
+
+fn bucket(id: &'static str, key: &str, limits: Option<(u64, u64)>) -> ThrottleBucket {
+    ThrottleBucket {
+        id,
+        key: key.to_owned(),
+        limit: limits.map(|(limit, _)| limit),
+        window: limits.map(|(_, window_ms)| Duration::from_millis(window_ms)),
+    }
+}
+
+/// The answer to `user_id`, who tallies `task` of `CHANNEL`, and the bucket the hook got.
+async fn tally(
+    user_id: &str,
+    task: &str,
+) -> Result<(Answer, Vec<ThrottleBucket>), Box<dyn Error>> {
+    let served = Served::start()?;
+    let bearer = bearer(user_id);
+    let headers = [("authorization", bearer.as_str()), KEY];
+    let body = Some(json!({ "userId": ADA }));
+    let answer = served
+        .send("POST", &format!("{CHANNEL}{task}/tally"), &headers, body)
+        .await?;
+
+    Ok((answer, copy_of(&served.shared.buckets)))
+}
+
+#[tokio::test]
+async fn a_throttle_is_asked_with_the_bucket_of_the_caller() -> TestResult {
+    let served = Served::start()?;
+    let answer = served.create("Counted").await?;
+
+    assert_eq!(answer.status, 201, "{}", answer.body);
+    assert_eq!(
+        answer.asked,
+        [CHANNEL_ASKED, THROTTLE_ASKED, ROLES_ASKED]
+    );
+    assert_eq!(
+        copy_of(&served.shared.buckets),
+        [bucket("write", NODE_WRITE_KEY_OF_ADA, Some((60, 60_000)))]
+    );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_full_bucket_is_the_429_with_its_delay_and_the_next_requirement_is_not_asked()
+-> TestResult {
+    let served = Served::start()?;
+    let bearer = bearer(THROTTLED);
+    let headers = [("authorization", bearer.as_str()), KEY];
+    let body = Some(json!({ "title": "Too many" }));
+    let answer = served
+        .send("POST", &format!("{CHANNEL}/tasks"), &headers, body)
+        .await?;
+
+    assert_refused(&answer, 429, "api.rate_limited", None);
+    assert_eq!(answer.header("retry-after"), Some("2"));
+    assert_eq!(answer.asked[1..], [THROTTLE_ASKED]);
+    assert_eq!(served.handled(), [""; 0]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_throttle_hook_that_fails_is_the_500() -> TestResult {
+    let (answer, _) = tally(UNCOUNTED, TASK).await?;
+
+    assert_refused(&answer, 500, "api.internal", None);
+    assert!(!answer.text.contains("counters"), "{}", answer.text);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_bucket_counts_the_path_the_scope_and_the_members_of_the_caller() -> TestResult {
+    let encoded = TASK.replacen("/2", "/%32", 1);
+    let (answer, of_ada) = tally(ADA, &encoded).await?;
+    let (_, of_grace) = tally(GRACE, TASK).await?;
+
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    assert_eq!(of_ada, [bucket("tally", NODE_TALLY_KEY_OF_ADA, None)]);
+    assert_eq!(of_grace, [bucket("tally", NODE_TALLY_KEY_OF_GRACE, None)]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_wrong_path_value_is_refused_before_its_bucket_is_asked() -> TestResult {
+    let (answer, buckets) = tally(ADA, "/tasks/none").await?;
+
+    assert_eq!(answer.status, 400, "{}", answer.body);
+    assert_eq!(answer.body["issues"][0]["pointer"], "/taskId");
+    assert_eq!(buckets, []);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_guest_counts_as_null() -> TestResult {
+    let served = Served::start()?;
+    let bearer = bearer(ADA);
+    let body = || Some(json!({ "title": "More tea" }));
+    let as_ada = [("authorization", bearer.as_str()), KEY];
+
+    for headers in [&[KEY][..], &as_ada] {
+        let answer = served
+            .send("POST", "/v1/suggestions", headers, body())
+            .await?;
+
+        assert_eq!(answer.status, 201, "{}", answer.body);
+    }
+
+    let limits = Some((60, 60_000));
+
+    assert_eq!(
+        copy_of(&served.shared.buckets),
+        [
+            bucket("write", NODE_WRITE_KEY_OF_A_GUEST, limits),
+            bucket("write", NODE_WRITE_KEY_OF_ADA, limits)
+        ]
+    );
 
     Ok(())
 }

@@ -25,6 +25,7 @@ sym	crates/gen-axum/src/router_module.rs	REQUEST_VIEW	constant	pub		The type thr
 sym	crates/gen-axum/src/router_module.rs	ROUTER_DOC	constant	private		
 sym	crates/gen-axum/src/router_module.rs	STORE_DOC	constant	private		
 sym	crates/gen-axum/src/router_module.rs	access_steps	module	private		
+sym	crates/gen-axum/src/router_module.rs	asked_bucket	module	private		
 sym	crates/gen-axum/src/router_module.rs	planned_route	module	private		
 sym	crates/gen-axum/src/router_module.rs	positional_path	function	private	2	`path` with its parameters named `{p1}`, `{p2}`.
 sym	crates/gen-axum/src/router_module.rs	route_steps	module	private		

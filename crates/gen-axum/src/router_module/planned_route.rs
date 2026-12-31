@@ -8,7 +8,7 @@ use seampact_family_rust::{
 };
 use seampact_ir::{
     Access, ContractIr, Direction, HttpMethod, Idempotency, Identity, IdentityId, Operation,
-    RefusedCredential, Requirement, ValueSourceIn,
+    RefusedCredential, ValueSourceIn,
 };
 use seampact_plan::server_forms::{
     Delivery, FormArrival, FormRelease, OPERATION_FIX, PendingForm, Refusals, is_signed,
@@ -54,6 +54,8 @@ pub(super) struct PlannedRoute<'run> {
     pub(super) endpoints_trait: &'run str,
     pub(super) outcomes: &'run OperationOutcomeNames,
     pub(super) caller: Caller<'run>,
+    /// Whether a later step reads the JSON of the principal: the idempotency key, or that of a bucket.
+    pub(super) keeps_principal: bool,
     /// The hooks asked after the authentication, in their order.
     pub(super) access_steps: Vec<AccessStep<'run>>,
     /// The hooks asked for the restricted members a valid body sends, in their order.
@@ -124,6 +126,8 @@ pub(super) fn planned_route<'run>(
 
     access_steps.extend(access.requirements(refusals)?);
 
+    let is_idempotent = matches!(operation.idempotency, Some(Idempotency::Derived(_)));
+
     Some(PlannedRoute {
         id,
         path: &operation.path,
@@ -133,6 +137,7 @@ pub(super) fn planned_route<'run>(
         endpoints_trait: &endpoints.trait_name,
         outcomes: names.operation_outcomes.get(id)?,
         caller,
+        keeps_principal: is_idempotent || access_steps.iter().any(AccessStep::counts_the_principal),
         access_steps,
         member_steps: access.field_rights(refusals)?,
         scope_values: scope_value_names(names, operation)
@@ -142,7 +147,7 @@ pub(super) fn planned_route<'run>(
             .concurrency
             .as_ref()
             .is_some_and(|concurrency| concurrency.version.r#in == ValueSourceIn::Header),
-        is_idempotent: matches!(operation.idempotency, Some(Idempotency::Derived(_))),
+        is_idempotent,
         takes_input_rules: takes_input_rules(operation),
     })
 }
@@ -193,19 +198,6 @@ fn refuse_waiting_forms(
                 description,
                 &at.below(&[member]),
                 release,
-                OPERATION_FIX,
-            );
-            is_served = false;
-        }
-    }
-
-    for (index, requirement) in operation.requires.iter().enumerate() {
-        if matches!(requirement, Requirement::Rule(rule) if rule.bucket.is_some()) {
-            refusals.waiting_with_fix(
-                "access.requires.bucket",
-                "A rule that counts the requests of a bucket",
-                &at.below_index("requires", index).below(&["bucket"]),
-                Delivery::LaterRelease,
                 OPERATION_FIX,
             );
             is_served = false;

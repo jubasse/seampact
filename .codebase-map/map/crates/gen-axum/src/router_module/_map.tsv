@@ -1,21 +1,26 @@
 dir	crates/gen-axum/src/router_module		
 file	crates/gen-axum/src/router_module/access_steps.rs	The hooks a route asks between the authentication and the input: its scopes, the outermost first, then its rights and rules in their decl...
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan	struct	pub(super)		What the steps of one operation are planned from.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.bucket	method	private	8	The bucket `id`, which a rule names at `at`; none when it is not declared or a value of its key is refused.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.counted_member	method	private	2	The member `name` of the principal, as a bucket counts it; none for a public operation, and for a value whose members have an order.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.counted_value	method	private	2	Where a value of a bucket's key comes from; none for a source the route does not have, or for a value whose JSON could differ from the on...
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.declared_member	method	private	2	The member `name` of the schema of the principal.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.field_rights	method	pub(super)		The steps that ask the right of each restricted member of the body, once the input is valid; none when one is refused.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.input_type	method	private	2	The type of the operation's whole input.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.is_asked_with	method	private	2	Whether the question to `hook` has the field `name`.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.new	method	pub(super)		
-sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.path_reader	method	private	3	The function that reads the path parameter `name` alone.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.path_reader	method	private	4	The function that reads the path parameter `name` alone.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.principal_member	method	private	2	The member `name` of the principal; none when the caller may have no value for it.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.question	method	private	11	The fields of the question to `hook`, from `own`, the variables of this question alone, and those of the route.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.requirement	method	private	4	
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.requirements	method	pub(super)		The steps that ask the rights and rules of the operation, once its scopes are resolved; none when one is refused.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.right	method	private	10	
-sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.rule	method	private	4	
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.rule	method	private	5	
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.scope	method	private	3	
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.scopes	method	pub(super)	3	The steps that resolve the scopes of the operation; none for one refused elsewhere.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessPlan.subject	method	private	6	The id a right is asked of, from `source`, for the requirement at `at`; what it reads is added to `reads`.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessStep	struct	pub(super)		One hook, asked with what the steps before it gave.
+sym	crates/gen-axum/src/router_module/access_steps.rs	AccessStep.counts_the_principal	method	pub(super)		Whether the hook is asked with a bucket keyed on the caller.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessStep.write	method	pub(super)		
 sym	crates/gen-axum/src/router_module/access_steps.rs	AccessStep.write_question	method	private	5	Writes the call of the hook, with what it is asked read before it.
 sym	crates/gen-axum/src/router_module/access_steps.rs	AskedRight	struct	private		A right as the contract asks it, for the operation or for a member of its body.
@@ -30,6 +35,17 @@ sym	crates/gen-axum/src/router_module/access_steps.rs	SHARED_FIELDS	constant	pri
 sym	crates/gen-axum/src/router_module/access_steps.rs	SUBJECT_FIELD	constant	private		
 sym	crates/gen-axum/src/router_module/access_steps.rs	scope_id_local	function	private	3	The variable of a scope's id, beside `field`, the one of the app's value.
 sym	crates/gen-axum/src/router_module/access_steps.rs	write_member_purpose	function	private	2	Writes the variable that tells a hook it is asked for the member of the request at `pointer`, a literal.
+file	crates/gen-axum/src/router_module/asked_bucket.rs	The bucket a throttle rule counts a request in: where each value of its key comes from, and the lines that build it before the rule is as...
+sym	crates/gen-axum/src/router_module/asked_bucket.rs	AskedBucket	struct	pub(super)		The bucket of one rule an operation asks.
+sym	crates/gen-axum/src/router_module/asked_bucket.rs	AskedBucket.counts_the_principal	method	pub(super)		
+sym	crates/gen-axum/src/router_module/asked_bucket.rs	AskedBucket.write	method	pub(super)		Writes the variable that holds the bucket.
+sym	crates/gen-axum/src/router_module/asked_bucket.rs	BUCKET_FIELD	constant	pub(super)		The variable of the bucket, named after the field of the question that takes it.
+sym	crates/gen-axum/src/router_module/asked_bucket.rs	CHECKED_PRINCIPAL	constant	private		The JSON of the caller, which the check of the principal gives.
+sym	crates/gen-axum/src/router_module/asked_bucket.rs	COUNTED_CALLER	constant	private		The same where a guest may call, null for a guest.
+sym	crates/gen-axum/src/router_module/asked_bucket.rs	CountedValue	enum	pub(super)		One value of the key of a bucket.
+sym	crates/gen-axum/src/router_module/asked_bucket.rs	CountedValue.expression	method	private		The JSON of the value.
+sym	crates/gen-axum/src/router_module/asked_bucket.rs	CountedValue.is_of_the_principal	method	private		
+sym	crates/gen-axum/src/router_module/asked_bucket.rs	optional	function	private	3	
 file	crates/gen-axum/src/router_module/planned_route.rs	What the router needs of one operation, and the refusal of the forms it does not serve yet.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Caller	enum	pub(super)	2	Who may call an operation.
 sym	crates/gen-axum/src/router_module/planned_route.rs	EACH_ITEM	constant	private		The segment of a field pointer that stands for each item of a list or a map.
@@ -56,7 +72,7 @@ sym	crates/gen-axum/src/router_module/route_steps.rs	write_authentication	functi
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_claim	function	private	2	Writes the claim of the request on its idempotency key, or the reply of the first request with that key.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_context	function	private	2	Writes what the handler is told of the call.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_input_rules	function	private	2	Writes the input rules of the app.
-sym	crates/gen-axum/src/router_module/route_steps.rs	write_kept_principal	function	private	3	Writes the same check where the idempotency key needs the JSON of the principal.
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_kept_principal	function	private	3	Writes the same check where a later step needs the JSON of the principal.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_optional_authentication	function	private	2	Writes the authentication of a caller who is a guest without credentials.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_principal_check	function	private	3	Writes the check of `principal`, a borrowed value of the schema type `type_name`.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_question	function	pub(super)	3	Writes the call of `hook`, asked with the operation, the request and `own_fields`.

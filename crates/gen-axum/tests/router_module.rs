@@ -107,20 +107,10 @@ fn served_ir() -> TestResult<ContractIr> {
 
 /// Takes from `operation` the forms the router refuses, so that its requirements are served.
 fn without_waiting_forms(operation: &mut Value) -> TestResult {
-    for (list, is_served) in [
-        (
-            "/fieldRights",
-            (|right| right["direction"] == "input") as fn(&Value) -> bool,
-        ),
-        ("/requires", |requirement| {
-            requirement.get("bucket").is_none()
-        }),
-    ] {
-        json_at_mut(operation, list)?
-            .as_array_mut()
-            .ok_or("no list")?
-            .retain(is_served);
-    }
+    json_at_mut(operation, "/fieldRights")?
+        .as_array_mut()
+        .ok_or("no list")?
+        .retain(|right| right["direction"] == "input");
 
     Ok(())
 }
@@ -202,6 +192,73 @@ fn add_guest_copies(operations: &mut Vec<Value>) -> TestResult {
 
         operations.push(copy);
     }
+
+    Ok(())
+}
+
+/// Adds `tally`, a copy of `assignTask` without its idempotency, whose bucket counts the task, the channel, a member the
+/// caller may not have and the caller; and asks the bucket of `createTask` of the guests of `/v1/suggestions`.
+fn add_counted_copies(document: &mut Value) -> TestResult {
+    let tally_bucket = json!({
+        "id": "tally",
+        "key": [
+            { "in": "path", "name": "taskId" },
+            { "in": "scope", "name": "channel" },
+            { "in": "principal", "name": "team" },
+            { "in": "principal", "name": "userId" }
+        ],
+        "origin": { "layer": "shared", "pointer": "/buckets/tally" }
+    });
+
+    json_at_mut(document, "/buckets")?
+        .as_object_mut()
+        .ok_or("no buckets")?
+        .insert("tally".to_owned(), tally_bucket);
+
+    let members = json_at_mut(document, "/schemas/UserPrincipal/properties")?
+        .as_array_mut()
+        .ok_or("no properties")?;
+    let mut team = members.first().ok_or("no property")?.clone();
+
+    team["name"] = json!("team");
+    team["optional"] = json!(true);
+    team["type"] = json!({ "kind": "scalar", "type": "string", "refinements": {} });
+    members.push(team);
+
+    let operations = operations_of(document)?;
+    let mut create_task = operation_named(operations, "createTask")?;
+    let throttle = json_at_mut(&mut create_task, "/requires/0")?.clone();
+    let rate_limited = json_at_mut(&mut create_task, "/errors")?
+        .as_array()
+        .and_then(|errors| {
+            errors
+                .iter()
+                .find(|error| error["code"] == "api.rate_limited")
+        })
+        .ok_or("no api.rate_limited")?
+        .clone();
+    let mut tally = renamed(
+        &operation_named(operations, "assignTask")?,
+        "tally",
+        "post",
+        "/v1/channels/{channelId}/tasks/{taskId}/tally",
+    )?;
+
+    *json_at_mut(&mut tally, "/requires")? = json!([throttle]);
+    *json_at_mut(&mut tally, "/requires/0/bucket")? = json!("tally");
+    json_at_mut(&mut tally, "/errors")?
+        .as_array_mut()
+        .ok_or("no errors")?
+        .push(rate_limited);
+    operations.push(tally);
+    exempt_from_idempotency(operations, "tally")?;
+
+    let suggest = operations
+        .iter_mut()
+        .find(|operation| operation["path"] == "/v1/suggestions")
+        .ok_or("no suggestions")?;
+
+    *json_at_mut(suggest, "/requires")? = json!([throttle]);
 
     Ok(())
 }
@@ -300,19 +357,19 @@ fn add_versioned_copy(document: &mut Value) -> TestResult {
     Ok(())
 }
 
-/// Exempts `purgeTask` from idempotency, so that its route claims no key.
-fn exempt_purge_from_idempotency(operations: &mut [Value]) -> TestResult {
-    let purge = operations
+/// Exempts the operation `id` from idempotency, so that its route claims no key.
+fn exempt_from_idempotency(operations: &mut [Value], id: &str) -> TestResult {
+    let exempted = operations
         .iter_mut()
-        .find(|operation| has_id(operation, "purgeTask"))
+        .find(|operation| has_id(operation, id))
         .and_then(Value::as_object_mut)
-        .ok_or("no operation purgeTask")?;
+        .ok_or_else(|| format!("no operation {id}"))?;
 
-    purge.insert(
+    exempted.insert(
         "idempotency".to_owned(),
         json!({
             "kind": "exempt",
-            "reason": "Purging twice is harmless.",
+            "reason": "Sending it twice is harmless.",
             "origin": { "layer": "api", "pointer": "" }
         }),
     );
@@ -321,7 +378,7 @@ fn exempt_purge_from_idempotency(operations: &mut [Value]) -> TestResult {
 }
 
 /// The operations inside a scope with the copies of `add_requirement_copies`, `add_guest_copies`,
-/// `add_list_copy` and `add_versioned_copy`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
+/// `add_list_copy`, `add_versioned_copy` and `add_counted_copies`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
 fn guarded_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let mut workspace = json_at_mut(document, "/scopes/channel")?.clone();
@@ -347,7 +404,7 @@ fn guarded_ir() -> TestResult<ContractIr> {
         add_requirement_copies(operations)?;
         add_guest_copies(operations)?;
         add_list_copy(operations)?;
-        exempt_purge_from_idempotency(operations)?;
+        exempt_from_idempotency(operations, "purgeTask")?;
 
         let mut nested = renamed(
             &operation_named(operations, "getChannel")?,
@@ -375,7 +432,8 @@ fn guarded_ir() -> TestResult<ContractIr> {
 
         operations.push(nested);
 
-        add_versioned_copy(document)
+        add_versioned_copy(document)?;
+        add_counted_copies(document)
     })
 }
 
@@ -519,7 +577,7 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
 
     for (operation, expected) in [
         ("updateTask", &["fieldRights"][..]),
-        ("createTask", &["fieldRights", "access.requires.bucket"]),
+        ("createTask", &["fieldRights"]),
         ("listChannels", &["paging"]),
         ("getDraft", &[]),
     ] {
@@ -736,6 +794,84 @@ fn a_right_whose_subject_the_router_cannot_read_is_refused() -> TestResult {
     })?;
 
     assert_eq!(refused_on(&of_a_guest, "updateTask")?, refused);
+
+    Ok(())
+}
+
+/// The codes and members refused on `createTask`, whose bucket counts `source`, after `change` of the contract.
+fn refused_with_key(
+    source: &Value,
+    change: impl FnOnce(&mut Value) -> TestResult,
+) -> TestResult<Vec<(String, String)>> {
+    let ir = reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/buckets/write/key/0")? = source.clone();
+        change(document)?;
+
+        let operations = operations_of(document)?;
+        let mut create_task = operation_named(operations, "createTask")?;
+
+        without_waiting_forms(&mut create_task)?;
+        *operations = vec![create_task];
+
+        Ok(())
+    })?;
+
+    refused_on(&ir, "createTask")
+}
+
+#[test]
+fn a_bucket_key_the_router_cannot_read_is_refused() -> TestResult {
+    let refused = [(
+        "bucket.key.unsupported".to_owned(),
+        "/operations/0/requires/0/bucket".to_owned(),
+    )];
+
+    for (place, name) in [
+        ("query", "title"),
+        ("header", "X-Task"),
+        ("body", "title"),
+        ("holderField", "title"),
+        ("address", "peer"),
+        ("elsewhere", "title"),
+        ("principal", "nickname"),
+        ("scope", "workspace"),
+        ("path", "taskId"),
+    ] {
+        let source = json!({ "in": place, "name": name });
+
+        assert_eq!(
+            refused_with_key(&source, |_| Ok(()))?,
+            refused,
+            "from {place}"
+        );
+    }
+
+    let of_the_caller = json!({ "in": "principal", "name": "userId" });
+
+    assert_eq!(refused_with_key(&of_the_caller, |_| Ok(()))?, []);
+
+    let a_list = refused_with_key(&of_the_caller, |document| {
+        let member = json_at_mut(document, "/schemas/UserPrincipal/properties/0/type")?;
+
+        *member = json!({ "kind": "array", "items": member.clone() });
+
+        Ok(())
+    })?;
+
+    assert_eq!(a_list, refused);
+
+    let number = refused_with_key(&json!({ "in": "path", "name": "channelId" }), |document| {
+        for operation in operations_of(document)? {
+            if has_id(operation, "createTask") {
+                *json_at_mut(operation, "/params/path/0/type")? =
+                    json!({ "kind": "scalar", "type": "integer", "refinements": {} });
+            }
+        }
+
+        Ok(())
+    })?;
+
+    assert!(number.contains(&refused[0]), "{number:?}");
 
     Ok(())
 }

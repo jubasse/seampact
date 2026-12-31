@@ -5,16 +5,18 @@ use indexmap::IndexMap;
 use seampact_code_model::{is_nullable, principal_schema};
 use seampact_family_rust::{
     HookMethodNames, HookRequest, HookValue, RustNames, RustWriter, field_right_params_table,
-    requirement_params_table, string_literal,
+    is_one_text, requirement_params_table, string_literal,
 };
 use seampact_ir::{
-    Access, ContractIr, Direction, Operation, OperationScope, Requirement, RightId,
-    RuleRequirement, Schema, ValueSource, ValueSourceIn,
+    Access, BucketId, ContractIr, Direction, Operation, OperationScope, Property, Requirement,
+    RightId, RuleRequirement, Schema, TypeUse, ValueSource, ValueSourceIn,
 };
+use seampact_plan::refusal_code::BUCKET_UNDECLARED;
 use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::IrLocation;
 
 use super::Bounds;
+use super::asked_bucket::{AskedBucket, BUCKET_FIELD, CountedValue};
 use super::planned_route::{Caller, Guests, PlannedRoute};
 use super::route_steps::write_question;
 
@@ -36,6 +38,8 @@ pub(super) struct AccessStep<'run> {
     params: Option<String>,
     /// The variables read from the request for the question, each with the function that reads it.
     reads: Vec<(String, String)>,
+    /// The bucket a throttle rule counts the request in.
+    bucket: Option<AskedBucket<'run>>,
     /// The fields of the question, but for those every question has.
     fields: Vec<(String, String)>,
     answer: HookAnswer<'run>,
@@ -151,6 +155,7 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             hook,
             params: None,
             reads,
+            bucket: None,
             fields,
             answer: HookAnswer::Kept(answer),
         })
@@ -244,7 +249,7 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
 
     fn rule(
         &self,
-        rule: &RuleRequirement,
+        rule: &'run RuleRequirement,
         params: Option<String>,
         at: &IrLocation,
         refusals: &mut Refusals,
@@ -279,7 +284,141 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             ));
         }
 
-        self.requirement(hook, params, own, reads, at, refusals)
+        let bucket = match &rule.bucket {
+            Some(id) => {
+                let variable = BUCKET_FIELD.to_owned();
+
+                own.push((BUCKET_FIELD, HookValue::Owned(variable)));
+                Some(self.bucket(id, &at.below(&["bucket"]), refusals)?)
+            }
+            None => None,
+        };
+        let step = self.requirement(hook, params, own, reads, at, refusals)?;
+
+        Some(AccessStep { bucket, ..step })
+    }
+
+    /// The bucket `id`, which a rule names at `at`; none when it is not declared or a value of its key is refused.
+    fn bucket(
+        &self,
+        id: &BucketId,
+        at: &IrLocation,
+        refusals: &mut Refusals,
+    ) -> Option<AskedBucket<'run>> {
+        let Some(declared) = self.ir.buckets.get(id.as_str()) else {
+            refusals.inconsistent(
+                BUCKET_UNDECLARED,
+                &format!("The bucket '{id}' is not declared"),
+                at,
+            );
+
+            return None;
+        };
+        let mut counted = Vec::with_capacity(declared.key.len());
+
+        for source in &declared.key {
+            let Some(value) = self.counted_value(source) else {
+                refusals.waiting(
+                    "bucket.key",
+                    &format!(
+                        "The bucket '{}', whose key counts '{}' of '{}',",
+                        declared.id,
+                        source.name.as_deref().unwrap_or_default(),
+                        source.r#in
+                    ),
+                    at,
+                    Delivery::Consumer,
+                );
+
+                return None;
+            };
+
+            counted.push(value);
+        }
+
+        Some(AskedBucket {
+            api: &self.ir.api.id,
+            declared,
+            counted,
+        })
+    }
+
+    /// Where a value of a bucket's key comes from; none for a source the route does not have, or for a value whose JSON
+    /// could differ from the one the other servers count.
+    fn counted_value(&self, source: &'run ValueSource) -> Option<CountedValue<'run>> {
+        let name = source.name.as_deref()?;
+
+        match &source.r#in {
+            ValueSourceIn::Path => {
+                let parameter = self
+                    .operation
+                    .params
+                    .path
+                    .iter()
+                    .find(|parameter| parameter.name == name)?;
+
+                is_one_text(&parameter.r#type).then_some(CountedValue::Path {
+                    name,
+                    reader: self.path_reader(name)?,
+                })
+            }
+            ValueSourceIn::Scope => {
+                let scope = self
+                    .operation
+                    .scopes
+                    .iter()
+                    .find(|scope| scope.scope.as_str() == name)?;
+
+                Some(CountedValue::ScopeId {
+                    parameter: scope.source.name.as_deref()?,
+                })
+            }
+            ValueSourceIn::Principal => self.counted_member(name),
+            ValueSourceIn::Query
+            | ValueSourceIn::Header
+            | ValueSourceIn::Body
+            | ValueSourceIn::HolderField
+            | ValueSourceIn::Host
+            | ValueSourceIn::Subdomain
+            | ValueSourceIn::Address
+            | ValueSourceIn::Resolver
+            | ValueSourceIn::Unknown(_) => None,
+        }
+    }
+
+    /// The member `name` of the principal, as a bucket counts it; none for a public operation, and for a value whose
+    /// members have an order.
+    fn counted_member(&self, name: &'run str) -> Option<CountedValue<'run>> {
+        let is_countable = matches!(
+            self.declared_member(name)?.r#type,
+            TypeUse::Scalar(_) | TypeUse::Enum(_)
+        );
+
+        match &self.operation.access {
+            Access::Identity(_) => is_countable.then_some(CountedValue::Principal { member: name }),
+            Access::Optional(_) => {
+                is_countable.then_some(CountedValue::PrincipalOrGuest { member: name })
+            }
+            Access::Public(_) | Access::Unknown(_) => None,
+        }
+    }
+
+    /// The member `name` of the schema of the principal.
+    fn declared_member(&self, name: &str) -> Option<&'run Property> {
+        let identity = match &self.operation.access {
+            Access::Identity(access) => &access.identity,
+            Access::Optional(access) => &access.identity,
+            Access::Public(_) | Access::Unknown(_) => return None,
+        };
+        let id = principal_schema(self.ir, identity)?.as_str();
+        let Some(Schema::Object(principal)) = self.ir.schemas.get(id) else {
+            return None;
+        };
+
+        principal
+            .properties
+            .iter()
+            .find(|property| property.name == name)
     }
 
     fn requirement(
@@ -301,6 +440,7 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             hook,
             params,
             reads,
+            bucket: None,
             fields,
             answer: HookAnswer::LetsThrough,
         })
@@ -364,15 +504,9 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             return None;
         };
         let id = principal_schema(self.ir, &access.identity)?.as_str();
-        let Some(Schema::Object(principal)) = self.ir.schemas.get(id) else {
-            return None;
-        };
-        let is_always_there = principal.properties.iter().any(|property| {
-            property.name == name
-                && !property.optional
-                && property.default.is_none()
-                && !is_nullable(&property.r#type)
-        });
+        let member = self.declared_member(name)?;
+        let is_always_there =
+            !member.optional && member.default.is_none() && !is_nullable(&member.r#type);
         let field = self.names.fields.get(id)?.get(name)?;
 
         is_always_there.then(|| format!("{PRINCIPAL_FIELD}.{field}"))
@@ -454,6 +588,13 @@ fn scope_id_local(field: &str) -> String {
 }
 
 impl AccessStep<'_> {
+    /// Whether the hook is asked with a bucket keyed on the caller.
+    pub(super) fn counts_the_principal(&self) -> bool {
+        self.bucket
+            .as_ref()
+            .is_some_and(AskedBucket::counts_the_principal)
+    }
+
     pub(super) fn write(&self, steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds) {
         match self.answer {
             HookAnswer::Kept(answer) => {
@@ -495,6 +636,10 @@ impl AccessStep<'_> {
                 &["&request".to_owned()],
                 ")?;",
             );
+        }
+
+        if let Some(bucket) = &self.bucket {
+            bucket.write(steps);
         }
 
         write_question(steps, route, bounds, self.hook, &self.fields);

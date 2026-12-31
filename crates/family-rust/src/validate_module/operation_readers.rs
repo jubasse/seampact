@@ -193,7 +193,7 @@ impl<'run> ValidateModule<'run> {
         part: &RequestPart<'run>,
         names: &'run InputPartNames,
     ) -> Result<(), InternalError> {
-        let asked = path_params_of_hooks(operation);
+        let asked = path_params_of_hooks(self.ir, operation);
         let mut readers = Vec::with_capacity(asked.len());
 
         for (index, (plan, param)) in part.plan.fields.iter().zip(part.declared).enumerate() {
@@ -472,9 +472,12 @@ fn rules_with_proofs<'run>(
         .collect()
 }
 
-/// The path parameters the hooks of `operation` are asked with: the ids of its scopes, and the subjects of its rights,
-/// those on a member of the request included.
-fn path_params_of_hooks(operation: &Operation) -> IndexSet<&str> {
+/// The path parameters the hooks of `operation` are asked with: the ids of its scopes, the subjects of its rights, those
+/// on a member of the request included, and what the buckets of its rules count.
+fn path_params_of_hooks<'run>(
+    ir: &'run ContractIr,
+    operation: &'run Operation,
+) -> IndexSet<&'run str> {
     let subjects = operation.requires.iter().filter_map(|requirement| {
         let Requirement::Right(asked) = requirement else {
             return None;
@@ -488,6 +491,14 @@ fn path_params_of_hooks(operation: &Operation) -> IndexSet<&str> {
         .filter(|field_right| field_right.direction == Direction::Input)
         .filter_map(|field_right| field_right.subject.as_ref())
         .map(|subject| &subject.source);
+    let counted = operation
+        .requires
+        .iter()
+        .filter_map(|requirement| match requirement {
+            Requirement::Rule(asked) => ir.buckets.get(asked.bucket.as_ref()?.as_str()),
+            Requirement::Right(_) | Requirement::Unknown(_) => None,
+        })
+        .flat_map(|bucket| &bucket.key);
 
     operation
         .scopes
@@ -495,6 +506,7 @@ fn path_params_of_hooks(operation: &Operation) -> IndexSet<&str> {
         .map(|scope| &scope.source)
         .chain(subjects)
         .chain(member_subjects)
+        .chain(counted)
         .filter(|source| source.r#in == ValueSourceIn::Path)
         .filter_map(|source| source.name.as_deref())
         .collect()

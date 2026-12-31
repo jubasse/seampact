@@ -122,7 +122,7 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
             write_authentication(steps, route, bounds, hook, proof);
             steps.line("let principal = answer.into_result()?;");
 
-            if route.is_idempotent {
+            if route.keeps_principal {
                 write_kept_principal(steps, *guests, principal);
             } else {
                 write_principal_check(steps, "&principal", principal);
@@ -130,7 +130,7 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         } else {
             write_optional_authentication(steps, route, bounds, hook, *guests);
 
-            if route.is_idempotent {
+            if route.keeps_principal {
                 write_kept_principal(steps, *guests, principal);
             } else {
                 steps.block("if let Some(principal) = &principal", |caller| {
@@ -388,7 +388,7 @@ pub(super) fn write_question(
     );
 }
 
-/// Writes the same check where the idempotency key needs the JSON of the principal.
+/// Writes the same check where a later step needs the JSON of the principal.
 fn write_kept_principal(steps: &mut RustWriter, guests: Guests, type_name: &str) {
     steps.binding(
         "read_principal",
