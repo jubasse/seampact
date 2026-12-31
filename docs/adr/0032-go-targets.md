@@ -273,7 +273,13 @@ type Hooks interface {
 ```
 
 - Hooks receive the framework's context, since app middleware leaves its session or token there.
-- The request of an identity, such as `AuthenticateUserRequest`, holds `Credentials`, read by scheme with the value of the CSRF header, and `RawBody`, the decompressed bytes a signature covers, for an operation that keeps them. An empty credential, a header, a bearer token or a cookie, counts as absent: an empty header never lifts the CSRF check of a cookie, and an empty cookie never asks for it.
+- Every request starts with `Operation`, the generated `OperationID` of the operation called.
+- The request of an identity, such as `AuthenticateUserRequest`, holds `Credentials`, read by scheme with the value of the CSRF header, or, for a signed identity, `RawBody`, the decompressed bytes the signature covers. An empty credential, a header, a bearer token or a cookie, counts as absent: an empty header never lifts the CSRF check of a cookie, and an empty cookie never asks for it.
+- The request of a scope holds its `ID`, as the contract types it, the `Principal` and the scopes resolved before it.
+- The request of a right holds the `Principal`, the `Params`, the `SubjectID` of a right on a resource, the resolved scopes and the `Purpose`: its zero value is the operation's requirement, any other the field the right guards.
+- The request of a rule holds the `Principal`, the `Params`, the `Proof`, the throttle `Bucket`, whose zero `Limit` or `Window` means that the contract gives none, and the resolved scopes.
+- A resolved scope is a field of its own name, as in `<Operation>Scopes`, so a scope may not take the name of another field, such as `principal`. A value that some of the operations that ask do not have is a pointer, or a nil list or interface. There is no `Principal` when only public operations ask.
+- A request prints and logs its credentials, raw body, principal, proof and scopes as `[redacted]`.
 - A right's method is `DecideRight<Name>` and a rule's `DecideRule<Name>`, so a right and a rule of one name do not clash.
 - A missing hook does not compile, and two deciders cannot claim one name. A generic decider is an app function the methods call, so ADR 0012's overrides need no mechanism here.
 - A denial is a declared error of the requirement. The zero `Decision` is `Undecided`, a nil principal or scope is no answer, and each without an error is a 500, as is any other error: nothing falls back to allow. A value and an error together, such as `Allow` with a denial, is a 500 too ([Failures inside hooks](0012-access-hooks/14-failures-inside-hooks.md)).
