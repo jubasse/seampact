@@ -1,3 +1,4 @@
 dir	examples/laravel-vue/api/public		
 file	examples/laravel-vue/api/public/index.php	
+sym	examples/laravel-vue/api/public/index.php	LARAVEL_START	constant	public		
 sym	examples/laravel-vue/api/public/index.php	app	variable	public		

@@ -4,6 +4,7 @@ sub	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/bundle
 file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayout	class	public		What the build must know of the app before a run, as `seampact layout` prints it: the output root of each entry, the `path` sources the r...
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayout.<lambda>	method	public	-	The entries whose files are Java sources of the build.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayout.Companion	class	public	-	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayout.allowLocal	constant	public		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayout.documentDirectories	constant	public		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayout.documentFiles	constant	public		
@@ -12,6 +13,7 @@ sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLay
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayout.pathSources	constant	public		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayout.springEntries	constant	public		The entries whose files are Java sources of the build.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayoutRead	class	public		The layout, or the [problem] that left it empty.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayoutRead.Companion	class	private	-	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayoutRead.layout	constant	public	3	The layout, or the [problem] that left it empty.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	AppLayoutRead.problem	constant	public	3	The layout, or the [problem] that left it empty.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	CapturedOutput	class	private	2	
@@ -25,6 +27,7 @@ sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLay
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	Companion.serialVersionUID	constant	private	2	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	Companion.serialVersionUID	constant	private	3	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	EntryLayout	class	public	3	A target entry: its id, its target's short name, and the directory its files are written to.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	EntryLayout.Companion	class	private	-	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	EntryLayout.id	constant	public	2	A target entry: its id, its target's short name, and the directory its files are written to.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	EntryLayout.root	constant	public	2	A target entry: its id, its target's short name, and the directory its files are written to.
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/AppLayout.kt	EntryLayout.use	constant	public	2	A target entry: its id, its target's short name, and the directory its files are written to.
@@ -52,6 +55,7 @@ file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/Artef
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/ArtefactUnresolvedException.kt	ArtefactUnresolvedException	class	public		The build could not resolve an artefact; [message] is the build tool's own reason.
 file	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	BinarySettings	class	public		The build file's `binary { }` values (ADR 0010 "Pin"), as a task input.
+sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	BinarySettings.Companion	class	private	-	
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	BinarySettings.path	constant	public		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	BinarySettings.sha256	constant	public		
 sym	jvm/seampact-runner/src/main/kotlin/io/github/jubasse/seampact/runner/BinarySettings.kt	BinarySettings.sha256ByClassifier	constant	public		

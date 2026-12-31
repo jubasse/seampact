@@ -9,6 +9,7 @@ sym	scripts/consumers/targets/laravel/app/Suite/DeviceHook.php	DeviceHook	class	
 sym	scripts/consumers/targets/laravel/app/Suite/DeviceHook.php	DeviceHook.authenticate	method	public		
 file	scripts/consumers/targets/laravel/app/Suite/OverriddenRightDecider.php	
 sym	scripts/consumers/targets/laravel/app/Suite/OverriddenRightDecider.php	OverriddenRightDecider	class	public		The app's own decider for the overridden right (CHK-091): it records under its own hook name and denies what the script denies, while eve...
+sym	scripts/consumers/targets/laravel/app/Suite/OverriddenRightDecider.php	OverriddenRightDecider.OVERRIDDEN_RIGHT	constant	private		
 sym	scripts/consumers/targets/laravel/app/Suite/OverriddenRightDecider.php	OverriddenRightDecider.decide	method	public		
 sym	scripts/consumers/targets/laravel/app/Suite/OverriddenRightDecider.php	OverriddenRightDecider.names	method	public		
 file	scripts/consumers/targets/laravel/app/Suite/PagingUnexpectedErrors.php	
@@ -19,6 +20,7 @@ sym	scripts/consumers/targets/laravel/app/Suite/PagingUserHook.php	PagingUserHoo
 sym	scripts/consumers/targets/laravel/app/Suite/PagingUserHook.php	PagingUserHook.authenticate	method	public		
 file	scripts/consumers/targets/laravel/app/Suite/ServiceDecider.php	
 sym	scripts/consumers/targets/laravel/app/Suite/ServiceDecider.php	ServiceDecider	class	public		The decide double of the `tasksService` and `tasksServiceWrites` apis: denies what the script denies, else `callerService` for a service ...
+sym	scripts/consumers/targets/laravel/app/Suite/ServiceDecider.php	ServiceDecider.CALLER_SERVICE_RIGHT	constant	private		
 sym	scripts/consumers/targets/laravel/app/Suite/ServiceDecider.php	ServiceDecider.callerAllowed	method	private	2	
 sym	scripts/consumers/targets/laravel/app/Suite/ServiceDecider.php	ServiceDecider.decide	method	public	2	
 sym	scripts/consumers/targets/laravel/app/Suite/ServiceDecider.php	ServiceDecider.names	method	public		
@@ -30,6 +32,8 @@ sym	scripts/consumers/targets/laravel/app/Suite/StripeHook.php	StripeHook	class	
 sym	scripts/consumers/targets/laravel/app/Suite/StripeHook.php	StripeHook.authenticate	method	public		
 file	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	
 sym	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	TasksDecider	class	public		The `tasks` api's decide double for every right and rule: it spends the throttled user's bucket, denies what the script denies and allows...
+sym	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	TasksDecider.RATE_LIMITED	constant	private		
+sym	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	TasksDecider.THROTTLE_RULE	constant	private		
 sym	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	TasksDecider.decide	method	public	2	
 sym	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	TasksDecider.isThrottledUser	method	private	2	The throttled user's bucket is always spent; every other caller's never is.
 sym	scripts/consumers/targets/laravel/app/Suite/TasksDecider.php	TasksDecider.names	method	public		
@@ -38,6 +42,8 @@ sym	scripts/consumers/targets/laravel/app/Suite/TasksUnexpectedErrors.php	TasksU
 sym	scripts/consumers/targets/laravel/app/Suite/TasksUnexpectedErrors.php	TasksUnexpectedErrors.onUnexpectedError	method	public		
 file	scripts/consumers/targets/laravel/app/Suite/UserHook.php	
 sym	scripts/consumers/targets/laravel/app/Suite/UserHook.php	UserHook	class	public		The `user` identity's hook double of the `tasks`, `tasksOptionalAuth`, `tasksAbsoluteUrls`, `tasksResponses` and `inputRules` apis: a bea...
+sym	scripts/consumers/targets/laravel/app/Suite/UserHook.php	UserHook.GATE_DENIED_TOKEN	constant	public	2	
+sym	scripts/consumers/targets/laravel/app/Suite/UserHook.php	UserHook.GUARD_DENIED_TOKEN	constant	public	2	
 sym	scripts/consumers/targets/laravel/app/Suite/UserHook.php	UserHook.authenticate	method	public	2	
 sym	scripts/consumers/targets/laravel/app/Suite/UserHook.php	UserHook.principalOf	method	private	2	The principal of the api whose credentials the request presents.
 sym	scripts/consumers/targets/laravel/app/Suite/UserHook.php	UserHook.tokenOf	method	private	2	

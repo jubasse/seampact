@@ -131,8 +131,8 @@ sub	skills/seampact-implement-handler	Write or fix the handler code behind a sea
 sub	skills/seampact-setup	Install seampact, add a server or client target, add a ne...
 sub	xtask	Workspace tasks of the Rust port: cargo xtask gate (the l...
 file	AGENTS.md	Repository conventions every agent follows.
-doc	AGENTS.md	#	Agent conventions		ir spec xtask
-doc	AGENTS.md	##	Before you start		ir
+doc	AGENTS.md	#	Agent conventions		spec xtask
+doc	AGENTS.md	##	Before you start		
 doc	AGENTS.md	##	Git		
 doc	AGENTS.md	##	Gates		
 doc	AGENTS.md	##	Files		spec
@@ -194,6 +194,7 @@ doc	README.md	##	Roadmap		bundle diff generate lint
 doc	README.md	##	Contributing		
 doc	README.md	##	License		
 file	eslint.config.js	Blank-line padding rule, the one thing Biome cannot enforce; Biome handles everything else.
+sym	eslint.config.js	anonymousObject2b2bef230105	function	private	-	
 sym	eslint.config.js	blankLineAlways	function	private		
 file	vitest.config.ts	
 sym	vitest.config.ts	TEST_TIMEOUT_MILLISECONDS	constant	private		The default 5 s per test is a wall-clock limit that a loaded machine overruns.

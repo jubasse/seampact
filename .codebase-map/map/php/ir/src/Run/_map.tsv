@@ -1,12 +1,18 @@
 dir	php/ir/src/Run		
 file	php/ir/src/Run/Command.php	
 sym	php/ir/src/Run/Command.php	Command	class	public		The `vendor/bin/seampact` command line: `generate [--config <file>] [--force]` and `check [--config <file>]`, run from the project's root...
+sym	php/ir/src/Run/Command.php	Command.EXIT_PASSED	constant	public		
+sym	php/ir/src/Run/Command.php	Command.EXIT_REFUSED	constant	public		
+sym	php/ir/src/Run/Command.php	Command.EXIT_USAGE	constant	public		
+sym	php/ir/src/Run/Command.php	Command.USAGE	constant	private		
 sym	php/ir/src/Run/Command.php	Command.__construct	method	private		
 sym	php/ir/src/Run/Command.php	Command.internalError	method	private	2	A failure no refusal names exits as the Node CLI does on an uncaught error: code 1, the error on stderr, on one line here rather than a s...
 sym	php/ir/src/Run/Command.php	Command.parsed	method	private	2	
 sym	php/ir/src/Run/Command.php	Command.run	method	public	2	
 file	php/ir/src/Run/ContractApis.php	
 sym	php/ir/src/Run/ContractApis.php	ContractApis	class	public		Gets the IR of each source the PHP entries use (ADR 0010 "How a native plugin gets the IR"): a bundle source through its channel and the ...
+sym	php/ir/src/Run/ContractApis.php	ContractApis.COMPILE_ENTRY_ID	constant	private		
+sym	php/ir/src/Run/ContractApis.php	ContractApis.COMPILE_PREFIX	constant	private		
 sym	php/ir/src/Run/ContractApis.php	ContractApis.__construct	method	public		
 sym	php/ir/src/Run/ContractApis.php	ContractApis.binary	method	public	7	The binary is installed once, on the first `path` source or the documents, and only then (ADR 0010 section 9, The PHP channels).
 sym	php/ir/src/Run/ContractApis.php	ContractApis.compileConfig	method	private	2	The binary compiles the sources its config's entries name: one source, named by one entry, and no document, so a run never fetches a bund...
@@ -18,6 +24,9 @@ sym	php/ir/src/Run/ContractApis.php	ContractApis.localRefusals	method	public		Th
 sym	php/ir/src/Run/ContractApis.php	ContractApis.read	method	public		
 file	php/ir/src/Run/Documents.php	
 sym	php/ir/src/Run/Documents.php	Documents	class	public		The app's seampact OpenAPI documents (ADR 0011 "Which OpenAPI documents exist"), which the pinned binary writes and checks: unless `opena...
+sym	php/ir/src/Run/Documents.php	Documents.NO_DOCUMENTS	constant	private		
+sym	php/ir/src/Run/Documents.php	Documents.WARNING_PREFIX	constant	private		
+sym	php/ir/src/Run/Documents.php	Documents.WHERE	constant	private		
 sym	php/ir/src/Run/Documents.php	Documents.__construct	method	private		
 sym	php/ir/src/Run/Documents.php	Documents.asked	method	public		
 sym	php/ir/src/Run/Documents.php	Documents.leftEntryLine	method	private	2	The line the binary prints for an entry it leaves to its build plugin; for this runner's own entries it is not shown, since this runner w...
@@ -53,6 +62,8 @@ sym	php/ir/src/Run/InstalledTarget.php	InstalledTarget	class	public		A target pa
 sym	php/ir/src/Run/InstalledTarget.php	InstalledTarget.__construct	method	public		
 file	php/ir/src/Run/MatrixCheck.php	
 sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck	class	public		The compatibility check of the PHP entries (ADR 0011 "The app config", ADR 0009), as the Node CLI and the JVM plugins run it and with the...
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.ERROR_LEVEL	constant	private		
+sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.MATRIX_FILE	constant	private		
 sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.__construct	method	private		
 sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.allowedTested	method	private	2	
 sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.check	method	public	2	
@@ -66,6 +77,7 @@ sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.versionOutcome	method	private	2
 sym	php/ir/src/Run/MatrixCheck.php	MatrixCheck.where	method	private	6	
 file	php/ir/src/Run/MatrixFramework.php	
 sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework	class	public		A PHP target's framework as the compatibility matrix records it: the majors it is tested on, those it does not work on, and the `floor`, ...
+sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework.FLOOR_PATTERN	constant	private		
 sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework.__construct	method	public		
 sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework.isBelowFloor	method	public		Whether `$major`.`$minor` is below the floor.
 sym	php/ir/src/Run/MatrixFramework.php	MatrixFramework.major	method	private	7	
@@ -77,6 +89,7 @@ sym	php/ir/src/Run/PreparedRun.php	PreparedRun	class	public		A run with every en
 sym	php/ir/src/Run/PreparedRun.php	PreparedRun.__construct	method	public		
 file	php/ir/src/Run/Psr4Namespaces.php	
 sym	php/ir/src/Run/Psr4Namespaces.php	Psr4Namespaces	class	public		The PSR-4 `autoload` entries of the app's root `composer.json`: the generated code is autoloaded like the app's own, so `outDir` must sit...
+sym	php/ir/src/Run/Psr4Namespaces.php	Psr4Namespaces.IDENTIFIER	constant	private		
 sym	php/ir/src/Run/Psr4Namespaces.php	Psr4Namespaces.__construct	method	private		
 sym	php/ir/src/Run/Psr4Namespaces.php	Psr4Namespaces.deepestDirectory	method	private	3	
 sym	php/ir/src/Run/Psr4Namespaces.php	Psr4Namespaces.namespaceOf	method	public		The namespace of `$directory`, or the refusal of a directory segment that is not a PHP name.
@@ -98,6 +111,10 @@ sym	php/ir/src/Run/RunSettings.php	RunSettings	class	public		What one `vendor/bi
 sym	php/ir/src/Run/RunSettings.php	RunSettings.__construct	method	public		
 file	php/ir/src/Run/Runner.php	
 sym	php/ir/src/Run/Runner.php	Runner	class	public		`vendor/bin/seampact generate` and `check`: reads the app config, gets the IR of each source the PHP entries use, then generates each ent...
+sym	php/ir/src/Run/Runner.php	Runner.DISABLED	constant	private		
+sym	php/ir/src/Run/Runner.php	Runner.ERROR	constant	private		
+sym	php/ir/src/Run/Runner.php	Runner.GENERATE_FIX	constant	private		
+sym	php/ir/src/Run/Runner.php	Runner.HAND_EDIT_CODES	constant	private		
 sym	php/ir/src/Run/Runner.php	Runner.__construct	method	private		
 sym	php/ir/src/Run/Runner.php	Runner.check	method	public	4	
 sym	php/ir/src/Run/Runner.php	Runner.checkedWarnings	method	private	2	The generator's warnings, each a `ConfigProblem`; anything else is the generator's fault and ends as `config.target.generate-failed`.

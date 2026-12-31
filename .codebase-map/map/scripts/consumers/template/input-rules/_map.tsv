@@ -2,11 +2,11 @@ dir	scripts/consumers/template/input-rules		The app input rules of the input-rul
 file	scripts/consumers/template/input-rules/README.md	The app input rules of the input-rules http-suite case, one file per validator library (zod, yup, Ajv, class-validator, VineJS): the cons...
 file	scripts/consumers/template/input-rules/ajv.mts	The `input-rules` case's app input rules in Ajv: a custom keyword names the rule, and the unnamed one reports an error with an empty keyw...
 sym	scripts/consumers/template/input-rules/ajv.mts	ajv	constant	private	2	
-sym	scripts/consumers/template/input-rules/ajv.mts	endAfterStartKeyword	constant	private		Ajv points a keyword's error at the value the keyword sits on, so this one names `/end` itself.
+sym	scripts/consumers/template/input-rules/ajv.mts	endAfterStartKeyword	function	private		Ajv points a keyword's error at the value the keyword sits on, so this one names `/end` itself.
 sym	scripts/consumers/template/input-rules/ajv.mts	inputRules	constant	export	3	The rules of the `inputRules` api, by operation and part.
 sym	scripts/consumers/template/input-rules/ajv.mts	refusalAt	function	private	3	
 sym	scripts/consumers/template/input-rules/ajv.mts	scheduleTaskBody	constant	private		
-sym	scripts/consumers/template/input-rules/ajv.mts	unnamedKeyword	constant	private		
+sym	scripts/consumers/template/input-rules/ajv.mts	unnamedKeyword	function	private		
 file	scripts/consumers/template/input-rules/class-validator.mts	The `input-rules` case's app input rules in class-validator: a subclass of the generated body DTO whose custom constraints carry the rule...
 sym	scripts/consumers/template/input-rules/class-validator.mts	ScheduleTaskRules	class	private		
 sym	scripts/consumers/template/input-rules/class-validator.mts	inputRules	constant	export	3	The rules of the `inputRules` api, by operation and part.

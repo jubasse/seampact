@@ -1,12 +1,27 @@
 dir	php/symfony/runtime		
 file	php/symfony/runtime/AppConstraintName.php	
 sym	php/symfony/runtime/AppConstraintName.php	AppConstraintName	class	public		The name an app input rule gives its violation (ADR 0028 "Per family"): the payload `rule` of the constraint that raised it, else a usabl...
+sym	php/symfony/runtime/AppConstraintName.php	AppConstraintName.ANONYMOUS_CLASS_MARK	constant	private		
+sym	php/symfony/runtime/AppConstraintName.php	AppConstraintName.BUILT_IN_NAMESPACE	constant	private		
 sym	php/symfony/runtime/AppConstraintName.php	AppConstraintName.__construct	method	private		
 sym	php/symfony/runtime/AppConstraintName.php	AppConstraintName.classShortName	method	private	2	
 sym	php/symfony/runtime/AppConstraintName.php	AppConstraintName.of	method	public	6	
 sym	php/symfony/runtime/AppConstraintName.php	AppConstraintName.payloadName	method	private	3	
 file	php/symfony/runtime/BootCheckPass.php	
 sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass	class	public		The container part of the api's boot check (ADR 0024 "The boot check"), a compiler pass after the event listeners are registered: every p...
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.BOUNDARY_TAG	constant	public		The tag of each api's boundary, whose attribute names the api's contract class.
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.CONTRACT_ATTRIBUTE	constant	public		
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.DEBUG_HANDLERS_LISTENER	constant	private		
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.HTTP_CACHE	constant	private		
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.IS_GRANTED	constant	private		
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.NARROWING_IS_GRANTED_ARGUMENTS	constant	private		The `#[IsGranted]` arguments an access_control rule on a kind matcher cannot carry, with their positions.
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.PRIORITY	constant	public		After Symfony's RegisterListenersPass (priority 0 of the same type), which writes the dispatcher's listeners.
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.REFUSED_ATTRIBUTES	constant	private		
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.SUBJECTLESS_ATTRIBUTE_PREFIXES	constant	private		The `#[IsGranted]` attributes that ignore the subject, so access_control (whose subject is the Request) checks them alike.
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.SUPPORTED_MAJORS	constant	private		
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.VALIDATOR	constant	private		
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.VALUE_RESOLVER_TAG	constant	private		
+sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.VOTER_DECIDER_FIX	constant	private		
 sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.__construct	method	public		
 sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.boundaryContractClasses	method	private	2	
 sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.dispatcherListeners	method	private	3	
@@ -28,6 +43,29 @@ sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.refusedAttributes	method
 sym	php/symfony/runtime/BootCheckPass.php	BootCheckPass.shadowingBoundaries	method	private	2	Each api whose boundary runs before this one at the same priority with its catch-all on, under a base path that is empty, equal to or a p...
 file	php/symfony/runtime/BoundarySubscriber.php	
 sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber	class	public		The api's boundary (ADR 0024 "Placement"): step 1 before the router and the firewall, the routed marker, steps 2 to 8 once the controller...
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.CONTROLLER_PRIORITY	constant	public		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.DEBUG_PAGE	constant	private		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.EXCEPTION_PRIORITY	constant	public		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.FIRST_EXCEPTION_PRIORITY	constant	public		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.FORBIDDEN_ROLE	constant	private		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.HEADER_PART	constant	private		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.LOGIN_FAILURE_EVENT	constant	public		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.LOGIN_FAILURE_PRIORITY	constant	public		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.MAX_RENDERED_ISSUES	constant	public		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.NOT_FOUND_ROLE	constant	private		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.NOT_FOUND_STATUS	constant	private		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.OPERATION_DEFAULT	constant	private		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.PARTS	constant	private		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.REQUEST_PRIORITY	constant	public		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.RESPONSE_PRIORITY	constant	public		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.RETRY_AFTER	constant	private		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.ROUTED_PRIORITY	constant	public		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.ROUTE_ATTRIBUTE	constant	private		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.UNAUTHENTICATED_ROLE	constant	private		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.UNMAPPED_EXCEPTION_PRIORITY	constant	public		After the app's own `kernel.exception` listeners, before Symfony's `ErrorListener` at -128.
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.VIEW_PRIORITY	constant	public		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.WORKER_PARAMETER	constant	private		
+sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.WORKER_REFUSAL	constant	public		
 sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.__construct	method	public		
 sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.answer	method	private	10	Sets a reply the boundary writes as the request's final one, which the way out leaves as is unless rewritten.
 sym	php/symfony/runtime/BoundarySubscriber.php	BoundarySubscriber.attribute	method	private	19	
@@ -76,14 +114,24 @@ sym	php/symfony/runtime/Checks.php	Checks.reads	method	private	2
 sym	php/symfony/runtime/Checks.php	Checks.stringIssues	method	private	2	
 file	php/symfony/runtime/ContractSettings.php	
 sym	php/symfony/runtime/ContractSettings.php	ContractSettings	interface	public		The api's run-time settings from its bundle configuration, each checked when the boundary reads it: a value the configuration cannot hold...
+sym	php/symfony/runtime/ContractSettings.php	ContractSettings.ALIAS_CONSTANT	constant	public		The constant of the generated settings class naming its bundle configuration alias, such as `seampact_tasks`.
+sym	php/symfony/runtime/ContractSettings.php	ContractSettings.PUBLIC_ORIGIN_ARGUMENT	constant	public		The named argument of the settings service holding `public_origin`, which the boot check reads.
 sym	php/symfony/runtime/ContractSettings.php	ContractSettings.bodyValidation	method	public		
 sym	php/symfony/runtime/ContractSettings.php	ContractSettings.publicOrigin	method	public		The origin the api's URLs start with under absolute URLs, null under relative ones.
 sym	php/symfony/runtime/ContractSettings.php	ContractSettings.responsesOf	method	public		The outgoing check's mode of an operation, `strict` or `warn`.
 file	php/symfony/runtime/EnvValue.php	
 sym	php/symfony/runtime/EnvValue.php	EnvValue	class	public		Whether a bundle configuration value comes from an `%env()%` placeholder, which only the run-time check can read: the merge pass turns ea...
+sym	php/symfony/runtime/EnvValue.php	EnvValue.ENV_PLACEHOLDER	constant	private		
 sym	php/symfony/runtime/EnvValue.php	EnvValue.isPlaceholder	method	public		
 file	php/symfony/runtime/ExceptionRoles.php	
 sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles	class	public		The role of a native layer's refusal (ADR 0024 "Exceptions on contract routes"), read from the first exception of the request and the rep...
+sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.ACCESS_DENIED	constant	private		
+sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.AUTHENTICATION	constant	private		
+sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.CSRF_INVALID	constant	private		
+sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.FORBIDDEN	constant	private		
+sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.KEPT_HEADERS	constant	public		The headers a mapped refusal keeps from the reply Symfony wrote.
+sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.RATE_LIMITED	constant	private		
+sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.UNAUTHORIZED	constant	private		
 sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.__construct	method	private		
 sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.isAccessDenial	method	public		Whether `$exception` is Symfony's `AccessDeniedException`, from `access_control`, a voter or app code.
 sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.isNativeRefusal	method	public		Whether `$exception` is one of the native layers' refusals or any HTTP exception, whatever reply Symfony writes for it, so a hook that th...
@@ -91,8 +139,14 @@ sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.retryAfter	method	publ
 sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.retryAfterValues	method	public		The refusal's `Retry-After` values: the delay a RateLimiter or login-throttling exception carries first, then the framework's reply and t...
 sym	php/symfony/runtime/ExceptionRoles.php	ExceptionRoles.roleOf	method	public		
 file	php/symfony/runtime/Format.php	
-sym	php/symfony/runtime/Format.php	accepts	function	public		
-sym	php/symfony/runtime/Format.php	isDateTime	function	private	2	
+sym	php/symfony/runtime/Format.php	Format	enum	public		A string format the target checks itself (ADR 0003): a hyphenated UUID, or an RFC 3339 date-time with its offset.
+sym	php/symfony/runtime/Format.php	Format.DATE_TIME_PATTERN	constant	private		
+sym	php/symfony/runtime/Format.php	Format.LAST_HOUR	constant	private		
+sym	php/symfony/runtime/Format.php	Format.LAST_MINUTE	constant	private		
+sym	php/symfony/runtime/Format.php	Format.LAST_SECOND	constant	private		RFC 3339 allows a leap second.
+sym	php/symfony/runtime/Format.php	Format.UUID_PATTERN	constant	private		
+sym	php/symfony/runtime/Format.php	Format.accepts	method	public		
+sym	php/symfony/runtime/Format.php	Format.isDateTime	method	private	2	
 file	php/symfony/runtime/HookCheckWarmer.php	
 sym	php/symfony/runtime/HookCheckWarmer.php	HookCheckWarmer	class	public		The hook and input rule part of the api's boot check, a cache warmer that is not optional: `cache:clear` and `cache:warmup` build the con...
 sym	php/symfony/runtime/HookCheckWarmer.php	HookCheckWarmer.__construct	method	public		
@@ -103,6 +157,17 @@ sym	php/symfony/runtime/HookCheckWarmer.php	HookCheckWarmer.report	method	public
 sym	php/symfony/runtime/HookCheckWarmer.php	HookCheckWarmer.warmUp	method	public		
 file	php/symfony/runtime/Hooks.php	
 sym	php/symfony/runtime/Hooks.php	Hooks	class	public	3	The api's hooks as tagged services, which the bundle autoconfigures from the hook interfaces: a service locator of the authenticate hooks...
+sym	php/symfony/runtime/Hooks.php	Hooks.ACCESS_DENIED	constant	private		
+sym	php/symfony/runtime/Hooks.php	Hooks.AUTHENTICATE_HOOK_FIX	constant	public		
+sym	php/symfony/runtime/Hooks.php	Hooks.AUTHENTICATE_TAG_SUFFIX	constant	public		
+sym	php/symfony/runtime/Hooks.php	Hooks.DECIDERS_TAG_SUFFIX	constant	public		
+sym	php/symfony/runtime/Hooks.php	Hooks.DECIDER_FIX	constant	public		
+sym	php/symfony/runtime/Hooks.php	Hooks.HOOK_ATTRIBUTE	constant	public		The tag attribute naming an authenticate hook's generated interface, the locator's key.
+sym	php/symfony/runtime/Hooks.php	Hooks.IDEMPOTENCY_STORE_SUFFIX	constant	public	2	The service id the app aliases to an api's idempotency store is `TAG_PREFIX .
+sym	php/symfony/runtime/Hooks.php	Hooks.INPUT_RULES_TAG_SUFFIX	constant	public		
+sym	php/symfony/runtime/Hooks.php	Hooks.SCOPE_RESOLVERS_TAG_SUFFIX	constant	public		
+sym	php/symfony/runtime/Hooks.php	Hooks.SCOPE_RESOLVER_FIX	constant	public		
+sym	php/symfony/runtime/Hooks.php	Hooks.TAG_PREFIX	constant	public	2	The tags are `TAG_PREFIX .
 sym	php/symfony/runtime/Hooks.php	Hooks.__construct	method	public		
 sym	php/symfony/runtime/Hooks.php	Hooks.authenticateHook	method	public		
 sym	php/symfony/runtime/Hooks.php	Hooks.deciders	method	public	3	
@@ -127,6 +192,10 @@ sym	php/symfony/runtime/InputConstraintValidator.php	InputConstraintValidator.sh
 sym	php/symfony/runtime/InputConstraintValidator.php	InputConstraintValidator.validate	method	public		
 file	php/symfony/runtime/InputPointer.php	
 sym	php/symfony/runtime/InputPointer.php	InputPointer	class	public		The wire pointer of an app rule's violation (ADR 0028 section 2, Written in the configured library only): a Symfony property path names c...
+sym	php/symfony/runtime/InputPointer.php	InputPointer.BODY	constant	private		
+sym	php/symfony/runtime/InputPointer.php	InputPointer.HEADERS	constant	private		
+sym	php/symfony/runtime/InputPointer.php	InputPointer.HEADER_ISSUE_PART	constant	private		
+sym	php/symfony/runtime/InputPointer.php	InputPointer.PATH_TOKEN	constant	private		
 sym	php/symfony/runtime/InputPointer.php	InputPointer.__construct	method	private		
 sym	php/symfony/runtime/InputPointer.php	InputPointer.of	method	public	2	
 sym	php/symfony/runtime/InputPointer.php	InputPointer.tokens	method	private	2	
@@ -137,6 +206,8 @@ sym	php/symfony/runtime/InputRules.php	InputRules	interface	public		The app's in
 sym	php/symfony/runtime/InputRules.php	InputRules.constraints	method	public	4	
 file	php/symfony/runtime/InputRulesStep.php	
 sym	php/symfony/runtime/InputRulesStep.php	InputRulesStep	class	public		Step 8b (ADR 0028), after the idempotency claim and before the handler: the app's input rules of the operation run through the validator ...
+sym	php/symfony/runtime/InputRulesStep.php	InputRulesStep.ISSUE_PART_ORDER	constant	private		
+sym	php/symfony/runtime/InputRulesStep.php	InputRulesStep.NAME_FIX	constant	private		
 sym	php/symfony/runtime/InputRulesStep.php	InputRulesStep.__construct	method	private		
 sym	php/symfony/runtime/InputRulesStep.php	InputRulesStep.issueOf	method	private	2	
 sym	php/symfony/runtime/InputRulesStep.php	InputRulesStep.issuesOf	method	private	2	
@@ -147,6 +218,7 @@ sym	php/symfony/runtime/InputShape.php	InputShape	class	public		The members of o
 sym	php/symfony/runtime/InputShape.php	InputShape.__construct	method	public		
 file	php/symfony/runtime/InputWalk.php	
 sym	php/symfony/runtime/InputWalk.php	InputWalk	class	public		Step 6 on the decoded input (ADR 0024 "Types and validation"): an object with `path`, `query` and `header` objects and, when a body was s...
+sym	php/symfony/runtime/InputWalk.php	InputWalk.PARTS	constant	private		
 sym	php/symfony/runtime/InputWalk.php	InputWalk.__construct	method	public		
 sym	php/symfony/runtime/InputWalk.php	InputWalk.escape	method	public		
 sym	php/symfony/runtime/InputWalk.php	InputWalk.input	method	public	3	
@@ -155,17 +227,24 @@ sym	php/symfony/runtime/InputWalk.php	InputWalk.member	method	private	6
 sym	php/symfony/runtime/InputWalk.php	InputWalk.members	method	private	3	
 file	php/symfony/runtime/Issue.php	
 sym	php/symfony/runtime/Issue.php	Issue	class	public		One generated check's issue, added at the member's pointer with its contract rule in the `payload`, as Symfony's own constraints carry th...
+sym	php/symfony/runtime/Issue.php	Issue.MESSAGE	constant	public		
 sym	php/symfony/runtime/Issue.php	Issue.__construct	method	public		
 sym	php/symfony/runtime/Issue.php	Issue.ruleOf	method	public		The contract rule of a violation the generated input constraint raised, from its constraint's `payload`.
 file	php/symfony/runtime/IssueValidator.php	
 sym	php/symfony/runtime/IssueValidator.php	IssueValidator	class	public		Adds the issue it is given: the generated walk has already decided that the member breaks the rule.
 sym	php/symfony/runtime/IssueValidator.php	IssueValidator.validate	method	public		
 file	php/symfony/runtime/JsonType.php	
-sym	php/symfony/runtime/JsonType.php	integerIssue	function	private	2	
-sym	php/symfony/runtime/JsonType.php	issueOf	function	public		The contract rule `$value` breaks, or null when it has this type; never called with null.
+sym	php/symfony/runtime/JsonType.php	JsonType	enum	public		A member's JSON type, checked on the objects-preserved decoding without coercion: `{}` is never a list and a string is never a number.
+sym	php/symfony/runtime/JsonType.php	JsonType.LARGEST_SAFE_INTEGER	constant	private		
+sym	php/symfony/runtime/JsonType.php	JsonType.integerIssue	method	private	2	
+sym	php/symfony/runtime/JsonType.php	JsonType.issueOf	method	public		The contract rule `$value` breaks, or null when it has this type; never called with null.
 file	php/symfony/runtime/KeyPolicy.php	
+sym	php/symfony/runtime/KeyPolicy.php	KeyPolicy	enum	public		What an object does with a key its schema does not declare.
 file	php/symfony/runtime/KindRequestMatcher.php	
 sym	php/symfony/runtime/KindRequestMatcher.php	KindRequestMatcher	class	public		The request matcher of one access kind of an api (ADR 0024 "Native security layers"), the service `seampact.<api>.matcher.<kind>` the app...
+sym	php/symfony/runtime/KindRequestMatcher.php	KindRequestMatcher.ACCESS_ARGUMENT	constant	private		The position of the access table among the service's arguments.
+sym	php/symfony/runtime/KindRequestMatcher.php	KindRequestMatcher.SERVICE_INFIX	constant	public		
+sym	php/symfony/runtime/KindRequestMatcher.php	KindRequestMatcher.SERVICE_PREFIX	constant	public		
 sym	php/symfony/runtime/KindRequestMatcher.php	KindRequestMatcher.__construct	method	public		
 sym	php/symfony/runtime/KindRequestMatcher.php	KindRequestMatcher.kindIn	method	public		The access kind of an operation, read from the access table the api's matcher services carry; null when the api registers no matcher, so ...
 sym	php/symfony/runtime/KindRequestMatcher.php	KindRequestMatcher.matches	method	public	4	
@@ -177,12 +256,20 @@ file	php/symfony/runtime/OperationMark.php
 sym	php/symfony/runtime/OperationMark.php	OperationMark	class	public		The base of each api's generated `SeampactOperation` attribute, which marks a controller method as the handler of one contract operation.
 sym	php/symfony/runtime/OperationMark.php	OperationMark.__construct	method	public		
 file	php/symfony/runtime/PatternScope.php	
+sym	php/symfony/runtime/PatternScope.php	PatternScope	enum	public		Which strings a generated pattern or format check reads: every string, or only the empty string, which Symfony's own `Regex`, `Uuid` and ...
 file	php/symfony/runtime/Regeneration.php	
 sym	php/symfony/runtime/Regeneration.php	Regeneration	class	public		The run of `bin/console seampact:generate`, read from the command line at each call and never stored: the runtime version check steps asi...
+sym	php/symfony/runtime/Regeneration.php	Regeneration.COMMAND	constant	public		
 sym	php/symfony/runtime/Regeneration.php	Regeneration.__construct	method	private		
 sym	php/symfony/runtime/Regeneration.php	Regeneration.contract	method	public		
 file	php/symfony/runtime/RouteCheck.php	
 sym	php/symfony/runtime/RouteCheck.php	RouteCheck	class	public		The route part of the api's boot check (ADR 0024 "The boot check"), a decorator of `routing.loader`, which the router calls with its root...
+sym	php/symfony/runtime/RouteCheck.php	RouteCheck.CONTROLLER_DEFAULT	constant	private		
+sym	php/symfony/runtime/RouteCheck.php	RouteCheck.ERROR_PREVIEW	constant	private		
+sym	php/symfony/runtime/RouteCheck.php	RouteCheck.LOGOUT_NAME	constant	private		
+sym	php/symfony/runtime/RouteCheck.php	RouteCheck.OPERATION_DEFAULT	constant	private		
+sym	php/symfony/runtime/RouteCheck.php	RouteCheck.PROFILER_CONTROLLER	constant	private		
+sym	php/symfony/runtime/RouteCheck.php	RouteCheck.PROFILER_NAME	constant	private		
 sym	php/symfony/runtime/RouteCheck.php	RouteCheck.__construct	method	public		
 sym	php/symfony/runtime/RouteCheck.php	RouteCheck.appRoute	method	private	2	
 sym	php/symfony/runtime/RouteCheck.php	RouteCheck.contractRoute	method	private	2	
@@ -194,6 +281,22 @@ sym	php/symfony/runtime/RouteCheck.php	RouteCheck.setResolver	method	public
 sym	php/symfony/runtime/RouteCheck.php	RouteCheck.supports	method	public		
 file	php/symfony/runtime/Rule.php	
 sym	php/symfony/runtime/Rule.php	Rule	class	public		The contract rule names an input issue carries (ADR 0003), the `rule` of `{ in, pointer, rule }`.
+sym	php/symfony/runtime/Rule.php	Rule.ENUM	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.EXCLUSIVE_MAXIMUM	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.EXCLUSIVE_MINIMUM	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.FORMAT	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.MAXIMUM	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.MAX_ITEMS	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.MAX_LENGTH	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.MINIMUM	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.MIN_ITEMS	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.MIN_LENGTH	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.MULTIPLE_OF	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.PATTERN	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.PAYLOAD_KEY	constant	public		The key of a constraint's `payload` that holds its contract rule.
+sym	php/symfony/runtime/Rule.php	Rule.REQUIRED	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.TYPE	constant	public		
+sym	php/symfony/runtime/Rule.php	Rule.UNKNOWN_KEYS	constant	public		
 sym	php/symfony/runtime/Rule.php	Rule.__construct	method	private		
 sym	php/symfony/runtime/Rule.php	Rule.payload	method	public	3	
 file	php/symfony/runtime/VoterDecider.php	
@@ -202,3 +305,4 @@ sym	php/symfony/runtime/VoterDecider.php	VoterDecider.__construct	method	public
 sym	php/symfony/runtime/VoterDecider.php	VoterDecider.decide	method	public		
 sym	php/symfony/runtime/VoterDecider.php	VoterDecider.names	method	public	2	
 file	php/symfony/runtime/WarmerChecks.php	
+sym	php/symfony/runtime/WarmerChecks.php	WarmerChecks	enum	public		What the hook check warmer asks at warm-up: the input rules are checked at every level of the boot check.

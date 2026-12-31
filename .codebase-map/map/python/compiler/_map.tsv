@@ -8,6 +8,8 @@ sym	python/compiler/hatch_build.py	ASSET_VARIABLE	variable	public
 sym	python/compiler/hatch_build.py	BINARY_DIRECTORY	variable	public		
 sym	python/compiler/hatch_build.py	CompilerWheelBuildError	class	public		A wheel the hook refuses to build, with the fix in the message.
 sym	python/compiler/hatch_build.py	CompilerWheelHook	class	public		
+sym	python/compiler/hatch_build.py	CompilerWheelHook.finalize	method	public		
+sym	python/compiler/hatch_build.py	CompilerWheelHook.initialize	method	public		
 sym	python/compiler/hatch_build.py	EDITABLE_VERSION	variable	public		
 sym	python/compiler/hatch_build.py	MANIFEST	variable	public		
 sym	python/compiler/hatch_build.py	RECORD_FILE	variable	public		Read by `src/seampact/compiler/binary/wheel.py`, which the build isolation keeps apart.

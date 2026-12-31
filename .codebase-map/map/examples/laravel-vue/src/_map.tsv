@@ -1,4 +1,7 @@
 dir	examples/laravel-vue/src		
+file	examples/laravel-vue/src/App.vue	
+sym	examples/laravel-vue/src/App.vue	App	component	export	-	
+sym	examples/laravel-vue/src/App.vue	createNote.onSuccess	method	public		
 file	examples/laravel-vue/src/env.d.ts	
 file	examples/laravel-vue/src/main.ts	
 file	examples/laravel-vue/src/notes.ts	

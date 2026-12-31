@@ -91,17 +91,32 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ApiUnsupportedMediaType.toString	method	public	8	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ArchiveTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ArchiveTaskErrors.ApiCsrfInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ArchiveTaskErrors.ApiIdempotencyInProgress	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ArchiveTaskErrors.ApiIdempotencyKeyReused	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ArchiveTaskErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ArchiveTaskErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ArchiveTaskErrors.ApiPayloadTooLarge	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ArchiveTaskErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ArchiveTaskErrors.ApiUnauthenticated	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ArchiveTaskErrors.ApiUnsupportedMediaType	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	ArchiveTaskErrors.StateConflict	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskErrors.java	StateConflict.toString	method	public	6	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskHeaders.java	ArchiveTaskHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskHeaders.java	ArchiveTaskHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskInput.java	ArchiveTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskInput.java	ArchiveTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskPath.java	ArchiveTaskPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskPath.java	ArchiveTaskPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskResult.java	ArchiveTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskResult.java	ArchiveTaskErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskScopes.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskScopes.java	ArchiveTaskScopes	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ArchiveTaskScopes.java	ArchiveTaskScopes.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	ApiCsrfInvalid.toString	method	public	3	
@@ -115,16 +130,31 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	ApiUnsupportedMediaType.toString	method	public	8	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	AssignTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	AssignTaskErrors.ApiCsrfInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	AssignTaskErrors.ApiForbidden	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	AssignTaskErrors.ApiIdempotencyInProgress	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	AssignTaskErrors.ApiIdempotencyKeyReused	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	AssignTaskErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	AssignTaskErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	AssignTaskErrors.ApiPayloadTooLarge	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	AssignTaskErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	AssignTaskErrors.ApiUnauthenticated	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskErrors.java	AssignTaskErrors.ApiUnsupportedMediaType	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskHeaders.java	AssignTaskHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskHeaders.java	AssignTaskHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskInput.java	AssignTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskInput.java	AssignTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskPath.java	AssignTaskPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskPath.java	AssignTaskPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskResult.java	AssignTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskResult.java	AssignTaskErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskScopes.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskScopes.java	AssignTaskScopes	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/AssignTaskScopes.java	AssignTaskScopes.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ChannelsEndpoints.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ChannelsEndpoints.java	ChannelsEndpoints	interface	public		The handlers a controller implements; each returns a declared success or error, or throws a declared error.
@@ -143,16 +173,32 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	ApiUnsupportedMediaType.toString	method	public	8	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors.ApiCsrfInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors.ApiForbidden	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors.ApiIdempotencyInProgress	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors.ApiIdempotencyKeyReused	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors.ApiPayloadTooLarge	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors.ApiRateLimited	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors.ApiUnauthenticated	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskErrors.java	CreateTaskErrors.ApiUnsupportedMediaType	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskHeaders.java	CreateTaskHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskHeaders.java	CreateTaskHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskInput.java	CreateTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskInput.java	CreateTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskPath.java	CreateTaskPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskPath.java	CreateTaskPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskResult.java	CreateTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskResult.java	CreateTaskErrors.Status201	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskResult.java	Status201.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskScopes.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskScopes.java	CreateTaskScopes	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/CreateTaskScopes.java	CreateTaskScopes.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	ApiCsrfInvalid.toString	method	public	3	
@@ -163,14 +209,25 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	DeleteDraftErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	DeleteDraftErrors.ApiCsrfInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	DeleteDraftErrors.ApiIdempotencyInProgress	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	DeleteDraftErrors.ApiIdempotencyKeyReused	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	DeleteDraftErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	DeleteDraftErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	DeleteDraftErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftErrors.java	DeleteDraftErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftHeaders.java	DeleteDraftHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftHeaders.java	DeleteDraftHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftInput.java	DeleteDraftInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftInput.java	DeleteDraftInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftPath.java	DeleteDraftPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftPath.java	DeleteDraftPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftResult.java	DeleteDraftErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftResult.java	DeleteDraftErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DeleteDraftResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DraftsEndpoints.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/DraftsEndpoints.java	DraftsEndpoints	interface	public		The handlers a controller implements; each returns a declared success or error, or throws a declared error.
@@ -182,16 +239,25 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelErrors.java	GetChannelErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelErrors.java	GetChannelErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelErrors.java	GetChannelErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelErrors.java	GetChannelErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelErrors.java	GetChannelErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelHeaders.java	GetChannelHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelHeaders.java	GetChannelHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelInput.java	GetChannelInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelInput.java	GetChannelInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelPath.java	GetChannelPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelPath.java	GetChannelPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelResult.java	GetChannelErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelResult.java	GetChannelErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelScopes.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelScopes.java	GetChannelScopes	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetChannelScopes.java	GetChannelScopes.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftErrors.java	ApiInternal.toString	method	public	4	
@@ -199,14 +265,22 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftErrors.java	GetDraftErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftErrors.java	GetDraftErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftErrors.java	GetDraftErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftErrors.java	GetDraftErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftErrors.java	GetDraftErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftHeaders.java	GetDraftHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftHeaders.java	GetDraftHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftInput.java	GetDraftInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftInput.java	GetDraftInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftPath.java	GetDraftPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftPath.java	GetDraftPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftResult.java	GetDraftErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftResult.java	GetDraftErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetDraftResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesErrors.java	ApiInternal.toString	method	public	4	
@@ -214,12 +288,19 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesErrors.java	GetPreferencesErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesErrors.java	GetPreferencesErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesErrors.java	GetPreferencesErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesErrors.java	GetPreferencesErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesErrors.java	GetPreferencesErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesHeaders.java	GetPreferencesHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesHeaders.java	GetPreferencesHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesInput.java	GetPreferencesInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesInput.java	GetPreferencesInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesResult.java	GetPreferencesErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesResult.java	GetPreferencesErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetPreferencesResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskErrors.java	ApiInternal.toString	method	public	4	
@@ -227,16 +308,25 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskErrors.java	GetTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskErrors.java	GetTaskErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskErrors.java	GetTaskErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskErrors.java	GetTaskErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskErrors.java	GetTaskErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskHeaders.java	GetTaskHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskHeaders.java	GetTaskHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskInput.java	GetTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskInput.java	GetTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskPath.java	GetTaskPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskPath.java	GetTaskPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskResult.java	GetTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskResult.java	GetTaskErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskScopes.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskScopes.java	GetTaskScopes	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTaskScopes.java	GetTaskScopes.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchErrors.java	ApiInternal.toString	method	public	6	
@@ -246,25 +336,40 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchErrors.java	ApiUnsupportedMediaType.toString	method	public	5	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchErrors.java	GetTasksBatchErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchErrors.java	GetTasksBatchErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchErrors.java	GetTasksBatchErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchErrors.java	GetTasksBatchErrors.ApiPayloadTooLarge	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchErrors.java	GetTasksBatchErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchErrors.java	GetTasksBatchErrors.ApiUnauthenticated	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchErrors.java	GetTasksBatchErrors.ApiUnsupportedMediaType	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchHeaders.java	GetTasksBatchHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchHeaders.java	GetTasksBatchHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchInput.java	GetTasksBatchInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchInput.java	GetTasksBatchInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchPath.java	GetTasksBatchPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchPath.java	GetTasksBatchPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchResult.java	GetTasksBatchErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchResult.java	GetTasksBatchErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchScopes.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchScopes.java	GetTasksBatchScopes	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/GetTasksBatchScopes.java	GetTasksBatchScopes.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthErrors.java	ApiInternal.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthErrors.java	HealthErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthErrors.java	HealthErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthErrors.java	HealthErrors.ApiSchemaInvalid	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthInput.java	HealthInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthInput.java	HealthInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthResult.java	HealthErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthResult.java	HealthErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HealthResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HooksEndpoints.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/HooksEndpoints.java	HooksEndpoints	interface	public		The handlers a controller implements; each returns a declared success or error, or throws a declared error.
@@ -274,16 +379,24 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsErrors.java	ListChannelsErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsErrors.java	ListChannelsErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsErrors.java	ListChannelsErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsErrors.java	ListChannelsErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsHeaders.java	ListChannelsHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsHeaders.java	ListChannelsHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsInput.java	ListChannelsInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsInput.java	ListChannelsInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsPage.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsPage.java	ListChannelsPage	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsPage.java	ListChannelsPage.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsQuery.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsQuery.java	ListChannelsQuery	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsQuery.java	ListChannelsQuery.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsResult.java	ListChannelsErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsResult.java	ListChannelsErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListChannelsResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksErrors.java	ApiInternal.toString	method	public	4	
@@ -291,20 +404,31 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksErrors.java	ListTasksErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksErrors.java	ListTasksErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksErrors.java	ListTasksErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksErrors.java	ListTasksErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksErrors.java	ListTasksErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksHeaders.java	ListTasksHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksHeaders.java	ListTasksHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksInput.java	ListTasksInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksInput.java	ListTasksInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksPage.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksPage.java	ListTasksPage	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksPage.java	ListTasksPage.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksPath.java	ListTasksPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksPath.java	ListTasksPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksQuery.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksQuery.java	ListTasksQuery	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksQuery.java	ListTasksQuery.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksResult.java	ListTasksErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksResult.java	ListTasksErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksScopes.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksScopes.java	ListTasksScopes	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/ListTasksScopes.java	ListTasksScopes.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsErrors.java	ApiInternal.toString	method	public	5	
@@ -313,12 +437,20 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsErrors.java	ApiUnsupportedMediaType.toString	method	public	4	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsErrors.java	PaymentsErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsErrors.java	PaymentsErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsErrors.java	PaymentsErrors.ApiPayloadTooLarge	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsErrors.java	PaymentsErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsErrors.java	PaymentsErrors.ApiUnauthenticated	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsErrors.java	PaymentsErrors.ApiUnsupportedMediaType	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsHeaders.java	PaymentsHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsHeaders.java	PaymentsHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsInput.java	PaymentsInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsInput.java	PaymentsInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsResult.java	PaymentsErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsResult.java	PaymentsErrors.Status204	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PaymentsResult.java	Status204.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PreferencesEndpoints.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PreferencesEndpoints.java	PreferencesEndpoints	interface	public		The handlers a controller implements; each returns a declared success or error, or throws a declared error.
@@ -336,16 +468,31 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	ApiUnauthenticated.toString	method	public	3	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	ApiUnsupportedMediaType.toString	method	public	8	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	PurgeTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	PurgeTaskErrors.ApiCsrfInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	PurgeTaskErrors.ApiIdempotencyInProgress	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	PurgeTaskErrors.ApiIdempotencyKeyReused	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	PurgeTaskErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	PurgeTaskErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	PurgeTaskErrors.ApiPayloadTooLarge	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	PurgeTaskErrors.ApiReauthenticationRequired	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	PurgeTaskErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	PurgeTaskErrors.ApiUnauthenticated	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskErrors.java	PurgeTaskErrors.ApiUnsupportedMediaType	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskHeaders.java	PurgeTaskHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskHeaders.java	PurgeTaskHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskInput.java	PurgeTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskInput.java	PurgeTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskPath.java	PurgeTaskPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskPath.java	PurgeTaskPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskResult.java	PurgeTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskResult.java	PurgeTaskErrors.Status204	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskResult.java	Status204.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskScopes.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskScopes.java	PurgeTaskScopes	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/PurgeTaskScopes.java	PurgeTaskScopes.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	ApiCsrfInvalid.toString	method	public	3	
@@ -357,16 +504,29 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	ApiUnsupportedMediaType.toString	method	public	7	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	SearchTasksErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	SearchTasksErrors.ApiCsrfInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	SearchTasksErrors.ApiForbidden	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	SearchTasksErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	SearchTasksErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	SearchTasksErrors.ApiPayloadTooLarge	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	SearchTasksErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	SearchTasksErrors.ApiUnauthenticated	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksErrors.java	SearchTasksErrors.ApiUnsupportedMediaType	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksHeaders.java	SearchTasksHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksHeaders.java	SearchTasksHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksInput.java	SearchTasksInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksInput.java	SearchTasksInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksPath.java	SearchTasksPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksPath.java	SearchTasksPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksResult.java	SearchTasksErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksResult.java	SearchTasksErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksScopes.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksScopes.java	SearchTasksScopes	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/SearchTasksScopes.java	SearchTasksScopes.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/StateConflictError.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/StateConflictError.java	StateConflictError	class	public		
@@ -377,9 +537,11 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/StripeAuthenticateHook.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/StripeAuthenticateHook.java	StripeAuthenticateHook	interface	public		The authenticate hook of the identity 'stripe': register one bean implementing it.
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/StripeAuthenticateRequest.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/StripeAuthenticateRequest.java	StripeAuthenticateRequest	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/StripeAuthenticateRequest.java	StripeAuthenticateRequest.identity	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/StripeAuthenticateRequest.java	StripeAuthenticateRequest.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/StripeCredentials.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/StripeCredentials.java	StripeCredentials	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/StripeCredentials.java	StripeCredentials.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/TasksContractException.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/TasksContractException.java	TasksContractException	class	public		A contract error a handler throws; the boundary renders it in the api's format.
@@ -417,13 +579,25 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	ApiUnsupportedMediaType.toString	method	public	7	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	UpdatePreferencesErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	UpdatePreferencesErrors.ApiCsrfInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	UpdatePreferencesErrors.ApiIdempotencyInProgress	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	UpdatePreferencesErrors.ApiIdempotencyKeyReused	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	UpdatePreferencesErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	UpdatePreferencesErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	UpdatePreferencesErrors.ApiPayloadTooLarge	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	UpdatePreferencesErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	UpdatePreferencesErrors.ApiUnauthenticated	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesErrors.java	UpdatePreferencesErrors.ApiUnsupportedMediaType	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesHeaders.java	UpdatePreferencesHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesHeaders.java	UpdatePreferencesHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesInput.java	UpdatePreferencesInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesInput.java	UpdatePreferencesInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesResult.java	Status200.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesResult.java	UpdatePreferencesErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdatePreferencesResult.java	UpdatePreferencesErrors.Status200	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	ApiCsrfInvalid.toString	method	public	3	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	ApiForbidden.toString	method	public	4	
@@ -437,22 +611,40 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tas
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	ApiUnsupportedMediaType.toString	method	public	9	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	StateConflict.toString	method	public	7	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors.ApiCsrfInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors.ApiForbidden	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors.ApiIdempotencyInProgress	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors.ApiIdempotencyKeyReused	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors.ApiPayloadTooLarge	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors.ApiUnauthenticated	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors.ApiUnsupportedMediaType	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskErrors.java	UpdateTaskErrors.StateConflict	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskHeaders.java	UpdateTaskHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskHeaders.java	UpdateTaskHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskInput.java	UpdateTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskInput.java	UpdateTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskPath.java	UpdateTaskPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskPath.java	UpdateTaskPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskResult.java	Status200.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskResult.java	UpdateTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskResult.java	UpdateTaskErrors.Status200	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskScopes.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskScopes.java	UpdateTaskScopes	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UpdateTaskScopes.java	UpdateTaskScopes.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UserAuthenticateHook.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UserAuthenticateHook.java	UserAuthenticateHook	interface	public		The authenticate hook of the identity 'user': register one bean implementing it.
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UserAuthenticateRequest.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UserAuthenticateRequest.java	UserAuthenticateRequest	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UserAuthenticateRequest.java	UserAuthenticateRequest.identity	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UserAuthenticateRequest.java	UserAuthenticateRequest.signature	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UserAuthenticateRequest.java	UserAuthenticateRequest.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UserCredentials.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UserCredentials.java	UserCredentials	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/UserCredentials.java	UserCredentials.toString	method	public		

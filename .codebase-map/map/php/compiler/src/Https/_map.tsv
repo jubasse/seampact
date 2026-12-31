@@ -1,6 +1,17 @@
 dir	php/compiler/src/Https		
 file	php/compiler/src/Https/HttpsDownload.php	
 sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload	class	public		A download over HTTPS, streamed chunk by chunk to a sink.
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.CHUNK_BYTES	constant	private		
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.CONTROL_OR_SPACE	constant	private		What a request target cannot hold.
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.HEAD_BYTES_MAX	constant	private		
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.HOLDS_CONTROL_OR_SPACE	constant	private		
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.HOLDS_USER_INFO	constant	private		
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.HTTPS_PORT	constant	private		
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.HTTP_OK	constant	private		
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.MICROSECONDS_PER_SECOND	constant	private		
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.REDIRECTS_MAX	constant	private		
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.REDIRECT_STATUSES	constant	private		
+sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.SEVERAL_LOCATIONS	constant	private		
 sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.__construct	method	public		
 sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.cappedBody	method	private	2	
 sym	php/compiler/src/Https/HttpsDownload.php	HttpsDownload.connect	method	private	2	
@@ -30,6 +41,9 @@ sym	php/compiler/src/Https/PrintableUrl.php	PrintableUrl.__construct	method	priv
 sym	php/compiler/src/Https/PrintableUrl.php	PrintableUrl.of	method	public		
 file	php/compiler/src/Https/UntrustedText.php	
 sym	php/compiler/src/Https/UntrustedText.php	UntrustedText	class	public		Untrusted text in a message, as the compiler's `quote` prints it: in single quotes, at most 80 code points, the C0, DEL and C1 controls, ...
+sym	php/compiler/src/Https/UntrustedText.php	UntrustedText.QUOTE_LIMIT	constant	private		
+sym	php/compiler/src/Https/UntrustedText.php	UntrustedText.REPLACEMENT_CHARACTER	constant	private		
+sym	php/compiler/src/Https/UntrustedText.php	UntrustedText.UNSAFE_CODE_POINTS	constant	private		
 sym	php/compiler/src/Https/UntrustedText.php	UntrustedText.__construct	method	private		
 sym	php/compiler/src/Https/UntrustedText.php	UntrustedText.codePointOf	method	private	2	The unsafe code points are all in the Basic Multilingual Plane: one to three UTF-8 bytes.
 sym	php/compiler/src/Https/UntrustedText.php	UntrustedText.isUtf8	method	public	2	

@@ -47,14 +47,24 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/exa
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskErrors.java	BrowseTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskErrors.java	BrowseTaskErrors.ApiDeadlineExceeded	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskErrors.java	BrowseTaskErrors.ApiForbidden	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskErrors.java	BrowseTaskErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskErrors.java	BrowseTaskErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskErrors.java	BrowseTaskErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskErrors.java	BrowseTaskErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskHeaders.java	BrowseTaskHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskHeaders.java	BrowseTaskHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskInput.java	BrowseTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskInput.java	BrowseTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskPath.java	BrowseTaskPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskPath.java	BrowseTaskPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskResult.java	BrowseTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskResult.java	BrowseTaskErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/BrowseTaskResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskErrors.java	ApiDeadlineExceeded.toString	method	public	6	
@@ -64,14 +74,24 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/exa
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskErrors.java	GetTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskErrors.java	GetTaskErrors.ApiDeadlineExceeded	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskErrors.java	GetTaskErrors.ApiForbidden	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskErrors.java	GetTaskErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskErrors.java	GetTaskErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskErrors.java	GetTaskErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskErrors.java	GetTaskErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskHeaders.java	GetTaskHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskHeaders.java	GetTaskHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskInput.java	GetTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskInput.java	GetTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskPath.java	GetTaskPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskPath.java	GetTaskPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskResult.java	GetTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskResult.java	GetTaskErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/GetTaskResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/InternalEndpoints.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/InternalEndpoints.java	InternalEndpoints	interface	public		The handlers a controller implements; each returns a declared success or error, or throws a declared error.
@@ -87,22 +107,34 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/exa
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskErrors.java	PeekTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskErrors.java	PeekTaskErrors.ApiDeadlineExceeded	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskErrors.java	PeekTaskErrors.ApiForbidden	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskErrors.java	PeekTaskErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskErrors.java	PeekTaskErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskErrors.java	PeekTaskErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskErrors.java	PeekTaskErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskHeaders.java	PeekTaskHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskHeaders.java	PeekTaskHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskInput.java	PeekTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskInput.java	PeekTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskPath.java	PeekTaskPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskPath.java	PeekTaskPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskResult.java	PeekTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskResult.java	PeekTaskErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/PeekTaskResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/ServiceAuthenticateHook.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/ServiceAuthenticateHook.java	ServiceAuthenticateHook	interface	public		The authenticate hook of the identity 'service': register one bean implementing it.
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/ServiceAuthenticateRequest.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/ServiceAuthenticateRequest.java	ServiceAuthenticateRequest	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/ServiceAuthenticateRequest.java	ServiceAuthenticateRequest.identity	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/ServiceAuthenticateRequest.java	ServiceAuthenticateRequest.signature	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/ServiceAuthenticateRequest.java	ServiceAuthenticateRequest.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/ServiceCredentials.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/ServiceCredentials.java	ServiceCredentials	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/ServiceCredentials.java	ServiceCredentials.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskErrors.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskErrors.java	ApiDeadlineExceeded.toString	method	public	6	
@@ -112,21 +144,33 @@ sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/exa
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskErrors.java	ApiSchemaInvalid.toString	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskErrors.java	ApiUnauthenticated.toString	method	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskErrors.java	SignTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskErrors.java	SignTaskErrors.ApiDeadlineExceeded	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskErrors.java	SignTaskErrors.ApiForbidden	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskErrors.java	SignTaskErrors.ApiInternal	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskErrors.java	SignTaskErrors.ApiNotFound	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskErrors.java	SignTaskErrors.ApiSchemaInvalid	class	public	2	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskErrors.java	SignTaskErrors.ApiUnauthenticated	class	public	2	
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskHeaders.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskHeaders.java	SignTaskHeaders	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskHeaders.java	SignTaskHeaders.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskInput.java	SignTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskInput.java	SignTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskPath.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskPath.java	SignTaskPath	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskPath.java	SignTaskPath.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskResult.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskResult.java	SignTaskErrors	interface	public		
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskResult.java	SignTaskErrors.Status200	class	public	2	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/SignTaskResult.java	Status200.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/StripeAuthenticateHook.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/StripeAuthenticateHook.java	StripeAuthenticateHook	interface	public		The authenticate hook of the identity 'stripe': register one bean implementing it.
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/StripeAuthenticateRequest.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/StripeAuthenticateRequest.java	StripeAuthenticateRequest	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/StripeAuthenticateRequest.java	StripeAuthenticateRequest.identity	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/StripeAuthenticateRequest.java	StripeAuthenticateRequest.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/StripeCredentials.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/StripeCredentials.java	StripeCredentials	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/StripeCredentials.java	StripeCredentials.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/TasksServiceContractException.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/api/TasksServiceContractException.java	TasksServiceContractException	class	public		A contract error a handler throws; the boundary renders it in the api's format.

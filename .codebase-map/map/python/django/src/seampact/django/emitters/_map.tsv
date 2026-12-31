@@ -21,7 +21,12 @@ sym	python/django/src/seampact/django/emitters/settings_module.py	settings_modul
 file	python/django/src/seampact/django/emitters/target_options.py	The options and artefact switches every Django target reads (ADR 0026 "Options and registration", ADR 0027 "Options
 sym	python/django/src/seampact/django/emitters/target_options.py	BootCheck	class	public		The boot check, on unless `bootCheck: false`; its framework-route and hook parts each turned off alone.
 sym	python/django/src/seampact/django/emitters/target_options.py	DjangoTargetOptions	class	public		
+sym	python/django/src/seampact/django/emitters/target_options.py	DjangoTargetOptions.run_time_options	method	public		Each run-time default as the boundary declaration's attribute and its Python literal.
 sym	python/django/src/seampact/django/emitters/target_options.py	OptionReader	class	public	3	Reads one option of an entry, refusing by name a value outside its set.
+sym	python/django/src/seampact/django/emitters/target_options.py	OptionReader.__init__	method	public		
+sym	python/django/src/seampact/django/emitters/target_options.py	OptionReader.choice	method	public	3	
+sym	python/django/src/seampact/django/emitters/target_options.py	OptionReader.flag	method	public	3	
+sym	python/django/src/seampact/django/emitters/target_options.py	OptionReader.refuse	method	public	4	
 sym	python/django/src/seampact/django/emitters/target_options.py	_ACCESS_HOOKS	variable	protected		
 sym	python/django/src/seampact/django/emitters/target_options.py	_BOOT_CHECK	variable	protected		
 sym	python/django/src/seampact/django/emitters/target_options.py	_BOOT_CHECK_PARTS	variable	protected		
@@ -41,6 +46,8 @@ sym	python/django/src/seampact/django/emitters/target_options.py	_shown	function
 sym	python/django/src/seampact/django/emitters/target_options.py	django_target_options	function	public		
 file	python/django/src/seampact/django/emitters/urls_module.py	The URLconf of one api (ADR 0027 "Routes"): one `path()` entry per contract path, which the app includes at `""`
 sym	python/django/src/seampact/django/emitters/urls_module.py	ContractPath	class	public		A contract path and the route entries of the operations it serves, in the api's operation order.
+sym	python/django/src/seampact/django/emitters/urls_module.py	ContractPath.django_route	method	public		The `path()` route: no leading slash, `<str:path_attribute>` for each placeholder.
+sym	python/django/src/seampact/django/emitters/urls_module.py	ContractPath.first	method	public	2	
 sym	python/django/src/seampact/django/emitters/urls_module.py	PATH_ARGUMENT_PREFIX	variable	public		The prefix of each converter name: the view receives the value of parameter attribute `a` as `path_a`.
 sym	python/django/src/seampact/django/emitters/urls_module.py	contract_paths	function	public		The api's paths in route order, each with its operations in `operation_order`.
 sym	python/django/src/seampact/django/emitters/urls_module.py	routes_named_by_path	function	public		Each operation's route under the name the URLconf registers for its path, for `<Api>RouteNames`.

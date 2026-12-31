@@ -57,6 +57,27 @@ sym	python/codegen/src/seampact/codegen/kept_forms.py	_EACH_ITEM_SLOT	variable	p
 sym	python/codegen/src/seampact/codegen/kept_forms.py	_ENVELOPE_SLOTS	variable	protected		The slots a success envelope may write beside the payload, which the boundary fills.
 sym	python/codegen/src/seampact/codegen/kept_forms.py	_JSON_MEDIA	variable	protected		
 sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms	class	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms.__init__	method	public		
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._access	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._after_v1	method	protected		
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._bucket	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._credential_schemes	method	protected	2	The query and HTTP Basic schemes no Python boundary reads a credential from, refused as on Node servers.
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._enum	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._envelope	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._error	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._first_time	method	protected		
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._format	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._identity	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._members_after_v1	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._operation	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._page_templates	method	protected	2	The page body (the style's own, or the format's page), the style's meta and headers, each read once: a slot
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._param	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._requirements	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._response	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._schema	method	protected	3	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._signature_scheme	method	protected	2	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms._type	method	protected	5	
+sym	python/codegen/src/seampact/codegen/kept_forms.py	_KeptForms.read	method	public	3	
 sym	python/codegen/src/seampact/codegen/kept_forms.py	_PAGE_SLOT	variable	protected		The slots a page template may write that the page reply fills: the response roles, the request path and status, and the format's `$meta` ...
 sym	python/codegen/src/seampact/codegen/kept_forms.py	_PAGING_PARAMS_DERIVATION	variable	protected		
 sym	python/codegen/src/seampact/codegen/kept_forms.py	_PAYLOAD_SLOT	variable	protected		
@@ -103,6 +124,24 @@ sym	python/codegen/src/seampact/codegen/operation_types.py	_ENDPOINTS_DOC	variab
 sym	python/codegen/src/seampact/codegen/operation_types.py	_ERRORS_CODE_FIELD	variable	protected		The fields of an `<Op>Errors` class: an error factory's name never starts with `_` and a letter.
 sym	python/codegen/src/seampact/codegen/operation_types.py	_ERRORS_PARAMS_FIELD	variable	protected		
 sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission	class	protected		
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission.__init__	method	public		
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._credentials	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._endpoints	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._errors	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._input	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._is_signed	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._operation	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._page	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._page_fact	method	protected	2	The attribute of one page fact, entered in the page's fact table; a fact without an attribute name of its
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._params_class	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._principal	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._redacted_reprs	method	protected	3	Who is calling and a signed body are printed `[redacted]` (ADR 0023 "Redaction").
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._request	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._response	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._scopes	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._type_of	method	protected	3	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission._typed_errors	method	protected	2	
+sym	python/codegen/src/seampact/codegen/operation_types.py	_Emission.text	method	public		
 sym	python/codegen/src/seampact/codegen/operation_types.py	_FROZEN	variable	protected		
 sym	python/codegen/src/seampact/codegen/operation_types.py	_FROZEN_KEYWORDS	variable	protected		
 sym	python/codegen/src/seampact/codegen/operation_types.py	_INPUT	variable	protected		The members of an `<Op>Request` and the body member of an `<Op>Input`.
@@ -122,6 +161,10 @@ file	python/codegen/src/seampact/codegen/printer.py	The deterministic line print
 sym	python/codegen/src/seampact/codegen/printer.py	INDENT	variable	public		
 sym	python/codegen/src/seampact/codegen/printer.py	LINE_LENGTH	variable	public		
 sym	python/codegen/src/seampact/codegen/printer.py	PythonModule	class	public		
+sym	python/codegen/src/seampact/codegen/printer.py	PythonModule._import_lines	method	protected	2	
+sym	python/codegen/src/seampact/codegen/printer.py	PythonModule.add_block	method	public		
+sym	python/codegen/src/seampact/codegen/printer.py	PythonModule.imported	method	public		Imports `module` under a private alias, so no framework name sits bare beside contract names (ADR 0026
+sym	python/codegen/src/seampact/codegen/printer.py	PythonModule.text	method	public	11	
 sym	python/codegen/src/seampact/codegen/printer.py	_BREAK_AFTER	variable	protected		Each piece of a long string ends after a space or a slash, where a part may end.
 sym	python/codegen/src/seampact/codegen/printer.py	_DEFINITIONS	variable	protected		
 sym	python/codegen/src/seampact/codegen/printer.py	_DOUBLE_QUOTE	variable	protected		
@@ -149,8 +192,11 @@ sym	python/codegen/src/seampact/codegen/pydantic_forms.py	_SERVED_SHAPES	variabl
 sym	python/codegen/src/seampact/codegen/pydantic_forms.py	refuse_unserved_forms	function	public		
 file	python/codegen/src/seampact/codegen/pydantic_layout.py	The Python names of one api's package on the Pydantic targets, FastAPI and Ninja (ADR 0026 "Placement"): per
 sym	python/codegen/src/seampact/codegen/pydantic_layout.py	ApiLayout	class	public		
+sym	python/codegen/src/seampact/codegen/pydantic_layout.py	ApiLayout.endpoints_owners	method	public		Each endpoints protocol and the attribute of `<Api>HandlerFactories` that builds it, in operation order.
 sym	python/codegen/src/seampact/codegen/pydantic_layout.py	OperationNames	class	public		
 sym	python/codegen/src/seampact/codegen/pydantic_layout.py	_Claims	class	protected		The names of one module, each with what took it first.
+sym	python/codegen/src/seampact/codegen/pydantic_layout.py	_Claims.__init__	method	public		
+sym	python/codegen/src/seampact/codegen/pydantic_layout.py	_Claims.claim	method	public		
 sym	python/codegen/src/seampact/codegen/pydantic_layout.py	_endpoints_owner	function	protected	2	
 sym	python/codegen/src/seampact/codegen/pydantic_layout.py	_operation_names	function	protected	2	
 sym	python/codegen/src/seampact/codegen/pydantic_layout.py	api_layout	function	public		
@@ -159,6 +205,20 @@ sym	python/codegen/src/seampact/codegen/pydantic_models.py	PYDANTIC_MAJOR	variab
 sym	python/codegen/src/seampact/codegen/pydantic_models.py	PYDANTIC_PACKAGE	variable	public		The Pydantic the generated models are written for; the boot check refuses another major.
 sym	python/codegen/src/seampact/codegen/pydantic_models.py	RulesMode	class	public		
 sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission	class	protected		
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission.__init__	method	public		
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission._declare_redacted	method	protected	2	
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission._dependency_order	method	protected	2	Object schemas by id, each after the schemas its members name, so a model names only defined classes; a
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission._enum	method	protected	2	
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission._enum_use	method	protected	2	
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission._length_rules	method	protected	3	
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission._member	method	protected	2	
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission._model	method	protected	2	
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission._redacted_repr_args	method	protected	2	The `__repr_args__` that prints each sensitive attribute as `[redacted]`; `model_dump` still shows it.
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission._scalar	method	protected	2	
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission._scalar_base	method	protected	2	
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission._value_rules	method	protected	2	
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission.annotation	method	public	5	The annotation of a type use: one item, or the items of an `Annotated` that the printer may explode.
+sym	python/codegen/src/seampact/codegen/pydantic_models.py	_Emission.text	method	public		
 sym	python/codegen/src/seampact/codegen/pydantic_models.py	_FORMAT_TYPES	variable	protected		
 sym	python/codegen/src/seampact/codegen/pydantic_models.py	_MODEL_CONFIG	variable	protected		
 sym	python/codegen/src/seampact/codegen/pydantic_models.py	_NATIVE_BOUNDS	variable	protected		
@@ -183,8 +243,17 @@ sym	python/codegen/src/seampact/codegen/refusals.py	ARTEFACT_SWITCH_FIX	variable
 sym	python/codegen/src/seampact/codegen/refusals.py	Delivery	class	public		Who brings a form the target does not generate yet.
 sym	python/codegen/src/seampact/codegen/refusals.py	EXTENSION_KEYS_FIX	variable	public		
 sym	python/codegen/src/seampact/codegen/refusals.py	IrPlace	class	public		A place in the IR: a JSON pointer, and the operation it sits in.
+sym	python/codegen/src/seampact/codegen/refusals.py	IrPlace.below	method	public		
 sym	python/codegen/src/seampact/codegen/refusals.py	OPERATION_FIX	variable	public		
 sym	python/codegen/src/seampact/codegen/refusals.py	Refusals	class	public		
+sym	python/codegen/src/seampact/codegen/refusals.py	Refusals.__init__	method	public		`target` is the target's short name in messages (`fastapi`), `distribution` its package
+sym	python/codegen/src/seampact/codegen/refusals.py	Refusals.add	method	public		
+sym	python/codegen/src/seampact/codegen/refusals.py	Refusals.inconsistent	method	public		An IR that breaks a rule the compiler guarantees.
+sym	python/codegen/src/seampact/codegen/refusals.py	Refusals.is_empty	method	public		
+sym	python/codegen/src/seampact/codegen/refusals.py	Refusals.raise_if_any	method	public		Raises `GenerationRefusedError` listing every refusal.
+sym	python/codegen/src/seampact/codegen/refusals.py	Refusals.unknown_value	method	public		A value this IR revision allows but this generator does not know (ADR 0005 section 3).
+sym	python/codegen/src/seampact/codegen/refusals.py	Refusals.waiting	method	public		A form a later release, or a consumer, brings: `<form>.unsupported`, with the fix that clears it.
+sym	python/codegen/src/seampact/codegen/refusals.py	Refusals.waiting_artefact_switch	method	public		An artefact switch of the entry a later release, or a consumer, brings: `<form>.unsupported`.
 sym	python/codegen/src/seampact/codegen/refusals.py	_GENERATE_TROUBLESHOOTING_URL	variable	protected		
 sym	python/codegen/src/seampact/codegen/refusals.py	place_in_entry	function	public		Where a refusal or a warning is, as `seampact` prints it.
 file	python/codegen/src/seampact/codegen/request_deadline.py	The `deadline` property of a generated `<Op>Request` on an operation that reads a deadline header (grammar section
@@ -208,6 +277,7 @@ sym	python/codegen/src/seampact/codegen/route_helpers.py	_url_method	function	pr
 sym	python/codegen/src/seampact/codegen/route_helpers.py	route_helpers_module	function	public		
 file	python/codegen/src/seampact/codegen/routes.py	The route table of one api, as every Python placement declares it (ADR 0026 "Routes"): one route per operation,
 sym	python/codegen/src/seampact/codegen/routes.py	RouteEntry	class	public		
+sym	python/codegen/src/seampact/codegen/routes.py	RouteEntry.path	method	public	3	The path with `{attribute}` placeholders, as Starlette, Django and Ninja name them.
 sym	python/codegen/src/seampact/codegen/routes.py	RouteSegment	class	public		A literal segment's text, or a placeholder's wire name and attribute.
 sym	python/codegen/src/seampact/codegen/routes.py	_LITERAL_SYNTAX	variable	protected		
 sym	python/codegen/src/seampact/codegen/routes.py	_PLACEHOLDER	variable	protected		

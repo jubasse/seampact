@@ -24,6 +24,7 @@ sym	scripts/consumers/targets/ninja/app/auth.py	_BEARER_PREFIX	variable	protecte
 sym	scripts/consumers/targets/ninja/app/auth.py	suite_token_auth	function	public		
 file	scripts/consumers/targets/ninja/app/handler_factories.py	The handler factories the `bind_*()` functions take: each builds the shared handlers of
 sym	scripts/consumers/targets/ninja/app/handler_factories.py	SyncDraftsHandlers	class	public		
+sym	scripts/consumers/targets/ninja/app/handler_factories.py	SyncDraftsHandlers.get_draft	method	public		
 sym	scripts/consumers/targets/ninja/app/handler_factories.py	channels_handlers	function	public		
 sym	scripts/consumers/targets/ninja/app/handler_factories.py	devices_handlers	function	public		
 sym	scripts/consumers/targets/ninja/app/handler_factories.py	drafts_handlers	function	public		

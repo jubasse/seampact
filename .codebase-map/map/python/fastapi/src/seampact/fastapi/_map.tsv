@@ -4,6 +4,10 @@ file	python/fastapi/src/seampact/fastapi/__init__.py	The FastAPI target of seamp
 file	python/fastapi/src/seampact/fastapi/generator.py	The fastapi target (ADR 0026), which `seampact generate` finds through the `seampact.generators` entry point of
 sym	python/fastapi/src/seampact/fastapi/generator.py	DISTRIBUTION	variable	public		
 sym	python/fastapi/src/seampact/fastapi/generator.py	FastApiGenerator	class	public		
+sym	python/fastapi/src/seampact/fastapi/generator.py	FastApiGenerator.framework_docs_off_fix	method	public		
+sym	python/fastapi/src/seampact/fastapi/generator.py	FastApiGenerator.generate	method	public	2	
+sym	python/fastapi/src/seampact/fastapi/generator.py	FastApiGenerator.handler_warnings	method	public	2	
+sym	python/fastapi/src/seampact/fastapi/generator.py	FastApiGenerator.ir_support	method	public		
 sym	python/fastapi/src/seampact/fastapi/generator.py	TARGET	variable	public		
 sym	python/fastapi/src/seampact/fastapi/generator.py	_FASTAPI_DOCUMENT	variable	protected		
 sym	python/fastapi/src/seampact/fastapi/generator.py	_HTTP_OPERATION	variable	protected		
@@ -28,6 +32,12 @@ sym	python/fastapi/src/seampact/fastapi/options.py	_LISTED_KEYS	variable	protect
 sym	python/fastapi/src/seampact/fastapi/options.py	_NAMING_KEYS	variable	protected		
 sym	python/fastapi/src/seampact/fastapi/options.py	_NATIVE_DOCS	variable	protected		
 sym	python/fastapi/src/seampact/fastapi/options.py	_OptionValues	class	protected	2	
+sym	python/fastapi/src/seampact/fastapi/options.py	_OptionValues.__init__	method	public		
+sym	python/fastapi/src/seampact/fastapi/options.py	_OptionValues._refuse	method	protected	8	
+sym	python/fastapi/src/seampact/fastapi/options.py	_OptionValues.choice	method	public	4	
+sym	python/fastapi/src/seampact/fastapi/options.py	_OptionValues.flag	method	public	4	
+sym	python/fastapi/src/seampact/fastapi/options.py	_OptionValues.refuse_unknown	method	public	2	
+sym	python/fastapi/src/seampact/fastapi/options.py	_OptionValues.refuse_unsupported	method	public	2	
 sym	python/fastapi/src/seampact/fastapi/options.py	_PER_RESOURCE	variable	protected		
 sym	python/fastapi/src/seampact/fastapi/options.py	_RESPONSES	variable	protected		
 sym	python/fastapi/src/seampact/fastapi/options.py	_ROUTE_HELPERS	variable	protected		

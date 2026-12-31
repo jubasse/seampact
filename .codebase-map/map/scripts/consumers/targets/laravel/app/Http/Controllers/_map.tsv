@@ -18,9 +18,11 @@ sym	scripts/consumers/targets/laravel/app/Http/Controllers/HooksController.php	H
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/HooksController.php	HooksController.payments	method	public		
 file	scripts/consumers/targets/laravel/app/Http/Controllers/InputRulesController.php	
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/InputRulesController.php	InputRulesController	class	public		The `inputRules` api's controller: it schedules the window the app's input rules let through.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/InputRulesController.php	InputRulesController.SCHEDULED_TASK_ID	constant	private		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/InputRulesController.php	InputRulesController.scheduleTask	method	public		
 file	scripts/consumers/targets/laravel/app/Http/Controllers/InternalController.php	
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/InternalController.php	InternalController	class	public		The `tasksService` api's controller; stopping the work once the deadline has passed is the handler's part.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/InternalController.php	InternalController.API	constant	private		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/InternalController.php	InternalController.__construct	method	public		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/InternalController.php	InternalController.getTask	method	public		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/InternalController.php	InternalController.logTraceContext	method	private	2	The trace context reaches the handler as sent, never refused, so the handler can relay it on its own calls.
@@ -33,18 +35,24 @@ sym	scripts/consumers/targets/laravel/app/Http/Controllers/NotesController.php	N
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/NotesController.php	NotesController.listNotes	method	public		
 file	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	PagedLists	class	public		The paged lists of the reference contract, answered with the generated page classes; the pack-laravel variant replaces this file.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	PagedLists.NEXT_CURSOR	constant	private		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	PagedLists.__construct	method	private		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	PagedLists.listChannels	method	public		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	PagedLists.listNotes	method	public		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagedLists.php	PagedLists.listTasks	method	public		
 file	scripts/consumers/targets/laravel/app/Http/Controllers/PagingCappedController.php	
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagingCappedController.php	PagingCappedController	class	public		The `tasksPaging` api's clamped list: one note whose text tells the limit the handler received.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagingCappedController.php	PagingCappedController.FIRST_NOTE_ID	constant	private		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagingCappedController.php	PagingCappedController.listCapped	method	public		
 file	scripts/consumers/targets/laravel/app/Http/Controllers/PagingNotesController.php	
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagingNotesController.php	PagingNotesController	class	public		The `tasksPaging` api's Stripe-style list: the first note with more to come, then the second one, the last, and the first one again befor...
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagingNotesController.php	PagingNotesController.FIRST_NOTE_ID	constant	private		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagingNotesController.php	PagingNotesController.SECOND_NOTE_ID	constant	private		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PagingNotesController.php	PagingNotesController.listNotes	method	public		
 file	scripts/consumers/targets/laravel/app/Http/Controllers/PreferencesController.php	
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PreferencesController.php	PreferencesController	class	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PreferencesController.php	PreferencesController.DEFAULT_DIGEST	constant	private		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/PreferencesController.php	PreferencesController.DEFAULT_LOCALE	constant	private		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PreferencesController.php	PreferencesController.getPreferences	method	public		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/PreferencesController.php	PreferencesController.updatePreferences	method	public		
 file	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesController.php	
@@ -52,10 +60,17 @@ sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesController.p
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesController.php	ResponsesController.digest	method	public	2	
 file	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesMemosController.php	
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesMemosController.php	ResponsesMemosController	class	public		The `tasksResponses` api's memos: one memo at its first version, which a delete with another expected version leaves.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesMemosController.php	ResponsesMemosController.FIRST_MEMO_TEXT	constant	private		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesMemosController.php	ResponsesMemosController.FIRST_MEMO_VERSION	constant	private		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesMemosController.php	ResponsesMemosController.deleteMemo	method	public		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesMemosController.php	ResponsesMemosController.getMemo	method	public		
 file	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController	class	public		The `tasksResponses` api's notes: one note at its first revision, saved as 200 when it exists and 201 otherwise, and the If-Match compari...
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.API	constant	private		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.FIRST_NOTE_TEXT	constant	private		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.FIRST_REVISION	constant	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.NOTE_ID	constant	public		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.NOTE_SECRET	constant	private		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.getNote	method	public		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.keyNote	method	public		
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.legacyNote	method	public		
@@ -63,6 +78,9 @@ sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesControl
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/ResponsesNotesController.php	ResponsesNotesController.updateNote	method	public		
 file	scripts/consumers/targets/laravel/app/Http/Controllers/SplitSortNotesController.php	
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/SplitSortNotesController.php	SplitSortNotesController	class	public		The `tasksSplitSort` api's GitHub-style pages, whose note's text tells the sort and the page size received.
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/SplitSortNotesController.php	SplitSortNotesController.CREATED	constant	private		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/SplitSortNotesController.php	SplitSortNotesController.FIRST_NOTE_ID	constant	private		
+sym	scripts/consumers/targets/laravel/app/Http/Controllers/SplitSortNotesController.php	SplitSortNotesController.TOTAL	constant	private		Three pages of 100, so a page size above the maximum served as sent would link no next page.
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/SplitSortNotesController.php	SplitSortNotesController.listNotes	method	public		
 file	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlController.php	
 sym	scripts/consumers/targets/laravel/app/Http/Controllers/SuiteControlController.php	SuiteControlController	class	public		The suite's control routes (ADR 0015 "Control routes").

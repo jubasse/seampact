@@ -4,5 +4,11 @@ sym	scripts/consumers/targets/laravel/app/Providers/PagingServiceProvider.php	Pa
 sym	scripts/consumers/targets/laravel/app/Providers/PagingServiceProvider.php	PagingServiceProvider.register	method	public		
 file	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	
 sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider	class	public		Binds the handlers and the hook doubles of every api, less what the boot variant leaves out, and takes the api's `responses` mode from `S...
+sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider.APP_DEBUG_VARIABLE	constant	private		
+sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider.CONTROL_STATE_FILE	constant	private		
+sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider.CREDENTIALS_FILE	constant	private		
+sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider.RESPONSES_VARIABLE	constant	private		
+sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider.SESSION_DRIVER	constant	private		Sanctum's guard reads the `web` session guard first; the app has no database, so its sessions live in memory.
+sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider.SUITE_APP_KEY	constant	private		The web group's cookie encryption, which Sanctum's CSRF cookie route runs, needs a key; this one guards nothing.
 sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider.boot	method	public	2	
 sym	scripts/consumers/targets/laravel/app/Providers/SuiteServiceProvider.php	SuiteServiceProvider.register	method	public		

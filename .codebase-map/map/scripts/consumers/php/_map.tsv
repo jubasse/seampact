@@ -11,6 +11,11 @@ sym	scripts/consumers/php/php-app.ts	startPhpApp	function	export		Serves the app
 sym	scripts/consumers/php/php-app.ts	startPhpProcesses	function	private	2	
 file	scripts/consumers/php/static-checks.sh	Static checks of the PHP an assembled and installed consumer app generated: `static-checks.sh <app>`.
 file	scripts/consumers/php/use-binary.php	Points an assembled PHP consumer at the `seampact` binary `SEAMPACT_BIN` names: `php use-binary.php <app>` gives the launcher of `seampac...
+sym	scripts/consumers/php/use-binary.php	BINARY_VARIABLE	constant	public		
+sym	scripts/consumers/php/use-binary.php	REQUIRED_ALIAS	constant	public		
+sym	scripts/consumers/php/use-binary.php	RUNTIME_PACKAGE	constant	public		
+sym	scripts/consumers/php/use-binary.php	RUNTIME_PACKAGE_PARTS	constant	public		
+sym	scripts/consumers/php/use-binary.php	RUNTIME_VERSION_FILE	constant	public		
 sym	scripts/consumers/php/use-binary.php	aliasedConstraint	variable	public	-	
 sym	scripts/consumers/php/use-binary.php	binary	variable	public	-	
 sym	scripts/consumers/php/use-binary.php	contents	variable	public	-	

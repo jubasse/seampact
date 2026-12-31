@@ -1,6 +1,7 @@
 dir	php/laravel-spatie/src		
 file	php/laravel-spatie/src/PermissionMapping.php	
 sym	php/laravel-spatie/src/PermissionMapping.php	PermissionMapping	class	public		The spatie permission a right asks, by right name: the right's own name unless the mapping names another.
+sym	php/laravel-spatie/src/PermissionMapping.php	PermissionMapping.PURPOSE_KEYS	constant	private		
 sym	php/laravel-spatie/src/PermissionMapping.php	PermissionMapping.__construct	method	public		
 sym	php/laravel-spatie/src/PermissionMapping.php	PermissionMapping.permissionFor	method	public		
 sym	php/laravel-spatie/src/PermissionMapping.php	PermissionMapping.purposeKey	method	private	2	

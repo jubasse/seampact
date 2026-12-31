@@ -1,5 +1,6 @@
 dir	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/GetTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/GetTask.java	GetTask	interface	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/GetTask.java	GetTask.access	method	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/GetTask.java	GetTask.operationId	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasksservice/api/spring/TasksServiceContractTable.java	

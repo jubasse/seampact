@@ -101,7 +101,7 @@ sym	scripts/release/publish-npm.ts	publish	function	private	9
 sym	scripts/release/publish-npm.ts	publishInOrder	function	export		Publishes the plan in order and answers how many were published.
 sym	scripts/release/publish-npm.ts	publishPlan	function	export		Asks the registry for each version; throws a `ReleaseError` naming every version held with other bytes.
 sym	scripts/release/publish-npm.ts	rateLimitStop	function	private	2	
-sym	scripts/release/publish-npm.ts	rateLimitWait	constant	export		
+sym	scripts/release/publish-npm.ts	rateLimitWait	function	export		
 sym	scripts/release/publish-npm.ts	registryHolding	function	private	2	
 sym	scripts/release/publish-npm.ts	versionIntegrity	function	private	2	The version's integrity, `undefined` when the version is absent, `null` when it is listed without one.
 file	scripts/release/python-versions.ts	The Python side of the stamp: the `project.version` of every `python/*/pyproject.toml`, each requirement on another seampact distribution...
@@ -137,7 +137,7 @@ sym	scripts/release/rate-limit-wait.ts	RateLimitWait.constructor	method	public
 sym	scripts/release/rate-limit-wait.ts	RateLimitWait.waitedMinutes	method	public		The minutes waited so far, rounded up, for a message.
 sym	scripts/release/rate-limit-wait.ts	WHOLE_SECONDS	constant	private		
 sym	scripts/release/rate-limit-wait.ts	retryAfterMilliseconds	function	export	3	A `Retry-After` header in milliseconds: whole seconds or an HTTP date; `undefined` when absent or unreadable.
-sym	scripts/release/rate-limit-wait.ts	sleep	constant	export		
+sym	scripts/release/rate-limit-wait.ts	sleep	function	export		
 file	scripts/release/registry-failure.sh	Reads a failed job's log on stdin and tells whether it failed on a registry or network error rather than on the code: prints the first li...
 file	scripts/release/release-cli.ts	The command line shared by the release scripts: arguments parsed strictly, `--root` defaulting to this repository, and a `ReleaseError` p...
 sym	scripts/release/release-cli.ts	EXIT_FAILURE	constant	private		
@@ -163,7 +163,7 @@ sym	scripts/release/run-gate-workflows.sh	rerun_on_registry_failure	function	-		
 sym	scripts/release/run-gate-workflows.sh	run_state_of	function	-		The status, conclusion, commit and attempt number of a run, on one line; a failed read is retried, and only the last failure fails.
 file	scripts/release/run-version.ts	The version check of a release run, before anything is built: a release form, and not the development version in a real run.
 sym	scripts/release/run-version.ts	USAGE	constant	private		
-sym	scripts/release/run-version.ts	isRunMode	constant	private		
+sym	scripts/release/run-version.ts	isRunMode	function	private		
 file	scripts/release/runtime-versions.ts	The runtime side of the stamp: the version constant each runtime carries (ADR 0025, "Version guards").
 sym	scripts/release/runtime-versions.ts	RUNTIME_CONSTANTS	constant	export		
 sym	scripts/release/runtime-versions.ts	RuntimeConstant	interface	private		

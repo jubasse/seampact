@@ -4,6 +4,17 @@ sub	scripts/consumers/targets/api-platform/suite
 file	scripts/consumers/targets/api-platform/README.md	The API Platform consumer (ADR 0029 "The consumer and the proof"): the Symfony consumer's app, served through API Platform 5's routes ins...
 file	scripts/consumers/targets/api-platform/assemble.sh	Assembles the API Platform consumer in <work>: `assemble.sh <work> <bundled> <7.4|8>` assembles the Symfony consumer there (`../symfony/a...
 file	scripts/consumers/targets/api-platform/derive.php	Turns an assembled Symfony consumer into the API Platform consumer (ADR 0029 "The consumer and the proof"): the same controllers, hook do...
+sym	scripts/consumers/targets/api-platform/derive.php	API_PLATFORM_ROUTES	constant	public		The mount-mismatch boot variant imports the routes under a prefix the entry's mount does not state, as on Symfony.
+sym	scripts/consumers/targets/api-platform/derive.php	API_PLATFORM_USE	constant	public		
+sym	scripts/consumers/targets/api-platform/derive.php	ENTRY_API_PATTERN	constant	public		An entry's `api` line; `inputRules` stays unqualified, since only its own source has it.
+sym	scripts/consumers/targets/api-platform/derive.php	INPUT_RULES_API	constant	public		The input-rules api is served with the transitional `inputRules` option on: its entry gets the option after its `api` line.
+sym	scripts/consumers/targets/api-platform/derive.php	INPUT_RULES_OPTION	constant	public		
+sym	scripts/consumers/targets/api-platform/derive.php	KERNEL_EDITS	constant	public		Turns an assembled Symfony consumer into the API Platform consumer (ADR 0029 "The consumer and the proof"): the same controllers, hook do...
+sym	scripts/consumers/targets/api-platform/derive.php	ROUTE_IMPORTS_FROM	constant	public		
+sym	scripts/consumers/targets/api-platform/derive.php	ROUTE_IMPORTS_TO	constant	public		
+sym	scripts/consumers/targets/api-platform/derive.php	SYMFONY_USE	constant	public		The entry's `use` line; every entry of the config takes the API Platform target instead.
+sym	scripts/consumers/targets/api-platform/derive.php	TARGETS_KEY	constant	public		
+sym	scripts/consumers/targets/api-platform/derive.php	UNPACKED_APIS	constant	public		API Platform refuses the pack's format on a relayed write, whose resource has no member route (`format.self.member-route`), and the pack ...
 sym	scripts/consumers/targets/api-platform/derive.php	applied	function	public		
 sym	scripts/consumers/targets/api-platform/derive.php	composer	variable	public	-	
 sym	scripts/consumers/targets/api-platform/derive.php	composerFile	variable	public	-	

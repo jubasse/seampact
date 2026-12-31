@@ -1,6 +1,7 @@
 dir	scripts/consumers/targets/symfony/pack-laravel/src/Controller		
 file	scripts/consumers/targets/symfony/pack-laravel/src/Controller/PagedLists.php	
 sym	scripts/consumers/targets/symfony/pack-laravel/src/Controller/PagedLists.php	PagedLists	class	public		The paged lists of the pack-laravel contract: the handler answers the page's items and the total its paging style asks for, and the bound...
+sym	scripts/consumers/targets/symfony/pack-laravel/src/Controller/PagedLists.php	PagedLists.SAMPLE_TOTAL	constant	private		
 sym	scripts/consumers/targets/symfony/pack-laravel/src/Controller/PagedLists.php	PagedLists.__construct	method	private		
 sym	scripts/consumers/targets/symfony/pack-laravel/src/Controller/PagedLists.php	PagedLists.listChannels	method	public		
 sym	scripts/consumers/targets/symfony/pack-laravel/src/Controller/PagedLists.php	PagedLists.listNotes	method	public		

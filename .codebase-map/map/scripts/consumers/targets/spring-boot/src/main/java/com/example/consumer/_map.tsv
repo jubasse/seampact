@@ -35,6 +35,7 @@ sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Log
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/LogLinesAppender.java	LogLinesAppender.append	method	protected		
 file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MemoryIdempotencyStore.java	
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MemoryIdempotencyStore.java	MemoryIdempotencyStore	class	package		The app's idempotency store for the suite: one process's memory, entries kept for their lifetime.
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MemoryIdempotencyStore.java	MemoryIdempotencyStore.Entry	class	private		
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MemoryIdempotencyStore.java	MemoryIdempotencyStore.abandon	method	public		
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MemoryIdempotencyStore.java	MemoryIdempotencyStore.begin	method	public		
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/MemoryIdempotencyStore.java	MemoryIdempotencyStore.complete	method	public		
@@ -77,10 +78,12 @@ file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/Sc
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScriptedReplyAdvice.java	ScriptedReplyAdvice	class	package		The app's own advice writing a scripted reply; the boundary checks it like any reply on a contract route.
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ScriptedReplyAdvice.java	ScriptedReplyAdvice.scripted	method	package	2	
 file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ServedUnder.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ServedUnder.java	ServedUnder	interface	package	2	Registers a bean only when the process runs one of [value]'s boot variants.
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ServedUnder.java	ServedUnder.When	class	public	2	
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ServedUnder.java	ServedUnder.value	method	public	2	Registers a bean only when the process runs one of [value]'s boot variants.
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/ServedUnder.java	When.matches	method	public		
 file	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SkippedUnder.java	
+sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SkippedUnder.java	SkippedUnder	interface	package	2	Leaves a bean out when the process runs one of [value]'s boot variants, so the boot check refuses to start.
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SkippedUnder.java	SkippedUnder.Unless	class	public	2	
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SkippedUnder.java	SkippedUnder.value	method	public	2	Leaves a bean out when the process runs one of [value]'s boot variants, so the boot check refuses to start.
 sym	scripts/consumers/targets/spring-boot/src/main/java/com/example/consumer/SkippedUnder.java	Unless.matches	method	public		

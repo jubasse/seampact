@@ -6,3 +6,4 @@ doc	examples/nextjs/README.md	#	Next.js from one contract		cli
 file	examples/nextjs/next.config.ts	
 sym	examples/nextjs/next.config.ts	API_URL_VARIABLE	constant	private		
 sym	examples/nextjs/next.config.ts	nextConfig	constant	private		
+sym	examples/nextjs/next.config.ts	nextConfig.webpack	method	public	2	The workspace packages ship TypeScript sources that import each other with `.js` specifiers, which only webpack maps back to `.ts`.

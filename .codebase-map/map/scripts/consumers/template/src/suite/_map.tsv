@@ -55,6 +55,7 @@ sym	scripts/consumers/template/src/suite/sample-app-script.mts	RESULT_ANSWER_MEM
 sym	scripts/consumers/template/src/suite/sample-app-script.mts	SCOPE_MEMBERS	constant	private		
 sym	scripts/consumers/template/src/suite/sample-app-script.mts	SCRIPT_MEMBERS	constant	private		
 sym	scripts/consumers/template/src/suite/sample-app-script.mts	SCRIPT_READER	constant	private		
+sym	scripts/consumers/template/src/suite/sample-app-script.mts	SCRIPT_READER.fail	method	public		
 sym	scripts/consumers/template/src/suite/sample-app-script.mts	SampleAppScript	interface	export		The script of one case.
 sym	scripts/consumers/template/src/suite/sample-app-script.mts	SampleAppScriptError	class	export		A script the sample app was sent that does not follow the format, named by the JSON pointer of the fault.
 sym	scripts/consumers/template/src/suite/sample-app-script.mts	SampleAppScriptError.constructor	method	public		

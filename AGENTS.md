@@ -5,9 +5,9 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 ## Before you start
 
 <!-- codebase-map -->
-- Code map: `codebase-map query invoice total,taxRate crates/,crates/ir/src -e ts`, run alone before any rg, every item in one call (max 8) -> per item `## item (shown/total)`, then rows `score  file  header  symbol:line` (a dir item: `dir|file  path  header`), then `# path:start-end  title` = a doc section to read alone:
-  `## invoice total (3/3)` `42 src/billing/invoice.ts  Invoice totals.  computeTotal:40` `# docs/billing.md:120-180  Invoices` `## taxRate crates (5/14)` ...
-  In an item a space ANDs words and a word with `/` narrows that item to a path (`taxRate crates/`, not `taxRate,crates`); a path alone as an item lists the dir; `-e` applies to all items. Declarations and headers only: follow `#` lines; never read the .tsv files. Every site: full `rg -l`/`rg -c`, never head.
+- Code map: `codebase-map query 'invoice total,taxRate src/' -e ts,rs`. Use it when you know the subject but not the name, to find where a name is declared, and before writing a helper that may exist. Usages, exact text, tests: rg.
+  Commas separate items (max 8, one call), spaces join words, a word with `/` narrows to a path; a path alone lists the directory, or the declarations of the file.
+  Rows, best first: `file  header  name:line`, then `# path:start-end  title` = a doc section to read alone. Never read the .tsv files.
 <!-- /codebase-map -->
 - Product decisions are in `docs/decisions.md` (cited as `A<n>`), design in `docs/adr/`.
 - Read a decision by grepping its anchor (`rg -n 'id="a44"' docs/decisions.md`), then the lines after it; never read `docs/decisions.md` whole.

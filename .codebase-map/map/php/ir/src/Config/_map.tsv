@@ -17,6 +17,10 @@ sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.options	method	public	2	
 sym	php/ir/src/Config/AppConfigEntry.php	AppConfigEntry.use	method	public		
 file	php/ir/src/Config/AppConfigReader.php	
 sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader	class	public		Reads an app config (ADR 0011 "The app config") as the Node CLI's `read-app-config.ts` does, with the same problem codes: YAML, then the ...
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.DEFAULT_OUT_DIR	constant	private		
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.FILE_NAME	constant	public		
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.REPOSITORY_MARKER	constant	private		The directory that ends the search for a root config: a repository's top, the first one holding `.git`.
+sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.ROOT_CONFIG_MARKER_KEY	constant	private		
 sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.__construct	method	private		
 sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.caseFoldedAfterNfc	method	private	2	A name written composed or decomposed is one directory on a disk that ignores the difference (macOS).
 sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.duplicateIdProblems	method	private	2	
@@ -33,8 +37,9 @@ sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.rootListingProblems	me
 sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.sourceOf	method	private	2	
 sym	php/ir/src/Config/AppConfigReader.php	AppConfigReader.switchedOffAllowListProblems	method	private	2	
 file	php/ir/src/Config/ConfigKind.php	
-sym	php/ir/src/Config/ConfigKind.php	articled	function	public		
-sym	php/ir/src/Config/ConfigKind.php	schemaFile	function	public		The schema of this kind, in `resources/schemas/config/`.
+sym	php/ir/src/Config/ConfigKind.php	ConfigKind	enum	public		The two kinds of `seampact.config.yaml` (ADR 0011 "The app config"): an app's, or a monorepo root's.
+sym	php/ir/src/Config/ConfigKind.php	ConfigKind.articled	method	public		
+sym	php/ir/src/Config/ConfigKind.php	ConfigKind.schemaFile	method	public		The schema of this kind, in `resources/schemas/config/`.
 file	php/ir/src/Config/ConfigPath.php	
 sym	php/ir/src/Config/ConfigPath.php	ConfigPath	class	public		A config path (a `path` source, `outDir`, `out`), relative to the directory of the config that writes it, made absolute and normalised by...
 sym	php/ir/src/Config/ConfigPath.php	ConfigPath.__construct	method	private		
@@ -48,6 +53,19 @@ sym	php/ir/src/Config/ConfigProblem.php	ConfigProblem.text	method	public	2	The t
 sym	php/ir/src/Config/ConfigProblem.php	ConfigProblem.withWhere	method	public		
 file	php/ir/src/Config/ConfigSchemaCheck.php	
 sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck	class	public		A config value checked against `app.schema.json` or `root.schema.json` of `@seampact/spec` (shipped copies), through the pinned JSON Sche...
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.ALLOW_UNTESTED_FIX	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.ALLOW_UNTESTED_KEY	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.ALLOW_UNTESTED_RULE	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.ERRORS_MAX	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.MOUNT_FIX	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.MOUNT_KEY	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.MOUNT_RULE	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.ONE_OF	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.SCHEMA_FIX	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.SCHEMA_ID_BASE	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.TARGET_USE_FIX	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.TARGET_USE_RULE	constant	private		
+sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.USE_KEY	constant	private		
 sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.__construct	method	private		
 sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.args	method	private	3	
 sym	php/ir/src/Config/ConfigSchemaCheck.php	ConfigSchemaCheck.deeperOneOfs	method	private	2	
@@ -69,11 +87,21 @@ sym	php/ir/src/Config/ConfigTree.php	ConfigTree.__construct	method	public
 sym	php/ir/src/Config/ConfigTree.php	ConfigTree.whereOf	method	public		`<file> <key path>`.
 file	php/ir/src/Config/ConfigWaits.php	
 sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits	class	public		The keys and value forms of ADR 0011 the PHP runner does not read yet, each with the work that brings it, as the Node CLI's `config-waits...
+sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits.BOOT_CHECK_HANDLERS	constant	private		The handler check of the boot check comes with the access hooks (ADR 0012).
+sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits.ENTRY_KEY_WAITS	constant	private		
+sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits.MODULE_LINK_BRINGER	constant	private		A module link only arises across the apps of a monorepo, and no app links across apps yet.
+sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits.SERVER_ENTRY_BRINGER	constant	private		
 sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits.__construct	method	private		
 sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits.entryWaits	method	private	2	
 sym	php/ir/src/Config/ConfigWaits.php	ConfigWaits.problems	method	public		Every waiting key of `$config`, the parsed value not yet schema-checked, as `config.key.waits`.
 file	php/ir/src/Config/ConfigYaml.php	
 sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml	class	public		One `seampact.config.yaml` read through the pinned YAML parser (`symfony/yaml`), with the Node CLI's rules where they differ from it (ADR...
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.BYTE_ORDER_MARK	constant	private		
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.EXPANDED_VALUES_MAX	constant	private		Aliases share their anchored value; past this many values once expanded the file is an alias bomb.
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.MAX_CONFIG_BYTES	constant	public		The config is trusted (A46), but a stray huge file is refused before it is parsed.
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.PARSE_FLAGS	constant	private		
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.RESERVED_KEYS	constant	private		
+sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.SYNTAX_FIX	constant	private		
 sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.__construct	method	private		
 sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.converted	method	private	2	A fresh copy of the parsed value, so no two keys share one object through an alias.
 sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.formProblems	method	private	2	
@@ -85,6 +113,7 @@ sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.syntaxProblem	method	private	2
 sym	php/ir/src/Config/ConfigYaml.php	ConfigYaml.whereOf	method	private	4	
 file	php/ir/src/Config/EntryView.php	
 sym	php/ir/src/Config/EntryView.php	EntryView	class	public		Each target entry's view of the IR (ADR 0011 "The app config"), as the Node CLI builds it before a target's generate reads it (`api-refs....
+sym	php/ir/src/Config/EntryView.php	EntryView.SOURCE_SEPARATOR	constant	private		
 sym	php/ir/src/Config/EntryView.php	EntryView.__construct	method	private		
 sym	php/ir/src/Config/EntryView.php	EntryView.anyMatches	method	private	2	
 sym	php/ir/src/Config/EntryView.php	EntryView.duplicateApiProblem	method	private	2	ADR 0011 places each api under `<out>/<api>`, so two items of one entry cannot share an api name.
@@ -127,33 +156,54 @@ file	php/ir/src/Config/LocalSource.php
 sym	php/ir/src/Config/LocalSource.php	LocalSource	class	public		A `path` source: a contract workspace on disk, its absolute directory, compiled by the pinned binary.
 sym	php/ir/src/Config/LocalSource.php	LocalSource.__construct	method	public		
 file	php/ir/src/Config/LocalSourcePolicy.php	
-sym	php/ir/src/Config/LocalSourcePolicy.php	isForced	function	private	3	
-sym	php/ir/src/Config/LocalSourcePolicy.php	of	function	public		
-sym	php/ir/src/Config/LocalSourcePolicy.php	refusalReason	function	public		Which setting refuses local sources, for a message: the environment variable wins.
+sym	php/ir/src/Config/LocalSourcePolicy.php	LocalSourcePolicy	enum	public		Refusing local sources on shared branches (ADR 0011): `allowLocal` in the config, true when absent, and the environment variable `SEAMPAC...
+sym	php/ir/src/Config/LocalSourcePolicy.php	LocalSourcePolicy.ALLOW_LOCAL_VARIABLE	constant	public		
+sym	php/ir/src/Config/LocalSourcePolicy.php	LocalSourcePolicy.FORCED_REFUSAL	constant	private		
+sym	php/ir/src/Config/LocalSourcePolicy.php	LocalSourcePolicy.isForced	method	private	3	
+sym	php/ir/src/Config/LocalSourcePolicy.php	LocalSourcePolicy.of	method	public		
+sym	php/ir/src/Config/LocalSourcePolicy.php	LocalSourcePolicy.refusalReason	method	public		Which setting refuses local sources, for a message: the environment variable wins.
 file	php/ir/src/Config/SourceApi.php	
 sym	php/ir/src/Config/SourceApi.php	SourceApi	class	public		One api a source holds, as its IR JSON document decoded with objects as `stdClass`: what a bundle check or the binary's compile gives.
 sym	php/ir/src/Config/SourceApi.php	SourceApi.__construct	method	public		
 file	php/ir/src/Config/TargetEcosystem.php	
-sym	php/ir/src/Config/TargetEcosystem.php	of	function	public		npm names never hold a colon, and an unscoped npm name never holds a slash.
+sym	php/ir/src/Config/TargetEcosystem.php	TargetEcosystem	enum	public		The runner a target entry's `use` belongs to: the forms cannot be confused (ADR 0011).
+sym	php/ir/src/Config/TargetEcosystem.php	TargetEcosystem.PYPI_PREFIX	constant	private		
+sym	php/ir/src/Config/TargetEcosystem.php	TargetEcosystem.of	method	public		npm names never hold a colon, and an unscoped npm name never holds a slash.
 file	php/ir/src/Config/WorkspaceApiNames.php	
 sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames	class	public		The api names a `path` source holds, read without compiling it, as the Node CLI's `workspace-api-names.ts`: the `workspace.apis` of its `...
+sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames.SINGLE_API_ENTRY	constant	private		A workspace with a single api may omit `workspace.yaml` (grammar section 1): its api file is then this one.
+sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames.WORKSPACE_ENTRY	constant	private		
 sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames.__construct	method	private		
 sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames.of	method	public	2	
 sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames.singleApiName	method	private	2	
 sym	php/ir/src/Config/WorkspaceApiNames.php	WorkspaceApiNames.workspaceApis	method	private	2	
 file	php/ir/src/Config/YamlScalarForm.php	
-sym	php/ir/src/Config/YamlScalarForm.php	code	function	public		
-sym	php/ir/src/Config/YamlScalarForm.php	fix	function	public		
-sym	php/ir/src/Config/YamlScalarForm.php	isOtherKeywordCase	function	private	2	
-sym	php/ir/src/Config/YamlScalarForm.php	isPastSafeInteger	function	private	2	
-sym	php/ir/src/Config/YamlScalarForm.php	message	function	public		
-sym	php/ir/src/Config/YamlScalarForm.php	of	function	public	2	
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm	enum	public		The YAML forms this runner's parser (`symfony/yaml`, YAML 1.1 rules) reads to another value than the YAML 1.2 core schema of the Node CLI...
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.CORE_KEYWORDS	constant	private		`symfony/yaml` reads these keywords in any case; the core schema only in these spellings.
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.DATE	constant	private		The YAML 1.1 timestamp, as `symfony/yaml` reads it (a key too, as a Unix time).
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.DECIMAL_INTEGER	constant	private		
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.LEADING_ZERO	constant	private		`symfony/yaml` keeps these as text; the core schema reads a number (`-0` is minus zero).
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.MERGE_KEY	constant	private		
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.SAFE_INTEGER_DIGITS	constant	private		
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.SAFE_INTEGER_MAX	constant	private		The largest integer a JavaScript number holds exactly (2^53 - 1); past it Node rounds and PHP does not.
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.SIGNED_NUMBER	constant	private		A signed octal number is a number for `symfony/yaml` and text for the core schema; `+.inf` the other way.
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.UNDERSCORE_NUMBER	constant	private		`symfony/yaml` drops the underscores and reads a number; the core schema reads text.
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.code	method	public		
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.fix	method	public		
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.isOtherKeywordCase	method	private	2	
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.isPastSafeInteger	method	private	2	
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.message	method	public		
+sym	php/ir/src/Config/YamlScalarForm.php	YamlScalarForm.of	method	public	2	
 file	php/ir/src/Config/YamlToken.php	
 sym	php/ir/src/Config/YamlToken.php	YamlToken	class	public		One plain scalar or tag of a YAML text, as written, with its 1-based line.
 sym	php/ir/src/Config/YamlToken.php	YamlToken.__construct	method	public		
 file	php/ir/src/Config/YamlTokenKind.php	
+sym	php/ir/src/Config/YamlTokenKind.php	YamlTokenKind	enum	public		What a `YamlToken` is: a plain scalar in a value, a plain scalar used as a mapping key, or a tag.
 file	php/ir/src/Config/YamlTokens.php	
 sym	php/ir/src/Config/YamlTokens.php	YamlTokens	class	public		The plain scalars and tags of a YAML text, in block and flow context, for the forms two YAML readers read differently: comments, quoted s...
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.DOCUMENT_MARKERS	constant	private		
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.FLOW_INDICATORS	constant	private		
+sym	php/ir/src/Config/YamlTokens.php	YamlTokens.SPACES	constant	private		
 sym	php/ir/src/Config/YamlTokens.php	YamlTokens.__construct	method	private		
 sym	php/ir/src/Config/YamlTokens.php	YamlTokens.atLineStart	method	private	3	
 sym	php/ir/src/Config/YamlTokens.php	YamlTokens.endsWord	method	private	3	

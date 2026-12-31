@@ -35,7 +35,7 @@ sym	scripts/checklist/ci-jobs.ts	ciJobKey	function	export		The key of a ci refer
 sym	scripts/checklist/ci-jobs.ts	ciJobLine	function	export		The line the fetcher reads for one cited job: workflow file, job id, the text to match and the mode, tab-separated.
 sym	scripts/checklist/ci-jobs.ts	ciJobResultOf	function	private	2	The job result when every value has the shape the fetcher writes, else undefined: nothing odd is kept or printed.
 sym	scripts/checklist/ci-jobs.ts	dispatchInputsOf	function	export		The inputs of a workflow's `workflow_dispatch` trigger, so the release can start it at its commit; undefined when the file is missing or ...
-sym	scripts/checklist/ci-jobs.ts	isRec	constant	private		
+sym	scripts/checklist/ci-jobs.ts	isRec	function	private		
 sym	scripts/checklist/ci-jobs.ts	jobMatchOf	function	private	2	
 sym	scripts/checklist/ci-jobs.ts	loadCiJobResults	function	export		The fetcher's results under [directory], by job key; none when it wrote no results file.
 sym	scripts/checklist/ci-jobs.ts	matchesEveryJob	function	export		A job name that starts with an expression has no text to match a run's jobs by: it would match them all.
@@ -51,7 +51,7 @@ file	scripts/checklist/export-ids.ts	Writes docs/conformance/ids.yaml from the F
 sym	scripts/checklist/export-ids.ts	HEADER	constant	private		
 sym	scripts/checklist/export-ids.ts	TITLE_OVERRIDES	constant	export		Titles that name a private project, rewritten neutrally.
 sym	scripts/checklist/export-ids.ts	buildIds	function	export		
-sym	scripts/checklist/export-ids.ts	byNumber	constant	private		
+sym	scripts/checklist/export-ids.ts	byNumber	function	private		
 sym	scripts/checklist/export-ids.ts	collect	function	private		
 sym	scripts/checklist/export-ids.ts	exportFromDir	function	export		
 sym	scripts/checklist/export-ids.ts	privateTerms	function	export		Terms that must never reach the committed export (private project names).
@@ -64,10 +64,10 @@ sym	scripts/checklist/load.ts	Rec	alias	private
 sym	scripts/checklist/load.ts	SCN_ID	constant	private		
 sym	scripts/checklist/load.ts	TEST_FORMS	constant	private		
 sym	scripts/checklist/load.ts	TEST_REF	constant	private		
-sym	scripts/checklist/load.ts	isRec	constant	private		
+sym	scripts/checklist/load.ts	isRec	function	private		
 sym	scripts/checklist/load.ts	isRepoRelative	function	export		A path inside the repository: relative, no `..`, no backslash.
-sym	scripts/checklist/load.ts	isStr	constant	private		
-sym	scripts/checklist/load.ts	isStrList	constant	private		
+sym	scripts/checklist/load.ts	isStr	function	private		
+sym	scripts/checklist/load.ts	isStrList	function	private		
 sym	scripts/checklist/load.ts	loadIds	function	export		
 sym	scripts/checklist/load.ts	loadItems	function	export		
 sym	scripts/checklist/load.ts	loadModel	function	export		
@@ -115,10 +115,10 @@ sym	scripts/checklist/release-scope.ts	isDeclaredDeferral	function	export		Wheth
 sym	scripts/checklist/release-scope.ts	isDeferredPair	function	export		Whether the gate leaves the pair of [id] and [target] out of its scope.
 sym	scripts/checklist/release-scope.ts	itemsDeferredLines	function	export		One line per deferred target and per item the gate leaves out, for the gate summary.
 sym	scripts/checklist/release-scope.ts	refusalProblems	function	private	2	The refusal named by [deferred] on a target it does not defer or that no proof file tests.
-sym	scripts/checklist/release-scope.ts	refusedForm	constant	private		
-sym	scripts/checklist/release-scope.ts	refusedOnEveryServer	constant	private		
+sym	scripts/checklist/release-scope.ts	refusedForm	function	private		
+sym	scripts/checklist/release-scope.ts	refusedOnEveryServer	function	private		
 sym	scripts/checklist/release-scope.ts	refusedOnEveryServerAndClient	constant	private		A response form every server and the clients named refuse by name.
-sym	scripts/checklist/release-scope.ts	refusedOnTheNodeServers	constant	private		
+sym	scripts/checklist/release-scope.ts	refusedOnTheNodeServers	function	private		
 sym	scripts/checklist/release-scope.ts	releaseGateTargets	function	export		The targets of an item the release gate requires: its concrete targets without its deferred pairs.
 sym	scripts/checklist/release-scope.ts	releaseScopeProblems	function	export		Each entry of the deferred list that no longer holds: an unknown or retired id, a target the item does not list, an empty reason, a pair ...
 file	scripts/checklist/report.ts	
@@ -126,7 +126,7 @@ sym	scripts/checklist/report.ts	Share	interface	export
 sym	scripts/checklist/report.ts	VitestJson	interface	private		
 sym	scripts/checklist/report.ts	loadResults	function	export		Passing tests of a Vitest JSON reporter file, as (absolute file, names) pairs.
 sym	scripts/checklist/report.ts	parseResults	function	export	2	
-sym	scripts/checklist/report.ts	pct	constant	private		
+sym	scripts/checklist/report.ts	pct	function	private		
 sym	scripts/checklist/report.ts	renderReport	function	export		
 sym	scripts/checklist/report.ts	shares	function	export		Per target: live ids, ids with a fixture (SM-2) and ids with a test of that target (SM-1).
 sym	scripts/checklist/report.ts	testPassed	function	export		A test passed when the results hold at least one assertion of that exact file (the absolute path of the repo-relative `t.path` under `roo...
@@ -170,9 +170,9 @@ sym	scripts/checklist/suite-reports.ts	ValidReport	interface	private		A report's
 sym	scripts/checklist/suite-reports.ts	caseAppliesTo	function	private	2	A refused case applies to [target] unless the http-suite refused it as outside the targets it names: the reason is exactly the http-suite...
 sym	scripts/checklist/suite-reports.ts	checkOutcomeOf	function	private	2	The outcome of a `checks` entry, or undefined when its shape is not the http-suite's `CheckResult`.
 sym	scripts/checklist/suite-reports.ts	gateOutcomeOf	function	export		The outcome a suite report gives an id in the release gate.
-sym	scripts/checklist/suite-reports.ts	isCaseOutcome	constant	private		
-sym	scripts/checklist/suite-reports.ts	isRec	constant	private		
-sym	scripts/checklist/suite-reports.ts	isStringList	constant	private		
+sym	scripts/checklist/suite-reports.ts	isCaseOutcome	function	private		
+sym	scripts/checklist/suite-reports.ts	isRec	function	private		
+sym	scripts/checklist/suite-reports.ts	isStringList	function	private		
 sym	scripts/checklist/suite-reports.ts	loadSuiteReports	function	export		Every `http-suite-*.json` file under `directory`, at any depth, must be an http-suite report of a server target; other files (logs, gener...
 sym	scripts/checklist/suite-reports.ts	readReport	function	private	2	
 sym	scripts/checklist/suite-reports.ts	refusedIdCasesOf	function	private	2	The cases of a refused id, or undefined when the report does not list one of them.

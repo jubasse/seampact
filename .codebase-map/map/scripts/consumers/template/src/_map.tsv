@@ -32,9 +32,29 @@ sym	scripts/consumers/template/src/handlers.mts	logTraceContext	function	private
 sym	scripts/consumers/template/src/handlers.mts	scripted	function	export		The handlers of one api, each answering what the loaded script gives its operation, as is, in place of its own result: the script tests t...
 sym	scripts/consumers/template/src/handlers.mts	task	function	private	2	
 sym	scripts/consumers/template/src/handlers.mts	tasksDevicesHandlers	constant	export		The `tasksDevices` api's handlers, by operation.
+sym	scripts/consumers/template/src/handlers.mts	tasksDevicesHandlers.status	method	public	22	
 sym	scripts/consumers/template/src/handlers.mts	tasksHandlers	constant	export		The `tasks` api's handlers, by operation.
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.archiveTask	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.assignTask	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.createTask	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.deleteDraft	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.getChannel	method	public	2	
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.getDraft	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.getPreferences	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.getTask	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.getTasksBatch	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.health	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.listChannels	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.listTasks	method	public	2	
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.payments	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.purgeTask	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.searchTasks	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.updatePreferences	method	public		
+sym	scripts/consumers/template/src/handlers.mts	tasksHandlers.updateTask	method	public		
 sym	scripts/consumers/template/src/handlers.mts	tasksServiceHandlers	constant	export		The `tasksService` api's handlers, by operation.
+sym	scripts/consumers/template/src/handlers.mts	tasksServiceHandlers.getTask	method	public	2	
 sym	scripts/consumers/template/src/handlers.mts	tasksServiceWritesHandlers	constant	export		The `tasksServiceWrites` api's handlers, by operation.
+sym	scripts/consumers/template/src/handlers.mts	tasksServiceWritesHandlers.createTask	method	public	2	
 sym	scripts/consumers/template/src/handlers.mts	updated	function	private		
 file	scripts/consumers/template/src/hooks.mts	The hooks every Node server consumer registers, framework-neutral: each overlay passes them to its target's registration, which checks th...
 sym	scripts/consumers/template/src/hooks.mts	CALLER_SERVICE_RIGHT	constant	private		
@@ -57,19 +77,28 @@ sym	scripts/consumers/template/src/hooks.mts	assertRolesRequestComplete	function
 sym	scripts/consumers/template/src/hooks.mts	callerServiceAllowed	function	private	2	
 sym	scripts/consumers/template/src/hooks.mts	createIdempotencyStore	function	export		
 sym	scripts/consumers/template/src/hooks.mts	deviceAuthenticateHook	constant	export		The `device` identity: the paired device's token, accepted as is.
+sym	scripts/consumers/template/src/hooks.mts	deviceAuthenticateHook.authenticate	method	public	4	
 sym	scripts/consumers/template/src/hooks.mts	forbiddenDenial	function	private	3	
 sym	scripts/consumers/template/src/hooks.mts	inputRulesDeciderHook	constant	export		The `inputRules` api's decider: denies what the script denies, else allows.
+sym	scripts/consumers/template/src/hooks.mts	inputRulesDeciderHook.decide	method	public	6	
 sym	scripts/consumers/template/src/hooks.mts	logUnexpectedError	function	export		Writes each unexpected failure to the captured log lines, as an app's error reporter would.
 sym	scripts/consumers/template/src/hooks.mts	notFoundDenial	function	private	2	
 sym	scripts/consumers/template/src/hooks.mts	overriddenRightDeciderHook	constant	export		The app's own decider for the overridden right (CHK-091): it records under its own hook name and denies what the script denies, while eve...
+sym	scripts/consumers/template/src/hooks.mts	overriddenRightDeciderHook.decide	method	public	4	
 sym	scripts/consumers/template/src/hooks.mts	scopeResolverHook	constant	export		Resolves a declared scope id to itself, the sample user a member of every channel but one, unless the script denies the scope.
+sym	scripts/consumers/template/src/hooks.mts	scopeResolverHook.resolveScope	method	public		
 sym	scripts/consumers/template/src/hooks.mts	serviceAuthenticateHook	constant	export		The `service` identity: one of the fixed service JWTs, accepted as is.
+sym	scripts/consumers/template/src/hooks.mts	serviceAuthenticateHook.authenticate	method	public	3	
 sym	scripts/consumers/template/src/hooks.mts	serviceDeciderHook	constant	export		The `tasksService` api's decider: denies what the script denies, else `callerService` for an unlisted service.
+sym	scripts/consumers/template/src/hooks.mts	serviceDeciderHook.decide	method	public	5	
 sym	scripts/consumers/template/src/hooks.mts	stripeAuthenticateHook	constant	export		The `stripe` identity: the signed request verified with `@seampact/signed-webhooks`.
+sym	scripts/consumers/template/src/hooks.mts	stripeAuthenticateHook.authenticate	method	public	5	
 sym	scripts/consumers/template/src/hooks.mts	tasksDeciderHook	constant	export		The `tasks` api's decider: throws or denies what the script says, else the throttle rule for the throttled user.
+sym	scripts/consumers/template/src/hooks.mts	tasksDeciderHook.decide	method	public	3	
 sym	scripts/consumers/template/src/hooks.mts	tasksDenial	function	private	3	A scripted denial is one of the api's decide codes; another code is a fault of the case.
 sym	scripts/consumers/template/src/hooks.mts	tasksHooks	function	export		The `tasks` api's hooks, as every overlay registers them; the registration checks them against its hook types.
 sym	scripts/consumers/template/src/hooks.mts	userAuthenticateHook	constant	export		The `user` identity: a bearer token of the credentials table, or the same token as the session cookie.
+sym	scripts/consumers/template/src/hooks.mts	userAuthenticateHook.authenticate	method	public	2	
 sym	scripts/consumers/template/src/hooks.mts	userIdOf	function	private	2	
 file	scripts/consumers/template/src/input-rules-handlers.mts	The `inputRules` api's handler, which the servers that enable the `input-rules` case register with the app input rules of `input-rules.mt...
 sym	scripts/consumers/template/src/input-rules-handlers.mts	DAY_MS	constant	private		
@@ -79,6 +108,7 @@ sym	scripts/consumers/template/src/input-rules-handlers.mts	ScheduleWindow	inter
 sym	scripts/consumers/template/src/input-rules-handlers.mts	UNNAMED_RULE_NOTE	constant	export		The note that makes the unnamed rule refuse, so the case reaches a rule without a usable name.
 sym	scripts/consumers/template/src/input-rules-handlers.mts	endsAfterStart	function	export		`endAfterStart`: the end comes after the start.
 sym	scripts/consumers/template/src/input-rules-handlers.mts	inputRulesHandlers	constant	export		The `inputRules` api's handlers, by operation.
+sym	scripts/consumers/template/src/input-rules-handlers.mts	inputRulesHandlers.scheduleTask	method	public		
 sym	scripts/consumers/template/src/input-rules-handlers.mts	noteIsNamed	function	export		The rule without a usable name: it refuses the note {@link UNNAMED_RULE_NOTE} only.
 sym	scripts/consumers/template/src/input-rules-handlers.mts	windowWithinLimit	function	export		`windowTooLong`: the window spans at most 90 days; a cross-member rule with no path.
 file	scripts/consumers/template/src/paged-lists.mts	The page bodies of the reference contract's paged lists, whose cursor style asks the handler for its items and the next cursor.
@@ -93,6 +123,10 @@ sym	scripts/consumers/template/src/paging-handlers.mts	NEXT_EVENTS_INSTANT	const
 sym	scripts/consumers/template/src/paging-handlers.mts	SECOND_NOTE_ID	constant	private		
 sym	scripts/consumers/template/src/paging-handlers.mts	STALE_TOKEN	constant	private		A token the feed no longer serves answers the `gone` role's code.
 sym	scripts/consumers/template/src/paging-handlers.mts	tasksPagingHandlers	constant	export		The `tasksPaging` api's handlers, by operation.
+sym	scripts/consumers/template/src/paging-handlers.mts	tasksPagingHandlers.listCapped	method	public		
+sym	scripts/consumers/template/src/paging-handlers.mts	tasksPagingHandlers.listChanges	method	public		
+sym	scripts/consumers/template/src/paging-handlers.mts	tasksPagingHandlers.listEvents	method	public		
+sym	scripts/consumers/template/src/paging-handlers.mts	tasksPagingHandlers.listNotes	method	public		
 sym	scripts/consumers/template/src/paging-handlers.mts	tasksPagingHooks	function	export		The `tasksPaging` api's hooks: the user identity alone.
 file	scripts/consumers/template/src/responses-handlers.mts	The `tasksResponses` api's handlers and hooks, which every Node server consumer registers beside the other apis: one note at its first re...
 sym	scripts/consumers/template/src/responses-handlers.mts	FIRST_MEMO_VERSION	constant	private		
@@ -103,6 +137,14 @@ sym	scripts/consumers/template/src/responses-handlers.mts	STALE_MEMO_VERSION	con
 sym	scripts/consumers/template/src/responses-handlers.mts	STALE_TAG	constant	private		
 sym	scripts/consumers/template/src/responses-handlers.mts	note	function	private	3	
 sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHandlers	constant	export		The `tasksResponses` api's handlers, by operation.
+sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHandlers.deleteMemo	method	public		
+sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHandlers.digest	method	public		
+sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHandlers.getMemo	method	public		
+sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHandlers.getNote	method	public		
+sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHandlers.keyNote	method	public		
+sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHandlers.legacyNote	method	public		
+sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHandlers.saveNote	method	public		
+sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHandlers.updateNote	method	public		
 sym	scripts/consumers/template/src/responses-handlers.mts	tasksResponsesHooks	function	export		The `tasksResponses` api's hooks: the user identity, and an idempotency store for its writes.
 file	scripts/consumers/template/src/suite-control.mts	The sample app's side of the http suite's control routes, framework-neutral: the script a case loads, the hook calls the doubles record a...
 sym	scripts/consumers/template/src/suite-control.mts	BAD_REQUEST	constant	private		

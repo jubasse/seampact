@@ -1,6 +1,7 @@
 dir	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers		
 file	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	
 sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists	class	public		The paged lists of the pack-jsonapi contract, paged by number: each page gives the total its links and `meta` read, and the tasks are JSO...
+sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists.SAMPLE_TOTAL	constant	private		
 sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists.__construct	method	private		
 sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists.listChannels	method	public		
 sym	scripts/consumers/targets/laravel/pack-jsonapi/app/Http/Controllers/PagedLists.php	PagedLists.listNotes	method	public		

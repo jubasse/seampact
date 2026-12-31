@@ -1,6 +1,7 @@
 dir	php/ir/src/Binary		
 file	php/ir/src/Binary/AbsolutePath.php	
 sym	php/ir/src/Binary/AbsolutePath.php	AbsolutePath	class	public		Absolute paths for the binary channel: a path is made absolute once, before any check, and then used as is, so the file checked and the f...
+sym	php/ir/src/Binary/AbsolutePath.php	AbsolutePath.WINDOWS_FAMILY	constant	private		
 sym	php/ir/src/Binary/AbsolutePath.php	AbsolutePath.__construct	method	private		
 sym	php/ir/src/Binary/AbsolutePath.php	AbsolutePath.isAbsolute	method	public		Whether `$path` is absolute on this host: `isAbsoluteOnWindows` on Windows, else `isAbsoluteOnPosix`.
 sym	php/ir/src/Binary/AbsolutePath.php	AbsolutePath.isAbsoluteOnPosix	method	public	3	A path from the filesystem root; `\x` and `C:/x` are relative names on POSIX.
@@ -14,6 +15,11 @@ sym	php/ir/src/Binary/BinaryDocumentsOutput.php	BinaryDocumentsOutput	class	publ
 sym	php/ir/src/Binary/BinaryDocumentsOutput.php	BinaryDocumentsOutput.__construct	method	public		
 file	php/ir/src/Binary/BinaryDownload.php	
 sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload	class	public		Where the compiler binary is downloaded from, and how (ADR 0010 section 9, The PHP channels): a release asset of the seampact GitHub rele...
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.BYTES_MAX	constant	public		
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.DEADLINE_SECONDS	constant	public		
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.FETCH_FIX	constant	private		
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.MIRROR_QUERY_OR_FRAGMENT	constant	private		
+sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.RELEASE_BASE_URL	constant	public		
 sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.__construct	method	public		`$caFile` replaces the system's certificate authorities; tests serve the assets themselves.
 sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.fetchFailed	method	private	4	
 sym	php/ir/src/Binary/BinaryDownload.php	BinaryDownload.mirrorUrl	method	public		
@@ -24,8 +30,11 @@ file	php/ir/src/Binary/BinaryFailure.php
 sym	php/ir/src/Binary/BinaryFailure.php	BinaryFailure	class	public		Why the compiler binary is not run: the code, what was found, and the fix.
 sym	php/ir/src/Binary/BinaryFailure.php	BinaryFailure.__construct	method	public		
 file	php/ir/src/Binary/BinaryFailureCode.php	
+sym	php/ir/src/Binary/BinaryFailureCode.php	BinaryFailureCode	enum	public		The refusals of the compiler binary channel of a PHP build (ADR 0010, "The PHP channels"), and `php.unpatched`, the runtime check that ru...
 file	php/ir/src/Binary/BinaryInstaller.php	
 sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller	class	public		Hashes a `path` source first, so a warm cache never hides a source that changed; a download runs only when the cache holds no intact entr...
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.CHUNK_BYTES	constant	private		
+sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.EXECUTABLE_BY_OWNER	constant	private		
 sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.__construct	method	private		
 sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.copyHashing	method	private	2	The SHA-256 of the bytes streamed from `$source` into the new file `$temporary`.
 sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.createTemporary	method	private	3	
@@ -41,6 +50,8 @@ sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.unreadableSource	metho
 sym	php/ir/src/Binary/BinaryInstaller.php	BinaryInstaller.writeFailed	method	private	3	
 file	php/ir/src/Binary/BinaryOverride.php	
 sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride	class	public		The root package's `extra.seampact.binary`: a local `path` with its `sha256`; a `version` with the `sha256` of every release asset; or a ...
+sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.FIX	constant	private		
+sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.KEYS	constant	private		
 sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.__construct	method	private		
 sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.fileHash	method	private	3	
 sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.hashesOfEveryAsset	method	public	2	One valid hash per release asset and no other key.
@@ -49,8 +60,11 @@ sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.missing	method	private	4
 sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.read	method	public		
 sym	php/ir/src/Binary/BinaryOverride.php	BinaryOverride.resolvedPath	method	private	2	
 file	php/ir/src/Binary/BinaryOverrideSource.php	
+sym	php/ir/src/Binary/BinaryOverrideSource.php	BinaryOverrideSource	enum	public		Where an `extra.seampact.binary` override takes the binary from.
 file	php/ir/src/Binary/BinaryPins.php	
 sym	php/ir/src/Binary/BinaryPins.php	BinaryPins	class	public		The pin `seampact/ir` ships in `resources/binaries.json`: the binary version and one SHA-256 per release asset, written at release time f...
+sym	php/ir/src/Binary/BinaryPins.php	BinaryPins.DEVELOPMENT_VERSION	constant	private		The version of every package of the checkout until the release stamps it: a pin at it hashes no released binary.
+sym	php/ir/src/Binary/BinaryPins.php	BinaryPins.EMBEDDED_FILE	constant	public		
 sym	php/ir/src/Binary/BinaryPins.php	BinaryPins.__construct	method	public		
 sym	php/ir/src/Binary/BinaryPins.php	BinaryPins.embedded	method	public	2	The embedded pins, or null while they are empty (before publication).
 sym	php/ir/src/Binary/BinaryPins.php	BinaryPins.invalid	method	private	5	
@@ -60,6 +74,18 @@ sym	php/ir/src/Binary/BinaryRefusedException.php	BinaryRefusedException.__constr
 sym	php/ir/src/Binary/BinaryRefusedException.php	BinaryRefusedException.of	method	public		
 file	php/ir/src/Binary/BinaryRunner.php	
 sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner	class	public		Runs `compile --config <app config> --out <directory>` of the private binary copy through `proc_open` with an array command, so no shell ...
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.API_NAME_PATTERN	constant	private		The api names of the app config schema: never a path separator or a `..`.
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.DEADLINE_SECONDS	constant	public		The deadline of a compile and of a documents run.
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.DIAGNOSTICS_BYTES_MAX	constant	private		Each output stream is kept up to this many bytes; the rest is counted.
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.EXIT_COMPILED	constant	private		
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.EXIT_REFUSED	constant	private		
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.EXIT_USAGE	constant	private		
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.INVALID_BYTE_REPLACEMENT	constant	private		What replaces a byte that is not part of a valid UTF-8 sequence, before the control characters are removed.
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.IR_SUFFIX	constant	private		
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.KILL_SIGNAL	constant	private		
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.OUTPUT_PREFIX	constant	private		
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.POLL_MICROSECONDS	constant	private		
+sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.VALID_UTF8_SEQUENCE_OR_BYTE	constant	private		One well-formed UTF-8 sequence (RFC 3629) in group 1, else any single byte.
 sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.__construct	method	private		
 sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.compile	method	public	7	
 sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.documents	method	public	5	Runs `generate` or `check` on the app config `$configFile`, from its directory, with the checks, environment and deadline of `compile`: t...
@@ -79,6 +105,8 @@ sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.withInvalidBytesReplaced	met
 sym	php/ir/src/Binary/BinaryRunner.php	BinaryRunner.withoutControlCharacters	method	private	2	Invalid UTF-8 is replaced first, so the C1 controls (U+0080 to U+009F) are always found and removed.
 file	php/ir/src/Binary/CacheRoot.php	
 sym	php/ir/src/Binary/CacheRoot.php	CacheRoot	class	public		The binary cache root: `$COMPOSER_CACHE_DIR/seampact`, else `$XDG_CACHE_HOME/seampact`, else `$HOME/.cache/seampact`; on Windows `%LOCALA...
+sym	php/ir/src/Binary/CacheRoot.php	CacheRoot.DIRECTORY	constant	private		
+sym	php/ir/src/Binary/CacheRoot.php	CacheRoot.IGNORED_WHEN_RELATIVE	constant	private		A relative value of this variable is ignored (XDG Base Directory specification); others are refused.
 sym	php/ir/src/Binary/CacheRoot.php	CacheRoot.__construct	method	private		
 sym	php/ir/src/Binary/CacheRoot.php	CacheRoot.locate	method	public		
 sym	php/ir/src/Binary/CacheRoot.php	CacheRoot.relative	method	private	6	
@@ -88,20 +116,34 @@ sym	php/ir/src/Binary/CacheSafety.php	CacheSafety.createPrivateDirectory	method	
 sym	php/ir/src/Binary/CacheSafety.php	CacheSafety.refuseUnsafe	method	public		
 file	php/ir/src/Binary/ChildEnvironment.php	
 sym	php/ir/src/Binary/ChildEnvironment.php	ChildEnvironment	class	public		The environment the binary starts with: only the variables of its contract, `TMPDIR`, `TEMP`, `TMP` and, on Windows, `SystemRoot`, so no ...
+sym	php/ir/src/Binary/ChildEnvironment.php	ChildEnvironment.CONTRACT_VARIABLES	constant	private		
+sym	php/ir/src/Binary/ChildEnvironment.php	ChildEnvironment.WINDOWS_VARIABLES	constant	private		
 sym	php/ir/src/Binary/ChildEnvironment.php	ChildEnvironment.__construct	method	private		
 sym	php/ir/src/Binary/ChildEnvironment.php	ChildEnvironment.of	method	public	2	
 file	php/ir/src/Binary/CompilerBinary.php	
 sym	php/ir/src/Binary/CompilerBinary.php	CompilerBinary	class	public		The compiler binary of a PHP build: pinned by the root package's `extra.seampact.binary` (a dependency's is refused) or the pins `seampac...
+sym	php/ir/src/Binary/CompilerBinary.php	CompilerBinary.FILE_NAME	constant	private		
+sym	php/ir/src/Binary/CompilerBinary.php	CompilerBinary.UNPUBLISHED_FIX	constant	private		
+sym	php/ir/src/Binary/CompilerBinary.php	CompilerBinary.WINDOWS_FILE_NAME	constant	private		
 sym	php/ir/src/Binary/CompilerBinary.php	CompilerBinary.__construct	method	private		
 sym	php/ir/src/Binary/CompilerBinary.php	CompilerBinary.install	method	public		
 sym	php/ir/src/Binary/CompilerBinary.php	CompilerBinary.releaseAsset	method	private	2	The URL of this host's asset and its pinned hash, from a `version` or `url` override or the embedded pins.
 file	php/ir/src/Binary/DocumentsCommand.php	
-sym	php/ir/src/Binary/DocumentsCommand.php	arguments	function	public		
+sym	php/ir/src/Binary/DocumentsCommand.php	DocumentsCommand	enum	public		The binary's commands on an app config's OpenAPI documents (ADR 0010 "The standalone compiler binary"): `generate`, `generate --force`, w...
+sym	php/ir/src/Binary/DocumentsCommand.php	DocumentsCommand.arguments	method	public		
 file	php/ir/src/Binary/HostLibc.php	
-sym	php/ir/src/Binary/HostLibc.php	anyStartsWith	function	private	5	
-sym	php/ir/src/Binary/HostLibc.php	ofLinux	function	public		The libc PHP has mapped, read from the text of `/proc/self/maps` (null when unreadable): musl when a mapped file is musl's loader or libc...
+sym	php/ir/src/Binary/HostLibc.php	HostLibc	enum	public		The C library of a Linux host; other systems have none to tell apart.
+sym	php/ir/src/Binary/HostLibc.php	HostLibc.GLIBC_LOADER_PREFIX	constant	private		
+sym	php/ir/src/Binary/HostLibc.php	HostLibc.GLIBC_MAPPED_PREFIXES	constant	private		
+sym	php/ir/src/Binary/HostLibc.php	HostLibc.MUSL_LOADER_PREFIX	constant	private		
+sym	php/ir/src/Binary/HostLibc.php	HostLibc.MUSL_MAPPED_PREFIXES	constant	private		
+sym	php/ir/src/Binary/HostLibc.php	HostLibc.anyStartsWith	method	private	5	
+sym	php/ir/src/Binary/HostLibc.php	HostLibc.ofLinux	method	public		The libc PHP has mapped, read from the text of `/proc/self/maps` (null when unreadable): musl when a mapped file is musl's loader or libc...
 file	php/ir/src/Binary/HostPlatform.php	
 sym	php/ir/src/Binary/HostPlatform.php	HostPlatform	class	public		The host as PHP reports it: `PHP_OS_FAMILY`, `php_uname('m')` and, on Linux, the C library PHP has mapped.
+sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.ASSETS	constant	private		
+sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.LIBRARY_DIRECTORY	constant	private		
+sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.PROCESS_MAPS	constant	private		
 sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.__construct	method	public		
 sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.assetName	method	public		
 sym	php/ir/src/Binary/HostPlatform.php	HostPlatform.current	method	public		
@@ -114,6 +156,7 @@ sym	php/ir/src/Binary/InstalledBinary.php	InstalledBinary.__construct	method	pub
 sym	php/ir/src/Binary/InstalledBinary.php	InstalledBinary.refuseUnlessIntact	method	public		Runs the cache checks and hashes the copy again, right before a start.
 file	php/ir/src/Binary/InstalledPackages.php	
 sym	php/ir/src/Binary/InstalledPackages.php	InstalledPackages	class	public		The packages Composer installed, by name, from `vendor/composer/installed.json` in the Composer 2 shape (`{ "packages": [...] }`): the on...
+sym	php/ir/src/Binary/InstalledPackages.php	InstalledPackages.INSTALLED_FILE	constant	public		
 sym	php/ir/src/Binary/InstalledPackages.php	InstalledPackages.__construct	method	private		
 sym	php/ir/src/Binary/InstalledPackages.php	InstalledPackages.read	method	public	2	
 file	php/ir/src/Binary/PathFact.php	
@@ -126,11 +169,18 @@ sym	php/ir/src/Binary/PathFacts.php	PathFacts.currentUid	method	public
 sym	php/ir/src/Binary/PathFacts.php	PathFacts.of	method	public	2	The facts of `$path`, or null when nothing is there.
 file	php/ir/src/Binary/PhpRuntimeCheck.php	
 sym	php/ir/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck	class	public		Refuses a PHP release without the October 2026 fixes (PHP2Shell, CVE-2026-109618 and CVE-2026-109619), since Composer's runtime platform ...
+sym	php/ir/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.FIXED_RELEASES	constant	private		The first fixed release of each supported branch; a later branch ships with the fixes.
+sym	php/ir/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.FLOOR	constant	private		
+sym	php/ir/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.PRE_RELEASE_SUFFIX	constant	private		A pre-release suffix (`RC1`, `alpha1`, `-dev`) marks a build that may predate its release.
 sym	php/ir/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.__construct	method	private		
 sym	php/ir/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.check	method	public	2	
 sym	php/ir/src/Binary/PhpRuntimeCheck.php	PhpRuntimeCheck.isAtLeast	method	private	3	A pre-release of a version comes before it: `8.5.12RC1` is not `8.5.12`.
 file	php/ir/src/Binary/PosixCacheSafety.php	
 sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety	class	public		The POSIX cache rule, on the real path of the cache root: the copy, its directory and each directory up to the cache root are owned by th...
+sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.GROUP_WRITE	constant	private		
+sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.OTHER_WRITE	constant	private		
+sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.OWNER_ONLY	constant	private		
+sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.ROOT_UID	constant	private		
 sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.__construct	method	public		
 sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.createPrivateDirectory	method	public		
 sym	php/ir/src/Binary/PosixCacheSafety.php	PosixCacheSafety.refuseUnsafe	method	public		
@@ -145,6 +195,9 @@ sym	php/ir/src/Binary/PosixPathFacts.php	PosixPathFacts.of	method	public	2
 sym	php/ir/src/Binary/PosixPathFacts.php	PosixPathFacts.refuseWithoutPosix	method	private	3	
 file	php/ir/src/Binary/PowerShellPathFacts.php	
 sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts	class	public		The Windows facts read through Windows PowerShell (`Get-Item`, `Get-Acl`), by SID so no account name depends on the system language.
+sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.PATHS_VARIABLE	constant	private		
+sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.SCRIPT	constant	private		
+sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.WRITE_RIGHTS	constant	private		WriteData 0x2, AppendData 0x4, DeleteSubdirectoriesAndFiles 0x40, Delete 0x10000, ChangePermissions 0x40000, TakeOwnership 0x80000, GENER...
 sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.currentUserSid	method	public		
 sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.factsOf	method	public	2	The facts of the reader's JSON output, by path.
 sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.of	method	public		
@@ -152,6 +205,14 @@ sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.read	method	pr
 sym	php/ir/src/Binary/PowerShellPathFacts.php	PowerShellPathFacts.unreadable	method	private	8	
 file	php/ir/src/Binary/ReleaseAssets.php	
 sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets	class	public		The binary contract's release assets: one binary per platform and the manifest of their SHA-256 hashes, the names of `scripts/release/bin...
+sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.BINARIES	constant	public		
+sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.DARWIN_ARM64	constant	public		
+sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.DARWIN_X64	constant	public		
+sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.LINUX_ARM64	constant	public		
+sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.LINUX_X64	constant	public		
+sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.MANIFEST	constant	public		
+sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.SHA256_PATTERN	constant	private		
+sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.WIN32_X64	constant	public		
 sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.__construct	method	private		
 sym	php/ir/src/Binary/ReleaseAssets.php	ReleaseAssets.isSha256	method	public		
 file	php/ir/src/Binary/RootPackage.php	
@@ -168,6 +229,8 @@ sym	php/ir/src/Binary/UserProfile.php	UserProfile.__construct	method	private
 sym	php/ir/src/Binary/UserProfile.php	UserProfile.locate	method	public		
 file	php/ir/src/Binary/WindowsCacheSafety.php	
 sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety	class	public		The Windows cache rule, which replaces both POSIX owner rules: from the copy up to the user profile directory (`%USERPROFILE%`), which Wi...
+sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.ADMINISTRATORS_SID	constant	private		
+sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.SYSTEM_SID	constant	private		
 sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.__construct	method	public		
 sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.createPrivateDirectory	method	public		
 sym	php/ir/src/Binary/WindowsCacheSafety.php	WindowsCacheSafety.isUnderProfile	method	private	2	

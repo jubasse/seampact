@@ -3,6 +3,11 @@ file	python/ninja/src/seampact/ninja/runtime/__init__.py	The Ninja placement run
 sym	python/ninja/src/seampact/ninja/runtime/__init__.py	__all__	variable	protected		
 file	python/ninja/src/seampact/ninja/runtime/binding.py	What `bind_<api>()` hands the runtime (ADR 0027 "Ninja", "Placement"): the api's binding, one `add_operation` per
 sym	python/ninja/src/seampact/ninja/runtime/binding.py	ApiBinding	class	public		The api's run-time values as `bind_<api>()` took them; the Django layer reads them as the api's
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	ApiBinding.access_hooks	method	public		
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	ApiBinding.idempotency_store	method	public		
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	ApiBinding.public_origin	method	public		
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	ApiBinding.responses	method	public		
+sym	python/ninja/src/seampact/ninja/runtime/binding.py	ApiBinding.unexpected_error_listener	method	public		
 sym	python/ninja/src/seampact/ninja/runtime/binding.py	BindingError	class	public		`bind_<api>()` was given a value it cannot use; the message names it and the fix.
 sym	python/ninja/src/seampact/ninja/runtime/binding.py	BoundOperation	class	public		
 sym	python/ninja/src/seampact/ninja/runtime/binding.py	_NO_ACCESS	variable	protected		
@@ -27,6 +32,12 @@ sym	python/ninja/src/seampact/ninja/runtime/boot_check.py	binding_problems	funct
 file	python/ninja/src/seampact/ninja/runtime/boundary.py	The boundary middleware a Ninja api's generated `<Api>Boundary` extends (ADR 0027 "Ninja"): the Django boundary,
 sym	python/ninja/src/seampact/ninja/runtime/boundary.py	LOGIN_REQUIRED_MARK	variable	public		
 sym	python/ninja/src/seampact/ninja/runtime/boundary.py	NinjaContractBoundary	class	public		
+sym	python/ninja/src/seampact/ninja/runtime/boundary.py	NinjaContractBoundary.configuration_problems	method	public		
+sym	python/ninja/src/seampact/ninja/runtime/boundary.py	NinjaContractBoundary.hook_configuration_problems	method	public		
+sym	python/ninja/src/seampact/ninja/runtime/boundary.py	NinjaContractBoundary.is_framework_pattern	method	public		
+sym	python/ninja/src/seampact/ninja/runtime/boundary.py	NinjaContractBoundary.prepare_urlconf	method	public		
+sym	python/ninja/src/seampact/ninja/runtime/boundary.py	NinjaContractBoundary.recorded_role	method	public		
+sym	python/ninja/src/seampact/ninja/runtime/boundary.py	NinjaContractBoundary.unserved_path_fix	method	public		
 sym	python/ninja/src/seampact/ninja/runtime/boundary.py	_NINJA_FRAMEWORK_NAMES	variable	protected		The patterns `NinjaAPI.urls` adds beside the operations: its OpenAPI document, its docs page and its root.
 sym	python/ninja/src/seampact/ninja/runtime/boundary.py	_named_patterns	function	protected	2	
 file	python/ninja/src/seampact/ninja/runtime/exceptions.py	Ninja's exceptions on a contract route (ADR 0027 "Ninja", "Exceptions"): the app's `NinjaAPI.on_exception`, which
@@ -44,6 +55,8 @@ sym	python/ninja/src/seampact/ninja/runtime/native_docs.py	complete_ninja_docume
 file	python/ninja/src/seampact/ninja/runtime/placement.py	The declarations of one api's Ninja placement, which the generated `ninja` module writes: its contract routes, how
 sym	python/ninja/src/seampact/ninja/runtime/placement.py	AccessSettings	class	public		What Ninja runs before the view of an operation of one access kind: its `auth=` and its throttles.
 sym	python/ninja/src/seampact/ninja/runtime/placement.py	ApiPlacement	class	public		
+sym	python/ninja/src/seampact/ninja/runtime/placement.py	ApiPlacement.__post_init__	method	public		
+sym	python/ninja/src/seampact/ninja/runtime/placement.py	ApiPlacement.route	method	public	2	Raises `LookupError` for an operation the api does not keep.
 sym	python/ninja/src/seampact/ninja/runtime/placement.py	Factory	variable	public		Builds a `T` from the request: an endpoints protocol's handlers, or a hook.
 sym	python/ninja/src/seampact/ninja/runtime/placement.py	NinjaAuth	variable	public		One of Ninja's `auth=` callables, such as an `HttpBearer` instance.
 sym	python/ninja/src/seampact/ninja/runtime/placement.py	OperationRoute	class	public		One contract operation as the api's Router declares it: its URL name (its path's first operation's), its path

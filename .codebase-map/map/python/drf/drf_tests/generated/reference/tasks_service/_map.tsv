@@ -6,33 +6,54 @@ file	python/drf/drf_tests/generated/reference/tasks_service/django.py	The Django
 sym	python/drf/drf_tests/generated/reference/tasks_service/django.py	TasksServiceBoundary	class	public	2	The boundary middleware of api 'tasksService'.
 file	python/drf/drf_tests/generated/reference/tasks_service/drf.py	The DRF placement of api 'tasksService': its serializers, views and exception handler.
 sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	GetTaskHeadersSerializer	class	public		The fields of the headers of operation 'getTask', built in get_fields().
+sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	GetTaskHeadersSerializer.get_fields	method	public	4	
 sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	GetTaskPathSerializer	class	public		The fields of the path of operation 'getTask', built in get_fields().
+sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	GetTaskPathSerializer.get_fields	method	public	2	
 sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	GetTaskRequestSerializer	class	public		The fields of the input of operation 'getTask', built in get_fields().
+sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	GetTaskRequestSerializer.get_fields	method	public	6	
 sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	GetTaskView	class	public		The contract path `/internal/v1/channels/{channelId}/tasks/{taskId}`.
+sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	GetTaskView.get	method	public		
 sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	TasksServiceView	class	public		The base of the contract views of api 'tasksService'.
+sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	TasksServiceView.get_exception_handler	method	public		
 sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	_internal_handlers	function	protected		
 sym	python/drf/drf_tests/generated/reference/tasks_service/drf.py	contract_exception_handler	function	public		
 file	python/drf/drf_tests/generated/reference/tasks_service/operations.py	The operation types, exceptions and handler protocols of api 'tasksService'.
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	ApiDeadlineExceededError	class	public		The error 'api.deadline_exceeded'.
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	ApiForbiddenError	class	public		The error 'api.forbidden'.
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	ApiForbiddenError.__init__	method	public	3	
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	ApiInternalError	class	public		The error 'api.internal'.
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	ApiNotFoundError	class	public		The error 'api.not_found'.
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	ApiSchemaInvalidError	class	public		The error 'api.schema_invalid'.
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	ApiSchemaInvalidError.__init__	method	public	5	
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	ApiUnauthenticatedError	class	public		The error 'api.unauthenticated'.
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskErrors	class	public		A declared error of operation 'getTask', returned instead of raised.
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskErrors.api_deadline_exceeded	method	public		
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskErrors.api_forbidden	method	public		
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskErrors.api_internal	method	public		
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskErrors.api_not_found	method	public		
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskErrors.api_schema_invalid	method	public		
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskErrors.api_unauthenticated	method	public		
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskHeaders	class	public		The headers parameters of operation 'getTask'.
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskInput	class	public		The input of operation 'getTask', as its handler reads it.
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskPath	class	public		The path parameters of operation 'getTask'.
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskRequest	class	public		What the handler of operation 'getTask' is called with.
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskRequest.__repr__	method	public	2	
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskRequest.__rich_repr__	method	public		
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskRequest.deadline	method	public	2	When the caller stops waiting, from its 'X-Deadline' header; None when it sent none.
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskResponse200	class	public		The 200 reply of operation 'getTask'.
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	GetTaskResult	variable	public		
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	InternalEndpoints	class	public		The handlers of 'internal'; a factory builds them per request.
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	InternalEndpoints.get_task	method	public		
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	ServiceCredentials	class	public		The credentials a request presents for identity 'service', one per scheme, None when absent.
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	ServiceCredentials.__repr__	method	public	3	
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	TasksServiceContractError	class	public		A declared error of api 'tasksService', raised by a handler or a hook instead of returned.
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	TasksServiceContractError.__init__	method	public		
 sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	_Redacted	class	protected		Stands for a sensitive value in a `repr`.
+sym	python/drf/drf_tests/generated/reference/tasks_service/operations.py	_Redacted.__repr__	method	public		
 file	python/drf/drf_tests/generated/reference/tasks_service/routes.py	The route names and contract paths of api 'tasksService'.
 sym	python/drf/drf_tests/generated/reference/tasks_service/routes.py	TasksServiceRouteNames	class	public		The route name of each operation, as the target registers it.
 sym	python/drf/drf_tests/generated/reference/tasks_service/routes.py	TasksServiceUrls	class	public		The path of each operation, each value encoded as one segment.
+sym	python/drf/drf_tests/generated/reference/tasks_service/routes.py	TasksServiceUrls.get_task	method	public		The path of operation 'getTask', `/internal/v1/channels/{channelId}/tasks/{taskId}`.
 file	python/drf/drf_tests/generated/reference/tasks_service/schemas.py	The schema types of api 'tasksService'.
 sym	python/drf/drf_tests/generated/reference/tasks_service/schemas.py	ApiForbiddenParams	class	public		
 sym	python/drf/drf_tests/generated/reference/tasks_service/schemas.py	ApiSchemaInvalidParams	class	public		

@@ -31,6 +31,14 @@ sym	python/codegen/src/seampact/codegen/runtime/pydantic/checked_input.py	Checke
 sym	python/codegen/src/seampact/codegen/runtime/pydantic/checked_input.py	checked_input	function	public		
 file	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	Steps 6 to 8 of one operation (ADR 0026 "Types and validation"): its path, query and header parts and its body,
 sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	InputBuilder	class	public		Built once per operation, when its route is added; reads the generated types' annotations.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	InputBuilder.__init__	method	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	InputBuilder._proof_issues	method	protected	2	Each rule proof checked by its full type (enum, pattern, bounds, nested members), as the body's other
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	InputBuilder._typed_request	method	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	InputBuilder._unknown_query	method	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	InputBuilder._validate_body	method	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	InputBuilder._without_proofs	method	protected	2	The body without the rule proofs, which the access steps read and the handler never sees.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	InputBuilder.build	method	public		Raises the operation's `schemaInvalid` refusal with every issue at once.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	InputBuilder.part_models	method	public		The generated model of each input part an app's rules can extend, by registration name: `path`, `query` and
 sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_BODY_FIELD	variable	protected		
 sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_IGNORE	variable	protected		
 sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_INPUT_FIELD	variable	protected		
@@ -43,7 +51,11 @@ sym	python/codegen/src/seampact/codegen/runtime/pydantic/contract_input.py	_is_m
 file	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	The app's input rules in Pydantic (ADR 0028 section 4), for FastAPI and Ninja: a subclass of a part's generated model
 sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	InputRules	variable	public		What `bind_<api>(input_rules=...)` takes: `{"<operationId>": {"<part>": Model}}`, each model a subclass of the part's
 sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	PydanticOperationRules	class	public		The app's rules of one operation, built once when its route is added.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	PydanticOperationRules.__init__	method	public	2	
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	PydanticOperationRules.refuse	method	public		Raises the operation's `schemaInvalid` refusal when a rule refuses a part of the typed request, after
 sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	PydanticPartCheck	class	public		The rules of one part: the app's model, and how a location of its errors reads back to a wire pointer.
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	PydanticPartCheck.__init__	method	public		
+sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	PydanticPartCheck.issues	method	public	2	
 sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	_INPUT_FIELD	variable	protected		
 sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	_UNNAMED	variable	protected		Pydantic's own errors for a bare `ValueError` or `assert`, which name no rule.
 sym	python/codegen/src/seampact/codegen/runtime/pydantic/input_rules.py	_async_validator_problem	function	protected	2	

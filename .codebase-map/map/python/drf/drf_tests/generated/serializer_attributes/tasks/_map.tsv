@@ -6,42 +6,70 @@ file	python/drf/drf_tests/generated/serializer_attributes/tasks/django.py	The Dj
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/django.py	TasksBoundary	class	public	2	The boundary middleware of api 'tasks'.
 file	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	The DRF placement of api 'tasks': its serializers, views and exception handler.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	CreateTaskHeadersSerializer	class	public		The fields of the headers of operation 'createTask', built in get_fields().
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	CreateTaskHeadersSerializer.get_fields	method	public	6	
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	CreateTaskPathSerializer	class	public		The fields of the path of operation 'createTask', built in get_fields().
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	CreateTaskPathSerializer.get_fields	method	public	4	
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	CreateTaskRequestSerializer	class	public		The fields of the input of operation 'createTask', built in get_fields().
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	CreateTaskRequestSerializer.get_fields	method	public	8	
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	CreateTaskSerializer	class	public		The fields of schema 'CreateTask', built in get_fields().
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	CreateTaskSerializer.get_fields	method	public	2	
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	CreateTaskView	class	public		The contract path `/v1/channels/{channelId}/tasks`.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	CreateTaskView.post	method	public		
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	TasksView	class	public		The base of the contract views of api 'tasks'.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	TasksView.get_exception_handler	method	public		
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	_tasks_handlers	function	protected		
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/drf.py	contract_exception_handler	function	public		
 file	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	The operation types, exceptions and handler protocols of api 'tasks'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiCsrfInvalidError	class	public		The error 'api.csrf_invalid'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiForbiddenError	class	public		The error 'api.forbidden'.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiForbiddenError.__init__	method	public	3	
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiIdempotencyInProgressError	class	public		The error 'api.idempotency_in_progress'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiIdempotencyKeyReusedError	class	public		The error 'api.idempotency_key_reused'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiInternalError	class	public		The error 'api.internal'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiNotFoundError	class	public		The error 'api.not_found'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiPayloadTooLargeError	class	public		The error 'api.payload_too_large'.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiPayloadTooLargeError.__init__	method	public	5	
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiRateLimitedError	class	public		The error 'api.rate_limited'.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiRateLimitedError.__init__	method	public	7	
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiReauthenticationRequiredError	class	public		The error 'api.reauthentication_required'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiSchemaInvalidError	class	public		The error 'api.schema_invalid'.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiSchemaInvalidError.__init__	method	public	9	
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiUnauthenticatedError	class	public		The error 'api.unauthenticated'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	ApiUnsupportedMediaTypeError	class	public		The error 'api.unsupported_media_type'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors	class	public		A declared error of operation 'createTask', returned instead of raised.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors.api_csrf_invalid	method	public		
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors.api_forbidden	method	public		
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors.api_idempotency_in_progress	method	public		
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors.api_idempotency_key_reused	method	public		
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors.api_internal	method	public		
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors.api_not_found	method	public		
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors.api_payload_too_large	method	public		
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors.api_rate_limited	method	public		
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors.api_schema_invalid	method	public		
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors.api_unauthenticated	method	public		
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskErrors.api_unsupported_media_type	method	public		
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskHeaders	class	public		The headers parameters of operation 'createTask'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskInput	class	public		The input of operation 'createTask', as its handler reads it.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskPath	class	public		The path parameters of operation 'createTask'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskRequest	class	public		What the handler of operation 'createTask' is called with.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskRequest.__repr__	method	public	2	
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskRequest.__rich_repr__	method	public		
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskResponse201	class	public		The 201 reply of operation 'createTask'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskResult	variable	public		
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	CreateTaskScopes	class	public		The scopes operation 'createTask' runs in, outermost first.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	StateConflictError	class	public		The error 'state.conflict'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	TasksContractError	class	public		A declared error of api 'tasks', raised by a handler or a hook instead of returned.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	TasksContractError.__init__	method	public		
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	TasksEndpoints	class	public		The handlers of 'tasks'; a factory builds them per request.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	TasksEndpoints.create_task	method	public		
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	UserCredentials	class	public		The credentials a request presents for identity 'user', one per scheme, None when absent.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	UserCredentials.__repr__	method	public	3	
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	_Redacted	class	protected		Stands for a sensitive value in a `repr`.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/operations.py	_Redacted.__repr__	method	public		
 file	python/drf/drf_tests/generated/serializer_attributes/tasks/routes.py	The route names and contract paths of api 'tasks'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/routes.py	TasksRouteNames	class	public		The route name of each operation, as the target registers it.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/routes.py	TasksUrls	class	public		The path of each operation, each value encoded as one segment.
+sym	python/drf/drf_tests/generated/serializer_attributes/tasks/routes.py	TasksUrls.create_task	method	public		The path of operation 'createTask', `/v1/channels/{channelId}/tasks`.
 file	python/drf/drf_tests/generated/serializer_attributes/tasks/schemas.py	The schema types of api 'tasks'.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/schemas.py	ApiEmptyBody	class	public		The schema 'ApiEmptyBody', which has no member.
 sym	python/drf/drf_tests/generated/serializer_attributes/tasks/schemas.py	ApiForbiddenParams	class	public		

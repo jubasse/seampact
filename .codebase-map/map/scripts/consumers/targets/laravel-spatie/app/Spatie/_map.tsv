@@ -4,10 +4,17 @@ sym	scripts/consumers/targets/laravel-spatie/app/Spatie/PrincipalUsers.php	Princ
 sym	scripts/consumers/targets/laravel-spatie/app/Spatie/PrincipalUsers.php	PrincipalUsers.userFor	method	public		
 file	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	
 sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	SpatieAdapterServiceProvider	class	public		With `SEAMPACT_SPATIE_ADAPTER=on`, answers the tasks api's rights with the spatie adapter on a sqlite file, the `channel` scope as the pe...
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	SpatieAdapterServiceProvider.ADAPTER_VARIABLE	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	SpatieAdapterServiceProvider.DATABASE_FILE	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	SpatieAdapterServiceProvider.RIGHTS	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	SpatieAdapterServiceProvider.TEAM_SCOPE	constant	private		
 sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	SpatieAdapterServiceProvider.boot	method	public		
 sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieAdapterServiceProvider.php	SpatieAdapterServiceProvider.register	method	public		
 file	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	
 sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController	class	public		The spatie consumer's control routes: a team-aware seed of the sqlite file, and a probe of one user across teams.
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController.DATABASE_FILE	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController.GUARD	constant	private		
+sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController.RIGHT	constant	private		
 sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController.grantsOf	method	private	2	
 sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController.isAllowed	method	private	2	
 sym	scripts/consumers/targets/laravel-spatie/app/Spatie/SpatieControlController.php	SpatieControlController.seed	method	public	2	Recreates the schema, then gives each `{user, permission, team}` of the body its grant in that team.

@@ -135,6 +135,7 @@ sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springbo
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Companion.STRING_FORMAT_TYPES	constant	public	2	Portable string formats with a java.time, java.util or java.math type; any other format stays a String, checked by the generated structur...
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Companion.of	method	public		
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	DECIMAL_FORMAT	constant	private	2	
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes	class	internal		
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.BIG_DECIMAL	constant	public		
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.FIELD	constant	public		
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.JACKSON_INJECT	constant	public		
@@ -158,6 +159,7 @@ sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springbo
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.UUID	constant	public		
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	JavaTypes.VALID	constant	public		
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Presence	class	internal		How a member holds its value (ADR 0022 "Types and validation").
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	Presence.Companion	class	public	-	
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent	class	internal		One component of a generated record.
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent.injectedAs	constant	public		The id of a value the boundary injects when it binds the record, never read from the request.
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent.name	constant	public	2	
@@ -167,6 +169,7 @@ sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springbo
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent.withheld	constant	public		Left out of the record's Jackson serialization and of its `toString()`: not a wire value, may hold sensitive data.
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	RecordComponent.writtenAsString	constant	public	2	
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper	class	internal		Java types of IR type uses, carrying the Bean Validation constraints whose Jakarta meaning is the contract's: `@Min`, `@Max`, `@DecimalMi...
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.Companion	class	private	-	
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.arrayType	method	private	2	
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.bound	method	private	6	`@Min` and `@Max` take a long, so an inclusive whole bound of an integer uses them; any other bound is a `@DecimalMin` or `@DecimalMax` w...
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/JavaTypes.kt	TypeMapper.boundAnnotations	method	private	2	
@@ -231,6 +234,7 @@ file	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springb
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	Companion.of	method	public	2	
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	NATIVE_DOCS_ARTEFACT	constant	internal		The entry's `artefacts` member that turns the springdoc annotations on.
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	NativeDocs	class	internal		Whether the endpoints interfaces carry springdoc's annotations (ADR 0022, `artefacts.nativeDocs`).
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	NativeDocs.Companion	class	public	-	
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	OBJECT_SCHEMA_TYPE	constant	private		The OpenAPI type of a table body, whose values the additional properties schema names.
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	SWAGGER_ANNOTATIONS	constant	private		
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/NativeDocs.kt	SWAGGER_API_RESPONSE	constant	private		
@@ -382,6 +386,7 @@ sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springbo
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	ResponsesMode	class	public		What a reply outside the contract does (ADR 0016 "Target options").
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	ResponsesMode.wire	constant	public		What a reply outside the contract does (ADR 0016 "Target options").
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions	class	public		The validated options of a spring-boot target entry (ADR 0022 "Options and registration").
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions.Companion	class	public	-	
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions.bodyValidation	constant	public	2	
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions.catchAll	constant	public	2	
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootOptions.kt	SpringBootOptions.frameworkEtag	constant	public	2	
@@ -398,6 +403,7 @@ sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springbo
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	Delivery.description	constant	internal		The delivery that brings a form this release refuses (ADR 0022 "Refused by name or waiting").
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	EXTENSION_KEYS_FIX	constant	internal		The fix of the api's typed extension keys, which no operation filter clears.
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	IrPlace	class	internal	4	A place in the IR: its JSON Pointer and the operation it is in.
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	IrPlace.Companion	class	public	-	
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	IrPlace.below	method	public		
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	IrPlace.member	constant	internal	10	A place in the IR: its JSON Pointer and the operation it is in.
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootRefusal.kt	IrPlace.operation	constant	internal	11	A place in the IR: its JSON Pointer and the operation it is in.
@@ -425,6 +431,7 @@ sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springbo
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	GeneratedFile.contents	constant	public	2	One file the target writes: [path] is a POSIX path relative to the entry's output root, [contents] its text.
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	GeneratedFile.path	constant	public	2	One file the target writes: [path] is a POSIX path relative to the entry's output root, [contents] its text.
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SPRINGDOC_API_DOCS_ENABLED	constant	private		
+sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget	class	public		The Spring Boot server target (ADR 0022), the one call both build plugins make.
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.IR_SUPPORT	constant	public		The IR kinds and features this target reads: a build plugin reads each api's IR with it (`IrReader.read`).
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.RUNTIME_MODULE	constant	public		The coordinates of the runtime the generated code imports, released at [VERSION] (ADR 0025, G1).
 sym	jvm/seampact-spring-boot/src/main/kotlin/io/github/jubasse/seampact/springboot/SpringBootTarget.kt	SpringBootTarget.USE	constant	public		The `use` of a target entry this target generates (ADR 0011 "The app config").

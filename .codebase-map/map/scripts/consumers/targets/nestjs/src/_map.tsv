@@ -13,7 +13,7 @@ sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	AppUser	interface
 sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	HEALTH_HANDLER	constant	private		
 sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	IS_PUBLIC	constant	private		
 sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	MAPPED_BY_APP	constant	export		The body the app's interceptor maps the `health` result to, which reaches the wire in the interceptor mode only.
-sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	Public	constant	private		The app's own marker of a route its global JWT guard skips.
+sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	Public	function	private		The app's own marker of a route its global JWT guard skips.
 sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	RecordingAppFilter	class	private		
 sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	RecordingAppFilter.catch	method	public		
 sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	RecordingInterceptor	class	private		
@@ -28,6 +28,7 @@ sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	errorText	functio
 sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	isHandlerResult	function	private	2	
 sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	openAppRequestStore	function	export		
 sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	storeUserAuthenticateHook	constant	private		The user identity, as the app's JWT strategy validated it for this request.
+sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	storeUserAuthenticateHook.authenticate	method	public	3	
 sym	scripts/consumers/targets/nestjs/src/app-layers-module.mts	useAppInterceptors	function	export		The app's global interceptors, registered as `main.ts` would, inside the seampact reply interceptor.
 file	scripts/consumers/targets/nestjs/src/bench-app-interceptor.mts	One global no-op app interceptor, registered with `useGlobalInterceptors` when the bench runs with `--app-interceptor` (`BENCH_APP_INTERC...
 sym	scripts/consumers/targets/nestjs/src/bench-app-interceptor.mts	APP_INTERCEPTOR_ON	constant	private		

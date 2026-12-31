@@ -6,6 +6,10 @@ sym	examples/nextjs/src/input-rules.ts	inputRules	constant	export		The app's rul
 file	examples/nextjs/src/notes-handlers.ts	
 sym	examples/nextjs/src/notes-handlers.ts	notes	constant	private	3	
 sym	examples/nextjs/src/notes-handlers.ts	notesEndpoints	constant	export		
+sym	examples/nextjs/src/notes-handlers.ts	notesEndpoints.createNote	method	public		
+sym	examples/nextjs/src/notes-handlers.ts	notesEndpoints.deleteNote	method	public		
+sym	examples/nextjs/src/notes-handlers.ts	notesEndpoints.getNote	method	public		
+sym	examples/nextjs/src/notes-handlers.ts	notesEndpoints.listNotes	method	public		
 file	examples/nextjs/src/notes-page.tsx	
 sym	examples/nextjs/src/notes-page.tsx	Notes	function	export	2	
 sym	examples/nextjs/src/notes-page.tsx	NotesList	function	private		

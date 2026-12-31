@@ -1,55 +1,79 @@
 dir	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiEmptyBody.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiEmptyBody.java	ApiEmptyBody	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiEmptyBody.java	ApiEmptyBody.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiForbiddenParams.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiForbiddenParams.java	ApiForbiddenParams	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiForbiddenParams.java	ApiForbiddenParams.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiPayloadTooLargeParams.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiPayloadTooLargeParams.java	ApiPayloadTooLargeParams	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiPayloadTooLargeParams.java	ApiPayloadTooLargeParams.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiRateLimitedParams.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiRateLimitedParams.java	ApiRateLimitedParams	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiRateLimitedParams.java	ApiRateLimitedParams.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiSchemaInvalidParams.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiSchemaInvalidParams.java	ApiSchemaInvalidParams	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ApiSchemaInvalidParams.java	ApiSchemaInvalidParams.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ArchiveTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ArchiveTask.java	ArchiveTask	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ArchiveTask.java	ArchiveTask.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/AssignTaskInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/AssignTaskInput.java	AssignTaskInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/AssignTaskInput.java	AssignTaskInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Channel.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Channel.java	Channel	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Channel.java	Channel.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/CreateTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/CreateTask.java	CreateTask	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/CreateTask.java	CreateTask.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Draft.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Draft.java	Draft	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Draft.java	Draft.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/GetTasksBatchInput.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/GetTasksBatchInput.java	GetTasksBatchInput	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/GetTasksBatchInput.java	GetTasksBatchInput.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Health.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Health.java	Health	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Health.java	Health.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/IssuesItem.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/IssuesItem.java	IssuesItem	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/IssuesItem.java	IssuesItem.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/PaymentEvent.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/PaymentEvent.java	PaymentEvent	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/PaymentEvent.java	PaymentEvent.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Preferences.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Preferences.java	Preferences	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Preferences.java	Preferences.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ReauthIntent.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/ReauthIntent.java	ReauthIntent	enum	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/RecentAuthParams.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/RecentAuthParams.java	RecentAuthParams	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/RecentAuthParams.java	RecentAuthParams.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Role.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Role.java	Role	enum	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/RolesParams.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/RolesParams.java	RolesParams	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/RolesParams.java	RolesParams.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Task.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Task.java	Task	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/Task.java	Task.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/TaskQuery.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/TaskQuery.java	TaskQuery	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/TaskQuery.java	TaskQuery.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/TaskSearchResult.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/TaskSearchResult.java	TaskSearchResult	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/TaskSearchResult.java	TaskSearchResult.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/TaskState.java	
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/TaskState.java	TaskState	enum	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/UpdatePreferences.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/UpdatePreferences.java	UpdatePreferences	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/UpdatePreferences.java	UpdatePreferences.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/UpdateTask.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/UpdateTask.java	UpdateTask	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/UpdateTask.java	UpdateTask.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/UserPrincipal.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/UserPrincipal.java	UserPrincipal	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/UserPrincipal.java	UserPrincipal.toString	method	public		
 file	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/WebhookCaller.java	
+sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/WebhookCaller.java	WebhookCaller	class	public		
 sym	jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/api/schemas/WebhookCaller.java	WebhookCaller.toString	method	public		

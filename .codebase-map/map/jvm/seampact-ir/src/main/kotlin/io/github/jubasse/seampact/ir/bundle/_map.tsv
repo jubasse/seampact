@@ -1,6 +1,7 @@
 dir	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle		
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	BundleCache	class	internal		The bundle cache, by integrity value (ADR 0011 "Channels"), under the directory the build plugin passes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	BundleCache.Companion	class	private	-	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	BundleCache.copyTree	method	private	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	BundleCache.directory	constant	internal	3	The bundle cache, by integrity value (ADR 0011 "Channels"), under the directory the build plugin passes.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleCache.kt	BundleCache.entryOf	method	public		The entry directory of [integrity], or null when the value is not a SHA-256 one.
@@ -24,6 +25,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleF
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	ArtefactResolution.Resolved	class	public	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher	class	public		A bundle source fetched from its channel and put through the pinned-bundle check, so its IR is read with no compiler run (ADR 0011, as th...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.ArtefactResolution	interface	private	5	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.Companion	class	private	-	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.cache	constant	private	3	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.cacheDirectory	constant	private	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleFetcher.kt	BundleFetcher.cachedBundle	method	public		The cache entry of the bundle pinned by [integrity], once it passes the pinned-bundle check again.
@@ -99,6 +101,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleM
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleFile.sha256	constant	public		One listed file: its path, size and lowercase hexadecimal SHA-256.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleFile.size	constant	public	2	One listed file: its path, size and lowercase hexadecimal SHA-256.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest	class	public		The bundle manifest, `seampact-bundle.json` (ADR 0011).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest.Companion	class	internal	-	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest.apis	constant	public		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest.compiler	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleManifest.kt	BundleManifest.contract	constant	public	2	
@@ -177,6 +180,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleT
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleEntry	class	public		One regular file of a bundle tarball: its path and bytes.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleEntry.bytes	constant	public	2	One regular file of a bundle tarball: its path and bytes.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleEntry.path	constant	public	2	One regular file of a bundle tarball: its path and bytes.
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleTarball	class	public		The bundle tarball reader (`schemas/bundle/README.md`, "Tarball"), with the JDK's gzip only.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleTarball.TEMPORARY_PREFIX	constant	private		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleTarball.extract	method	public		Extracts a bundle tarball into a new temporary directory the caller removes, or refuses it whole.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleTarball.kt	BundleTarball.read	method	public	3	
@@ -200,6 +204,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleT
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleText.kt	quoted	method	internal	2	[value] quoted for a message.
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleChannel	class	public		How the bundle was fetched: an npm package root may also hold npm's own files (`package.json`, `README*`...).
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleVerifier	class	public		The pinned-bundle check (ADR 0011) on a bundle directory, in order, a step running only when the steps before it pass: (0) the manifest e...
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleVerifier.checkIrs	method	private	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleVerifier.refused	method	private	5	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/BundleVerifier.kt	BundleVerifier.verify	method	public	2	
@@ -296,6 +301,7 @@ file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/Manife
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ANNOTATIONS	constant	private		Keywords that only describe.
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	CHECKED_KEYWORDS	constant	private		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	LOCAL_REFERENCE_PREFIX	constant	private		
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema	class	internal		
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.<lambda>	method	private	-	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.check	method	private	4	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ManifestSchema.kt	ManifestSchema.checkArray	method	private	2	
@@ -319,6 +325,7 @@ sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/Printab
 file	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	Bytes.bytes	constant	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBody	interface	private	4	
+sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBody.Discarded	class	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBody.OverCap	class	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBody.Read	class	public	2	
 sym	jvm/seampact-ir/src/main/kotlin/io/github/jubasse/seampact/ir/bundle/ReleaseFetch.kt	CappedBodySubscriber	class	private	2	

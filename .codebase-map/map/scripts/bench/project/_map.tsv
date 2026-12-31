@@ -41,6 +41,8 @@ sym	scripts/bench/project/routes.mts	CHANNEL_ID	constant	private
 sym	scripts/bench/project/routes.mts	CHANNEL_PATH	constant	private		
 sym	scripts/bench/project/routes.mts	COMPARED_ROUTES	constant	export		
 sym	scripts/bench/project/routes.mts	HEALTH_ROUTE	constant	export		
+sym	scripts/bench/project/routes.mts	HEALTH_ROUTE.refusedRequest	method	public		
+sym	scripts/bench/project/routes.mts	HEALTH_ROUTE.request	method	public	2	
 sym	scripts/bench/project/routes.mts	JSON_HEADERS	constant	private		
 sym	scripts/bench/project/routes.mts	KEY_REUSED_STATUS	constant	private		
 sym	scripts/bench/project/routes.mts	PAYMENT_EVENT	constant	private		

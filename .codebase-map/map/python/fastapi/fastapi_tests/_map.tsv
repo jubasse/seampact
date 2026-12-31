@@ -7,10 +7,19 @@ sym	python/fastapi/fastapi_tests/conftest.py	_REPOSITORY_ROOT	variable	protected
 sym	python/fastapi/fastapi_tests/conftest.py	repository_root	function	public		
 file	python/fastapi/fastapi_tests/golden_app.py	A live app of the golden `tasks` api for the tests that call it through `TestClient`: every handler factory, the
 sym	python/fastapi/fastapi_tests/golden_app.py	AdmittedUser	class	public		Admits every caller as the same user.
+sym	python/fastapi/fastapi_tests/golden_app.py	AdmittedUser.authenticate	method	public	2	
 sym	python/fastapi/fastapi_tests/golden_app.py	AllowingHooks	class	public		Admits every caller, resolves every scope and allows every right; the hook named in `throwing` raises instead.
+sym	python/fastapi/fastapi_tests/golden_app.py	AllowingHooks._throw_if_named	method	protected	4	
+sym	python/fastapi/fastapi_tests/golden_app.py	AllowingHooks.authenticate	method	public	3	
+sym	python/fastapi/fastapi_tests/golden_app.py	AllowingHooks.decide	method	public		
+sym	python/fastapi/fastapi_tests/golden_app.py	AllowingHooks.resolve_scope	method	public		
 sym	python/fastapi/fastapi_tests/golden_app.py	CALLER_ID	variable	public		
 sym	python/fastapi/fastapi_tests/golden_app.py	ChannelsEndpoints	class	public		`listChannels` answers one empty page with a next cursor, so its links are written.
+sym	python/fastapi/fastapi_tests/golden_app.py	ChannelsEndpoints.list_channels	method	public		
 sym	python/fastapi/fastapi_tests/golden_app.py	ForgetfulIdempotencyStore	class	public		Starts every request and keeps nothing.
+sym	python/fastapi/fastapi_tests/golden_app.py	ForgetfulIdempotencyStore.abandon	method	public		
+sym	python/fastapi/fastapi_tests/golden_app.py	ForgetfulIdempotencyStore.begin	method	public		
+sym	python/fastapi/fastapi_tests/golden_app.py	ForgetfulIdempotencyStore.complete	method	public		
 sym	python/fastapi/fastapi_tests/golden_app.py	GOLDEN_API	variable	public		
 sym	python/fastapi/fastapi_tests/golden_app.py	HOOK_FAILURE	variable	public		
 sym	python/fastapi/fastapi_tests/golden_app.py	NEXT_CURSOR	variable	public		
