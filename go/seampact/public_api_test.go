@@ -13,8 +13,9 @@ import (
 
 // appNames are the names an app writes, which keep their shape inside a major version.
 var appNames = []string{
-	"ClaimID", "ContractError", "Credentials", "Decision", "ErrorDetail", "Failure", "IdempotencyBegin", "IdempotencyClaim",
-	"IdempotencyState", "IdempotencyStore", "Optional", "ResolvedScope", "ScopeValue", "StoredResponse", "Violation",
+	"ClaimID", "ContractError", "Credentials", "Decision", "ErrorDetail", "Failure", "FieldDirection", "IdempotencyBegin",
+	"IdempotencyClaim", "IdempotencyState", "IdempotencyStore", "Optional", "Purpose", "ResolvedScope", "ScopeValue",
+	"StoredResponse", "ThrottleBucket", "Violation",
 }
 
 // TestPublicAPI_SaysWhoItIsFor reads the names as go doc shows them: a constructor or a constant of a type stands under

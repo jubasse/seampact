@@ -138,6 +138,10 @@ sym	go/seampact/decimal.go	multiplyModulo	function	private	5	multiplyModulo take
 sym	go/seampact/decimal.go	powerOfTen	function	private	2	
 sym	go/seampact/decimal.go	powerOfTenModulo	function	private	2	
 sym	go/seampact/decimal.go	shortestDecimal	function	private	2	shortestDecimal is the shortest decimal that reads back to the double; it is false for what is not a finite number.
+file	go/seampact/decision_request.go	
+sym	go/seampact/decision_request.go	FieldDirection	type	export	3	FieldDirection is the body that holds a guarded field.
+sym	go/seampact/decision_request.go	Purpose	struct	export	2	Purpose is why the boundary asks a right.
+sym	go/seampact/decision_request.go	ThrottleBucket	struct	export	2	ThrottleBucket is what a throttle rule counts a request in.
 file	go/seampact/digest.go	
 sym	go/seampact/digest.go	idempotencyKeyParts	struct	private	2	idempotencyKeyParts keeps the idempotency keys of two callers, operations or apis apart.
 sym	go/seampact/digest.go	idempotencyKeyParts.digest	method	private	2	digest is the key, of fixed size, that an idempotency store keeps.
