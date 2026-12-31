@@ -7,6 +7,7 @@ use seampact_code_model::{access_identity, principal_schema};
 use seampact_ir::{Access, ContractIr, Operation, Param};
 use seampact_plan::server_forms::{
     Delivery, Refusals, handler_headers, is_signed, param_location, refuse_restricted_sort_keys,
+    refuse_stripped_fields,
 };
 use seampact_target::IrLocation;
 
@@ -62,6 +63,7 @@ pub fn operations_module<'run>(
     for (index, operation) in ir.operations.iter().enumerate() {
         let at = IrLocation::operation_location(index, operation.id.clone());
 
+        refuse_stripped_fields(operation, &at, module.refusals);
         refuse_restricted_sort_keys(operation, &at, module.refusals);
 
         // A name `GoNames` lacks was refused there.

@@ -20,6 +20,7 @@ mod response_header_entries;
 mod restricted_sort_keys;
 mod route_helpers;
 mod route_placeholder;
+mod stripped_fields;
 mod template_slots;
 
 pub use access_kind::{AccessKind, access_kind_of, is_signed, reads_cookie};
@@ -55,5 +56,6 @@ pub use route_helpers::{UrlPart, plan_url_parts, route_name};
 pub use route_placeholder::{
     PLACEHOLDER_MAX_LENGTH, SEGMENT_REQUIREMENT, placeholder_names_of, placeholder_wire_name,
 };
+pub use stripped_fields::refuse_stripped_fields;
 
 use pending_form::arrival_of;

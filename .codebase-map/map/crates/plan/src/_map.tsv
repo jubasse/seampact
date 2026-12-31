@@ -182,6 +182,7 @@ sym	crates/plan/src/server_forms.rs	response_header_entries	module	private
 sym	crates/plan/src/server_forms.rs	restricted_sort_keys	module	private		
 sym	crates/plan/src/server_forms.rs	route_helpers	module	private		
 sym	crates/plan/src/server_forms.rs	route_placeholder	module	private		
+sym	crates/plan/src/server_forms.rs	stripped_fields	module	private		
 sym	crates/plan/src/server_forms.rs	template_slots	module	private		
 file	crates/plan/src/target_options.rs	The target options several targets take (ADR 0016 "Target options"), as typed values.
 sym	crates/plan/src/target_options.rs	COMPRESSION_OFF	constant	private		

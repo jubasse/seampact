@@ -118,10 +118,9 @@ sym	crates/family-rust/src/module_lints.rs	MODULE_LINTS	constant	pub		The first 
 file	crates/family-rust/src/operations_module.rs	The `operations` module: the input of each operation, a struct per part of the request its handler reads, what the boundary established a...
 sym	crates/family-rust/src/operations_module.rs	InputPart	struct	private		A part of a request beside its body: what the contract declares, and what the handler reads of it.
 sym	crates/family-rust/src/operations_module.rs	OperationsModule	struct	private	2	
-sym	crates/family-rust/src/operations_module.rs	OperationsModule.input	method	private	5	
+sym	crates/family-rust/src/operations_module.rs	OperationsModule.input	method	private	4	
 sym	crates/family-rust/src/operations_module.rs	OperationsModule.param_type	method	private	2	
 sym	crates/family-rust/src/operations_module.rs	OperationsModule.part	method	private	7	
-sym	crates/family-rust/src/operations_module.rs	OperationsModule.refuse_stripped_fields	method	private	2	
 sym	crates/family-rust/src/operations_module.rs	RUNTIME_IMPORT	constant	private		No type of an operation has one of these names, which end with none of their roles.
 sym	crates/family-rust/src/operations_module.rs	SCHEMAS_IMPORT	constant	private		
 sym	crates/family-rust/src/operations_module.rs	STRUCT_DERIVES	constant	private		
