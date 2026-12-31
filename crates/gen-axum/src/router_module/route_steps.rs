@@ -122,7 +122,7 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
             write_authentication(steps, route, bounds, hook, proof);
             steps.line("let principal = answer.into_result()?;");
 
-            if route.keeps_principal {
+            if route.keeps_principal() {
                 write_kept_principal(steps, *guests, principal);
             } else {
                 write_principal_check(steps, "&principal", principal);
@@ -130,7 +130,7 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         } else {
             write_optional_authentication(steps, route, bounds, hook, *guests);
 
-            if route.keeps_principal {
+            if route.keeps_principal() {
                 write_kept_principal(steps, *guests, principal);
             } else {
                 steps.block("if let Some(principal) = &principal", |caller| {

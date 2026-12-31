@@ -51,6 +51,7 @@ sym	crates/gen-axum/src/router_module/planned_route.rs	Caller	enum	pub(super)	2	
 sym	crates/gen-axum/src/router_module/planned_route.rs	EACH_ITEM	constant	private		The segment of a field pointer that stands for each item of a list or a map.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Guests	enum	pub(super)	2	Which callers an operation takes for a guest, who has no principal.
 sym	crates/gen-axum/src/router_module/planned_route.rs	PlannedRoute	struct	pub(super)		One operation, by the names its route calls.
+sym	crates/gen-axum/src/router_module/planned_route.rs	PlannedRoute.keeps_principal	method	pub(super)		Whether a later step reads the JSON of the principal: the idempotency key, or that of a bucket.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Proof	enum	pub(super)	2	What an authenticate hook judges.
 sym	crates/gen-axum/src/router_module/planned_route.rs	WAITING_MEMBERS	constant	private		The members the router has no step for yet that the other native targets refuse too.
 sym	crates/gen-axum/src/router_module/planned_route.rs	planned_caller	function	private	2	Who calls `operation`, none for an access or an identity the `contract` module refuses.

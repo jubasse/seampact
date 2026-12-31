@@ -54,8 +54,6 @@ pub(super) struct PlannedRoute<'run> {
     pub(super) endpoints_trait: &'run str,
     pub(super) outcomes: &'run OperationOutcomeNames,
     pub(super) caller: Caller<'run>,
-    /// Whether a later step reads the JSON of the principal: the idempotency key, or that of a bucket.
-    pub(super) keeps_principal: bool,
     /// The hooks asked after the authentication, in their order.
     pub(super) access_steps: Vec<AccessStep<'run>>,
     /// The hooks asked for the restricted members a valid body sends, in their order.
@@ -67,6 +65,17 @@ pub(super) struct PlannedRoute<'run> {
     /// Whether a retry with the same idempotency key gets the reply of the first request.
     pub(super) is_idempotent: bool,
     pub(super) takes_input_rules: bool,
+}
+
+impl PlannedRoute<'_> {
+    /// Whether a later step reads the JSON of the principal: the idempotency key, or that of a bucket.
+    pub(super) fn keeps_principal(&self) -> bool {
+        self.is_idempotent
+            || self
+                .access_steps
+                .iter()
+                .any(AccessStep::counts_the_principal)
+    }
 }
 
 /// Who may call an operation.
@@ -126,8 +135,6 @@ pub(super) fn planned_route<'run>(
 
     access_steps.extend(access.requirements(refusals)?);
 
-    let is_idempotent = matches!(operation.idempotency, Some(Idempotency::Derived(_)));
-
     Some(PlannedRoute {
         id,
         path: &operation.path,
@@ -137,7 +144,6 @@ pub(super) fn planned_route<'run>(
         endpoints_trait: &endpoints.trait_name,
         outcomes: names.operation_outcomes.get(id)?,
         caller,
-        keeps_principal: is_idempotent || access_steps.iter().any(AccessStep::counts_the_principal),
         access_steps,
         member_steps: access.field_rights(refusals)?,
         scope_values: scope_value_names(names, operation)
@@ -147,7 +153,7 @@ pub(super) fn planned_route<'run>(
             .concurrency
             .as_ref()
             .is_some_and(|concurrency| concurrency.version.r#in == ValueSourceIn::Header),
-        is_idempotent,
+        is_idempotent: matches!(operation.idempotency, Some(Idempotency::Derived(_))),
         takes_input_rules: takes_input_rules(operation),
     })
 }

@@ -220,9 +220,10 @@ fn add_counted_copies(document: &mut Value) -> TestResult {
         .ok_or("no properties")?;
     let mut team = members.first().ok_or("no property")?.clone();
 
-    team["name"] = json!("team");
-    team["optional"] = json!(true);
-    team["type"] = json!({ "kind": "scalar", "type": "string", "refinements": {} });
+    *json_at_mut(&mut team, "/name")? = json!("team");
+    *json_at_mut(&mut team, "/optional")? = json!(true);
+    *json_at_mut(&mut team, "/type")? =
+        json!({ "kind": "scalar", "type": "string", "refinements": {} });
     members.push(team);
 
     let operations = operations_of(document)?;
