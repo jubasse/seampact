@@ -822,6 +822,10 @@ func vetUserPrincipal(at seampact.Cursor) schemas.UserPrincipal {
 		value.UserID = member.Text(ruleUUID)
 	}
 
+	if member, isPresent := object.Optional("deputyId"); isPresent {
+		value.DeputyID = new(member.Text())
+	}
+
 	return value
 }
 

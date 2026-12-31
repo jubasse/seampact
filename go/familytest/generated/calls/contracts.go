@@ -822,6 +822,7 @@ var operationGetChannel = &seampact.Operation{
 		contractAPISchemaInvalidError,
 		contractAPINotFoundError,
 		contractAPIInternalError,
+		contractAPIForbiddenError,
 	},
 	Refusals: []seampact.RefusalContract{
 		{
@@ -846,6 +847,18 @@ var operationGetChannel = &seampact.Operation{
 								},
 							},
 						},
+					},
+				},
+			},
+		},
+		{
+			Role:  seampact.RefusalForbidden,
+			Error: contractAPIForbiddenError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("pointer"),
+						Value: seampact.TemplateSlot{Slot: "pointer"},
 					},
 				},
 			},
@@ -1156,11 +1169,11 @@ var operationSearchTasks = &seampact.Operation{
 		contractAPISchemaInvalidError,
 		contractAPIUnauthenticatedError,
 		contractAPICsrfInvalidError,
-		contractAPIForbiddenError,
 		contractAPINotFoundError,
 		contractAPIPayloadTooLargeError,
 		contractAPIUnsupportedMediaTypeError,
 		contractAPIInternalError,
+		contractAPIForbiddenError,
 	},
 	Refusals: []seampact.RefusalContract{
 		{
@@ -1192,18 +1205,6 @@ var operationSearchTasks = &seampact.Operation{
 		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
 		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
 		{
-			Role:  seampact.RefusalForbidden,
-			Error: contractAPIForbiddenError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("pointer"),
-						Value: seampact.TemplateSlot{Slot: "pointer"},
-					},
-				},
-			},
-		},
-		{
 			Role:  seampact.RefusalPayloadTooLarge,
 			Error: contractAPIPayloadTooLargeError,
 			Params: seampact.TemplateObject{
@@ -1216,6 +1217,18 @@ var operationSearchTasks = &seampact.Operation{
 			},
 		},
 		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
+		{
+			Role:  seampact.RefusalForbidden,
+			Error: contractAPIForbiddenError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("pointer"),
+						Value: seampact.TemplateSlot{Slot: "pointer"},
+					},
+				},
+			},
+		},
 	},
 	Responses: []seampact.ResponseContract{
 		{
@@ -1656,13 +1669,13 @@ var operationAssignTask = &seampact.Operation{
 		contractAPISchemaInvalidError,
 		contractAPIUnauthenticatedError,
 		contractAPICsrfInvalidError,
-		contractAPIForbiddenError,
 		contractAPINotFoundError,
 		contractAPIIdempotencyInProgressError,
 		contractAPIPayloadTooLargeError,
 		contractAPIUnsupportedMediaTypeError,
 		contractAPIIdempotencyKeyReusedError,
 		contractAPIInternalError,
+		contractAPIForbiddenError,
 	},
 	Refusals: []seampact.RefusalContract{
 		{
@@ -1693,18 +1706,6 @@ var operationAssignTask = &seampact.Operation{
 		},
 		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
 		{Role: seampact.RefusalCSRFInvalid, Error: contractAPICsrfInvalidError},
-		{
-			Role:  seampact.RefusalForbidden,
-			Error: contractAPIForbiddenError,
-			Params: seampact.TemplateObject{
-				Members: []seampact.TemplateMember{
-					{
-						Name:  seampact.TemplateText("pointer"),
-						Value: seampact.TemplateSlot{Slot: "pointer"},
-					},
-				},
-			},
-		},
 		{Role: seampact.RefusalIdempotencyInProgress, Error: contractAPIIdempotencyInProgressError},
 		{
 			Role:  seampact.RefusalPayloadTooLarge,
@@ -1720,6 +1721,18 @@ var operationAssignTask = &seampact.Operation{
 		},
 		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
 		{Role: seampact.RefusalIdempotencyKeyReused, Error: contractAPIIdempotencyKeyReusedError},
+		{
+			Role:  seampact.RefusalForbidden,
+			Error: contractAPIForbiddenError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("pointer"),
+						Value: seampact.TemplateSlot{Slot: "pointer"},
+					},
+				},
+			},
+		},
 	},
 	Idempotency: &seampact.IdempotencyContract{
 		Path:         "/v1/channels/{channelId}/tasks/{taskId}/assign",

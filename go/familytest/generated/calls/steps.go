@@ -140,6 +140,10 @@ func (value *AssignTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 		return x.Invalid(issues)
 	}
 
+	if value.Body.UserID != value.Principal.UserID {
+		return APIForbiddenError{}
+	}
+
 	return nil
 }
 
@@ -347,6 +351,10 @@ func (value *GetChannelInput) check(c *http.Request, x *seampact.Exchange, hooks
 
 	if issues.Any() {
 		return x.Invalid(issues)
+	}
+
+	if value.Principal == nil || value.Path.ChannelID != value.Principal.UserID {
+		return APIForbiddenError{}
 	}
 
 	return nil
@@ -864,6 +872,14 @@ func (value *SearchTasksInput) check(c *http.Request, x *seampact.Exchange, hook
 
 	if issues.Any() {
 		return x.Invalid(issues)
+	}
+
+	if value.Body.Text == nil || value.Principal.DeputyID == nil || *value.Body.Text != *value.Principal.DeputyID {
+		return APIForbiddenError{}
+	}
+
+	if sent, isSent := value.Query.Note.Get(); !isSent || sent != value.Principal.UserID {
+		return APIForbiddenError{}
 	}
 
 	return nil

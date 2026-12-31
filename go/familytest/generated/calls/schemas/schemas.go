@@ -323,7 +323,8 @@ type UpdateTask struct {
 
 // UserPrincipal is the schema UserPrincipal of the contract.
 type UserPrincipal struct {
-	UserID string `json:"userId"`
+	UserID   string  `json:"userId"`
+	DeputyID *string `json:"deputyId,omitzero"`
 }
 
 // Visitor is the schema Visitor of the contract.

@@ -3,6 +3,7 @@
 //! `check`, with the same questions.
 
 mod access_values;
+mod bindings;
 mod restricted_members;
 
 pub(super) use restricted_members::write_sent_member_functions;

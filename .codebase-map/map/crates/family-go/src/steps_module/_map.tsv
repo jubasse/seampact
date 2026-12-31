@@ -28,6 +28,7 @@ sym	crates/family-go/src/steps_module/access_steps.rs	PRINCIPAL_VARIABLE	constan
 sym	crates/family-go/src/steps_module/access_steps.rs	Requested	struct	private		What the hook of a right or a rule is asked.
 sym	crates/family-go/src/steps_module/access_steps.rs	Variable	struct	pub(super)	2	A variable of the method.
 sym	crates/family-go/src/steps_module/access_steps.rs	access_values	module	private		
+sym	crates/family-go/src/steps_module/access_steps.rs	bindings	module	private		
 sym	crates/family-go/src/steps_module/access_steps.rs	code_arguments	function	private	4	`codes` as the last arguments of a call.
 sym	crates/family-go/src/steps_module/access_steps.rs	named	function	private	5	
 sym	crates/family-go/src/steps_module/access_steps.rs	restricted_members	module	private		

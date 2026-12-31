@@ -7,6 +7,23 @@ sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.
 sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.principal_member	method	private	2	The member `name` of the principal; none when a caller may have no value for it.
 sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.scope_id	method	private	2	The checked id of the scope `id`; none when the operation has no such scope in its path.
 sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.source_value	method	pub(super)	2	The value `source` names, checked before it is read; none when this library reads none there, refused as `form`.
+file	crates/family-go/src/steps_module/access_steps/bindings.rs	The values of the request that must be the caller's own, compared once the whole request is checked.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.binding	method	private	5	
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.binding_refusal	method	private	2	The error a mismatch answers, the operation's code of a caller who may not; none when it is refused.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.bindings	method	pub(incrate::steps_module)		Writes the refusal of each value of the request that is not the one of the caller, in the order of the contract.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.is_forbidden	method	private	2	
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.member_side	method	private	3	The member `name` of the object `schema` at `place`; none when it is no object or has no such member.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.needs_params	method	private	2	Whether the code cannot be answered bare: one of its parameters is always there, or the contract writes one from anything else than the r...
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.param_side	method	private	3	The parameter `name` among `params`, a field of the part of the input given with its names.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.principal_side	method	private	2	The value of the caller `source` names; none when it is refused.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.refuse_side	method	private	3	
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.sent_side	method	private	2	The value of the request `source` names; none when it is refused.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.side	method	private	12	The value at `place`; none for a type whose values Go cannot compare, or not as the JSON does.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.types	method	private	5	
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	BoundSide	struct	private		One side of a binding, as the condition of its mismatch reads it.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	RESTRICTED_MEMBER_SLOT	constant	private		The datum of a refusal that names a restricted member.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	SENT	constant	private		The variable of a value taken from a `seampact.Optional`.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	writes_the_restricted_member_alone	function	private	2	
 file	crates/family-go/src/steps_module/access_steps/restricted_members.rs	The rights of the members of the request only some callers may send, asked once the whole request is checked.
 sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	AccessSteps.restricted_members	method	pub(incrate::steps_module)	2	Writes the question of each restricted member that was sent, in the order of the contract.
 sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	SENT_MEMBER_FUNCTIONS	constant	private		The functions the questions of [`AccessSteps::restricted_members`] call.

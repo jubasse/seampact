@@ -26,7 +26,8 @@ use crate::value_walk::VALUE;
 
 /// The file `steps.go` of `package`: the method `access` of each operation's input, which tells who calls, then asks the
 /// scopes, rights and rules of the operation, and keeps the caller and the scopes for the handler; and the method
-/// `check`, called after it, which reads the rest of the input and asks the rights of the restricted members it sends.
+/// `check`, called after it, which reads the rest of the input, asks the rights of the restricted members it sends and
+/// compares the values bound to the caller.
 ///
 /// It is written after the other files, once none of them refused a form: a contract with a refusal gets no step. The
 /// functions its checks call are added to `reads`, whose [`ReadFunctions::write_functions`] comes later.
@@ -110,6 +111,7 @@ pub fn steps_module<'run>(
         }
         .write(steps.refusals, &mut steps.body)?;
         steps.restricted_members()?;
+        steps.bindings()?;
 
         let body = steps.body.finish();
 
