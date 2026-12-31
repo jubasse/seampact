@@ -16,8 +16,9 @@ use seampact_family_validators::ValidatorsOptions;
 use seampact_ir::{ContractIr, OperationId};
 use seampact_json::JsonValue;
 use seampact_target::{
-    ArtefactSet, BasePathRouting, GENERATOR_VERSION, GenerateRequest, Generated, Generator,
-    ImportSpecifierStyle, InstalledRuntimes, LinkKind, LinkSet, Refusal, TargetFailure, TargetId,
+    ArtefactSet, BasePathRouting, FrameworkDocsOff, GENERATOR_VERSION, GenerateRequest, Generated,
+    Generator, ImportSpecifierStyle, InstalledRuntimes, LinkKind, LinkSet, Refusal, TargetFailure,
+    TargetId,
 };
 use seampact_target_testing::{
     TestResult, json_at_mut, operation_index, reference_ir_with, refusals_of,
@@ -216,8 +217,10 @@ fn a_target_with_no_own_docs_declares_no_native_docs_artefact() -> TestResult {
     assert_eq!(codes(&refusals), ["artefact.unknown"]);
     assert!(refusals[0].message.contains("'nativeDocs'"));
     assert_eq!(
-        HONO.metadata().framework_docs_off_fix,
-        Some("this framework writes no document of its own; remove the key")
+        HONO.metadata().framework_docs_off,
+        FrameworkDocsOff::Refused {
+            fix: Some("this framework writes no document of its own; remove the key")
+        }
     );
 
     Ok(())

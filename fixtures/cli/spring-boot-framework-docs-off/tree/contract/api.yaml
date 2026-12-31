@@ -1,0 +1,23 @@
+# api.yaml: one public operation, the least a server entry generates
+api:
+  name: notes
+  version: 1
+  kind: product
+  maturity: provisional
+  summary: Notes anybody reads.
+
+schemas:
+  Note:
+    type: object
+    required: [title]
+    properties:
+      title: { type: string }
+
+surfaces:
+  app:
+    prefix: /v{version}
+    access: { public: "Anyone may read the note: it holds no personal data." }
+    routes:
+      latest:
+        method: get
+        responses: { 200: { body: Note } }

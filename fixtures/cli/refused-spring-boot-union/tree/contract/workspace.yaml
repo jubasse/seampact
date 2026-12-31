@@ -1,0 +1,4 @@
+# workspace.yaml: one api whose request body holds a union
+workspace:
+  apis:
+    notes: ./api.yaml

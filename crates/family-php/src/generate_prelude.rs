@@ -4,7 +4,10 @@
 use seampact_code_model::{ApiLayout, PHP};
 use seampact_ir::ContractIr;
 use seampact_plan::Collected;
-use seampact_plan::server_forms::{KeptForms, KeptFormsRequest, Refusals, plan_kept_forms};
+use seampact_plan::server_forms::{
+    KeptForms, KeptFormsRequest, PrincipalReading, Refusals, SchemaReading,
+    plan_kept_forms_with_reading,
+};
 use seampact_target::{GenerateInput, Refused, TargetFailure};
 
 use crate::options::PhpOptions;
@@ -42,11 +45,15 @@ pub(crate) fn php_generate_prelude(
     row.artefact_switches()
         .read(input.artefacts, input.hook_check, &mut refusals);
 
-    let kept = plan_kept_forms(
+    let kept = plan_kept_forms_with_reading(
         input.ir,
         &KeptFormsRequest {
             target: row.id,
             releases: row.releases,
+        },
+        SchemaReading {
+            principals: PrincipalReading::EnumsAndDefaults,
+            typed_string_formats: &[],
         },
     )?;
     let mut found = refusals.into_refusals();

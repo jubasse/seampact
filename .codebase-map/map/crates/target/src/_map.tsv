@@ -85,6 +85,7 @@ sym	crates/target/src/descriptors.rs	ValidatorsDescriptor	struct	pub		What a val
 file	crates/target/src/framework_docs.rs	What an entry asks of its framework's own OpenAPI document.
 sym	crates/target/src/framework_docs.rs	FrameworkDocs	enum	pub		The entry's `frameworkDocs`: keep the framework's own document, or switch it off.
 sym	crates/target/src/framework_docs.rs	FrameworkDocs.as_str	method	pub		The switch as the app config writes it.
+sym	crates/target/src/framework_docs.rs	FrameworkDocsOff	enum	pub		What a server target does when its entry asks for `frameworkDocs: off`.
 file	crates/target/src/framework_route_check.rs	The boot checks a server target generates and an app config entry tunes (ADR 0012).
 sym	crates/target/src/framework_route_check.rs	AskedRouteCheck	enum	pub		The key by which an entry asks for a framework-route check.
 sym	crates/target/src/framework_route_check.rs	FrameworkRouteAllowance	struct	pub		One `frameworkRoutes` entry: a path or a pattern, an optional method, and why it is allowed.

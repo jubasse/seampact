@@ -2,10 +2,13 @@
 //! the base metadata and no library.
 
 use seampact_json::JsonValue;
-use seampact_plan::server_forms::{Delivery, FormArrival, FormRelease, PendingForm};
+use seampact_plan::server_forms::{
+    Delivery, FormArrival, FormRelease, PendingForm, PrincipalReading, SchemaReading,
+};
 use seampact_target::{
-    CodeLanguage, CompatibilityKey, GenerateInput, Generated, RefusalCodeLists, TargetDefinition,
-    TargetFailure, TargetId, TargetMetadata, TargetRole, TunableBootCheck, current_ir_support,
+    CodeLanguage, CompatibilityKey, FrameworkDocsOff, GenerateInput, Generated, RefusalCodeLists,
+    TargetDefinition, TargetFailure, TargetId, TargetMetadata, TargetRole, TunableBootCheck,
+    current_ir_support,
 };
 
 use crate::artefact_switches::ARTEFACTS;
@@ -40,7 +43,18 @@ pub const RELEASES: &[FormRelease] = &[
     later(PendingForm::File, Delivery::Consumer),
     later(PendingForm::BinaryResponse, Delivery::Consumer),
     later(PendingForm::RedirectResponse, Delivery::Consumer),
+    later(PendingForm::Union, Delivery::AfterOneZero),
 ];
+
+/// `LocalDate` and `BigDecimal` hold every value of their format, and the runtime checks both on the
+/// wire. The principal's record is a schema's record, so its whole schema is read; the app builds
+/// it, so an `int64` there is a `long`, which a wire value past the safe integers is not.
+pub const SCHEMAS: SchemaReading = SchemaReading {
+    principals: PrincipalReading::Schema {
+        typed_formats: &["int64"],
+    },
+    typed_string_formats: &["date", "decimal"],
+};
 
 const SPRING_BOOT_METADATA: TargetMetadata = TargetMetadata {
     id: SPRING_BOOT_ID,
@@ -48,6 +62,7 @@ const SPRING_BOOT_METADATA: TargetMetadata = TargetMetadata {
     ir_support: current_ir_support(KINDS),
     artefacts: ARTEFACTS,
     boot_checks: BOOT_CHECKS,
+    framework_docs_off: FrameworkDocsOff::Switched,
     compatibility: Some(CompatibilityKey::Native {
         language: CodeLanguage::Java,
         package: COMPATIBILITY_PACKAGE,

@@ -4,33 +4,16 @@
 mod support;
 
 use seampact_gen_spring_boot::{
-    GeneratedType, OperationTypes, PageForms, SpringLayout, Springdoc, composed_annotation,
-    endpoints_types, spring_pattern,
+    OperationTypes, Springdoc, composed_annotation, endpoints_types, spring_pattern,
 };
-use seampact_ir::{Operation, Response};
-use seampact_target::{IrLocation, TargetFailure};
+use seampact_target::IrLocation;
 use seampact_target_testing::TestResult;
 
-use support::{assert_prints_as_oracle, assert_prints_as_oracle_in, layout, reference, refusals};
+use support::{
+    NoSpringPages, assert_prints_as_oracle, assert_prints_as_oracle_in, layout, reference, refusals,
+};
 
 const NATIVE_DOCS_TREE: &str = "native-docs-true";
-
-struct NoSpringPages;
-
-impl PageForms for NoSpringPages {
-    fn is_spring_page_list(&self, _operation: &Operation) -> bool {
-        false
-    }
-
-    fn page_record(
-        &self,
-        _operation: &Operation,
-        _response: &Response,
-        _layout: &SpringLayout<'_>,
-    ) -> Result<Option<GeneratedType>, TargetFailure> {
-        Ok(None)
-    }
-}
 
 #[test]
 fn every_endpoints_interface_prints_as_its_oracle_file() -> TestResult {

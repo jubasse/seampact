@@ -4,9 +4,9 @@
 use std::mem;
 
 use seampact_ir::{
-    EnumTypeUse, ErrorCode, InputMediaType, ObjectSchema, OperationInput, Param, QueryStyle,
-    QueryWireKind, Response, ResponseShape, ScalarType, ScalarTypeUse, Schema, SchemaId, TypeUse,
-    UnionSchema, UnknownKeys, UnknownKeysPolicy, derivation_ids,
+    EnumTypeUse, ErrorCode, InputMediaType, ObjectSchema, OperationInput, Param, Property,
+    QueryStyle, QueryWireKind, Response, ResponseShape, ScalarType, ScalarTypeUse, Schema,
+    SchemaId, TypeUse, UnionSchema, UnknownKeys, UnknownKeysPolicy, derivation_ids,
 };
 use seampact_target::IrLocation;
 
@@ -288,7 +288,11 @@ impl KeptFormsReader<'_> {
                 .unknown_value(&at.below(&["type"]), unknown.as_str());
         }
 
-        if let Some(format) = scalar.format.as_deref() {
+        let untyped_format = scalar.format.as_deref().filter(|format| {
+            !self.is_typed_string(scalar, format) && !self.is_typed_in_principal(format)
+        });
+
+        if let Some(format) = untyped_format {
             let format_at = at.below(&["format"]);
             let description = format!("The format '{format}'");
 
@@ -326,6 +330,11 @@ impl KeptFormsReader<'_> {
                 at,
             );
         }
+    }
+
+    // Whether the target has a type for every value of `format`, which only a string carries.
+    fn is_typed_string(&self, scalar: &ScalarTypeUse, format: &str) -> bool {
+        scalar.r#type == ScalarType::String && self.reading.typed_string_formats.contains(&format)
     }
 
     pub(super) fn read_enum(&mut self, enum_use: &EnumTypeUse, at: &IrLocation) {
@@ -410,8 +419,26 @@ impl KeptFormsReader<'_> {
         self.in_object_property = outside_property;
     }
 
+    // The default of a member, which no reader fills in.
+    pub(super) fn refuse_default(&mut self, property: &Property, at: &IrLocation) {
+        if property.default.is_some() {
+            self.refusals.waiting(
+                "property.default",
+                &format!("The default of property '{}'", property.name),
+                &at.below(&["default"]),
+                Delivery::AfterOneZero,
+            );
+        }
+    }
+
     fn read_object(&mut self, schema_id: &SchemaId, schema: &ObjectSchema, at: &IrLocation) {
-        if !self.objects.insert(schema_id.clone()) {
+        let known_objects = if self.in_principal {
+            &mut self.principal_objects
+        } else {
+            &mut self.objects
+        };
+
+        if !known_objects.insert(schema_id.clone()) {
             return;
         }
 
@@ -430,14 +457,7 @@ impl KeptFormsReader<'_> {
                 );
             }
 
-            if property.default.is_some() {
-                self.refusals.waiting(
-                    "property.default",
-                    &format!("The default of property '{}'", property.name),
-                    &property_at.below(&["default"]),
-                    Delivery::AfterOneZero,
-                );
-            }
+            self.refuse_default(property, &property_at);
 
             let outside_property = mem::replace(&mut self.in_object_property, true);
 

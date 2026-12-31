@@ -1,6 +1,10 @@
-// The streams and environment a test runs a command line with.
+// The streams and environment a test runs a command line with, and the trees it copies and reads.
 
+#![allow(dead_code, reason = "each test binary uses part of the shared helpers")]
+
+use std::collections::BTreeMap;
 use std::ffi::OsString;
+use std::fs;
 
 use camino::{Utf8Path, Utf8PathBuf};
 use seampact_cli::{CliError, run_command};
@@ -77,4 +81,49 @@ pub fn empty_directory() -> Result<(tempfile::TempDir, Utf8PathBuf), Box<dyn std
         .map_err(|path| format!("not a UTF-8 path: {}", path.display()))?;
 
     Ok((guard, path))
+}
+
+/// Copies every file below `from` to the same place below `to`.
+pub fn copy_directory(from: &Utf8Path, to: &Utf8Path) -> TestResult {
+    fs::create_dir_all(to)?;
+
+    for entry in from.read_dir_utf8()? {
+        let entry = entry?;
+        let target = to.join(entry.file_name());
+
+        if entry.file_type()?.is_dir() {
+            copy_directory(entry.path(), &target)?;
+        } else {
+            fs::copy(entry.path(), target)?;
+        }
+    }
+
+    Ok(())
+}
+
+/// The bytes of every file below `directory`, keyed by its path below `base`; none for a directory
+/// that does not exist.
+pub fn read_file_bytes(
+    base: &Utf8Path,
+    directory: &Utf8Path,
+    files: &mut BTreeMap<String, Vec<u8>>,
+) -> TestResult {
+    if !directory.exists() {
+        return Ok(());
+    }
+
+    for entry in directory.read_dir_utf8()? {
+        let entry = entry?;
+
+        if entry.file_type()?.is_dir() {
+            read_file_bytes(base, entry.path(), files)?;
+        } else {
+            files.insert(
+                entry.path().strip_prefix(base)?.to_string(),
+                fs::read(entry.path())?,
+            );
+        }
+    }
+
+    Ok(())
 }

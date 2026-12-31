@@ -1,7 +1,7 @@
 //! The `ninja` target as the registry holds it: its framework row over the Python server adapter.
 
 use seampact_family_python::{PythonFramework, PythonFrameworkRow, PythonServer};
-use seampact_target::TargetId;
+use seampact_target::{FrameworkDocsOff, TargetId};
 
 use crate::generate::generate_ninja;
 use crate::views_mode::OPTIONS_VIEWS_INVALID;
@@ -16,7 +16,9 @@ const NINJA_ROW: PythonFrameworkRow = PythonFrameworkRow {
     id: NINJA_ID,
     compatibility_package: COMPATIBILITY_PACKAGE,
     own_refusal_codes: &[OPTIONS_VIEWS_INVALID],
-    framework_docs_off_fix: Some(FRAMEWORK_DOCS_OFF_FIX),
+    framework_docs_off: FrameworkDocsOff::Refused {
+        fix: Some(FRAMEWORK_DOCS_OFF_FIX),
+    },
     generate: generate_ninja,
 };
 

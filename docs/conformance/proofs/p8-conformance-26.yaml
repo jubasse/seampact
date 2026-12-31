@@ -13,9 +13,9 @@ proofs:
     refusals:
       - 'laravel: crates/code-model/tests/api_declarations.rs#a_page_fact_the_generator_does_not_know_is_waiting'
       - 'symfony: crates/code-model/tests/api_declarations.rs#a_page_fact_the_generator_does_not_know_is_waiting'
-      - 'fastapi: python/fastapi/fastapi_tests/test_page_fact_refusal.py#test_the_complete_page_fact_of_a_changes_feed_is_refused_by_name'
-      - 'drf: python/drf/drf_tests/test_page_fact_refusal.py#test_the_complete_page_fact_of_a_changes_feed_is_refused_by_name'
-      - 'ninja: python/ninja/ninja_tests/test_page_fact_refusal.py#test_the_complete_page_fact_of_a_changes_feed_is_refused_by_name'
+      - "fastapi: fixtures/expected/cli/refused-python-target-forms/cli/transcript.json#paging.handlerResult.unsupported: entry 'fastapi', api 'notes': The page fact 'complete'"
+      - "drf: fixtures/expected/cli/refused-python-target-forms/cli/transcript.json#paging.handlerResult.unsupported: entry 'drf', api 'notes': The page fact 'complete'"
+      - "ninja: fixtures/expected/cli/refused-python-target-forms/cli/transcript.json#paging.handlerResult.unsupported: entry 'ninja', api 'notes': The page fact 'complete'"
   - id: CHK-128
     fixtures: [fixtures/reference/tasks-paging/api.yaml, fixtures/reference/tasks-split-sort/api.yaml]
     tests:

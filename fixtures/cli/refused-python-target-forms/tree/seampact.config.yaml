@@ -1,0 +1,8 @@
+outDir: generated
+openapi: none
+sources:
+  contract: { path: ./contract }
+targets:
+  - {"id":"fastapi","use":"fastapi","api":"notes"}
+  - {"id":"drf","use":"drf","api":"notes"}
+  - {"id":"ninja","use":"ninja","api":"notes"}

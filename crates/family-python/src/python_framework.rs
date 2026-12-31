@@ -4,8 +4,9 @@
 use seampact_plan::Collected;
 use seampact_plan::server_forms::KeptForms;
 use seampact_target::{
-    BasePathRouting, CodeLanguage, CompatibilityKey, GenerateInput, Generated, RefusalCodeLists,
-    TargetFailure, TargetId, TargetMetadata, TargetRole, TunableBootCheck, current_ir_support,
+    BasePathRouting, CodeLanguage, CompatibilityKey, FrameworkDocsOff, GenerateInput, Generated,
+    RefusalCodeLists, TargetFailure, TargetId, TargetMetadata, TargetRole, TunableBootCheck,
+    current_ir_support,
 };
 
 use crate::python_artefacts::PYTHON_SERVER_ARTEFACTS;
@@ -40,8 +41,8 @@ pub struct PythonFrameworkRow {
     pub compatibility_package: &'static str,
     /// The target's own literal refusal codes.
     pub own_refusal_codes: &'static [&'static str],
-    /// The fix for `frameworkDocs: off`, for a framework that knows no switch for its own docs.
-    pub framework_docs_off_fix: Option<&'static str>,
+    /// What the target does when the entry asks for `frameworkDocs: off`.
+    pub framework_docs_off: FrameworkDocsOff,
     /// Writes the target's files.
     pub generate: PythonGenerate,
 }
@@ -55,7 +56,7 @@ pub const fn python_server_metadata(row: &PythonFrameworkRow) -> TargetMetadata 
         ir_support: current_ir_support(KINDS),
         artefacts: PYTHON_SERVER_ARTEFACTS,
         boot_checks: PYTHON_SERVER_BOOT_CHECKS,
-        framework_docs_off_fix: row.framework_docs_off_fix,
+        framework_docs_off: row.framework_docs_off,
         base_paths: BasePathRouting::Shared,
         compatibility: Some(CompatibilityKey::Native {
             language: CodeLanguage::Python,

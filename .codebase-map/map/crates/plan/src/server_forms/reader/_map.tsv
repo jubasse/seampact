@@ -2,13 +2,15 @@ dir	crates/plan/src/server_forms/reader
 file	crates/plan/src/server_forms/reader/access.rs	The access forms of an operation: its identity and credential schemes, the requirements it asks, the rights, rules and scopes they name, ...
 sym	crates/plan/src/server_forms/reader/access.rs	BUCKET_KEY_SOURCES	constant	private		The sources a throttle bucket's key may read.
 sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.first_read_of	method	private	3	
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.is_typed_in_principal	method	pub(super)		Whether the value read is in a principal whose class has a type for `format`.
 sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_access	method	pub(super)		
 sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_access_declarations	method	pub(super)		The rights, rules and scopes an operation asks: a declared params schema is generated, since the decide request carries it typed, and an ...
 sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_bucket	method	private	2	A throttle rule's bucket: its key reads the request's path, a resolved scope or the principal.
 sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_credential_schemes	method	private	2	The query and HTTP Basic schemes no PHP boundary reads a credential from, refused as the Node servers do.
 sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_declaration_extensions	method	private	3	
 sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_identity	method	private	2	
-sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_principal_enums	method	private	2	The enums of the principal's members, which its generated principal class types them with.
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_principal	method	private	2	
+sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_principal_members	method	private	2	The enums of the principal's members, which its generated principal class types them with.
 sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_requirement_declaration	method	private	4	
 sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_requirements	method	pub(super)		
 sym	crates/plan/src/server_forms/reader/access.rs	KeptFormsReader.read_rule_requirement	method	private	2	
@@ -76,6 +78,7 @@ sym	crates/plan/src/server_forms/reader/tests.rs	Kept	enum	private		Which operat
 sym	crates/plan/src/server_forms/reader/tests.rs	RELEASE	constant	private		
 sym	crates/plan/src/server_forms/reader/tests.rs	Releases	enum	private		How a target answers the pending forms: it generates them all, or brings them in one release.
 sym	crates/plan/src/server_forms/reader/tests.rs	TARGET	constant	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	WHOLE_PRINCIPAL	constant	private		
 sym	crates/plan/src/server_forms/reader/tests.rs	all_forms_in	function	private		
 sym	crates/plan/src/server_forms/reader/tests.rs	assert_refused_at	function	private		
 sym	crates/plan/src/server_forms/reader/tests.rs	clear_response_headers	function	private	3	
@@ -90,6 +93,7 @@ sym	crates/plan/src/server_forms/reader/tests.rs	page_body_writing	function	priv
 sym	crates/plan/src/server_forms/reader/tests.rs	plan_a_map_for_target	function	private		A `Task` response whose `labels` member (a property) or whole body is the map `CreateTask`.
 sym	crates/plan/src/server_forms/reader/tests.rs	plan_for_target	function	private		
 sym	crates/plan/src/server_forms/reader/tests.rs	plan_only	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	plan_principal	function	private		`getTask` with members added to its principal; the member at index 0 is `userId`.
 sym	crates/plan/src/server_forms/reader/tests.rs	plan_resource_objects_for	function	private		
 sym	crates/plan/src/server_forms/reader/tests.rs	plan_with	function	private		
 sym	crates/plan/src/server_forms/reader/tests.rs	put	function	private		
@@ -97,11 +101,13 @@ sym	crates/plan/src/server_forms/reader/tests.rs	read_issue_member_in_schema_inv
 sym	crates/plan/src/server_forms/reader/tests.rs	refusal_of	function	private		
 sym	crates/plan/src/server_forms/reader/tests.rs	schema_of_kind	function	private		A schema the IR declares as another kind, built from an object schema of the contract.
 sym	crates/plan/src/server_forms/reader/tests.rs	slot	function	private		
+sym	crates/plan/src/server_forms/reader/tests.rs	string_of_format	function	private		
 sym	crates/plan/src/server_forms/reader/tests.rs	text_of_slot	function	private		
 sym	crates/plan/src/server_forms/reader/tests.rs	unedited	function	private		
 sym	crates/plan/src/server_forms/reader/tests.rs	write_member_urls	function	private		What `a_member_url_slot_needs_a_member_route` edits: the format writes `$self` on an item, and the cursor style writes `$itemSelf` on eac...
 sym	crates/plan/src/server_forms/reader/tests.rs	write_resource_objects	function	private		The JSON:API shapes of `pack-jsonapi`: a resource object for an item and for each element of a page, over the `bare` format and the `curs...
 file	crates/plan/src/server_forms/reader/types.rs	The data forms of an operation: its input, parameters, responses and errors, and the types, enums and schemas they reach.
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.is_typed_string	method	private	2	Whether the target has a type for every value of `format`, which only a string carries.
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_enum	method	pub(super)	2	
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_error	method	pub(super)		
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_input	method	pub(super)		
@@ -112,6 +118,7 @@ sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_response	m
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_scalar	method	private	2	
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_type	method	pub(super)	6	
 sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.read_union	method	private	2	A union the target generates: its variants are kept with it.
+sym	crates/plan/src/server_forms/reader/types.rs	KeptFormsReader.refuse_default	method	pub(super)		The default of a member, which no reader fills in.
 sym	crates/plan/src/server_forms/reader/types.rs	SUPPORTED_FORMATS	constant	private		The formats of a string the native targets generate.
 sym	crates/plan/src/server_forms/reader/types.rs	SUPPORTED_RESPONSE_MEDIA	constant	private		The response media the replies write: JSON, and JSON-LD, which `pack-api-platform` declares for its items and pages.
 sym	crates/plan/src/server_forms/reader/types.rs	WIDE_FORMATS	constant	private		The formats that need more than the language's own number or text.

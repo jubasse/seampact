@@ -2,9 +2,9 @@
 
 use seampact_json::{JsonObject, JsonValue};
 use seampact_target::{
-    ACCESS_HOOKS_ARTEFACT, ArtefactDeclaration, BOOT_CHECK_ARTEFACT, GenerateInput, Generated,
-    RefusalCodeLists, TargetDefinition, TargetFailure, TargetId, TargetMetadata, TargetRole,
-    TunableBootCheck, current_ir_support, parse_option_object,
+    ACCESS_HOOKS_ARTEFACT, ArtefactDeclaration, BOOT_CHECK_ARTEFACT, FrameworkDocsOff,
+    GenerateInput, Generated, RefusalCodeLists, TargetDefinition, TargetFailure, TargetId,
+    TargetMetadata, TargetRole, TunableBootCheck, current_ir_support, parse_option_object,
 };
 
 use crate::generate::generate_axum;
@@ -31,7 +31,9 @@ static AXUM_METADATA: TargetMetadata = TargetMetadata {
     ir_support: current_ir_support(KINDS),
     artefacts: AXUM_ARTEFACTS,
     boot_checks: AXUM_BOOT_CHECKS,
-    framework_docs_off_fix: Some(FRAMEWORK_DOCS_OFF_FIX),
+    framework_docs_off: FrameworkDocsOff::Refused {
+        fix: Some(FRAMEWORK_DOCS_OFF_FIX),
+    },
     refusal_codes: RefusalCodeLists {
         own: Some(&[]),
         shared: &[

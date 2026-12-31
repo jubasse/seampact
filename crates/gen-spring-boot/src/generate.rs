@@ -7,7 +7,7 @@ use seampact_code_model::{JAVA, print_source_file};
 use seampact_ir::Schema;
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::{
-    KeptForms, KeptFormsRequest, Refusals, handler_form_warnings, plan_kept_forms,
+    KeptForms, KeptFormsRequest, Refusals, handler_form_warnings, plan_kept_forms_with_reading,
     refuse_restricted_sort_keys,
 };
 use seampact_target::{
@@ -39,7 +39,7 @@ use crate::spring_layout::SpringLayout;
 use crate::spring_paging::SpringPaging;
 use crate::springdoc::Springdoc;
 use crate::springdoc_forms::SpringdocForms;
-use crate::target::{RELEASES, SPRING_BOOT_ID};
+use crate::target::{RELEASES, SCHEMAS, SPRING_BOOT_ID};
 
 const JAVA_EXTENSION: &str = ".java";
 const PACKAGE_SEPARATOR: char = '.';
@@ -67,12 +67,13 @@ pub(crate) fn generate_spring_boot(
     refuse_waiting_switches(input.artefacts, input.hook_check, &mut switch_refusals);
     found.extend(switch_refusals.into_refusals());
 
-    let planned = plan_kept_forms(
+    let planned = plan_kept_forms_with_reading(
         ir,
         &KeptFormsRequest {
             target: SPRING_BOOT_ID,
             releases: RELEASES,
         },
+        SCHEMAS,
     )?;
 
     found.extend(planned.refusals);

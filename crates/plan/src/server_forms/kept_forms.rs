@@ -93,7 +93,35 @@ pub struct KeptFormsRequest<'run> {
     pub releases: &'run [FormRelease],
 }
 
-/// The kept forms of `ir`, with the refusals of the forms the target does not generate.
+/// What a target reads of the schemas its operations and its identities reach.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SchemaReading {
+    /// What it reads of an identity's principal.
+    pub principals: PrincipalReading,
+    /// The string formats it types beyond `uuid` and `date-time`, wherever a value is read or
+    /// written; every other target refuses them.
+    pub typed_string_formats: &'static [&'static str],
+}
+
+/// What a target reads of the principal an identity's authenticate hook returns.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PrincipalReading {
+    /// The enums of its members; the target checks the members itself.
+    Enums,
+    /// The enums of its members, and a member's default, which is refused; the target checks the
+    /// member types itself.
+    EnumsAndDefaults,
+    /// Its whole schema, kept and refused as the schema of a body.
+    Schema {
+        /// The formats a body refuses and a principal keeps: the target has a type that holds
+        /// their values, and the app, not the wire, builds them. Beside those of
+        /// [`SchemaReading::typed_string_formats`].
+        typed_formats: &'static [&'static str],
+    },
+}
+
+/// The kept forms of `ir`, with the refusals of the forms the target does not generate; of a
+/// principal, the enums only.
 ///
 /// The IR holds the operations the entry keeps. A form no kept operation carries is neither
 /// generated nor refused; the schemas, enums and errors the kept operations reach are collected.
@@ -106,7 +134,25 @@ pub fn plan_kept_forms(
     ir: &ContractIr,
     request: &KeptFormsRequest<'_>,
 ) -> Result<Collected<KeptForms>, TargetFailure> {
-    KeptFormsReader::new(ir, request).read()
+    let reading = SchemaReading {
+        principals: PrincipalReading::Enums,
+        typed_string_formats: &[],
+    };
+
+    plan_kept_forms_with_reading(ir, request, reading)
+}
+
+/// [`plan_kept_forms`], with what the target reads of the schemas.
+///
+/// # Errors
+///
+/// Those of [`plan_kept_forms`].
+pub fn plan_kept_forms_with_reading(
+    ir: &ContractIr,
+    request: &KeptFormsRequest<'_>,
+    reading: SchemaReading,
+) -> Result<Collected<KeptForms>, TargetFailure> {
+    KeptFormsReader::new(ir, request, reading).read()
 }
 
 /// The header params of `operation` that reach the handler.

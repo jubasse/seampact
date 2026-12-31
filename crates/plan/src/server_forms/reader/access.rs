@@ -10,7 +10,7 @@ use seampact_target::IrLocation;
 
 use crate::refusal_code::{BUCKET_UNDECLARED, IDENTITY_UNDECLARED};
 use crate::server_forms::reader::KeptFormsReader;
-use crate::server_forms::{Delivery, PendingForm};
+use crate::server_forms::{Delivery, PendingForm, PrincipalReading};
 
 /// The sources a throttle bucket's key may read.
 const BUCKET_KEY_SOURCES: [ValueSourceIn; 3] = [
@@ -129,7 +129,7 @@ impl KeptFormsReader<'_> {
         };
 
         match principal {
-            Principal::Schema(schema) => self.read_principal_enums(&schema.schema),
+            Principal::Schema(schema) => self.read_principal(&schema.schema, &identity_at),
             Principal::Variants(_) | Principal::Unknown(_) => self.refusals.waiting(
                 "principal.variants",
                 "A principal of several variants",
@@ -139,21 +139,47 @@ impl KeptFormsReader<'_> {
         }
     }
 
+    fn read_principal(&mut self, schema_id: &SchemaId, identity_at: &IrLocation) {
+        match self.reading.principals {
+            PrincipalReading::Enums | PrincipalReading::EnumsAndDefaults => {
+                self.read_principal_members(schema_id);
+            }
+            PrincipalReading::Schema { .. } => {
+                self.in_principal = true;
+                self.read_ref(schema_id, None, &identity_at.below(&["principal"]));
+                self.in_principal = false;
+            }
+        }
+    }
+
+    // Whether the value read is in a principal whose class has a type for `format`.
+    pub(super) fn is_typed_in_principal(&self, format: &str) -> bool {
+        match self.reading.principals {
+            PrincipalReading::Schema { typed_formats } => {
+                self.in_principal && typed_formats.contains(&format)
+            }
+            PrincipalReading::Enums | PrincipalReading::EnumsAndDefaults => false,
+        }
+    }
+
     // The enums of the principal's members, which its generated principal class types them with.
-    fn read_principal_enums(&mut self, schema_id: &SchemaId) {
+    fn read_principal_members(&mut self, schema_id: &SchemaId) {
         let ir = self.ir;
         let Some(Schema::Object(schema)) = ir.schemas.get(schema_id.as_str()) else {
             return;
         };
 
         for (index, property) in schema.properties.iter().enumerate() {
-            if let TypeUse::Enum(enum_use) = &property.r#type {
-                let at = IrLocation::root()
-                    .below(&["schemas", schema_id.as_str(), "properties"])
-                    .at_index(index)
-                    .below(&["type"]);
+            let at = IrLocation::root()
+                .below(&["schemas", schema_id.as_str(), "properties"])
+                .at_index(index);
 
-                self.read_enum(enum_use, &at);
+            if self.reading.principals == PrincipalReading::EnumsAndDefaults {
+                self.refuse_default(property, &at);
+            }
+
+            if let TypeUse::Enum(enum_use) = &property.r#type {
+                self.read_enum(enum_use, &at.below(&["type"]));
             }
         }
     }

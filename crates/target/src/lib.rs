@@ -53,7 +53,7 @@ pub use descriptors::{
     DescriptorSet, ExportRef, OperationTypeExports, OperationValidatorExports, SchemaExports,
     TypesDescriptor, ValidatorsDescriptor,
 };
-pub use framework_docs::FrameworkDocs;
+pub use framework_docs::{FrameworkDocs, FrameworkDocsOff};
 pub use framework_route_check::{
     AskedRouteCheck, FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope,
     HookBootCheck, NO_MOUNT, RouteCheckOrigin, TunableBootCheck,

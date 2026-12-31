@@ -2,38 +2,23 @@
 //! interface of the Symfony placement and the metadata check's `$inputRules` argument, and nothing
 //! when off.
 
+mod support;
+
 use seampact_gen_api_platform::API_PLATFORM;
 use seampact_json::JsonValue;
-use seampact_target::{ArtefactSet, GenerateRequest, Generated, Generator};
-use seampact_target_testing::{TestResult, reference_ir, refusals_of};
+use seampact_target::Generated;
+use seampact_target_testing::TestResult;
+
+use support::generate_tasks;
 
 const INTERFACE_FILE_SUFFIX: &str = "Symfony/TasksInputRules.php";
 const BUNDLE_FILE_SUFFIX: &str = "Symfony/TasksSeampactBundle.php";
 const TAGGED_ARGUMENT: &str = "'$inputRules'";
 
 fn generate(option: Option<JsonValue>) -> TestResult<Result<Generated, Vec<String>>> {
-    let ir = reference_ir("tasks")?;
-    let defaults = ArtefactSet::new([
-        "bootCheck".to_owned(),
-        "accessHooks".to_owned(),
-        "routeHelpers".to_owned(),
-    ]);
     let options = option.map(|value| JsonValue::object([("inputRules", value)]));
-    let outcome = Generator::generate(
-        &API_PLATFORM,
-        &GenerateRequest::new(&ir)
-            .with_artefacts(&defaults)
-            .with_options(options.as_ref())
-            .with_output_namespace(Some("App\\Tasks")),
-    );
 
-    match outcome {
-        Ok(generated) => Ok(Ok(generated)),
-        Err(failure) => Ok(Err(refusals_of(failure)?
-            .into_iter()
-            .map(|refusal| refusal.code)
-            .collect())),
-    }
+    generate_tasks(&API_PLATFORM, options.as_ref())
 }
 
 fn contents_ending(generated: &Generated, suffix: &str) -> Option<String> {

@@ -1,0 +1,4 @@
+# workspace.yaml: one api whose only route answers a redirect
+workspace:
+  apis:
+    links: ./api.yaml

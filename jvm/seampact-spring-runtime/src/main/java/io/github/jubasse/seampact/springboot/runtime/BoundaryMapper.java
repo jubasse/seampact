@@ -1,5 +1,6 @@
 package io.github.jubasse.seampact.springboot.runtime;
 
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
@@ -14,8 +15,9 @@ import tools.jackson.databind.module.SimpleModule;
 
 /**
  * The boundary's own Jackson 3 mapper, never the app's bean (ADR 0012 section 5, The check order): a date-time
- * keeps the offset it was sent with and is written with its seconds (RFC 3339), a number never binds to a string, and
- * an optional nullable member keeps its three states ({@link FieldMembers}).
+ * keeps the offset it was sent with and is written with its seconds (RFC 3339), a {@code BigDecimal} (the generated
+ * type of {@code format: decimal}) is written as a string in plain notation, a number never binds to a string, and an
+ * optional nullable member keeps its three states ({@link FieldMembers}).
  */
 final class BoundaryMapper {
     private static final DateTimeFormatter RFC_3339 = new DateTimeFormatterBuilder()
@@ -31,14 +33,15 @@ final class BoundaryMapper {
     private BoundaryMapper() {}
 
     static JsonMapper create() {
-        SimpleModule dateTimes = new SimpleModule("seampact-date-times");
-        dateTimes.addSerializer(OffsetDateTime.class, new OffsetDateTimeWriter());
+        SimpleModule scalarTexts = new SimpleModule("seampact-scalar-texts");
+        scalarTexts.addSerializer(OffsetDateTime.class, new OffsetDateTimeWriter());
+        scalarTexts.addSerializer(BigDecimal.class, new DecimalWriter());
 
         JsonMapper.Builder builder = JsonMapper.builder()
                 .disable(DateTimeFeature.ADJUST_DATES_TO_CONTEXT_TIME_ZONE)
                 .disable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
                 .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-                .addModule(dateTimes);
+                .addModule(scalarTexts);
         FieldMembers.register(builder);
 
         return builder.build();
@@ -48,6 +51,15 @@ final class BoundaryMapper {
         @Override
         public void serialize(OffsetDateTime value, JsonGenerator generator, SerializationContext context) {
             generator.writeString(RFC_3339.format(value));
+        }
+    }
+
+    // Here and not on the generated `@JsonFormat`, which a `Field` value and a bare response body do not get. A number
+    // of an opaque value is a `JsonNode`, which writes itself.
+    private static final class DecimalWriter extends ValueSerializer<BigDecimal> {
+        @Override
+        public void serialize(BigDecimal value, JsonGenerator generator, SerializationContext context) {
+            generator.writeString(value.toPlainString());
         }
     }
 }

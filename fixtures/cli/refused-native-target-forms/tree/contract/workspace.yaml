@@ -1,0 +1,4 @@
+# workspace.yaml: one api holding one route per form the native targets do not generate
+workspace:
+  apis:
+    notes: ./api.yaml

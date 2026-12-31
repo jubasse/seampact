@@ -10,7 +10,7 @@ use std::path::Path;
 
 use camino::{Utf8Path, Utf8PathBuf};
 
-use crate::common::{TestResult, empty_directory, run};
+use crate::common::{TestResult, copy_directory, empty_directory, read_file_bytes, run};
 
 const PACKS_DIRECTORY: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packages/packs");
 const OWN_PACK_DIRECTORY: &str = "pack";
@@ -109,47 +109,22 @@ impl PackGolden {
     }
 }
 
-fn copy_directory(from: &Utf8Path, to: &Utf8Path) -> TestResult {
-    fs::create_dir_all(to)?;
-
-    for entry in from.read_dir_utf8()? {
-        let entry = entry?;
-        let target = to.join(entry.file_name());
-
-        if entry.file_type()?.is_dir() {
-            copy_directory(entry.path(), &target)?;
-        } else {
-            fs::copy(entry.path(), target)?;
-        }
-    }
-
-    Ok(())
-}
-
 // Every file under `directory`, keyed by its path below `base`; the generator's version is a
 // placeholder so a release stamp moves nothing, and the manifests (which hash the version) are left.
 fn read_files(base: &Utf8Path, directory: &Utf8Path, files: &mut FileTexts) -> TestResult {
-    if !directory.exists() {
-        return Ok(());
-    }
+    let mut bytes = BTreeMap::new();
 
-    for entry in directory.read_dir_utf8()? {
-        let entry = entry?;
+    read_file_bytes(base, directory, &mut bytes)?;
 
-        if entry.file_type()?.is_dir() {
-            read_files(base, entry.path(), files)?;
-
+    for (path, content) in bytes {
+        if path.ends_with("manifest.json") {
             continue;
         }
 
-        if entry.file_name().ends_with("manifest.json") {
-            continue;
-        }
+        let text =
+            String::from_utf8(content)?.replace(env!("CARGO_PKG_VERSION"), VERSION_PLACEHOLDER);
 
-        let text = fs::read_to_string(entry.path())?
-            .replace(env!("CARGO_PKG_VERSION"), VERSION_PLACEHOLDER);
-
-        files.insert(entry.path().strip_prefix(base)?.to_string(), text);
+        files.insert(path, text);
     }
 
     Ok(())

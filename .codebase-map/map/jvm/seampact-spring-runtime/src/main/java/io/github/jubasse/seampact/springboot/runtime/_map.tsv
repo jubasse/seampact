@@ -119,8 +119,10 @@ sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springb
 file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	BoundaryMapper	class	package		The boundary's own Jackson 3 mapper, never the app's bean (ADR 0012 section 5, The check order): a date-time keeps the offset it was sent...
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	BoundaryMapper.BoundaryMapper	method	private	2	
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	BoundaryMapper.DecimalWriter	class	private	2	Here and not on the generated `@JsonFormat`, which a `Field` value and a bare response body do not get.
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	BoundaryMapper.OffsetDateTimeWriter	class	private	2	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	BoundaryMapper.create	method	package		
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	DecimalWriter.serialize	method	public	2	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMapper.java	OffsetDateTimeWriter.serialize	method	public		
 file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMvcConfigurer.java	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/BoundaryMvcConfigurer.java	BoundaryMvcConfigurer	class	public		Registers the interceptor, the argument resolver and the first exception resolver of one api.

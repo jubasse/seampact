@@ -28,15 +28,15 @@ proofs:
   - id: CHK-022
     refusals:
       - 'nextjs: crates/gen-ts/tests/generated_types.rs#a_response_header_the_route_writes_itself_is_refused_by_name'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAResponseHeaderTheRouteWritesIsRefusedByName'
+      - "api-platform: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#response.header.unsupported: entry 'api-platform'"
   - id: CHK-024
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#schema.union.unsupported'
-      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#an_open_enum_a_union_a_map_and_kept_unknown_keys_are_refused_by_name'
+      - 'api-platform: crates/generators/tests/registry.rs#the_php_and_spring_servers_refuse_a_union_a_binary_and_a_redirect'
   - id: CHK-027
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-extensions/cli/01-transcript.json#degradable.unsupported'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testADegradableOperationIsRefusedByName'
+      - "api-platform: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#degradable.unsupported: entry 'api-platform'"
   - id: CHK-032
     refusals:
       - 'api-platform: crates/code-model/tests/api_declarations.rs#a_page_fact_the_generator_does_not_know_is_waiting'
@@ -73,23 +73,23 @@ proofs:
   - id: CHK-150
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-bodies/cli/01-transcript.json#input.media.unsupported'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAFormBodyIsRefusedByName'
+      - "api-platform: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#input.form.unsupported: entry 'api-platform'"
   - id: CHK-151
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-bodies/cli/01-transcript.json#input.media.unsupported'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAMultipartBodyIsRefusedByName'
+      - "api-platform: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#input.multipart.unsupported: entry 'api-platform'"
   - id: CHK-152
     refusals:
       - 'nextjs: crates/family-node-server/src/route_entry/tests.rs#serves_five_response_shapes_and_refuses_the_others_by_name'
-      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
+      - 'api-platform: crates/generators/tests/registry.rs#the_php_and_spring_servers_refuse_a_union_a_binary_and_a_redirect'
   - id: CHK-153
     refusals:
       - 'nextjs: fixtures/expected/cli/family-nextjs-golden-bodies/cli/01-transcript.json#response.shape.unsupported'
-      - 'api-platform: crates/plan/src/server_forms/reader/tests.rs#a_response_is_read_by_its_shape_headers_media_and_body'
+      - 'api-platform: crates/generators/tests/registry.rs#the_php_and_spring_servers_refuse_a_union_a_binary_and_a_redirect'
   - id: CHK-160
     refusals:
       - 'nextjs: crates/family-node-server/src/param_rules/tests.rs#refuses_a_list_sent_as_brackets_and_a_style_other_than_form'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAQueryListInBracketsFormIsRefusedByName'
+      - "api-platform: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#query.list.brackets.unsupported: entry 'api-platform'"
   - id: CHK-163
     refusals:
       - 'nextjs: crates/generators/tests/node_server_refusals.rs#native_access_hooks_are_refused_by_name_on_every_node_server'
@@ -97,7 +97,7 @@ proofs:
   - id: CHK-187
     refusals:
       - 'nextjs: crates/generators/tests/node_server_refusals.rs#a_field_right_below_the_top_level_is_refused_on_every_node_server'
-      - 'api-platform: php/api-platform/tests/ApiPlatformRefusalsTest.php#testAnInputFieldRightBelowTheTopLevelIsRefusedByName'
+      - "api-platform: fixtures/expected/cli/refused-native-target-forms/cli/transcript.json#fieldRight.nestedPointer.unsupported: entry 'api-platform'"
   - id: CHK-188
     refusals:
       - 'nextjs: crates/family-node-server/src/route_entry/tests.rs#a_scope_is_read_from_the_path_and_any_other_source_is_refused'

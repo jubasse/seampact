@@ -1,7 +1,7 @@
 //! The `fastapi` target as the registry holds it: its framework row over the Python server adapter.
 
 use seampact_family_python::{PythonFramework, PythonFrameworkRow, PythonServer};
-use seampact_target::TargetId;
+use seampact_target::{FrameworkDocsOff, TargetId};
 
 use crate::generate::generate_fastapi;
 
@@ -13,7 +13,7 @@ const FASTAPI_ROW: PythonFrameworkRow = PythonFrameworkRow {
     id: FASTAPI_ID,
     compatibility_package: COMPATIBILITY_PACKAGE,
     own_refusal_codes: &[],
-    framework_docs_off_fix: None,
+    framework_docs_off: FrameworkDocsOff::Switched,
     generate: generate_fastapi,
 };
 

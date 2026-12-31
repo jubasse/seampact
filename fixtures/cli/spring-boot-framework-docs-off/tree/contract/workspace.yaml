@@ -1,0 +1,4 @@
+# workspace.yaml: one api of a spring-boot entry that switches the framework's own document off
+workspace:
+  apis:
+    notes: ./api.yaml

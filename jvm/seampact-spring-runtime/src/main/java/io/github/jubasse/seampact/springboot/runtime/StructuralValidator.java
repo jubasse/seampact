@@ -24,7 +24,7 @@ import tools.jackson.databind.node.ObjectNode;
  */
 final class StructuralValidator {
     private static final Pattern UUID_TEXT = Pattern.compile("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}");
-    private static final Pattern DECIMAL_TEXT = Pattern.compile("-?(0|[1-9][0-9]*)(\\.[0-9]+)?");
+    static final Pattern DECIMAL_TEXT = Pattern.compile("-?(0|[1-9][0-9]*)(\\.[0-9]+)?");
     // ADR 0003 keeps a plain integer in the safe range of a double, as the Node and PHP targets check it.
     private static final BigInteger LARGEST_SAFE_INTEGER = BigInteger.valueOf(9007199254740991L);
     private static final String DECIMAL_FORMAT = "decimal";
