@@ -80,6 +80,18 @@ func AccessArchiveTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) 
 	return input, err
 }
 
+// CheckArchiveTaskInput is the ArchiveTaskInput of a request its access steps let in, once it is checked.
+func CheckArchiveTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ArchiveTaskInput, error) {
+	input, err := AccessArchiveTaskInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyArchiveTaskResult is the reply of a ArchiveTaskResult.
 func ReplyArchiveTaskResult(result ArchiveTaskResult) (seampact.Reply, error) {
 	return result.archiveTaskResult()
@@ -99,6 +111,18 @@ func AccessAssignTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (
 	var input AssignTaskInput
 
 	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckAssignTaskInput is the AssignTaskInput of a request its access steps let in, once it is checked.
+func CheckAssignTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (AssignTaskInput, error) {
+	input, err := AccessAssignTaskInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
 
 	return input, err
 }
@@ -126,6 +150,18 @@ func AccessCreateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (
 	return input, err
 }
 
+// CheckCreateTaskInput is the CreateTaskInput of a request its access steps let in, once it is checked.
+func CheckCreateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (CreateTaskInput, error) {
+	input, err := AccessCreateTaskInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyCreateTaskResult is the reply of a CreateTaskResult.
 func ReplyCreateTaskResult(result CreateTaskResult) (seampact.Reply, error) {
 	return result.createTaskResult()
@@ -145,6 +181,18 @@ func AccessDeleteDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks) 
 	var input DeleteDraftInput
 
 	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckDeleteDraftInput is the DeleteDraftInput of a request its access steps let in, once it is checked.
+func CheckDeleteDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (DeleteDraftInput, error) {
+	input, err := AccessDeleteDraftInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
 
 	return input, err
 }
@@ -172,6 +220,18 @@ func AccessGetChannelInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (
 	return input, err
 }
 
+// CheckGetChannelInput is the GetChannelInput of a request its access steps let in, once it is checked.
+func CheckGetChannelInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetChannelInput, error) {
+	input, err := AccessGetChannelInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyGetChannelResult is the reply of a GetChannelResult.
 func ReplyGetChannelResult(result GetChannelResult) (seampact.Reply, error) {
 	return result.getChannelResult()
@@ -195,6 +255,18 @@ func AccessGetDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (Ge
 	return input, err
 }
 
+// CheckGetDraftInput is the GetDraftInput of a request its access steps let in, once it is checked.
+func CheckGetDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetDraftInput, error) {
+	input, err := AccessGetDraftInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyGetDraftResult is the reply of a GetDraftResult.
 func ReplyGetDraftResult(result GetDraftResult) (seampact.Reply, error) {
 	return result.getDraftResult()
@@ -214,6 +286,18 @@ func AccessGetPreferencesInput(c *http.Request, x *seampact.Exchange, hooks Hook
 	var input GetPreferencesInput
 
 	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckGetPreferencesInput is the GetPreferencesInput of a request its access steps let in, once it is checked.
+func CheckGetPreferencesInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetPreferencesInput, error) {
+	input, err := AccessGetPreferencesInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
 
 	return input, err
 }
@@ -246,6 +330,18 @@ func AccessGetTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (Get
 	return input, err
 }
 
+// CheckGetTaskInput is the GetTaskInput of a request its access steps let in, once it is checked.
+func CheckGetTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetTaskInput, error) {
+	input, err := AccessGetTaskInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyGetTaskResult is the reply of a GetTaskResult.
 func ReplyGetTaskResult(result GetTaskResult) (seampact.Reply, error) {
 	return result.getTaskResult()
@@ -265,6 +361,18 @@ func AccessGetTasksBatchInput(c *http.Request, x *seampact.Exchange, hooks Hooks
 	var input GetTasksBatchInput
 
 	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckGetTasksBatchInput is the GetTasksBatchInput of a request its access steps let in, once it is checked.
+func CheckGetTasksBatchInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetTasksBatchInput, error) {
+	input, err := AccessGetTasksBatchInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
 
 	return input, err
 }
@@ -292,6 +400,18 @@ func AccessHealthInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (Heal
 	return input, err
 }
 
+// CheckHealthInput is the HealthInput of a request its access steps let in, once it is checked.
+func CheckHealthInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (HealthInput, error) {
+	input, err := AccessHealthInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyHealthResult is the reply of a HealthResult.
 func ReplyHealthResult(result HealthResult) (seampact.Reply, error) {
 	return result.healthResult()
@@ -311,6 +431,18 @@ func AccessListChannelsInput(c *http.Request, x *seampact.Exchange, hooks Hooks)
 	var input ListChannelsInput
 
 	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckListChannelsInput is the ListChannelsInput of a request its access steps let in, once it is checked.
+func CheckListChannelsInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ListChannelsInput, error) {
+	input, err := AccessListChannelsInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
 
 	return input, err
 }
@@ -343,6 +475,18 @@ func AccessListTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (L
 	return input, err
 }
 
+// CheckListTasksInput is the ListTasksInput of a request its access steps let in, once it is checked.
+func CheckListTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ListTasksInput, error) {
+	input, err := AccessListTasksInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyListTasksResult is the reply of a ListTasksResult.
 func ReplyListTasksResult(result ListTasksResult) (seampact.Reply, error) {
 	return result.listTasksResult()
@@ -371,6 +515,18 @@ func AccessPaymentsInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (Pa
 	return input, err
 }
 
+// CheckPaymentsInput is the PaymentsInput of a request its access steps let in, once it is checked.
+func CheckPaymentsInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (PaymentsInput, error) {
+	input, err := AccessPaymentsInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyPaymentsResult is the reply of a PaymentsResult.
 func ReplyPaymentsResult(result PaymentsResult) (seampact.Reply, error) {
 	return result.paymentsResult()
@@ -394,6 +550,18 @@ func AccessPurgeTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (P
 	return input, err
 }
 
+// CheckPurgeTaskInput is the PurgeTaskInput of a request its access steps let in, once it is checked.
+func CheckPurgeTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (PurgeTaskInput, error) {
+	input, err := AccessPurgeTaskInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyPurgeTaskResult is the reply of a PurgeTaskResult.
 func ReplyPurgeTaskResult(result PurgeTaskResult) (seampact.Reply, error) {
 	return result.purgeTaskResult()
@@ -413,6 +581,18 @@ func AccessSearchTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) 
 	var input SearchTasksInput
 
 	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckSearchTasksInput is the SearchTasksInput of a request its access steps let in, once it is checked.
+func CheckSearchTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (SearchTasksInput, error) {
+	input, err := AccessSearchTasksInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
 
 	return input, err
 }
@@ -445,6 +625,18 @@ func AccessUpdatePreferencesInput(c *http.Request, x *seampact.Exchange, hooks H
 	return input, err
 }
 
+// CheckUpdatePreferencesInput is the UpdatePreferencesInput of a request its access steps let in, once it is checked.
+func CheckUpdatePreferencesInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (UpdatePreferencesInput, error) {
+	input, err := AccessUpdatePreferencesInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
+
+	return input, err
+}
+
 // ReplyUpdatePreferencesResult is the reply of a UpdatePreferencesResult.
 func ReplyUpdatePreferencesResult(result UpdatePreferencesResult) (seampact.Reply, error) {
 	return result.updatePreferencesResult()
@@ -464,6 +656,18 @@ func AccessUpdateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (
 	var input UpdateTaskInput
 
 	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckUpdateTaskInput is the UpdateTaskInput of a request its access steps let in, once it is checked.
+func CheckUpdateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (UpdateTaskInput, error) {
+	input, err := AccessUpdateTaskInput(c, x, hooks)
+	if err != nil {
+		return input, err
+	}
+
+	err = input.check(c, x, hooks)
 
 	return input, err
 }

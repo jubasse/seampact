@@ -204,6 +204,24 @@ fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[Strin
             },
         );
 
+        writer.blank_line();
+        writer.line(&format!(
+            "// Check{input} is the {input} of a request its access steps let in, once it is checked."
+        ));
+        writer.block(
+            &format!(
+                "func Check{input}(c *http.Request, x *seampact.Exchange, hooks Hooks) ({input}, error)"
+            ),
+            |body| {
+                body.line(&format!("input, err := Access{input}(c, x, hooks)"));
+                body.block("if err != nil", |stopped| stopped.line("return input, err"));
+                body.blank_line();
+                body.line("err = input.check(c, x, hooks)");
+                body.blank_line();
+                body.line("return input, err");
+            },
+        );
+
         let result = &operation.result;
         let (first, others) = result.split_at_checked(1).unwrap_or((result, ""));
         let method = format!("{}{others}", first.to_lowercase());
@@ -358,15 +376,35 @@ fn add_header_version(document: &mut Value, id: &str) -> TestResult {
     }
 
     let operation = operation_mut(document, id)?;
+    let derived_from = json!({ "derivation": "concurrency.version", "from": [] });
 
     *operation = with_members(
         operation.clone(),
         &json!({ "concurrency": {
             "version": { "in": "header", "name": "If-Match" },
             "field": "version",
-            "derivedFrom": { "derivation": "concurrency.version", "from": [] },
+            "derivedFrom": derived_from,
         } }),
     );
+    json_items_at_mut(operation, "/params/header")?.push(with_members(
+        param("If-Match", &text(), true),
+        &json!({ "derivedFrom": derived_from }),
+    ));
+
+    Ok(())
+}
+
+/// Lowers a limit above the largest one of the list `id`, whose parameter then has no maximum.
+fn clamp_the_limit(document: &mut Value, id: &str) -> TestResult {
+    let list = operation_mut(document, id)?;
+
+    *json_at_mut(list, "/paging/overLimit")? = json!("clamp");
+
+    for param in json_items_at_mut(list, "/params/query")? {
+        if param["name"] == "limit" {
+            param["type"]["refinements"] = json!({ "minimum": "1" });
+        }
+    }
 
     Ok(())
 }
@@ -455,6 +493,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
 
         *json_at_mut(draft, "/responses/0/body")? = reference("Key");
         add_header_version(document, "deleteDraft")?;
+        clamp_the_limit(document, "listTasks")?;
         add_proof(document, "updateTask")?;
         add_proof_beside_a_union(document)?;
         add_empty_variant_to_a_principal(document)?;

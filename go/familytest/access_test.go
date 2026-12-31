@@ -140,6 +140,7 @@ func denies[T any](err error) func() (T, error) {
 type accessRequest struct {
 	operation string
 	path      string
+	query     string
 	headers   map[string]string
 	body      string
 }
@@ -172,6 +173,7 @@ func servedAccess[Input any](
 	request := seampact.Request{
 		Method:           operation.Method,
 		ReceivedPath:     sent.path,
+		RawQuery:         sent.query,
 		Header:           header,
 		ReportUnexpected: func(err error, _ seampact.Failure) { reply.unexpected = append(reply.unexpected, err) },
 	}
@@ -603,7 +605,7 @@ func TestASignedCallerIsToldFromTheRawBody(t *testing.T) {
 	}
 }
 
-func assertOneIssue(t *testing.T, reply seampact.StoredResponse, pointer string) {
+func assertIssues(t *testing.T, reply seampact.StoredResponse, pointers ...string) {
 	t.Helper()
 
 	var body struct {
@@ -616,8 +618,14 @@ func assertOneIssue(t *testing.T, reply seampact.StoredResponse, pointer string)
 		t.Fatalf("the body %q is not JSON: %v", reply.Body, err)
 	}
 
-	if len(body.Issues) != 1 || body.Issues[0].Pointer != pointer {
-		t.Errorf("the issues of %s are not one at %q", reply.Body, pointer)
+	got := make([]string, 0, len(body.Issues))
+
+	for _, issue := range body.Issues {
+		got = append(got, issue.Pointer)
+	}
+
+	if !slices.Equal(got, pointers) {
+		t.Errorf("the issues are at %q, want %q", got, pointers)
 	}
 }
 
@@ -629,7 +637,7 @@ func TestABadPathValueIsAnsweredBeforeItsScopeIsAsked(t *testing.T) {
 	reply := servedAccess(t, sent, calls.AccessCreateTaskInput, hooks)
 
 	assertStopped(t, reply, http.StatusBadRequest, "api.schema_invalid")
-	assertOneIssue(t, reply.response, "/channelId")
+	assertIssues(t, reply.response, "/channelId")
 	assertAsked(t, hooks, "identity")
 }
 
@@ -640,7 +648,7 @@ func TestABadSubjectIsAnsweredBeforeItsRightIsAsked(t *testing.T) {
 	reply := servedAccess(t, sent, calls.AccessUpdateTaskInput, hooks)
 
 	assertStopped(t, reply, http.StatusBadRequest, "api.schema_invalid")
-	assertOneIssue(t, reply.response, "/taskId")
+	assertIssues(t, reply.response, "/taskId")
 	assertAsked(t, hooks, "identity", "channel")
 }
 
@@ -660,7 +668,7 @@ func TestAProofIsCheckedBeforeItsRuleIsAsked(t *testing.T) {
 			reply := purge(hooks, body)
 
 			assertStopped(t, reply, http.StatusBadRequest, "api.schema_invalid")
-			assertOneIssue(t, reply.response, "/reauthToken")
+			assertIssues(t, reply.response, "/reauthToken")
 			assertAsked(t, hooks, "identity", "channel")
 		})
 	}

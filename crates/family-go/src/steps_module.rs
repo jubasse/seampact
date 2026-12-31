@@ -1,7 +1,8 @@
 //! The file of the steps around the handler of each operation, in the check order of the contract: who calls, what the
-//! hooks answer.
+//! hooks answer, the input.
 
 mod access_steps;
+mod input_steps;
 mod params_literal;
 
 use seampact_diagnostics::InternalError;
@@ -13,15 +14,17 @@ use crate::checks_module::ReadFunctions;
 use crate::go_file::{GoImports, go_file};
 use crate::go_framework::GoFramework;
 use crate::go_names::GoNames;
-use crate::go_types::RUNTIME_PACKAGE;
+use crate::go_types::{GoTypes, RUNTIME_PACKAGE};
 use crate::go_writer::GoWriter;
 use crate::hooks_module::{HOOKS_INTERFACE, asked_fields};
 use crate::operations_module::ServerPackage;
 use crate::steps_module::access_steps::AccessSteps;
+use crate::steps_module::input_steps::InputSteps;
 use crate::value_walk::VALUE;
 
 /// The file `steps.go` of `package`: the method `access` of each operation's input, which tells who calls, then asks the
-/// scopes, rights and rules of the operation, and keeps the caller and the scopes for the handler.
+/// scopes, rights and rules of the operation, and keeps the caller and the scopes for the handler; and the method
+/// `check`, called after it, which reads the rest of the input.
 ///
 /// It is written after the other files, once none of them refused a form: a contract with a refusal gets no step. The
 /// functions its checks call are added to `reads`, whose [`ReadFunctions::write_functions`] comes later.
@@ -91,6 +94,33 @@ pub fn steps_module<'run>(
                     method.blank_line();
                 }
 
+                method.line("return nil");
+            },
+        );
+
+        let mut body = GoWriter::new();
+
+        InputSteps {
+            ir,
+            types: GoTypes::beside_schemas(ir, names, package.schemas_path),
+            operation,
+            operation_names,
+            at: IrLocation::operation_location(index, id.clone()),
+        }
+        .write(refusals, &mut body)?;
+
+        writer.blank_line();
+        writer.line(&format!(
+            "// check reads the input of {id} for its handler, or refuses the request with all its issues. It follows access."
+        ));
+        writer.block(
+            &format!(
+                "func ({VALUE} *{}) check(c {}, x *seampact.Exchange, hooks {HOOKS_INTERFACE}) error",
+                operation_names.input, framework.context_type
+            ),
+            |method| {
+                method.line(body.finish().trim_matches('\n'));
+                method.blank_line();
                 method.line("return nil");
             },
         );

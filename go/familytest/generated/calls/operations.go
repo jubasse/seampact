@@ -365,6 +365,7 @@ type DeleteDraftPath struct {
 // DeleteDraftHeaders holds the headers of deleteDraft.
 type DeleteDraftHeaders struct {
 	IdempotencyKey string `json:"idempotency-key"`
+	IfMatch        string `json:"if-match"`
 }
 
 // DeleteDraftInput is what the handler of deleteDraft receives.

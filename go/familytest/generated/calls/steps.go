@@ -59,6 +59,18 @@ func (value *ArchiveTaskInput) access(c *http.Request, x *seampact.Exchange, hoo
 	return nil
 }
 
+// check reads the input of archiveTask for its handler, or refuses the request with all its issues. It follows access.
+func (value *ArchiveTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
 // access tells who calls assignTask, then asks its scopes, rights and rules in the order of the contract.
 func (value *AssignTaskInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, err := x.RequiredCredentials(identityAssignTask)
@@ -113,6 +125,18 @@ func (value *AssignTaskInput) access(c *http.Request, x *seampact.Exchange, hook
 	})
 	if err = seampact.Decide(decision, err, "api.forbidden"); err != nil {
 		return err
+	}
+
+	return nil
+}
+
+// check reads the input of assignTask for its handler, or refuses the request with all its issues. It follows access.
+func (value *AssignTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
 	}
 
 	return nil
@@ -192,6 +216,18 @@ func (value *CreateTaskInput) access(c *http.Request, x *seampact.Exchange, hook
 	return nil
 }
 
+// check reads the input of createTask for its handler, or refuses the request with all its issues. It follows access.
+func (value *CreateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
 // access tells who calls deleteDraft, then asks its scopes, rights and rules in the order of the contract.
 func (value *DeleteDraftInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, err := x.RequiredCredentials(identityDeleteDraft)
@@ -214,6 +250,25 @@ func (value *DeleteDraftInput) access(c *http.Request, x *seampact.Exchange, hoo
 	}
 
 	value.Principal = *principal
+
+	return nil
+}
+
+// check reads the input of deleteDraft for its handler, or refuses the request with all its issues. It follows access.
+func (value *DeleteDraftInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	version, err := x.SentVersion()
+	if err != nil {
+		return err
+	}
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	value.Headers.IfMatch = version
 
 	return nil
 }
@@ -271,6 +326,18 @@ func (value *GetChannelInput) access(c *http.Request, x *seampact.Exchange, hook
 	return nil
 }
 
+// check reads the input of getChannel for its handler, or refuses the request with all its issues. It follows access.
+func (value *GetChannelInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
 // access tells who calls getDraft, then asks its scopes, rights and rules in the order of the contract.
 func (value *GetDraftInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, err := x.RequiredCredentials(identityGetDraft)
@@ -297,6 +364,18 @@ func (value *GetDraftInput) access(c *http.Request, x *seampact.Exchange, hooks 
 	return nil
 }
 
+// check reads the input of getDraft for its handler, or refuses the request with all its issues. It follows access.
+func (value *GetDraftInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
 // access tells who calls getPreferences, then asks its scopes, rights and rules in the order of the contract.
 func (value *GetPreferencesInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, err := x.RequiredCredentials(identityGetPreferences)
@@ -319,6 +398,18 @@ func (value *GetPreferencesInput) access(c *http.Request, x *seampact.Exchange, 
 	}
 
 	value.Principal = *principal
+
+	return nil
+}
+
+// check reads the input of getPreferences for its handler, or refuses the request with all its issues. It follows access.
+func (value *GetPreferencesInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
 
 	return nil
 }
@@ -372,6 +463,18 @@ func (value *GetTaskInput) access(c *http.Request, x *seampact.Exchange, hooks H
 	return nil
 }
 
+// check reads the input of getTask for its handler, or refuses the request with all its issues. It follows access.
+func (value *GetTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
 // access tells who calls getTasksBatch, then asks its scopes, rights and rules in the order of the contract.
 func (value *GetTasksBatchInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, err := x.RequiredCredentials(identityGetTasksBatch)
@@ -421,8 +524,32 @@ func (value *GetTasksBatchInput) access(c *http.Request, x *seampact.Exchange, h
 	return nil
 }
 
+// check reads the input of getTasksBatch for its handler, or refuses the request with all its issues. It follows access.
+func (value *GetTasksBatchInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
 // access tells who calls health, then asks its scopes, rights and rules in the order of the contract.
 func (value *HealthInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	return nil
+}
+
+// check reads the input of health for its handler, or refuses the request with all its issues. It follows access.
+func (value *HealthInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
 	return nil
 }
 
@@ -449,6 +576,22 @@ func (value *ListChannelsInput) access(c *http.Request, x *seampact.Exchange, ho
 		}
 
 		value.Principal = principal
+	}
+
+	return nil
+}
+
+// check reads the input of listChannels for its handler, or refuses the request with all its issues. It follows access.
+func (value *ListChannelsInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	if value.Query.Limit == nil {
+		value.Query.Limit = new(int64(100))
 	}
 
 	return nil
@@ -503,6 +646,26 @@ func (value *ListTasksInput) access(c *http.Request, x *seampact.Exchange, hooks
 	return nil
 }
 
+// check reads the input of listTasks for its handler, or refuses the request with all its issues. It follows access.
+func (value *ListTasksInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	if value.Query.Limit == nil {
+		value.Query.Limit = new(int64(50))
+	}
+
+	if *value.Query.Limit > 50 {
+		value.Query.Limit = new(int64(50))
+	}
+
+	return nil
+}
+
 // access tells who calls payments, then asks its scopes, rights and rules in the order of the contract.
 func (value *PaymentsInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	principal, err := hooks.AuthenticateStripe(c, AuthenticateStripeRequest{
@@ -520,6 +683,18 @@ func (value *PaymentsInput) access(c *http.Request, x *seampact.Exchange, hooks 
 	}
 
 	value.Principal = *principal
+
+	return nil
+}
+
+// check reads the input of payments for its handler, or refuses the request with all its issues. It follows access.
+func (value *PaymentsInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
 
 	return nil
 }
@@ -598,6 +773,18 @@ func (value *PurgeTaskInput) access(c *http.Request, x *seampact.Exchange, hooks
 	return nil
 }
 
+// check reads the input of purgeTask for its handler, or refuses the request with all its issues. It follows access.
+func (value *PurgeTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
 // access tells who calls searchTasks, then asks its scopes, rights and rules in the order of the contract.
 func (value *SearchTasksInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, err := x.RequiredCredentials(identitySearchTasks)
@@ -656,6 +843,18 @@ func (value *SearchTasksInput) access(c *http.Request, x *seampact.Exchange, hoo
 	return nil
 }
 
+// check reads the input of searchTasks for its handler, or refuses the request with all its issues. It follows access.
+func (value *SearchTasksInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
 // access tells who calls updatePreferences, then asks its scopes, rights and rules in the order of the contract.
 func (value *UpdatePreferencesInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, err := x.RequiredCredentials(identityUpdatePreferences)
@@ -678,6 +877,18 @@ func (value *UpdatePreferencesInput) access(c *http.Request, x *seampact.Exchang
 	}
 
 	value.Principal = *principal
+
+	return nil
+}
+
+// check reads the input of updatePreferences for its handler, or refuses the request with all its issues. It follows access.
+func (value *UpdatePreferencesInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
 
 	return nil
 }
@@ -746,6 +957,18 @@ func (value *UpdateTaskInput) access(c *http.Request, x *seampact.Exchange, hook
 	})
 	if err = seampact.Decide(decision, err, "api.forbidden", "api.not_found"); err != nil {
 		return err
+	}
+
+	return nil
+}
+
+// check reads the input of updateTask for its handler, or refuses the request with all its issues. It follows access.
+func (value *UpdateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
 	}
 
 	return nil

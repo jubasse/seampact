@@ -136,6 +136,10 @@ func (value *DeleteDraftInput) read(x *seampact.Exchange, issues *seampact.Issue
 	if member, isPresent := headers.Required("idempotency-key"); isPresent {
 		value.Headers.IdempotencyKey = member.Text()
 	}
+
+	if member, isPresent := headers.Required("if-match"); isPresent {
+		value.Headers.IfMatch = member.Text()
+	}
 }
 
 // read checks a request of getChannel and converts it, all its issues at once.
@@ -281,7 +285,7 @@ func (value *ListTasksInput) read(x *seampact.Exchange, issues *seampact.Issues)
 	}
 
 	if member, isPresent := query.Optional("limit"); isPresent {
-		value.Query.Limit = new(member.Integer(ruleMinimum1, ruleMaximum50))
+		value.Query.Limit = new(member.Integer(ruleMinimum1))
 	}
 
 	if member, isPresent := query.Optional("sort"); isPresent {
@@ -493,8 +497,6 @@ var ruleMaxLength512 = seampact.MaxLength(512)
 var ruleMinimum1 = seampact.Minimum[int64](1)
 
 var ruleMaximum100 = seampact.Maximum[int64](100)
-
-var ruleMaximum50 = seampact.Maximum[int64](50)
 
 var rulePattern1 = seampact.Pattern(regexp.MustCompile("^(?:createdAt|-createdAt)$"))
 
