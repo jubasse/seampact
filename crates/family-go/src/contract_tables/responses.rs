@@ -1,11 +1,11 @@
 //! The values of the successes of an operation.
 
 use seampact_code_model::rights_of_response;
-use seampact_ir::{CallerKind, Operation, Response, ResponseShape};
+use seampact_ir::{CallerKind, Operation, Response, ResponseShape, WireFormat};
 use seampact_plan::bodies::{AbsentRendering, success_envelope};
 use seampact_plan::headers::ResponseHeaderEntry;
 use seampact_plan::is_answered_by_boundary;
-use seampact_target::{IrLocation, TargetFailure};
+use seampact_target::{IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet};
 
 use super::ContractTables;
 use super::templates::template_literal;
@@ -86,9 +86,14 @@ impl ContractTables<'_, '_> {
             ResponseShape::Item => ("item", &format.success.item),
             ResponseShape::List => ("list", &format.success.list),
             ResponseShape::Table => ("table", &format.success.table),
+            // Its paging style renders a page, which has no envelope.
+            ResponseShape::Page => {
+                self.refuse_page_additions(format_id, format);
+
+                return Vec::new();
+            }
             // An empty reply has no envelope; the others are refused where the replies are written.
             ResponseShape::Empty
-            | ResponseShape::Page
             | ResponseShape::Binary
             | ResponseShape::Redirect
             | ResponseShape::Unknown(_) => return Vec::new(),
@@ -111,6 +116,30 @@ impl ContractTables<'_, '_> {
         }
 
         entries
+    }
+
+    /// Refuses what the format `format_id` adds to a page, as the plan does for the shapes that have an envelope.
+    fn refuse_page_additions(&mut self, format_id: &str, format: &WireFormat) {
+        let format_at = IrLocation::root().below(&["formats", format_id]);
+        let mut refusals = Vec::new();
+
+        if !format.meta.is_empty() {
+            refusals.push(refuse_not_generated_yet(
+                NotGeneratedForm::FormatMeta,
+                "The format's meta members",
+                &format_at.below(&["meta"]),
+            ));
+        }
+
+        if !format.success.page.headers.is_empty() {
+            refusals.push(refuse_not_generated_yet(
+                NotGeneratedForm::FormatSuccessHeaders,
+                "A success format header",
+                &format_at.below(&["success", "page", "headers"]),
+            ));
+        }
+
+        self.refusals.add_at_free_places(refusals);
     }
 
     /// The names of the headers a 304 leaves out, as string literals.

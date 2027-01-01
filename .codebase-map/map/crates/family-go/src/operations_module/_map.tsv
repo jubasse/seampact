@@ -8,7 +8,10 @@ sym	crates/family-go/src/operations_module/derived_headers.rs	links_to_successor
 sym	crates/family-go/src/operations_module/derived_headers.rs	write_added	function	private	2	
 sym	crates/family-go/src/operations_module/derived_headers.rs	write_computed	function	private	3	Writes the header whose value `variable` takes from `call`, which may fail.
 file	crates/family-go/src/operations_module/pages.rs	The page a list answers: the struct its handler returns as the body, with the facts its paging style asks.
+sym	crates/family-go/src/operations_module/pages.rs	FACTS_TYPE	constant	private		
 sym	crates/family-go/src/operations_module/pages.rs	ITEMS_FIELD	constant	pub(super)		The field of a page that holds its items.
+sym	crates/family-go/src/operations_module/pages.rs	OperationsModule.facts_method	method	pub(super)		Writes the method `method` of the success `type_name` of a paged operation, which gives the facts of its page; nil for a success that is ...
+sym	crates/family-go/src/operations_module/pages.rs	OperationsModule.is_written_page	method	pub(super)		Whether the page `response` of `operation` answers, at `at`, is written; a form that is not is refused by name.
 sym	crates/family-go/src/operations_module/pages.rs	OperationsModule.page_facts	method	private	2	What the handler returns beside the items, in the order of the paging style.
 sym	crates/family-go/src/operations_module/pages.rs	OperationsModule.page_struct	method	pub(super)		Writes the struct `type_name` of the page of `operation`, whose items are `item`, of the Go type `item_type`; none for a paging style tha...
 sym	crates/family-go/src/operations_module/pages.rs	PageFact	enum	pub(super)		What a handler returns beside the items of a page.
@@ -16,6 +19,7 @@ sym	crates/family-go/src/operations_module/pages.rs	PageFact.field	method	privat
 sym	crates/family-go/src/operations_module/pages.rs	PageFact.log_key	method	private		The key of the fact in a log.
 sym	crates/family-go/src/operations_module/pages.rs	PageFact.of	method	private	3	
 sym	crates/family-go/src/operations_module/pages.rs	PageFact.type_text	method	private		An absent cursor or instant ends the list, so these are pointers; a count or a flag is always there.
+sym	crates/family-go/src/operations_module/pages.rs	PageFact.value	method	private	2	The value the runtime takes from the page held by `body`.
 file	crates/family-go/src/operations_module/results.rs	The successes of an operation: a sealed interface, and the struct of each status that turns itself into a reply.
 sym	crates/family-go/src/operations_module/results.rs	HTTP_PACKAGE	constant	private		
 sym	crates/family-go/src/operations_module/results.rs	Holds	enum	private	2	
@@ -24,16 +28,18 @@ sym	crates/family-go/src/operations_module/results.rs	OperationsModule.check_met
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.header	method	private	6	The field of `header`, whose statement goes to `written`; none for a type that is refused.
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.reply_body	method	private	2	What `response` holds; none for an empty one, and for a form that is refused.
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.reply_method	method	private	2	
-sym	crates/family-go/src/operations_module/results.rs	OperationsModule.response	method	private	6	
+sym	crates/family-go/src/operations_module/results.rs	OperationsModule.response	method	private	5	
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.results	method	pub(super)		
 sym	crates/family-go/src/operations_module/results.rs	RESPONSE	constant	pub(super)		The receiver of each method of a response.
 sym	crates/family-go/src/operations_module/results.rs	RESTRICTED_BODY	constant	private		The variable of the JSON the members a caller may not see are removed from.
 sym	crates/family-go/src/operations_module/results.rs	RETURN_TYPES	constant	private		
 sym	crates/family-go/src/operations_module/results.rs	ReplyBody	struct	private		What a reply holds of the contract's type `item`.
+sym	crates/family-go/src/operations_module/results.rs	ResultMethods	struct	private		The unexported methods of the sealed interface of one operation.
 sym	crates/family-go/src/operations_module/results.rs	SentBody	enum	private		What a method gives its reply as the body.
 sym	crates/family-go/src/operations_module/results.rs	TEXT_CONVERSION_PACKAGE	constant	private		
 sym	crates/family-go/src/operations_module/results.rs	header_text	function	private	2	The expression of the text of a header that `held` is the value of, and the package it needs; `place` is the field, which a method takes ...
-sym	crates/family-go/src/operations_module/results.rs	result_method	function	pub(crate)	2	The unexported method that turns a success of the type `result` into a reply.
+sym	crates/family-go/src/operations_module/results.rs	page_facts_method	function	pub(crate)	2	The unexported method that gives the facts of the page of a success of the type `result`, nil for one that is no page.
+sym	crates/family-go/src/operations_module/results.rs	result_method	function	pub(crate)	3	The unexported method that turns a success of the type `result` into a reply.
 sym	crates/family-go/src/operations_module/results.rs	sent_body	function	private	2	
 sym	crates/family-go/src/operations_module/results.rs	write_restricted_body	function	private	2	Writes the variable of the restricted body, once the contract allows the one of the handler.
 file	crates/family-go/src/operations_module/unwritten_members.rs	The members of the contract the family writes nothing of, refused by name.

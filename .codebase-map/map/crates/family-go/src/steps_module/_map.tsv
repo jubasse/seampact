@@ -77,6 +77,7 @@ sym	crates/family-go/src/steps_module/rule_steps.rs	write_rules_method	function	
 file	crates/family-go/src/steps_module/serve_function.rs	The function that serves one operation: its steps in the check order, then the app's handler and its reply.
 sym	crates/family-go/src/steps_module/serve_function.rs	INPUT	constant	pub(super)		
 sym	crates/family-go/src/steps_module/serve_function.rs	write_handler_call	function	private	2	
+sym	crates/family-go/src/steps_module/serve_function.rs	write_page_reply	function	private	2	Writes the reply of a success that is a page, which the runtime renders from its table.
 sym	crates/family-go/src/steps_module/serve_function.rs	write_return_on_error	function	private	3	
 sym	crates/family-go/src/steps_module/serve_function.rs	write_serve_function	function	pub(super)		Writes the function `seampact.Serve` runs for `operation`, whose handler `interface` holds.
 sym	crates/family-go/src/steps_module/serve_function.rs	write_step	function	private	6	Writes the call of a `step` that answers an error alone, and stops the request on it.
