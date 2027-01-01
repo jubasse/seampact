@@ -30,7 +30,7 @@ pub fn refuse_missing_matrix_row(
             "The compatibility matrix has no row for {package}, so the boot check would not know the {frameworks} versions generate accepted."
         ),
         &format!(
-            "Reinstall seampact-ir: its copy of the compatibility matrix lacks the {package} row."
+            "Reinstall seampact-compiler: the compatibility matrix its binary holds lacks the {package} row."
         ),
         &IrLocation::root(),
     );

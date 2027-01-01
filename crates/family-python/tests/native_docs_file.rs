@@ -207,6 +207,10 @@ fn a_missing_document_or_operation_or_a_clashing_component_is_refused() -> TestR
         found[1].message,
         "The seampact OpenAPI document '(the api)' holds no operation 'gone', which the entry generates."
     );
+    assert_eq!(
+        found[0].fix,
+        "Update seampact-compiler to the release of seampact-fastapi, whose binary writes the document."
+    );
 
     Ok(())
 }

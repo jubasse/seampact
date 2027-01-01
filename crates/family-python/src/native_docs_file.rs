@@ -55,7 +55,7 @@ pub fn native_docs_file(
                 "The runner handed the {target} target no seampact OpenAPI document, which 'nativeDocs: true' needs."
             ),
             &format!(
-                "Update seampact-ir to the release of seampact-{target}, whose runner hands the document."
+                "Update seampact-compiler to the release of seampact-{target}, whose binary writes the document."
             ),
             &at,
         );
