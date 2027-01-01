@@ -13,8 +13,8 @@ use seampact_json::JsonValue;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{ArtefactSet, GenerateRequest, Generated, Generator, Refusal, TargetId};
 use seampact_target_testing::{
-    TestResult, assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file, json_at_mut,
-    reference_ir, reference_ir_with,
+    TestResult, add_object, assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file,
+    json_at_mut, operation_mut, property, reference, reference_ir, reference_ir_with, text,
 };
 use serde_json::{Value, json};
 
@@ -25,13 +25,15 @@ const GUARDED_TEST: &str = include_str!("compiled/guarded.rs");
 /// Where the service serves its api, before the paths of the contract.
 const MOUNT: &str = "/tasks-service";
 const SERVED_OPERATIONS: [&str; 4] = ["health", "getDraft", "getPreferences", "payments"];
-/// Those inside a scope; all but the first ask a right or a rule, and the last two another right for a member.
-const GUARDED_OPERATIONS: [&str; 5] = [
+/// Those inside a scope; all but the first ask a right or a rule, or the right of a member of a body.
+const GUARDED_OPERATIONS: [&str; 7] = [
     "getChannel",
     "assignTask",
     "purgeTask",
     "createTask",
     "updateTask",
+    "getTasksBatch",
+    "searchTasks",
 ];
 /// Past the length at which each call that names an operation breaks.
 const LONGEST_OPERATION_NAME: usize = 60;
@@ -380,6 +382,82 @@ fn add_versioned_copy(document: &mut Value) -> TestResult {
     Ok(())
 }
 
+/// Keeps `searchTasks` to the rights of its reply, and adds three copies of `getTasksBatch`: `review`, which answers a
+/// list; `reveal`, which asks the right of `/taskId` before that of `/effort`; and `gather`, which answers a list of
+/// boards whose estimates may have no id, and asks another right.
+fn add_reply_copies(document: &mut Value) -> TestResult {
+    let mut see_estimate = json_at_mut(document, "/rights/tasks.seeEffort")?.clone();
+
+    *json_at_mut(&mut see_estimate, "/id")? = json!("tasks.seeEstimate");
+    json_at_mut(document, "/rights")?
+        .as_object_mut()
+        .ok_or("the rights are no object")?
+        .insert("tasks.seeEstimate".to_owned(), see_estimate);
+
+    let effort = json!({ "kind": "scalar", "type": "integer", "refinements": {} });
+    let optional = json!({ "optional": true });
+
+    add_object(
+        document,
+        "Estimate",
+        &["estimate"],
+        &[
+            property("taskId", &text(), &optional),
+            property("effort", &effort, &optional),
+        ],
+    )?;
+    add_object(
+        document,
+        "TaskBoard",
+        &["task", "board"],
+        &[property(
+            "estimates",
+            &json!({ "kind": "array", "items": reference("Estimate") }),
+            &json!({}),
+        )],
+    )?;
+
+    let search = operation_mut(document, "searchTasks")?;
+
+    *json_at_mut(search, "/requires")? = json!([]);
+    search
+        .as_object_mut()
+        .ok_or("no operation")?
+        .remove("budgetMs");
+
+    let operations = operations_of(document)?;
+    let batch = operation_named(operations, "getTasksBatch")?;
+
+    for id in ["review", "reveal", "gather"] {
+        let path = format!("/v1/channels/{{channelId}}/tasks/{id}");
+        let mut copy = renamed(&batch, id, "post", &path)?;
+
+        *json_at_mut(&mut copy, "/responses/0/shape")? = json!("list");
+
+        let rights = json_at_mut(&mut copy, "/fieldRights")?;
+
+        if id == "reveal" {
+            let mut id_right = json_at_mut(rights, "/0")?.clone();
+
+            *json_at_mut(&mut id_right, "/pointer")? = json!("/taskId");
+            rights.as_array_mut().ok_or("no list")?.insert(0, id_right);
+        }
+
+        if id == "gather" {
+            let right = json_at_mut(rights, "/0")?;
+
+            *json_at_mut(right, "/schema")? = json!("TaskBoard");
+            *json_at_mut(right, "/pointer")? = json!("/estimates/*/effort");
+            *json_at_mut(right, "/right")? = json!("tasks.seeEstimate");
+            *json_at_mut(&mut copy, "/responses/0/body")? = reference("TaskBoard");
+        }
+
+        operations.push(copy);
+    }
+
+    Ok(())
+}
+
 /// Exempts the operation `id` from idempotency, so that its route claims no key.
 fn exempt_from_idempotency(operations: &mut [Value], id: &str) -> TestResult {
     let exempted = operations
@@ -401,7 +479,7 @@ fn exempt_from_idempotency(operations: &mut [Value], id: &str) -> TestResult {
 }
 
 /// The operations inside a scope with the copies of `add_requirement_copies`, `add_guest_copies`,
-/// `add_list_copy`, `add_versioned_copy` and `add_counted_copies`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
+/// `add_list_copy`, `add_versioned_copy`, `add_reply_copies` and `add_counted_copies`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
 fn guarded_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let mut workspace = json_at_mut(document, "/scopes/channel")?.clone();
@@ -452,6 +530,7 @@ fn guarded_ir() -> TestResult<ContractIr> {
         operations.push(nested);
 
         add_versioned_copy(document)?;
+        add_reply_copies(document)?;
         add_counted_copies(document)
     })
 }

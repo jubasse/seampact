@@ -3,9 +3,10 @@
 use seampact_code_model::{RequirementName, is_nullable};
 use seampact_ir::{
     FieldRight, Identity, Operation, ProofPlacement, Requirement, Right, RightSubject, Rule,
-    RuleProof, Schema, SchemaId, Scheme, SchemeId, Scope, ScopeId, SignatureVerify, TypeUse,
-    ValueSource, ValueSourceIn,
+    RuleProof, Schema, Scheme, SchemeId, Scope, ScopeId, SignatureVerify, TypeUse, ValueSource,
+    ValueSourceIn,
 };
+use seampact_json::pointer_segments;
 use seampact_plan::server_forms::Delivery;
 use seampact_target::IrLocation;
 
@@ -17,6 +18,9 @@ use crate::rust_writer::RustWriter;
 
 /// The type of a text a question borrows.
 const BORROWED_TEXT: &str = "&'request str";
+
+/// The segment of a field pointer that stands for each item of a list or each value of a map.
+const EACH_VALUE: &str = "*";
 
 /// The struct a hook is asked with.
 pub struct HookRequest {
@@ -167,8 +171,8 @@ struct RightAsk<'run> {
     operation: &'run Operation,
     source: Option<&'run ValueSource>,
     has_params: bool,
-    /// The object that holds the field the right guards.
-    holder: Option<&'run SchemaId>,
+    /// The field the right guards, when it guards one.
+    field_right: Option<&'run FieldRight>,
     at: IrLocation,
 }
 
@@ -486,7 +490,7 @@ impl<'run> HooksModule<'run> {
                         operation,
                         source: right.subject.as_ref().map(|subject| &subject.source),
                         has_params: right.params.is_some(),
-                        holder: None,
+                        field_right: None,
                         at: at.below_index("requires", index),
                     });
                 }
@@ -551,7 +555,7 @@ impl<'run> HooksModule<'run> {
             ValueSourceIn::Header => is_required_param(&operation.params.header, name),
             ValueSourceIn::Body => operation.input.as_ref().is_some_and(|input| {
                 matches!(&input.schema, TypeUse::Ref(body)
-                    if !is_nullable(&input.schema) && self.has_member(&body.schema, name))
+                    if !is_nullable(&input.schema) && self.has_member(body.schema.as_str(), name))
             }),
             ValueSourceIn::Principal => self
                 .access
@@ -561,11 +565,11 @@ impl<'run> HooksModule<'run> {
                         && principal
                             .schemas
                             .iter()
-                            .all(|schema| self.has_member(schema, name))
+                            .all(|schema| self.has_member(schema.as_str(), name))
                 }),
             ValueSourceIn::HolderField => ask
-                .holder
-                .is_some_and(|holder| self.has_member(holder, name)),
+                .field_right
+                .is_some_and(|field_right| self.has_holder_member(field_right, name)),
             ValueSourceIn::Host
             | ValueSourceIn::Subdomain
             | ValueSourceIn::Address
@@ -587,9 +591,56 @@ impl<'run> HooksModule<'run> {
         }
     }
 
+    /// Whether every object that holds the field of `field_right` has the member `name`.
+    fn has_holder_member(&self, field_right: &FieldRight, name: &str) -> bool {
+        pointer_segments(&field_right.pointer).is_some_and(|segments| {
+            self.every_holder_has(field_right.schema.as_str(), &segments, name)
+        })
+    }
+
+    /// Whether every object in a value of the schema `schema_id` that holds the field `segments` lead to has the member
+    /// `name`.
+    fn every_holder_has(&self, schema_id: &str, segments: &[String], name: &str) -> bool {
+        let Some((segment, rest)) = segments.split_first() else {
+            return false;
+        };
+
+        match self.ir.schemas.get(schema_id) {
+            Some(Schema::Object(_)) if rest.is_empty() => self.has_member(schema_id, name),
+            Some(Schema::Object(object)) => object
+                .properties
+                .iter()
+                .find(|property| property.name == *segment)
+                .is_some_and(|property| self.every_held_has(&property.r#type, rest, name)),
+            Some(Schema::Map(map)) => {
+                segment == EACH_VALUE && self.every_held_has(&map.values, rest, name)
+            }
+            Some(Schema::Union(union)) => union
+                .variants
+                .iter()
+                .all(|variant| self.every_holder_has(variant.schema.as_str(), segments, name)),
+            Some(Schema::Unknown(_)) | None => false,
+        }
+    }
+
+    /// The same for a value of `type_use`, in which `*` stands for each item of a list.
+    fn every_held_has(&self, type_use: &TypeUse, segments: &[String], name: &str) -> bool {
+        match type_use {
+            TypeUse::Array(list) => segments.split_first().is_some_and(|(segment, rest)| {
+                segment == EACH_VALUE && self.every_held_has(&list.items, rest, name)
+            }),
+            TypeUse::Ref(held) => self.every_holder_has(held.schema.as_str(), segments, name),
+            TypeUse::Scalar(_)
+            | TypeUse::Enum(_)
+            | TypeUse::Opaque(_)
+            | TypeUse::File(_)
+            | TypeUse::Unknown(_) => false,
+        }
+    }
+
     /// Whether every value of the schema `schema_id` has the member `name`.
-    fn has_member(&self, schema_id: &SchemaId, name: &str) -> bool {
-        match self.ir.schemas.get(schema_id.as_str()) {
+    fn has_member(&self, schema_id: &str, name: &str) -> bool {
+        match self.ir.schemas.get(schema_id) {
             Some(Schema::Object(object)) => object.properties.iter().any(|property| {
                 property.name == name
                     && !property.optional
@@ -599,7 +650,7 @@ impl<'run> HooksModule<'run> {
             Some(Schema::Union(union)) => union
                 .variants
                 .iter()
-                .all(|variant| self.has_member(&variant.schema, name)),
+                .all(|variant| self.has_member(variant.schema.as_str(), name)),
             Some(Schema::Map(_) | Schema::Unknown(_)) | None => false,
         }
     }
@@ -625,7 +676,7 @@ fn field_right_ask<'run>(
         operation,
         source: field_right.subject.as_ref().map(|subject| &subject.source),
         has_params: field_right.params.is_some(),
-        holder: Some(&field_right.schema),
+        field_right: Some(field_right),
         at,
     }
 }

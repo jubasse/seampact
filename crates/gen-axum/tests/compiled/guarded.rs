@@ -1,7 +1,7 @@
 //! Compiled by `router_module.rs` beside the generated modules: an app whose hooks resolve scopes and decide
 //! rights and rules, and whose store keeps the replies of its idempotent operations.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::error::Error;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -22,7 +22,8 @@ use served_api::guarded::operations::*;
 use served_api::guarded::router::router;
 use served_api::guarded::rules::{InputRuleResult, TasksInputRules};
 use served_api::guarded::schemas::{
-    ApiForbiddenParams, ApiRateLimitedParams, Channel, Role, Task, TaskState, UserPrincipal,
+    ApiForbiddenParams, ApiRateLimitedParams, Channel, Estimate, Role, Task, TaskBoard,
+    TaskSearchResult, TaskState, UserPrincipal,
 };
 use tokio::sync::Notify;
 use tower::ServiceExt;
@@ -217,6 +218,13 @@ fn weighed(task: Task) -> Task {
     }
 }
 
+/// A task for each of `ids`, all with an effort.
+fn weighed_tasks(ids: Vec<String>) -> Vec<Task> {
+    ids.into_iter()
+        .map(|id| weighed(task(id, "listed".to_owned())))
+        .collect()
+}
+
 impl TasksEndpoints for App {
     type ChannelScope = Membership;
 
@@ -362,6 +370,69 @@ impl TasksEndpoints for App {
         input: AmendInput,
     ) -> Result<AmendResult, AmendErrors> {
         Ok(task(input.path.task_id, "amended".to_owned()).into())
+    }
+
+    async fn get_tasks_batch(
+        &self,
+        _: GetTasksBatchContext<Membership>,
+        input: GetTasksBatchInput,
+    ) -> Result<GetTasksBatchResult, GetTasksBatchErrors> {
+        let tasks: BTreeMap<String, Task> = weighed_tasks(input.body.ids)
+            .into_iter()
+            .map(|task| (task.task_id.clone(), task))
+            .collect();
+
+        Ok(tasks.into())
+    }
+
+    async fn search_tasks(
+        &self,
+        _: SearchTasksContext<Membership>,
+        input: SearchTasksInput,
+    ) -> Result<SearchTasksResult, SearchTasksErrors> {
+        let text = input.body.text.unwrap_or_default();
+        let items = weighed_tasks(text.split_whitespace().map(str::to_owned).collect());
+
+        Ok(TaskSearchResult { items, total: None }.into())
+    }
+
+    async fn review(
+        &self,
+        _: ReviewContext<Membership>,
+        input: ReviewInput,
+    ) -> Result<ReviewResult, ReviewErrors> {
+        Ok(weighed_tasks(input.body.ids).into())
+    }
+
+    async fn reveal(
+        &self,
+        _: RevealContext<Membership>,
+        input: RevealInput,
+    ) -> Result<RevealResult, RevealErrors> {
+        Ok(weighed_tasks(input.body.ids).into())
+    }
+
+    /// A board for each id, with the estimate of that task, then one of no task.
+    async fn gather(
+        &self,
+        _: GatherContext<Membership>,
+        input: GatherInput,
+    ) -> Result<GatherResult, GatherErrors> {
+        let boards: Vec<TaskBoard> = input
+            .body
+            .ids
+            .into_iter()
+            .map(|id| TaskBoard {
+                estimates: [Some(id), None]
+                    .map(|task_id| Estimate {
+                        task_id,
+                        effort: Some(EFFORT),
+                    })
+                    .into(),
+            })
+            .collect();
+
+        Ok(boards.into())
     }
 }
 
@@ -534,6 +605,23 @@ impl TasksHooks for Hooks {
             )),
             "bb" => Decision::Internal("the efforts are gone".into()),
             _ => Decision::Allow,
+        }
+    }
+
+    async fn decide_right_tasks_see_estimate(
+        &self,
+        request: DecideRightTasksSeeEstimate<'_, Membership>,
+    ) -> Decision<RightTasksSeeEstimateDenial> {
+        let task = request.subject_id.map_or("of no task", ending);
+
+        self.hear(format!("estimate {task}{}", asked_member(request.purpose)));
+
+        if task == "cc" {
+            Decision::Deny(RightTasksSeeEstimateDenial::ApiForbidden(
+                ApiForbiddenParams { pointer: None },
+            ))
+        } else {
+            Decision::Allow
         }
     }
 
@@ -1213,6 +1301,140 @@ async fn a_member_of_a_reply_is_absent_when_its_right_is_denied() -> TestResult 
     assert_eq!(replay.header(REPLAYED), Some("true"));
     assert_eq!(replay.text, updated.text);
     assert_eq!(served.handled(), ["updated"]);
+
+    // The stored reply goes out as it is: what comes before the key is asked again, the right of its member is not.
+    assert_eq!(replay.asked[3..], updated.asked[..2]);
+
+    Ok(())
+}
+
+/// The ids of `tasks`, paths of a task.
+fn ids_of(tasks: &[&str]) -> Vec<String> {
+    tasks
+        .iter()
+        .map(|task| task.replace("/tasks/", ""))
+        .collect()
+}
+
+/// The answer of the operation `name` of the tasks of `CHANNEL` to `ADA`, who sends the ids of `tasks`.
+async fn listed(name: &str, tasks: &[&str]) -> Result<Answer, Box<dyn Error>> {
+    let body = Some(json!({ "ids": ids_of(tasks) }));
+
+    answer("POST", &format!("{CHANNEL}/tasks/{name}"), body).await
+}
+
+/// The JSON of the task at `path` in a list, with its effort only when the caller may see it.
+fn listed_task(path: &str) -> Value {
+    let mut task = task_without_effort(path, "listed");
+
+    if path != PLANNED_TASK {
+        task["effort"] = json!(EFFORT);
+    }
+
+    task
+}
+
+#[tokio::test]
+async fn the_right_of_a_member_is_asked_of_the_id_of_each_item_of_a_reply() -> TestResult {
+    let tasks = [TASK, PLANNED_TASK, FOREIGN_TASK];
+    let [first, planned, foreign] = tasks.map(listed_task);
+    let text = ids_of(&tasks).join(" ");
+    let list = listed("review", &tasks).await?;
+    let nested = answer(
+        "POST",
+        &format!("{CHANNEL}/tasks/search"),
+        Some(json!({ "text": text })),
+    )
+    .await?;
+
+    for (answer, expected, pointer) in [
+        (list, json!([first, planned, foreign]), "/effort"),
+        (
+            nested,
+            json!({ "items": [first, planned, foreign] }),
+            "/items/*/effort",
+        ),
+    ] {
+        assert_eq!(answer.status, 200, "{}", answer.body);
+        assert_eq!(answer.body, expected);
+        assert_eq!(
+            answer.asked[1..],
+            ["02", "cc", "aa"].map(|task| format!("effort {task} to see {pointer}"))
+        );
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn the_right_of_a_member_is_asked_of_the_id_of_each_value_of_a_table() -> TestResult {
+    let table = listed("batch", &[TASK, PLANNED_TASK]).await?;
+    let expected: BTreeMap<String, Value> = [TASK, PLANNED_TASK]
+        .map(|task| (task.replace("/tasks/", ""), listed_task(task)))
+        .into();
+
+    assert_eq!(table.status, 200, "{}", table.body);
+    assert_eq!(table.body, json!(expected));
+    assert_eq!(
+        table.asked[1..],
+        ["effort 02 to see /effort", "effort cc to see /effort"]
+    );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn one_item_whose_hook_fails_is_the_500_of_the_whole_list() -> TestResult {
+    let answer = listed("review", &[TASK, EFFORTLESS_TASK, PLANNED_TASK]).await?;
+
+    assert_refused(&answer, 500, "api.internal", None);
+
+    for kept_in in ["effort", &EFFORT.to_string(), "listed"] {
+        assert!(!answer.text.contains(kept_in), "{}", answer.text);
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_member_beside_no_id_is_absent_and_its_right_is_not_asked() -> TestResult {
+    let answer = listed("gather", &[TASK, PLANNED_TASK]).await?;
+    let [first, planned] = [TASK, PLANNED_TASK].map(|task| task.replace("/tasks/", ""));
+
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    assert_eq!(
+        answer.body,
+        json!([
+            { "estimates": [{ "taskId": first, "effort": EFFORT }, {}] },
+            { "estimates": [{ "taskId": planned }, {}] }
+        ])
+    );
+    assert_eq!(
+        answer.asked[1..],
+        ["02", "cc"].map(|task| format!("estimate {task} to see /estimates/*/effort"))
+    );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_member_whose_id_another_right_hides_is_absent_and_its_right_is_not_asked() -> TestResult
+{
+    let answer = listed("reveal", &[TASK, PLANNED_TASK]).await?;
+    let mut hidden = task_without_effort(PLANNED_TASK, "listed");
+
+    hidden.as_object_mut().ok_or("no object")?.remove("taskId");
+
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    assert_eq!(answer.body, json!([listed_task(TASK), hidden]));
+    assert_eq!(
+        answer.asked[1..],
+        [
+            "effort 02 to see /taskId",
+            "effort cc to see /taskId",
+            "effort 02 to see /effort"
+        ]
+    );
 
     Ok(())
 }
