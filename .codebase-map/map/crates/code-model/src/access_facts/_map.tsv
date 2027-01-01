@@ -1,9 +1,9 @@
 dir	crates/code-model/src/access_facts		
 file	crates/code-model/src/access_facts/held_members.rs	Whether the objects a contract names, or those a field pointer leads to, always have a member.
 sym	crates/code-model/src/access_facts/held_members.rs	EACH_VALUE	constant	pub		The segment of a field pointer that stands for each item of a list or each value of a map.
-sym	crates/code-model/src/access_facts/held_members.rs	every_held_has	function	private	3	The same for a value of `type_use`, in which `*` stands for each item of a list.
-sym	crates/code-model/src/access_facts/held_members.rs	every_holder_has	function	private	2	Whether every object in a value of the schema `schema_id` that holds the field `segments` lead to has the member `name`.
-sym	crates/code-model/src/access_facts/held_members.rs	has_holder_member	function	pub(super)		Whether every object that holds the field of `field_right` has the member `name`.
+sym	crates/code-model/src/access_facts/held_members.rs	add_held_holders	function	private	3	The same for a value of `type_use`, in which `*` stands for each item of a list.
+sym	crates/code-model/src/access_facts/held_members.rs	add_holders	function	private	2	Adds to `holders` the schema of each object in a value of the schema `schema_id` that declares the field `segments` lead to.
+sym	crates/code-model/src/access_facts/held_members.rs	has_holder_member	function	pub(super)		Whether every object that declares the field of `field_right` has the member `name` too.
 sym	crates/code-model/src/access_facts/held_members.rs	has_member	function	pub(super)	2	Whether every value of the schema `schema_id` has the member `name`.
 file	crates/code-model/src/access_facts/open_variant.rs	The variant of a union that sends a member without the restriction another variant puts on it.
 sym	crates/code-model/src/access_facts/open_variant.rs	open_variant	function	private	2	The variant of a union whose member at the end of `segments` below `schema_id` asks no right.

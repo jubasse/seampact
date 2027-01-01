@@ -8,49 +8,77 @@ use crate::type_mapping::is_nullable;
 /// The segment of a field pointer that stands for each item of a list or each value of a map.
 pub const EACH_VALUE: &str = "*";
 
-/// Whether every object that holds the field of `field_right` has the member `name`.
+/// Whether every object that declares the field of `field_right` has the member `name` too. The right
+/// is not asked of a variant of a union without that field.
 pub(super) fn has_holder_member(ir: &ContractIr, field_right: &FieldRight, name: &str) -> bool {
-    pointer_segments(&field_right.pointer)
-        .is_some_and(|segments| every_holder_has(ir, field_right.schema.as_str(), &segments, name))
+    let Some(segments) = pointer_segments(&field_right.pointer) else {
+        return false;
+    };
+    let mut holders = Vec::new();
+
+    add_holders(ir, field_right.schema.as_str(), &segments, &mut holders);
+
+    !holders.is_empty() && holders.iter().all(|holder| has_member(ir, holder, name))
 }
 
-/// Whether every object in a value of the schema `schema_id` that holds the field `segments` lead
-/// to has the member `name`.
-fn every_holder_has(ir: &ContractIr, schema_id: &str, segments: &[String], name: &str) -> bool {
+/// Adds to `holders` the schema of each object in a value of the schema `schema_id` that declares
+/// the field `segments` lead to.
+fn add_holders<'run>(
+    ir: &'run ContractIr,
+    schema_id: &'run str,
+    segments: &[String],
+    holders: &mut Vec<&'run str>,
+) {
     let Some((segment, rest)) = segments.split_first() else {
-        return false;
+        return;
     };
 
     match ir.schemas.get(schema_id) {
-        Some(Schema::Object(_)) if rest.is_empty() => has_member(ir, schema_id, name),
-        Some(Schema::Object(object)) => object
-            .properties
-            .iter()
-            .find(|property| property.name == *segment)
-            .is_some_and(|property| every_held_has(ir, &property.r#type, rest, name)),
-        Some(Schema::Map(map)) => {
-            segment == EACH_VALUE && every_held_has(ir, &map.values, rest, name)
+        Some(Schema::Object(object)) => {
+            let declared = object
+                .properties
+                .iter()
+                .find(|property| property.name == *segment);
+
+            match declared {
+                Some(_) if rest.is_empty() => holders.push(schema_id),
+                Some(property) => add_held_holders(ir, &property.r#type, rest, holders),
+                None => {}
+            }
         }
-        Some(Schema::Union(union)) => union
-            .variants
-            .iter()
-            .all(|variant| every_holder_has(ir, variant.schema.as_str(), segments, name)),
-        Some(Schema::Unknown(_)) | None => false,
+        Some(Schema::Map(map)) if segment == EACH_VALUE => {
+            add_held_holders(ir, &map.values, rest, holders);
+        }
+        Some(Schema::Union(union)) => {
+            for variant in &union.variants {
+                add_holders(ir, variant.schema.as_str(), segments, holders);
+            }
+        }
+        Some(Schema::Map(_) | Schema::Unknown(_)) | None => {}
     }
 }
 
 /// The same for a value of `type_use`, in which `*` stands for each item of a list.
-fn every_held_has(ir: &ContractIr, type_use: &TypeUse, segments: &[String], name: &str) -> bool {
+fn add_held_holders<'run>(
+    ir: &'run ContractIr,
+    type_use: &'run TypeUse,
+    segments: &[String],
+    holders: &mut Vec<&'run str>,
+) {
     match type_use {
-        TypeUse::Array(list) => segments.split_first().is_some_and(|(segment, rest)| {
-            segment == EACH_VALUE && every_held_has(ir, &list.items, rest, name)
-        }),
-        TypeUse::Ref(held) => every_holder_has(ir, held.schema.as_str(), segments, name),
+        TypeUse::Array(list) => {
+            if let Some((segment, rest)) = segments.split_first()
+                && segment == EACH_VALUE
+            {
+                add_held_holders(ir, &list.items, rest, holders);
+            }
+        }
+        TypeUse::Ref(held) => add_holders(ir, held.schema.as_str(), segments, holders),
         TypeUse::Scalar(_)
         | TypeUse::Enum(_)
         | TypeUse::Opaque(_)
         | TypeUse::File(_)
-        | TypeUse::Unknown(_) => false,
+        | TypeUse::Unknown(_) => {}
     }
 }
 

@@ -1251,6 +1251,57 @@ fn the_subject_of_a_right_is_a_pointer_when_an_object_of_a_reply_may_lack_it() -
     Ok(())
 }
 
+/// The ids `getTask` may ask its right of when it answers a task or a note, each with the type the hook is given: one the
+/// task always has, one it may lack, and one only the note has.
+const ENTRY_SUBJECTS: [(&str, &str); 3] = [
+    ("taskId", "string"),
+    ("ownerId", "*string"),
+    ("noteId", "*string"),
+];
+
+#[test]
+fn the_subject_of_a_right_is_a_pointer_only_when_a_holder_of_its_member_may_lack_it() -> TestResult
+{
+    let note = [property("noteId", &text(), &json!({}))];
+
+    for (body, pointer) in ENTRY_PLACES {
+        for (subject, type_text) in ENTRY_SUBJECTS {
+            let ir = reference_ir_with("tasks", |document| {
+                answer_every_written_form(document)?;
+                reject_stripped_fields(document)?;
+                answer_an_entry(document, &note, body, pointer)?;
+                json_items_at_mut(document, "/schemas/Task/properties")?.push(property(
+                    "ownerId",
+                    &text(),
+                    &json!({ "optional": true }),
+                ));
+                *json_at_mut(
+                    operation_mut(document, "getTask")?,
+                    "/fieldRights/0/subject/source/name",
+                )? = json!(subject);
+
+                Ok(())
+            })?;
+            let (files, refusals) = printed(&ir)?;
+
+            let request = files
+                .hooks
+                .split("type DecideRightTasksSeeEffortRequest struct {")
+                .nth(1)
+                .and_then(|after| after.split("\n}").next())
+                .ok_or("no request of the right")?;
+
+            assert_eq!(refusals, []);
+            assert!(
+                request.contains(&format!("\tSubjectID {type_text}\n")),
+                "{subject} of {body}: {request}"
+            );
+        }
+    }
+
+    Ok(())
+}
+
 /// Has the hook that decides the only right of `updateTask` told about a value of `source`.
 fn read_the_subject_from(document: &mut Value, source: &Value) -> TestResult {
     let update = operation_mut(document, "updateTask")?;

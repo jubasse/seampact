@@ -16,8 +16,8 @@ use seampact_target::{
 };
 use seampact_target_testing::{
     TestResult, add_object, add_paging_positions, assert_succeeds, cargo, cargo_doc, check_format,
-    copy_rust_lock_file, json_at_mut, operation_mut, property, reference, reference_ir,
-    reference_ir_with, reject_stripped_fields, text,
+    copy_rust_lock_file, json_at_mut, json_items_at_mut, operation_mut, property, reference,
+    reference_ir, reference_ir_with, reject_stripped_fields, text,
 };
 use serde_json::{Value, json};
 
@@ -1196,7 +1196,7 @@ fn other_task(task: &Value, other_effort: OtherEffort) -> TestResult<Value> {
     let mut other = task.clone();
 
     *json_at_mut(&mut other, "/id")? = json!("OtherTask");
-    *json_at_mut(&mut other, "/name/segments")? = json!(["otherTask"]);
+    *json_at_mut(&mut other, "/name/segments")? = json!(["other", "task"]);
 
     let properties = json_at_mut(&mut other, "/properties")?
         .as_array_mut()
@@ -1223,8 +1223,13 @@ fn other_task(task: &Value, other_effort: OtherEffort) -> TestResult<Value> {
     Ok(other)
 }
 
-/// `updateTask` answering the union `Entry` of `Task` and `OtherTask`, itself or in the items of the list of `Board`.
-fn update_task_union_ir(place: UnionPlace, other_effort: OtherEffort) -> TestResult<ContractIr> {
+/// `updateTask` answering the union `Entry` of `Task` and `OtherTask`, itself or in the items of the list of `Board`,
+/// after `edit`.
+fn update_task_union_ir(
+    place: UnionPlace,
+    other_effort: OtherEffort,
+    edit: impl FnOnce(&mut Value) -> TestResult,
+) -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let origin = json!({ "layer": "api", "pointer": "" });
         let other = other_task(json_at_mut(document, "/schemas/Task")?, other_effort)?;
@@ -1258,7 +1263,7 @@ fn update_task_union_ir(place: UnionPlace, other_effort: OtherEffort) -> TestRes
         *json_at_mut(&mut update_task, "/fieldRights/0/pointer")? = json!(pointer);
         *operations = vec![update_task];
 
-        Ok(())
+        edit(document)
     })
 }
 
@@ -1268,7 +1273,7 @@ fn a_member_of_a_reply_that_another_variant_leaves_open_is_refused_by_name() -> 
         (UnionPlace::Body, "/effort"),
         (UnionPlace::ItemOfAList, "/entries/*/effort"),
     ] {
-        let ir = update_task_union_ir(place, OtherEffort::Unrestricted)?;
+        let ir = update_task_union_ir(place, OtherEffort::Unrestricted, |_| Ok(()))?;
         let refusals: Vec<(String, String, String)> = router_refusals(&ir)?
             .into_iter()
             .filter(|refusal| refusal.operation.is_some())
@@ -1300,9 +1305,51 @@ fn a_member_of_a_reply_that_another_variant_leaves_open_is_refused_by_name() -> 
 fn a_member_of_a_reply_that_no_variant_leaves_open_is_accepted() -> TestResult {
     for place in [UnionPlace::Body, UnionPlace::ItemOfAList] {
         for other_effort in [OtherEffort::Restricted, OtherEffort::Absent] {
-            let ir = update_task_union_ir(place, other_effort)?;
+            let ir = update_task_union_ir(place, other_effort, |_| Ok(()))?;
 
             assert_eq!(refused_on(&ir, "updateTask")?, [], "{other_effort:?}");
+        }
+    }
+
+    Ok(())
+}
+
+/// The ids `updateTask` may ask its right of when it answers a task or another one without `effort`, each with the type
+/// the hook is given: one the task always has, one it may lack, and one only the other has.
+const UNION_SUBJECTS: [(&str, &str); 3] = [
+    ("taskId", "&'request str"),
+    ("ownerId", "Option<&'request str>"),
+    ("noteId", "Option<&'request str>"),
+];
+
+#[test]
+fn the_subject_of_a_right_is_optional_only_when_a_holder_of_its_member_may_lack_it() -> TestResult {
+    for place in [UnionPlace::Body, UnionPlace::ItemOfAList] {
+        for (subject, type_text) in UNION_SUBJECTS {
+            let ir = update_task_union_ir(place, OtherEffort::Absent, |document| {
+                json_items_at_mut(document, "/schemas/Task/properties")?.push(property(
+                    "ownerId",
+                    &text(),
+                    &json!({ "optional": true }),
+                ));
+                *json_at_mut(document, "/schemas/OtherTask/properties")? =
+                    json!([property("noteId", &text(), &json!({}))]);
+                *json_at_mut(document, "/operations/0/fieldRights/0/subject/source/name")? =
+                    json!(subject);
+
+                Ok(())
+            })?;
+            let hooks = generated_file(&ir, "hooks.rs")?;
+            let question = hooks
+                .split("pub struct DecideRightTasksSeeEffort<")
+                .nth(1)
+                .and_then(|after| after.split("\n}").next())
+                .ok_or("no question of the right")?;
+
+            assert!(
+                question.contains(&format!("pub subject_id: {type_text},")),
+                "{subject}: {question}"
+            );
         }
     }
 
