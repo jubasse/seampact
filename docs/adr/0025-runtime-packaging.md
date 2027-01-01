@@ -1,6 +1,6 @@
 # ADR 0025: Runtime packaging
 
-Status: accepted. Amended for 2.0.0 by [ADR 0031](0031-rust-core.md): the installed-runtime check (G2) runs in the binary.
+Status: accepted. Amended for 2.0.0 by [ADR 0031](0031-rust-core.md): the installed-runtime check (G2) runs in the binary. Amended for 0.1.0: the Maven group written `io.github.jubasse` here is `io.github.jubasse.seampact`; artifact and package names are unchanged.
 
 ## Context
 
