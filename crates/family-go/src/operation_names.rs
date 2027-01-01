@@ -5,7 +5,7 @@ use std::collections::HashSet;
 use indexmap::IndexMap;
 use seampact_code_model::{endpoints_owner, split_wire_name};
 use seampact_ir::{ContractIr, Operation, Param, Response};
-use seampact_naming::Role;
+use seampact_naming::{IdentifierOptions, Role};
 use seampact_plan::is_answered_by_boundary;
 use seampact_plan::server_forms::{Refusals, handler_headers, param_location};
 use seampact_target::{IrLocation, TargetFailure};
@@ -83,6 +83,7 @@ pub struct ResponseNames {
 /// name is left out.
 pub(crate) fn operation_names(
     ir: &ContractIr,
+    options: &IdentifierOptions,
     server: &mut NameScope,
     refusals: &mut Refusals,
 ) -> Result<IndexMap<String, OperationNames>, TargetFailure> {
@@ -94,6 +95,7 @@ pub(crate) fn operation_names(
             at: IrLocation::operation_location(index, operation.id.clone()),
             server,
             refusals,
+            options,
         };
 
         if let Some(operation_names) = types.names()? {
@@ -143,6 +145,7 @@ fn take_method_names(
 /// the operations without a resource. The names are taken from `server`.
 pub(crate) fn endpoints_interfaces(
     ir: &ContractIr,
+    options: &IdentifierOptions,
     server: &mut NameScope,
     refusals: &mut Refusals,
 ) -> Result<IndexMap<String, Vec<String>>, TargetFailure> {
@@ -168,7 +171,7 @@ pub(crate) fn endpoints_interfaces(
             continue;
         };
         let role = Role::Endpoints;
-        let written = wire_identifier(ENDPOINTS_KIND, &id, segments, role, &at, refusals)?;
+        let written = wire_identifier(options, ENDPOINTS_KIND, &id, segments, role, &at, refusals)?;
         let Some(interface) = written else {
             continue;
         };
@@ -186,6 +189,7 @@ pub(crate) fn endpoints_interfaces(
 /// The type of each error code of `ir`, taken from `server`.
 pub(crate) fn error_types(
     ir: &ContractIr,
+    options: &IdentifierOptions,
     server: &mut NameScope,
     refusals: &mut Refusals,
 ) -> Result<IndexMap<String, String>, TargetFailure> {
@@ -195,7 +199,15 @@ pub(crate) fn error_types(
         let code = code.as_str();
         let at = IrLocation::error_location(code);
         let segments = split_wire_name(code)?;
-        let written = wire_identifier(ERROR_KIND, code, segments, Role::Error, &at, refusals)?;
+        let written = wire_identifier(
+            options,
+            ERROR_KIND,
+            code,
+            segments,
+            Role::Error,
+            &at,
+            refusals,
+        )?;
 
         if let Some(type_name) = written {
             server.take(ERROR_KIND, &type_name, at, refusals);
@@ -207,6 +219,7 @@ pub(crate) fn error_types(
 }
 
 struct OperationTypes<'run> {
+    options: &'run IdentifierOptions,
     operation: &'run Operation,
     at: IrLocation,
     server: &'run mut NameScope,
@@ -241,7 +254,15 @@ impl OperationTypes<'_> {
         let segments = operation.name.segments.clone();
         let id = operation.id.as_str();
         let role = Role::Operation;
-        let method = wire_identifier(HANDLER_KIND, id, segments, role, &self.at, self.refusals)?;
+        let method = wire_identifier(
+            self.options,
+            HANDLER_KIND,
+            id,
+            segments,
+            role,
+            &self.at,
+            self.refusals,
+        )?;
         let Some(method) = method else {
             return Ok(None);
         };
@@ -293,7 +314,16 @@ impl OperationTypes<'_> {
         }
 
         let id = self.operation.id.as_str();
-        let written = status_identifier(kind, id, segments, role, status, &at, self.refusals)?;
+        let written = status_identifier(
+            self.options,
+            kind,
+            id,
+            segments,
+            role,
+            status,
+            &at,
+            self.refusals,
+        )?;
 
         if let Some(type_name) = &written {
             self.server.take(kind, type_name, at, self.refusals);
@@ -353,7 +383,7 @@ impl OperationTypes<'_> {
         let mut fields = FieldNames::default();
 
         for (member, at) in members {
-            fields.add(member_kind, member, at, self.refusals)?;
+            fields.add(self.options, member_kind, member, at, self.refusals)?;
         }
 
         let type_name = self.operation_type(kind, words, role)?;
@@ -405,7 +435,13 @@ impl OperationTypes<'_> {
             if header.derived_from.is_none() {
                 let place = at.below_index("headers", index);
 
-                fields.add(HEADER_KIND, &header.name, place, self.refusals)?;
+                fields.add(
+                    self.options,
+                    HEADER_KIND,
+                    &header.name,
+                    place,
+                    self.refusals,
+                )?;
             }
         }
 
@@ -423,13 +459,22 @@ struct FieldNames {
 impl FieldNames {
     fn add(
         &mut self,
+        options: &IdentifierOptions,
         kind: &'static str,
         wire_name: &str,
         at: IrLocation,
         refusals: &mut Refusals,
     ) -> Result<(), TargetFailure> {
         let segments = split_wire_name(wire_name)?;
-        let written = wire_identifier(kind, wire_name, segments, Role::Member, &at, refusals)?;
+        let written = wire_identifier(
+            options,
+            kind,
+            wire_name,
+            segments,
+            Role::Member,
+            &at,
+            refusals,
+        )?;
 
         if let Some(field) = written {
             self.scope.take(kind, &field, at, refusals);

@@ -7,6 +7,7 @@ mod printed_package;
 use printed_package::{MOUNT, Printed};
 use seampact_family_go::{ServerPackage, contract_tables, go_names};
 use seampact_ir::ContractIr;
+use seampact_naming::IdentifierOptions;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{
     FrameworkRouteAllowance, FrameworkRouteCheck, FrameworkRouteScope, Refusal, RouteCheckOrigin,
@@ -603,7 +604,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
 fn an_allowed_route_of_every_method_has_no_method_and_the_others_are_in_upper_case() -> TestResult {
     let ir = contract_with_every_call()?;
     let mut refusals = Refusals::new(TargetId::new("echo"));
-    let names = go_names(&ir, &mut refusals)?;
+    let names = go_names(&ir, &IdentifierOptions::default(), &mut refusals)?;
     let allowance = |method: &str, path: &str| FrameworkRouteAllowance {
         method: Some(method.to_owned()),
         path: path.to_owned(),

@@ -335,9 +335,11 @@ sym	crates/family-go/src/lib.rs	handlers_module	module	private
 sym	crates/family-go/src/lib.rs	hook_names	module	private		
 sym	crates/family-go/src/lib.rs	hooks_module	module	private		
 sym	crates/family-go/src/lib.rs	name_scope	module	private		
+sym	crates/family-go/src/lib.rs	naming_options	module	private		
 sym	crates/family-go/src/lib.rs	new_checks	module	private		
 sym	crates/family-go/src/lib.rs	operation_names	module	private		
 sym	crates/family-go/src/lib.rs	operations_module	module	private		
+sym	crates/family-go/src/lib.rs	package_place	module	private		
 sym	crates/family-go/src/lib.rs	reached_schemas	module	private		
 sym	crates/family-go/src/lib.rs	redaction	module	private		
 sym	crates/family-go/src/lib.rs	rules_module	module	private		
@@ -357,6 +359,15 @@ sym	crates/family-go/src/name_scope.rs	place_text	function	private	3	The place `
 sym	crates/family-go/src/name_scope.rs	planned_identifier	function	pub(crate)		The Go identifier of a name the contract plans; none when it is refused.
 sym	crates/family-go/src/name_scope.rs	status_identifier	function	pub(crate)	2	[`wire_identifier`], for a name that ends with the `status` of a response.
 sym	crates/family-go/src/name_scope.rs	wire_identifier	function	pub(crate)		The Go identifier of the item of `kind` the contract calls `wire_name`; none when it has no word, which is refused.
+file	crates/family-go/src/naming_options.rs	The options of a Go target that rename its identifiers: `suffixes` and `escape` (ADR 0007 section 5).
+sym	crates/family-go/src/naming_options.rs	ESCAPE_OPTION	constant	private		
+sym	crates/family-go/src/naming_options.rs	POSITION_MEMBER	constant	private		
+sym	crates/family-go/src/naming_options.rs	SUFFIXES_OPTION	constant	private		
+sym	crates/family-go/src/naming_options.rs	TEXT_MEMBER	constant	private		
+sym	crates/family-go/src/naming_options.rs	escape_of	function	private	2	
+sym	crates/family-go/src/naming_options.rs	identifier_options	function	pub		The naming the options of an entry ask for.
+sym	crates/family-go/src/naming_options.rs	refuse_value	function	private	6	
+sym	crates/family-go/src/naming_options.rs	suffixes_of	function	private	2	
 file	crates/family-go/src/new_checks.rs	What `New` refuses whatever the framework, as a declaration of the file that declares `New`.
 sym	crates/family-go/src/new_checks.rs	write_new_checks	function	pub		Writes `newProblems`, which `New` calls with the version of the generator.
 sym	crates/family-go/src/new_checks.rs	write_nil_check	function	private	4	Adds the problem `message` when `argument` is nil, or holds a nil pointer.
@@ -408,6 +419,14 @@ sym	crates/family-go/src/operations_module.rs	operations_module	function	pub		Th
 sym	crates/family-go/src/operations_module.rs	results	module	private		
 sym	crates/family-go/src/operations_module.rs	unwritten_members	module	private		
 sym	crates/family-go/src/operations_module.rs	write_part_copy	function	private	2	Writes the method that copies a part of an input with the statements `copies`.
+file	crates/family-go/src/package_place.rs	Where the package of an api goes: its name, and the output path the `go` command must not skip (ADR 0032 "The generated tree").
+sym	crates/family-go/src/package_place.rs	NAME_CODE	constant	private		The refusal code of a name no Go package takes.
+sym	crates/family-go/src/package_place.rs	OUTPUT_CODE	constant	private		The refusal code of an output path `./...` skips.
+sym	crates/family-go/src/package_place.rs	OUT_OPTION	constant	private		
+sym	crates/family-go/src/package_place.rs	PACKAGE_OPTION	constant	private		
+sym	crates/family-go/src/package_place.rs	is_package_identifier	function	private	2	
+sym	crates/family-go/src/package_place.rs	package_name	function	pub		The name of the package of the api of `ir`: the option `package`, else the api's segments joined.
+sym	crates/family-go/src/package_place.rs	refuse_skipped_output_path	function	pub		Refuses the output path `path_below_module`, written with `/` from the directory of `go.mod`, when `./...` skips one of its elements; tru...
 file	crates/family-go/src/reached_schemas.rs	The schemas that lead to a value of interest, by themselves or through others.
 sym	crates/family-go/src/reached_schemas.rs	ReachedSchemas	struct	pub(crate)		The ids of the schemas a search found.
 sym	crates/family-go/src/reached_schemas.rs	ReachedSchemas.contains	method	pub(crate)	2	

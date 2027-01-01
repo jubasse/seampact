@@ -5,7 +5,7 @@ use seampact_code_model::{
     RequirementMember, identity_of, requirement_declarations, scope_ids, split_wire_name,
 };
 use seampact_ir::{ContractIr, IdentityId, Name};
-use seampact_naming::Role;
+use seampact_naming::{IdentifierOptions, Role};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -84,6 +84,7 @@ impl HookNames {
 /// refused name is left out.
 pub(crate) fn hook_names(
     ir: &ContractIr,
+    options: &IdentifierOptions,
     server: &mut NameScope,
     refusals: &mut Refusals,
 ) -> Result<HookNames, TargetFailure> {
@@ -96,7 +97,7 @@ pub(crate) fn hook_names(
         .collect();
     let used_scopes: IndexSet<&str> = ir.operations.iter().flat_map(scope_ids).collect();
     let mut add = |hooks: &mut IndexMap<String, HookMethodNames>, hook: &NamedHook<'_>| {
-        let written = hook.names(server, refusals)?;
+        let written = hook.names(options, server, refusals)?;
 
         if let Some(written) = written {
             hooks.insert(hook.id.to_owned(), written);
@@ -143,13 +144,14 @@ pub(crate) fn hook_names(
         }
     }
 
-    names.scope_fields = scope_fields(&names.scopes, refusals)?;
+    names.scope_fields = scope_fields(options, &names.scopes, refusals)?;
 
     Ok(names)
 }
 
 /// The field of each of `scopes`; one a request has for something else is refused.
 fn scope_fields(
+    options: &IdentifierOptions,
     scopes: &IndexMap<String, HookMethodNames>,
     refusals: &mut Refusals,
 ) -> Result<IndexMap<String, String>, TargetFailure> {
@@ -158,7 +160,15 @@ fn scope_fields(
     for id in scopes.keys() {
         let at = IrLocation::root().below(&["scopes", id]);
         let segments = split_wire_name(id)?;
-        let written = wire_identifier(SCOPE_KIND, id, segments, Role::Member, &at, refusals)?;
+        let written = wire_identifier(
+            options,
+            SCOPE_KIND,
+            id,
+            segments,
+            Role::Member,
+            &at,
+            refusals,
+        )?;
         let Some(field) = written else {
             continue;
         };
@@ -207,6 +217,7 @@ impl<'run> NamedHook<'run> {
     /// Two hooks of one method are refused with their requests, named after it.
     fn names(
         &self,
+        options: &IdentifierOptions,
         server: &mut NameScope,
         refusals: &mut Refusals,
     ) -> Result<Option<HookMethodNames>, TargetFailure> {
@@ -224,7 +235,7 @@ impl<'run> NamedHook<'run> {
         }
 
         let role = Role::Operation;
-        let written = wire_identifier(HOOK_KIND, self.id, segments, role, &at, refusals)?;
+        let written = wire_identifier(options, HOOK_KIND, self.id, segments, role, &at, refusals)?;
 
         Ok(written.map(|method| {
             let request = format!("{method}{REQUEST_SUFFIX}");

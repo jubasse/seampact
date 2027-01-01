@@ -10,6 +10,7 @@ use seampact_family_go::{
     schemas_module, steps_module, write_new_checks,
 };
 use seampact_ir::{ContractIr, SchemaId};
+use seampact_naming::IdentifierOptions;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{FrameworkRouteCheck, Refusal, TargetId};
 use seampact_target_testing::TestResult;
@@ -65,7 +66,7 @@ impl Printed {
 /// The files of the server of `ir` written to `package`, and what the family refuses of it.
 pub fn printed(ir: &ContractIr, package: ServerPackage<'_>) -> TestResult<(Printed, Vec<Refusal>)> {
     let mut refusals = Refusals::new(TargetId::new("echo"));
-    let names = go_names(ir, &mut refusals)?;
+    let names = go_names(ir, &IdentifierOptions::default(), &mut refusals)?;
     let mut clones = CloneFunctions::new(ir, &names, package.schemas_path);
     let mut checks = CheckFunctions::new(ir, &names, package.schemas_path);
     let operations = operations_module(

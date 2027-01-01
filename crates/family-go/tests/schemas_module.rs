@@ -9,6 +9,7 @@ use seampact_family_go::{
     ReadFunctions, go_file, go_names, one_per_line, schemas_module, string_literal,
 };
 use seampact_ir::{ContractIr, Schema, TypeUse};
+use seampact_naming::IdentifierOptions;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
 use seampact_target_testing::agreement::TableRow;
@@ -26,7 +27,7 @@ const GENERATED_PACKAGES: &str = "github.com/jubasse/seampact/go/familytest/gene
 
 fn printed_schemas(ir: &ContractIr) -> TestResult<(String, Vec<Refusal>)> {
     let mut refusals = Refusals::new(TargetId::new("echo"));
-    let names = go_names(ir, &mut refusals)?;
+    let names = go_names(ir, &IdentifierOptions::default(), &mut refusals)?;
     let file = schemas_module(ir, &names, &mut refusals);
 
     Ok((file, refusals.into_refusals()))
@@ -453,7 +454,11 @@ fn the_committed_schemas_have_every_presence() -> TestResult {
 /// the tests of `go/familytest` call it, and it calls the unexported ones.
 fn printed_walks(ir: &ContractIr, directory: &str) -> TestResult<String> {
     let schemas_path = format!("{GENERATED_PACKAGES}/{directory}/schemas");
-    let names = go_names(ir, &mut Refusals::new(TargetId::new("echo")))?;
+    let names = go_names(
+        ir,
+        &IdentifierOptions::default(),
+        &mut Refusals::new(TargetId::new("echo")),
+    )?;
     let mut clones = CloneFunctions::new(ir, &names, &schemas_path);
     let mut checks = CheckFunctions::new(ir, &names, &schemas_path);
     let mut imports = GoImports::default();
@@ -514,7 +519,7 @@ fn printed_reads(ir: &ContractIr, directory: &str) -> TestResult<(String, Vec<Re
     let schemas_path = format!("{GENERATED_PACKAGES}/{directory}/schemas");
     let checked = CheckedTypes::new(ir);
     let mut refusals = Refusals::new(TargetId::new("echo"));
-    let names = go_names(ir, &mut refusals)?;
+    let names = go_names(ir, &IdentifierOptions::default(), &mut refusals)?;
     let mut reads = ReadFunctions::try_new(ir, &names, &schemas_path, &mut refusals)?;
     let mut imports = GoImports::default();
     let mut writer = GoWriter::new();

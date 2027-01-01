@@ -79,7 +79,7 @@ internal/generated/server/tasks/
 
 Schemas have their own package because a schema and an operation type may share a name: the reference contract has a schema `GetTasksBatchInput` beside the operation's.
 
-The package name is the api's segments joined in lowercase (`tasks`, `tasksservice`); the option `package` renames it. A name that is a Go keyword, `main` or starts with a digit is refused (`package.name.unsupported`). An app with its own `tasks` package imports this one under an alias.
+The package name is the api's segments joined in lowercase (`tasks`, `tasksservice`); the option `package` renames it. A name that is a Go keyword, `main`, `_` or no Go identifier, as one that starts with a digit, is refused (`package.name.unsupported`). An app with its own `tasks` package imports this one under an alias.
 
 The `go` command skips directories whose name starts with `_` or `.` in `./...`, so `go vet ./...` and `go test ./...` would never see the default `__generated__` (ADR 0011). A Go entry whose output path holds such an element, or `testdata` or `vendor`, is refused (`out.package.unsupported`); `seampact init` writes `outDir: internal/generated`.
 
@@ -470,7 +470,7 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | gin | a segment mixing a parameter and text (`{id}:cancel`), on which gin panics | `path.segment.mixed.unsupported` | `/{id}/cancel` |
 | echo | a mixed segment other than `{param}:text`, the one shape probed | `path.segment.mixed.unsupported` | a segment of its own |
 | both | a literal `*`, which neither router can escape | `path.segment.literal.unsupported` | rename the segment |
-| both | a package name that is a Go keyword, `main` or starts with a digit | `package.name.unsupported` | the option `package` |
+| both | a package name that is a Go keyword, `main`, `_` or no Go identifier (a leading digit, a `-`) | `package.name.unsupported` | the option `package` |
 | both | an output path `./...` skips | `out.package.unsupported` | `outDir: internal/generated` |
 | both | two identifiers equal in one package, struct or interface ("Names and format") | `name.collision` | rename one |
 | both | a member or a union tag whose wire name holds a comma, a quote, a backtick or a backslash, or is `-`: `encoding/json/v2` cannot read it in a tag | `member.name.unsupported` | rename the member |

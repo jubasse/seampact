@@ -67,6 +67,7 @@ fn place_text(at: &IrLocation) -> String {
 
 /// The Go identifier of a name the contract plans; none when it is refused.
 pub(crate) fn planned_identifier(
+    options: &IdentifierOptions,
     name: &IrName,
     at: &IrLocation,
     refusals: &mut Refusals,
@@ -77,7 +78,7 @@ pub(crate) fn planned_identifier(
         return None;
     };
 
-    match go_identifier(name.segments.clone(), role, name.status) {
+    match go_identifier(options, name.segments.clone(), role, name.status) {
         Ok(written) => written,
         Err(error) => {
             refusals.inconsistent(
@@ -93,6 +94,7 @@ pub(crate) fn planned_identifier(
 
 /// The Go identifier of the item of `kind` the contract calls `wire_name`; none when it has no word, which is refused.
 pub(crate) fn wire_identifier(
+    options: &IdentifierOptions,
     kind: &str,
     wire_name: &str,
     segments: Vec<String>,
@@ -100,11 +102,12 @@ pub(crate) fn wire_identifier(
     at: &IrLocation,
     refusals: &mut Refusals,
 ) -> Result<Option<String>, TargetFailure> {
-    status_identifier(kind, wire_name, segments, role, None, at, refusals)
+    status_identifier(options, kind, wire_name, segments, role, None, at, refusals)
 }
 
 /// [`wire_identifier`], for a name that ends with the `status` of a response.
 pub(crate) fn status_identifier(
+    options: &IdentifierOptions,
     kind: &str,
     wire_name: &str,
     segments: Vec<String>,
@@ -123,13 +126,14 @@ pub(crate) fn status_identifier(
         return Ok(None);
     }
 
-    let written = go_identifier(segments, role, status)
+    let written = go_identifier(options, segments, role, status)
         .map_err(|error| InternalError::new(error.to_string()))?;
 
     Ok(written)
 }
 
 fn go_identifier(
+    options: &IdentifierOptions,
     segments: Vec<String>,
     role: Role,
     status: Option<i64>,
@@ -140,5 +144,5 @@ fn go_identifier(
         status,
     };
 
-    identifier(&name, Language::Go, &IdentifierOptions::default())
+    identifier(&name, Language::Go, options)
 }
