@@ -294,6 +294,8 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | Several unknown keys in one object | in alphabetical order | in the order sent |
 | The keys of a `table` answer | in alphabetical order, from a `BTreeMap` | in the order of the handler |
 | The members of an error body, of a page body and of a success inside an envelope of its format | in alphabetical order, from a sorted `serde_json::Map`, unless the app enables `preserve_order` | in the order of the format's or the paging style's template |
+| A count or a record number of a page past 2^53, in its body and headers; one past `i64` | exact; left out, with what follows from it | a rounded double |
+| The link to a next page number or offset past 2^53 - 1, which the route refuses | no `next` | a link Node rounds, such as to the page itself |
 | `Content-Type` of a success whose media ends in `+json` | the contract's media | `application/json` |
 | A text where a list with `minItems` goes | the rule `type` | `type`, then `minLength` when the text has fewer characters |
 

@@ -7,6 +7,7 @@ use serde_json::{Map, Value};
 
 use crate::failure::Failure;
 use crate::headers::Headers;
+use crate::input_value::MAX_SAFE_INTEGER;
 use crate::page_contract::{PageContract, PageFacts, PagePosition, UrlRole};
 use crate::query;
 use crate::reply::Reply;
@@ -224,7 +225,10 @@ impl PageContract {
             to: item_count.and_then(|count| offset?.checked_add(count)),
             first: position_at(0).map(url_with),
             previous: previous_position.map(url_with),
-            next: next_position.filter(|_| has_next).map(url_with),
+            // A route refuses a position past 2^53 - 1, so no page links to one.
+            next: next_position
+                .filter(|position| has_next && *position <= MAX_SAFE_INTEGER)
+                .map(url_with),
             last: last_position.map(url_with),
         })
     }

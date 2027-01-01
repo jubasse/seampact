@@ -702,6 +702,55 @@ fn a_position_the_arithmetic_cannot_hold_has_no_next_page() -> Result<(), Failur
     Ok(())
 }
 
+/// A route refuses a position past 2^53 - 1, so no page links to one; Node writes a rounded number there.
+#[test]
+fn no_next_link_leads_past_the_largest_safe_integer() -> Result<(), Failure> {
+    let cases = [
+        (
+            &PAGES,
+            "size=1&page=9007199254740990",
+            json!({ "size": 1, "page": 9_007_199_254_740_990_i64 }),
+            true,
+        ),
+        (
+            &PAGES,
+            "size=1&page=9007199254740991",
+            json!({ "size": 1, "page": 9_007_199_254_740_991_i64 }),
+            false,
+        ),
+        (
+            &OFFSET,
+            "limit=2&offset=9007199254740989",
+            json!({ "limit": 2, "offset": 9_007_199_254_740_989_i64 }),
+            true,
+        ),
+        (
+            &OFFSET,
+            "limit=2&offset=9007199254740990",
+            json!({ "limit": 2, "offset": 9_007_199_254_740_990_i64 }),
+            false,
+        ),
+    ];
+
+    for (contract, raw_query, query, has_next) in cases {
+        let (body, link) = Asked {
+            raw_query,
+            query,
+            item_count: 1,
+            facts: PageFacts {
+                more: Some(true),
+                ..PageFacts::default()
+            },
+        }
+        .rendered(contract)?;
+
+        assert_eq!(body.get("next").is_some(), has_next, "{raw_query}");
+        assert_eq!(link.contains("rel=\"next\""), has_next, "{raw_query}");
+    }
+
+    Ok(())
+}
+
 #[test]
 fn a_position_or_a_limit_too_large_to_read_leaves_out_what_follows_from_it() -> Result<(), Failure>
 {
