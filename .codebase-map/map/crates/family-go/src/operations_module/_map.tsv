@@ -27,3 +27,7 @@ sym	crates/family-go/src/operations_module/results.rs	header_text	function	priva
 sym	crates/family-go/src/operations_module/results.rs	result_method	function	pub(crate)	2	The unexported method that turns a success of the type `result` into a reply.
 sym	crates/family-go/src/operations_module/results.rs	sent_body	function	private	2	
 sym	crates/family-go/src/operations_module/results.rs	write_restricted_body	function	private	2	Writes the variable of the restricted body, once the contract allows the one of the handler.
+file	crates/family-go/src/operations_module/unwritten_members.rs	The members of the contract the family writes nothing of, refused by name.
+sym	crates/family-go/src/operations_module/unwritten_members.rs	WAITING_FORMS	constant	private		The forms the family has no step for yet, each arriving as on the axum target.
+sym	crates/family-go/src/operations_module/unwritten_members.rs	refuse_unwritten_api_members	function	pub(super)		Refuses the members of the api the family writes nothing of.
+sym	crates/family-go/src/operations_module/unwritten_members.rs	refuse_unwritten_members	function	pub(super)		Refuses the members of `operation` the family writes nothing of.

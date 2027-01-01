@@ -3,9 +3,11 @@
 
 mod derived_headers;
 mod results;
+mod unwritten_members;
 
 pub(crate) use self::derived_headers::{derived_headers, links_to_successor};
 pub(crate) use self::results::result_method;
+use self::unwritten_members::{refuse_unwritten_api_members, refuse_unwritten_members};
 
 use seampact_code_model::{access_identity, principal_schema};
 use seampact_ir::{Access, ContractIr, Operation, Param};
@@ -70,10 +72,12 @@ pub fn operations_module<'run>(
     };
 
     module.operation_ids(names);
+    refuse_unwritten_api_members(ir, module.refusals);
 
     for (index, operation) in ir.operations.iter().enumerate() {
         let at = IrLocation::operation_location(index, operation.id.clone());
 
+        refuse_unwritten_members(operation, &at, module.refusals);
         refuse_stripped_fields(operation, &at, module.refusals);
         refuse_restricted_sort_keys(operation, &at, module.refusals);
 

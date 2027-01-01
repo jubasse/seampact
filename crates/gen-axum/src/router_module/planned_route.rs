@@ -21,7 +21,11 @@ use seampact_target::IrLocation;
 use super::access_steps::{AccessPlan, AccessStep};
 
 /// The members the router has no step for yet that the other native targets refuse too.
-const WAITING_MEMBERS: [FormRelease; 4] = [
+const WAITING_MEMBERS: [FormRelease; 5] = [
+    FormRelease {
+        form: PendingForm::AbsoluteUrls,
+        arrival: FormArrival::Later(Delivery::LaterRelease),
+    },
     FormRelease {
         form: PendingForm::AbsoluteUrls,
         arrival: FormArrival::Later(Delivery::LaterRelease),

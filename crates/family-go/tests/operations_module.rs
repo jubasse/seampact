@@ -797,13 +797,28 @@ fn show_the_state_of_tasks_to_guests(document: &mut Value) -> TestResult {
 
 /// The reference contract, with each presence of a parameter, a secret in each part of a call, an anonymous caller, and
 /// a list and a table of values that Go does not check by itself.
+/// Answers every written form, without the members of the reference contract Go has no step for yet.
+fn answer_every_form_go_writes(document: &mut Value) -> TestResult {
+    answer_every_written_form(document)?;
+
+    for (id, member) in [("listTasks", "filteredBy"), ("searchTasks", "budgetMs")] {
+        operation_mut(document, id)?
+            .as_object_mut()
+            .ok_or("the operation is no object")?
+            .remove(member)
+            .ok_or_else(|| format!("{id} has no {member}"))?;
+    }
+
+    Ok(())
+}
+
 fn contract_with_every_call() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let secret = with_members(text(), &json!({ "sensitive": true }));
         let date_time = with_members(text(), &json!({ "format": "date-time" }));
         let labels = json!({ "kind": "array", "items": text() });
 
-        answer_every_written_form(document)?;
+        answer_every_form_go_writes(document)?;
         reject_stripped_fields(document)?;
         envelope_the_items_and_deprecate_the_cached_operation(document)?;
         add_object(
@@ -918,7 +933,7 @@ fn the_committed_package_has_every_call() -> TestResult {
 /// The refusals of the reference contract after `edit`, as sorted texts.
 fn refused(edit: impl FnOnce(&mut Value) -> TestResult) -> TestResult<Vec<String>> {
     let ir = reference_ir_with("tasks", |document| {
-        answer_every_written_form(document)?;
+        answer_every_form_go_writes(document)?;
         reject_stripped_fields(document)?;
         edit(document)
     })?;
@@ -1261,7 +1276,7 @@ fn a_member_of_a_reply_that_the_other_variant_lacks_is_accepted() -> TestResult 
 #[test]
 fn the_subject_of_a_right_is_a_pointer_when_an_object_of_a_reply_may_lack_it() -> TestResult {
     let ir = reference_ir_with("tasks", |document| {
-        answer_every_written_form(document)?;
+        answer_every_form_go_writes(document)?;
         reject_stripped_fields(document)?;
         json_items_at_mut(document, "/schemas/Task/properties")?.push(property(
             "ownerId",
@@ -1308,7 +1323,7 @@ fn the_subject_of_a_right_is_a_pointer_only_when_a_holder_of_its_member_may_lack
     for (body, pointer) in ENTRY_PLACES {
         for (subject, type_text) in ENTRY_SUBJECTS {
             let ir = reference_ir_with("tasks", |document| {
-                answer_every_written_form(document)?;
+                answer_every_form_go_writes(document)?;
                 reject_stripped_fields(document)?;
                 answer_an_entry(document, &note, body, pointer)?;
                 json_items_at_mut(document, "/schemas/Task/properties")?.push(property(
@@ -1438,7 +1453,7 @@ fn a_member_of_a_caller_who_may_be_absent_is_refused() -> TestResult {
 fn an_identity_whose_every_denial_makes_a_guest_has_the_code_of_a_refused_credential() -> TestResult
 {
     let ir = reference_ir_with("tasks", |document| {
-        answer_every_written_form(document)?;
+        answer_every_form_go_writes(document)?;
         reject_stripped_fields(document)?;
 
         let visitor = with_members(
@@ -1562,7 +1577,7 @@ fn a_hook_asked_with_values_of_two_types_is_refused() -> TestResult {
 #[test]
 fn a_relay_has_no_rules() -> TestResult {
     let ir = reference_ir_with("tasks", |document| {
-        answer_every_written_form(document)?;
+        answer_every_form_go_writes(document)?;
 
         let creation = operation_mut(document, "createTask")?;
 
@@ -1604,4 +1619,89 @@ fn a_right_no_guest_is_asked_for_always_has_a_caller() -> TestResult {
     );
 
     Ok(())
+}
+
+#[test]
+fn the_members_no_step_writes_are_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        answer_every_written_form(document)?;
+        reject_stripped_fields(document)?;
+        add_the_members_no_step_writes(document, "getDraft")
+    })?;
+    let (_, refusals) = printed(&ir)?;
+
+    assert_eq!(
+        refused_places(&refusals),
+        [
+            "/api/wire/urls urls.absolute.unsupported",
+            "/extensionKeys extensionKeys.unsupported",
+            "getDraft deadlineHeader deadline.unsupported",
+            "getDraft degradable degradable.unsupported",
+            "getDraft features features.unsupported",
+            "getDraft filteredBy filteredBy.unsupported",
+            "getDraft principalRequires principalRequires.unsupported",
+            "getDraft relays relays.unsupported",
+            "getDraft upstream upstream.unsupported",
+            "listTasks filteredBy filteredBy.unsupported",
+            "searchTasks budgetMs deadline.unsupported",
+        ]
+    );
+
+    Ok(())
+}
+
+/// Adds to the operation `id` and to the api each member of the contract the family writes nothing of.
+fn add_the_members_no_step_writes(document: &mut Value, id: &str) -> TestResult {
+    let operation = operation_mut(document, id)?;
+    let origin = json!({ "layer": "api", "pointer": "/x" });
+
+    *operation = with_members(
+        operation.clone(),
+        &json!({
+            "principalRequires": [{ "field": "verified", "origin": origin }],
+            "upstream": ["billing"],
+            "features": ["exports"],
+            "degradable": { "paths": ["/title"], "origin": origin },
+            "filteredBy": "tasks.seeEffort",
+            "relays": { "api": "tasks", "id": "createTask", "kind": "httpOperation" },
+            "deadlineHeader": "X-Deadline",
+        }),
+    );
+    document["extensionKeys"] = json!({
+        "rank": {
+            "id": "rank",
+            "prefix": "acme",
+            "key": "rank",
+            "schema": scalar("integer"),
+            "places": [],
+            "origin": origin,
+        },
+    });
+    document["api"]["wire"]["urls"] = json!("absolute");
+
+    Ok(())
+}
+
+/// Where each refusal is and its code, sorted: the operation and its member, or the member of the api.
+fn refused_places(refusals: &[Refusal]) -> Vec<String> {
+    let mut places: Vec<String> = refusals
+        .iter()
+        .map(|refusal| {
+            let member = refusal.member.as_deref().unwrap_or_default();
+            let code = refusal.code.as_str();
+
+            match &refusal.operation {
+                Some(operation) => {
+                    let name = member.rsplit('/').next().unwrap_or_default();
+
+                    format!("{} {name} {code}", operation.as_str())
+                }
+                None => format!("{member} {code}"),
+            }
+        })
+        .collect();
+
+    places.sort_unstable();
+
+    places
 }
