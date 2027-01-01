@@ -69,6 +69,7 @@ sym	crates/plan/src/server_forms/member_route.rs	member_route_below	function	pri
 file	crates/plan/src/server_forms/operation_member_refusals.rs	The members of one operation a native target refuses by name: those a release of the target still lists, and those no reference contract ...
 sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_after_one_zero_members	function	pub		Refuses each member of `operation` no boundary runtime of the reference contract runs, and answers whether it refused none.
 sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_filtered_list	function	pub		Refuses a list of `operation` filtered by a right, and answers whether it has none.
+sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_principal_bindings	function	pub		Refuses the principal bindings of `operation`, which only the Go targets write, and answers whether it has none.
 sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_waiting_members	function	pub		Refuses each member of `operation` whose form `releases` lists, and answers whether it refused none.
 file	crates/plan/src/server_forms/param_location.rs	The place of a parameter a plan has taken out of the list that declares it.
 sym	crates/plan/src/server_forms/param_location.rs	param_location	function	pub		The place of `param`, one of the parameters `declared` at `at`.

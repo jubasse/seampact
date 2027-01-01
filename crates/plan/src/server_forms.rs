@@ -36,7 +36,8 @@ pub use kept_forms::{
     plan_kept_forms, plan_kept_forms_with_reading,
 };
 pub use operation_member_refusals::{
-    refuse_after_one_zero_members, refuse_filtered_list, refuse_waiting_members,
+    refuse_after_one_zero_members, refuse_filtered_list, refuse_principal_bindings,
+    refuse_waiting_members,
 };
 pub use param_location::param_location;
 pub use pending_form::{Delivery, FormArrival, FormRelease, PendingForm, refuse_pending_form};

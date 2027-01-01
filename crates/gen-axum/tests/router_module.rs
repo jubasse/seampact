@@ -1598,3 +1598,28 @@ fn a_right_no_guest_is_asked_for_always_has_a_caller() -> TestResult {
 
     Ok(())
 }
+
+#[test]
+fn a_principal_binding_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let draft = operation_mut(document, "getDraft")?;
+
+        draft["bindings"] = json!([{
+            "from": { "in": "path", "name": "id" },
+            "to": { "in": "principal", "name": "profileId" },
+            "origin": { "layer": "api", "pointer": "/bindings/0" },
+        }]);
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        refused_on(&ir, "getDraft")?,
+        [(
+            "bindings.unsupported".to_owned(),
+            "/operations/5/bindings".to_owned()
+        )]
+    );
+
+    Ok(())
+}

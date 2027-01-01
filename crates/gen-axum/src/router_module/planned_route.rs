@@ -14,7 +14,7 @@ use seampact_plan::paging::paging_entry;
 use seampact_plan::server_forms::{
     Delivery, FormArrival, FormRelease, OPERATION_FIX, PendingForm, Refusals, is_signed,
     refuse_after_one_zero_members, refuse_api_members, refuse_filtered_list,
-    refuse_waiting_members,
+    refuse_principal_bindings, refuse_waiting_members,
 };
 use seampact_target::IrLocation;
 
@@ -237,12 +237,14 @@ fn refuse_waiting_forms(
     let has_no_filter = refuse_filtered_list(operation, at, refusals);
     let has_no_waiting_member = refuse_waiting_members(&WAITING_MEMBERS, operation, at, refusals);
     let has_no_later_member = refuse_after_one_zero_members(operation, at, refusals);
+    let has_no_binding = refuse_principal_bindings(operation, at, refusals);
     let has_no_unread_member = refuse_unread_members(ir, operation, at, refusals);
 
     is_served
         && has_no_filter
         && has_no_waiting_member
         && has_no_later_member
+        && has_no_binding
         && has_no_unread_member
 }
 
