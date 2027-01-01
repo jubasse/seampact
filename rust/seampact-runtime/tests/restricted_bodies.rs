@@ -8,6 +8,9 @@ use serde_json::{Value, json};
 
 static FORBIDDEN: ErrorContract = ErrorContract::new("api.forbidden", 403, "forbidden");
 
+/// The schema the pointers of the tests start at.
+const SCHEMA: &str = "Task";
+
 fn bytes_of(body: &RestrictedBody) -> Result<Value, BoxError> {
     let reply = JsonResponse::new(200, "application/json").reply(Headers::new(), "/", body)?;
 
@@ -21,10 +24,17 @@ fn projected(
     pointer: &str,
     denied: &[&str],
 ) -> Result<(Value, Vec<String>), BoxError> {
-    let mut restricted = RestrictedBody::new(body)?;
+    settled(RestrictedBody::new(SCHEMA, body)?, pointer, denied)
+}
+
+fn settled(
+    mut restricted: RestrictedBody,
+    pointer: &str,
+    denied: &[&str],
+) -> Result<(Value, Vec<String>), BoxError> {
     let mut asked = Vec::new();
 
-    for holder in restricted.holders(pointer) {
+    for holder in restricted.holders(SCHEMA, pointer) {
         let Some(id) = restricted.subject(&holder, "id").map(str::to_owned) else {
             restricted.hide(&holder);
 
@@ -89,7 +99,11 @@ fn a_member_is_decided_in_each_item_of_a_list_and_each_value_of_a_map() -> Resul
 
     for (body, pointer, expected) in [
         (items.clone(), "/effort", kept.clone()),
-        (items.clone(), "/*/effort", kept.clone()),
+        (
+            json!([{ "x": items[0], "y": items[1] }]),
+            "/*/effort",
+            json!([{ "x": kept[0], "y": kept[1] }]),
+        ),
         (json!([items]), "/effort", json!([kept])),
         (
             json!({ "items": items, "effort": 9 }),
@@ -107,6 +121,37 @@ fn a_member_is_decided_in_each_item_of_a_list_and_each_value_of_a_map() -> Resul
             (expected, asked.clone()),
             "{pointer} in {body}"
         );
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_member_is_decided_in_each_value_of_a_table() -> Result<(), BoxError> {
+    let table = json!({ "effort": { "id": "a", "effort": 1 }, "x/y~": { "id": "b", "effort": 2 } });
+    let asked = vec!["a".to_owned(), "b".to_owned()];
+
+    assert_eq!(
+        settled(RestrictedBody::table(SCHEMA, &table)?, "/effort", &["b"])?,
+        (
+            json!({ "effort": { "id": "a", "effort": 1 }, "x/y~": { "id": "b" } }),
+            asked
+        )
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_body_of_another_schema_has_no_holder() -> Result<(), BoxError> {
+    let task = json!({ "id": "a", "effort": 1 });
+
+    for body in [
+        RestrictedBody::new("Summary", &task)?,
+        RestrictedBody::table("Summary", &json!({ "a": task }))?,
+        RestrictedBody::unrestricted(&task)?,
+    ] {
+        assert!(body.holders(SCHEMA, "/effort").is_empty());
     }
 
     Ok(())
@@ -146,8 +191,8 @@ fn a_hook_that_fails_is_the_unexpected_failure_even_as_a_denial() -> Result<(), 
         Decision::Internal("the rights are gone".into()),
         Decision::Deny(Failure::unexpected("the rights are gone")),
     ] {
-        let mut body = RestrictedBody::new(&json!({ "effort": 1 }))?;
-        let holders = body.holders("/effort");
+        let mut body = RestrictedBody::new(SCHEMA, &json!({ "effort": 1 }))?;
+        let holders = body.holders(SCHEMA, "/effort");
         let [holder] = holders.as_slice() else {
             return Err("not one holder".into());
         };
@@ -160,8 +205,8 @@ fn a_hook_that_fails_is_the_unexpected_failure_even_as_a_denial() -> Result<(), 
 
 #[test]
 fn debug_shows_nothing_of_the_body() -> Result<(), BoxError> {
-    let body = RestrictedBody::new(&json!({ "secret key": { "effort": "secret" } }))?;
-    let text = format!("{body:?} {:?}", body.holders("/*/effort"));
+    let body = RestrictedBody::new(SCHEMA, &json!({ "secret key": { "effort": "secret" } }))?;
+    let text = format!("{body:?} {:?}", body.holders(SCHEMA, "/*/effort"));
 
     assert!(!text.contains("secret"), "{text}");
     assert!(text.contains("effort"), "{text}");

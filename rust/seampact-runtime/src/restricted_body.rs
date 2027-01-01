@@ -15,7 +15,16 @@ const EACH_VALUE: &str = "*";
 ///
 /// The app's own value is never changed. `Debug` shows nothing of it.
 pub struct RestrictedBody {
+    root: BodyRoot,
     value: Value,
+}
+
+/// Where the schema the rights name starts in a body. A list of its values is entered in each case.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum BodyRoot {
+    Schema(&'static str),
+    TableOf(&'static str),
+    Unrestricted,
 }
 
 /// An object of a [`RestrictedBody`] that has a restricted member, so that the right has to be decided.
@@ -27,27 +36,61 @@ pub struct RestrictedHolder {
 }
 
 impl RestrictedBody {
-    /// The JSON of `payload`.
+    /// The JSON of `payload`, a value of `schema` or a list of them.
     ///
     /// # Errors
     ///
     /// The unexpected failure of a payload that is not JSON.
-    pub fn new(payload: &impl Serialize) -> Result<Self, Failure> {
-        serde_json::to_value(payload)
-            .map(|value| Self { value })
-            .map_err(Failure::unexpected)
+    pub fn new(schema: &'static str, payload: &impl Serialize) -> Result<Self, Failure> {
+        Self::of(BodyRoot::Schema(schema), payload)
     }
 
-    /// The objects that have the member at the field pointer `pointer`, `null` included, in their order.
+    /// The JSON of `payload`, values of `schema` by their key.
     ///
-    /// `*` stands for each item of a list or value of a map. The pointer starts at the schema of the body, so it holds
-    /// in each item when the body is a list of it.
+    /// # Errors
+    ///
+    /// The unexpected failure of a payload that is not JSON.
+    pub fn table(schema: &'static str, payload: &impl Serialize) -> Result<Self, Failure> {
+        Self::of(BodyRoot::TableOf(schema), payload)
+    }
+
+    /// The JSON of `payload`, the body of a status no right of the operation restricts.
+    ///
+    /// # Errors
+    ///
+    /// The unexpected failure of a payload that is not JSON.
+    pub fn unrestricted(payload: &impl Serialize) -> Result<Self, Failure> {
+        Self::of(BodyRoot::Unrestricted, payload)
+    }
+
+    fn of(root: BodyRoot, payload: &impl Serialize) -> Result<Self, Failure> {
+        let value = serde_json::to_value(payload).map_err(Failure::unexpected)?;
+
+        Ok(Self { root, value })
+    }
+
+    /// The objects that have the member at the field pointer `pointer` of `schema`, `null` included, in their order.
+    ///
+    /// None when the body is of another schema. `*` stands for each item of a list or value of a map. The pointer
+    /// starts at the schema, so it holds in each item of a list or a table of it.
     #[must_use]
-    pub fn holders(&self, pointer: &str) -> Vec<RestrictedHolder> {
+    pub fn holders(&self, schema: &str, pointer: &str) -> Vec<RestrictedHolder> {
         let segments: Vec<String> = pointer.split('/').skip(1).map(unescaped).collect();
         let mut holders = Vec::new();
 
-        add_holders(&mut holders, &self.value, &segments, String::new());
+        match (self.root, &self.value) {
+            (BodyRoot::Schema(id), body) if id == schema => {
+                add_root_holders(&mut holders, body, &segments, String::new());
+            }
+            (BodyRoot::TableOf(id), Value::Object(entries)) if id == schema => {
+                for (key, entry) in entries {
+                    let at = format!("/{}", escaped(key));
+
+                    add_root_holders(&mut holders, entry, &segments, at);
+                }
+            }
+            _ => {}
+        }
 
         holders
     }
@@ -110,6 +153,24 @@ impl fmt::Debug for RestrictedHolder {
             .debug_struct("RestrictedHolder")
             .field("member", &self.member)
             .finish_non_exhaustive()
+    }
+}
+
+/// Adds the holders of each value of the schema in `value`, a list of them or one. No segment stands for such a list.
+fn add_root_holders(
+    holders: &mut Vec<RestrictedHolder>,
+    value: &Value,
+    segments: &[String],
+    at: String,
+) {
+    let Value::Array(items) = value else {
+        add_holders(holders, value, segments, at);
+
+        return;
+    };
+
+    for (index, item) in items.iter().enumerate() {
+        add_root_holders(holders, item, segments, format!("{at}/{index}"));
     }
 }
 
