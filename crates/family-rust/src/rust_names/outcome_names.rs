@@ -2,7 +2,7 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::split_wire_name;
-use seampact_ir::{ContractIr, Operation, Response};
+use seampact_ir::{ContractIr, Operation, Response, ResponseShape};
 use seampact_naming::Role;
 use seampact_plan::is_answered_by_boundary;
 use seampact_plan::server_forms::Refusals;
@@ -22,6 +22,8 @@ pub struct OperationOutcomeNames {
     pub result: String,
     /// The successes the handler answers, by status.
     pub responses: IndexMap<i64, ResponseNames>,
+    /// The struct the handler returns for a page, when a success is one.
+    pub page: Option<String>,
     /// The enum of the errors.
     pub errors: String,
     /// The variant of each declared error, by code.
@@ -79,6 +81,11 @@ pub(super) fn operation_outcome_names(
         }
     }
 
+    let page = page_response(operation).and_then(|_| {
+        let page_segments = [segments.as_slice(), &["page".to_owned()]].concat();
+
+        types.type_name(&page_segments, Role::Schema, name_at.clone(), refusals)
+    });
     let errors = types.type_name(segments, Role::Errors, name_at, refusals);
     let error_variants = error_variants(operation, at, refusals)?;
 
@@ -90,9 +97,17 @@ pub(super) fn operation_outcome_names(
         context,
         result,
         responses,
+        page,
         errors,
         error_variants,
     }))
+}
+
+/// The page success of `operation`, whose table the contract holds; an operation has one.
+pub(crate) fn page_response(operation: &Operation) -> Option<&Response> {
+    operation.responses.iter().find(|response| {
+        response.shape == ResponseShape::Page && !is_answered_by_boundary(response)
+    })
 }
 
 /// The headers the handler answers, those the boundary writes itself left out.

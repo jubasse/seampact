@@ -198,6 +198,115 @@ fn refused_by_both_modules(ir: &ContractIr) -> TestResult<Vec<(String, String)>>
         .collect())
 }
 
+/// A slot template of a paging style.
+fn slot(name: &str) -> Value {
+    json!({ "kind": "slot", "slot": name, "path": [] })
+}
+
+/// The paging contract, with a style of each position and every part a style writes beside its body.
+fn paged_ir() -> TestResult<ContractIr> {
+    reference_ir_with("tasksPaging", |document| {
+        let request = json!([
+            { "in": "query", "name": "since", "role": "offset" },
+            { "in": "query", "name": "limit", "role": "limit" },
+        ]);
+        let offset = with_members(
+            json_at_mut(document, "/pagings/cappedPages")?.clone(),
+            &json!({ "id": "skipped", "position": "offset", "request": request }),
+        );
+
+        let pagings = json_at_mut(document, "/pagings")?;
+
+        *pagings = with_members(pagings.clone(), &json!({ "skipped": offset }));
+        *json_at_mut(operation_mut(document, "listEvents")?, "/paging/style")? = json!("skipped");
+
+        let capped = json_at_mut(document, "/pagings/cappedPages")?;
+        let links = ["self", "first", "previous", "next", "last"]
+            .map(|role| json!({ "rel": role, "role": role }));
+
+        *json_at_mut(capped, "/handlerResult")? = json!(["total", "more"]);
+        *json_at_mut(capped, "/response/headers")? =
+            json!([{ "name": "X-Total", "value": slot("total") }]);
+        *json_at_mut(capped, "/response/links")? = json!(links);
+
+        let changes = json_at_mut(document, "/pagings/changes")?;
+
+        *json_at_mut(changes, "/absent")? = json!("null");
+        *json_at_mut(changes, "/response/meta")? =
+            json!([{ "name": "shown", "value": slot("limit") }]);
+        push(
+            changes,
+            "/response/body/members",
+            json!({ "name": { "kind": "text", "text": "meta" }, "value": slot("meta") }),
+        )?;
+
+        *json_at_mut(document, "/pagings/stripeList/handlerResult")? =
+            json!(["nextCursor", "previousCursor", "more"]);
+
+        Ok(())
+    })
+}
+
+/// The reference contract, whose list of tasks keeps a member of each item behind a right.
+fn restricted_page_ir() -> TestResult<ContractIr> {
+    reference_ir_with("tasks", reject_stripped_fields)
+}
+
+/// The modules a page compiles in: its types and its table, with the readers that requirements' params need.
+struct PageModules {
+    schemas: String,
+    operations: String,
+    contract: String,
+    validation: String,
+    rules: String,
+}
+
+fn printed_page_modules(ir: &ContractIr) -> TestResult<PageModules> {
+    let (schemas, refusals) = printed_schemas(ir)?;
+
+    assert_eq!(refusals, []);
+
+    let (operations, refusals) = printed_operations(ir)?;
+
+    assert_eq!(refusals, []);
+
+    let (contract, refusals) = printed_contract(ir)?;
+
+    assert_eq!(refusals, []);
+
+    let (validation, refusals) = printed_validation(ir)?;
+
+    assert_eq!(refusals, []);
+
+    let mut refusals = Refusals::new(TargetId::new("axum"));
+    let rules = rules_module(ir, &rust_names(ir, &mut refusals)?);
+
+    Ok(PageModules {
+        schemas,
+        operations,
+        contract,
+        validation,
+        rules,
+    })
+}
+
+fn write_pages(root: &Path, module: &str, pages: &PageModules) -> TestResult {
+    let directory = root.join("src").join(module);
+
+    fs::create_dir_all(&directory)?;
+    fs::write(
+        directory.join("mod.rs"),
+        "mod contract;\npub mod operations;\npub mod rules;\npub mod schemas;\nmod validate;\n",
+    )?;
+    fs::write(directory.join("schemas.rs"), &pages.schemas)?;
+    fs::write(directory.join("operations.rs"), &pages.operations)?;
+    fs::write(directory.join("contract.rs"), &pages.contract)?;
+    fs::write(directory.join("validate.rs"), &pages.validation)?;
+    fs::write(directory.join("rules.rs"), &pages.rules)?;
+
+    Ok(())
+}
+
 /// Writes the tables of the two contracts that have operations, with the test of those of the second.
 fn write_tables(root: &Path, every_form: &ContractIr, with_guest: &ContractIr) -> TestResult {
     for (file, ir) in [
@@ -292,7 +401,7 @@ fn crate_with(
     fs::write(
         root.join("src/lib.rs"),
         format!(
-            "{MODULE_LINTS}\npub mod access;\nmod agreement;\nmod contract;\npub mod handlers;\npub mod hooks;\npub mod operations;\npub mod rules;\npub mod schemas;\nmod validate;\n"
+            "{MODULE_LINTS}\npub mod access;\nmod agreement;\nmod contract;\npub mod handlers;\npub mod hooks;\npub mod operations;\nmod paged;\nmod restricted;\npub mod rules;\npub mod schemas;\nmod validate;\n"
         ),
     )?;
     fs::write(root.join("src/main.rs"), APP)?;
@@ -355,6 +464,12 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
     let root = crate_with(&every_form, &agreed, &with_guest, &table_rows)?;
 
     write_tables(&root, &every_form_ir, &with_guest_ir)?;
+    write_pages(&root, "paged", &printed_page_modules(&paged_ir()?)?)?;
+    write_pages(
+        &root,
+        "restricted",
+        &printed_page_modules(&restricted_page_ir()?)?,
+    )?;
 
     let formatting = check_format(
         &root,
@@ -373,6 +488,10 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
             "src/agreement/rules.rs",
             "src/agreement/schemas.rs",
             "src/agreement/validate.rs",
+            "src/paged/operations.rs",
+            "src/paged/contract.rs",
+            "src/restricted/operations.rs",
+            "src/restricted/contract.rs",
         ],
     )?;
 
@@ -589,8 +708,6 @@ fn an_answer_no_module_writes_is_refused_by_name() -> TestResult {
         [
             ("createTask", "response.media.unsupported"),
             ("createTask", "response.header.type.unsupported"),
-            ("listChannels", "response.shape.unsupported"),
-            ("listTasks", "response.shape.unsupported"),
         ]
     );
 
@@ -1537,6 +1654,210 @@ fn a_response_header_the_boundary_cannot_write_is_refused() -> TestResult {
             }),
             "{code}: {refusals:?}"
         );
+    }
+
+    Ok(())
+}
+
+/// The lines of `written` from the one that starts the static `name` to its end.
+fn page_table<'text>(written: &'text str, name: &str) -> TestResult<&'text str> {
+    let start = format!("static {name}: PageContract = ");
+
+    item_until(written, &start, "\n};")
+}
+
+fn item_until<'text>(written: &'text str, start: &str, end: &str) -> TestResult<&'text str> {
+    let (_, rest) = written
+        .split_once(start)
+        .ok_or_else(|| format!("no '{start}'"))?;
+
+    Ok(rest
+        .split_once(end)
+        .ok_or_else(|| format!("no end of '{start}'"))?
+        .0)
+}
+
+#[test]
+fn a_page_is_a_struct_of_its_items_and_of_what_its_handler_knows() -> TestResult {
+    let (operations, _) = printed_operations(&paged_ir()?)?;
+
+    for (start, expected) in [
+        (
+            "pub struct ListCappedPage {",
+            "\n    pub items: Vec<schemas::Note>,\n    pub total: u64,\n    pub more: bool,",
+        ),
+        (
+            "pub struct ListChangesPage {",
+            "\n    pub items: Vec<schemas::Note>,\n    pub complete: bool,\n    pub next_since: String,",
+        ),
+        (
+            "pub struct ListNotesPage {",
+            "\n    pub items: Vec<schemas::Note>,\n    pub next_cursor: Option<String>,\n    \
+             pub previous_cursor: Option<String>,\n    pub more: bool,",
+        ),
+        (
+            "pub struct ListNotesResponse200 {",
+            "\n    pub body: ListNotesPage,",
+        ),
+    ] {
+        assert_eq!(item(&operations, start)?, expected, "{start}");
+    }
+
+    assert!(operations.contains("impl From<ListNotesPage> for ListNotesResult {"));
+
+    Ok(())
+}
+
+#[test]
+fn the_reply_of_a_page_is_rendered_from_its_table() -> TestResult {
+    let (operations, _) = printed_operations(&paged_ir()?)?;
+    let reply = item_until(&operations, "impl ListNotesResult {", "\n}\n")?;
+
+    assert!(
+        reply.contains(
+            "        raw_path: &str,\n        raw_query: &str,\n        \
+             query: &::serde_json::Map<String, ::serde_json::Value>,\n    ) -> Result<Reply, Failure> {"
+        ),
+        "{reply}"
+    );
+    assert!(
+        reply.contains(
+            "let facts = PageFacts {\n                    next_cursor: response.body.next_cursor,\n                    \
+             previous_cursor: response.body.previous_cursor,\n                    \
+             more: Some(response.body.more),\n                    ..PageFacts::default()\n                };"
+        ),
+        "{reply}"
+    );
+    assert!(
+        reply.contains(
+            "let contract = &super::contract::LIST_NOTES_PAGE;\n\n                \
+             contract.reply(Headers::new(), &request, &response.body.items, facts)"
+        ),
+        "{reply}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn the_items_of_a_page_are_restricted_as_those_of_a_list() -> TestResult {
+    let (operations, _) = printed_operations(&restricted_page_ir()?)?;
+    let reply = item_until(&operations, "impl ListTasksResult {", "\n}\n")?;
+
+    assert!(
+        reply.contains("RestrictedBody::new(schema, &response.body.items)"),
+        "{reply}"
+    );
+    assert!(
+        reply.contains("contract.reply(Headers::new(), &request, body, facts)"),
+        "{reply}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn each_position_of_a_page_has_its_table() -> TestResult {
+    let (contract, _) = printed_contract(&paged_ir()?)?;
+
+    for (name, position) in [
+        ("LIST_CAPPED_PAGE", "PagePosition::Page,\n        \"page\","),
+        (
+            "LIST_EVENTS_PAGE",
+            "PagePosition::Offset,\n        \"since\",",
+        ),
+        (
+            "LIST_NOTES_PAGE",
+            "PagePosition::Cursor,\n        \"starting_after\",",
+        ),
+        (
+            "LIST_CHANGES_PAGE",
+            "PagePosition::Since,\n        \"since\",",
+        ),
+    ] {
+        let table = page_table(&contract, name)?;
+
+        assert!(table.contains(position), "{name}: {table}");
+        assert!(
+            table.contains(".with_limit_param(\"limit\")"),
+            "{name}: {table}"
+        );
+        assert!(table.contains(".with_default_limit(10)"), "{name}: {table}");
+    }
+
+    let cursor = page_table(&contract, "LIST_NOTES_PAGE")?;
+
+    assert!(
+        cursor.contains(".with_before_param(\"ending_before\")"),
+        "{cursor}"
+    );
+    assert!(cursor.contains("Literal::Text(\"list\")"), "{cursor}");
+
+    Ok(())
+}
+
+#[test]
+fn a_page_table_holds_the_headers_links_and_meta_of_its_style() -> TestResult {
+    let (contract, _) = printed_contract(&paged_ir()?)?;
+    let capped = page_table(&contract, "LIST_CAPPED_PAGE")?;
+    let changes = page_table(&contract, "LIST_CHANGES_PAGE")?;
+
+    assert!(capped.contains("PageHeader::new(\n"), "{capped}");
+    assert!(
+        capped.contains("\"X-Total\",\n") && capped.contains("SlotPath::new(\"total\", &[])"),
+        "{capped}"
+    );
+
+    for role in ["SelfLink", "First", "Previous", "Next", "Last"] {
+        assert!(capped.contains(&format!("UrlRole::{role}")), "{capped}");
+    }
+
+    assert!(changes.contains("AbsentMember::Null,"), "{changes}");
+    assert!(
+        changes.contains(".with_meta(") && changes.contains("MemberName::Fixed(\"shown\")"),
+        "{changes}"
+    );
+
+    Ok(())
+}
+
+fn without_member(value: &Value, name: &str) -> TestResult<Value> {
+    let mut members = value.as_object().ok_or("no object")?.clone();
+
+    members.remove(name);
+
+    Ok(Value::Object(members))
+}
+
+#[test]
+fn a_page_the_rust_server_cannot_answer_is_refused_by_name() -> TestResult {
+    let twice = reference_ir_with("tasksPaging", |document| {
+        let listing = operation_mut(document, "listNotes")?;
+        let accepted = with_members(
+            json_at_mut(listing, "/responses/0")?.clone(),
+            &json!({ "status": 202 }),
+        );
+        push(listing, "/responses", accepted)
+    })?;
+    let styleless = reference_ir_with("tasksPaging", |document| {
+        let listing = operation_mut(document, "listNotes")?;
+
+        *listing = without_member(listing, "paging")?;
+
+        Ok(())
+    })?;
+
+    for (ir, code) in [
+        (twice, "response.page.several.unsupported"),
+        (styleless, "response.page.style.missing"),
+    ] {
+        let (_, refusals) = printed_operations(&ir)?;
+        let codes: Vec<&str> = refusals
+            .iter()
+            .map(|refusal| refusal.code.as_str())
+            .collect();
+
+        assert_eq!(codes, [code]);
     }
 
     Ok(())

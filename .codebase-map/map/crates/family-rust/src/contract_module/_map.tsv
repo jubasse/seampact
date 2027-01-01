@@ -6,6 +6,13 @@ sym	crates/family-rust/src/contract_module/access.rs	ContractModule.idempotency	
 sym	crates/family-rust/src/contract_module/access.rs	ContractModule.identity	method	pub(super)	2	Writes the identity `operation` authenticates, if any.
 sym	crates/family-rust/src/contract_module/access.rs	ContractModule.refuse_key_header	method	private	2	Refuses the header of a key the runtime could not read as one text: it would run every retry again.
 sym	crates/family-rust/src/contract_module/access.rs	source	function	private	4	
+file	crates/family-rust/src/contract_module/pages.rs	The table of a page: where the request carries its position, and what the paging style writes.
+sym	crates/family-rust/src/contract_module/pages.rs	ContractModule.page	method	pub(super)	5	Writes the table of the page of `operation`, none when it answers no page.
+sym	crates/family-rust/src/contract_module/pages.rs	ContractModule.page_additions	method	private	2	What the paging style declares beside the position and the body.
+sym	crates/family-rust/src/contract_module/pages.rs	PAGE_IMPORT	constant	pub(super)		The runtime names of a page table, imported only by an api that has one.
+sym	crates/family-rust/src/contract_module/pages.rs	RUNTIME_PAGE_BASE	constant	private		The number of the first page a `PageContract` starts from.
+sym	crates/family-rust/src/contract_module/pages.rs	position_name	function	private	2	The runtime's name of `position`; none for one the plan already refused.
+sym	crates/family-rust/src/contract_module/pages.rs	url_role_name	function	private	2	
 file	crates/family-rust/src/contract_module/requests.rs	The request of an operation: its path, how each of its parameters decodes, and its body.
 sym	crates/family-rust/src/contract_module/requests.rs	BOOLEAN_DECODING	constant	private		
 sym	crates/family-rust/src/contract_module/requests.rs	ContractModule.body	method	private	4	
@@ -32,9 +39,11 @@ sym	crates/family-rust/src/contract_module/requirement_params.rs	requirement_par
 file	crates/family-rust/src/contract_module/templates.rs	The wire templates of the contract as the runtime's constructors write them.
 sym	crates/family-rust/src/contract_module/templates.rs	REFUSED_TEMPLATE	constant	private		Stands for a template that was refused.
 sym	crates/family-rust/src/contract_module/templates.rs	group_key	function	private	2	
-sym	crates/family-rust/src/contract_module/templates.rs	literal_expression	function	private	2	
+sym	crates/family-rust/src/contract_module/templates.rs	literal_expression	function	private	3	
 sym	crates/family-rust/src/contract_module/templates.rs	object_expression	function	private	2	
-sym	crates/family-rust/src/contract_module/templates.rs	slot_path	function	private	5	
+sym	crates/family-rust/src/contract_module/templates.rs	runtime_template_expression	function	pub(super)		The value of type `Template` that writes what the plan's `template`, found at `at`, says.
+sym	crates/family-rust/src/contract_module/templates.rs	slot_path	function	private	6	
 sym	crates/family-rust/src/contract_module/templates.rs	template_expression	function	pub(super)		The value of type `Template` that writes what `template`, found at `at`, says.
+sym	crates/family-rust/src/contract_module/templates.rs	template_member	function	pub(super)	2	The value of type `TemplateMember` of a named template of the plan, found at `at`.
 sym	crates/family-rust/src/contract_module/templates.rs	text_parts	function	private	3	
-sym	crates/family-rust/src/contract_module/templates.rs	text_value	function	pub(super)	9	`text` as a literal.
+sym	crates/family-rust/src/contract_module/templates.rs	text_value	function	pub(super)	11	`text` as a literal.

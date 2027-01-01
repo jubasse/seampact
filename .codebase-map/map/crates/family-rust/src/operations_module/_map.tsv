@@ -36,6 +36,23 @@ sym	crates/family-rust/src/operations_module/errors.rs	delay_text	function	priva
 sym	crates/family-rust/src/operations_module/errors.rs	delay_unit	function	pub(crate)	2	The unit as the runtime names it; none for one this library does not know.
 sym	crates/family-rust/src/operations_module/errors.rs	error_conversion	function	pub(crate)	2	Writes the conversion of the enum `type_name` to a failure.
 sym	crates/family-rust/src/operations_module/errors.rs	error_variants	function	pub(crate)	3	Writes a variant per error.
+file	crates/family-rust/src/operations_module/pages.rs	The page a list answers: the struct its handler returns, and the reply the boundary renders from it.
+sym	crates/family-rust/src/operations_module/pages.rs	DEFAULT_FACTS	constant	private		
+sym	crates/family-rust/src/operations_module/pages.rs	ITEMS_FIELD	constant	private		
+sym	crates/family-rust/src/operations_module/pages.rs	OperationsModule.page_body	method	pub(super)		The page `response` of `operation` answers; none for a form that is refused.
+sym	crates/family-rust/src/operations_module/pages.rs	OperationsModule.page_facts	method	private	2	What the handler returns beside the items, in the order of the paging style.
+sym	crates/family-rust/src/operations_module/pages.rs	OperationsModule.page_struct	method	pub(super)		Writes the struct the handler returns for the page.
+sym	crates/family-rust/src/operations_module/pages.rs	PAGE_FACTS_MEMBERS	constant	private		How many members `PageFacts` has.
+sym	crates/family-rust/src/operations_module/pages.rs	PAGE_IMPORT	constant	pub(super)		The runtime names of a page, imported only by an api that has one.
+sym	crates/family-rust/src/operations_module/pages.rs	PageBody	struct	pub(super)		The page struct of one operation and the table its reply is rendered from.
+sym	crates/family-rust/src/operations_module/pages.rs	PageFact	enum	pub(super)		What a handler returns beside the items of a page.
+sym	crates/family-rust/src/operations_module/pages.rs	PageFact.field	method	private	2	The field of the page struct, and of the runtime's `PageFacts`.
+sym	crates/family-rust/src/operations_module/pages.rs	PageFact.of	method	private	3	
+sym	crates/family-rust/src/operations_module/pages.rs	PageFact.type_text	method	private		
+sym	crates/family-rust/src/operations_module/pages.rs	PageFact.value	method	private	2	The value `PageFacts` takes from the page the handler returned.
+sym	crates/family-rust/src/operations_module/pages.rs	reads_page	function	pub(super)		Whether the reply of `success`, a page, reads the response the handler returned.
+sym	crates/family-rust/src/operations_module/pages.rs	write_facts	function	private	2	
+sym	crates/family-rust/src/operations_module/pages.rs	write_page_reply	function	pub(super)		Writes the end of the arm of a page: the facts, the request and the reply the table renders.
 file	crates/family-rust/src/operations_module/replies.rs	What the boundary makes of an operation's success: the reply of its status, its body and its headers.
 sym	crates/family-rust/src/operations_module/replies.rs	BodySource	enum	private		The JSON a reply is written from.
 sym	crates/family-rust/src/operations_module/replies.rs	FIELD_RIGHT_RESPONSE_MISSING	constant	private		An output right names a schema that is the body of no response.
@@ -56,9 +73,10 @@ sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.refuse_
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.response_body	method	private	2	
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.response_struct	method	private	2	
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.results	method	pub(super)		
-sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.success	method	private	8	What `response` holds; none for a form that is refused.
+sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.success	method	private	9	What `response` holds; none for a form that is refused.
 sym	crates/family-rust/src/operations_module/results.rs	RESULT_DERIVES	constant	private		
 sym	crates/family-rust/src/operations_module/results.rs	Success	struct	pub(super)		A success the handler answers.
 sym	crates/family-rust/src/operations_module/results.rs	SuccessBody	enum	pub(super)		The body of a success.
+sym	crates/family-rust/src/operations_module/results.rs	SuccessBody.type_text	method	private		The Rust type of the `body` field; none without a body.
 sym	crates/family-rust/src/operations_module/results.rs	header_type	function	pub(super)	2	The type of a header that is written as text; text for one that is refused.
 sym	crates/family-rust/src/operations_module/results.rs	is_written_as_text	function	private	2	
