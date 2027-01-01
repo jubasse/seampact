@@ -40,6 +40,9 @@ sym	crates/plan/src/client_filled_headers.rs	client_filled_headers_of	function	p
 file	crates/plan/src/collected.rs	A plan returned with the refusals found while building it.
 sym	crates/plan/src/collected.rs	Collected	struct	pub		A plan and the refusals found while building it, for a target that adds refusals of its own before it decides; a plan with a refusal is n...
 sym	crates/plan/src/collected.rs	refusal_gate	function	pub		The plan when nothing is refused, else every refusal.
+file	crates/plan/src/guest_field_rights.rs	The `guest` mark of a route table's field rights: a server runtime hides every restricted output field without it from a caller that has ...
+sym	crates/plan/src/guest_field_rights.rs	is_guest_field_right	function	pub		Whether `field_right` is an output one of a right that is open to guests.
+sym	crates/plan/src/guest_field_rights.rs	mark_guest_field_rights	function	pub		Sets `guest` on the guest field rights of `view`, the IR's JSON of `operation`, for a route table that is a copy of it.
 file	crates/plan/src/headers.rs	The headers a server plans from the IR: an operation's identity headers, the header params an idempotency fingerprint digests and the res...
 sym	crates/plan/src/headers.rs	deprecation_semantic	module	pub(crate)		
 sym	crates/plan/src/headers.rs	fingerprint_headers	module	private		
@@ -60,6 +63,7 @@ sym	crates/plan/src/lib.rs	boundary_answers	module	private
 sym	crates/plan/src/lib.rs	client	module	pub		
 sym	crates/plan/src/lib.rs	client_filled_headers	module	private		
 sym	crates/plan/src/lib.rs	collected	module	private		
+sym	crates/plan/src/lib.rs	guest_field_rights	module	private		
 sym	crates/plan/src/lib.rs	headers	module	pub		
 sym	crates/plan/src/lib.rs	inconsistent_ir	module	private		
 sym	crates/plan/src/lib.rs	mounted_base_paths	module	private		

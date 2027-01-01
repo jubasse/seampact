@@ -19,6 +19,7 @@ final class WireCodec
     private const DATE_TIME_OFFSET = 'P';
     private const SECONDS_PER_MINUTE = 60;
     private const OPAQUE = 'opaque';
+    private const MAP = 'map';
     private const RESOURCE_RECORD_METHOD = 'seampactRecord';
 
     private function __construct()
@@ -90,7 +91,7 @@ final class WireCodec
     }
 
     /**
-     * A generated PHP value as the wire writes it: objects as `stdClass`, lists as arrays. An opaque value is typed
+     * A generated PHP value as the wire writes it: objects and maps as `stdClass`, lists as arrays. An opaque value is typed
      * `mixed`, so its `null` is checked here: it is written only where the contract makes the value nullable.
      */
     public static function encode(ApiContract $contract, mixed $type, mixed $value): mixed
@@ -106,7 +107,7 @@ final class WireCodec
         return match (Ir::string($type, 'kind')) {
             'scalar' => $value instanceof \DateTimeInterface ? self::dateTimeText($value) : $value,
             'enum' => $value instanceof \BackedEnum ? $value->value : $value,
-            'ref' => is_object($value) ? self::encodeObject($contract, Ir::string($type, 'schema') ?? '', $value) : $value,
+            'ref' => self::encodeRef($contract, Ir::string($type, 'schema') ?? '', $value),
             'array' => array_map(static fn (mixed $item): mixed => self::encode($contract, Ir::map($type, 'items'), $item), is_array($value) ? array_values($value) : []),
             self::OPAQUE => $value,
             default => throw new \LogicException('seampact: the type kind ' . var_export(Ir::string($type, 'kind'), true) . ' is not one the boundary encodes.'),
@@ -128,12 +129,36 @@ final class WireCodec
             return self::encode($contract, $response['body'] ?? null, $body);
         }
 
-        $table = new \stdClass();
-        foreach (is_array($body) ? $body : [] as $key => $value) {
-            $table->{(string) $key} = self::encode($contract, $response['body'] ?? null, $value);
+        return self::encodeKeyed($contract, $response['body'] ?? null, is_array($body) ? $body : []);
+    }
+
+    private static function encodeRef(ApiContract $contract, string $schemaId, mixed $value): mixed
+    {
+        $schema = $contract->declaration('schemas', $schemaId);
+        if (Ir::string($schema, 'kind') !== self::MAP) {
+            return is_object($value) ? self::encodeObject($contract, $schemaId, $value) : $value;
+        }
+        if (!is_array($value)) {
+            throw new BoundaryFailure(new \LogicException('seampact: the handler wrote ' . get_debug_type($value) . " for the map '{$schemaId}'; return an array keyed as the map."));
         }
 
-        return $table;
+        return self::encodeKeyed($contract, Ir::map($schema, 'values'), $value);
+    }
+
+    /**
+     * The values of a table or a map, under their keys, as an `stdClass`: an empty one is written `{}`, and keys such
+     * as "0" stay object keys.
+     *
+     * @param array<array-key, mixed> $values
+     */
+    private static function encodeKeyed(ApiContract $contract, mixed $type, array $values): \stdClass
+    {
+        $keyed = new \stdClass();
+        foreach ($values as $key => $value) {
+            $keyed->{(string) $key} = self::encode($contract, $type, $value);
+        }
+
+        return $keyed;
     }
 
     private static function decodeScalar(mixed $type, mixed $value): mixed

@@ -11,6 +11,7 @@ import { handlerReply } from "./handler-reply.js";
 const OK = 200;
 const INTERNAL_CODE = "api.internal";
 const FORBIDDEN_CODE = "api.forbidden";
+const KNOWN_CALLER = { userId: "me" };
 const LEAF: ValueShape = { kind: "leaf" };
 
 const SHAPES: Record<string, ValueShape> = {
@@ -88,8 +89,12 @@ function stateFor(
   };
 }
 
-async function bodyOf(state: CheckState, handlerBody: unknown): Promise<unknown> {
-  const reply = await handlerReply(state, { principal: null, scopes: [] }, undefined, {
+async function bodyOf(
+  state: CheckState,
+  handlerBody: unknown,
+  principal: object | null = KNOWN_CALLER,
+): Promise<unknown> {
+  const reply = await handlerReply(state, { principal, scopes: [] }, undefined, {
     status: OK,
     body: handlerBody,
   });
@@ -209,5 +214,113 @@ describe("restricted output fields", () => {
     const failure = await bodyOf(state, [{ id: "a" }]).catch((error: unknown) => error);
 
     expect(failure).toMatchObject({ code: INTERNAL_CODE });
+  });
+});
+
+describe("a restricted output field in doubt", () => {
+  const itemOfTask = { shape: "item", body: { kind: "ref", schema: "Task" } };
+  const task = { id: "a", ownerId: "me", effort: 3 };
+
+  function withoutSubject(fieldRight: FieldRightEntry): FieldRightEntry {
+    const { subject: _subject, ...rest } = fieldRight;
+
+    return rest;
+  }
+
+  function recordingState(fieldRights: FieldRightEntry[], allows: (id: unknown) => boolean) {
+    const askedIds: unknown[] = [];
+    const state = stateFor(itemOfTask, fieldRights, (id) => {
+      askedIds.push(id);
+
+      return allows(id);
+    });
+
+    return { state, askedIds };
+  }
+
+  test.each([
+    ["a resource", effortRight("/effort", "Task")],
+    ["no subject", withoutSubject(effortRight("/effort", "Task"))],
+  ])(
+    "a caller without a principal never gets it, and a right on %s is not asked",
+    async (_subject, right) => {
+      const { state, askedIds } = recordingState([right], () => true);
+
+      expect(await bodyOf(state, task, null)).toEqual({ id: "a", ownerId: "me" });
+      expect(askedIds).toEqual([]);
+    },
+  );
+
+  test("a guest-enabled right is asked for a caller without a principal", async () => {
+    const guestRight = { ...effortRight("/effort", "Task"), guest: true as const };
+    const { state, askedIds } = recordingState([guestRight], mine);
+
+    expect(await bodyOf(state, task, null)).toEqual(task);
+    expect(await bodyOf(state, { ...task, ownerId: "other" }, null)).toEqual({
+      id: "a",
+      ownerId: "other",
+    });
+    expect(askedIds).toEqual(["me", "other"]);
+  });
+
+  test.each([
+    ["absent", { id: "a", effort: 3 }, { id: "a" }],
+    ["null", { id: "a", ownerId: null, effort: 3 }, { id: "a", ownerId: null }],
+    ["a boolean", { id: "a", ownerId: true, effort: 3 }, { id: "a", ownerId: true }],
+    ["an array", { id: "a", ownerId: ["me"], effort: 3 }, { id: "a", ownerId: ["me"] }],
+    [
+      "an object",
+      { id: "a", ownerId: { value: "me" }, effort: 3 },
+      { id: "a", ownerId: { value: "me" } },
+    ],
+    ["a number with a fraction", { id: "a", ownerId: 1.5, effort: 3 }, { id: "a", ownerId: 1.5 }],
+  ])(
+    "a holder whose subject id is %s loses it, and the right is not asked",
+    async (_id, holder, visible) => {
+      const guestRight = { ...effortRight("/effort", "Task"), guest: true as const };
+      const { state, askedIds } = recordingState([guestRight], () => true);
+
+      expect(await bodyOf(state, holder)).toEqual(visible);
+      expect(await bodyOf(state, holder, null)).toEqual(visible);
+      expect(askedIds).toEqual([]);
+    },
+  );
+
+  test("an integer subject id is a subject", async () => {
+    const { state, askedIds } = recordingState([effortRight("/effort", "Task")], () => true);
+
+    expect(await bodyOf(state, { ...task, ownerId: 7 })).toEqual({ ...task, ownerId: 7 });
+    expect(askedIds).toEqual([7]);
+  });
+
+  test("a subject id that a first right hides takes the fields it decides with it", async () => {
+    const { state, askedIds } = recordingState(
+      [effortRight("/ownerId", "Task"), effortRight("/effort", "Task")],
+      (id) => id !== "other",
+    );
+
+    expect(await bodyOf(state, { ...task, ownerId: "other" })).toEqual({ id: "a" });
+    expect(askedIds).toEqual(["other"]);
+  });
+
+  test("a right without subject is asked for a known caller", async () => {
+    const { state, askedIds } = recordingState(
+      [withoutSubject(effortRight("/effort", "Task"))],
+      () => true,
+    );
+
+    expect(await bodyOf(state, task)).toEqual(task);
+    expect(askedIds).toEqual([undefined]);
+  });
+
+  test("a right on a scope is asked for a known caller, whatever the holder has", async () => {
+    const scopeRight: FieldRightEntry = {
+      ...effortRight("/effort", "Task"),
+      subject: { type: "channel", source: { in: "scope", name: "channel" } },
+    };
+    const { state, askedIds } = recordingState([scopeRight], () => true);
+
+    expect(await bodyOf(state, { id: "a", effort: 3 })).toEqual({ id: "a", effort: 3 });
+    expect(askedIds).toHaveLength(1);
   });
 });

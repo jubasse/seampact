@@ -355,10 +355,10 @@ sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springb
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.collectBodyObjects	method	private	2	The objects an input pointer starts at: the body, or each object of a list body.
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.decide	method	private	2	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.forbiddenRefusal	method	private	2	The decider's params, with the field's pointer when the code binds the `forbidden` role's data.
-sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.topLevelMember	method	private	2	
 file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputIssue.java	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputIssue.java	InputIssue	class	public		One `schemaInvalid` issue: the input part, the JSON pointer inside it and the contract's rule name.
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputIssue.java	InputIssue.below	method	package	2	The pointer of [name] below [parent], escaped as RFC 6901 says.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputIssue.java	InputIssue.segments	method	package		The names [pointer] goes through, unescaped as RFC 6901 says.
 file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers	class	package		Where an input rule's field path points (ADR 0028 "Pointers"): the first segment names the input part, the rest walks the generated recor...
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers.InputRulePointers	method	private	2	
@@ -414,6 +414,7 @@ sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springb
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.allowed	method	private	2	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.apply	method	package		
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.holders	method	private	2	The objects holding the pointer's last member; `*` walks every item of an array.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.isHiddenWithoutDecision	method	private	2	A doubt hides the field without asking its decider: the right is not open to guests and there is no principal, or the holder does not nam...
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.schemaInstances	method	package	2	A table's values and a list's items are each an instance of the body's schema.
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.subjectOf	method	private	2	
 file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	

@@ -5,6 +5,7 @@ use seampact_ir::{
 };
 use seampact_plan::bodies::success_envelope;
 use seampact_plan::headers::response_header_entries;
+use seampact_plan::is_guest_field_right;
 use seampact_plan::paging::{page_body_template, paging_entry};
 use seampact_target::{
     IrLocation, NotGeneratedForm, Refusal, TargetFailure, ValidatorsDescriptor,
@@ -241,10 +242,8 @@ fn field_right_entry(
                 ),
             ])
         });
-    let errors = ir
-        .rights
-        .get(right_id)
-        .map_or(&[][..], |right| right.errors.as_slice());
+    let right = ir.rights.get(right_id);
+    let errors = right.map_or(&[][..], |right| right.errors.as_slice());
 
     SourceValue::object([
         (
@@ -256,6 +255,14 @@ fn field_right_entry(
         ("schema", SourceValue::text(field_right.schema.as_str())),
         ("params", json_value(field_right.params.as_ref())),
         ("subject", subject),
+        (
+            "guest",
+            if is_guest_field_right(ir, field_right) {
+                SourceValue::Boolean(true)
+            } else {
+                SourceValue::Undefined
+            },
+        ),
         (
             "inputPolicy",
             SourceValue::optional_text(field_right.input_policy.as_ref().map(InputPolicy::as_str)),

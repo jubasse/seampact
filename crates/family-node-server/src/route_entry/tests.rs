@@ -7,6 +7,7 @@ use crate::operation_entries::{idempotency_entry, input_entry, version_header_en
 use crate::operation_forms::{access_extension_refusals, refuse_operation_forms};
 use crate::output_shapes::output_shapes;
 use crate::response_shape::served_response_shape;
+use crate::route_entry::field_right_entries;
 use crate::route_table_source::source_of;
 use seampact_ir::{ContractIr, Operation, ResponseShape, ValueSource};
 use seampact_target::IrLocation;
@@ -152,6 +153,46 @@ fn with_version(source: Value) -> TestResult<ContractIr> {
 
         Ok(())
     })
+}
+
+/// The field right entries of `getTask`, its right guest-enabled when `guest` holds a reason.
+fn task_field_right_entries(guest: Option<&str>, direction: &str) -> TestResult<String> {
+    let ir = edited(|document| {
+        if let Some(reason) = guest {
+            json_at_mut(document, "/rights/tasks.seeEffort")?
+                .as_object_mut()
+                .ok_or("no right")?
+                .insert("guest".to_owned(), json!(reason));
+        }
+
+        let index = operation_index(document, "getTask")?;
+
+        *json_at_mut(
+            document,
+            &format!("/operations/{index}/fieldRights/0/direction"),
+        )? = json!(direction);
+
+        Ok(())
+    })?;
+    let location = location_of(&ir, "getTask")?;
+    let mut refusals = Vec::new();
+
+    let entries = field_right_entries(&ir, operation(&ir, "getTask")?.1, &location, &mut refusals);
+
+    assert_eq!(refusals, [] as [seampact_target::Refusal; 0]);
+
+    Ok(source_of(&entries))
+}
+
+#[test]
+fn only_an_output_right_open_to_guests_says_so() -> TestResult {
+    let reason = Some("Anyone may read the effort.");
+
+    assert!(task_field_right_entries(reason, "output")?.contains(r#""guest": true"#));
+    assert!(!task_field_right_entries(None, "output")?.contains("guest"));
+    assert!(!task_field_right_entries(reason, "input")?.contains("guest"));
+
+    Ok(())
 }
 
 #[test]

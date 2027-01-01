@@ -191,6 +191,7 @@ sym	php/codegen/runtime/FieldRights.php	FieldRights.__construct	method	private
 sym	php/codegen/runtime/FieldRights.php	FieldRights.allowed	method	private	2	
 sym	php/codegen/runtime/FieldRights.php	FieldRights.bodyObjects	method	private	2	The objects an input pointer starts at: the body, or each object of a list body.
 sym	php/codegen/runtime/FieldRights.php	FieldRights.call	method	private	3	
+sym	php/codegen/runtime/FieldRights.php	FieldRights.holderId	method	private	2	The subject id the holder names; null for a member that is missing or is no id.
 sym	php/codegen/runtime/FieldRights.php	FieldRights.holders	method	private	2	
 sym	php/codegen/runtime/FieldRights.php	FieldRights.input	method	public	3	
 sym	php/codegen/runtime/FieldRights.php	FieldRights.instances	method	private	2	
@@ -362,12 +363,14 @@ sym	php/codegen/runtime/InputRulesLookup.php	InputRulesLookup	interface	public		
 sym	php/codegen/runtime/InputRulesLookup.php	InputRulesLookup.inputRules	method	public		
 file	php/codegen/runtime/Ir.php	
 sym	php/codegen/runtime/Ir.php	Ir	class	public		Typed reads of the IR view the generator wrote as PHP arrays: a missing member reads as an empty map or list, or null, so the boundary ne...
+sym	php/codegen/runtime/Ir.php	Ir.POINTER_ESCAPES	constant	private		
 sym	php/codegen/runtime/Ir.php	Ir.__construct	method	private		
 sym	php/codegen/runtime/Ir.php	Ir.has	method	public		
 sym	php/codegen/runtime/Ir.php	Ir.int	method	public	5	
 sym	php/codegen/runtime/Ir.php	Ir.list	method	public	3	
 sym	php/codegen/runtime/Ir.php	Ir.map	method	public	2	
 sym	php/codegen/runtime/Ir.php	Ir.maps	method	public		
+sym	php/codegen/runtime/Ir.php	Ir.pointerSegments	method	public		
 sym	php/codegen/runtime/Ir.php	Ir.string	method	public	4	
 sym	php/codegen/runtime/Ir.php	Ir.strings	method	public		
 sym	php/codegen/runtime/Ir.php	Ir.true	method	public		
@@ -375,7 +378,6 @@ file	php/codegen/runtime/IssueMembers.php
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers	class	public		The `field` and `message` members of a schema issue, which a `schemaInvalid` binding reads by path (`$item.field`, `$item.message`): each...
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.ITEM_SLOT	constant	private		
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.MEMBERS	constant	private		
-sym	php/codegen/runtime/IssueMembers.php	IssueMembers.POINTER_ESCAPES	constant	private		
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.__construct	method	private		
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.fieldOf	method	public	2	The input's name as Laravel writes it: the dotted path of a body field (`tags.0.name`), a parameter's name outside the body, the part's n...
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.forTemplate	method	public		The issues with the members the template reads filled (a `message` already set is kept) and the others dropped.
@@ -670,6 +672,7 @@ sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME	constant	private
 sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME_MICROSECONDS	constant	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME_OFFSET	constant	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME_SECONDS	constant	private		
+sym	php/codegen/runtime/WireCodec.php	WireCodec.MAP	constant	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.OPAQUE	constant	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.RESOURCE_RECORD_METHOD	constant	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.SECONDS_PER_MINUTE	constant	private		
@@ -679,9 +682,11 @@ sym	php/codegen/runtime/WireCodec.php	WireCodec.dateTimeText	method	public		RFC 
 sym	php/codegen/runtime/WireCodec.php	WireCodec.decode	method	public		A value the step 6 rules accepted, as its generated PHP type.
 sym	php/codegen/runtime/WireCodec.php	WireCodec.decodeObject	method	private	2	
 sym	php/codegen/runtime/WireCodec.php	WireCodec.decodeScalar	method	private	2	
-sym	php/codegen/runtime/WireCodec.php	WireCodec.encode	method	public		A generated PHP value as the wire writes it: objects as `stdClass`, lists as arrays.
+sym	php/codegen/runtime/WireCodec.php	WireCodec.encode	method	public		A generated PHP value as the wire writes it: objects and maps as `stdClass`, lists as arrays.
 sym	php/codegen/runtime/WireCodec.php	WireCodec.encodeBody	method	public		A response body as the wire writes it: a table's values keyed as the handler keyed them.
+sym	php/codegen/runtime/WireCodec.php	WireCodec.encodeKeyed	method	private	3	The values of a table or a map, under their keys, as an `stdClass`: an empty one is written `{}`, and keys such as "0" stay object keys.
 sym	php/codegen/runtime/WireCodec.php	WireCodec.encodeObject	method	private	2	
+sym	php/codegen/runtime/WireCodec.php	WireCodec.encodeRef	method	private	2	
 sym	php/codegen/runtime/WireCodec.php	WireCodec.enumClass	method	private	2	
 sym	php/codegen/runtime/WireCodec.php	WireCodec.resourceRecord	method	private	2	The record an app resource holds, by wire name, when the handler answers one in place of the generated class: a generated resource base c...
 sym	php/codegen/runtime/WireCodec.php	WireCodec.schemaClass	method	private	3	

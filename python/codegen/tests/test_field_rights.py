@@ -1,5 +1,6 @@
 """Field rights: a restricted input member sent without its right is refused, and a restricted output member is left
-out for each holder the decider denies, one decision per subject."""
+out for each holder the decider denies, one decision per subject. A doubt on the caller or on the subject leaves the
+output member out without asking."""
 
 import asyncio
 import copy
@@ -27,6 +28,8 @@ from seampact.hooks import (
 
 _CHANNEL = "8a6e0804-2bd0-4672-b79d-d97027f9071a"
 _FORBIDDEN = "api.forbidden"
+_CALLER = object()
+_TASK: dict[str, object] = {"id": "a", "ownerId": "me", "effort": 3}
 
 
 @dataclass
@@ -46,7 +49,7 @@ class _Decider:
         return decision.Denied(deny=ErrorCodeWithParams(code=_FORBIDDEN))
 
 
-def _state(contract: ApiContract, operation_id: str, body: object) -> AccessState:
+def _state(contract: ApiContract, operation_id: str, body: object, principal: object | None = _CALLER) -> AccessState:
     return AccessState(
         contract=contract,
         operation_id=operation_id,
@@ -54,7 +57,7 @@ def _state(contract: ApiContract, operation_id: str, body: object) -> AccessStat
         raw_parameters={"channelId": _CHANNEL},
         request=RequestView(method="GET", path="/v1/channels", headers={}),
         body=body,
-        principal=None,
+        principal=principal,
         scopes=[ResolvedScope(scope="channel", id=_CHANNEL)],
     )
 
@@ -220,17 +223,6 @@ def test_an_output_pointer_names_its_member_unescaped(tasks_contract: ApiContrac
     )
 
     assert visible == [{"taskId": "t1"}]
-
-
-def test_a_holder_without_its_id_asks_the_decider_with_no_subject(
-    tasks_contract: ApiContract, hook_caller: HookCaller
-) -> None:
-    decider = _Decider()
-
-    visible = _list_tasks_output(tasks_contract, [{"effort": 3}], decider, hook_caller)
-
-    assert visible == [{"effort": 3}]
-    assert [request.subject for request in decider.asked] == [None]
 
 
 def test_a_denied_input_member_is_refused_with_its_pointer(
@@ -449,3 +441,133 @@ def test_a_member_whose_right_is_always_absent_is_left_out_without_asking_the_de
 
     assert visible == [{"taskId": "t1"}]
     assert decider.asked == []
+
+
+def _on_owner(**changed: IrJson) -> dict[str, IrJson]:
+    """The output field right of `tasks.seeEffort` on `/effort` whose subject is the holder's `ownerId`."""
+    return {
+        "direction": "output",
+        "schema": "Task",
+        "pointer": "/effort",
+        "right": "tasks.seeEffort",
+        "subject": {"source": {"in": "holderField", "name": "ownerId"}},
+        **changed,
+    }
+
+
+def _without_subject() -> dict[str, IrJson]:
+    return {name: value for name, value in _on_owner().items() if name != "subject"}
+
+
+def _visible_holder(
+    contract: ApiContract,
+    field_rights: list[IrJson],
+    holder: dict[str, object],
+    principal: object | None,
+    decider: _Decider,
+    call: HookCaller,
+) -> object:
+    """`holder` as `listTasks` writes it when its field rights are `field_rights`."""
+    ir_view: dict[str, IrJson] = copy.deepcopy(dict(contract.ir_view))
+    operations = ir_view["operations"]
+    assert isinstance(operations, list)
+    list_tasks = next(op for op in operations if isinstance(op, dict) and op["id"] == "listTasks")
+    assert isinstance(list_tasks, dict)
+    list_tasks["fieldRights"] = field_rights
+    responses = list_tasks["responses"]
+    assert isinstance(responses, list) and isinstance(responses[0], dict)
+    changed = dataclasses.replace(contract, ir_view=ir_view)
+
+    return asyncio.run(
+        visible_output(
+            _state(changed, "listTasks", None, principal),
+            _hooks("tasks.seeEffort", decider),
+            call,
+            {**responses[0], "shape": None},
+            holder,
+        )
+    )
+
+
+def _asked_ids(decider: _Decider) -> list[object]:
+    return [None if request.subject is None else request.subject.id for request in decider.asked]
+
+
+@pytest.mark.parametrize("field_right", [_on_owner(), _without_subject()], ids=["a resource", "no subject"])
+def test_a_caller_without_a_principal_never_gets_it_and_the_right_is_not_asked(
+    tasks_contract: ApiContract, hook_caller: HookCaller, field_right: dict[str, IrJson]
+) -> None:
+    decider = _Decider()
+
+    visible = _visible_holder(tasks_contract, [field_right], _TASK, None, decider, hook_caller)
+
+    assert visible == {"id": "a", "ownerId": "me"}
+    assert decider.asked == []
+
+
+def test_a_guest_enabled_right_is_asked_for_a_caller_without_a_principal(
+    tasks_contract: ApiContract, hook_caller: HookCaller
+) -> None:
+    decider = _Decider(allowed=frozenset({"me"}))
+    rights: list[IrJson] = [_on_owner(guest=True)]
+    other_task = {**_TASK, "ownerId": "other"}
+
+    assert _visible_holder(tasks_contract, rights, _TASK, None, decider, hook_caller) == _TASK
+    assert _visible_holder(tasks_contract, rights, other_task, None, decider, hook_caller) == {
+        "id": "a",
+        "ownerId": "other",
+    }
+    assert _asked_ids(decider) == ["me", "other"]
+
+
+@pytest.mark.parametrize(
+    "owner",
+    [{}, {"ownerId": None}, {"ownerId": True}, {"ownerId": ["me"]}, {"ownerId": {"value": "me"}}],
+    ids=["absent", "null", "a boolean", "an array", "an object"],
+)
+def test_a_holder_without_a_subject_id_loses_it_and_the_right_is_not_asked(
+    tasks_contract: ApiContract, hook_caller: HookCaller, owner: dict[str, object]
+) -> None:
+    decider = _Decider()
+    rights: list[IrJson] = [_on_owner(guest=True)]
+    holder = {"id": "a", "effort": 3, **owner}
+    visible = {"id": "a", **owner}
+
+    assert _visible_holder(tasks_contract, rights, holder, _CALLER, decider, hook_caller) == visible
+    assert _visible_holder(tasks_contract, rights, holder, None, decider, hook_caller) == visible
+    assert decider.asked == []
+
+
+def test_a_subject_id_that_a_first_right_hides_takes_the_fields_it_decides_with_it(
+    tasks_contract: ApiContract, hook_caller: HookCaller
+) -> None:
+    decider = _Decider(allowed=frozenset({"me"}))
+    rights: list[IrJson] = [_on_owner(pointer="/ownerId"), _on_owner()]
+
+    visible = _visible_holder(tasks_contract, rights, {**_TASK, "ownerId": "other"}, _CALLER, decider, hook_caller)
+
+    assert visible == {"id": "a"}
+    assert _asked_ids(decider) == ["other"]
+
+
+def test_a_right_without_subject_is_asked_for_a_known_caller(
+    tasks_contract: ApiContract, hook_caller: HookCaller
+) -> None:
+    decider = _Decider()
+
+    visible = _visible_holder(tasks_contract, [_without_subject()], _TASK, _CALLER, decider, hook_caller)
+
+    assert visible == _TASK
+    assert _asked_ids(decider) == [None]
+
+
+def test_a_right_on_a_scope_is_asked_for_a_known_caller_whatever_the_holder_has(
+    tasks_contract: ApiContract, hook_caller: HookCaller
+) -> None:
+    decider = _Decider()
+    rights: list[IrJson] = [_on_owner(subject={"source": {"in": "scope", "name": "channel"}})]
+
+    visible = _visible_holder(tasks_contract, rights, {"id": "a", "effort": 3}, _CALLER, decider, hook_caller)
+
+    assert visible == {"id": "a", "effort": 3}
+    assert _asked_ids(decider) == [_CHANNEL]

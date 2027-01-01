@@ -22,6 +22,7 @@ import tools.jackson.databind.node.ObjectNode;
 final class OutputFieldRights {
     private static final String OUTPUT = "output";
     private static final String WILDCARD = "*";
+    private static final String HOLDER_FIELD = "holderField";
 
     private OutputFieldRights() {}
 
@@ -32,7 +33,7 @@ final class OutputFieldRights {
             if (!OUTPUT.equals(fieldRight.path("direction").asString())) continue;
             if (!fieldRight.path("schema").asString().equals(response.path("body").path("schema").asString())) continue;
 
-            String[] segments = fieldRight.path("pointer").asString().substring(1).split("/");
+            String[] segments = InputIssue.segments(fieldRight.path("pointer").asString());
             for (JsonNode instance : schemaInstances(body, response.path("shape").asString())) {
                 for (ObjectNode holder : holders(instance, segments)) {
                     String member = segments[segments.length - 1];
@@ -75,6 +76,8 @@ final class OutputFieldRights {
     }
 
     private static boolean allowed(SeampactBoundary boundary, BoundaryExchange exchange, RequestView view, JsonNode fieldRight, ObjectNode holder, Map<String, Boolean> decisions) {
+        if (isHiddenWithoutDecision(exchange, fieldRight, holder)) return false;
+
         String right = fieldRight.path("right").asString();
         Optional<SubjectRef<Object, Object>> subject = subjectOf(boundary, fieldRight, right, holder);
         // The decider sees the field's params and pointer, so both join the key.
@@ -90,13 +93,26 @@ final class OutputFieldRights {
         });
     }
 
+    // A doubt hides the field without asking its decider: the right is not open to guests and there is no principal, or
+    // the holder does not name the subject, such as an id that an earlier right has hidden.
+    private static boolean isHiddenWithoutDecision(BoundaryExchange exchange, JsonNode fieldRight, ObjectNode holder) {
+        if (exchange.principal == null && !fieldRight.path("guest").asBoolean(false)) return true;
+
+        JsonNode source = fieldRight.path("subject").path("source");
+        if (!HOLDER_FIELD.equals(source.path("in").asString())) return false;
+
+        JsonNode id = holder.path(source.path("name").asString());
+
+        // A subject id is a text or a whole number.
+        return !id.isString() && !id.isIntegralNumber();
+    }
+
     private static Optional<SubjectRef<Object, Object>> subjectOf(SeampactBoundary boundary, JsonNode fieldRight, String right, ObjectNode holder) {
         JsonNode source = fieldRight.path("subject").path("source");
-        if (!"holderField".equals(source.path("in").asString())) return Optional.empty();
+        if (!HOLDER_FIELD.equals(source.path("in").asString())) return Optional.empty();
 
         JsonNode rightSubject = boundary.table().ir().path("rights").path(right).path("subject");
         JsonNode id = holder.path(source.path("name").asString());
-        if (id.isMissingNode()) return Optional.empty();
 
         return Optional.of(new SubjectRef<>(AccessSteps.subjectType(rightSubject), ScalarValues.of(id, rightSubject.path("idSchema")), Optional.empty()));
     }

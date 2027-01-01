@@ -10,7 +10,7 @@ use Seampact\Codegen\Runtime\ApiContract;
 use Seampact\Codegen\Runtime\BoundaryFailure;
 use Seampact\Codegen\Runtime\WireCodec;
 
-/** The reply side of an opaque value: a handler's `null` is written only where the contract makes it nullable. */
+/** The reply side of the codec: date-times, maps, and opaque values, whose `null` needs a nullable contract. */
 final class WireCodecTest extends TestCase
 {
     private const OPAQUE = ['kind' => 'opaque', 'reason' => 'any webhook payload'];
@@ -92,5 +92,50 @@ final class WireCodecTest extends TestCase
         $this->expectException(BoundaryFailure::class);
 
         WireCodec::encode($contract, $event, new OpaqueMembersEvent(1, null));
+    }
+
+    public function testTheValuesOfAMapAreWrittenByTheirSchemaWithTheirKeysInOrder(): void
+    {
+        $parts = ['b' => new MapsPart('p1', 1), '0' => new MapsPart('p2')];
+
+        self::assertSame('{"b":{"partId":"p1","x/y":1},"0":{"partId":"p2"}}', self::writtenAsRef('Parts', $parts));
+    }
+
+    public function testAMapKeyedByNumbersIsAnObjectAndAnEmptyMapIsBraces(): void
+    {
+        self::assertSame('{"0":{"partId":"p1"},"1":{"partId":"p2"}}', self::writtenAsRef('Parts', [new MapsPart('p1'), new MapsPart('p2')]));
+        self::assertSame('{}', self::writtenAsRef('Parts', []));
+    }
+
+    public function testMapsOfMapsListsOfMapsAndMapsOfListsAreWrittenAtEveryDepth(): void
+    {
+        $part = new MapsPart('p1', 1);
+        $board = new MapsBoard(byName: [], grid: ['a' => ['b' => $part], 'empty' => []], lists: ['l' => [$part], 'none' => []], listOfMaps: [['k' => $part], []]);
+
+        self::assertSame(
+            '{"byName":{},"grid":{"a":{"b":{"partId":"p1","x/y":1}},"empty":{}},"lists":{"l":[{"partId":"p1","x/y":1}],"none":[]},"listOfMaps":[{"k":{"partId":"p1","x/y":1}},{}]}',
+            self::writtenAsRef('Board', $board),
+        );
+    }
+
+    public function testAMapValueTakesTheWireFormatOfItsScalarAndKeepsNull(): void
+    {
+        $dates = ['set' => new \DateTimeImmutable('2026-10-27T08:30:00.500+02:00'), 'unset' => null];
+
+        self::assertSame('{"set":"2026-10-27T08:30:00.5+02:00","unset":null}', self::writtenAsRef('Dates', $dates));
+    }
+
+    public function testAValueThatIsNoArrayForAMapIsABoundaryFailure(): void
+    {
+        $this->expectException(BoundaryFailure::class);
+
+        self::writtenAsRef('Parts', new \ArrayObject([]));
+    }
+
+    private static function writtenAsRef(string $schemaId, mixed $value): string
+    {
+        $written = WireCodec::encode(ApiContract::of(MapsContract::class), ['kind' => 'ref', 'schema' => $schemaId], $value);
+
+        return json_encode($written, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
     }
 }

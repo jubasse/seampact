@@ -8,6 +8,7 @@ mod boundary_answers;
 pub mod client;
 mod client_filled_headers;
 mod collected;
+mod guest_field_rights;
 pub mod headers;
 mod inconsistent_ir;
 mod mounted_base_paths;
@@ -28,6 +29,7 @@ pub(crate) use client_filled_headers::{
     ClientFilledHeaders, FilledIdempotency, client_filled_headers_of,
 };
 pub use collected::{Collected, refusal_gate};
+pub use guest_field_rights::{is_guest_field_right, mark_guest_field_rights};
 pub use inconsistent_ir::{
     refuse_duplicate_headers, refuse_page_without_paging_style, refuse_response_without_body,
     refuse_undeclared_enum, refuse_undeclared_error_code, refuse_undeclared_schema,

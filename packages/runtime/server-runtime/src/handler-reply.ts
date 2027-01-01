@@ -10,6 +10,7 @@ import {
 } from "./contract-error.js";
 import {
   type ContractRoute,
+  type FieldRightEntry,
   headerValue,
   type ResponseEntry,
   type ValueShape,
@@ -265,6 +266,8 @@ async function projectObject(
 
   for (const fieldRight of outputRights) {
     permitted = await withoutDeniedField(permitted, fieldRight.pointer, async (holder) => {
+      if (isHiddenWithoutDecision(grant, fieldRight, holder)) return true;
+
       const denial = await decide(state, grant, {
         kind: "right",
         name: fieldRight.right,
@@ -283,4 +286,29 @@ async function projectObject(
   }
 
   return permitted;
+}
+
+// A doubt hides the field without asking its decider: the right is not open to guests and there is no principal, or
+// the holder does not name the subject, such as an id that an earlier right has hidden.
+function isHiddenWithoutDecision(
+  grant: AccessGrant,
+  fieldRight: FieldRightEntry,
+  holder: Readonly<Record<string, unknown>>,
+): boolean {
+  const hasPrincipal = grant.principal !== undefined && grant.principal !== null;
+
+  if (!hasPrincipal && fieldRight.guest !== true) return true;
+
+  const source = fieldRight.subject?.source;
+
+  if (source?.in !== "holderField") return false;
+
+  const subjectId = Object.hasOwn(holder, source.name) ? holder[source.name] : undefined;
+
+  return !isSubjectId(subjectId);
+}
+
+// A subject id is a text or a whole number.
+function isSubjectId(value: unknown): boolean {
+  return typeof value === "string" || Number.isInteger(value);
 }

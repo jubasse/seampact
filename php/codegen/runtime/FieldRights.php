@@ -36,7 +36,8 @@ final class FieldRights
                 continue;
             }
             $pointer = Ir::string($fieldRight, 'pointer') ?? '';
-            $member = str_replace(['~1', '~0'], ['/', '~'], substr($pointer, 1));
+            // The compiler refuses an input field right below the top level.
+            $member = Ir::pointerSegments($pointer)[0];
             $senders = array_filter($bodyObjects, static fn (\stdClass $object): bool => property_exists($object, $member));
             if ($senders === []) {
                 continue;
@@ -87,7 +88,7 @@ final class FieldRights
             if (Ir::string($fieldRight, 'direction') !== self::OUTPUT || Ir::string($fieldRight, 'schema') !== Ir::string(Ir::map($response, 'body'), 'schema')) {
                 continue;
             }
-            $segments = explode('/', substr(Ir::string($fieldRight, 'pointer') ?? '', 1));
+            $segments = Ir::pointerSegments(Ir::string($fieldRight, 'pointer') ?? '');
             $member = (string) array_pop($segments);
             foreach (self::instances($body, Ir::string($response, 'shape')) as $instance) {
                 foreach (self::holders($instance, $segments) as $holder) {
@@ -121,8 +122,9 @@ final class FieldRights
         foreach ($segments as $segment) {
             $next = [];
             foreach ($current as $node) {
-                if ($segment === self::WILDCARD && is_array($node)) {
-                    array_push($next, ...array_values($node));
+                // `*` stands for each item of a list or each value of a map, which the codec writes as an `stdClass`.
+                if ($segment === self::WILDCARD && (is_array($node) || $node instanceof \stdClass)) {
+                    array_push($next, ...array_values((array) $node));
                 } elseif ($node instanceof \stdClass && property_exists($node, $segment)) {
                     $next[] = $node->{$segment};
                 }
@@ -139,14 +141,21 @@ final class FieldRights
      */
     private static function allowed(BoundaryState $state, array $fieldRight, \stdClass $holder, array &$decisions): bool
     {
-        $right = Ir::string($fieldRight, 'right') ?? '';
-        $subject = null;
         $source = Ir::map(Ir::map($fieldRight, 'subject'), 'source');
-        $holderValues = get_object_vars($holder);
-        $holderId = $holderValues[Ir::string($source, 'name') ?? ''] ?? null;
-        if (Ir::string($source, 'in') === 'holderField' && (is_string($holderId) || is_int($holderId))) {
-            $subject = new SubjectRef(AccessSteps::subjectType(Ir::map($state->contract->declaration('rights', $right), 'subject')), $holderId);
+        $isHolderSubject = Ir::string($source, 'in') === 'holderField';
+        $holderId = $isHolderSubject ? self::holderId($holder, Ir::string($source, 'name') ?? '') : null;
+
+        // A doubt hides the field without asking its decider: the right is not open to guests and there is no
+        // principal, or the holder does not name the subject, such as an id that an earlier right has hidden.
+        $isClosedToCaller = $state->principal === null && ($fieldRight['guest'] ?? null) !== true;
+        if ($isClosedToCaller || ($isHolderSubject && $holderId === null)) {
+            return false;
         }
+
+        $right = Ir::string($fieldRight, 'right') ?? '';
+        $subject = $holderId === null
+            ? null
+            : new SubjectRef(AccessSteps::subjectType(Ir::map($state->contract->declaration('rights', $right), 'subject')), $holderId);
 
         // The decider sees the field's params and pointer, so both join the key.
         $useSiteParams = json_encode($fieldRight['params'] ?? null, JSON_THROW_ON_ERROR);
@@ -157,6 +166,14 @@ final class FieldRights
         }
 
         return $decisions[$key];
+    }
+
+    /** The subject id the holder names; null for a member that is missing or is no id. */
+    private static function holderId(\stdClass $holder, string $member): int|string|null
+    {
+        $id = get_object_vars($holder)[$member] ?? null;
+
+        return is_string($id) || is_int($id) ? $id : null;
     }
 
     /** @param array<array-key, mixed> $fieldRight */
