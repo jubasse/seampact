@@ -39,8 +39,9 @@ const SERVED_OPERATIONS: [&str; 5] = [
     "listChannels",
 ];
 /// Those inside a scope; all but the first ask a right or a rule, or the right of a member of a body.
-const GUARDED_OPERATIONS: [&str; 7] = [
+const GUARDED_OPERATIONS: [&str; 8] = [
     "getChannel",
+    "getTask",
     "assignTask",
     "purgeTask",
     "createTask",
@@ -127,6 +128,40 @@ fn positions_ir() -> TestResult<ContractIr> {
     })
 }
 
+/// Adds to the list `list` of `operation` the item of that of `declared` whose `key` is `name`.
+fn copy_item(
+    operation: &mut Value,
+    declared: &Value,
+    (list, key, name): (&str, &str, &str),
+) -> TestResult {
+    let copied = declared
+        .pointer(list)
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .find(|item| item[key] == name)
+        .ok_or_else(|| format!("no {name}"))?
+        .clone();
+
+    json_items_at_mut(operation, list)?.push(copied);
+
+    Ok(())
+}
+
+/// Gives `read` the cache of `cached`, whose `ETag` is that of the body, with the header that asks it and its 304.
+fn add_tagged_cache(read: &mut Value, cached: &Value) -> TestResult {
+    insert(read, "", "cache", cached["cache"].clone())?;
+
+    copy_item(read, cached, ("/params/header", "name", "If-None-Match"))?;
+    copy_item(read, cached, ("/responses/0/headers", "name", "ETag"))?;
+
+    let not_modified = cached.pointer("/responses/1").ok_or("no 304")?.clone();
+
+    json_items_at_mut(read, "/responses")?.push(not_modified);
+
+    Ok(())
+}
+
 /// Makes `operation` write under the idempotency of `written`, with the header, the errors and the reply header that
 /// `written` declares for it.
 fn add_idempotency(operation: &mut Value, written: &Value) -> TestResult {
@@ -137,24 +172,13 @@ fn add_idempotency(operation: &mut Value, written: &Value) -> TestResult {
         .ok_or("no operation")?
         .insert("idempotency".to_owned(), idempotency);
 
-    for (list, key, name) in [
+    for item in [
         ("/params/header", "name", "Idempotency-Key"),
         ("/errors", "code", "api.idempotency_in_progress"),
         ("/errors", "code", "api.idempotency_key_reused"),
         ("/responses/0/headers", "name", "Idempotency-Replayed"),
     ] {
-        let declared = written.pointer(list).and_then(Value::as_array);
-        let copied = declared
-            .into_iter()
-            .flatten()
-            .find(|item| item[key] == name)
-            .ok_or_else(|| format!("no {name}"))?
-            .clone();
-
-        json_at_mut(operation, list)?
-            .as_array_mut()
-            .ok_or("no list")?
-            .push(copied);
+        copy_item(operation, written, item)?;
     }
 
     Ok(())
@@ -509,9 +533,8 @@ fn add_list_copy(operations: &mut Vec<Value>) -> TestResult {
     Ok(())
 }
 
-/// Adds `revise`, a copy of `updateTask` whose version is in the `If-Match` header, as that of `updateNote` is, and which
-/// is deprecated as `legacyNote` is, with the headers of its success; its successor is `updateTask`.
-fn add_versioned_copy(document: &mut Value) -> TestResult {
+/// The IR document of the contract of the notes.
+fn notes_document() -> TestResult<Value> {
     let mut notes = Value::Null;
 
     reference_ir_with("tasksResponses", |responses| {
@@ -520,6 +543,29 @@ fn add_versioned_copy(document: &mut Value) -> TestResult {
         Ok(())
     })?;
 
+    Ok(notes)
+}
+
+/// Gives `getTask`, whose `effort` is behind a right, the cache of `preferences`, with the version of the task as its
+/// `ETag`, as that of `getNote` is.
+fn cache_by_version(document: &mut Value, preferences: &Value) -> TestResult {
+    let get_note = operation_named(operations_of(&mut notes_document()?)?, "getNote")?;
+    let get_task = operation_mut(document, "getTask")?;
+
+    add_tagged_cache(get_task, preferences)?;
+    json_items_at_mut(get_task, "/responses/0/headers")?.clear();
+
+    copy_item(
+        get_task,
+        &get_note,
+        ("/responses/0/headers", "name", "ETag"),
+    )
+}
+
+/// Adds `revise`, a copy of `updateTask` whose version is in the `If-Match` header, as that of `updateNote` is, and which
+/// is deprecated as `legacyNote` is, with the headers of its success; its successor is `updateTask`.
+fn add_versioned_copy(document: &mut Value) -> TestResult {
+    let mut notes = notes_document()?;
     let mut update_note = operation_named(operations_of(&mut notes)?, "updateNote")?;
     let operations = operations_of(document)?;
     let mut revise = renamed(
@@ -698,7 +744,8 @@ fn exempt_from_idempotency(operations: &mut [Value], id: &str) -> TestResult {
 }
 
 /// The operations inside a scope with the copies of `add_requirement_copies`, `add_guest_copies`,
-/// `add_list_copy`, `add_versioned_copy`, `add_reply_copies` and `add_counted_copies`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
+/// `add_list_copy`, `add_versioned_copy`, `add_reply_copies` and `add_counted_copies`, `getTask` cached by
+/// `cache_by_version`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
 fn guarded_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let mut workspace = json_at_mut(document, "/scopes/channel")?.clone();
@@ -710,6 +757,7 @@ fn guarded_ir() -> TestResult<ContractIr> {
         }
 
         let operations = operations_of(document)?;
+        let preferences = operation_named(operations, "getPreferences")?;
 
         operations.retain(|operation| {
             GUARDED_OPERATIONS
@@ -749,6 +797,7 @@ fn guarded_ir() -> TestResult<ContractIr> {
         operations.push(nested);
 
         add_versioned_copy(document)?;
+        cache_by_version(document, &preferences)?;
         add_reply_copies(document)?;
         add_counted_copies(document)
     })
