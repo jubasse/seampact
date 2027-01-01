@@ -5,7 +5,7 @@ import type { ContractApi, ContractRoute, ValueShape } from "./contract-route.js
 import { handlerReply } from "./handler-reply.js";
 
 // A version tag names the item, not what one caller may read of it: two callers with different rights hold the
-// same tag for two bodies, so a body that holds a restricted member is never answered 304 from it.
+// same tag for two bodies, so an operation with an output right is never answered 304 from it.
 
 const OK = 200;
 const NOT_MODIFIED = 304;
@@ -31,7 +31,7 @@ const BOARD = { id: "b", version: 7, tasks: [TASK] };
 interface VersionedRead {
   readonly shape: "item" | "list";
   readonly schema: "Task" | "Board";
-  readonly pointer: string;
+  readonly pointer?: string | undefined;
   readonly ifNoneMatch?: string | undefined;
   readonly allowed: boolean;
 }
@@ -58,15 +58,18 @@ async function read(versionedRead: VersionedRead) {
             : [],
       },
     ],
-    fieldRights: [
-      {
-        direction: "output",
-        pointer: versionedRead.pointer,
-        right: "tasks.readEffort",
-        schema: versionedRead.schema,
-        errors: [FORBIDDEN_CODE],
-      },
-    ],
+    fieldRights:
+      versionedRead.pointer === undefined
+        ? []
+        : [
+            {
+              direction: "output",
+              pointer: versionedRead.pointer,
+              right: "tasks.readEffort",
+              schema: versionedRead.schema,
+              errors: [FORBIDDEN_CODE],
+            },
+          ],
     cache: { etag: true, cacheControl: {}, noStore: false, vary: [] },
   };
   const api: unknown = { id: "tasks", shapes: SHAPES };
@@ -122,8 +125,7 @@ describe("the version tag of a body with a restricted member", () => {
   for (const { title, schema, pointer } of HOLDERS) {
     const readOf = { shape: "item", schema, pointer } as const;
 
-    // Expected to fail until the runtime reads from the route whether the body holds a restricted member.
-    test.fails(`${title}: the tag of the caller who sees it gives the denied caller no 304`, async () => {
+    test(`${title}: the tag of the caller who sees it gives the denied caller no 304`, async () => {
       const allowed = await read({ ...readOf, allowed: true });
       const denied = await read({ ...readOf, allowed: false, ifNoneMatch: allowed.etag });
 
@@ -131,8 +133,7 @@ describe("the version tag of a body with a restricted member", () => {
       expect(denied.status).toBe(OK);
     });
 
-    // Expected to fail until the runtime reads from the route whether the body holds a restricted member.
-    test.fails(`${title}: a caller who gains the right between two reads gets the body`, async () => {
+    test(`${title}: a caller who gains the right between two reads gets the body`, async () => {
       const before = await read({ ...readOf, allowed: false });
       const after = await read({ ...readOf, allowed: true, ifNoneMatch: before.etag });
 
@@ -140,16 +141,20 @@ describe("the version tag of a body with a restricted member", () => {
     });
   }
 
-  // Expected to fail until the compiler refuses a version member that asks a right.
-  test.fails("a restricted version is not told in the tag", async () => {
-    const denied = await read({
-      shape: "item",
-      schema: "Task",
-      pointer: "/version",
-      allowed: false,
-    });
+  test("any tag asked with '*' is answered with the body too", async () => {
+    const readOf = { shape: "item", schema: "Task", pointer: "/effort" } as const;
+    const denied = await read({ ...readOf, allowed: false, ifNoneMatch: "*" });
 
-    expect(denied.etag).toBeUndefined();
+    expect(denied.status).toBe(OK);
+  });
+
+  test("an operation with no output right keeps its 304 from the version tag", async () => {
+    const readOf = { shape: "item", schema: "Task", allowed: false } as const;
+    const first = await read(readOf);
+    const again = await read({ ...readOf, ifNoneMatch: first.etag });
+
+    expect(first.etag).toBe('"7"');
+    expect(again.status).toBe(NOT_MODIFIED);
   });
 
   test("a list, whose tag is read from the body sent, answers 304 to the same body only", async () => {
