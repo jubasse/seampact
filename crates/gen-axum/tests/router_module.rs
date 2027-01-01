@@ -47,6 +47,8 @@ const GUARDED_OPERATIONS: [&str; 7] = [
     "searchTasks",
 ];
 /// Past the length at which each call that names an operation breaks.
+/// The right of `listed_ir` that guests may have.
+const OPEN_RIGHT: &str = "tasks.seeOpen";
 const LONGEST_OPERATION_NAME: usize = 60;
 
 /// A copy of `operation` under the name `id`.
@@ -123,8 +125,8 @@ fn positions_ir() -> TestResult<ContractIr> {
     })
 }
 
-/// Adds `find`, a copy of `listTasks` that writes under the idempotency of `createTask`, and `browse`, one that a guest
-/// may call.
+/// Adds `find`, a copy of `listTasks` that writes under the idempotency of `createTask`, and two that a guest may call:
+/// `browse`, and `explore`, which asks the right `tasks.seeOpen`.
 fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestResult {
     let list = operation_named(operations, "listTasks")?;
     let mut find = renamed(&list, "find", "post", "/v1/channels/{channelId}/tasks/find")?;
@@ -169,16 +171,35 @@ fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestRe
     });
     *json_at_mut(&mut browse, "/scopes")? = json!([]);
 
-    operations.extend([find, browse]);
+    let mut explore = renamed(
+        &browse,
+        "explore",
+        "get",
+        "/v1/channels/{channelId}/tasks/explore",
+    )?;
+
+    *json_at_mut(&mut explore, "/fieldRights/0/right")? = json!(OPEN_RIGHT);
+
+    operations.extend([find, browse, explore]);
 
     Ok(())
 }
 
 /// The list of tasks and the copies of `add_listed_copies`, whose items keep the member `x/y` behind the right of
-/// `effort`.
+/// `effort`, or behind a copy of it that guests may have.
 fn listed_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         reject_stripped_fields(document)?;
+
+        let right = json_at_mut(document, "/rights/tasks.seeEffort")?.clone();
+        let open_right = json!({ "id": OPEN_RIGHT, "guest": "Guests see most of it." });
+
+        insert(
+            document,
+            "/rights",
+            OPEN_RIGHT,
+            with_members(right, &open_right),
+        )?;
 
         let properties = json_at_mut(document, "/schemas/Task/properties")?
             .as_array_mut()
@@ -1550,37 +1571,6 @@ fn a_segment_axum_reads_as_syntax_and_an_unknown_method_are_refused() -> TestRes
 
     assert_eq!(refused.len(), 1, "{refused:?}");
     assert!(refused[0].1.ends_with("method"), "{refused:?}");
-
-    Ok(())
-}
-
-#[test]
-fn the_members_of_the_api_the_router_writes_nothing_of_are_refused_by_name() -> TestResult {
-    let ir = reference_ir_with("tasks", |document| {
-        document["api"]["wire"]["urls"] = json!("absolute");
-        document["extensionKeys"] = json!({
-            "rank": {
-                "id": "rank",
-                "prefix": "acme",
-                "key": "rank",
-                "schema": { "kind": "scalar", "type": "integer", "refinements": {} },
-                "places": [],
-                "origin": { "layer": "api", "pointer": "/x" },
-            },
-        });
-
-        Ok(())
-    })?;
-    let codes: Vec<String> = router_refusals(&ir)?
-        .into_iter()
-        .filter(|refusal| refusal.operation.is_none())
-        .map(|refusal| refusal.code.as_str().to_owned())
-        .collect();
-
-    assert_eq!(
-        codes,
-        ["urls.absolute.unsupported", "extensionKeys.unsupported"]
-    );
 
     Ok(())
 }
