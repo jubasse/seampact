@@ -13,7 +13,7 @@ sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/KotlinB
 sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/KotlinBytecode.java	KotlinBytecode.KotlinBytecode	method	private	2	
 sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/KotlinBytecode.java	KotlinBytecode.configure	method	package		
 file	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/LibraryModulePlugin.java	
-sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/LibraryModulePlugin.java	LibraryModulePlugin	class	public		A published module whose one publication is its `java` component, `io.github.jubasse:<module>:<version>`.
+sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/LibraryModulePlugin.java	LibraryModulePlugin	class	public		A published module whose one publication is its `java` component, `io.github.jubasse.seampact:<module>:<version>`.
 sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/LibraryModulePlugin.java	LibraryModulePlugin.apply	method	public		
 file	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	
 sym	jvm/build-logic/src/main/java/io/github/jubasse/seampact/conventions/PublishedModulePlugin.java	PublishedModulePlugin	class	public		A published seampact JVM module (ADR 0011 "Unpublished installs for test consumers"): the group, the version `version` of `jvm/gradle.pro...

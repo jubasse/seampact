@@ -53,7 +53,7 @@ internal class MavenApp(val directory: Path) {
               <build>
                 <plugins>
                   <plugin>
-                    <groupId>io.github.jubasse</groupId>
+                    <groupId>io.github.jubasse.seampact</groupId>
                     <artifactId>seampact-maven-plugin</artifactId>
                     <version>$PLUGIN_VERSION</version>
                     <executions>
@@ -80,8 +80,8 @@ internal class MavenApp(val directory: Path) {
         """
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc</artifactId></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-validation</artifactId></dependency>
-        <dependency><groupId>io.github.jubasse</groupId><artifactId>seampact-hooks</artifactId><version>$PLUGIN_VERSION</version></dependency>
-        <dependency><groupId>io.github.jubasse</groupId><artifactId>seampact-spring-runtime</artifactId><version>$runtimeVersion</version></dependency>
+        <dependency><groupId>io.github.jubasse.seampact</groupId><artifactId>seampact-hooks</artifactId><version>$PLUGIN_VERSION</version></dependency>
+        <dependency><groupId>io.github.jubasse.seampact</groupId><artifactId>seampact-spring-runtime</artifactId><version>$runtimeVersion</version></dependency>
         """
 
     /** The `<binary>` element that pins the stub binary by its hash. */
@@ -174,7 +174,7 @@ internal class MavenApp(val directory: Path) {
         // copies of an earlier test run are removed once per test JVM, so each run takes this build's jars.
         private val localRepository: Path by lazy {
             val repository = workDirectory.resolve("repository")
-            repository.resolve("io/github/jubasse").toFile().deleteRecursively()
+            repository.resolve("io/github/jubasse/seampact").toFile().deleteRecursively()
             repository
         }
     }

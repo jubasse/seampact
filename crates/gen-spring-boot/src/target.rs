@@ -23,7 +23,7 @@ pub const SPRING_BOOT_ID: TargetId = TargetId::new("spring-boot");
 const KINDS: &[&str] = &["httpOperation"];
 
 /// The Maven coordinates of the target's record in the compatibility data.
-const COMPATIBILITY_PACKAGE: &str = "io.github.jubasse:seampact-spring-boot";
+const COMPATIBILITY_PACKAGE: &str = "io.github.jubasse.seampact:seampact-spring-boot";
 
 /// The boot checks the target generates that its app config entry may tune.
 const BOOT_CHECKS: &[TunableBootCheck] =

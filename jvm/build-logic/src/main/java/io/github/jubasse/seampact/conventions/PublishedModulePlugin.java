@@ -37,7 +37,7 @@ public final class PublishedModulePlugin implements Plugin<Project> {
     /** The lowest Java version A13 supports: the bytecode every consumer runs. */
     public static final int BYTECODE_JAVA_VERSION = 21;
 
-    private static final String GROUP = "io.github.jubasse";
+    private static final String GROUP = "io.github.jubasse.seampact";
     private static final String VERSION_PROPERTY = "version";
     private static final String UNSET_VERSION = "0.0.0";
     private static final String TEST_JDK_PROPERTY = "testJdk";

@@ -17,7 +17,7 @@ afterEach(async () => {
 const pom = (...dependencies: [group: string, artifactId: string, version: string][]) =>
   [
     "<project>",
-    "  <dependencyManagement><dependencies><dependency><groupId>io.github.jubasse</groupId><artifactId>seampact-bom</artifactId><version>0.0.1</version></dependency></dependencies></dependencyManagement>",
+    "  <dependencyManagement><dependencies><dependency><groupId>io.github.jubasse.seampact</groupId><artifactId>seampact-bom</artifactId><version>0.0.1</version></dependency></dependencies></dependencyManagement>",
     "  <dependencies>",
     ...dependencies.map(
       ([group, artifactId, version]) =>
@@ -36,7 +36,7 @@ async function repository(modules: Record<string, string>): Promise<string> {
   for (const [artifactId, modulePom] of Object.entries(modules)) {
     const base = join(
       directory,
-      "io/github/jubasse",
+      "io/github/jubasse/seampact",
       artifactId,
       VERSION,
       `${artifactId}-${VERSION}`,
@@ -78,7 +78,7 @@ describe("the wait for the plugin's Central dependencies", () => {
     expect(() =>
       seampactDependencies(pom([JVM_GROUP, "seampact-runner", "1.2.2"]), VERSION, "plugin.pom"),
     ).toThrow(
-      "plugin.pom depends on io.github.jubasse:seampact-runner:1.2.2, not on the release version 1.2.3",
+      "plugin.pom depends on io.github.jubasse.seampact:seampact-runner:1.2.2, not on the release version 1.2.3",
     );
   });
 
@@ -100,7 +100,7 @@ describe("the wait for the plugin's Central dependencies", () => {
       waitForCentralModules(wait(url), [{ group: JVM_GROUP, artifactId: "seampact-runner" }]),
     ).rejects.toThrow(
       new RegExp(
-        `/io/github/jubasse/seampact-ir/${VERSION}/seampact-ir-${VERSION}\\.pom is still not served after .* minutes, and the Gradle plugin depends on it: check publish-maven-central, then rerun this job once Central serves it; nothing was published to the Plugin Portal$`,
+        `/io/github/jubasse/seampact/seampact-ir/${VERSION}/seampact-ir-${VERSION}\\.pom is still not served after .* minutes, and the Gradle plugin depends on it: check publish-maven-central, then rerun this job once Central serves it; nothing was published to the Plugin Portal$`,
       ),
     );
   });

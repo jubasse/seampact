@@ -118,7 +118,7 @@ class LaunchTest {
         val unresolved = launch(settings(release, resolve = { throw ArtefactUnresolvedException("offline") }), LaunchCommand.GENERATE, recorded)
 
         assertEquals(LaunchOutcome.Exited(0), resolved)
-        assertTrue(asked.single().startsWith("io.github.jubasse:seampact-compiler:2.0.0:"), "$asked")
+        assertTrue(asked.single().startsWith("io.github.jubasse.seampact:seampact-compiler:2.0.0:"), "$asked")
         val refused = assertIs<LaunchOutcome.Refused>(unresolved)
         assertTrue(refused.text.startsWith("binary.artefact-unresolved: ") && refused.text.endsWith("offline Fix: add the repository"), refused.text)
     }

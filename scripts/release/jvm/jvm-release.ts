@@ -5,7 +5,7 @@
 import { ReleaseError } from "../release-version.ts";
 import { readRepositoryFile } from "../version-edit.ts";
 
-export const JVM_GROUP = "io.github.jubasse";
+export const JVM_GROUP = "io.github.jubasse.seampact";
 export const GRADLE_PLUGIN_MODULE = "seampact-gradle-plugin";
 export const GRADLE_PLUGIN_ID = "io.github.jubasse.seampact";
 export const COMPILER_MODULE = "seampact-compiler";

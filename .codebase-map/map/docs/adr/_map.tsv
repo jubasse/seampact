@@ -139,7 +139,7 @@ doc	docs/adr/0012-access-hooks.md	##	Options
 doc	docs/adr/0012-access-hooks.md	##	Decisions		
 doc	docs/adr/0012-access-hooks.md	##	Consequences		
 doc	docs/adr/0012-access-hooks.md	##	Traceability		
-file	docs/adr/0013-signed-webhooks.md	Status: accepted
+file	docs/adr/0013-signed-webhooks.md	Status: accepted.
 doc	docs/adr/0013-signed-webhooks.md	#	ADR 0013: Inbound signed webhooks		format signed-webhooks
 doc	docs/adr/0013-signed-webhooks.md	##	Context		
 doc	docs/adr/0013-signed-webhooks.md	##	Options		
@@ -275,7 +275,7 @@ doc	docs/adr/0021-front-query-targets.md	##	Decisions
 doc	docs/adr/0021-front-query-targets.md	##	Spike		
 doc	docs/adr/0021-front-query-targets.md	##	Consequences		
 doc	docs/adr/0021-front-query-targets.md	##	Traceability		
-file	docs/adr/0022-spring-boot-target.md	Status: accepted
+file	docs/adr/0022-spring-boot-target.md	Status: accepted.
 doc	docs/adr/0022-spring-boot-target.md	#	ADR 0022: The Spring Boot server target		generate
 doc	docs/adr/0022-spring-boot-target.md	##	Context		
 doc	docs/adr/0022-spring-boot-target.md	##	Options		generate

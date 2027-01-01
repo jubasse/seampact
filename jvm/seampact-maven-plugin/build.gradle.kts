@@ -1,4 +1,4 @@
-// seampact-maven-plugin (ADR 0010, ADR 0011): the Maven plugin `io.github.jubasse:seampact-maven-plugin`. Its goals
+// seampact-maven-plugin (ADR 0010, ADR 0011): the Maven plugin `io.github.jubasse.seampact:seampact-maven-plugin`. Its goals
 // `generate` and `check` run the pinned seampact binary on `seampact.config.yaml` or the plugin's `<configuration>`,
 // and `generate` adds the spring-boot roots to the compile sources. Built here with Gradle (ADR 0010), so `jvm/` keeps
 // one build tool.

@@ -49,7 +49,7 @@ generate_and_check() {
   rm -rf "$SEAMPACT_CACHE_DIR"
 
   if [ "$build_tool" = "maven" ]; then
-    (cd "$app" && ./mvnw -B generate-sources io.github.jubasse:seampact-maven-plugin:check -Djava.version="$java_version" -DseampactBinary="$binary" \
+    (cd "$app" && ./mvnw -B generate-sources io.github.jubasse.seampact:seampact-maven-plugin:check -Djava.version="$java_version" -DseampactBinary="$binary" \
       -DseampactBinarySha256="$binary_sha256" -Dseampact.version="$binary_version") > "$app/run.log" 2>&1
   else
     (cd "$app" && ./gradlew seampactGenerate seampactCheck -PjavaVersion="$java_version" -PseampactJvm="$seampact_jvm" \

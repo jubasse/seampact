@@ -1,5 +1,5 @@
 {
-  "description": "The shape every hooks package shares (@seampact/hooks, io.github.jubasse:seampact-hooks, seampact/hooks, seampact-hooks): each package's test checks its types against this file. A type or member without `languages` exists in all four; `discriminant` is a literal member npm carries and Java, PHP and Python express as the type itself.",
+  "description": "The shape every hooks package shares (@seampact/hooks, io.github.jubasse.seampact:seampact-hooks, seampact/hooks, seampact-hooks): each package's test checks its types against this file. A type or member without `languages` exists in all four; `discriminant` is a literal member npm carries and Java, PHP and Python express as the type itself.",
   "languages": ["npm", "java", "php", "python"],
   "types": [
     { "name": "Awaitable", "kind": "alias", "languages": ["npm"] },

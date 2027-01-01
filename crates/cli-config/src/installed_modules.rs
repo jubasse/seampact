@@ -36,7 +36,7 @@ impl JvmModule {
     pub const fn coordinates(self) -> &'static str {
         match self {
             Self::SpringBoot => "org.springframework.boot:spring-boot",
-            Self::SpringRuntime => "io.github.jubasse:seampact-spring-runtime",
+            Self::SpringRuntime => "io.github.jubasse.seampact:seampact-spring-runtime",
             Self::SpringSecurityWeb => "org.springframework.security:spring-security-web",
             Self::SpringSecurityConfig => "org.springframework.security:spring-security-config",
         }

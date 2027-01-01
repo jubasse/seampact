@@ -57,7 +57,7 @@ internal class SampleApp(val directory: Path) {
             $extraRepositories
             maven {
                 url = uri("${Path.of(System.getProperty("seampact.testRepository")).toUri()}")
-                content { includeGroup("io.github.jubasse") }
+                content { includeGroup("io.github.jubasse.seampact") }
             }
             mavenCentral()
         }

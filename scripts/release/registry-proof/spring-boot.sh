@@ -47,7 +47,7 @@ else
   chmod +x "$binary"
 fi
 # Only the release repository serves seampact's group, so nothing resolves from a build or a local repository.
-seampact_group='io\\.github\\.jubasse(\\..*)?'
+seampact_group='io\\.github\\.jubasse\\.seampact'
 
 mkdir -p "$work"
 
@@ -106,14 +106,14 @@ repositories {
     $release_repository
 }
 
-dependencies { implementation("io.github.jubasse:seampact-hooks:$version") }
+dependencies { implementation("io.github.jubasse.seampact:seampact-hooks:$version") }
 KOTLIN
 if [ -n "$repository_url" ]; then
   (cd "$gradle_app" && ./gradlew --no-daemon build -PseampactBinary="$binary")
 else
   drop_gradle_pin "$gradle_app"
   (cd "$gradle_app" && ./gradlew --no-daemon build)
-  compiler_cache="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1/io.github.jubasse/seampact-compiler/$version"
+  compiler_cache="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1/io.github.jubasse.seampact/seampact-compiler/$version"
   if [ ! -d "$compiler_cache" ]; then
     echo "spring-boot: the Gradle build resolved no seampact-compiler $version into $compiler_cache." >&2
     exit 1
@@ -157,7 +157,7 @@ if [ -n "$repository_url" ]; then
 else
   drop_maven_pin "$maven_app"
   (cd "$maven_app" && "${maven[@]}")
-  if [ ! -d "$work/m2/io/github/jubasse/seampact-compiler/$version" ]; then
+  if [ ! -d "$work/m2/io/github/jubasse/seampact/seampact-compiler/$version" ]; then
     echo "spring-boot: the Maven build resolved no seampact-compiler $version into $work/m2." >&2
     exit 1
   fi
@@ -166,15 +166,15 @@ fi
 # Maven has no per-group repository filter, so the local repository's record of where each file came from is read:
 # a seampact file resolved from any repository but the expected one (Central, on a rehearsal rerun after the
 # release) fails.
-seampact_records="$(find "$work/m2/io/github/jubasse" -name _remote.repositories 2>/dev/null || true)"
+seampact_records="$(find "$work/m2/io/github/jubasse/seampact" -name _remote.repositories 2>/dev/null || true)"
 if [ -z "$seampact_records" ]; then
-  echo "spring-boot: the Maven build resolved no io.github.jubasse module into $work/m2" >&2
+  echo "spring-boot: the Maven build resolved no io.github.jubasse.seampact module into $work/m2" >&2
   exit 1
 fi
 # shellcheck disable=SC2086 # one record path per word: find prints no spaces in a Maven layout
 foreign_sources="$(grep -H '>' $seampact_records | { grep -v ">$expected_repository=\$" || [ $? -eq 1 ]; })"
 if [ -n "$foreign_sources" ]; then
-  echo "spring-boot: the Maven build resolved io.github.jubasse files from another repository than $source_name:" >&2
+  echo "spring-boot: the Maven build resolved io.github.jubasse.seampact files from another repository than $source_name:" >&2
   echo "$foreign_sources" >&2
   exit 1
 fi

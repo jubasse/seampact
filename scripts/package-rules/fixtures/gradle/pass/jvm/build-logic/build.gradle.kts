@@ -1,4 +1,4 @@
-group = "io.github.jubasse"
+group = "io.github.jubasse.seampact"
 
 gradlePlugin {
     plugins {

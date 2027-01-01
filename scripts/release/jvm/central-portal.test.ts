@@ -17,7 +17,7 @@ import { type ExpectedBundle, JVM_GROUP } from "./jvm-release.ts";
 import { startLocalPortal } from "./local-portal.ts";
 
 const VERSION = "1.2.3";
-const JAR = `io/github/jubasse/seampact-hooks/${VERSION}/seampact-hooks-${VERSION}.jar`;
+const JAR = `io/github/jubasse/seampact/seampact-hooks/${VERSION}/seampact-hooks-${VERSION}.jar`;
 const expected: ExpectedBundle = {
   version: VERSION,
   coordinates: [{ group: JVM_GROUP, artifactId: "seampact-hooks" }],
@@ -246,7 +246,7 @@ describe("the Central publish", () => {
     await expect(
       publishToCentral(portal, changed, bundleManifest(changed), expected),
     ).rejects.toThrow(
-      `io.github.jubasse:seampact-hooks:${VERSION} is on Central with other bytes (${JAR}): a published version never changes`,
+      `io.github.jubasse.seampact:seampact-hooks:${VERSION} is on Central with other bytes (${JAR}): a published version never changes`,
     );
   });
 

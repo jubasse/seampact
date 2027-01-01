@@ -1,6 +1,6 @@
 # ADR 0022: The Spring Boot server target
 
-Status: accepted
+Status: accepted. Amended for 0.1.0: the Maven group written `io.github.jubasse` here is `io.github.jubasse.seampact`; artifact and package names are unchanged.
 
 ## Context
 

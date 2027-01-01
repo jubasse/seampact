@@ -35,7 +35,7 @@ export const ROLES = ["core", "target", "hooks", "helper", "adapter", "pack", "t
 type Role = (typeof ROLES)[number];
 
 const SCOPE = "@seampact/";
-const GRADLE_GROUP = "io.github.jubasse";
+const GRADLE_GROUP = "io.github.jubasse.seampact";
 const GRADLE_PLUGIN_ID = "io.github.jubasse.seampact";
 // An included build of precompiled convention plugins: its plugin ids are never published.
 const GRADLE_INTERNAL_BUILD_PREFIX = "jvm/build-logic/";

@@ -617,7 +617,7 @@ items:
     targets: [core, all targets]
   - id: CHK-104
     source: "A27"
-    fact: Every package manifest uses the decided namespaces (npm scope @seampact, Maven groupId io.github.jubasse, Gradle plugin id io.github.jubasse.seampact, Composer vendor seampact), and none is claimed or published before 1.0.
+    fact: Every package manifest uses the decided namespaces (npm scope @seampact, Maven groupId io.github.jubasse.seampact, Gradle plugin id io.github.jubasse.seampact, Composer vendor seampact), and none is claimed or published before 1.0.
     frs: [FR-17, FR-36]
     scenario: SCN-090
     targets: [core, spring-boot, laravel, symfony, api-platform]

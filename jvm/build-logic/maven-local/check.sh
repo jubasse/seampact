@@ -14,7 +14,7 @@ fi
 
 jvm_directory=$(cd "$(dirname "$0")/../.." && pwd)
 local_repository=$(mkdir -p "$1" && cd "$1" && pwd)
-group=io.github.jubasse
+group=io.github.jubasse.seampact
 # The version the modules publish at: the `version` the release stamp writes to gradle.properties, 0.0.0 without it
 # (PublishedModulePlugin).
 version=$(sed -n 's/^version=//p' "$jvm_directory/gradle.properties")

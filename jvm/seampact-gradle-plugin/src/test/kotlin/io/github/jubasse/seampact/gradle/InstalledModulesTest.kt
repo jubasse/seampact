@@ -64,7 +64,7 @@ class InstalledModulesTest {
         app.write("seampact.config.yaml", SampleApp.CONFIG)
         app.writeBuildScript(
             "seampact {\n${app.stubBinaryBlock()}\n}\n" +
-                "configurations.implementation { exclude(group = \"io.github.jubasse\", module = \"seampact-spring-runtime\") }",
+                "configurations.implementation { exclude(group = \"io.github.jubasse.seampact\", module = \"seampact-spring-runtime\") }",
         )
 
         app.run("seampactGenerate")
@@ -80,7 +80,7 @@ class InstalledModulesTest {
             "seampact {\n${app.stubBinaryBlock()}\n}\n" +
                 "configurations.configureEach {\n" +
                 "    exclude(group = \"org.springframework.boot\")\n" +
-                "    exclude(group = \"io.github.jubasse\", module = \"seampact-spring-runtime\")\n" +
+                "    exclude(group = \"io.github.jubasse.seampact\", module = \"seampact-spring-runtime\")\n" +
                 "}",
         )
 

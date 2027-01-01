@@ -12,7 +12,7 @@ public enum class InstalledModule(public val group: String, public val module: S
     SPRING_BOOT("org.springframework.boot", "spring-boot"),
     SPRING_SECURITY_WEB("org.springframework.security", "spring-security-web"),
     SPRING_SECURITY_CONFIG("org.springframework.security", "spring-security-config"),
-    SPRING_RUNTIME("io.github.jubasse", "seampact-spring-runtime"),
+    SPRING_RUNTIME("io.github.jubasse.seampact", "seampact-spring-runtime"),
     ;
 
     /** `group:artifact`, as the binary's `--installed` names it. */

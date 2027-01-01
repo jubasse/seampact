@@ -390,7 +390,7 @@ class BinaryPinTest {
         val ownBuild = BinaryPinning.pin(embedded, BinaryOverride.LocalPath(stub, "f".repeat(64)), HostPlatform("FreeBSD", "amd64"))
 
         assertEquals(BinaryPin.Artifact(BinaryPlatform.LINUX_X64, "1.0.0", "0".repeat(64)), pinned.pin)
-        assertEquals("io.github.jubasse:seampact-compiler:1.0.0:linux-x86_64@exe.gz", (pinned.pin as BinaryPin.Artifact).coordinates)
+        assertEquals("io.github.jubasse.seampact:seampact-compiler:1.0.0:linux-x86_64@exe.gz", (pinned.pin as BinaryPin.Artifact).coordinates)
         assertEquals(BinaryFailureCode.PLATFORM_UNSUPPORTED, (otherHost as BinaryPinResolution.Refused).failure.code)
         assertEquals(BinaryPin.LocalFile(stub, "f".repeat(64)), (ownBuild as BinaryPinResolution.Pinned).pin)
     }

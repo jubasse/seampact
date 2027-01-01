@@ -123,11 +123,11 @@ The Gradle and Maven plugins pass the binary what only the build knows. A script
 ```sh
 seampact check \
   --installed org.springframework.boot:spring-boot=4.0.1 \
-  --installed io.github.jubasse:seampact-spring-runtime=<seampact version> \
+  --installed io.github.jubasse.seampact:seampact-spring-runtime=<seampact version> \
   --build-directory build
 ```
 
-- `--installed <group:artifact>=<version>` (`generate` and `check`): once for each of these the compile classpath holds: `org.springframework.boot:spring-boot`, `org.springframework.security:spring-security-web`, `org.springframework.security:spring-security-config` and `io.github.jubasse:seampact-spring-runtime`. One left out counts as not installed. With none, the run warns `config.matrix.installed-not-given`.
+- `--installed <group:artifact>=<version>` (`generate` and `check`): once for each of these the compile classpath holds: `org.springframework.boot:spring-boot`, `org.springframework.security:spring-security-web`, `org.springframework.security:spring-security-config` and `io.github.jubasse.seampact:seampact-spring-runtime`. One left out counts as not installed. With none, the run warns `config.matrix.installed-not-given`.
 - `--build-directory <dir>` (`check`): generated files that do not exist yet under this directory are not drift. A changed or stale file there still fails.
 
 `seampact layout` prints, as JSON, where a run of one app reads and writes, for a build tool of your own.
