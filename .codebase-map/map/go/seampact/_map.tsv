@@ -395,6 +395,54 @@ sym	go/seampact/optional.go	optionalAbsent	constant	private
 sym	go/seampact/optional.go	optionalNull	constant	private		
 sym	go/seampact/optional.go	optionalState	type	private	2	
 sym	go/seampact/optional.go	optionalValue	constant	private		
+file	go/seampact/page_reply.go	
+sym	go/seampact/page_reply.go	Exchange.ReplyPage	method	export	2	ReplyPage encodes a page: items are those the caller may see, as a list or as the RestrictedBody of one, and header is what the handler a...
+sym	go/seampact/page_reply.go	PageContract	struct	export	2	PageContract is the page a list answers: where the request carries its position, and what the paging style writes.
+sym	go/seampact/page_reply.go	PageContract.addPageHeaders	method	private	2	
+sym	go/seampact/page_reply.go	PageContract.encode	method	private	3	encode writes the body, the headers and the Link header from the slots.
+sym	go/seampact/page_reply.go	PageContract.linkRelations	method	private	2	
+sym	go/seampact/page_reply.go	PageContract.numberedSlots	method	private	3	numberedSlots are the numbers and the URLs of a page or offset position, counted from the request.
+sym	go/seampact/page_reply.go	PageContract.reply	method	private	4	
+sym	go/seampact/page_reply.go	PageContract.sentLimit	method	private	3	sentLimit is the limit as the request wrote it.
+sym	go/seampact/page_reply.go	PageContract.servedLimit	method	private	3	servedLimit is the limit of the request, or else the default one.
+sym	go/seampact/page_reply.go	PageContract.tokenURLs	method	private	4	tokenURLs are the URLs of a cursor or since position, which carry the tokens the handler returned.
+sym	go/seampact/page_reply.go	PageFacts	struct	export	2	PageFacts is what a handler returns beside the items: the members its paging style asks for, the others nil.
+sym	go/seampact/page_reply.go	PageFacts.hasRecordsFrom	method	private	3	hasRecordsFrom is what the handler says of records after the page, or else what its total gives.
+sym	go/seampact/page_reply.go	PageFacts.slots	method	private	25	slots are the facts the handler returned, each under the name a paging style reads.
+sym	go/seampact/page_reply.go	PageHeader	struct	export	2	PageHeader is a response header a paging style writes.
+sym	go/seampact/page_reply.go	PageLink	struct	export	2	PageLink is a Link relation a paging style writes, and the page URL it links to.
+sym	go/seampact/page_reply.go	PagePosition	type	export	2	PagePosition is where the request of a list carries its position.
+sym	go/seampact/page_reply.go	PagePositionCursor	constant	export	2	PagePositionCursor is a token the handler returned, after or before the page.
+sym	go/seampact/page_reply.go	PagePositionNumber	constant	export	2	PagePositionNumber is a page number.
+sym	go/seampact/page_reply.go	PagePositionOffset	constant	export	2	PagePositionOffset is the number of records before the page.
+sym	go/seampact/page_reply.go	PagePositionSince	constant	export	2	PagePositionSince is the token from which the changes are listed.
+sym	go/seampact/page_reply.go	PageURL	type	export	2	PageURL is a page URL a paging style can link to, named as the slot of the reply that holds it.
+sym	go/seampact/page_reply.go	PageURLFirst	constant	export		
+sym	go/seampact/page_reply.go	PageURLLast	constant	export		
+sym	go/seampact/page_reply.go	PageURLNext	constant	export		
+sym	go/seampact/page_reply.go	PageURLPrevious	constant	export		
+sym	go/seampact/page_reply.go	PageURLSelf	constant	export		
+sym	go/seampact/page_reply.go	appendNumberSlot	function	private	6	
+sym	go/seampact/page_reply.go	isASCIILetterOrDigit	function	private	2	
+sym	go/seampact/page_reply.go	keptByURIComponent	variable	private	2	keptByURIComponent puts back the characters encodeURIComponent keeps and url.QueryEscape does not.
+sym	go/seampact/page_reply.go	keptPairs	function	private	3	
+sym	go/seampact/page_reply.go	linkSafe	function	private	3	linkSafe encodes what a URL query cannot hold, as a raw ">" or quote would break the Link target built from the pair.
+sym	go/seampact/page_reply.go	numberOf	function	private	9	
+sym	go/seampact/page_reply.go	numberOfUnsigned	function	private	2	
+sym	go/seampact/page_reply.go	numberOfValue	function	private	3	
+sym	go/seampact/page_reply.go	pageCount	function	private	3	pageCount is the number of pages of the whole list, unknown without a total or a positive limit.
+sym	go/seampact/page_reply.go	pageNumber	struct	private	7	pageNumber is a whole number of a page, unknown when the request or the arithmetic cannot hold it.
+sym	go/seampact/page_reply.go	pageNumber.minus	method	private	3	
+sym	go/seampact/page_reply.go	pageNumber.over	method	private	3	
+sym	go/seampact/page_reply.go	pageNumber.plus	method	private	5	
+sym	go/seampact/page_reply.go	pageNumber.times	method	private	3	
+sym	go/seampact/page_reply.go	pageURL	function	private	6	pageURL is a query-only reference (RFC 3986): it resolves against the URL the client called, so it keeps a path prefix a reverse proxy st...
+sym	go/seampact/page_reply.go	queryPunctuation	constant	private	2	queryPunctuation is what an RFC 3986 query holds beside letters, digits and escapes.
+sym	go/seampact/page_reply.go	unknownNumber	variable	private	7	
+sym	go/seampact/page_reply.go	unsignedValue	function	private	3	
+sym	go/seampact/page_reply.go	uriComponent	function	private	3	uriComponent encodes a text as JavaScript's encodeURIComponent does.
+sym	go/seampact/page_reply.go	withQueryMember	function	private	4	withQueryMember is the raw query with the member set to the value after the others, which are kept as received.
+sym	go/seampact/page_reply.go	withoutQueryMembers	function	private	4	withoutQueryMembers is the raw query without the members of those names, every other pair kept as received, made safe for a link.
 file	go/seampact/parameter.go	
 sym	go/seampact/parameter.go	CommaList	constant	export	2	CommaList is one member whose items are separated by commas, as tag=a,b.
 sym	go/seampact/parameter.go	ListForm	type	export	2	ListForm is how a parameter writes a list.
@@ -523,7 +571,7 @@ sym	go/seampact/template.go	TemplateGroup	struct	export	3	TemplateGroup is an ob
 sym	go/seampact/template.go	TemplateGroup.render	method	private	17	
 sym	go/seampact/template.go	TemplateJoin	type	export	2	TemplateJoin is a text made of its parts.
 sym	go/seampact/template.go	TemplateJoin.render	method	private	10	
-sym	go/seampact/template.go	TemplateJoin.text	method	private	13	
+sym	go/seampact/template.go	TemplateJoin.text	method	private	15	
 sym	go/seampact/template.go	TemplateList	type	export	2	TemplateList is a list of the templates that have a value.
 sym	go/seampact/template.go	TemplateList.render	method	private	13	
 sym	go/seampact/template.go	TemplateMember	struct	export	3	TemplateMember is a member of an object.
@@ -537,13 +585,14 @@ sym	go/seampact/template.go	TemplatePart	interface	export	2	TemplatePart is a pi
 sym	go/seampact/template.go	TemplatePart.text	method	private	3	text is false for no value.
 sym	go/seampact/template.go	TemplateSlot	struct	export	3	TemplateSlot is a value of the reply as it is: a slot, then the members that lead from it to the value.
 sym	go/seampact/template.go	TemplateSlot.render	method	private	4	
-sym	go/seampact/template.go	TemplateSlot.text	method	private	7	text writes a string as it is, a number or a boolean as JavaScript does.
+sym	go/seampact/template.go	TemplateSlot.text	method	private	7	
 sym	go/seampact/template.go	TemplateText	type	export	3	TemplateText is a fixed text.
 sym	go/seampact/template.go	TemplateText.render	method	private	6	
-sym	go/seampact/template.go	TemplateText.text	method	private	9	
+sym	go/seampact/template.go	TemplateText.text	method	private	11	
 sym	go/seampact/template.go	itemSlot	constant	private	2	itemSlot is the slot TemplateEach and TemplateGroup bind to the element they are at.
 sym	go/seampact/template.go	renderBody	function	private	2	renderBody is the value at the top of a body or of an error's parameters: {} when the template has none.
 sym	go/seampact/template.go	replaceMember	function	private	3	
+sym	go/seampact/template.go	scalarText	function	private	3	scalarText writes a string as it is, a number or a boolean as JavaScript does unless the scope keeps every digit.
 sym	go/seampact/template.go	templateScope	struct	private	4	templateScope is what a template reads.
 sym	go/seampact/template.go	templateScope.at	method	private	3	
 sym	go/seampact/template.go	templateScope.elements	method	private		
