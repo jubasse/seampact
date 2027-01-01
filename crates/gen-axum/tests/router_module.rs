@@ -28,6 +28,7 @@ const GUARDED_TEST: &str = include_str!("compiled/guarded.rs");
 const GONE_CLIENT_MODULE: &str = include_str!("compiled/gone_client.rs");
 const PAGED_TEST: &str = include_str!("compiled/paged.rs");
 const STORE_MODULE: &str = include_str!("compiled/store.rs");
+const CACHED_TEST: &str = include_str!("compiled/cached.rs");
 /// Where the service serves its api, before the paths of the contract.
 const MOUNT: &str = "/tasks-service";
 const SERVED_OPERATIONS: [&str; 5] = [
@@ -126,18 +127,15 @@ fn positions_ir() -> TestResult<ContractIr> {
     })
 }
 
-/// Adds `find`, a copy of `listTasks` that writes under the idempotency of `createTask`, and two that a guest may call:
-/// `browse`, and `explore`, which asks the right `tasks.seeOpen`.
-fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestResult {
-    let list = operation_named(operations, "listTasks")?;
-    let mut find = renamed(&list, "find", "post", "/v1/channels/{channelId}/tasks/find")?;
-    let mut written = create_task.clone();
+/// Makes `operation` write under the idempotency of `written`, with the header, the errors and the reply header that
+/// `written` declares for it.
+fn add_idempotency(operation: &mut Value, written: &Value) -> TestResult {
+    let idempotency = written.get("idempotency").ok_or("no idempotency")?.clone();
 
-    *json_at_mut(&mut find, "/safe")? = json!(false);
-    find.as_object_mut().ok_or("no operation")?.insert(
-        "idempotency".to_owned(),
-        json_at_mut(&mut written, "/idempotency")?.clone(),
-    );
+    operation
+        .as_object_mut()
+        .ok_or("no operation")?
+        .insert("idempotency".to_owned(), idempotency);
 
     for (list, key, name) in [
         ("/params/header", "name", "Idempotency-Key"),
@@ -153,11 +151,23 @@ fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestRe
             .ok_or_else(|| format!("no {name}"))?
             .clone();
 
-        json_at_mut(&mut find, list)?
+        json_at_mut(operation, list)?
             .as_array_mut()
             .ok_or("no list")?
             .push(copied);
     }
+
+    Ok(())
+}
+
+/// Adds `find`, a copy of `listTasks` that writes under the idempotency of `createTask`, and two that a guest may call:
+/// `browse`, and `explore`, which asks the right `tasks.seeOpen`.
+fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestResult {
+    let list = operation_named(operations, "listTasks")?;
+    let mut find = renamed(&list, "find", "post", "/v1/channels/{channelId}/tasks/find")?;
+
+    *json_at_mut(&mut find, "/safe")? = json!(false);
+    add_idempotency(&mut find, create_task)?;
 
     let mut browse = renamed(
         &list,
@@ -257,6 +267,46 @@ fn served_ir() -> TestResult<ContractIr> {
             "get",
             "/v1/me/drafts/{draftId}/copy",
         )?);
+
+        Ok(())
+    })
+}
+
+/// `getPreferences` alone, changed by `change`.
+fn preferences_ir(change: impl FnOnce(&mut Value) -> TestResult) -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        let operations = operations_of(document)?;
+        let mut preferences = operation_named(operations, "getPreferences")?;
+
+        change(&mut preferences)?;
+        *operations = vec![preferences];
+
+        Ok(())
+    })
+}
+
+/// The cached reads of `tasksResponses`, `updateNote`, without which the version tag of `getNote` is refused, and `rotate`, a copy of `keyNote` posted under the idempotency of
+/// `saveNote`, changed by `change`.
+fn cached_ir(change: impl FnOnce(&mut Value) -> TestResult) -> TestResult<ContractIr> {
+    reference_ir_with("tasksResponses", |document| {
+        let operations = operations_of(document)?;
+        let save_note = operation_named(operations, "saveNote")?;
+        let mut rotate = renamed(
+            &operation_named(operations, "keyNote")?,
+            "rotate",
+            "post",
+            "/responses/v1/notes/{noteId}/key",
+        )?;
+
+        *json_at_mut(&mut rotate, "/safe")? = json!(false);
+        add_idempotency(&mut rotate, &save_note)?;
+        change(&mut rotate)?;
+        operations.retain(|operation| {
+            ["digest", "getNote", "keyNote", "updateNote"]
+                .iter()
+                .any(|kept| has_id(operation, kept))
+        });
+        operations.push(rotate);
 
         Ok(())
     })
@@ -820,7 +870,7 @@ fn write_api(api: &Path, ir: &ContractIr, mount: &str, options: Option<&JsonValu
     Ok(())
 }
 
-/// Writes the crate that serves five apis, under the lock file of the runtime crates.
+/// Writes the crate that serves seven apis, under the lock file of the runtime crates.
 fn served_crate() -> TestResult<PathBuf> {
     let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("served-crate");
 
@@ -856,18 +906,31 @@ fn served_crate() -> TestResult<PathBuf> {
         "",
         Some(&left_to_app),
     )?;
+    write_api(
+        &root.join("src/preferences"),
+        &preferences_ir(|_| Ok(()))?,
+        "",
+        Some(&left_to_app),
+    )?;
+    write_api(
+        &root.join("src/responses"),
+        &cached_ir(|_| Ok(()))?,
+        "",
+        Some(&left_to_app),
+    )?;
     fs::create_dir_all(root.join("tests/gone_client"))?;
     fs::create_dir_all(root.join("tests/store"))?;
     fs::write(root.join("Cargo.toml"), manifest)?;
     copy_rust_lock_file(&root)?;
     fs::write(
         root.join("src/lib.rs"),
-        "pub mod guarded;\npub mod listed;\npub mod paged;\npub mod tasks;\npub mod welcome;\n",
+        "pub mod guarded;\npub mod listed;\npub mod paged;\npub mod preferences;\npub mod responses;\npub mod tasks;\npub mod welcome;\n",
     )?;
     fs::write(root.join("tests/served.rs"), SERVED_TEST)?;
     fs::write(root.join("tests/guests.rs"), GUESTS_TEST)?;
     fs::write(root.join("tests/guarded.rs"), GUARDED_TEST)?;
     fs::write(root.join("tests/paged.rs"), PAGED_TEST)?;
+    fs::write(root.join("tests/cached.rs"), CACHED_TEST)?;
     fs::write(root.join("tests/gone_client/mod.rs"), GONE_CLIENT_MODULE)?;
     fs::write(root.join("tests/store/mod.rs"), STORE_MODULE)?;
 
@@ -890,6 +953,12 @@ fn the_router_compiles_and_serves_requests() -> TestResult {
                 "src/listed/mod.rs",
                 "src/paged/router.rs",
                 "src/listed/router.rs",
+                "src/preferences/mod.rs",
+                "src/preferences/router.rs",
+                "src/preferences/contract.rs",
+                "src/responses/mod.rs",
+                "src/responses/router.rs",
+                "src/responses/contract.rs",
                 "src/tasks/router.rs",
                 "src/welcome/router.rs",
                 "src/guarded/router.rs",
