@@ -132,7 +132,16 @@ type ArchiveTaskResponse200 struct {
 }
 
 func (r ArchiveTaskResponse200) archiveTaskResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -233,7 +242,16 @@ type AssignTaskResponse200 struct {
 }
 
 func (r AssignTaskResponse200) assignTaskResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -349,7 +367,16 @@ func (r CreateTaskResponse201) createTaskResult() (seampact.Reply, error) {
 		header.Set("X-First", strconv.FormatBool(*r.XFirst))
 	}
 
-	return seampact.Reply{Status: 201, Header: header, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 201, Header: header, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -724,7 +751,16 @@ type GetTaskResponse200 struct {
 }
 
 func (r GetTaskResponse200) getTaskResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -772,7 +808,7 @@ func (GetTasksBatchScopes) LogValue() slog.Value {
 type GetTasksBatchInput struct {
 	Path      GetTasksBatchPath
 	Body      schemas.GetTasksBatchInput
-	Principal schemas.UserPrincipal
+	Principal *schemas.UserPrincipal
 	Scopes    GetTasksBatchScopes
 }
 
@@ -816,7 +852,16 @@ type GetTasksBatchResponse200 struct {
 }
 
 func (r GetTasksBatchResponse200) getTasksBatchResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedTable("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -1017,7 +1062,16 @@ type ListTasksResponse200 struct {
 }
 
 func (r ListTasksResponse200) listTasksResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -1297,7 +1351,16 @@ type SearchTasksResponse200 struct {
 }
 
 func (r SearchTasksResponse200) searchTasksResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("TaskSearchResult", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -1452,7 +1515,16 @@ type UpdateTaskResponse200 struct {
 }
 
 func (r UpdateTaskResponse200) updateTaskResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -1607,7 +1679,16 @@ func (r ImportTasksResponse201) importTasksResult() (seampact.Reply, error) {
 		header.Set("X-First", strconv.FormatBool(*r.XFirst))
 	}
 
-	return seampact.Reply{Status: 201, Header: header, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 201, Header: header, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -1726,7 +1807,16 @@ func (r ReviseTaskResponse200) reviseTaskResult(x *seampact.Exchange) (seampact.
 
 	header.Add("Link", link)
 
-	return seampact.Reply{Status: 200, Header: header, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Header: header, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -1833,7 +1923,16 @@ func (r ReadTaskResponse200) readTaskResult(x *seampact.Exchange) (seampact.Repl
 
 	header.Add("Link", link)
 
-	return seampact.Reply{Status: 200, Header: header, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Header: header, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.

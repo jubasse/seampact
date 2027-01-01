@@ -10,6 +10,7 @@ use seampact_target::{IrLocation, TargetFailure};
 
 use super::OperationsModule;
 use super::derived_headers::links_to_successor;
+use super::restricted_replies::rights_of_response;
 use crate::doc_comment::declaration_comment;
 use crate::go_literal::string_literal;
 use crate::go_types::RUNTIME_PACKAGE;
@@ -24,6 +25,19 @@ const TEXT_CONVERSION_PACKAGE: &str = "strconv";
 /// The receiver of each method of a response.
 pub(super) const RESPONSE: &str = "r";
 const RETURN_TYPES: &str = "(seampact.Reply, error)";
+/// The variable of the JSON the members a caller may not see are removed from.
+const RESTRICTED_BODY: &str = "body";
+
+/// What a method gives its reply as the body.
+enum SentBody<'run> {
+    Nothing,
+    Handler,
+    /// The body the runtime function `constructor` makes of the one of the handler, whose field pointers start at `schema`.
+    Restricted {
+        constructor: &'static str,
+        schema: &'run str,
+    },
+}
 
 /// What a reply holds of the contract's type `item`.
 #[derive(Clone, Copy)]
@@ -54,6 +68,7 @@ impl<'run> OperationsModule<'_, 'run> {
         };
         let method = format!("{}({parameter})", result_method(result));
 
+        self.refuse_unheld_rights(operation, at);
         self.imports.module(RUNTIME_PACKAGE);
         self.writer.blank_line();
         self.writer.line(&format!(
@@ -137,7 +152,7 @@ impl<'run> OperationsModule<'_, 'run> {
             type_name,
             method,
             status,
-            body.is_some(),
+            &sent_body(operation, response, body),
             &headers,
             !checks.is_empty(),
         );
@@ -278,7 +293,7 @@ impl<'run> OperationsModule<'_, 'run> {
         type_name: &str,
         method: &str,
         status: i64,
-        has_body: bool,
+        sent: &SentBody<'_>,
         headers: &str,
         is_checked: bool,
     ) {
@@ -288,21 +303,29 @@ impl<'run> OperationsModule<'_, 'run> {
             entries.push(("Header".to_owned(), "header".to_owned()));
         }
 
-        if has_body {
-            entries.push(("Body".to_owned(), format!("{RESPONSE}.{BODY_FIELD}")));
+        match sent {
+            SentBody::Nothing => {}
+            SentBody::Handler => {
+                entries.push(("Body".to_owned(), format!("{RESPONSE}.{BODY_FIELD}")));
+            }
+            SentBody::Restricted { .. } => {
+                entries.push(("Body".to_owned(), RESTRICTED_BODY.to_owned()));
+            }
         }
 
         let reply = one_line_value("seampact.Reply", &entries);
-        let error = if is_checked {
+        let is_restricted = matches!(sent, SentBody::Restricted { .. });
+        let error = if is_checked && !is_restricted {
             format!("{RESPONSE}.check()")
         } else {
             "nil".to_owned()
         };
-        let receiver = if has_body || headers.contains(&format!("{RESPONSE}.")) {
-            format!("{RESPONSE} {type_name}")
-        } else {
-            type_name.to_owned()
-        };
+        let receiver =
+            if !matches!(sent, SentBody::Nothing) || headers.contains(&format!("{RESPONSE}.")) {
+                format!("{RESPONSE} {type_name}")
+            } else {
+                type_name.to_owned()
+            };
 
         self.writer.blank_line();
         self.writer.block(
@@ -312,6 +335,14 @@ impl<'run> OperationsModule<'_, 'run> {
                     body.line("header := http.Header{}");
                     body.line(headers.trim_end());
                     body.blank_line();
+                }
+
+                if let SentBody::Restricted {
+                    constructor,
+                    schema,
+                } = sent
+                {
+                    write_restricted_body(constructor, schema, is_checked, body);
                 }
 
                 body.line(&format!("return {reply}, {error}"));
@@ -336,6 +367,47 @@ impl<'run> OperationsModule<'_, 'run> {
             },
         );
     }
+}
+
+fn sent_body<'run>(
+    operation: &'run Operation,
+    response: &Response,
+    body: Option<ReplyBody<'_>>,
+) -> SentBody<'run> {
+    let Some(body) = body else {
+        return SentBody::Nothing;
+    };
+    let Some(field_right) = rights_of_response(operation, response).next() else {
+        return SentBody::Handler;
+    };
+
+    SentBody::Restricted {
+        constructor: match body.holds {
+            Holds::Item | Holds::List => "NewRestrictedBody",
+            Holds::Table => "NewRestrictedTable",
+        },
+        schema: field_right.schema.as_str(),
+    }
+}
+
+/// Writes the variable of the restricted body, once the contract allows the one of the handler.
+fn write_restricted_body(constructor: &str, schema: &str, is_checked: bool, method: &mut GoWriter) {
+    let give_up = |failed: &mut GoWriter| failed.line("return seampact.Reply{}, err");
+
+    if is_checked {
+        method.block(
+            &format!("if err := {RESPONSE}.check(); err != nil"),
+            give_up,
+        );
+        method.blank_line();
+    }
+
+    method.line(&format!(
+        "{RESTRICTED_BODY}, err := seampact.{constructor}({}, {RESPONSE}.{BODY_FIELD})",
+        string_literal(schema)
+    ));
+    method.block("if err != nil", give_up);
+    method.blank_line();
 }
 
 /// The expression of the text of a header that `held` is the value of, and the package it needs; `place` is the field,

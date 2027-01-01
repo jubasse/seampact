@@ -1,11 +1,13 @@
 //! The steps of the method `access`: the caller, the scopes, the outermost first, then the rights and rules in their
 //! declared order. Each stops the request at its first refusal. The rights of the members it sends are asked by the method
-//! `check`, with the same questions.
+//! `check`, and those of the members of the reply by the method `restrict`, with the same questions.
 
 mod access_values;
 mod bindings;
+mod replied_members;
 mod restricted_members;
 
+pub(super) use replied_members::RESTRICTED_BODY;
 pub(super) use restricted_members::write_sent_member_functions;
 
 use indexmap::IndexMap;
@@ -15,7 +17,7 @@ use seampact_code_model::{
 use seampact_diagnostics::InternalError;
 use seampact_ir::{
     Access, ContractIr, ErrorCode, Identity, Operation, OperationScope, RefusedCredential,
-    Requirement, RightId, RightRequirement, RuleRequirement, SchemaId, ValueSource,
+    Requirement, RightId, RightRequirement, RuleRequirement, SchemaId, ValueSource, ValueSourceIn,
 };
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::{Delivery, Refusals};
@@ -33,6 +35,7 @@ use crate::hook_names::{
 };
 use crate::hooks_module::{AskedField, CREDENTIALS_FIELD, RAW_BODY_FIELD, identity_denial_codes};
 use crate::operation_names::OperationNames;
+use crate::steps_module::access_steps::replied_members::HOLDER;
 use crate::steps_module::nameless;
 use crate::value_walk::VALUE;
 
@@ -76,8 +79,17 @@ struct AskedRight<'run> {
     params: Option<&'run JsonValue>,
     /// Where the id it is asked on comes from.
     source: Option<&'run ValueSource>,
-    /// The member of the body it guards; none for the whole operation.
-    guarded_pointer: Option<&'run str>,
+    guarded: Guarded<'run>,
+}
+
+/// What a right or a rule guards, a member by its field pointer.
+#[derive(Debug, Clone, Copy)]
+enum Guarded<'run> {
+    Operation,
+    /// A member of the body of the request.
+    Sent(&'run str),
+    /// A member of the body of the reply.
+    Replied(&'run str),
 }
 
 /// What the hook of a right or a rule is asked.
@@ -87,7 +99,7 @@ struct Requested<'run> {
     hook: &'run HookMethodNames,
     params: Option<&'run JsonValue>,
     given: GivenFields,
-    guarded_pointer: Option<&'run str>,
+    guarded: Guarded<'run>,
 }
 
 /// A variable of the method.
@@ -339,7 +351,7 @@ impl<'run> AccessSteps<'run, '_> {
             right: &requirement.right,
             params: requirement.params.as_ref(),
             source: requirement.subject.as_ref().map(|subject| &subject.source),
-            guarded_pointer: None,
+            guarded: Guarded::Operation,
         };
 
         self.ask_right(asked, at)
@@ -356,8 +368,14 @@ impl<'run> AccessSteps<'run, '_> {
 
         if let Some(source) = asked.source.filter(|_| is_asked_on_an_id) {
             let source_at = at.below(&["subject", "source"]);
-            let Some(subject_id) = self.source_value("right.subject.source", source, &source_at)?
-            else {
+            let is_beside_the_member = matches!(asked.guarded, Guarded::Replied(_))
+                && source.r#in == ValueSourceIn::HolderField;
+            let subject_id = if is_beside_the_member {
+                self.replied_subject(hook, source, at)?
+            } else {
+                self.source_value("right.subject.source", source, &source_at)?
+            };
+            let Some(subject_id) = subject_id else {
                 return Ok(());
             };
 
@@ -370,7 +388,7 @@ impl<'run> AccessSteps<'run, '_> {
             hook,
             params: asked.params,
             given,
-            guarded_pointer: asked.guarded_pointer,
+            guarded: asked.guarded,
         };
 
         self.requirement(requested, at)
@@ -407,7 +425,7 @@ impl<'run> AccessSteps<'run, '_> {
             hook,
             params: requirement.params.as_ref(),
             given,
-            guarded_pointer: None,
+            guarded: Guarded::Operation,
         };
 
         self.requirement(requested, at)
@@ -425,7 +443,7 @@ impl<'run> AccessSteps<'run, '_> {
             hook,
             params,
             mut given,
-            guarded_pointer,
+            guarded,
         } = requested;
         let declaration = requirement_declarations(self.ir)
             .into_iter()
@@ -442,10 +460,16 @@ impl<'run> AccessSteps<'run, '_> {
             given.insert(PARAMS_FIELD, Given::held(literal));
         }
 
-        if let Some(pointer) = guarded_pointer {
+        let purpose = match guarded {
+            Guarded::Operation => None,
+            Guarded::Sent(pointer) => Some((pointer, "seampact.FieldInput")),
+            Guarded::Replied(pointer) => Some((pointer, "seampact.FieldOutput")),
+        };
+
+        if let Some((pointer, direction)) = purpose {
             let purpose = [
                 ("Pointer".to_owned(), string_literal(pointer)),
-                ("Direction".to_owned(), "seampact.FieldInput".to_owned()),
+                ("Direction".to_owned(), direction.to_owned()),
             ];
 
             given.insert(
@@ -459,16 +483,22 @@ impl<'run> AccessSteps<'run, '_> {
             return Ok(());
         };
         let codes = code_arguments(declaration.codes.iter().map(String::as_str));
-        let decide = guarded_pointer.map_or_else(
-            || "seampact.Decide(".to_owned(),
-            |pointer| format!("seampact.DecideField({}, ", string_literal(pointer)),
-        );
+        let decide = match guarded {
+            Guarded::Operation => format!("seampact.Decide(decision, err{codes})"),
+            Guarded::Sent(pointer) => format!(
+                "seampact.DecideField({}, decision, err{codes})",
+                string_literal(pointer)
+            ),
+            Guarded::Replied(_) => {
+                format!("{RESTRICTED_BODY}.Settle({HOLDER}, seampact.Decide(decision, err{codes}))")
+            }
+        };
 
         self.assign("decision", &format!("hooks.{}(c, {question})", hook.method));
-        self.body.block(
-            &format!("if err = {decide}decision, err{codes}); err != nil"),
-            |denied| denied.line("return err"),
-        );
+        self.body
+            .block(&format!("if err = {decide}; err != nil"), |denied| {
+                denied.line("return err")
+            });
         self.body.blank_line();
 
         Ok(())

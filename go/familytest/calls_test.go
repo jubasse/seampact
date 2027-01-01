@@ -44,7 +44,7 @@ func TestCalls_AReplyHasTheStatusTheHeadersAndTheBody(t *testing.T) {
 		}
 	}
 
-	if _, isTask := reply.Body.(schemas.Task); reply.Status != 201 || !isTask {
+	if _, isRestricted := reply.Body.(*seampact.RestrictedBody); reply.Status != 201 || !isRestricted {
 		t.Errorf("got %d with a %T", reply.Status, reply.Body)
 	}
 

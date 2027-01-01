@@ -1173,7 +1173,6 @@ var operationGetTasksBatch = &seampact.Operation{
 	ErrorFormat: errorFormat,
 	Errors: []*seampact.ErrorContract{
 		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
 		contractAPINotFoundError,
 		contractAPIPayloadTooLargeError,
 		contractAPIUnsupportedMediaTypeError,
@@ -1206,7 +1205,6 @@ var operationGetTasksBatch = &seampact.Operation{
 				},
 			},
 		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
 		{
 			Role:  seampact.RefusalPayloadTooLarge,
 			Error: contractAPIPayloadTooLargeError,
@@ -1519,6 +1517,7 @@ var operationGetTask = &seampact.Operation{
 					},
 				},
 			},
+			ETag: true,
 		},
 	},
 }

@@ -107,6 +107,37 @@ func (value *ArchiveTaskInput) applyRules(x *seampact.Exchange, rules InputRules
 	return nil
 }
 
+// restrict removes from the reply of archiveTask each member its caller has no right to. It follows the handler.
+func (value *ArchiveTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("Task", "/effort") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDArchiveTask,
+			Principal: new(value.Principal),
+			SubjectID: new(subjectID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // serveArchiveTask answers archiveTask: the steps in the order of the contract, then the handler and its reply.
 func serveArchiveTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
 	var input ArchiveTaskInput
@@ -127,6 +158,10 @@ func serveArchiveTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpo
 		return seampact.StoredResponse{}, err
 	}
 
+	// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.
+	asked := input
+	asked.Principal = cloneUserPrincipal(asked.Principal)
+
 	// The client may be gone, or the deadline of the app over, since the request came in.
 	if err := x.Context().Err(); err != nil {
 		return seampact.StoredResponse{}, err
@@ -143,6 +178,10 @@ func serveArchiveTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpo
 
 	reply, err := result.archiveTaskResult()
 	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := asked.restrict(c, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -258,6 +297,37 @@ func (value *AssignTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 	return nil
 }
 
+// restrict removes from the reply of assignTask each member its caller has no right to. It follows the handler.
+func (value *AssignTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("Task", "/effort") {
+		subjectID, isFound := body.Subject(holder, "version")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDAssignTask,
+			Principal: new(value.Principal),
+			SubjectID: new(subjectID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // serveAssignTask answers assignTask: the steps in the order of the contract, then the handler and its reply.
 func serveAssignTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
 	var input AssignTaskInput
@@ -278,6 +348,10 @@ func serveAssignTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 		return seampact.StoredResponse{}, err
 	}
 
+	// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.
+	asked := input
+	asked.Principal = cloneUserPrincipal(asked.Principal)
+
 	// The client may be gone, or the deadline of the app over, since the request came in.
 	if err := x.Context().Err(); err != nil {
 		return seampact.StoredResponse{}, err
@@ -294,6 +368,10 @@ func serveAssignTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 
 	reply, err := result.assignTaskResult()
 	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := asked.restrict(c, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -433,6 +511,37 @@ func (value *CreateTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 	return nil
 }
 
+// restrict removes from the reply of createTask each member its caller has no right to. It follows the handler.
+func (value *CreateTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("Task", "/effort") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDCreateTask,
+			Principal: new(value.Principal),
+			SubjectID: new(subjectID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // serveCreateTask answers createTask: the steps in the order of the contract, then the handler and its reply.
 func serveCreateTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
 	var input CreateTaskInput
@@ -453,6 +562,10 @@ func serveCreateTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 		return seampact.StoredResponse{}, err
 	}
 
+	// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.
+	asked := input
+	asked.Principal = cloneUserPrincipal(asked.Principal)
+
 	// The client may be gone, or the deadline of the app over, since the request came in.
 	if err := x.Context().Err(); err != nil {
 		return seampact.StoredResponse{}, err
@@ -469,6 +582,10 @@ func serveCreateTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 
 	reply, err := result.createTaskResult()
 	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := asked.restrict(c, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -1024,6 +1141,37 @@ func (value *GetTaskInput) applyRules(x *seampact.Exchange, rules InputRules) er
 	return nil
 }
 
+// restrict removes from the reply of getTask each member its caller has no right to. It follows the handler.
+func (value *GetTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("Task", "/effort") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDGetTask,
+			Principal: new(value.Principal),
+			SubjectID: new(subjectID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // serveGetTask answers getTask: the steps in the order of the contract, then the handler and its reply.
 func serveGetTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
 	var input GetTaskInput
@@ -1039,6 +1187,10 @@ func serveGetTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints
 	if err := input.applyRules(x, rules); err != nil {
 		return seampact.StoredResponse{}, err
 	}
+
+	// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.
+	asked := input
+	asked.Principal = cloneUserPrincipal(asked.Principal)
 
 	// The client may be gone, or the deadline of the app over, since the request came in.
 	if err := x.Context().Err(); err != nil {
@@ -1059,31 +1211,39 @@ func serveGetTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints
 		return seampact.StoredResponse{}, err
 	}
 
+	if err := asked.restrict(c, hooks, reply); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
 	return x.Reply(reply)
 }
 
 // access tells who calls getTasksBatch, then asks its scopes, rights and rules in the order of the contract.
 func (value *GetTasksBatchInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
-	credentials, err := x.RequiredCredentials(identityGetTasksBatch)
+	credentials, isKnown, err := x.Credentials(identityGetTasksBatch)
 	if err != nil {
 		return err
 	}
 
-	principal, err := hooks.AuthenticateUser(c, AuthenticateUserRequest{
-		Operation:   OperationIDGetTasksBatch,
-		Credentials: credentials,
-	})
-	principal, err = seampact.Answered(principal, err, "api.unauthenticated")
-	if err != nil {
-		return err
-	}
+	if isKnown {
+		principal, err := hooks.AuthenticateUser(c, AuthenticateUserRequest{
+			Operation:   OperationIDGetTasksBatch,
+			Credentials: credentials,
+		})
+		principal, err = seampact.Answered(principal, err, "api.unauthenticated", "session.expired")
+		if err != nil && !seampact.IsDenial(err) {
+			return err
+		}
 
-	err = identityGetTasksBatch.CheckPrincipal(principal, func(at seampact.Cursor) { vetUserPrincipal(at) })
-	if err != nil {
-		return err
-	}
+		if err == nil {
+			err = identityGetTasksBatch.CheckPrincipal(principal, func(at seampact.Cursor) { vetUserPrincipal(at) })
+			if err != nil {
+				return err
+			}
 
-	value.Principal = *principal
+			value.Principal = principal
+		}
+	}
 
 	issues := new(seampact.Issues)
 	var pathChannelID string
@@ -1099,7 +1259,7 @@ func (value *GetTasksBatchInput) access(c *http.Request, x *seampact.Exchange, h
 	resolvedChannel, err := hooks.ResolveChannel(c, ResolveChannelRequest{
 		Operation: OperationIDGetTasksBatch,
 		ID:        pathChannelID,
-		Principal: new(value.Principal),
+		Principal: value.Principal,
 	})
 	resolvedChannel, err = seampact.Answered(resolvedChannel, err, "api.not_found")
 	if err != nil {
@@ -1149,6 +1309,37 @@ func (value *GetTasksBatchInput) applyRules(x *seampact.Exchange, rules InputRul
 	return nil
 }
 
+// restrict removes from the reply of getTasksBatch each member its caller has no right to. It follows the handler.
+func (value *GetTasksBatchInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("Task", "/effort") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDGetTasksBatch,
+			Principal: value.Principal,
+			SubjectID: new(subjectID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // serveGetTasksBatch answers getTasksBatch: the steps in the order of the contract, then the handler and its reply.
 func serveGetTasksBatch(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
 	var input GetTasksBatchInput
@@ -1163,6 +1354,13 @@ func serveGetTasksBatch(c *http.Request, x *seampact.Exchange, handlers TasksEnd
 
 	if err := input.applyRules(x, rules); err != nil {
 		return seampact.StoredResponse{}, err
+	}
+
+	// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.
+	asked := input
+
+	if asked.Principal != nil {
+		asked.Principal = new(cloneUserPrincipal(*asked.Principal))
 	}
 
 	// The client may be gone, or the deadline of the app over, since the request came in.
@@ -1181,6 +1379,10 @@ func serveGetTasksBatch(c *http.Request, x *seampact.Exchange, handlers TasksEnd
 
 	reply, err := result.getTasksBatchResult()
 	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := asked.restrict(c, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -1445,6 +1647,37 @@ func (value *ListTasksInput) applyRules(x *seampact.Exchange, rules InputRules) 
 	return nil
 }
 
+// restrict removes from the reply of listTasks each member its caller has no right to. It follows the handler.
+func (value *ListTasksInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("Task", "/effort") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDListTasks,
+			Principal: new(value.Principal),
+			SubjectID: new(subjectID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // serveListTasks answers listTasks: the steps in the order of the contract, then the handler and its reply.
 func serveListTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
 	var input ListTasksInput
@@ -1460,6 +1693,10 @@ func serveListTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpoin
 	if err := input.applyRules(x, rules); err != nil {
 		return seampact.StoredResponse{}, err
 	}
+
+	// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.
+	asked := input
+	asked.Principal = cloneUserPrincipal(asked.Principal)
 
 	// The client may be gone, or the deadline of the app over, since the request came in.
 	if err := x.Context().Err(); err != nil {
@@ -1477,6 +1714,10 @@ func serveListTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpoin
 
 	reply, err := result.listTasksResult()
 	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := asked.restrict(c, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -1846,6 +2087,37 @@ func (value *SearchTasksInput) applyRules(x *seampact.Exchange, rules InputRules
 	return nil
 }
 
+// restrict removes from the reply of searchTasks each member its caller has no right to. It follows the handler.
+func (value *SearchTasksInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("TaskSearchResult", "/items/*/effort") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDSearchTasks,
+			Principal: new(value.Principal),
+			SubjectID: new(subjectID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/items/*/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // serveSearchTasks answers searchTasks: the steps in the order of the contract, then the handler and its reply.
 func serveSearchTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
 	var input SearchTasksInput
@@ -1861,6 +2133,10 @@ func serveSearchTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpo
 	if err := input.applyRules(x, rules); err != nil {
 		return seampact.StoredResponse{}, err
 	}
+
+	// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.
+	asked := input
+	asked.Principal = cloneUserPrincipal(asked.Principal)
 
 	// The client may be gone, or the deadline of the app over, since the request came in.
 	if err := x.Context().Err(); err != nil {
@@ -1878,6 +2154,10 @@ func serveSearchTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpo
 
 	reply, err := result.searchTasksResult()
 	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := asked.restrict(c, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -2087,7 +2367,7 @@ func (value *UpdateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 	if sendsMember(x, "effort") {
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDUpdateTask,
-			Principal: value.Principal,
+			Principal: new(value.Principal),
 			SubjectID: new(value.Path.TaskID),
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldInput},
@@ -2137,6 +2417,37 @@ func (value *UpdateTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 	return nil
 }
 
+// restrict removes from the reply of updateTask each member its caller has no right to. It follows the handler.
+func (value *UpdateTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("Task", "/effort") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDUpdateTask,
+			Principal: new(value.Principal),
+			SubjectID: new(subjectID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // serveUpdateTask answers updateTask: the steps in the order of the contract, then the handler and its reply.
 func serveUpdateTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
 	var input UpdateTaskInput
@@ -2157,6 +2468,10 @@ func serveUpdateTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 		return seampact.StoredResponse{}, err
 	}
 
+	// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.
+	asked := input
+	asked.Principal = cloneUserPrincipal(asked.Principal)
+
 	// The client may be gone, or the deadline of the app over, since the request came in.
 	if err := x.Context().Err(); err != nil {
 		return seampact.StoredResponse{}, err
@@ -2173,6 +2488,10 @@ func serveUpdateTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 
 	reply, err := result.updateTaskResult()
 	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := asked.restrict(c, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -2402,6 +2721,37 @@ func (value *ImportTasksInput) applyRules(x *seampact.Exchange, rules InputRules
 	return nil
 }
 
+// restrict removes from the reply of importTasks each member its caller has no right to. It follows the handler.
+func (value *ImportTasksInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("Task", "/effort") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDImportTasks,
+			Principal: new(value.Principal),
+			SubjectID: new(subjectID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // serveImportTasks answers importTasks: the steps in the order of the contract, then the handler and its reply.
 func serveImportTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
 	var input ImportTasksInput
@@ -2422,6 +2772,10 @@ func serveImportTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpo
 		return seampact.StoredResponse{}, err
 	}
 
+	// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.
+	asked := input
+	asked.Principal = cloneUserPrincipal(asked.Principal)
+
 	// The client may be gone, or the deadline of the app over, since the request came in.
 	if err := x.Context().Err(); err != nil {
 		return seampact.StoredResponse{}, err
@@ -2438,6 +2792,10 @@ func serveImportTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpo
 
 	reply, err := result.importTasksResult()
 	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := asked.restrict(c, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -2532,7 +2890,7 @@ func (value *ReviseTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 	if sendsMember(x, "effort") {
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDReviseTask,
-			Principal: value.Principal,
+			Principal: new(value.Principal),
 			SubjectID: new(value.Path.TaskID),
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldInput},
@@ -2582,6 +2940,37 @@ func (value *ReviseTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 	return nil
 }
 
+// restrict removes from the reply of reviseTask each member its caller has no right to. It follows the handler.
+func (value *ReviseTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("Task", "/effort") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDReviseTask,
+			Principal: new(value.Principal),
+			SubjectID: new(subjectID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // serveReviseTask answers reviseTask: the steps in the order of the contract, then the handler and its reply.
 func serveReviseTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
 	var input ReviseTaskInput
@@ -2602,6 +2991,10 @@ func serveReviseTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 		return seampact.StoredResponse{}, err
 	}
 
+	// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.
+	asked := input
+	asked.Principal = cloneUserPrincipal(asked.Principal)
+
 	// The client may be gone, or the deadline of the app over, since the request came in.
 	if err := x.Context().Err(); err != nil {
 		return seampact.StoredResponse{}, err
@@ -2618,6 +3011,10 @@ func serveReviseTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 
 	reply, err := result.reviseTaskResult(x)
 	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := asked.restrict(c, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -2702,6 +3099,37 @@ func (value *ReadTaskInput) applyRules(x *seampact.Exchange, rules InputRules) e
 	return nil
 }
 
+// restrict removes from the reply of readTask each member its caller has no right to. It follows the handler.
+func (value *ReadTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("Task", "/effort") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDReadTask,
+			Principal: new(value.Principal),
+			SubjectID: new(subjectID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // serveReadTask answers readTask: the steps in the order of the contract, then the handler and its reply.
 func serveReadTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
 	var input ReadTaskInput
@@ -2717,6 +3145,10 @@ func serveReadTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoint
 	if err := input.applyRules(x, rules); err != nil {
 		return seampact.StoredResponse{}, err
 	}
+
+	// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.
+	asked := input
+	asked.Principal = cloneUserPrincipal(asked.Principal)
 
 	// The client may be gone, or the deadline of the app over, since the request came in.
 	if err := x.Context().Err(); err != nil {
@@ -2734,6 +3166,10 @@ func serveReadTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoint
 
 	reply, err := result.readTaskResult(x)
 	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := asked.restrict(c, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 

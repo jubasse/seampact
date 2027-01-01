@@ -10,6 +10,15 @@ import (
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
 )
 
+// cloneUserPrincipal copies value in depth: no change of the copy reaches it.
+func cloneUserPrincipal(value schemas.UserPrincipal) schemas.UserPrincipal {
+	if value.DeputyID != nil {
+		value.DeputyID = new(*value.DeputyID)
+	}
+
+	return value
+}
+
 // cloneGetTasksBatchInput copies value in depth: no change of the copy reaches it.
 func cloneGetTasksBatchInput(value schemas.GetTasksBatchInput) schemas.GetTasksBatchInput {
 	value.IDs = slices.Clone(value.IDs)

@@ -12,8 +12,8 @@ sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.fields_of	meth
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.is_declared	method	private	2	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.question	method	private	9	What `hook` is asked with: `given`, the caller and the ids of `resolved`; none when a value has another type.
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.requirement	method	private	13	Writes the question to the hook of a right or a rule, which lets the caller through or stops the request.
-sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.right	method	private	5	
-sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.rule	method	private	3	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.right	method	private	6	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.rule	method	private	4	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.scope	method	private	3	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.scope_field	method	private	3	
 sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.stop_on_error	method	private	4	
@@ -23,6 +23,7 @@ sym	crates/family-go/src/steps_module/access_steps.rs	Given	struct	private		A va
 sym	crates/family-go/src/steps_module/access_steps.rs	Given.held	method	private		
 sym	crates/family-go/src/steps_module/access_steps.rs	Given.typed	method	private		
 sym	crates/family-go/src/steps_module/access_steps.rs	GivenFields	typedef	private	2	
+sym	crates/family-go/src/steps_module/access_steps.rs	Guarded	enum	private	2	What a right or a rule guards, a member by its field pointer.
 sym	crates/family-go/src/steps_module/access_steps.rs	Moment	enum	pub(super)	2	What a request has gone through when a hook is asked.
 sym	crates/family-go/src/steps_module/access_steps.rs	PRINCIPAL_VARIABLE	constant	private		
 sym	crates/family-go/src/steps_module/access_steps.rs	Requested	struct	private		What the hook of a right or a rule is asked.
@@ -31,6 +32,7 @@ sym	crates/family-go/src/steps_module/access_steps.rs	access_values	module	priva
 sym	crates/family-go/src/steps_module/access_steps.rs	bindings	module	private		
 sym	crates/family-go/src/steps_module/access_steps.rs	code_arguments	function	private	4	`codes` as the last arguments of a call.
 sym	crates/family-go/src/steps_module/access_steps.rs	named	function	private	5	
+sym	crates/family-go/src/steps_module/access_steps.rs	replied_members	module	private		
 sym	crates/family-go/src/steps_module/access_steps.rs	restricted_members	module	private		
 sym	crates/family-go/src/steps_module/access_steps.rs	str	variable	private	6	
 sym	crates/family-go/src/steps_module/access_steps.rs	write_principal_check	function	private	4	Writes the check of a principal by the function `check`, before anything uses it.
@@ -59,6 +61,10 @@ sym	crates/family-go/src/steps_module/params_literal.rs	AccessSteps.params_liter
 sym	crates/family-go/src/steps_module/params_literal.rs	AccessSteps.unwritten	method	private	9	
 sym	crates/family-go/src/steps_module/params_literal.rs	AccessSteps.value_literal	method	private	2	
 sym	crates/family-go/src/steps_module/params_literal.rs	PARAMS_CODE	constant	private		A value the contract gives and this library does not write.
+file	crates/family-go/src/steps_module/restrict_method.rs	The method `restrict`: what the caller may not see of a reply leaves it before it is sent.
+sym	crates/family-go/src/steps_module/restrict_method.rs	ASKED	constant	private		The variable of the input the rights of the reply are asked with.
+sym	crates/family-go/src/steps_module/restrict_method.rs	write_asked_input	function	pub(super)		Writes the copy of `input` the rights of the reply are asked with, and answers its variable: `input` itself when nothing the handler does...
+sym	crates/family-go/src/steps_module/restrict_method.rs	write_restrict_method	function	pub(super)		Writes the method `restrict` of the input of `operation` from the `questions` of its rights; nothing without any.
 file	crates/family-go/src/steps_module/rule_steps.rs	The method `applyRules`: the app's own rule of each part of the input, asked with a copy of it, then every issue in one refusal.
 sym	crates/family-go/src/steps_module/rule_steps.rs	BODY_COPY	constant	private		The variable of the copy of a body that an assignment does not copy.
 sym	crates/family-go/src/steps_module/rule_steps.rs	RULE	constant	private		The variable of the rule the app set for a part.
@@ -71,4 +77,4 @@ sym	crates/family-go/src/steps_module/serve_function.rs	INPUT	constant	private
 sym	crates/family-go/src/steps_module/serve_function.rs	write_handler_call	function	private	2	
 sym	crates/family-go/src/steps_module/serve_function.rs	write_return_on_error	function	private	3	
 sym	crates/family-go/src/steps_module/serve_function.rs	write_serve_function	function	pub(super)		Writes the function `seampact.Serve` runs for `operation`, whose handler `interface` holds.
-sym	crates/family-go/src/steps_module/serve_function.rs	write_step	function	private	5	Writes the call of a `step` that answers an error alone, and stops the request on it.
+sym	crates/family-go/src/steps_module/serve_function.rs	write_step	function	private	6	Writes the call of a `step` that answers an error alone, and stops the request on it.

@@ -119,8 +119,8 @@ func (v AuthenticateUserRequest) LogValue() slog.Value {
 type DecideRightTasksSeeEffortRequest struct {
 	// Operation is the operation called.
 	Operation OperationID
-	// Principal is the caller.
-	Principal schemas.UserPrincipal
+	// Principal is the caller, nil for a guest.
+	Principal *schemas.UserPrincipal
 	// SubjectID is the id of the resource the right is asked on, nil when the request gives none.
 	SubjectID *string
 	// Channel is the resolved scope channel.

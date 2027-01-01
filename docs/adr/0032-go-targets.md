@@ -308,6 +308,7 @@ The core answers these refusals, never the handler:
 
 - A write that reads its version from a header gets the `preconditionRequired` role (428) when the header is missing or empty, before any issue of its input is reported. `*` in `If-Match` counts as missing. An `If-Match` that is not one entity tag can match no version: that is the `preconditionFailed` role (412). A weak tag is accepted. The handler gets the version without its quotes, as does the request fingerprint, compares it with the stored one, and returns the contract's error for a stale one.
 - A restricted member of the body sent without its right gets the denial of `DecideRight<Name>`. When the operation's `forbidden` role has the same code, the core adds the parameters the contract writes for it, such as the member's pointer; they win over the denial's own.
+- A restricted member of the reply is asked for once the handler answered, for each object that has it, `null` included, with `Purpose.Direction` set to `FieldOutput` and the object's own id as `SubjectID`. A denial, or an object without the text its right is asked of, makes the member absent, never `null`, and is not an error for the client. A hook that fails gives a 500: nothing of the reply goes out and the idempotency key is released. A replay asks nothing and an `ETag` is that of the bytes left. The value of the handler is never changed. The hook is asked with the caller as it was before the handler ran; `Value` of a resolved scope is the app's own and cannot be copied.
 
 ### Idempotency
 
@@ -476,6 +477,9 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | both | an object that leads back to itself through required members alone: no JSON satisfies it | `schema.recursion.endless` | make one optional, nullable or a list |
 | both | a pattern past a limit of `regexp`, which would panic at the app's start: more than 1000 repetitions, those within each other multiplied (`(?:a{32}){32}`), more than 250 groups within each other, or a program of more than 128 MiB | `scalar.pattern.unsupported` | repeat less |
 | both | an identity whose principal has `variants`, until a later release writes the interface | `principal.variants.unsupported` | leave the operations that use it out of `operations` |
+| both | a member an operation never sends, until a contract needs it | `fieldRight.always.unsupported` | leave the member out of the operation's schema |
+| both | a right on a member of a reply asked of an id that is no text, until a contract needs it | `fieldRight.subject.type.unsupported` | make the id a string |
+| both | an `ETag` written from a member that asks a right, until a contract needs it | `fieldRight.entityTag.unsupported` | write the version in a member every caller sees |
 | both | `catchAll`: the wrappers take its place | `options.catchAll.unsupported` | install or leave out the wrapper |
 | both | `artefacts.bootCheck.hooks` other than `error`: the compiler already refuses a missing hook | `artefacts.bootCheck.hooks.unsupported` | remove the key |
 | both | `hooks: vendored` | `options.hooks.unsupported` | the published core |

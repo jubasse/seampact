@@ -2,12 +2,14 @@
 //! deprecated operation.
 
 use seampact_ir::{ContractIr, Operation, Response, ResponseShape, TypeUse};
+use seampact_json::pointer_below;
 use seampact_plan::headers::{ResponseHeaderEntry, response_header_entries};
 use seampact_plan::refusal_code::CONCURRENCY_ETAG_FIELD;
-use seampact_plan::server_forms::Refusals;
+use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::{IrLocation, TargetFailure};
 
 use super::OperationsModule;
+use super::restricted_replies::rights_of_response;
 use super::results::RESPONSE;
 use crate::go_literal::string_literal;
 use crate::go_writer::GoWriter;
@@ -81,6 +83,20 @@ impl OperationsModule<'_, '_> {
 
                         continue;
                     };
+
+                    if rights_of_response(operation, response)
+                        .any(|field_right| field_right.pointer == pointer_below("", &[&field]))
+                    {
+                        self.refusals.waiting(
+                            "fieldRight.entityTag",
+                            &format!("An ETag written from '{field}', a member that asks a right"),
+                            &at.below(&["body"]),
+                            Delivery::Consumer,
+                        );
+
+                        continue;
+                    }
+
                     let tag = format!(
                         "seampact.VersionETag({}, {RESPONSE}.{BODY_FIELD}.{member})",
                         string_literal(&field)

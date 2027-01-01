@@ -2,9 +2,11 @@
 //! its successes behind a sealed interface.
 
 mod derived_headers;
+mod restricted_replies;
 mod results;
 
 pub(crate) use self::derived_headers::{derived_headers, links_to_successor};
+pub(crate) use self::restricted_replies::output_rights;
 pub(crate) use self::results::result_method;
 
 use seampact_code_model::{access_identity, principal_schema};

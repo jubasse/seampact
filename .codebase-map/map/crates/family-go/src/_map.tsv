@@ -91,6 +91,7 @@ sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copy	method	pub	3	Wri
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copy_held	method	private	4	
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copy_member	method	pub(crate)		Writes the statements that replace the member at `place` with a copy, as [`Self::copy`] does for a value.
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copy_present	method	private	2	Writes the copy of `held`, the value behind the pointer or the option at `place`.
+sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copy_schema	method	pub(crate)		Writes the statement that replaces the value of `schema` at `place`, or what the pointer there leads to, with a copy; none when an assign...
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions.copy_value	method	private	4	Writes the copy of a value that is there, in its place.
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions.has_part_clone	method	pub(crate)		Whether the struct `names` of the parameters `declared` has a method `clone`: an assignment does not copy it whole.
 sym	crates/family-go/src/clone_functions.rs	CloneFunctions.new	method	pub		The functions of a package that imports `schemas` from `schemas_path`.
@@ -403,6 +404,7 @@ sym	crates/family-go/src/operations_module.rs	OperationsModule.structure	method	
 sym	crates/family-go/src/operations_module.rs	ServerPackage	struct	pub		The package an api's server is written to.
 sym	crates/family-go/src/operations_module.rs	derived_headers	module	private		
 sym	crates/family-go/src/operations_module.rs	operations_module	function	pub		The file `operations.go` of `package`, in the order of the contract's operations, whose routes are served under `mount`.
+sym	crates/family-go/src/operations_module.rs	restricted_replies	module	private		
 sym	crates/family-go/src/operations_module.rs	results	module	private		
 sym	crates/family-go/src/operations_module.rs	write_part_copy	function	private	2	Writes the method that copies a part of an input with the statements `copies`.
 file	crates/family-go/src/reached_schemas.rs	The schemas that lead to a value of interest, by themselves or through others.
@@ -460,9 +462,10 @@ sym	crates/family-go/src/steps_module.rs	claim_steps	module	private
 sym	crates/family-go/src/steps_module.rs	input_steps	module	private		
 sym	crates/family-go/src/steps_module.rs	nameless	function	private	3	The error of the declaration `id` of the `kind` given, which got no Go name although nothing was refused.
 sym	crates/family-go/src/steps_module.rs	params_literal	module	private		
+sym	crates/family-go/src/steps_module.rs	restrict_method	module	private		
 sym	crates/family-go/src/steps_module.rs	rule_steps	module	private		
 sym	crates/family-go/src/steps_module.rs	serve_function	module	private		
-sym	crates/family-go/src/steps_module.rs	steps_module	function	pub	6	The file `steps.go` of `package`: the method `access` of each operation's input, which tells who calls, then asks the scopes, rights and ...
+sym	crates/family-go/src/steps_module.rs	steps_module	function	pub	7	The file `steps.go` of `package`: the method `access` of each operation's input, which tells who calls, then asks the scopes, rights and ...
 file	crates/family-go/src/struct_member.rs	A struct of the package of an api, with the methods that hide what is secret in it.
 sym	crates/family-go/src/struct_member.rs	StructMember	struct	pub(crate)		A field of a struct of the package, as the struct prints it.
 sym	crates/family-go/src/struct_member.rs	StructMember.holding	method	pub(crate)		A member that holds a value of `type_use`, as the Go type `type_text`.

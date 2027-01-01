@@ -24,6 +24,13 @@ sym	crates/family-go/src/steps_module/access_steps/bindings.rs	BoundSide	struct	
 sym	crates/family-go/src/steps_module/access_steps/bindings.rs	RESTRICTED_MEMBER_SLOT	constant	private		The datum of a refusal that names a restricted member.
 sym	crates/family-go/src/steps_module/access_steps/bindings.rs	SENT	constant	private		The variable of a value taken from a `seampact.Optional`.
 sym	crates/family-go/src/steps_module/access_steps/bindings.rs	writes_the_restricted_member_alone	function	private	2	
+file	crates/family-go/src/steps_module/access_steps/replied_members.rs	The rights of the members of the reply only some callers may see, asked of each object that has one.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	AccessSteps.replied_members	method	pub(incrate::steps_module)		Writes the questions of each restricted member the reply has, in the order of the contract.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	AccessSteps.replied_subject	method	pub(super)		The id a right is asked of when `source` is beside the member it guards, for the field right at `at`; none for a hook that takes no text.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	HOLDER	constant	pub(super)		The variable of an object of the reply that has the member.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	RESTRICTED_BODY	constant	pub(incrate::steps_module)		The variable of the JSON of the reply, in the method `restrict`.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	SUBJECT_ID	constant	private		
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	TEXT_TYPE	constant	private		The Go type of the only id the runtime reads in a reply.
 file	crates/family-go/src/steps_module/access_steps/restricted_members.rs	The rights of the members of the request only some callers may send, asked once the whole request is checked.
 sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	AccessSteps.restricted_members	method	pub(incrate::steps_module)	2	Writes the question of each restricted member that was sent, in the order of the contract.
 sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	SENT_MEMBER_FUNCTIONS	constant	private		The functions the questions of [`AccessSteps::restricted_members`] call.

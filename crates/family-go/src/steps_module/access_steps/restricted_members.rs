@@ -3,11 +3,12 @@
 use seampact_diagnostics::InternalError;
 use seampact_ir::{Direction, FieldRight, Operation};
 use seampact_json::pointer_segments;
+use seampact_plan::server_forms::Delivery;
 
 use crate::go_file::GoImports;
 use crate::go_literal::string_literal;
 use crate::go_writer::GoWriter;
-use crate::steps_module::access_steps::{AccessSteps, AskedRight, Moment};
+use crate::steps_module::access_steps::{AccessSteps, AskedRight, Guarded, Moment};
 
 /// The functions the questions of [`AccessSteps::restricted_members`] call. Those of a schema start with other verbs.
 const SENT_MEMBER_FUNCTIONS: &str = "\
@@ -39,6 +40,15 @@ impl AccessSteps<'_, '_> {
         for (index, field_right) in self.operation.field_rights.iter().enumerate() {
             let at = self.at.below_index("fieldRights", index);
 
+            if field_right.always.is_some() {
+                self.refusals.waiting(
+                    "fieldRight.always",
+                    "A member an operation never sends",
+                    &at.below(&["always"]),
+                    Delivery::Consumer,
+                );
+            }
+
             match &field_right.direction {
                 Direction::Input => {}
                 Direction::Output => continue,
@@ -60,7 +70,7 @@ impl AccessSteps<'_, '_> {
                     right: &field_right.right,
                     params: field_right.params.as_ref(),
                     source: field_right.subject.as_ref().map(|subject| &subject.source),
-                    guarded_pointer: Some(&field_right.pointer),
+                    guarded: Guarded::Sent(&field_right.pointer),
                 },
                 &at,
             )?;

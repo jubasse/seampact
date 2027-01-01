@@ -6,6 +6,7 @@ mod cache_headers;
 mod claim_steps;
 mod input_steps;
 mod params_literal;
+mod restrict_method;
 mod rule_steps;
 mod serve_function;
 
@@ -28,6 +29,7 @@ use crate::operations_module::ServerPackage;
 use crate::steps_module::access_steps::{AccessSteps, Moment, write_sent_member_functions};
 use crate::steps_module::claim_steps::write_claim_method;
 use crate::steps_module::input_steps::InputSteps;
+use crate::steps_module::restrict_method::write_restrict_method;
 use crate::steps_module::rule_steps::write_rules_method;
 use crate::steps_module::serve_function::write_serve_function;
 use crate::value_walk::VALUE;
@@ -36,7 +38,8 @@ use crate::value_walk::VALUE;
 /// scopes, rights and rules of the operation, and keeps the caller and the scopes for the handler; the method `check`,
 /// called after it, which reads the rest of the input, asks the rights of the restricted members it sends and compares the
 /// values bound to the caller; then the method `claim` of an operation whose retries are safe; and, where the app may
-/// set rules for the input, the method `applyRules`. The function `serve<Operation>` calls them in this order, then the
+/// set rules for the input, the method `applyRules`; and, where a member of the reply asks a right, the method `restrict`,
+/// called once the handler answered. The function `serve<Operation>` calls them in this order, then the
 /// handler.
 ///
 /// It is written after the other files, once none of them refused a form: a contract with a refusal gets no step. The
@@ -125,7 +128,7 @@ pub fn steps_module<'run>(
         steps.restricted_members()?;
         steps.bindings()?;
 
-        let body = steps.body.finish();
+        let body = mem::take(&mut steps.body).finish();
 
         writer.blank_line();
         writer.line(&format!(
@@ -144,6 +147,9 @@ pub fn steps_module<'run>(
         );
 
         write_claim_method(operation, operation_names, &mut writer);
+        steps.replied_members()?;
+
+        let questions = steps.body.finish();
         write_rules_method(
             operation,
             operation_names,
@@ -152,15 +158,25 @@ pub fn steps_module<'run>(
             &mut writer,
         );
 
+        write_restrict_method(
+            operation,
+            operation_names,
+            framework,
+            &questions,
+            &mut writer,
+        );
+
         let interface = names
             .endpoints_of(id.as_str())
             .ok_or_else(|| nameless("handler of the operation", id.as_str()))?;
 
         write_serve_function(
+            ir,
             operation,
             operation_names,
             interface,
             framework,
+            clones,
             steps.imports,
             &mut writer,
         );
