@@ -1602,8 +1602,8 @@ fn a_right_no_guest_is_asked_for_always_has_a_caller() -> TestResult {
 #[test]
 fn the_members_of_the_api_the_router_writes_nothing_of_are_refused_by_name() -> TestResult {
     let ir = reference_ir_with("tasks", |document| {
-        document["api"]["wire"]["urls"] = json!("absolute");
-        document["extensionKeys"] = json!({
+        *json_at_mut(document, "/api/wire/urls")? = json!("absolute");
+        *json_at_mut(document, "/extensionKeys")? = json!({
             "rank": {
                 "id": "rank",
                 "prefix": "acme",
@@ -1635,7 +1635,7 @@ fn a_principal_binding_is_refused_by_name() -> TestResult {
     let ir = reference_ir_with("tasks", |document| {
         let draft = operation_mut(document, "getDraft")?;
 
-        draft["bindings"] = json!([{
+        *json_at_mut(draft, "/bindings")? = json!([{
             "from": { "in": "path", "name": "id" },
             "to": { "in": "principal", "name": "profileId" },
             "origin": { "layer": "api", "pointer": "/bindings/0" },

@@ -4,10 +4,8 @@
 mod familytest;
 mod printed_package;
 
-use printed_package::{FRAMEWORK, MOUNT, Printed};
-use seampact_family_go::{
-    GoImports, GoWriter, OperationNames, ServerPackage, contract_tables, go_names,
-};
+use printed_package::{MOUNT, Printed};
+use seampact_family_go::{ServerPackage, contract_tables, go_names};
 use seampact_ir::ContractIr;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{
@@ -1352,7 +1350,7 @@ fn add_the_members_no_step_writes(document: &mut Value, id: &str) -> TestResult 
             "deadlineHeader": "X-Deadline",
         }),
     );
-    document["extensionKeys"] = json!({
+    *json_at_mut(document, "/extensionKeys")? = json!({
         "rank": {
             "id": "rank",
             "prefix": "acme",
@@ -1362,7 +1360,7 @@ fn add_the_members_no_step_writes(document: &mut Value, id: &str) -> TestResult 
             "origin": origin,
         },
     });
-    document["api"]["wire"]["urls"] = json!("absolute");
+    *json_at_mut(document, "/api/wire/urls")? = json!("absolute");
 
     Ok(())
 }
