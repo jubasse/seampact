@@ -21,6 +21,7 @@ file	python/compiler/release_version.py	The version check of a release build: `s
 sym	python/compiler/release_version.py	COMPILER_PROJECT	variable	public		
 sym	python/compiler/release_version.py	ReleaseVersionError	class	public		A checkout the release cannot build from, with the fix in the message.
 sym	python/compiler/release_version.py	_compiler_version	function	protected	2	
+sym	python/compiler/release_version.py	_python_spelling	function	protected	2	`0.1.0rc1` for `0.1.0-rc.1`: the stamp writes a release candidate as PEP 440 spells it in a `pyproject.toml`.
 sym	python/compiler/release_version.py	main	function	public		
 sym	python/compiler/release_version.py	release_version	function	public	2	The version of the build: the release's in a call, else the checkout's.
 file	python/compiler/wheel_smoke.py	The smoke of an installed `seampact-compiler` wheel, run by the Python of a clean venv that holds only it: the

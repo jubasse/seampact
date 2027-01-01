@@ -135,6 +135,23 @@ describe("the distribution manifest", () => {
     expect(compilerWheelProblems(directory, manifest, sums)).toEqual([]);
   });
 
+  it("takes a release candidate's distributions, which carry its PEP 440 spelling", () => {
+    const directory = temporaryDirectory("python-release-dists-");
+
+    writeFileSync(join(directory, "seampact_ir-0.1.0rc1-py3-none-any.whl"), "wheel");
+    writeFileSync(join(directory, "seampact_ir-0.1.0rc1.tar.gz"), "sdist");
+
+    const manifest = distributionManifest(directory);
+    const names = ["seampact-ir"];
+
+    expect(
+      manifestDistributions(directory, manifest, { version: "0.1.0-rc.1", names }),
+    ).toHaveLength(2);
+    expect(() =>
+      manifestDistributions(directory, manifest, { version: "0.1.0-rc.2", names }),
+    ).toThrow("seampact_ir-0.1.0rc1.tar.gz is seampact-ir 0.1.0rc1, not at 0.1.0rc2");
+  });
+
   it("refuses a missing sdist, a version off the release and a file the manifest does not list", () => {
     const { directory } = releaseDirectory();
     const manifest = distributionManifest(directory).filter((entry) => entry.kind !== "sdist");

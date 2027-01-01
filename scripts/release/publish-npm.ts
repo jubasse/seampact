@@ -3,7 +3,9 @@
 // bytes is skipped; one it holds with other bytes fails by name before anything is published, since a published
 // version never changes. A failed run can so be rerun as is. A registry's 429 Too Many Requests is waited out
 // (its `Retry-After`, else a doubling pause) under one total wait; npm's cap on new packages a day, which no wait
-// beats, stops the run by name with the packages left.
+// beats, stops the run by name with the packages left. A release candidate goes under the tag `next`, so a bare
+// install never takes it; a release goes under `latest`, always named, since npm refuses to move that tag to a lower
+// version by itself.
 //   node scripts/release/publish-npm.ts <tarball-dir> --manifest <file> --version <version> --registry <url>
 //     [--provenance] [--root <dir>]
 import { spawnSync } from "node:child_process";
@@ -13,7 +15,7 @@ import { isJsonRecord } from "./json-record.ts";
 import { publishedPackageNames } from "./npm-versions.ts";
 import { RateLimitWait, retryAfterMilliseconds } from "./rate-limit-wait.ts";
 import { parsedArguments, ROOT_OPTION, repositoryRoot, runReleaseCommand } from "./release-cli.ts";
-import { ReleaseError, releaseVersion } from "./release-version.ts";
+import { isReleaseCandidate, ReleaseError, releaseVersion } from "./release-version.ts";
 import { manifestTarballs, parsedTarballManifest, type Tarball } from "./tarball-manifest.ts";
 
 const HTTP_NOT_FOUND = 404;
@@ -27,6 +29,8 @@ const FIRST_RATE_LIMIT_PAUSE_MILLISECONDS = 30_000;
 const TOTAL_RATE_LIMIT_WAIT_MILLISECONDS = 8 * 60_000;
 // A registry that does not answer within this time fails the job instead of holding it to its timeout.
 const REGISTRY_TIMEOUT_MILLISECONDS = 30_000;
+const RELEASE_TAG = "latest";
+const CANDIDATE_TAG = "next";
 const NPM = process.platform === "win32" ? "npm.cmd" : "npm";
 
 export interface PlannedPublish {
@@ -215,6 +219,9 @@ function rateLimitStop(run: RateLimitStop): string {
   );
 }
 
+const distributionTag = (version: string): string =>
+  isReleaseCandidate(version) ? CANDIDATE_TAG : RELEASE_TAG;
+
 function publish(
   registry: string,
   tarball: Tarball,
@@ -227,6 +234,8 @@ function publish(
     "public",
     "--registry",
     registry,
+    "--tag",
+    distributionTag(tarball.version),
     ...extraArguments,
   ];
 

@@ -14,7 +14,7 @@ import { join, resolve } from "node:path";
 import { isJsonRecord } from "../json-record.ts";
 import { normalizedName, pythonProjects } from "../python-versions.ts";
 import { parsedArguments, ROOT_OPTION, repositoryRoot, runReleaseCommand } from "../release-cli.ts";
-import { ReleaseError, releaseVersion } from "../release-version.ts";
+import { pythonVersion, ReleaseError, releaseVersion } from "../release-version.ts";
 
 export const COMPILER_DISTRIBUTION = "seampact-compiler";
 // One wheel per release binary: linux x64 and arm64, macOS x64 and arm64, Windows x64.
@@ -43,7 +43,7 @@ export interface DistributionManifestEntry {
   readonly sha256: string;
 }
 
-/** What a release publishes: its distributions, each at the version. */
+/** What a release publishes: its distributions, each at the version, which their files carry as PEP 440 spells it. */
 export interface ExpectedDistributions {
   readonly version: string;
   readonly names: readonly string[];
@@ -241,9 +241,12 @@ function releaseProblems(
   manifest: readonly DistributionManifestEntry[],
   expected: ExpectedDistributions,
 ): string[] {
+  const distributionVersion = pythonVersion(expected.version);
   const problems = manifest
-    .filter((entry) => entry.version !== expected.version)
-    .map((entry) => `${entry.file} is ${entry.name} ${entry.version}, not at ${expected.version}`);
+    .filter((entry) => entry.version !== distributionVersion)
+    .map(
+      (entry) => `${entry.file} is ${entry.name} ${entry.version}, not at ${distributionVersion}`,
+    );
 
   for (const entry of manifest)
     if (!expected.names.includes(entry.name))

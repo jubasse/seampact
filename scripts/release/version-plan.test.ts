@@ -6,13 +6,14 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { PACKED_PACKS } from "../consumers/packed-packages.ts";
 import { PUBLISHED_PACKAGES, UNPUBLISHED_PACKAGES } from "./npm-versions.ts";
-import { ReleaseError, releaseVersion } from "./release-version.ts";
 import { type VersionEdit, writeVersionEdit } from "./version-edit.ts";
 import { pendingVersionChanges, releaseVersionEdits } from "./version-plan.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEVELOPMENT_VERSION = "0.0.0";
 const RELEASE = "1.2.3";
+const CANDIDATE = "0.1.0-rc.1";
+const PYTHON_CANDIDATE = "0.1.0rc1";
 
 const HOOKS_PROJECT = `[project]
 name = "seampact-hooks"
@@ -132,6 +133,49 @@ const DOCS_SOURCES: Record<string, string> = {
   "skills/seampact-setup/references/spring-boot.md": SPRING_BOOT_GUIDE,
 };
 
+// The registry crates at the version of the workspace are there by chance: the stamp leaves them alone.
+const CARGO_WORKSPACE = `[workspace]
+members = ["crates/*"]
+
+[workspace.package]
+version = "2.0.0" # Every crate inherits it.
+rust-version = "1.99"
+
+[workspace.dependencies]
+# Workspace crates.
+seampact-ir = { path = "crates/ir", version = "=2.0.0" }
+seampact-js = { version = "=2.0.0", path = "crates/js" }
+similar = "2.0.0"
+saphyr = "=2.0.0"
+indexmap = { version = "2.0.0", features = ["serde"] }
+
+[workspace.metadata.tool]
+version = "2.0.0"
+`;
+const CARGO_RUNTIME_WORKSPACE = `[workspace]
+members = ["seampact-runtime"]
+
+[workspace.package]
+version = "2.0.0"
+
+[workspace.dependencies]
+seampact-runtime = { path = "seampact-runtime", version = "2.0.0" }
+tokio = { version = "2.0.0", default-features = false }
+`;
+const GO_VERSION = `package seampact
+
+// Version is the version of this module.
+const Version = "2.0.0"
+
+const generatedForOtherVersion = "2.0.0"
+`;
+
+const RUST_AND_GO_SOURCES: Record<string, string> = {
+  "Cargo.toml": CARGO_WORKSPACE,
+  "rust/Cargo.toml": CARGO_RUNTIME_WORKSPACE,
+  "go/seampact/version.go": GO_VERSION,
+};
+
 const trees: string[] = [];
 
 afterEach(() => {
@@ -169,6 +213,8 @@ function developmentTree(): string {
   for (const [file, text] of Object.entries(GOLDEN_SOURCES)) writeTreeFile(root, file, text);
 
   for (const [file, text] of Object.entries(DOCS_SOURCES)) writeTreeFile(root, file, text);
+
+  for (const [file, text] of Object.entries(RUST_AND_GO_SOURCES)) writeTreeFile(root, file, text);
 
   writeTreeFile(root, ".changeset/config.json", CHANGESET_CONFIG);
   writeTreeFile(root, "jvm/gradle.properties", GRADLE_PROPERTIES);
@@ -359,6 +405,142 @@ describe("the release stamp", () => {
     );
   });
 
+  it("writes the version of both Cargo workspaces and of their own crates, and no dependency at the same number", () => {
+    const root = developmentTree();
+
+    stamp(root, RELEASE);
+
+    expect(readTreeFile(root, "Cargo.toml")).toBe(
+      CARGO_WORKSPACE.replace('version = "2.0.0" #', `version = "${RELEASE}" #`)
+        .replace(
+          'path = "crates/ir", version = "=2.0.0"',
+          `path = "crates/ir", version = "=${RELEASE}"`,
+        )
+        .replace(
+          'version = "=2.0.0", path = "crates/js"',
+          `version = "=${RELEASE}", path = "crates/js"`,
+        ),
+    );
+    expect(readTreeFile(root, "rust/Cargo.toml")).toBe(
+      CARGO_RUNTIME_WORKSPACE.replace(
+        '[workspace.package]\nversion = "2.0.0"',
+        `[workspace.package]\nversion = "${RELEASE}"`,
+      ).replace(
+        'path = "seampact-runtime", version = "2.0.0"',
+        `path = "seampact-runtime", version = "${RELEASE}"`,
+      ),
+    );
+  });
+
+  it("writes the Version of the Go module, and that constant only", () => {
+    const root = developmentTree();
+
+    stamp(root, RELEASE);
+
+    expect(readTreeFile(root, "go/seampact/version.go")).toBe(
+      GO_VERSION.replace('const Version = "2.0.0"', `const Version = "${RELEASE}"`),
+    );
+  });
+
+  it("refuses a Cargo workspace or a Go module it cannot read, by file", () => {
+    const refusals: readonly [file: string, text: string, message: string][] = [
+      [
+        "Cargo.toml",
+        CARGO_WORKSPACE.replace('version = "2.0.0" #', "#"),
+        "Cargo.toml has no `version` line in [workspace.package]",
+      ],
+      [
+        "Cargo.toml",
+        CARGO_WORKSPACE.replace(', version = "=2.0.0" }', " }"),
+        "Cargo.toml: the stamp cannot read the version of seampact-ir",
+      ],
+      [
+        "Cargo.toml",
+        CARGO_WORKSPACE.replace('version = "=2.0.0", path', 'version = ">=2.0.0", path'),
+        "Cargo.toml: the stamp cannot read the version of seampact-js",
+      ],
+      [
+        "Cargo.toml",
+        `${CARGO_WORKSPACE}\n[workspace.dependencies.seampact-span]\npath = "crates/span"\nversion = "=2.0.0"\n`,
+        "Cargo.toml: the stamp cannot read the version of seampact-span",
+      ],
+      [
+        "rust/Cargo.toml",
+        CARGO_RUNTIME_WORKSPACE.replace(/^seampact-runtime.*\n/m, ""),
+        "rust/Cargo.toml has no seampact crate in [workspace.dependencies]",
+      ],
+      [
+        "go/seampact/version.go",
+        GO_VERSION.replace("const Version =", "var Version ="),
+        "go/seampact/version.go has no line the stamp can read Version from",
+      ],
+    ];
+
+    for (const [file, text, message] of refusals) {
+      const root = developmentTree();
+
+      writeTreeFile(root, file, text);
+
+      expect(() => releaseVersionEdits(root, RELEASE), message).toThrow(message);
+    }
+
+    for (const file of Object.keys(RUST_AND_GO_SOURCES)) {
+      const root = developmentTree();
+
+      rmSync(join(root, file));
+
+      expect(() => releaseVersionEdits(root, RELEASE)).toThrow(`${file} does not exist`);
+    }
+  });
+
+  it("spells a release candidate as PEP 440 does in the Python projects and their lock, and as semver elsewhere", () => {
+    const root = developmentTree();
+    const edits = stamp(root, CANDIDATE);
+
+    expect(readTreeFile(root, "python/codegen/pyproject.toml")).toBe(
+      CODEGEN_PROJECT.replaceAll("0.0.0", PYTHON_CANDIDATE),
+    );
+    expect(readTreeFile(root, "python/uv.lock")).toBe(
+      UV_LOCK.replaceAll(`version = "0.0.0"`, `version = "${PYTHON_CANDIDATE}"`),
+    );
+
+    const filesInPythonSpelling = edits
+      .filter((edit) => edit.after.includes(PYTHON_CANDIDATE))
+      .map((edit) => edit.file);
+
+    expect(filesInPythonSpelling).toEqual([
+      "python/codegen/pyproject.toml",
+      "python/hooks/pyproject.toml",
+      "python/uv.lock",
+    ]);
+
+    for (const edit of edits) {
+      const hasSemverSpelling = edit.after.includes(CANDIDATE);
+      const holdsNoVersion = edit.file === ".changeset/config.json";
+
+      expect(hasSemverSpelling, edit.file).toBe(
+        !(holdsNoVersion || filesInPythonSpelling.includes(edit.file)),
+      );
+    }
+
+    expect(pendingVersionChanges(releaseVersionEdits(root, CANDIDATE))).toEqual([]);
+  });
+
+  it("goes down to a release candidate, then up to its release, as a stamp from scratch writes it", () => {
+    const fromScratch = developmentTree();
+    const stepped = developmentTree();
+    const files = stamp(fromScratch, "0.1.0").map((edit) => edit.file);
+
+    for (const version of ["2.0.0", CANDIDATE, "0.1.0-rc.2", "0.1.0"]) {
+      stamp(stepped, version);
+
+      expect(pendingVersionChanges(releaseVersionEdits(stepped, version)), version).toEqual([]);
+    }
+
+    for (const file of files)
+      expect(readTreeFile(stepped, file)).toBe(readTreeFile(fromScratch, file));
+  });
+
   it("reads a CRLF checkout and writes each file back with its own line endings", () => {
     const lfRoot = developmentTree();
     const crlfRoot = developmentTree();
@@ -451,6 +633,12 @@ describe("the version check", () => {
       `php/codegen/runtime/RuntimeVersion.php: RuntimeVersion::VERSION is "0.0.0-dev", not "${RELEASE}"`,
     );
     expect(pending).toContain("jvm/gradle.properties: has no `version` property");
+    expect(pending).toContain(`Cargo.toml: version is "2.0.0", not "${RELEASE}"`);
+    expect(pending).toContain(`Cargo.toml: seampact-ir is required at "2.0.0", not "${RELEASE}"`);
+    expect(pending).toContain(
+      `rust/Cargo.toml: seampact-runtime is required at "2.0.0", not "${RELEASE}"`,
+    );
+    expect(pending).toContain(`go/seampact/version.go: Version is "2.0.0", not "${RELEASE}"`);
     expect(pending).toContain(
       `scripts/consumers/targets/spring-boot/maven/pom.xml: seampact.version is "0.0.0", not "${RELEASE}"`,
     );
@@ -479,12 +667,5 @@ describe("the version check", () => {
 
     expect(result.status).toBe(1);
     expect(result.stderr).toContain(`run \`node scripts/release/stamp.ts ${RELEASE}\``);
-  });
-
-  it("accepts MAJOR.MINOR.PATCH only", () => {
-    expect(releaseVersion("1.0.0")).toBe("1.0.0");
-
-    for (const refused of ["", "1.0", "01.0.0", "1.0.0-rc.1", "v1.0.0"])
-      expect(() => releaseVersion(refused)).toThrow(ReleaseError);
   });
 });

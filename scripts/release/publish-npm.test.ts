@@ -1,11 +1,14 @@
-import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFile, execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
+import { promisify } from "node:util";
 import { afterEach, describe, expect, it } from "vitest";
+import { publishedPackageNames } from "./npm-versions.ts";
 import { type PublishOutcome, publishInOrder, publishPlan } from "./publish-npm.ts";
 import { RateLimitWait, retryAfterMilliseconds } from "./rate-limit-wait.ts";
+import { repositoryRoot } from "./release-cli.ts";
 import { manifestTarballs, type Tarball, tarballManifest } from "./tarball-manifest.ts";
 
 const VERSION = "1.2.3";
@@ -271,6 +274,66 @@ describe("the tarballs a publish takes", () => {
     expect(() => tarballManifest(directory, ["nameless.tgz"])).toThrow(
       "nameless.tgz: its package/package.json has no string name and version",
     );
+  });
+});
+
+const run = promisify(execFile);
+
+// Runs the command on a whole release at the version, with an `npm` that writes its arguments and publishes nothing,
+// and returns the arguments of each call, without the tarball.
+async function capturedPublishes(version: string, options: readonly string[]): Promise<string[]> {
+  const directory = temporaryDirectory("release-publish-");
+  const tools = temporaryDirectory("release-npm-");
+  const calls = join(tools, "calls.txt");
+  const manifestFile = join(tools, "manifest.json");
+  const files = publishedPackageNames(repositoryRoot(undefined)).map((name) =>
+    writeTarball(directory, name, version),
+  );
+
+  writeFileSync(manifestFile, JSON.stringify(tarballManifest(directory, files)));
+  writeFileSync(join(tools, "npm"), `#!/bin/sh\nprintf '%s\\n' "$*" >> '${calls}'\n`, {
+    mode: 0o755,
+  });
+
+  const url = await registry(new Map());
+
+  await run(
+    process.execPath,
+    [
+      join(import.meta.dirname, "publish-npm.ts"),
+      directory,
+      ...["--manifest", manifestFile, "--version", version, "--registry", url, ...options],
+    ],
+    { env: { ...process.env, PATH: `${tools}${delimiter}${process.env.PATH ?? ""}` } },
+  );
+
+  expect(existsSync(calls), "npm was not called").toBe(true);
+
+  const publishes = readFileSync(calls, "utf8").trimEnd().split("\n");
+
+  expect(publishes).toHaveLength(files.length);
+
+  return publishes.map((call) =>
+    call
+      .replace(`${directory}/`, "")
+      .replace(/ \S+\.tgz /, " <tarball> ")
+      .replace(url, "<registry>"),
+  );
+}
+
+describe("the command a publish runs", () => {
+  const PUBLISH = "publish <tarball> --access public --registry <registry>";
+
+  it("puts a release candidate under the tag `next`, for every package", async () => {
+    const publishes = await capturedPublishes("0.1.0-rc.1", []);
+
+    expect(new Set(publishes)).toEqual(new Set([`${PUBLISH} --tag next`]));
+  });
+
+  it("puts a release under the tag `latest`, for every package, with the provenance asked for", async () => {
+    const publishes = await capturedPublishes("0.1.0", ["--provenance"]);
+
+    expect(new Set(publishes)).toEqual(new Set([`${PUBLISH} --tag latest --provenance`]));
   });
 });
 

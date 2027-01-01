@@ -6,7 +6,7 @@ sym	scripts/release/python/dist-manifest.ts	COMPILER_DISTRIBUTION	constant	expor
 sym	scripts/release/python/dist-manifest.ts	COMPILER_WHEEL_COUNT	constant	export		One wheel per release binary: linux x64 and arm64, macOS x64 and arm64, Windows x64.
 sym	scripts/release/python/dist-manifest.ts	DistributionKind	alias	export		
 sym	scripts/release/python/dist-manifest.ts	DistributionManifestEntry	interface	export		
-sym	scripts/release/python/dist-manifest.ts	ExpectedDistributions	interface	export		What a release publishes: its distributions, each at the version.
+sym	scripts/release/python/dist-manifest.ts	ExpectedDistributions	interface	export		What a release publishes: its distributions, each at the version, which their files carry as PEP 440 spells it.
 sym	scripts/release/python/dist-manifest.ts	SDIST_FILE	constant	private		
 sym	scripts/release/python/dist-manifest.ts	SDIST_LICENSE_MEMBER	constant	private		
 sym	scripts/release/python/dist-manifest.ts	SHA256_HEX	constant	private		

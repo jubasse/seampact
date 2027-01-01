@@ -352,11 +352,11 @@ describe("package rules", () => {
       "package.json: namespaces: the published packages are not at one version (packages/lint at 0.0.0, packages/spec at 1.2.3): all at 0.0.0, or all stamped by scripts/release/stamp.ts",
     ]);
 
-    const unreleased = releaseTree({ version: "1.0.0-rc.1" }, { private: true }, "public");
+    const unreleased = releaseTree({ version: "1.0.0-beta.1" }, { private: true }, "public");
 
     expect(violations(unreleased)).toEqual([
-      'packages/lint/package.json: namespaces: a published package is at 0.0.0 or at a release version MAJOR.MINOR.PATCH, not "1.0.0-rc.1"',
-      'packages/spec/package.json: namespaces: a published package is at 0.0.0 or at a release version MAJOR.MINOR.PATCH, not "1.0.0-rc.1"',
+      'packages/lint/package.json: namespaces: a published package is at 0.0.0 or at a release version MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-rc.N, not "1.0.0-beta.1"',
+      'packages/spec/package.json: namespaces: a published package is at 0.0.0 or at a release version MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-rc.N, not "1.0.0-beta.1"',
     ]);
   });
 
