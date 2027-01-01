@@ -22,31 +22,15 @@ const REFUSED: [(&str, &[&str]); 9] = [
     (
         "tasks",
         &[
-            "listChannels: response.shape.unsupported",
             "listTasks: filteredBy.unsupported",
-            "listTasks: response.shape.unsupported",
             "searchTasks: deadline.unsupported",
             "updatePreferences: fieldRight.inputPolicy.strip.unsupported",
         ],
     ),
-    (
-        "tasksAbsoluteUrls",
-        &[
-            "api: urls.absolute.unsupported",
-            "listNotes: response.shape.unsupported",
-        ],
-    ),
+    ("tasksAbsoluteUrls", &["api: urls.absolute.unsupported"]),
     ("tasksDevices", &[]),
     ("tasksOptionalAuth", &[]),
-    (
-        "tasksPaging",
-        &[
-            "listCapped: response.shape.unsupported",
-            "listChanges: response.shape.unsupported",
-            "listEvents: response.shape.unsupported",
-            "listNotes: response.shape.unsupported",
-        ],
-    ),
+    ("tasksPaging", &[]),
     ("tasksResponses", &[]),
     (
         "tasksService",
@@ -62,7 +46,7 @@ const REFUSED: [(&str, &[&str]); 9] = [
             "createTask: relays.unsupported",
         ],
     ),
-    ("tasksSplitSort", &["listNotes: response.shape.unsupported"]),
+    ("tasksSplitSort", &["api: paging.sort.style.unsupported"]),
 ];
 
 /// The names of the apis the reference contract has.

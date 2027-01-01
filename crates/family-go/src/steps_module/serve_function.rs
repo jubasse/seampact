@@ -9,7 +9,7 @@ use crate::go_literal::string_literal;
 use crate::go_writer::GoWriter;
 use crate::hooks_module::HOOKS_INTERFACE;
 use crate::operation_names::{INPUT_RULES_TYPE, OperationNames};
-use crate::operations_module::{links_to_successor, result_method};
+use crate::operations_module::{links_to_successor, page_facts_method, result_method};
 use crate::steps_module::cache_headers::write_cache_headers;
 use crate::steps_module::restrict_method::AskedInput;
 
@@ -89,6 +89,11 @@ pub(super) fn write_serve_function(
             }
 
             write_cache_headers(operation, INPUT, imports, body);
+
+            if names.page.is_some() {
+                write_page_reply(names, body);
+            }
+
             body.line("return x.Reply(reply)");
         },
     );
@@ -128,6 +133,22 @@ fn write_handler_call(operation: &Operation, names: &OperationNames, body: &mut 
         result_method(&names.result)
     ));
     write_return_on_error(body);
+}
+
+/// Writes the reply of a success that is a page, which the runtime renders from its table.
+fn write_page_reply(names: &OperationNames, body: &mut GoWriter) {
+    let facts_method = page_facts_method(&names.result);
+    let table = format!("page{}", names.stem());
+
+    body.block(
+        &format!("if facts := result.{facts_method}(); facts != nil"),
+        |page| {
+            page.line(&format!(
+                "return x.ReplyPage({table}, reply.Header, reply.Body, *facts)"
+            ));
+        },
+    );
+    body.blank_line();
 }
 
 /// Writes the call of a `step` that answers an error alone, and stops the request on it.

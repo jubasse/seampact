@@ -81,6 +81,8 @@ type templateScope struct {
 	item *jsonValue
 	// absentNull writes null for a member without a value, which is left out otherwise.
 	absentNull bool
+	// exactNumbers writes a number of a text with every digit it has, as a page does for a count past 2^53.
+	exactNumbers bool
 }
 
 func (s templateScope) slot(name string) (jsonValue, bool) {
@@ -127,14 +129,25 @@ func (t TemplateSlot) render(scope templateScope) (jsonValue, bool) {
 	return value, isFilled
 }
 
-// text writes a string as it is, a number or a boolean as JavaScript does. Nothing else reads as text.
 func (t TemplateSlot) text(scope templateScope) (string, bool) {
 	value, _ := t.render(scope)
 
+	return scalarText(value, scope)
+}
+
+// scalarText writes a string as it is, a number or a boolean as JavaScript does unless the scope keeps every digit.
+// Nothing else reads as text.
+func scalarText(value jsonValue, scope templateScope) (string, bool) {
 	switch value.kind {
 	case kindText:
 		return value.text, true
-	case kindNumber, kindTrue, kindFalse:
+	case kindNumber:
+		if scope.exactNumbers {
+			return value.text, true
+		}
+
+		return string(appendCanonical(nil, value)), true
+	case kindTrue, kindFalse:
 		return string(appendCanonical(nil, value)), true
 	default:
 		return "", false

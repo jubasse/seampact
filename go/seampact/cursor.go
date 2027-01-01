@@ -17,6 +17,8 @@ const (
 	ruleMinimum     = "minimum"
 	ruleMaximum     = "maximum"
 	ruleMultipleOf  = "multipleOf"
+
+	ruleExclusiveCursors = "exclusiveCursors"
 )
 
 // maxSafeInteger is the largest whole number every server and client reads exactly; a larger one needs int64.
@@ -299,6 +301,15 @@ func (o ObjectCursor) Required(name string) (Cursor, bool) {
 // RefuseMember records the rule the absence of a member breaks.
 func (o ObjectCursor) RefuseMember(name, rule string) {
 	o.at.member(name, &jsonValue{}).Refuse(rule)
+}
+
+// RefuseBothCursors refuses the member before when after was sent too: a page starts from one cursor, even an empty one.
+func (o ObjectCursor) RefuseBothCursors(after, before string) {
+	_, isAfterSent := o.Optional(after)
+
+	if found, isBeforeSent := o.Optional(before); isAfterSent && isBeforeSent {
+		found.Refuse(ruleExclusiveCursors)
+	}
 }
 
 // Members gives every member in the order sent, for a map.

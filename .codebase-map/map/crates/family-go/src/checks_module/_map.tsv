@@ -9,6 +9,7 @@ sym	crates/family-go/src/checks_module/operation_reads.rs	ReadPart	struct	privat
 sym	crates/family-go/src/checks_module/operation_reads.rs	SENT	constant	private		The variable of a body as it was sent.
 sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.body	method	private	11	
 sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.body_with_proofs	method	private	2	Writes the checks of a body and of the proofs sent as its members, which no type of the package holds.
+sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.both_cursors	method	private	2	Refuses the two cursors of a list sent at once, after every other issue of the request.
 sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.input	method	private	9	
 sym	crates/family-go/src/checks_module/operation_reads.rs	SchemaReads.params	method	private	10	
 sym	crates/family-go/src/checks_module/operation_reads.rs	quoted_keys	function	pub(super)	3	The names of `fields` in the JSON, as Go literals.

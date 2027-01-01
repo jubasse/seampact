@@ -18,6 +18,15 @@ sym	crates/plan/src/paging/paging_entry.rs	page_links	function	private	2
 sym	crates/plan/src/paging/paging_entry.rs	paging_entry	function	pub		The paging entry of a paged list, `None` for an unpaged one or a style the boundary cannot render; what the boundary cannot render is pus...
 sym	crates/plan/src/paging/paging_entry.rs	position_role_of	function	pub	2	The request role that carries the position of `style`: the role of its kind, and for a cursor kind the `after` role when there is no `cur...
 sym	crates/plan/src/paging/paging_entry.rs	refuse_request_roles	function	private	2	
+file	crates/plan/src/paging/sendable_header.rs	The response headers of a paging style that every page of a list would fail on, or break.
+sym	crates/plan/src/paging/sendable_header.rs	HEADER_NAME_UNSUPPORTED	constant	private		
+sym	crates/plan/src/paging/sendable_header.rs	HEADER_VALUE_UNSUPPORTED	constant	private		
+sym	crates/plan/src/paging/sendable_header.rs	LINK_HEADER	constant	private		The header of the relations, the reply's own only for a style that has `links`.
+sym	crates/plan/src/paging/sendable_header.rs	REPLY_HEADERS	constant	private		The headers the reply writes for itself, beside those that frame the message.
+sym	crates/plan/src/paging/sendable_header.rs	STYLE_HEADER_FIX	constant	private		
+sym	crates/plan/src/paging/sendable_header.rs	refuse_header_name	function	private	2	
+sym	crates/plan/src/paging/sendable_header.rs	refuse_header_value	function	private	2	
+sym	crates/plan/src/paging/sendable_header.rs	refuse_unsendable_headers	function	pub		Refuses the headers of the style `style_id`, planned as `entry`, that no page can be sent with: a name that is no HTTP header name, one t...
 file	crates/plan/src/paging/template_slots.rs	The slots a template writes, and where one sits in the object a template renders.
 sym	crates/plan/src/paging/template_slots.rs	slot_path	function	pub		The member names, outermost first, that lead from the object `node` renders to the bare slot `slot`; empty when `node` is that slot itsel...
 sym	crates/plan/src/paging/template_slots.rs	template_slots	function	pub		The slots `node` writes, in its order, one entry per use; a `text` template and a member's computed name write none.

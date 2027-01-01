@@ -213,15 +213,24 @@ func servedSteps[Input any](
 	return accessReply[Input]{response: response, input: admitted, unexpected: unexpected}
 }
 
+// servedRequestSteps are the steps Serve runs on one request.
+type servedRequestSteps func(c *http.Request, x *seampact.Exchange) (seampact.StoredResponse, error)
+
 // servedReply is the answer of Serve, and the errors reported to the app.
-func servedReply(
-	t *testing.T, sent accessRequest, steps func(c *http.Request, x *seampact.Exchange) (seampact.StoredResponse, error),
+func servedReply(t *testing.T, sent accessRequest, steps servedRequestSteps) (seampact.StoredResponse, []error) {
+	t.Helper()
+
+	return servedReplyOf(t, calls.API(), generatedOperation(t, sent.operation), sent, steps)
+}
+
+// servedReplyOf is servedReply for the operation of any generated package.
+func servedReplyOf(
+	t *testing.T, api *seampact.API, operation *seampact.Operation, sent accessRequest, steps servedRequestSteps,
 ) (seampact.StoredResponse, []error) {
 	t.Helper()
 
 	var unexpected []error
 
-	operation := generatedOperation(t, sent.operation)
 	header := http.Header{}
 
 	for name, value := range sent.headers {
@@ -244,7 +253,7 @@ func servedReply(
 	}
 
 	framework := (&http.Request{Method: operation.Method}).WithContext(t.Context())
-	outcome := seampact.Serve(func() context.Context { return framework.Context() }, calls.API(), operation, request,
+	outcome := seampact.Serve(func() context.Context { return framework.Context() }, api, operation, request,
 		func(x *seampact.Exchange) (seampact.StoredResponse, error) { return steps(framework, x) })
 
 	return outcome.Response, unexpected

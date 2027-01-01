@@ -12,6 +12,7 @@ use seampact_target::{IrLocation, TargetFailure};
 
 use super::OperationsModule;
 use super::derived_headers::links_to_successor;
+use super::pages::{ITEMS_FIELD, PageFact};
 use crate::doc_comment::declaration_comment;
 use crate::go_literal::string_literal;
 use crate::go_types::RUNTIME_PACKAGE;
@@ -29,14 +30,26 @@ const RETURN_TYPES: &str = "(seampact.Reply, error)";
 /// The variable of the JSON the members a caller may not see are removed from.
 const RESTRICTED_BODY: &str = "body";
 
+/// The unexported methods of the sealed interface of one operation.
+#[derive(Clone, Copy)]
+struct ResultMethods<'text> {
+    /// The signature of the one that gives the reply.
+    reply: &'text str,
+    /// The struct of the page and the name of the method that gives its facts; none without a page.
+    page: Option<(&'text str, &'text str)>,
+}
+
 /// What a method gives its reply as the body.
 enum SentBody<'run> {
     Nothing,
-    Handler,
-    /// The body the runtime function `constructor` makes of the one of the handler, whose field pointers start at `schema`.
+    /// The expression of what the handler returns.
+    Handler(String),
+    /// The body the runtime function `constructor` makes of `answered`, the expression of what the handler returns. Its
+    /// field pointers start at `schema`.
     Restricted {
         constructor: &'static str,
         schema: &'run str,
+        answered: String,
     },
 }
 
@@ -52,6 +65,7 @@ enum Holds {
     Item,
     List,
     Table,
+    Page,
 }
 
 impl<'run> OperationsModule<'_, 'run> {
@@ -83,9 +97,15 @@ impl<'run> OperationsModule<'_, 'run> {
             "// {result} is a success of {}: one of the responses below.",
             operation.id
         ));
+        let facts_method = names.page.as_ref().map(|_| page_facts_method(result));
+
         self.writer
             .block(&format!("type {result} interface"), |body| {
                 body.line(&format!("{method} {RETURN_TYPES}"));
+
+                if let Some(facts_method) = &facts_method {
+                    body.line(&format!("{facts_method}() *seampact.PageFacts"));
+                }
             });
 
         for (index, response) in operation.responses.iter().enumerate() {
@@ -93,7 +113,12 @@ impl<'run> OperationsModule<'_, 'run> {
             if let Some(response_names) = names.responses.get(&response.status) {
                 let response_at = at.below_index("responses", index);
 
-                self.response(operation, response, response_names, &method, &response_at)?;
+                let methods = ResultMethods {
+                    reply: &method,
+                    page: names.page.as_deref().zip(facts_method.as_deref()),
+                };
+
+                self.response(operation, response, response_names, methods, &response_at)?;
             }
         }
 
@@ -105,10 +130,11 @@ impl<'run> OperationsModule<'_, 'run> {
         operation: &Operation,
         response: &'run Response,
         names: &ResponseNames,
-        method: &str,
+        methods: ResultMethods<'_>,
         at: &IrLocation,
     ) -> Result<(), TargetFailure> {
-        let body = self.reply_body(response, at);
+        let body = self.reply_body(operation, response, at);
+        let mut page_facts: Option<Vec<PageFact>> = None;
         let mut members = Vec::with_capacity(names.headers.len() + 1);
 
         if let Some(ReplyBody { item, holds }) = body {
@@ -116,17 +142,24 @@ impl<'run> OperationsModule<'_, 'run> {
                 self.types
                     .type_text(item, &at.below(&["body"]), &mut self.imports, self.refusals);
             let type_text = match holds {
-                Holds::Item => item_type,
-                Holds::List => format!("[]{item_type}"),
-                Holds::Table => format!("map[string]{item_type}"),
+                Holds::Item => Some(item_type),
+                Holds::List => Some(format!("[]{item_type}")),
+                Holds::Table => Some(format!("map[string]{item_type}")),
+                // A name that is missing was refused with the names.
+                Holds::Page => methods.page.and_then(|(page, _)| {
+                    page_facts = self.page_struct(operation, page, item, &item_type, at);
+                    page_facts.as_ref().map(|_| page.to_owned())
+                }),
             };
 
-            members.push(StructMember::holding(
-                BODY_FIELD,
-                type_text,
-                item,
-                &self.sensitive,
-            ));
+            if let Some(type_text) = type_text {
+                members.push(StructMember::holding(
+                    BODY_FIELD,
+                    type_text,
+                    item,
+                    &self.sensitive,
+                ));
+            }
         }
 
         let mut written_headers = GoWriter::new();
@@ -158,12 +191,18 @@ impl<'run> OperationsModule<'_, 'run> {
 
         self.reply_method(
             type_name,
-            method,
+            methods.reply,
             status,
             &sent_body(operation, response, body),
             &headers,
             !checks.is_empty(),
         );
+
+        if let Some((_, facts_method)) = methods.page {
+            let body = format!("{RESPONSE}.{BODY_FIELD}");
+
+            self.facts_method(type_name, facts_method, &body, page_facts.as_deref());
+        }
 
         if !checks.is_empty() {
             self.check_method(type_name, &checks);
@@ -173,16 +212,25 @@ impl<'run> OperationsModule<'_, 'run> {
     }
 
     /// What `response` holds; none for an empty one, and for a form that is refused.
-    fn reply_body(&mut self, response: &'run Response, at: &IrLocation) -> Option<ReplyBody<'run>> {
+    fn reply_body(
+        &mut self,
+        operation: &Operation,
+        response: &'run Response,
+        at: &IrLocation,
+    ) -> Option<ReplyBody<'run>> {
         let holds = match &response.shape {
             ResponseShape::Empty => return None,
             ResponseShape::Item => Holds::Item,
             ResponseShape::List => Holds::List,
             ResponseShape::Table => Holds::Table,
-            ResponseShape::Page
-            | ResponseShape::Binary
-            | ResponseShape::Redirect
-            | ResponseShape::Unknown(_) => {
+            ResponseShape::Page => {
+                if !self.is_written_page(operation, response, at) {
+                    return None;
+                }
+
+                Holds::Page
+            }
+            ResponseShape::Binary | ResponseShape::Redirect | ResponseShape::Unknown(_) => {
                 refuse_unwritten_shape(response, at, self.refusals);
 
                 return None;
@@ -268,6 +316,13 @@ impl<'run> OperationsModule<'_, 'run> {
                 self.checks
                     .check_items(&place, item, &context, &mut self.imports, &mut statements);
             }
+            Holds::Page => {
+                let items = Place::new(&format!("{}.{ITEMS_FIELD}", place.text()));
+                let context = format!("the items of the {status} of {} at #", operation.id);
+
+                self.checks
+                    .check_items(&items, item, &context, &mut self.imports, &mut statements);
+            }
             Holds::Table => {
                 let context = format!("a member of {context}");
                 let mut checked = GoWriter::new();
@@ -313,8 +368,8 @@ impl<'run> OperationsModule<'_, 'run> {
 
         match sent {
             SentBody::Nothing => {}
-            SentBody::Handler => {
-                entries.push(("Body".to_owned(), format!("{RESPONSE}.{BODY_FIELD}")));
+            SentBody::Handler(answered) => {
+                entries.push(("Body".to_owned(), answered.clone()));
             }
             SentBody::Restricted { .. } => {
                 entries.push(("Body".to_owned(), RESTRICTED_BODY.to_owned()));
@@ -348,9 +403,15 @@ impl<'run> OperationsModule<'_, 'run> {
                 if let SentBody::Restricted {
                     constructor,
                     schema,
+                    answered,
                 } = sent
                 {
-                    write_restricted_body(constructor, schema, is_checked, body);
+                    let restricted = format!(
+                        "seampact.{constructor}({}, {answered})",
+                        string_literal(schema)
+                    );
+
+                    write_restricted_body(&restricted, is_checked, body);
                 }
 
                 body.line(&format!("return {reply}, {error}"));
@@ -385,21 +446,26 @@ fn sent_body<'run>(
     let Some(body) = body else {
         return SentBody::Nothing;
     };
+    let answered = match body.holds {
+        Holds::Page => format!("{RESPONSE}.{BODY_FIELD}.{ITEMS_FIELD}"),
+        Holds::Item | Holds::List | Holds::Table => format!("{RESPONSE}.{BODY_FIELD}"),
+    };
     let Some(field_right) = rights_of_response(operation, response).next() else {
-        return SentBody::Handler;
+        return SentBody::Handler(answered);
     };
 
     SentBody::Restricted {
         constructor: match body.holds {
-            Holds::Item | Holds::List => "NewRestrictedBody",
+            Holds::Item | Holds::List | Holds::Page => "NewRestrictedBody",
             Holds::Table => "NewRestrictedTable",
         },
         schema: field_right.schema.as_str(),
+        answered,
     }
 }
 
-/// Writes the variable of the restricted body, once the contract allows the one of the handler.
-fn write_restricted_body(constructor: &str, schema: &str, is_checked: bool, method: &mut GoWriter) {
+/// Writes the variable of the `restricted` body, once the contract allows the one of the handler.
+fn write_restricted_body(restricted: &str, is_checked: bool, method: &mut GoWriter) {
     let give_up = |failed: &mut GoWriter| {
         failed.line("return seampact.Reply{}, err");
     };
@@ -412,10 +478,7 @@ fn write_restricted_body(constructor: &str, schema: &str, is_checked: bool, meth
         method.blank_line();
     }
 
-    method.line(&format!(
-        "{RESTRICTED_BODY}, err := seampact.{constructor}({}, {RESPONSE}.{BODY_FIELD})",
-        string_literal(schema)
-    ));
+    method.line(&format!("{RESTRICTED_BODY}, err := {restricted}"));
     method.block("if err != nil", give_up);
     method.blank_line();
 }
@@ -451,6 +514,11 @@ fn header_text(
         )),
         ScalarType::Number | ScalarType::Unknown(_) => None,
     }
+}
+
+/// The unexported method that gives the facts of the page of a success of the type `result`, nil for one that is no page.
+pub(crate) fn page_facts_method(result: &str) -> String {
+    format!("{}Facts", result_method(result))
 }
 
 /// The unexported method that turns a success of the type `result` into a reply. One letter alone changes, so that two

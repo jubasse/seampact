@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 use indexmap::IndexMap;
 use seampact_code_model::{endpoints_owner, split_wire_name};
-use seampact_ir::{ContractIr, Operation, Param, Response};
+use seampact_ir::{ContractIr, Operation, Param, Response, ResponseShape};
 use seampact_naming::{IdentifierOptions, Name, Role};
 use seampact_plan::is_answered_by_boundary;
 use seampact_plan::server_forms::{Refusals, handler_headers, param_location};
@@ -52,6 +52,8 @@ pub struct OperationNames {
     pub result: String,
     /// The successes its handler answers, by status.
     pub responses: IndexMap<i64, ResponseNames>,
+    /// The struct of its page; none without a page.
+    pub page: Option<String>,
 }
 
 impl OperationNames {
@@ -218,6 +220,18 @@ pub(crate) fn error_types(
     Ok(types)
 }
 
+/// The page response the handler of `operation` answers, and its place among the responses. One alone is written; the
+/// others are refused where the successes are written.
+pub(crate) fn page_response(operation: &Operation) -> Option<(usize, &Response)> {
+    operation
+        .responses
+        .iter()
+        .enumerate()
+        .find(|(_, response)| {
+            response.shape == ResponseShape::Page && !is_answered_by_boundary(response)
+        })
+}
+
 struct OperationTypes<'run> {
     options: &'run IdentifierOptions,
     operation: &'run Operation,
@@ -245,6 +259,7 @@ impl OperationTypes<'_> {
         let scopes = self.scopes_type()?;
         let result = self.operation_type("result type", &["result"], Role::Schema)?;
         let responses = self.responses()?;
+        let page = self.page_type()?;
 
         let (Some(input), Some(result)) = (input, result) else {
             return Ok(None);
@@ -283,6 +298,7 @@ impl OperationTypes<'_> {
             scopes,
             result,
             responses,
+            page,
         }))
     }
 
@@ -409,6 +425,15 @@ impl OperationTypes<'_> {
         }
 
         Ok(responses)
+    }
+
+    /// The struct of a page its handler returns. Several pages of one operation are refused where they are written.
+    fn page_type(&mut self) -> Result<Option<String>, TargetFailure> {
+        if page_response(self.operation).is_none() {
+            return Ok(None);
+        }
+
+        self.operation_type("page type", &["page"], Role::Schema)
     }
 
     /// The headers the handler answers, those the boundary writes itself left out.

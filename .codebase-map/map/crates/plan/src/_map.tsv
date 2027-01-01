@@ -92,6 +92,7 @@ sym	crates/plan/src/paging.rs	PageLink	struct	pub	2	A `Link` relation a paging s
 sym	crates/plan/src/paging.rs	PagingEntry	struct	pub	2	The paging entry of a paged list whose style the boundary renders.
 sym	crates/plan/src/paging.rs	page_body	module	private		
 sym	crates/plan/src/paging.rs	paging_entry	module	private		
+sym	crates/plan/src/paging.rs	sendable_header	module	private		
 sym	crates/plan/src/paging.rs	template_slots	module	private		
 file	crates/plan/src/queries.rs	The framework-neutral query plan of one api (ADR 0021 "The shared query plan and front runtime"): per operation its form, the names of it...
 sym	crates/plan/src/queries.rs	InfiniteQueryNames	struct	pub	2	The names of an operation's infinite query.

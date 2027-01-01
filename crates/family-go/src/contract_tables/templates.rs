@@ -100,7 +100,8 @@ fn object_value(object: &ObjectTemplate, at: &IrLocation, refusals: &mut Refusal
     object_literal(&members, merge)
 }
 
-fn member_value(name: &str, value: String) -> String {
+/// The member `name` of an object, whose value is the Go value `value`.
+pub(super) fn member_value(name: &str, value: String) -> String {
     let name = format!("seampact.TemplateText({})", string_literal(name));
 
     keyed_value(

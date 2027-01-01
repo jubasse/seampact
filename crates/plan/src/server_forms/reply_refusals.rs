@@ -12,7 +12,7 @@ use crate::server_forms::{Delivery, Refusals};
 const JSON_SUFFIX: &str = "+json";
 const CONTENT_TYPE_HEADER: &str = "content-type";
 /// The headers that frame a message, which the HTTP server writes.
-const FRAMING_HEADERS: [&str; 3] = ["content-length", "transfer-encoding", "connection"];
+pub(crate) const FRAMING_HEADERS: [&str; 3] = ["content-length", "transfer-encoding", "connection"];
 
 /// Refuses `header`, declared by `response`, when the reply already has it: a handler's value would be a second one.
 pub fn refuse_server_header(

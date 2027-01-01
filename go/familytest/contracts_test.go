@@ -23,7 +23,12 @@ func TestEveryOperationHasItsRouteAndItsErrorFormat(t *testing.T) {
 func generatedOperation(t *testing.T, id string) *seampact.Operation {
 	t.Helper()
 
-	operations := calls.Operations()
+	return operationNamed(t, calls.Operations(), id)
+}
+
+// operationNamed is the operation id among those of one generated package.
+func operationNamed(t *testing.T, operations []*seampact.Operation, id string) *seampact.Operation {
+	t.Helper()
 
 	position := slices.IndexFunc(operations, func(each *seampact.Operation) bool { return each.ID == id })
 	if position < 0 {
