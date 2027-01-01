@@ -466,6 +466,8 @@ sym	crates/family-go/src/steps_module.rs	restrict_method	module	private
 sym	crates/family-go/src/steps_module.rs	rule_steps	module	private		
 sym	crates/family-go/src/steps_module.rs	serve_function	module	private		
 sym	crates/family-go/src/steps_module.rs	steps_module	function	pub	7	The file `steps.go` of `package`: the method `access` of each operation's input, which tells who calls, then asks the scopes, rights and ...
+sym	crates/family-go/src/steps_module.rs	write_access_method	function	private	2	Writes the method `access` of the input of `operation` from the statements `steps`.
+sym	crates/family-go/src/steps_module.rs	write_check_method	function	private	2	Writes the method `check` of the input of `operation` from the statements `steps`.
 file	crates/family-go/src/struct_member.rs	A struct of the package of an api, with the methods that hide what is secret in it.
 sym	crates/family-go/src/struct_member.rs	StructMember	struct	pub(crate)		A field of a struct of the package, as the struct prints it.
 sym	crates/family-go/src/struct_member.rs	StructMember.holding	method	pub(crate)		A member that holds a value of `type_use`, as the Go type `type_text`.

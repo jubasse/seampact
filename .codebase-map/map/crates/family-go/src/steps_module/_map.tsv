@@ -63,7 +63,8 @@ sym	crates/family-go/src/steps_module/params_literal.rs	AccessSteps.value_litera
 sym	crates/family-go/src/steps_module/params_literal.rs	PARAMS_CODE	constant	private		A value the contract gives and this library does not write.
 file	crates/family-go/src/steps_module/restrict_method.rs	The method `restrict`: what the caller may not see of a reply leaves it before it is sent.
 sym	crates/family-go/src/steps_module/restrict_method.rs	ASKED	constant	private		The variable of the input the rights of the reply are asked with.
-sym	crates/family-go/src/steps_module/restrict_method.rs	write_asked_input	function	pub(super)		Writes the copy of `input` the rights of the reply are asked with, and answers its variable: `input` itself when nothing the handler does...
+sym	crates/family-go/src/steps_module/restrict_method.rs	AskedInput	struct	pub(super)		The input the rights of a reply are asked with.
+sym	crates/family-go/src/steps_module/restrict_method.rs	asked_input	function	pub(super)		What the rights of the reply of `operation` are asked with: `input` itself when nothing the handler does with its own copy reaches the ca...
 sym	crates/family-go/src/steps_module/restrict_method.rs	write_restrict_method	function	pub(super)		Writes the method `restrict` of the input of `operation` from the `questions` of its rights; nothing without any.
 file	crates/family-go/src/steps_module/rule_steps.rs	The method `applyRules`: the app's own rule of each part of the input, asked with a copy of it, then every issue in one refusal.
 sym	crates/family-go/src/steps_module/rule_steps.rs	BODY_COPY	constant	private		The variable of the copy of a body that an assignment does not copy.
@@ -73,7 +74,7 @@ sym	crates/family-go/src/steps_module/rule_steps.rs	write_rule_call	function	pri
 sym	crates/family-go/src/steps_module/rule_steps.rs	write_rule_calls	function	private	2	
 sym	crates/family-go/src/steps_module/rule_steps.rs	write_rules_method	function	pub(super)		Writes the method that asks each rule of `operation`, then refuses what they found; none for a relay or an operation without an input.
 file	crates/family-go/src/steps_module/serve_function.rs	The function that serves one operation: its steps in the check order, then the app's handler and its reply.
-sym	crates/family-go/src/steps_module/serve_function.rs	INPUT	constant	private		
+sym	crates/family-go/src/steps_module/serve_function.rs	INPUT	constant	pub(super)		
 sym	crates/family-go/src/steps_module/serve_function.rs	write_handler_call	function	private	2	
 sym	crates/family-go/src/steps_module/serve_function.rs	write_return_on_error	function	private	3	
 sym	crates/family-go/src/steps_module/serve_function.rs	write_serve_function	function	pub(super)		Writes the function `seampact.Serve` runs for `operation`, whose handler `interface` holds.

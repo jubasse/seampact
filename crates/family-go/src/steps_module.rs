@@ -13,7 +13,7 @@ mod serve_function;
 use std::mem;
 
 use seampact_diagnostics::InternalError;
-use seampact_ir::ContractIr;
+use seampact_ir::{ContractIr, Operation};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::IrLocation;
 
@@ -25,13 +25,14 @@ use crate::go_names::GoNames;
 use crate::go_types::{GoTypes, RUNTIME_PACKAGE};
 use crate::go_writer::GoWriter;
 use crate::hooks_module::{HOOKS_INTERFACE, asked_fields};
+use crate::operation_names::OperationNames;
 use crate::operations_module::ServerPackage;
 use crate::steps_module::access_steps::{AccessSteps, Moment, write_sent_member_functions};
 use crate::steps_module::claim_steps::write_claim_method;
 use crate::steps_module::input_steps::InputSteps;
-use crate::steps_module::restrict_method::write_restrict_method;
+use crate::steps_module::restrict_method::{asked_input, write_restrict_method};
 use crate::steps_module::rule_steps::write_rules_method;
-use crate::steps_module::serve_function::write_serve_function;
+use crate::steps_module::serve_function::{INPUT, write_serve_function};
 use crate::value_walk::VALUE;
 
 /// The file `steps.go` of `package`: the method `access` of each operation's input, which tells who calls, then asks the
@@ -97,25 +98,7 @@ pub fn steps_module<'run>(
 
         let body = mem::take(&mut steps.body).finish();
 
-        writer.blank_line();
-        writer.line(&format!(
-            "// access tells who calls {id}, then asks its scopes, rights and rules in the order of the contract."
-        ));
-        writer.block(
-            &format!(
-                "func ({VALUE} *{}) access(c {}, x *seampact.Exchange, hooks {HOOKS_INTERFACE}) error",
-                operation_names.input, framework.context_type
-            ),
-            |method| {
-                // A public operation without a scope or a requirement asks nothing.
-                if !body.is_empty() {
-                    method.line(body.trim_matches('\n'));
-                    method.blank_line();
-                }
-
-                method.line("return nil");
-            },
-        );
+        write_access_method(operation, operation_names, framework, &body, &mut writer);
 
         InputSteps {
             ir,
@@ -130,21 +113,7 @@ pub fn steps_module<'run>(
 
         let body = mem::take(&mut steps.body).finish();
 
-        writer.blank_line();
-        writer.line(&format!(
-            "// check reads the input of {id} for its handler, or refuses the request with all its issues. It follows access."
-        ));
-        writer.block(
-            &format!(
-                "func ({VALUE} *{}) check(c {}, x *seampact.Exchange, hooks {HOOKS_INTERFACE}) error",
-                operation_names.input, framework.context_type
-            ),
-            |method| {
-                method.line(body.trim_matches('\n'));
-                method.blank_line();
-                method.line("return nil");
-            },
-        );
+        write_check_method(operation, operation_names, framework, &body, &mut writer);
 
         write_claim_method(operation, operation_names, &mut writer);
         steps.replied_members()?;
@@ -170,13 +139,14 @@ pub fn steps_module<'run>(
             .endpoints_of(id.as_str())
             .ok_or_else(|| nameless("handler of the operation", id.as_str()))?;
 
+        let asked = asked_input(ir, operation, INPUT, clones);
+
         write_serve_function(
-            ir,
             operation,
             operation_names,
             interface,
             framework,
-            clones,
+            asked.as_ref(),
             steps.imports,
             &mut writer,
         );
@@ -185,6 +155,62 @@ pub fn steps_module<'run>(
     write_sent_member_functions(&ir.operations, &mut imports, &mut writer);
 
     Ok(go_file(package.name, &[], &imports, writer))
+}
+
+/// Writes the method `access` of the input of `operation` from the statements `steps`.
+fn write_access_method(
+    operation: &Operation,
+    names: &OperationNames,
+    framework: GoFramework<'_>,
+    steps: &str,
+    writer: &mut GoWriter,
+) {
+    writer.blank_line();
+    writer.line(&format!(
+        "// access tells who calls {}, then asks its scopes, rights and rules in the order of the contract.",
+        operation.id
+    ));
+    writer.block(
+        &format!(
+            "func ({VALUE} *{}) access(c {}, x *seampact.Exchange, hooks {HOOKS_INTERFACE}) error",
+            names.input, framework.context_type
+        ),
+        |method| {
+            // A public operation without a scope or a requirement asks nothing.
+            if !steps.is_empty() {
+                method.line(steps.trim_matches('\n'));
+                method.blank_line();
+            }
+
+            method.line("return nil");
+        },
+    );
+}
+
+/// Writes the method `check` of the input of `operation` from the statements `steps`.
+fn write_check_method(
+    operation: &Operation,
+    names: &OperationNames,
+    framework: GoFramework<'_>,
+    steps: &str,
+    writer: &mut GoWriter,
+) {
+    writer.blank_line();
+    writer.line(&format!(
+        "// check reads the input of {} for its handler, or refuses the request with all its issues. It follows access.",
+        operation.id
+    ));
+    writer.block(
+        &format!(
+            "func ({VALUE} *{}) check(c {}, x *seampact.Exchange, hooks {HOOKS_INTERFACE}) error",
+            names.input, framework.context_type
+        ),
+        |method| {
+            method.line(steps.trim_matches('\n'));
+            method.blank_line();
+            method.line("return nil");
+        },
+    );
 }
 
 /// The error of the declaration `id` of the `kind` given, which got no Go name although nothing was refused.

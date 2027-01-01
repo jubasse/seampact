@@ -53,22 +53,33 @@ pub(super) fn write_restrict_method(
     );
 }
 
-/// Writes the copy of `input` the rights of the reply are asked with, and answers its variable: `input` itself when
-/// nothing the handler does with its own copy reaches the caller there, none when no right is asked.
-pub(super) fn write_asked_input<'run>(
+/// The input the rights of a reply are asked with.
+pub(super) struct AskedInput {
+    /// Its variable.
+    pub(super) name: &'static str,
+    /// The statements that make it before the handler runs; none for the variable `input` itself.
+    pub(super) copies: String,
+}
+
+/// What the rights of the reply of `operation` are asked with: `input` itself when nothing the handler does with its own
+/// copy reaches the caller there, none when no right is asked.
+pub(super) fn asked_input<'run>(
     ir: &'run ContractIr,
     operation: &Operation,
     input: &'static str,
     clones: &mut CloneFunctions<'run>,
-    body: &mut GoWriter,
-) -> Option<&'static str> {
+) -> Option<AskedInput> {
     output_rights(operation).next()?;
 
+    let uncopied = AskedInput {
+        name: input,
+        copies: String::new(),
+    };
     let access = access_identity(operation);
     let Some((access, schema)) =
         access.and_then(|access| Some((access, principal_schema(ir, access.identity)?)))
     else {
-        return Some(input);
+        return Some(uncopied);
     };
     let mut copies = GoWriter::new();
 
@@ -82,8 +93,10 @@ pub(super) fn write_asked_input<'run>(
     let copies = copies.finish();
 
     if copies.is_empty() {
-        return Some(input);
+        return Some(uncopied);
     }
+
+    let mut body = GoWriter::new();
 
     body.line("// The handler may change what its input leads to: the rights of the reply are asked of the caller as it is now.");
     body.line(&format!("{ASKED} := {input}"));
@@ -93,7 +106,9 @@ pub(super) fn write_asked_input<'run>(
     }
 
     body.line(copies.trim_end());
-    body.blank_line();
 
-    Some(ASKED)
+    Some(AskedInput {
+        name: ASKED,
+        copies: body.finish(),
+    })
 }

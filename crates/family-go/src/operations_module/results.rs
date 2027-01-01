@@ -392,7 +392,9 @@ fn sent_body<'run>(
 
 /// Writes the variable of the restricted body, once the contract allows the one of the handler.
 fn write_restricted_body(constructor: &str, schema: &str, is_checked: bool, method: &mut GoWriter) {
-    let give_up = |failed: &mut GoWriter| failed.line("return seampact.Reply{}, err");
+    let give_up = |failed: &mut GoWriter| {
+        failed.line("return seampact.Reply{}, err");
+    };
 
     if is_checked {
         method.block(

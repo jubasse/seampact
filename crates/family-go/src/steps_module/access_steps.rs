@@ -497,7 +497,7 @@ impl<'run> AccessSteps<'run, '_> {
         self.assign("decision", &format!("hooks.{}(c, {question})", hook.method));
         self.body
             .block(&format!("if err = {decide}; err != nil"), |denied| {
-                denied.line("return err")
+                denied.line("return err");
             });
         self.body.blank_line();
 

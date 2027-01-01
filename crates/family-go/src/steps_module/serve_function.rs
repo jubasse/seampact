@@ -1,8 +1,7 @@
 //! The function that serves one operation: its steps in the check order, then the app's handler and its reply.
 
-use seampact_ir::{ContractIr, Operation};
+use seampact_ir::Operation;
 
-use crate::clone_functions::CloneFunctions;
 use crate::contract_tables::claimed_idempotency;
 use crate::go_file::GoImports;
 use crate::go_framework::GoFramework;
@@ -12,18 +11,17 @@ use crate::hooks_module::HOOKS_INTERFACE;
 use crate::operation_names::{INPUT_RULES_TYPE, OperationNames};
 use crate::operations_module::{links_to_successor, result_method};
 use crate::steps_module::cache_headers::write_cache_headers;
-use crate::steps_module::restrict_method::write_asked_input;
+use crate::steps_module::restrict_method::AskedInput;
 
-const INPUT: &str = "input";
+pub(super) const INPUT: &str = "input";
 
 /// Writes the function `seampact.Serve` runs for `operation`, whose handler `interface` holds.
-pub(super) fn write_serve_function<'run>(
-    ir: &'run ContractIr,
+pub(super) fn write_serve_function(
     operation: &Operation,
     names: &OperationNames,
     interface: &str,
     framework: GoFramework<'_>,
-    clones: &mut CloneFunctions<'run>,
+    asked: Option<&AskedInput>,
     imports: &mut GoImports,
     writer: &mut GoWriter,
 ) {
@@ -77,12 +75,17 @@ pub(super) fn write_serve_function<'run>(
                 write_step(body, &format!("{INPUT}.applyRules(x, rules)"));
             }
 
-            let asked = write_asked_input(ir, operation, INPUT, clones, body);
+            if let Some(asked) = asked
+                && !asked.copies.is_empty()
+            {
+                body.line(asked.copies.trim_end());
+                body.blank_line();
+            }
 
             write_handler_call(operation, names, body);
 
             if let Some(asked) = asked {
-                write_step(body, &format!("{asked}.restrict(c, hooks, reply)"));
+                write_step(body, &format!("{}.restrict(c, hooks, reply)", asked.name));
             }
 
             write_cache_headers(operation, INPUT, imports, body);
