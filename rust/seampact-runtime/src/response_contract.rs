@@ -98,7 +98,7 @@ impl JsonResponse {
 }
 
 /// A line break in a value would let a caller write headers of its own.
-fn check_sendable(headers: &Headers) -> Result<(), Failure> {
+pub(crate) fn check_sendable(headers: &Headers) -> Result<(), Failure> {
     match headers.unsendable() {
         Some(name) => Err(Failure::unexpected(format!(
             "the handler answered a '{name}' header with a control character; remove it from the value"

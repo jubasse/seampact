@@ -329,6 +329,8 @@ sym	rust/seampact-runtime/src/lib.rs	issue	module	private
 sym	rust/seampact-runtime/src/lib.rs	json_number	module	private		
 sym	rust/seampact-runtime/src/lib.rs	method	module	private		
 sym	rust/seampact-runtime/src/lib.rs	operation	module	private		
+sym	rust/seampact-runtime/src/lib.rs	page_contract	module	private		
+sym	rust/seampact-runtime/src/lib.rs	page_reply	module	private		
 sym	rust/seampact-runtime/src/lib.rs	parameter	module	private		
 sym	rust/seampact-runtime/src/lib.rs	path_template	module	private		
 sym	rust/seampact-runtime/src/lib.rs	pattern	module	private		
@@ -375,6 +377,37 @@ sym	rust/seampact-runtime/src/operation.rs	RefusalContract.new	method	pub	2	A re
 sym	rust/seampact-runtime/src/operation.rs	RefusalContract.params	method	private	4	
 sym	rust/seampact-runtime/src/operation.rs	RefusalContract.with_params	method	pub		The same with the template of the code's parameters.
 sym	rust/seampact-runtime/src/operation.rs	not_found_reply	function	private	4	The code without parameters: the request names no more.
+file	rust/seampact-runtime/src/page_contract.rs	What the contract says of a paged list (ADR 0002 section 14), and what its handler returns beside the items.
+sym	rust/seampact-runtime/src/page_contract.rs	PageContract	struct	pub		The page a list answers: where the request carries its position, and what the paging style writes.
+sym	rust/seampact-runtime/src/page_contract.rs	PageContract.new	method	pub	3	A page of that status and media type, whose body the template writes from the response roles.
+sym	rust/seampact-runtime/src/page_contract.rs	PageContract.numbered_from	method	pub		The same with its first page numbered `base`.
+sym	rust/seampact-runtime/src/page_contract.rs	PageContract.with_before_param	method	pub		The same with the query param of the token before the page.
+sym	rust/seampact-runtime/src/page_contract.rs	PageContract.with_default_limit	method	pub		The same with the limit of a request that names none.
+sym	rust/seampact-runtime/src/page_contract.rs	PageContract.with_headers	method	pub		The same with the response headers of the style.
+sym	rust/seampact-runtime/src/page_contract.rs	PageContract.with_limit_param	method	pub		The same with the query param of the limit.
+sym	rust/seampact-runtime/src/page_contract.rs	PageContract.with_links	method	pub		The same with the `Link` relations of the style.
+sym	rust/seampact-runtime/src/page_contract.rs	PageContract.with_meta	method	pub		The same with the meta members the template reads from the slot `meta`.
+sym	rust/seampact-runtime/src/page_contract.rs	PageFacts	struct	pub		What a handler returns beside the items: the members its paging style asks for, the others `None`.
+sym	rust/seampact-runtime/src/page_contract.rs	PageHeader	struct	pub		A response header a paging style writes.
+sym	rust/seampact-runtime/src/page_contract.rs	PageHeader.new	method	pub		A header and the template of its value.
+sym	rust/seampact-runtime/src/page_contract.rs	PageLink	struct	pub		A `Link` relation a paging style writes.
+sym	rust/seampact-runtime/src/page_contract.rs	PageLink.new	method	pub	2	A relation and the page URL it links to.
+sym	rust/seampact-runtime/src/page_contract.rs	PagePosition	enum	pub		How a paging style positions a page.
+sym	rust/seampact-runtime/src/page_contract.rs	UrlRole	enum	pub		A page URL a style can link to.
+file	rust/seampact-runtime/src/page_reply.rs	The reply of a page: the slots the request and the handler fill, then the body, the headers and `Link`.
+sym	rust/seampact-runtime/src/page_reply.rs	PageContract.append_page_headers	method	private	2	
+sym	rust/seampact-runtime/src/page_reply.rs	PageContract.link_relations	method	private	2	
+sym	rust/seampact-runtime/src/page_reply.rs	PageContract.numbered_place	method	private	2	A page or offset position: the boundary counts the page, its records and the URLs from the request.
+sym	rust/seampact-runtime/src/page_reply.rs	PageContract.reply	method	pub	5	The reply of the handler's page, with the headers it answered.
+sym	rust/seampact-runtime/src/page_reply.rs	PageContract.sent_limit	method	private		
+sym	rust/seampact-runtime/src/page_reply.rs	PageContract.sent_or_default_limit	method	private	2	
+sym	rust/seampact-runtime/src/page_reply.rs	PageContract.token_place	method	private	3	A cursor or since position: the URLs carry the tokens the handler returned.
+sym	rust/seampact-runtime/src/page_reply.rs	PageCounts	struct	private		What numbered pages count from: the limit, the records and the pages.
+sym	rust/seampact-runtime/src/page_reply.rs	PagePlace	struct	private		The numbers and the URLs the position of a page gives, `None` where there is none.
+sym	rust/seampact-runtime/src/page_reply.rs	PageRequest	struct	pub		What the reply of a page reads of the request: the raw path and query, and the decoded query.
+sym	rust/seampact-runtime/src/page_reply.rs	filled_slots	function	private	2	The slots that have a value; a template tells one without from one filled with `null`.
+sym	rust/seampact-runtime/src/page_reply.rs	page_count	function	private	2	
+sym	rust/seampact-runtime/src/page_reply.rs	page_url	function	private	5	A query-only reference (RFC 3986): it resolves against the URL the client called, so it keeps a path prefix a reverse proxy stripped.
 file	rust/seampact-runtime/src/parameter.rs	How the contract writes a parameter as text, and the value that text decodes to.
 sym	rust/seampact-runtime/src/parameter.rs	LIST_SEPARATOR	constant	private		Between the items of a list written as one value.
 sym	rust/seampact-runtime/src/parameter.rs	ParameterRule	struct	pub		A parameter the contract declares.
@@ -401,11 +434,18 @@ file	rust/seampact-runtime/src/pattern.rs	A pattern of the contract, compiled wh
 sym	rust/seampact-runtime/src/pattern.rs	Pattern	struct	pub		A pattern of the contract, in the syntax of the `regex` crate.
 sym	rust/seampact-runtime/src/pattern.rs	Pattern.is_match	method	pub		Whether the pattern is found in `text`.
 sym	rust/seampact-runtime/src/pattern.rs	Pattern.new	method	pub		The pattern `source`, not compiled yet.
-file	rust/seampact-runtime/src/query.rs	The query parameters, decoded from the raw query as a form.
+file	rust/seampact-runtime/src/query.rs	The query parameters, decoded from the raw query as a form, and the raw query a link is rewritten from.
+sym	rust/seampact-runtime/src/query.rs	ESCAPE_DIGITS	constant	private		
+sym	rust/seampact-runtime/src/query.rs	NOT_QUERY_SAFE	constant	private		The bytes outside the RFC 3986 query set.
+sym	rust/seampact-runtime/src/query.rs	NOT_URI_COMPONENT	constant	private		The bytes a URI component encodes, as JavaScript's `encodeURIComponent` does.
 sym	rust/seampact-runtime/src/query.rs	decode	function	pub(crate)		The members of a raw query by name.
-sym	rust/seampact-runtime/src/query.rs	decode_component	function	private	4	One form component: `+` is a space, a malformed escape stays, bytes that are not UTF-8 become U+FFFD.
+sym	rust/seampact-runtime/src/query.rs	decode_component	function	private	5	One form component: `+` is a space, a malformed escape stays, bytes that are not UTF-8 become U+FFFD.
 sym	rust/seampact-runtime/src/query.rs	find_rule	function	private	3	
+sym	rust/seampact-runtime/src/query.rs	kept_pairs	function	private	3	
+sym	rust/seampact-runtime/src/query.rs	link_safe	function	private	2	A raw `>` or `"` the server accepted would break the `Link` target built from the pair.
 sym	rust/seampact-runtime/src/query.rs	member_value	function	private	2	
+sym	rust/seampact-runtime/src/query.rs	with_member	function	pub(crate)		The raw query with the member `name` set to `value` after the others, which are kept as received.
+sym	rust/seampact-runtime/src/query.rs	without_members	function	pub(crate)		The raw query without the members of those names, every other pair kept as received, made link-safe.
 file	rust/seampact-runtime/src/reply.rs	The reply of the boundary, whatever the framework that sends it.
 sym	rust/seampact-runtime/src/reply.rs	CLIENT_ERROR_STATUS	constant	pub(crate)		The first status that is an error of the request, and the first that is one of the server.
 sym	rust/seampact-runtime/src/reply.rs	Reply	struct	pub		A reply ready to send: its status, its header fields and the bytes of its body.
@@ -467,9 +507,9 @@ sym	rust/seampact-runtime/src/response_contract.rs	JsonResponse	struct	pub		A su
 sym	rust/seampact-runtime/src/response_contract.rs	JsonResponse.enveloped	method	pub		The same with the format's envelope, a template that reads `payload`, `status` and `path`.
 sym	rust/seampact-runtime/src/response_contract.rs	JsonResponse.new	method	pub	3	A success of that status and media type, whose body is the handler's.
 sym	rust/seampact-runtime/src/response_contract.rs	JsonResponse.reply	method	pub	6	The reply of the handler's payload, with the headers it answered.
-sym	rust/seampact-runtime/src/response_contract.rs	check_sendable	function	private	3	A line break in a value would let a caller write headers of its own.
+sym	rust/seampact-runtime/src/response_contract.rs	check_sendable	function	pub(crate)	3	A line break in a value would let a caller write headers of its own.
 file	rust/seampact-runtime/src/response_headers.rs	The response headers the boundary derives from the contract: the entity tag of a versioned item and the link of a deprecated operation to...
-sym	rust/seampact-runtime/src/response_headers.rs	NOT_UNRESERVED	constant	private		Every byte but RFC 3986 `unreserved`, so a value never breaks out of its path segment or of the link.
+sym	rust/seampact-runtime/src/response_headers.rs	NOT_UNRESERVED	constant	pub(crate)		Every byte but RFC 3986 `unreserved`, so a value never breaks out of its path segment or of the link.
 sym	rust/seampact-runtime/src/response_headers.rs	entity_tag	function	pub		The version of an item as a strong entity tag, `"7"`, as the client sends it back in `If-Match`.
 sym	rust/seampact-runtime/src/response_headers.rs	is_tag_byte	function	private	2	RFC 9110 section 8.8.3: a visible ASCII character but the quote.
 sym	rust/seampact-runtime/src/response_headers.rs	parameter_name	function	private	2	
@@ -561,13 +601,14 @@ sym	rust/seampact-runtime/src/template.rs	SlotPath.read	method	private
 sym	rust/seampact-runtime/src/template.rs	Template	enum	pub	7	The JSON a wire format writes, with slots for the values of a reply.
 sym	rust/seampact-runtime/src/template.rs	Template.render	method	pub(crate)	2	The value written at the top of a body or of an error's parameters: `{}` when it has none.
 sym	rust/seampact-runtime/src/template.rs	Template.render_in	method	private	2	
+sym	rust/seampact-runtime/src/template.rs	Template.render_value	method	pub(crate)	2	The value written over the slots of a reply, `None` when it has none.
 sym	rust/seampact-runtime/src/template.rs	TemplateMember	struct	pub		A member of an object a template writes.
 sym	rust/seampact-runtime/src/template.rs	TemplateMember.new	method	pub	2	A member and the template of its value.
 sym	rust/seampact-runtime/src/template.rs	TextPart	enum	pub		A piece of a text a template composes.
 sym	rust/seampact-runtime/src/template.rs	group	function	private	2	
 sym	rust/seampact-runtime/src/template.rs	member_name	function	private	2	
 sym	rust/seampact-runtime/src/template.rs	object	function	private	9	
-sym	rust/seampact-runtime/src/template.rs	scalar_text	function	private	3	A string as it is, a number or a boolean as JavaScript writes it; nothing else reads as text.
+sym	rust/seampact-runtime/src/template.rs	scalar_text	function	pub(crate)	3	A string as it is, a number or a boolean as JavaScript writes it; nothing else reads as text.
 sym	rust/seampact-runtime/src/template.rs	text	function	private	6	
 file	rust/seampact-runtime/src/text_format.rs	The formats of a contract's texts.
 sym	rust/seampact-runtime/src/text_format.rs	CLOCK_LENGTH	constant	private		
