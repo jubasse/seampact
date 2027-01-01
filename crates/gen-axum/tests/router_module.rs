@@ -220,7 +220,37 @@ fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestRe
     Ok(())
 }
 
-/// The list of tasks and the copies of `add_listed_copies`, whose items keep the member `x/y` behind the right of
+/// Gives the reads of the tasks the cache of `preferences`, whose replies to guests any cache may keep.
+fn cache_by_body(operations: &mut [Value], preferences: &Value) -> TestResult {
+    for operation in operations.iter_mut().filter(|read| read["method"] == "get") {
+        add_tagged_cache(operation, preferences)?;
+
+        if operation["access"]["kind"] == "optional" {
+            *json_at_mut(operation, "/cache/anonymous")? = json!("public");
+            json_items_at_mut(operation, "/cache/perCallerKind")?
+                .push(json!({ "caller": "anonymous", "cacheControl": "public, max-age=60" }));
+        }
+    }
+
+    Ok(())
+}
+
+/// `chart`, a copy of `get_task` which answers a table of tasks, the member `x/y` of each behind the right of `effort`.
+fn chart_of(get_task: &Value) -> TestResult<Value> {
+    let mut chart = renamed(
+        get_task,
+        "chart",
+        "get",
+        "/v1/channels/{channelId}/tasks/{taskId}/chart",
+    )?;
+
+    *json_at_mut(&mut chart, "/fieldRights/0/pointer")? = json!("/x~1y");
+    *json_at_mut(&mut chart, "/responses/0/shape")? = json!("table");
+
+    Ok(chart)
+}
+
+/// The list of tasks, `chart` and the copies of `add_listed_copies`, whose items keep the member `x/y` behind the right of
 /// `effort`, or behind a copy of it that guests may have.
 fn listed_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
@@ -250,6 +280,8 @@ fn listed_ir() -> TestResult<ContractIr> {
 
         let operations = operations_of(document)?;
         let create_task = operation_named(operations, "createTask")?;
+        let get_task = operation_named(operations, "getTask")?;
+        let preferences = operation_named(operations, "getPreferences")?;
 
         operations.retain(|operation| has_id(operation, "listTasks"));
 
@@ -260,7 +292,9 @@ fn listed_ir() -> TestResult<ContractIr> {
             .remove("filteredBy");
         *json_at_mut(list, "/fieldRights/0/pointer")? = json!("/x~1y");
 
-        add_listed_copies(operations, &create_task)
+        add_listed_copies(operations, &create_task)?;
+        operations.push(chart_of(&get_task)?);
+        cache_by_body(operations, &preferences)
     })
 }
 
