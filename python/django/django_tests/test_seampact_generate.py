@@ -50,8 +50,8 @@ def test_fails_with_the_status_of_the_binary(monkeypatch: pytest.MonkeyPatch) ->
         call_command("seampact_generate")
 
 
-def test_names_the_install_command_without_the_package_and_loads_no_generator(monkeypatch: pytest.MonkeyPatch) -> None:
-    for module in [name for name in sys.modules if name.startswith(("seampact.compiler", "seampact.ir"))]:
+def test_names_the_install_command_without_the_package(monkeypatch: pytest.MonkeyPatch) -> None:
+    for module in [name for name in sys.modules if name.startswith("seampact.compiler")]:
         monkeypatch.delitem(sys.modules, module)
 
     monkeypatch.setitem(sys.modules, "seampact.compiler", None)
@@ -61,4 +61,3 @@ def test_names_the_install_command_without_the_package_and_loads_no_generator(mo
 
     assert str(refused.value).startswith("binary.package-missing: ")
     assert 'pip install "seampact-django[generate]"' in str(refused.value)
-    assert not [name for name in sys.modules if name.startswith("seampact.ir")]

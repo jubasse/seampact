@@ -17,15 +17,10 @@ sym	python/compiler/hatch_build.py	WHEEL_TAG_BY_ASSET	variable	public		The Linux
 sym	python/compiler/hatch_build.py	_checked_binary	function	protected	2	The file of `asset` and its SHA-256, which the manifest lists.
 sym	python/compiler/hatch_build.py	_manifest_hash	function	protected	2	
 sym	python/compiler/hatch_build.py	_required_variable	function	protected	3	
-file	python/compiler/release_version.py	The version check of a release build: `seampact-compiler` is at the release version, and the `compiler` extra of
-sym	python/compiler/release_version.py	COMPILER_EXTRA	variable	public		
-sym	python/compiler/release_version.py	COMPILER_PIN_PREFIX	variable	public		
+file	python/compiler/release_version.py	The version check of a release build: `seampact-compiler` is at the release version.
 sym	python/compiler/release_version.py	COMPILER_PROJECT	variable	public		
-sym	python/compiler/release_version.py	IR_PROJECT	variable	public		
 sym	python/compiler/release_version.py	ReleaseVersionError	class	public		A checkout the release cannot build from, with the fix in the message.
-sym	python/compiler/release_version.py	_compiler_extra_version	function	protected	2	
 sym	python/compiler/release_version.py	_compiler_version	function	protected	2	
-sym	python/compiler/release_version.py	_project_table	function	protected		
 sym	python/compiler/release_version.py	main	function	public		
 sym	python/compiler/release_version.py	release_version	function	public	2	The version of the build: the release's in a call, else the checkout's.
 file	python/compiler/wheel_smoke.py	The smoke of an installed `seampact-compiler` wheel, run by the Python of a clean venv that holds only it: the

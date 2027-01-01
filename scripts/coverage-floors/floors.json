@@ -81,10 +81,6 @@
       "lines": 99,
       "branches": 99
     },
-    "python/ir": {
-      "lines": 89,
-      "branches": 72
-    },
     "python/ninja": {
       "lines": 89,
       "branches": 68

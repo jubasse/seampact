@@ -1,4 +1,4 @@
-"""The runtimes generated code imports load in an app installed without the generator, so without `seampact.ir`."""
+"""Every module of the runtimes generated code imports loads."""
 
 import subprocess
 import sys
@@ -6,21 +6,10 @@ from typing import Final
 
 import pytest
 
-_IMPORT_EVERY_MODULE_WITHOUT_THE_IR: Final = """
+_IMPORT_EVERY_MODULE: Final = """
 import importlib
 import pkgutil
 import sys
-
-
-class _WithoutTheIr:
-    def find_spec(self, name, path=None, target=None):
-        if name == "seampact.ir" or name.startswith("seampact.ir."):
-            raise ModuleNotFoundError(f"No module named {name!r}", name=name)
-
-        return None
-
-
-sys.meta_path.insert(0, _WithoutTheIr())
 
 import django
 from django.conf import settings
@@ -48,9 +37,9 @@ for module in pkgutil.walk_packages(package.__path__, f"{package.__name__}."):
         "seampact.fastapi.runtime",
     ],
 )
-def test_every_runtime_module_imports_without_the_ir(runtime_package: str) -> None:
+def test_every_runtime_module_imports(runtime_package: str) -> None:
     run = subprocess.run(
-        [sys.executable, "-c", _IMPORT_EVERY_MODULE_WITHOUT_THE_IR, runtime_package],
+        [sys.executable, "-c", _IMPORT_EVERY_MODULE, runtime_package],
         capture_output=True,
         text=True,
         check=False,

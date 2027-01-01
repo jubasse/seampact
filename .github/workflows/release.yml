@@ -658,7 +658,7 @@ jobs:
               pnpm vitest run --config scripts/release/registry-proof/vitest.config.ts
           done
 
-  # The Python distributions: seampact-ir with its pins written from SHA256SUMS, every workspace distribution as a
+  # The Python distributions: every workspace distribution as a
   # wheel and an sdist, and the call's seampact-compiler wheels, each checked to hold its binary as SHA256SUMS lists it.
   # The manifest of their hashes is a job output the publish job checks them against. Only uv and the hashed build
   # requirements of the workspace run here; twine runs in the rehearsal.
@@ -700,10 +700,6 @@ jobs:
         env:
           SUMS_SHA256: ${{ needs.binary.outputs.sums-sha256 }}
         run: scripts/release/verify-assets.sh "$RUNNER_TEMP/assets" "$SUMS_SHA256"
-      - name: Write the pins of seampact-ir from SHA256SUMS
-        env:
-          VERSION: ${{ needs.prepare.outputs.version }}
-        run: node packages/tools/binary/scripts/pins.mjs "$VERSION" "$RUNNER_TEMP/assets/SHA256SUMS" python/ir/src/seampact/ir/binary/binaries.json
       # seampact-compiler is built by the binary call, one wheel per binary and no sdist.
       - name: Build a wheel and an sdist of every other workspace distribution
         working-directory: python
@@ -824,8 +820,7 @@ jobs:
           UV_PYTHON: ${{ steps.python.outputs.python-path }}
           UV_PYTHON_DOWNLOADS: never
         run: |
-          node packages/tools/binary/scripts/pins.mjs "$VERSION" "$RUNNER_TEMP/assets/SHA256SUMS" "$RUNNER_TEMP/binaries.json" > /dev/null
-          for requirement in $(jq -r '.[].name' "$RUNNER_TEMP/python-manifest.json" | sort -u) 'seampact-ir[compiler]'; do
+          for requirement in $(jq -r '.[].name' "$RUNNER_TEMP/python-manifest.json" | sort -u); do
             venv="$RUNNER_TEMP/venvs/$requirement"
             uv venv --quiet "$venv"
             uv pip install --no-cache --python "$venv/bin/python" --index "$INDEX/simple" --default-index https://pypi.org/simple "$requirement==$VERSION"
@@ -839,7 +834,6 @@ jobs:
             "$venv/bin/python" -I -c "import importlib, sys; importlib.import_module(sys.argv[1])" "$module"
             case "$requirement" in
               seampact-compiler) "$venv/bin/python" -I python/compiler/wheel_smoke.py seampact-linux-x64 "$RUNNER_TEMP/assets" ;;
-              seampact-ir) cmp "$RUNNER_TEMP/binaries.json" "$("$venv/bin/python" -I -c 'import seampact.ir.binary as b, pathlib; print(pathlib.Path(b.__file__).with_name("binaries.json"))')" ;;
             esac
           done
       - name: The FastAPI consumer installs from the local index and generates
@@ -1245,7 +1239,6 @@ jobs:
       fail-fast: false
       matrix:
         distribution:
-          - seampact-ir
           - seampact-compiler
           - seampact-hooks
           - seampact-codegen
