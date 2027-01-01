@@ -6,6 +6,7 @@ import (
 	"errors"
 	"maps"
 	"net/http"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -329,4 +330,157 @@ func TestAHandlerNeverRunsInAnEndedContext(t *testing.T) {
 	if !errors.Is(errors.Join(unexpected...), context.DeadlineExceeded) {
 		t.Errorf("the report is %v, want the deadline", unexpected)
 	}
+}
+
+const (
+	preferencesPath = "/api/v1/me/preferences"
+	guestCache      = "public, max-age=60"
+	callerCache     = "private, max-age=60"
+	credentialsVary = "Authorization, Cookie"
+)
+
+// cachedHandlers answers the operations with a cache, with the error and the header a test sets.
+type cachedHandlers struct {
+	app
+
+	preferencesError error
+	channelVary      *string
+}
+
+func (h cachedHandlers) GetPreferences(context.Context, calls.GetPreferencesInput) (calls.GetPreferencesResult, error) {
+	if h.preferencesError != nil {
+		return nil, h.preferencesError
+	}
+
+	return calls.GetPreferencesResponse200{Body: schemas.Preferences{Locale: "en"}}, nil
+}
+
+func (h cachedHandlers) GetChannel(context.Context, calls.GetChannelInput) (calls.GetChannelResult, error) {
+	channel := schemas.Channel{ChannelID: userID, Name: "General"}
+
+	return calls.GetChannelResponse200{Body: channel, Vary: h.channelVary}, nil
+}
+
+func (cachedHandlers) ListChannels(context.Context, calls.ListChannelsInput) (calls.ListChannelsResult, error) {
+	return calls.ListChannelsResponse200{Body: []schemas.Channel{{ChannelID: channelID, Name: "General"}}}, nil
+}
+
+func (cachedHandlers) GetDraft(context.Context, calls.GetDraftInput) (calls.GetDraftResult, error) {
+	return calls.GetDraftResponse200{Body: schemas.Key{Name: "draft", Secret: "hidden"}}, nil
+}
+
+func (cachedHandlers) Health(context.Context, calls.HealthInput) (calls.HealthResult, error) {
+	return calls.HealthResponse200{Body: schemas.Health{Status: "ok"}}, nil
+}
+
+// assertCacheHeaders compares every line of both headers; an empty text wants no such header.
+func assertCacheHeaders(t *testing.T, reply seampact.StoredResponse, cacheControl, vary string) {
+	t.Helper()
+
+	for name, want := range map[string]string{"Cache-Control": cacheControl, "Vary": vary} {
+		var lines []string
+		if want != "" {
+			lines = []string{want}
+		}
+
+		if got := reply.Header.Values(name); !slices.Equal(got, lines) {
+			t.Errorf("the lines of %s are %q, want %q", name, got, lines)
+		}
+	}
+}
+
+func TestACacheAnswersTheDirectiveOfItsCaller(t *testing.T) {
+	const channelsPath = "/api/v1/channels"
+
+	requests := map[string]struct {
+		operation    string
+		path         string
+		headers      map[string]string
+		serve        servedOperation
+		cacheControl string
+		vary         string
+	}{
+		"a guest":                        {"getPreferences", preferencesPath, nil, calls.ServeGetPreferences, guestCache, credentialsVary},
+		"an identified caller":           {"getPreferences", preferencesPath, bearer(), calls.ServeGetPreferences, callerCache, credentialsVary},
+		"a guest without one":            {"listChannels", channelsPath, nil, calls.ServeListChannels, "", credentialsVary},
+		"the caller beside such a guest": {"listChannels", channelsPath, bearer(), calls.ServeListChannels, callerCache, credentialsVary},
+		"a caller without one":           {"getChannel", channelsPath + "/" + userID, bearer(), calls.ServeGetChannel, "", credentialsVary},
+		"a caller who is always known":   {"getDraft", "/api/v1/me/drafts/" + taskID, bearer(), calls.ServeGetDraft, callerCache, ""},
+		"a caller of a public operation": {"health", "/api/v1/health", nil, calls.ServeHealth, guestCache, ""},
+	}
+
+	for name, test := range requests {
+		t.Run(name, func(t *testing.T) {
+			app := served{handlers: cachedHandlers{}, hooks: &scriptedHooks{}, store: &claimStore{}}
+			sent := accessRequest{operation: test.operation, path: test.path, headers: test.headers}
+
+			reply, unexpected := app.reply(t, sent, test.serve)
+
+			assertReports(t, unexpected, 0)
+			assertCacheHeaders(t, reply, test.cacheControl, test.vary)
+
+			if reply.Status != http.StatusOK {
+				t.Errorf("the answer is %d %s, want 200", reply.Status, reply.Body)
+			}
+		})
+	}
+}
+
+func TestTheCacheKeepsTheHeaderTheHandlerAnswers(t *testing.T) {
+	app := served{handlers: cachedHandlers{channelVary: new("Origin")}, hooks: &scriptedHooks{}, store: &claimStore{}}
+	sent := accessRequest{operation: "getChannel", path: "/api/v1/channels/" + userID, headers: bearer()}
+
+	reply, unexpected := app.reply(t, sent, calls.ServeGetChannel)
+
+	assertReports(t, unexpected, 0)
+
+	if got, want := reply.Header.Values("Vary"), []string{"Origin", credentialsVary}; !slices.Equal(got, want) {
+		t.Errorf("the lines of Vary are %q, want %q", got, want)
+	}
+}
+
+func TestAReplyTheClientHoldsKeepsTheHeadersOfItsCache(t *testing.T) {
+	app := served{handlers: cachedHandlers{}, hooks: &scriptedHooks{}, store: &claimStore{}}
+	sent := accessRequest{operation: "getPreferences", path: preferencesPath, headers: bearer()}
+
+	first, _ := app.reply(t, sent, calls.ServeGetPreferences)
+	sent.headers["If-None-Match"] = first.Header.Get("ETag")
+
+	reply, unexpected := app.reply(t, sent, calls.ServeGetPreferences)
+
+	assertReports(t, unexpected, 0)
+	assertCacheHeaders(t, reply, callerCache, credentialsVary)
+
+	if reply.Status != http.StatusNotModified || len(reply.Body) != 0 {
+		t.Errorf("the answer is %d %s, want 304 without a body", reply.Status, reply.Body)
+	}
+}
+
+func TestAnErrorHasNoHeaderOfTheCache(t *testing.T) {
+	app := served{
+		handlers: cachedHandlers{preferencesError: calls.APINotFoundError{}},
+		hooks:    &scriptedHooks{}, store: &claimStore{},
+	}
+	sent := accessRequest{operation: "getPreferences", path: preferencesPath, headers: bearer()}
+
+	reply, unexpected := app.reply(t, sent, calls.ServeGetPreferences)
+
+	assertReplyCode(t, reply, http.StatusNotFound, "api.not_found")
+	assertReports(t, unexpected, 0)
+	assertCacheHeaders(t, reply, "", "")
+}
+
+// The cache of createTask has a directive for its caller too: no-store wins over it.
+func TestAReplyNeverStoredByACacheIsStillReplayed(t *testing.T) {
+	handlers := &scriptedHandlers{createTask: createsTheTask}
+	app := served{handlers: handlers, hooks: &scriptedHooks{}, store: &claimStore{}}
+	sent := writeRequest("createTask", tasksPath, shipTask)
+
+	first, _ := app.reply(t, sent, calls.ServeCreateTask)
+	replay, unexpected := app.reply(t, sent, calls.ServeCreateTask)
+
+	assertReports(t, unexpected, 0)
+	assertHandled(t, handlers, 1)
+	assertCacheHeaders(t, first, "no-store", "")
+	assertCacheHeaders(t, replay, "no-store", "")
 }

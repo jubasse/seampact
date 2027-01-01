@@ -38,7 +38,7 @@ sym	crates/family-go/src/contract_tables/requests.rs	push_percent_encoded	functi
 sym	crates/family-go/src/contract_tables/requests.rs	undeclared_headers	function	private	2	The parameters of the headers of `read_headers` that no parameter of `declared` names, each one text.
 file	crates/family-go/src/contract_tables/responses.rs	The values of the successes of an operation.
 sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.envelope_entries	method	private	2	The format's envelope of the body of `response`, empty when the payload is the body.
-sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.refuse_cache_headers	method	private	2	The runtime writes the `ETag` alone: it has no place for the other cache headers.
+sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.refuse_unknown_callers	method	private	2	The function that serves the operation writes the directive of each kind of caller it knows.
 sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.response_contract	method	private	2	
 sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.response_contracts	method	pub(super)		The value of each success of `operation`; a 304 is left out, since the runtime derives it.
 sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.success_headers	method	private	4	The names of the headers a 304 leaves out, as string literals.

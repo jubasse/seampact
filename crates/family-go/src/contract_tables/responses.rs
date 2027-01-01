@@ -1,10 +1,9 @@
 //! The values of the successes of an operation.
 
-use seampact_ir::{Operation, Response, ResponseShape};
+use seampact_ir::{CallerKind, Operation, Response, ResponseShape};
 use seampact_plan::bodies::{AbsentRendering, success_envelope};
 use seampact_plan::headers::{ResponseHeaderEntry, response_header_entries};
 use seampact_plan::is_answered_by_boundary;
-use seampact_plan::server_forms::Delivery;
 use seampact_target::{IrLocation, TargetFailure};
 
 use super::ContractTables;
@@ -19,7 +18,7 @@ impl ContractTables<'_, '_> {
         operation: &Operation,
         at: &IrLocation,
     ) -> Result<Vec<String>, TargetFailure> {
-        self.refuse_cache_headers(operation, at);
+        self.refuse_unknown_callers(operation, at);
 
         operation
             .responses
@@ -138,21 +137,23 @@ impl ContractTables<'_, '_> {
             .collect())
     }
 
-    /// The runtime writes the `ETag` alone: it has no place for the other cache headers.
-    fn refuse_cache_headers(&mut self, operation: &Operation, at: &IrLocation) {
+    /// The function that serves the operation writes the directive of each kind of caller it knows.
+    fn refuse_unknown_callers(&mut self, operation: &Operation, at: &IrLocation) {
         let Some(cache) = &operation.cache else {
             return;
         };
+        let kinds_at = at.below(&["cache"]);
 
-        if cache.per_caller_kind.is_empty() && cache.vary.is_empty() && !cache.no_store {
-            return;
+        for (index, entry) in cache.per_caller_kind.iter().enumerate() {
+            match &entry.caller {
+                CallerKind::Anonymous | CallerKind::Identified => {}
+                CallerKind::Unknown(unknown) => self.refusals.unknown_value(
+                    &kinds_at
+                        .below_index("perCallerKind", index)
+                        .below(&["caller"]),
+                    unknown.as_str(),
+                ),
+            }
         }
-
-        self.refusals.waiting(
-            "cache",
-            "A cache with `Cache-Control`, `no-store` or `Vary`",
-            &at.below(&["cache"]),
-            Delivery::Consumer,
-        );
     }
 }

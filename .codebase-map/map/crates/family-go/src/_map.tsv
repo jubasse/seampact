@@ -454,6 +454,7 @@ sym	crates/family-go/src/schemas_module.rs	schemas_module	function	pub		The file
 sym	crates/family-go/src/schemas_module.rs	write_wrapper	function	private	2	Writes the wrapper of a variant: the schema is also used where nothing tells its tag, so the wrapper alone writes it.
 file	crates/family-go/src/steps_module.rs	The file of the steps around the handler of each operation, in the check order of the contract: who calls, what the hooks answer, the inp...
 sym	crates/family-go/src/steps_module.rs	access_steps	module	private		
+sym	crates/family-go/src/steps_module.rs	cache_headers	module	private		
 sym	crates/family-go/src/steps_module.rs	claim_steps	module	private		
 sym	crates/family-go/src/steps_module.rs	input_steps	module	private		
 sym	crates/family-go/src/steps_module.rs	nameless	function	private	3	The error of the declaration `id` of the `kind` given, which got no Go name although nothing was refused.

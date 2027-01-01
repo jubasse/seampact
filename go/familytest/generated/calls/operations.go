@@ -493,10 +493,16 @@ type GetChannelResult interface {
 // GetChannelResponse200 is the 200 of getChannel.
 type GetChannelResponse200 struct {
 	Body schemas.Channel
+	Vary *string
 }
 
 func (r GetChannelResponse200) getChannelResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, nil
+	header := http.Header{}
+	if r.Vary != nil {
+		header.Set("Vary", *r.Vary)
+	}
+
+	return seampact.Reply{Status: 200, Header: header, Body: r.Body}, nil
 }
 
 // GetDraftPath holds the path parameters of getDraft.
@@ -592,7 +598,7 @@ func (value GetPreferencesHeaders) clone() GetPreferencesHeaders {
 // GetPreferencesInput is what the handler of getPreferences receives.
 type GetPreferencesInput struct {
 	Headers   GetPreferencesHeaders
-	Principal schemas.UserPrincipal
+	Principal *schemas.UserPrincipal
 }
 
 // String is the text of the value, without what is sensitive in it.

@@ -476,7 +476,6 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | both | an object that leads back to itself through required members alone: no JSON satisfies it | `schema.recursion.endless` | make one optional, nullable or a list |
 | both | a pattern past a limit of `regexp`, which would panic at the app's start: more than 1000 repetitions, those within each other multiplied (`(?:a{32}){32}`), more than 250 groups within each other, or a program of more than 128 MiB | `scalar.pattern.unsupported` | repeat less |
 | both | an identity whose principal has `variants`, until a later release writes the interface | `principal.variants.unsupported` | leave the operations that use it out of `operations` |
-| both | an operation whose cache sets `Cache-Control` for a caller kind, `noStore` or `vary`, until a later release writes them: `etag` alone is served | `cache.unsupported` | leave the operations that use it out of `operations` |
 | both | `catchAll`: the wrappers take its place | `options.catchAll.unsupported` | install or leave out the wrapper |
 | both | `artefacts.bootCheck.hooks` other than `error`: the compiler already refuses a missing hook | `artefacts.bootCheck.hooks.unsupported` | remove the key |
 | both | `hooks: vendored` | `options.hooks.unsupported` | the published core |

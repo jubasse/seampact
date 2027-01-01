@@ -68,15 +68,15 @@ var contractSessionExpiredError = &seampact.ErrorContract{
 	Nature: "refused",
 }
 
-var contractAPIUnauthenticatedError = &seampact.ErrorContract{
-	Code:   "api.unauthenticated",
-	Status: 401,
-	Nature: "refused",
-}
-
 var contractAPINotFoundError = &seampact.ErrorContract{
 	Code:   "api.not_found",
 	Status: 404,
+	Nature: "refused",
+}
+
+var contractAPIUnauthenticatedError = &seampact.ErrorContract{
+	Code:   "api.unauthenticated",
+	Status: 401,
 	Nature: "refused",
 }
 
@@ -438,7 +438,6 @@ var operationGetPreferences = &seampact.Operation{
 	ErrorFormat: errorFormat,
 	Errors: []*seampact.ErrorContract{
 		contractAPISchemaInvalidError,
-		contractAPIUnauthenticatedError,
 		contractAPINotFoundError,
 		contractAPIInternalError,
 	},
@@ -469,7 +468,6 @@ var operationGetPreferences = &seampact.Operation{
 				},
 			},
 		},
-		{Role: seampact.RefusalUnauthenticated, Error: contractAPIUnauthenticatedError},
 	},
 	Responses: []seampact.ResponseContract{
 		{

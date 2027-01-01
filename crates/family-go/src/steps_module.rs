@@ -2,6 +2,7 @@
 //! hooks answer, the input, the app's own rules. The function that serves an operation runs them, then its handler.
 
 mod access_steps;
+mod cache_headers;
 mod claim_steps;
 mod input_steps;
 mod params_literal;

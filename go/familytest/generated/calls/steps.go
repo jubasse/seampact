@@ -472,6 +472,12 @@ func serveCreateTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 		return seampact.StoredResponse{}, err
 	}
 
+	if reply.Header == nil {
+		reply.Header = http.Header{}
+	}
+
+	reply.Header.Add("Cache-Control", "no-store")
+
 	return x.Reply(reply)
 }
 
@@ -717,6 +723,16 @@ func serveGetChannel(c *http.Request, x *seampact.Exchange, handlers ChannelsEnd
 		return seampact.StoredResponse{}, err
 	}
 
+	if reply.Header == nil {
+		reply.Header = http.Header{}
+	}
+
+	if input.Principal == nil {
+		reply.Header.Add("Cache-Control", "public, max-age=60")
+	}
+
+	reply.Header.Add("Vary", "Authorization, Cookie")
+
 	return x.Reply(reply)
 }
 
@@ -810,31 +826,41 @@ func serveGetDraft(c *http.Request, x *seampact.Exchange, handlers DraftsEndpoin
 		return seampact.StoredResponse{}, err
 	}
 
+	if reply.Header == nil {
+		reply.Header = http.Header{}
+	}
+
+	reply.Header.Add("Cache-Control", "private, max-age=60")
+
 	return x.Reply(reply)
 }
 
 // access tells who calls getPreferences, then asks its scopes, rights and rules in the order of the contract.
 func (value *GetPreferencesInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
-	credentials, err := x.RequiredCredentials(identityGetPreferences)
+	credentials, isKnown, err := x.Credentials(identityGetPreferences)
 	if err != nil {
 		return err
 	}
 
-	principal, err := hooks.AuthenticateUser(c, AuthenticateUserRequest{
-		Operation:   OperationIDGetPreferences,
-		Credentials: credentials,
-	})
-	principal, err = seampact.Answered(principal, err, "api.unauthenticated")
-	if err != nil {
-		return err
-	}
+	if isKnown {
+		principal, err := hooks.AuthenticateUser(c, AuthenticateUserRequest{
+			Operation:   OperationIDGetPreferences,
+			Credentials: credentials,
+		})
+		principal, err = seampact.Answered(principal, err, "api.unauthenticated", "session.expired")
+		if err != nil && !seampact.IsDenial(err) {
+			return err
+		}
 
-	err = identityGetPreferences.CheckPrincipal(principal, func(at seampact.Cursor) { vetUserPrincipal(at) })
-	if err != nil {
-		return err
-	}
+		if err == nil {
+			err = identityGetPreferences.CheckPrincipal(principal, func(at seampact.Cursor) { vetUserPrincipal(at) })
+			if err != nil {
+				return err
+			}
 
-	value.Principal = *principal
+			value.Principal = principal
+		}
+	}
 
 	return nil
 }
@@ -902,6 +928,20 @@ func serveGetPreferences(c *http.Request, x *seampact.Exchange, handlers Prefere
 	if err != nil {
 		return seampact.StoredResponse{}, err
 	}
+
+	if reply.Header == nil {
+		reply.Header = http.Header{}
+	}
+
+	if input.Principal == nil {
+		reply.Header.Add("Cache-Control", "public, max-age=60")
+	}
+
+	if input.Principal != nil {
+		reply.Header.Add("Cache-Control", "private, max-age=60")
+	}
+
+	reply.Header.Add("Vary", "Authorization, Cookie")
 
 	return x.Reply(reply)
 }
@@ -1195,6 +1235,12 @@ func serveHealth(c *http.Request, x *seampact.Exchange, handlers AppEndpoints, h
 		return seampact.StoredResponse{}, err
 	}
 
+	if reply.Header == nil {
+		reply.Header = http.Header{}
+	}
+
+	reply.Header.Add("Cache-Control", "public, max-age=60")
+
 	return x.Reply(reply)
 }
 
@@ -1293,6 +1339,16 @@ func serveListChannels(c *http.Request, x *seampact.Exchange, handlers ChannelsE
 	if err != nil {
 		return seampact.StoredResponse{}, err
 	}
+
+	if reply.Header == nil {
+		reply.Header = http.Header{}
+	}
+
+	if input.Principal != nil {
+		reply.Header.Add("Cache-Control", "private, max-age=60")
+	}
+
+	reply.Header.Add("Vary", "Authorization, Cookie")
 
 	return x.Reply(reply)
 }

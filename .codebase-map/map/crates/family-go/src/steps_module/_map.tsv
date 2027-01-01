@@ -35,6 +35,14 @@ sym	crates/family-go/src/steps_module/access_steps.rs	restricted_members	module	
 sym	crates/family-go/src/steps_module/access_steps.rs	str	variable	private	6	
 sym	crates/family-go/src/steps_module/access_steps.rs	write_principal_check	function	private	4	Writes the check of a principal by the function `check`, before anything uses it.
 sym	crates/family-go/src/steps_module/access_steps.rs	write_return_on_error	function	private	4	
+file	crates/family-go/src/steps_module/cache_headers.rs	The headers of an operation's cache, on a success: `Cache-Control` for the caller's kind, and `Vary`.
+sym	crates/family-go/src/steps_module/cache_headers.rs	CacheControl	enum	private	6	The value of `Cache-Control`, none for a caller the cache has no directive for.
+sym	crates/family-go/src/steps_module/cache_headers.rs	CacheControl.of	method	private	6	
+sym	crates/family-go/src/steps_module/cache_headers.rs	NO_STORE_DIRECTIVE	constant	private		
+sym	crates/family-go/src/steps_module/cache_headers.rs	write_added_header	function	private	3	Adds rather than sets: a header the handler answers under the same name stays.
+sym	crates/family-go/src/steps_module/cache_headers.rs	write_cache_control	function	private	3	
+sym	crates/family-go/src/steps_module/cache_headers.rs	write_cache_headers	function	pub(super)		Writes the statements that add the headers of the operation's cache to `reply`; nothing for a cache without any.
+sym	crates/family-go/src/steps_module/cache_headers.rs	write_for_caller	function	private	3	
 file	crates/family-go/src/steps_module/claim_steps.rs	The method `claim`: the client's key of an operation whose retries are safe, taken for its caller.
 sym	crates/family-go/src/steps_module/claim_steps.rs	write_claim	function	private	2	
 sym	crates/family-go/src/steps_module/claim_steps.rs	write_claim_method	function	pub(super)		Writes the method that claims the key of `operation`; none when its retries run again.
