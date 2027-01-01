@@ -33,7 +33,7 @@ final class OutputFieldRights {
             if (!OUTPUT.equals(fieldRight.path("direction").asString())) continue;
             if (!fieldRight.path("schema").asString().equals(response.path("body").path("schema").asString())) continue;
 
-            String[] segments = fieldRight.path("pointer").asString().substring(1).split("/");
+            String[] segments = InputIssue.segments(fieldRight.path("pointer").asString());
             for (JsonNode instance : schemaInstances(body, response.path("shape").asString())) {
                 for (ObjectNode holder : holders(instance, segments)) {
                     String member = segments[segments.length - 1];

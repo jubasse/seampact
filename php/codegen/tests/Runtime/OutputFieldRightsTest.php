@@ -122,6 +122,18 @@ final class OutputFieldRightsTest extends TestCase
         self::assertCount(1, $askedIds);
     }
 
+    public function testAMemberWhoseNameAPointerEscapesIsAskedOnceAndRemoved(): void
+    {
+        $askedIds = new \ArrayObject();
+        $decider = self::recordingDecider($askedIds, static fn (mixed $id): bool => false);
+        $holder = ['id' => 'a', 'x/y' => 1, 'a~b' => 2, 'notes' => [(object) ['id' => 'n1', 'x/y' => 3], (object) ['id' => 'n2', 'x/y' => 4]]];
+
+        $visible = self::visibleEffort('oddNames', $holder, new \stdClass(), $decider);
+
+        self::assertEquals((object) ['id' => 'a', 'notes' => [(object) ['id' => 'n1'], (object) ['id' => 'n2']]], $visible);
+        self::assertSame([null, null, null], $askedIds->getArrayCopy());
+    }
+
     /** @return array{id: string, ownerId: string, effort: int} */
     private static function task(): array
     {

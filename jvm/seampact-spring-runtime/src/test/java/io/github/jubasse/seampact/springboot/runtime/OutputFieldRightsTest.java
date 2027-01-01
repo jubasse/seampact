@@ -41,7 +41,8 @@ class OutputFieldRightsTest {
             """;
 
     // Each operation restricts `/effort` to `tasks.readEffort` another way: on the holder's `ownerId`, without subject,
-    // open to guests, after a right on `/ownerId` itself, or on a scope.
+    // open to guests, after a right on `/ownerId` itself, or on a scope. `oddNames` restricts members whose names a
+    // pointer escapes, `x/y` and `a~b`.
     private static final String DOUBT_TABLE = """
             {"api": {"id": "tasks"},
              "rights": {"tasks.readEffort": {"errors": ["api.forbidden"], "subject": {"type": {"segments": ["Task"]}}}},
@@ -56,7 +57,11 @@ class OutputFieldRightsTest {
                  {"direction": "output", "schema": "Task", "pointer": "/ownerId", "right": "tasks.readEffort", "subject": {"source": {"in": "holderField", "name": "ownerId"}}},
                  {"direction": "output", "schema": "Task", "pointer": "/effort", "right": "tasks.readEffort", "subject": {"source": {"in": "holderField", "name": "ownerId"}}}]},
                {"id": "onScope", "method": "get", "path": "/on-scope", "fieldRights": [
-                 {"direction": "output", "schema": "Task", "pointer": "/effort", "right": "tasks.readEffort", "subject": {"source": {"in": "scope", "name": "channel"}}}]}
+                 {"direction": "output", "schema": "Task", "pointer": "/effort", "right": "tasks.readEffort", "subject": {"source": {"in": "scope", "name": "channel"}}}]},
+               {"id": "oddNames", "method": "get", "path": "/odd-names", "fieldRights": [
+                 {"direction": "output", "schema": "Task", "pointer": "/x~1y", "right": "tasks.readEffort"},
+                 {"direction": "output", "schema": "Task", "pointer": "/a~0b", "right": "tasks.readEffort"},
+                 {"direction": "output", "schema": "Task", "pointer": "/notes/*/x~1y", "right": "tasks.readEffort"}]}
              ]}
             """;
 
@@ -140,6 +145,16 @@ class OutputFieldRightsTest {
 
         assertEquals(MAPPER.readTree(holder), visibleEffort("onScope", holder, KNOWN_CALLER, decider));
         assertEquals(1, decider.askedIds.size());
+    }
+
+    @Test
+    void asksOnceAndRemovesAMemberWhoseNameAPointerEscapes() {
+        RecordingDecider decider = new RecordingDecider(id -> false);
+        String holder = "{\"id\": \"a\", \"x/y\": 1, \"a~b\": 2, \"notes\": [{\"id\": \"n1\", \"x/y\": 3}, {\"id\": \"n2\", \"x/y\": 4}]}";
+        JsonNode visible = MAPPER.readTree("{\"id\": \"a\", \"notes\": [{\"id\": \"n1\"}, {\"id\": \"n2\"}]}");
+
+        assertEquals(visible, visibleEffort("oddNames", holder, KNOWN_CALLER, decider));
+        assertEquals(Arrays.asList(null, null, null), decider.askedIds);
     }
 
     private static JsonNode visibleEffort(String operationId, String holder, Object principal, Decider decider) {

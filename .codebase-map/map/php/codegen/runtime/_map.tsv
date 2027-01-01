@@ -363,12 +363,14 @@ sym	php/codegen/runtime/InputRulesLookup.php	InputRulesLookup	interface	public		
 sym	php/codegen/runtime/InputRulesLookup.php	InputRulesLookup.inputRules	method	public		
 file	php/codegen/runtime/Ir.php	
 sym	php/codegen/runtime/Ir.php	Ir	class	public		Typed reads of the IR view the generator wrote as PHP arrays: a missing member reads as an empty map or list, or null, so the boundary ne...
+sym	php/codegen/runtime/Ir.php	Ir.POINTER_ESCAPES	constant	private		
 sym	php/codegen/runtime/Ir.php	Ir.__construct	method	private		
 sym	php/codegen/runtime/Ir.php	Ir.has	method	public		
 sym	php/codegen/runtime/Ir.php	Ir.int	method	public	5	
 sym	php/codegen/runtime/Ir.php	Ir.list	method	public	3	
 sym	php/codegen/runtime/Ir.php	Ir.map	method	public	2	
 sym	php/codegen/runtime/Ir.php	Ir.maps	method	public		
+sym	php/codegen/runtime/Ir.php	Ir.pointerSegments	method	public		
 sym	php/codegen/runtime/Ir.php	Ir.string	method	public	4	
 sym	php/codegen/runtime/Ir.php	Ir.strings	method	public		
 sym	php/codegen/runtime/Ir.php	Ir.true	method	public		
@@ -376,7 +378,6 @@ file	php/codegen/runtime/IssueMembers.php
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers	class	public		The `field` and `message` members of a schema issue, which a `schemaInvalid` binding reads by path (`$item.field`, `$item.message`): each...
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.ITEM_SLOT	constant	private		
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.MEMBERS	constant	private		
-sym	php/codegen/runtime/IssueMembers.php	IssueMembers.POINTER_ESCAPES	constant	private		
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.__construct	method	private		
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.fieldOf	method	public	2	The input's name as Laravel writes it: the dotted path of a body field (`tags.0.name`), a parameter's name outside the body, the part's n...
 sym	php/codegen/runtime/IssueMembers.php	IssueMembers.forTemplate	method	public		The issues with the members the template reads filled (a `message` already set is kept) and the others dropped.

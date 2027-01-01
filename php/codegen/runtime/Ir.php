@@ -10,6 +10,8 @@ namespace Seampact\Codegen\Runtime;
  */
 final class Ir
 {
+    private const POINTER_ESCAPES = ['~1' => '/', '~0' => '~'];
+
     private function __construct()
     {
     }
@@ -56,6 +58,15 @@ final class Ir
     public static function has(mixed $node, string|int $key): bool
     {
         return is_array($node) && array_key_exists($key, $node);
+    }
+
+    /** @return list<string> the member names a JSON pointer goes through, unescaped as RFC 6901 says */
+    public static function pointerSegments(string $pointer): array
+    {
+        return array_map(
+            static fn (string $segment): string => strtr($segment, self::POINTER_ESCAPES),
+            explode('/', substr($pointer, 1)),
+        );
     }
 
     /** @return list<string> */

@@ -34,7 +34,8 @@ final class InputFieldRights {
             if (!INPUT.equals(fieldRight.path("direction").asString())) continue;
 
             String pointer = fieldRight.path("pointer").asString();
-            String member = topLevelMember(pointer);
+            // The compiler refuses an input field right below the top level.
+            String member = InputIssue.segments(pointer)[0];
             List<ObjectNode> senders = bodyObjects.stream().filter(bodyObject -> bodyObject.has(member)).toList();
             if (senders.isEmpty()) continue;
 
@@ -78,9 +79,5 @@ final class InputFieldRights {
         merged.setAll(renderedParams);
 
         return new ContractRefusal(denial.code(), merged);
-    }
-
-    private static String topLevelMember(String pointer) {
-        return pointer.substring(1).replace("~1", "/").replace("~0", "~");
     }
 }

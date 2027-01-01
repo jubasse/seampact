@@ -36,7 +36,8 @@ final class FieldRights
                 continue;
             }
             $pointer = Ir::string($fieldRight, 'pointer') ?? '';
-            $member = str_replace(['~1', '~0'], ['/', '~'], substr($pointer, 1));
+            // The compiler refuses an input field right below the top level.
+            $member = Ir::pointerSegments($pointer)[0];
             $senders = array_filter($bodyObjects, static fn (\stdClass $object): bool => property_exists($object, $member));
             if ($senders === []) {
                 continue;
@@ -87,7 +88,7 @@ final class FieldRights
             if (Ir::string($fieldRight, 'direction') !== self::OUTPUT || Ir::string($fieldRight, 'schema') !== Ir::string(Ir::map($response, 'body'), 'schema')) {
                 continue;
             }
-            $segments = explode('/', substr(Ir::string($fieldRight, 'pointer') ?? '', 1));
+            $segments = Ir::pointerSegments(Ir::string($fieldRight, 'pointer') ?? '');
             $member = (string) array_pop($segments);
             foreach (self::instances($body, Ir::string($response, 'shape')) as $instance) {
                 foreach (self::holders($instance, $segments) as $holder) {

@@ -13,7 +13,6 @@ final class IssueMembers
 {
     private const MEMBERS = ['field', 'message'];
     private const ITEM_SLOT = 'item';
-    private const POINTER_ESCAPES = ['~1' => '/', '~0' => '~'];
 
     private function __construct()
     {
@@ -53,12 +52,7 @@ final class IssueMembers
             return $in;
         }
 
-        $segments = array_map(
-            static fn (string $segment): string => strtr($segment, self::POINTER_ESCAPES),
-            explode('/', substr($pointer, 1)),
-        );
-
-        return implode('.', $segments);
+        return implode('.', Ir::pointerSegments($pointer));
     }
 
     private static function reads(mixed $template, string $member): bool

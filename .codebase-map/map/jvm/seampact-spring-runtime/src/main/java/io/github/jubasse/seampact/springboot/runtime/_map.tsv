@@ -355,10 +355,10 @@ sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springb
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.collectBodyObjects	method	private	2	The objects an input pointer starts at: the body, or each object of a list body.
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.decide	method	private	2	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.forbiddenRefusal	method	private	2	The decider's params, with the field's pointer when the code binds the `forbidden` role's data.
-sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputFieldRights.java	InputFieldRights.topLevelMember	method	private	2	
 file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputIssue.java	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputIssue.java	InputIssue	class	public		One `schemaInvalid` issue: the input part, the JSON pointer inside it and the contract's rule name.
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputIssue.java	InputIssue.below	method	package	2	The pointer of [name] below [parent], escaped as RFC 6901 says.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputIssue.java	InputIssue.segments	method	package		The names [pointer] goes through, unescaped as RFC 6901 says.
 file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers	class	package		Where an input rule's field path points (ADR 0028 "Pointers"): the first segment names the input part, the rest walks the generated recor...
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/InputRulePointers.java	InputRulePointers.InputRulePointers	method	private	2	
