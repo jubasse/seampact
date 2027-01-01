@@ -409,6 +409,7 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate` | an operation with principal bindings (step 8 of the check order) or principal requirements (step 3), an upstream call, a feature other than `relationships`, or a `degradable` read (`principalRequires`, `bindings`, `upstream`, `features`, `degradable`, then `.unsupported`), as every server target does until a contract needs them | remove them, or the operation from `operations` |
 | `generate` | `filteredBy` (`filteredBy.unsupported`), or a deadline budget, `budgetMs` or `deadlineHeader` (`deadline.unsupported`), until an app needs it | remove it, or the operation from `operations` |
 | `generate` | `cache`, its `ETag` and the `no-store` of a sensitive response included (`cache.unsupported`), until axum-3 | remove it, or the operation from `operations` |
+| `generate` | a right on the member of a reply its `ETag` is written from (`fieldRight.entityTag.unsupported`): the header would tell the value to a caller who may not see it | version the operation by another member, or remove it from `operations` |
 | `generate` | a right on a member of each item of a list or a map of the request (`fieldRight.pointer.items.unsupported`), until axum-3 | ask it of the list itself, or remove the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |
 | the generated route, on the request | a nest or a scope around the contract routes | set the entry's `mount` |

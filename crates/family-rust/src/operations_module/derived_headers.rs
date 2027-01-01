@@ -2,13 +2,15 @@
 //! operation.
 
 use seampact_ir::{Operation, Response, ResponseShape, TypeUse};
+use seampact_json::pointer_below;
 use seampact_plan::refusal_code::CONCURRENCY_ETAG_FIELD;
 use seampact_plan::server_forms::{
-    ResponseHeaderEntries, ResponseHeaderEntry, ResponseHeaderValue,
+    Delivery, ResponseHeaderEntries, ResponseHeaderEntry, ResponseHeaderValue,
 };
 use seampact_target::{IrLocation, TargetFailure};
 
 use super::OperationsModule;
+use super::replies::{output_rights, root_schema};
 use crate::rust_names::BODY_FIELD;
 use crate::rust_writer::{RustWriter, string_literal};
 
@@ -40,7 +42,7 @@ impl DerivedHeader {
         matches!(self.value, DerivedValue::SuccessorLink { .. })
     }
 
-    fn is_entity_tag(&self) -> bool {
+    pub(super) fn is_entity_tag(&self) -> bool {
         matches!(self.value, DerivedValue::EntityTag { .. })
     }
 
@@ -138,6 +140,8 @@ impl OperationsModule<'_> {
                     return None;
                 };
 
+                self.refuse_restricted_tag(operation, response, &property, at);
+
                 DerivedValue::EntityTag { property, field }
             }
         };
@@ -146,6 +150,30 @@ impl OperationsModule<'_> {
             name: entry.name,
             value,
         })
+    }
+
+    /// Refuses an entity tag written from the member `property` of a reply when the caller may have no right to it.
+    fn refuse_restricted_tag(
+        &mut self,
+        operation: &Operation,
+        response: &Response,
+        property: &str,
+        at: &IrLocation,
+    ) {
+        let pointer = pointer_below("", &[property]);
+
+        let is_restricted = output_rights(operation).any(|(_, field_right)| {
+            field_right.pointer == pointer && root_schema(response) == Some(&field_right.schema)
+        });
+
+        if is_restricted {
+            self.refusals.waiting(
+                "fieldRight.entityTag",
+                &format!("An ETag written from '{property}', a member that asks a right"),
+                &at.below(&["body"]),
+                Delivery::Consumer,
+            );
+        }
     }
 
     /// The Rust field of the member `property` of the item `response` answers.

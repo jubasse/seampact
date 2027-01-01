@@ -26,7 +26,7 @@ use crate::rust_writer::RustWriter;
 const RUNTIME_IMPORT: &str = "\
 use ::seampact_runtime::{
     DelayHeader, DelayUnit, EmptyResponse, ErrorContract, Failure, Headers, JsonResponse, Reply,
-    entity_tag, successor_link,
+    RestrictedBody, entity_tag, successor_link,
 };";
 const SCHEMAS_IMPORT: &str = "use super::schemas;";
 const STRUCT_DERIVES: StructDerives = StructDerives {

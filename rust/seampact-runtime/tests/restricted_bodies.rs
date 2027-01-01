@@ -151,7 +151,7 @@ fn a_body_of_another_schema_has_no_holder() -> Result<(), BoxError> {
         RestrictedBody::table("Summary", &json!({ "a": task }))?,
         RestrictedBody::unrestricted(&task)?,
     ] {
-        assert!(body.holders(SCHEMA, "/effort").is_empty());
+        assert_eq!(body.holders(SCHEMA, "/effort").len(), 0);
     }
 
     Ok(())

@@ -79,7 +79,8 @@ impl OperationsModule<'_> {
             });
 
         self.body_conversion(&names.result, &successes);
-        self.reply_conversion(&names.result, &successes);
+        self.reply_conversion(operation, &names.result, &successes);
+        self.refuse_unheld_rights(operation, at);
 
         Ok(())
     }

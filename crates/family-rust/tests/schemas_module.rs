@@ -1387,6 +1387,59 @@ fn two_resources_with_one_handler_trait_are_refused() -> TestResult {
 }
 
 #[test]
+fn a_right_on_a_reply_the_boundary_cannot_hold_to_is_refused() -> TestResult {
+    let output_right = |schema: &str, pointer: &str| {
+        json!([{
+            "schema": schema,
+            "pointer": pointer,
+            "right": "tasks.seeEffort",
+            "subject": { "source": { "in": "holderField", "name": "taskId" } },
+            "direction": "output",
+            "derivedFrom": {
+                "derivation": "access.fieldRights",
+                "from": [{ "layer": "api", "pointer": "/access" }]
+            }
+        }])
+    };
+
+    for (api, operation_id, right, code) in [
+        (
+            "tasks",
+            "updateTask",
+            output_right("UpdateTask", "/effort"),
+            "fieldRight.response.missing",
+        ),
+        (
+            "tasksResponses",
+            "updateNote",
+            output_right("Note", "/revision"),
+            "fieldRight.entityTag.unsupported",
+        ),
+    ] {
+        let ir = reference_ir_with(api, |document| {
+            *json_at_mut(operation_mut(document, operation_id)?, "/fieldRights")? = right;
+
+            Ok(())
+        })?;
+        let (_, refusals) = printed_operations(&ir)?;
+        let codes: Vec<&str> = refusals
+            .iter()
+            .filter(|refusal| {
+                refusal
+                    .operation
+                    .as_ref()
+                    .is_some_and(|operation| operation.as_str() == operation_id)
+            })
+            .map(|refusal| refusal.code.as_str())
+            .collect();
+
+        assert_eq!(codes, [code], "{operation_id}");
+    }
+
+    Ok(())
+}
+
+#[test]
 fn a_response_header_the_boundary_cannot_write_is_refused() -> TestResult {
     let without_version = reference_ir_with("tasksResponses", |document| {
         *json_at_mut(operation_mut(document, "updateNote")?, "/concurrency/field")? =
