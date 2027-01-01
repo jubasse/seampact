@@ -24,7 +24,13 @@ const GUESTS_TEST: &str = include_str!("compiled/guests.rs");
 const GUARDED_TEST: &str = include_str!("compiled/guarded.rs");
 /// Where the service serves its api, before the paths of the contract.
 const MOUNT: &str = "/tasks-service";
-const SERVED_OPERATIONS: [&str; 4] = ["health", "getDraft", "getPreferences", "payments"];
+const SERVED_OPERATIONS: [&str; 5] = [
+    "health",
+    "getDraft",
+    "getPreferences",
+    "payments",
+    "listChannels",
+];
 /// Those inside a scope; all but the first ask a right or a rule, or the right of a member of a body.
 const GUARDED_OPERATIONS: [&str; 7] = [
     "getChannel",
@@ -70,6 +76,26 @@ fn operation_named(operations: &[Value], id: &str) -> TestResult<Value> {
         .ok_or_else(|| format!("no operation {id}").into())
 }
 
+/// Makes `listChannels` clamp its limit, with a default and a maximum small enough to send more than.
+fn clamp_channel_pages(operations: &mut [Value]) -> TestResult {
+    let list = operations
+        .iter_mut()
+        .find(|operation| has_id(operation, "listChannels"))
+        .ok_or("no operation listChannels")?;
+
+    *json_at_mut(list, "/paging/defaultLimit")? = json!(2);
+    *json_at_mut(list, "/paging/maxLimit")? = json!(3);
+    *json_at_mut(list, "/paging/overLimit")? = json!("clamp");
+
+    // The compiler writes no maximum on the parameter of a clamped limit.
+    json_at_mut(list, "/params/query/1/type/refinements")?
+        .as_object_mut()
+        .and_then(|refinements| refinements.remove("maximum"))
+        .ok_or("no maximum on the limit of listChannels")?;
+
+    Ok(())
+}
+
 /// The operations the router serves, and three more: `into` on the path of `getDraft` under another parameter name,
 /// `clone` on that of `health`, and one with a long name.
 fn served_ir() -> TestResult<ContractIr> {
@@ -94,6 +120,7 @@ fn served_ir() -> TestResult<ContractIr> {
         let long_name = "l".repeat(LONGEST_OPERATION_NAME);
 
         *json_at_mut(&mut into, "/params/path/0/name")? = json!("draft");
+        clamp_channel_pages(operations)?;
         operations.push(into);
         operations.push(renamed(&health, "clone", "post", "/v1/health")?);
         operations.push(renamed(
@@ -688,9 +715,9 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
     let ir = reference_ir("tasks")?;
 
     for (operation, expected) in [
-        ("updateTask", &[][..]),
+        ("updateTask", &[] as &[&str]),
         ("createTask", &[]),
-        ("listChannels", &["paging"]),
+        ("listChannels", &[]),
         ("getDraft", &[]),
     ] {
         let codes: Vec<String> = refused_on(&ir, operation)?

@@ -11,6 +11,7 @@ use seampact_ir::{
     RefusedCredential, ValueSourceIn,
 };
 use seampact_json::pointer_segments;
+use seampact_plan::paging::paging_entry;
 use seampact_plan::server_forms::{
     Delivery, FormArrival, FormRelease, OPERATION_FIX, PendingForm, Refusals, is_signed,
     refuse_after_one_zero_members, refuse_waiting_members,
@@ -21,11 +22,7 @@ use super::access_steps::{AccessPlan, AccessStep};
 use super::open_variant::open_variant;
 
 /// The members the router has no step for yet that the other native targets refuse too.
-const WAITING_MEMBERS: [FormRelease; 4] = [
-    FormRelease {
-        form: PendingForm::Paging,
-        arrival: FormArrival::Later(Delivery::LaterRelease),
-    },
+const WAITING_MEMBERS: [FormRelease; 3] = [
     FormRelease {
         form: PendingForm::Cache,
         arrival: FormArrival::Later(Delivery::LaterRelease),
@@ -67,6 +64,18 @@ pub(super) struct PlannedRoute<'run> {
     /// Whether a retry with the same idempotency key gets the reply of the first request.
     pub(super) is_idempotent: bool,
     pub(super) takes_input_rules: bool,
+    /// What a list with a limit serves in place of the one sent, or of none.
+    pub(super) served_limit: Option<ServedLimit>,
+}
+
+/// The limit a list serves its handler and its page, where it is not the one sent.
+pub(super) struct ServedLimit {
+    /// The query parameter that carries the limit.
+    pub(super) param: String,
+    /// Served when none was sent.
+    pub(super) default_limit: Option<i64>,
+    /// Served for a larger one.
+    pub(super) clamped_limit: Option<i64>,
 }
 
 impl PlannedRoute<'_> {
@@ -158,6 +167,31 @@ pub(super) fn planned_route<'run>(
             .is_some_and(|concurrency| concurrency.version.r#in == ValueSourceIn::Header),
         is_idempotent: matches!(operation.idempotency, Some(Idempotency::Derived(_))),
         takes_input_rules: takes_input_rules(operation),
+        served_limit: served_limit(ir, operation, at, refusals),
+    })
+}
+
+fn served_limit(
+    ir: &ContractIr,
+    operation: &Operation,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> Option<ServedLimit> {
+    let mut found = Vec::new();
+    let paging = paging_entry(ir, operation, at, &mut found);
+
+    refusals.add_at_free_places(found);
+
+    let paging = paging?;
+
+    if paging.default_limit.is_none() && paging.clamped_limit.is_none() {
+        return None;
+    }
+
+    Some(ServedLimit {
+        param: paging.limit_param?,
+        default_limit: paging.default_limit,
+        clamped_limit: paging.clamped_limit,
     })
 }
 
