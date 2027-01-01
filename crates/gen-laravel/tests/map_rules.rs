@@ -49,6 +49,10 @@ fn schema(id: &str, kind: &str, (member, held): (&str, Value)) -> Value {
 
 // The create task body with the given members added, and the schemas they name.
 fn create_task_request(members: Vec<Value>, schemas: Vec<Value>) -> TestResult<String> {
+    create_task_request_of(&create_task_document(members, schemas)?)
+}
+
+fn create_task_document(members: Vec<Value>, schemas: Vec<Value>) -> TestResult<Value> {
     let mut document: Value = serde_json::from_str(&std::fs::read_to_string(PACK_IR)?)?;
 
     document
@@ -71,6 +75,10 @@ fn create_task_request(members: Vec<Value>, schemas: Vec<Value>) -> TestResult<S
         declared.insert(id, added);
     }
 
+    Ok(document)
+}
+
+fn create_task_request_of(document: &Value) -> TestResult<String> {
     let ir = ContractIr::from_json_text(&document.to_string())?;
     let everything = ArtefactSet::new([
         "bootCheck".to_owned(),
@@ -184,6 +192,55 @@ fn a_map_that_holds_itself_is_refused() -> TestResult {
 
     assert!(
         failure.to_string().contains("schema.recursive"),
+        "{failure}"
+    );
+
+    Ok(())
+}
+
+// The PHP runtime asks a right on an input member at the top level only, so a restricted member
+// below a map must be refused by name and never generated.
+#[test]
+fn a_restricted_input_member_below_a_map_is_refused() -> TestResult {
+    let mut document = create_task_document(
+        vec![property("byName", reference("ByName"))],
+        vec![
+            schema("ByName", "map", ("values", reference("Item"))),
+            schema(
+                "Item",
+                "object",
+                ("properties", json!([property("x/y", string_type())])),
+            ),
+        ],
+    )?;
+    let operations = document
+        .get_mut("operations")
+        .and_then(Value::as_array_mut)
+        .ok_or("the fixture has no operations")?;
+    let create_task = operations
+        .iter_mut()
+        .find(|operation| operation.get("id") == Some(&json!("createTask")))
+        .ok_or("the fixture has no createTask operation")?;
+
+    create_task
+        .get_mut("fieldRights")
+        .and_then(Value::as_array_mut)
+        .ok_or("createTask has no field rights")?
+        .push(json!({
+            "schema": "CreateTask", "pointer": "/byName/*/x~1y", "right": "tasks.read",
+            "direction": "input", "inputPolicy": "reject",
+            "derivedFrom": {
+                "derivation": "fieldRight.restricted",
+                "from": [{ "layer": "api", "pointer": "/access" }],
+            },
+        }));
+
+    let Err(failure) = create_task_request_of(&document) else {
+        return Err("a restricted member below a map was generated".into());
+    };
+
+    assert!(
+        failure.to_string().contains("fieldRight.nestedPointer"),
         "{failure}"
     );
 
