@@ -305,5 +305,10 @@ function isHiddenWithoutDecision(
 
   const subjectId = Object.hasOwn(holder, source.name) ? holder[source.name] : undefined;
 
-  return subjectId === undefined || subjectId === null;
+  return !isSubjectId(subjectId);
+}
+
+// A subject id is a text or a whole number.
+function isSubjectId(value: unknown): boolean {
+  return typeof value === "string" || Number.isInteger(value);
 }

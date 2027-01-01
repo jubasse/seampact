@@ -266,6 +266,14 @@ describe("a restricted output field in doubt", () => {
   test.each([
     ["absent", { id: "a", effort: 3 }, { id: "a" }],
     ["null", { id: "a", ownerId: null, effort: 3 }, { id: "a", ownerId: null }],
+    ["a boolean", { id: "a", ownerId: true, effort: 3 }, { id: "a", ownerId: true }],
+    ["an array", { id: "a", ownerId: ["me"], effort: 3 }, { id: "a", ownerId: ["me"] }],
+    [
+      "an object",
+      { id: "a", ownerId: { value: "me" }, effort: 3 },
+      { id: "a", ownerId: { value: "me" } },
+    ],
+    ["a number with a fraction", { id: "a", ownerId: 1.5, effort: 3 }, { id: "a", ownerId: 1.5 }],
   ])(
     "a holder whose subject id is %s loses it, and the right is not asked",
     async (_id, holder, visible) => {
@@ -277,6 +285,13 @@ describe("a restricted output field in doubt", () => {
       expect(askedIds).toEqual([]);
     },
   );
+
+  test("an integer subject id is a subject", async () => {
+    const { state, askedIds } = recordingState([effortRight("/effort", "Task")], () => true);
+
+    expect(await bodyOf(state, { ...task, ownerId: 7 })).toEqual({ ...task, ownerId: 7 });
+    expect(askedIds).toEqual([7]);
+  });
 
   test("a subject id that a first right hides takes the fields it decides with it", async () => {
     const { state, askedIds } = recordingState(
