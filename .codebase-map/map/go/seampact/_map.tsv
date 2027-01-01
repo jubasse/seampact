@@ -140,6 +140,8 @@ sym	go/seampact/decimal.go	powerOfTenModulo	function	private	2
 sym	go/seampact/decimal.go	shortestDecimal	function	private	2	shortestDecimal is the shortest decimal that reads back to the double; it is false for what is not a finite number.
 file	go/seampact/decision_request.go	
 sym	go/seampact/decision_request.go	FieldDirection	type	export	3	FieldDirection is the body that holds a guarded field.
+sym	go/seampact/decision_request.go	FieldInput	constant	export	2	FieldInput is a field of the request's body.
+sym	go/seampact/decision_request.go	FieldOutput	constant	export	2	FieldOutput is a field of the reply's body.
 sym	go/seampact/decision_request.go	Purpose	struct	export	2	Purpose is why the boundary asks a right.
 sym	go/seampact/decision_request.go	ThrottleBucket	struct	export	2	ThrottleBucket is what a throttle rule counts a request in.
 file	go/seampact/digest.go	
