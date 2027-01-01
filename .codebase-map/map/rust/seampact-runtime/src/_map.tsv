@@ -20,6 +20,26 @@ sym	rust/seampact-runtime/src/boot_check.rs	is_port	function	private	2	Whether t
 sym	rust/seampact-runtime/src/boot_check.rs	origin_problem	function	private	2	
 sym	rust/seampact-runtime/src/boot_check.rs	release_numbers	function	private	2	The numbers of a `major.minor.patch`; none for a prerelease.
 sym	rust/seampact-runtime/src/boot_check.rs	serves_version	function	private	2	
+file	rust/seampact-runtime/src/cache_reply.rs	The cache of a success: its `Cache-Control`, `Vary` and `ETag`, and the 304 of a reply the caller still holds.
+sym	rust/seampact-runtime/src/cache_reply.rs	ANY_TAG	constant	private		
+sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract	struct	pub		What the contract says of the cache of an operation's successes.
+sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.append_cache_headers	method	private	3	
+sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.entity_tag	method	private	2	
+sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.for_anonymous	method	pub		The same with the `Cache-Control` of an anonymous caller.
+sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.for_identified	method	pub		The same with the `Cache-Control` of an identified caller.
+sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.held_tag	method	private	3	The tag of the reply when the request says the caller holds it, so that a 304 answers.
+sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.new	method	pub		A cache with that kind of tag, and neither `Cache-Control` nor `Vary`.
+sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.reply	method	pub	9	The success as it goes out: with its cache headers, or the 304 when the request names its tag.
+sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.varying_on	method	pub		The same with the value of `Vary`, the names joined with `, `.
+sym	rust/seampact-runtime/src/cache_reply.rs	CallerKind	enum	pub		Who asks, for the choice of `Cache-Control`.
+sym	rust/seampact-runtime/src/cache_reply.rs	ETAG	constant	private		
+sym	rust/seampact-runtime/src/cache_reply.rs	EntityTag	enum	private		The tag of one reply.
+sym	rust/seampact-runtime/src/cache_reply.rs	IF_NONE_MATCH	constant	private		
+sym	rust/seampact-runtime/src/cache_reply.rs	NOT_MODIFIED_STATUS	constant	private		
+sym	rust/seampact-runtime/src/cache_reply.rs	ReplyTag	enum	pub		Where the `ETag` of a success comes from, and whether `If-None-Match` can answer it with a 304.
+sym	rust/seampact-runtime/src/cache_reply.rs	TAG_SEPARATOR	constant	private		
+sym	rust/seampact-runtime/src/cache_reply.rs	WEAK_PREFIX	constant	private		
+sym	rust/seampact-runtime/src/cache_reply.rs	names_tag	function	private	2	Whether an `If-None-Match` value names the tag, by the weak comparison.
 file	rust/seampact-runtime/src/canonical_json.rs	JSON text as `JSON.stringify` writes it with object members sorted, the text every digest reads.
 sym	rust/seampact-runtime/src/canonical_json.rs	CanonicalInput	enum	pub(crate)		What a digest reads, borrowed: a request's body may be large.
 sym	rust/seampact-runtime/src/canonical_json.rs	CanonicalInput.from	method	public	2	
@@ -312,6 +332,7 @@ file	rust/seampact-runtime/src/lib.rs	The framework-neutral steps the seampact R
 sym	rust/seampact-runtime/src/lib.rs	VERSION	constant	pub		This crate's version.
 sym	rust/seampact-runtime/src/lib.rs	body_proofs	module	private		
 sym	rust/seampact-runtime/src/lib.rs	boot_check	module	private		
+sym	rust/seampact-runtime/src/lib.rs	cache_reply	module	private		
 sym	rust/seampact-runtime/src/lib.rs	canonical_json	module	private		
 sym	rust/seampact-runtime/src/lib.rs	content_coding	module	private		
 sym	rust/seampact-runtime/src/lib.rs	contract_params	module	private		
@@ -456,10 +477,12 @@ sym	rust/seampact-runtime/src/reply.rs	CLIENT_ERROR_STATUS	constant	pub(crate)		
 sym	rust/seampact-runtime/src/reply.rs	Reply	struct	pub		A reply ready to send: its status, its header fields and the bytes of its body.
 sym	rust/seampact-runtime/src/reply.rs	Reply.body	method	pub	7	The bytes of the body, empty when the reply has none.
 sym	rust/seampact-runtime/src/reply.rs	Reply.fmt	method	public	3	
-sym	rust/seampact-runtime/src/reply.rs	Reply.headers	method	pub	5	The header fields, in the order they are sent.
+sym	rust/seampact-runtime/src/reply.rs	Reply.headers	method	pub	6	The header fields, in the order they are sent.
 sym	rust/seampact-runtime/src/reply.rs	Reply.into_parts	method	pub		The status, the header fields and the body, to build the framework's own reply.
 sym	rust/seampact-runtime/src/reply.rs	Reply.new	method	pub(crate)		
+sym	rust/seampact-runtime/src/reply.rs	Reply.page_headers	method	pub(crate)		The header fields the paging style wrote: the only ones of the reply a 304 keeps.
 sym	rust/seampact-runtime/src/reply.rs	Reply.status	method	pub	7	The HTTP status.
+sym	rust/seampact-runtime/src/reply.rs	Reply.with_page_headers	method	pub(crate)		The same, whose last `page_header_count` header fields are those of its page.
 sym	rust/seampact-runtime/src/reply.rs	SERVER_ERROR_STATUS	constant	pub(crate)		
 file	rust/seampact-runtime/src/request.rs	Step 1 of the check order: the raw request read as the contract writes it.
 sym	rust/seampact-runtime/src/request.rs	DecodedRequest	struct	pub	3	A request as the contract's types write it, not validated yet.

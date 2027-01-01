@@ -17,6 +17,8 @@ pub struct Reply {
     status: u16,
     headers: Headers,
     body: Vec<u8>,
+    /// How many of the last header fields the paging style wrote.
+    page_header_count: usize,
 }
 
 impl Reply {
@@ -25,7 +27,23 @@ impl Reply {
             status,
             headers,
             body,
+            page_header_count: 0,
         }
+    }
+
+    /// The same, whose last `page_header_count` header fields are those of its page.
+    pub(crate) const fn with_page_headers(mut self, page_header_count: usize) -> Self {
+        self.page_header_count = page_header_count;
+
+        self
+    }
+
+    /// The header fields the paging style wrote: the only ones of the reply a 304 keeps.
+    pub(crate) fn page_headers(&self) -> impl Iterator<Item = (&str, &[u8])> {
+        let fields = self.headers.iter();
+        let others = fields.len().saturating_sub(self.page_header_count);
+
+        fields.skip(others)
     }
 
     /// The HTTP status.

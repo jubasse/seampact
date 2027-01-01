@@ -121,6 +121,8 @@ impl PageContract {
         let mut fields = Headers::from_iter([("content-type", self.media)]);
 
         fields.extend(headers);
+        let field_count_before_page = fields.iter().len();
+
         self.append_page_headers(&mut fields, &slots)?;
 
         if !relations.is_empty() {
@@ -129,7 +131,9 @@ impl PageContract {
 
         check_sendable(&fields)?;
 
-        Ok(Reply::new(self.status, fields, body))
+        let page_header_count = fields.iter().len() - field_count_before_page;
+
+        Ok(Reply::new(self.status, fields, body).with_page_headers(page_header_count))
     }
 
     fn sent_limit<'query>(&self, query: &'query Map<String, Value>) -> Option<&'query Value> {
