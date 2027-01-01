@@ -712,7 +712,11 @@ func readTaskQuery(at seampact.Cursor) schemas.TaskQuery {
 	}
 
 	if member, isPresent := object.Optional("text"); isPresent {
-		value.Text = new(member.Text(ruleMaxLength200))
+		value.Text = seampact.Null[string]()
+
+		if !member.IsNull() {
+			value.Text = seampact.Some(member.Text(ruleMaxLength200))
+		}
 	}
 
 	if member, isPresent := object.Optional("states"); isPresent {
@@ -822,7 +826,7 @@ func vetUserPrincipal(at seampact.Cursor) schemas.UserPrincipal {
 		value.UserID = member.Text(ruleUUID)
 	}
 
-	if member, isPresent := object.Optional("deputyId"); isPresent {
+	if member, isPresent := object.Required("deputyId"); isPresent && !member.IsNull() {
 		value.DeputyID = new(member.Text())
 	}
 

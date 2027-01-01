@@ -415,10 +415,10 @@ fn clamp_the_limit(document: &mut Value, id: &str) -> TestResult {
     Ok(())
 }
 
-/// Lets a caller send null for the member of `createTask` a right restricts.
-fn accept_no_effort(document: &mut Value) -> TestResult {
-    for property in json_items_at_mut(document, "/schemas/CreateTask/properties")? {
-        if property["name"] == "effort" {
+/// Accepts null for the member `name` of `schema`.
+fn accept_null(document: &mut Value, schema: &str, name: &str) -> TestResult {
+    for property in json_items_at_mut(document, &format!("/schemas/{schema}/properties"))? {
+        if property["name"] == name {
             json_at_mut(property, "/type")?["nullable"] = json!(true);
         }
     }
@@ -518,9 +518,10 @@ fn bind(document: &mut Value, id: &str, from: &Value, to: &str) -> TestResult {
 fn bind_the_caller(document: &mut Value) -> TestResult {
     json_items_at_mut(document, "/schemas/UserPrincipal/properties")?.push(property(
         "deputyId",
-        &text(),
-        &json!({ "optional": true }),
+        &with_members(text(), &json!({ "nullable": true })),
+        &json!({}),
     ));
+    accept_null(document, "TaskQuery", "text")?;
 
     bind(
         document,
@@ -590,7 +591,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
         *json_at_mut(draft, "/responses/0/body")? = reference("Key");
         add_header_version(document, "deleteDraft")?;
         clamp_the_limit(document, "listTasks")?;
-        accept_no_effort(document)?;
+        accept_null(document, "CreateTask", "effort")?;
         import_tasks(document)?;
         add_proof(document, "updateTask")?;
         add_proof_beside_a_union(document)?;

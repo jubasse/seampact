@@ -44,8 +44,8 @@ func TestABoundValueIsThatOfTheCaller(t *testing.T) {
 	}
 }
 
-func TestABoundValueAbsentOnOneSideNeverMatches(t *testing.T) {
-	deputy := "deputy-1"
+func TestABoundValueAbsentOrNullOnOneSideNeverMatches(t *testing.T) {
+	deputy, unnamedDeputy := "deputy-1", ""
 
 	for name, each := range map[string]struct {
 		query    string
@@ -56,13 +56,18 @@ func TestABoundValueAbsentOnOneSideNeverMatches(t *testing.T) {
 		"both theirs":                     {"&note=" + userID, `{"text":"deputy-1"}`, &deputy, true},
 		"an optional member that differs": {"&note=" + userID, `{"text":"deputy-2"}`, &deputy, false},
 		"an optional member not sent":     {"&note=" + userID, `{}`, &deputy, false},
-		"a member the caller lacks":       {"&note=" + userID, `{"text":"deputy-1"}`, nil, false},
-		"a member the caller lacks, sent empty": {
+		"an optional member sent as null": {"&note=" + userID, `{"text":null}`, &deputy, false},
+		"a null that reads as an empty text": {
+			"&note=" + userID, `{"text":null}`, &unnamedDeputy, false,
+		},
+		"a member null for the caller": {"&note=" + userID, `{"text":"deputy-1"}`, nil, false},
+		"a member null for the caller, sent empty": {
 			"&note=" + userID, `{"text":""}`, nil, false,
 		},
-		"a member absent on both sides": {"&note=" + userID, `{}`, nil, false},
-		"a parameter that differs":      {"&note=" + otherUserID, `{"text":"deputy-1"}`, &deputy, false},
-		"a parameter not sent":          {"", `{"text":"deputy-1"}`, &deputy, false},
+		"a member null for the caller and not sent": {"&note=" + userID, `{}`, nil, false},
+		"a member null on both sides":               {"&note=" + userID, `{"text":null}`, nil, false},
+		"a parameter that differs":                  {"&note=" + otherUserID, `{"text":"deputy-1"}`, &deputy, false},
+		"a parameter not sent":                      {"", `{"text":"deputy-1"}`, &deputy, false},
 	} {
 		t.Run(name, func(t *testing.T) {
 			hooks := &scriptedHooks{authenticateUser: func() (*schemas.UserPrincipal, error) {

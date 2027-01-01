@@ -874,7 +874,7 @@ func (value *SearchTasksInput) check(c *http.Request, x *seampact.Exchange, hook
 		return x.Invalid(issues)
 	}
 
-	if value.Body.Text == nil || value.Principal.DeputyID == nil || *value.Body.Text != *value.Principal.DeputyID {
+	if sent, isSent := value.Body.Text.Get(); !isSent || value.Principal.DeputyID == nil || sent != *value.Principal.DeputyID {
 		return APIForbiddenError{}
 	}
 

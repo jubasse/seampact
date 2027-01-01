@@ -297,8 +297,8 @@ type Task struct {
 
 // TaskQuery is the schema TaskQuery of the contract.
 type TaskQuery struct {
-	Text   *string     `json:"text,omitzero"`
-	States []TaskState `json:"states,omitzero"`
+	Text   seampact.Optional[string] `json:"text,omitzero"`
+	States []TaskState               `json:"states,omitzero"`
 }
 
 // TaskSearchResult is the schema TaskSearchResult of the contract.
@@ -324,7 +324,7 @@ type UpdateTask struct {
 // UserPrincipal is the schema UserPrincipal of the contract.
 type UserPrincipal struct {
 	UserID   string  `json:"userId"`
-	DeputyID *string `json:"deputyId,omitzero"`
+	DeputyID *string `json:"deputyId"`
 }
 
 // Visitor is the schema Visitor of the contract.
