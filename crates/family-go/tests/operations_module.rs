@@ -1383,6 +1383,32 @@ fn the_members_no_step_writes_are_refused_by_name() -> TestResult {
     Ok(())
 }
 
+#[test]
+fn a_query_parameter_sent_in_another_style_than_form_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        answer_every_written_form(document)?;
+        reject_stripped_fields(document)?;
+
+        let wire = json_at_mut(
+            operation_mut(document, "listTasks")?,
+            "/params/query/0/wire",
+        )?;
+
+        wire["style"] = json!("deepObject");
+
+        Ok(())
+    })?;
+    let (_, refusals) = printed(&ir)?;
+    let places = refused_places(&refusals);
+
+    assert!(
+        places.contains(&"listTasks wire query.wire.unsupported".to_owned()),
+        "{places:?}"
+    );
+
+    Ok(())
+}
+
 /// Adds to the operation `id` and to the api each member of the contract the family writes nothing of.
 fn add_the_members_no_step_writes(document: &mut Value, id: &str) -> TestResult {
     let operation = operation_mut(document, id)?;

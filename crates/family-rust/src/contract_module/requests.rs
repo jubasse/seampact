@@ -6,7 +6,7 @@ use seampact_plan::routes::{
 };
 use seampact_plan::server_forms::{Delivery, placeholder_wire_name};
 use seampact_plan::{
-    JSON_MEDIA_TYPE, QueryListWire, query_list_wire_of, refusal_code, refuse_brackets_query_list,
+    JSON_MEDIA_TYPE, QueryListWire, query_list_wire_of, refusal_code, refuse_query_wire,
 };
 use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
 
@@ -16,7 +16,6 @@ use crate::rust_expression::Expression;
 
 /// What a path cannot hold as text: a parameter's braces, or what ends a path.
 const PATH_SYNTAX: [char; 4] = ['{', '}', '?', '#'];
-const FORM_STYLE: &str = "form";
 const TEXT_DECODING: &str = "ScalarDecoding::Text";
 const NUMBER_DECODING: &str = "ScalarDecoding::Number";
 const BOOLEAN_DECODING: &str = "ScalarDecoding::Boolean";
@@ -170,19 +169,12 @@ impl ContractModule<'_> {
             return rule(&param.name, one(scalar_decoding(&param.r#type)));
         };
         let wire_at = at.below(&["wire"]);
-        let is_list = wire.kind == QueryWireKind::List;
 
-        if is_list && wire.brackets {
-            self.refusals
-                .add_at_free_places(vec![refuse_brackets_query_list(&wire_at)]);
-        } else if wire.style.as_str() != FORM_STYLE {
-            self.refusals
-                .add_at_free_places(vec![refuse_not_generated_yet(
-                    NotGeneratedForm::QueryWire,
-                    &format!("The query wire form of '{}'", param.name),
-                    &wire_at,
-                )]);
-        }
+        self.refusals.add_at_free_places(
+            refuse_query_wire(param, wire, &wire_at)
+                .into_iter()
+                .collect(),
+        );
 
         let decoding = match &wire.kind {
             QueryWireKind::List => {

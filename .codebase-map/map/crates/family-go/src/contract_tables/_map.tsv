@@ -30,11 +30,11 @@ sym	crates/family-go/src/contract_tables/refusals.rs	refusal_value	function	priv
 sym	crates/family-go/src/contract_tables/refusals.rs	role_data	function	private	2	The names of what the runtime knows of a refusal of `role`, which the parameters of its code may read.
 file	crates/family-go/src/contract_tables/requests.rs	The request of an operation: its path template, its declared parameters and its body.
 sym	crates/family-go/src/contract_tables/requests.rs	ContractTables.parameter	method	private	3	
-sym	crates/family-go/src/contract_tables/requests.rs	ContractTables.query_list_form	method	private	2	
 sym	crates/family-go/src/contract_tables/requests.rs	ContractTables.request	method	pub(super)	4	The request of `operation`; `read_headers` are the headers its other contracts read, which it may not declare.
 sym	crates/family-go/src/contract_tables/requests.rs	ParameterPlace	enum	private		Where a request holds a parameter, which tells how it writes its name and a list.
 sym	crates/family-go/src/contract_tables/requests.rs	percent_encoded_template	function	pub(super)	2	`path` with its texts as a client sends them; a `{name}` placeholder is left as it is.
 sym	crates/family-go/src/contract_tables/requests.rs	push_percent_encoded	function	private	3	
+sym	crates/family-go/src/contract_tables/requests.rs	query_list_form	function	private	2	
 sym	crates/family-go/src/contract_tables/requests.rs	undeclared_headers	function	private	2	The parameters of the headers of `read_headers` that no parameter of `declared` names, each one text.
 file	crates/family-go/src/contract_tables/responses.rs	The values of the successes of an operation.
 sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.envelope_entries	method	private	2	The format's envelope of the body of `response`, empty when the payload is the body.

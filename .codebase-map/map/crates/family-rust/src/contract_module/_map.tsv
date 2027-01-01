@@ -23,7 +23,6 @@ sym	crates/family-rust/src/contract_module/requests.rs	ContractModule.path_templ
 sym	crates/family-rust/src/contract_module/requests.rs	ContractModule.query_rule	method	private	2	How the query parameter `param`, found at `at`, is read.
 sym	crates/family-rust/src/contract_module/requests.rs	ContractModule.refuse_segments	method	pub(super)		Refuses the path segments no request can be matched with.
 sym	crates/family-rust/src/contract_module/requests.rs	ContractModule.request	method	pub(super)	4	Writes how the request of `operation` is read.
-sym	crates/family-rust/src/contract_module/requests.rs	FORM_STYLE	constant	private		
 sym	crates/family-rust/src/contract_module/requests.rs	NUMBER_DECODING	constant	private		
 sym	crates/family-rust/src/contract_module/requests.rs	PATH_FORMS	constant	private		A segment that mixes a parameter and text has no form in the runtime.
 sym	crates/family-rust/src/contract_module/requests.rs	PATH_SYNTAX	constant	private		What a path cannot hold as text: a parameter's braces, or what ends a path.

@@ -82,8 +82,10 @@ sym	crates/plan/src/lib.rs	validators	module	pub
 file	crates/plan/src/mounted_base_paths.rs	The base paths a server serves an api under.
 sym	crates/plan/src/mounted_base_paths.rs	mounted_base_paths	function	pub		The api's mounted base paths, in surface order, each once; an api without a prefix or mount gives `""`.
 file	crates/plan/src/not_generated_forms.rs	The wire forms the fetch client and the Node servers both refuse by name, so one form gets one code and message.
+sym	crates/plan/src/not_generated_forms.rs	FORM_STYLE	constant	private		The only style of a query parameter a server reads.
 sym	crates/plan/src/not_generated_forms.rs	NOT_GENERATED_SHAPES	constant	private		A file download and a redirect bypass the format (ADR 0004 section 8); no generated code answers either yet.
 sym	crates/plan/src/not_generated_forms.rs	refuse_brackets_query_list	function	pub		The refusal of a query list sent as `name[]`, at the query param's wire.
+sym	crates/plan/src/not_generated_forms.rs	refuse_query_wire	function	pub		The refusal of a query `param` sent in a `wire` form no server reads, found at `wire_location`.
 sym	crates/plan/src/not_generated_forms.rs	refuse_response_shape	function	pub		The refusal of a response shape the target does not serve: by name when known, else as an unknown value.
 file	crates/plan/src/paging.rs	A list's paging style as the boundary runtime renders it (its `PagingEntry`, ADR 0002 section 14).
 sym	crates/plan/src/paging.rs	PageLink	struct	pub	2	A `Link` relation a paging style writes, from a URL role.

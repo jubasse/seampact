@@ -35,7 +35,9 @@ pub use inconsistent_ir::{
     refuse_undeclared_enum, refuse_undeclared_error_code, refuse_undeclared_schema,
 };
 pub use mounted_base_paths::mounted_base_paths;
-pub use not_generated_forms::{refuse_brackets_query_list, refuse_response_shape};
+pub use not_generated_forms::{
+    refuse_brackets_query_list, refuse_query_wire, refuse_response_shape,
+};
 pub use query_list_wire::{QueryListWire, query_list_wire_of};
 pub use schema_direction::SchemaDirection;
 pub use type_script_identifier::{internal_naming_error, type_script_identifier};

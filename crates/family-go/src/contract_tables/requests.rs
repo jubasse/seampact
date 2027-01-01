@@ -3,9 +3,9 @@
 use std::fmt::Write;
 
 use indexmap::IndexSet;
-use seampact_ir::{Operation, Param, QueryWireKind, ScalarType, TypeUse};
+use seampact_ir::{Operation, Param, ScalarType, TypeUse};
 use seampact_plan::server_forms::param_location;
-use seampact_plan::{QueryListWire, query_list_wire_of, refuse_brackets_query_list};
+use seampact_plan::{QueryListWire, query_list_wire_of, refuse_query_wire};
 use seampact_target::IrLocation;
 
 use super::ContractTables;
@@ -122,9 +122,16 @@ impl ContractTables<'_, '_> {
             }
         }
 
+        if let (ParameterPlace::Query, Some(wire)) = (place, &param.wire) {
+            let refusal = refuse_query_wire(param, wire, &at.below(&["wire"]));
+
+            self.refusals
+                .add_at_free_places(refusal.into_iter().collect());
+        }
+
         if is_list {
             let form = match place {
-                ParameterPlace::Query => self.query_list_form(param, at),
+                ParameterPlace::Query => query_list_form(param),
                 ParameterPlace::Path | ParameterPlace::Header => "seampact.CommaList",
             };
 
@@ -133,21 +140,12 @@ impl ContractTables<'_, '_> {
 
         one_line_value("", &entries)
     }
+}
 
-    fn query_list_form(&mut self, param: &Param, at: &IrLocation) -> &'static str {
-        let Some(wire) = &param.wire else {
-            return "seampact.RepeatedList";
-        };
-
-        if wire.kind == QueryWireKind::List && wire.brackets {
-            self.refusals
-                .add_at_free_places(vec![refuse_brackets_query_list(&at.below(&["wire"]))]);
-        }
-
-        match query_list_wire_of(wire) {
-            QueryListWire::RepeatedList => "seampact.RepeatedList",
-            QueryListWire::List => "seampact.CommaList",
-        }
+fn query_list_form(param: &Param) -> &'static str {
+    match param.wire.as_ref().map(query_list_wire_of) {
+        None | Some(QueryListWire::RepeatedList) => "seampact.RepeatedList",
+        Some(QueryListWire::List) => "seampact.CommaList",
     }
 }
 

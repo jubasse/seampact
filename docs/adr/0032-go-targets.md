@@ -302,6 +302,7 @@ The steps are ADR 0012's. What each framework does to them:
 | Idempotency | replay or claim | none; every store call outlives the request's context ("Idempotency") |
 | 8b. App rules | `InputRules`, "App input rules" below | none |
 | 9. Handler | the interface method | `c.Request().Context()` on echo, `c.Request.Context()` on gin, read after the hooks; `*gin.Context` has a nil `Done` |
+| 9b. Rights of the reply | asks each restricted member of the reply, each question in a context the client cannot end, with the 5 seconds of a store call | sets that context on the framework's request, then gives the handler's back |
 | 10. Response | projection, encoding, headers, one write | app middleware or a hook, which holds the context, may already have written: the boundary then writes nothing and reports it ("Replies and errors") |
 
 The core answers these refusals, never the handler:
@@ -309,6 +310,8 @@ The core answers these refusals, never the handler:
 - A write that reads its version from a header gets the `preconditionRequired` role (428) when the header is missing or empty, before any issue of its input is reported. `*` in `If-Match` counts as missing. An `If-Match` that is not one entity tag can match no version: that is the `preconditionFailed` role (412). A weak tag is accepted. The handler gets the version without its quotes, as does the request fingerprint, compares it with the stored one, and returns the contract's error for a stale one.
 - A restricted member of the body sent without its right gets the denial of `DecideRight<Name>`. When the operation's `forbidden` role has the same code, the core adds the parameters the contract writes for it, such as the member's pointer; they win over the denial's own.
 - A restricted member of the reply is asked for once the handler answered, for each object that has it, `null` included, with `Purpose.Direction` set to `FieldOutput` and the object's own id as `SubjectID`. A denial, or an object without the text its right is asked of, makes the member absent, never `null`, and is not an error for the client. A caller without a principal loses the member and the hook is not asked, unless the right is open to guests (`guest`). A hook that fails gives a 500: nothing of the reply goes out and the idempotency key is released. A replay asks nothing and an `ETag` is that of the bytes left. The value of the handler is never changed. The hook is asked with the caller as it was before the handler ran; `Value` of a resolved scope is the app's own and cannot be copied.
+- A hook asked before the handler runs in the context of the framework's request, which ends with the client. A hook asked of the reply does not: the handler has succeeded, and a question stopped by a disconnect would release the idempotency key, so a retry would write twice. What a hook leaves in the context reaches the next question, and the middleware around the operation finds the context of the handler again.
+- A success whose body holds a restricted member, at any depth, never answers 304 from a tag of its version, the one `If-Match` needs: two callers with other rights hold the same tag for two bodies. It is a 200 with the body, and the tag stays on it. A tag of the bytes keeps its 304, since they are the bytes after the rights.
 
 ### Idempotency
 
@@ -474,6 +477,7 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | both | an output path `./...` skips | `out.package.unsupported` | `outDir: internal/generated` |
 | both | two identifiers equal in one package, struct or interface ("Names and format") | `name.collision` | rename one |
 | both | a member or a union tag whose wire name holds a comma, a quote, a backtick or a backslash, or is `-`: `encoding/json/v2` cannot read it in a tag | `member.name.unsupported` | rename the member |
+| both | a query parameter whose wire style is not `form`, such as an object under `conventions.query.objects: deepObject` | `query.wire.unsupported` | declare its members as parameters of their own |
 | both | an object that leads back to itself through required members alone: no JSON satisfies it | `schema.recursion.endless` | make one optional, nullable or a list |
 | both | a pattern past a limit of `regexp`, which would panic at the app's start: more than 1000 repetitions, those within each other multiplied (`(?:a{32}){32}`), more than 250 groups within each other, or a program of more than 128 MiB | `scalar.pattern.unsupported` | repeat less |
 | both | an identity whose principal has `variants`, until a later release writes the interface | `principal.variants.unsupported` | leave the operations that use it out of `operations` |
