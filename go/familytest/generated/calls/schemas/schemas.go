@@ -198,8 +198,9 @@ type Channel struct {
 
 // CreateTask is the schema CreateTask of the contract.
 type CreateTask struct {
-	Title  string                   `json:"title"`
-	Effort seampact.Optional[int64] `json:"effort,omitzero"`
+	Title    string                   `json:"title"`
+	Effort   seampact.Optional[int64] `json:"effort,omitzero"`
+	Planning *Planning                `json:"planning,omitzero"`
 }
 
 // Draft is the schema Draft of the contract.
@@ -261,6 +262,11 @@ type PaymentEvent struct {
 	ID   string         `json:"id"`
 	Type string         `json:"type"`
 	Data jsontext.Value `json:"data"`
+}
+
+// Planning is the schema Planning of the contract.
+type Planning struct {
+	Effort *int64 `json:"effort,omitzero"`
 }
 
 // Preferences is the schema Preferences of the contract.

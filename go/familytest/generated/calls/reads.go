@@ -709,7 +709,11 @@ func readCreateTask(at seampact.Cursor) schemas.CreateTask {
 		}
 	}
 
-	object.RefuseUnknown("title", "effort")
+	if member, isPresent := object.Optional("planning"); isPresent {
+		value.Planning = new(readPlanning(member))
+	}
+
+	object.RefuseUnknown("title", "effort", "planning")
 
 	return value
 }
@@ -899,6 +903,24 @@ func readArchiveTask(at seampact.Cursor, beside ...string) schemas.ArchiveTask {
 	}
 
 	object.RefuseUnknown(append(beside, "reason", "expectedVersion")...)
+
+	return value
+}
+
+// readPlanning checks a Planning of a request and converts it.
+func readPlanning(at seampact.Cursor) schemas.Planning {
+	var value schemas.Planning
+
+	object, isObject := at.Object()
+	if !isObject {
+		return value
+	}
+
+	if member, isPresent := object.Optional("effort"); isPresent {
+		value.Effort = new(member.Integer())
+	}
+
+	object.RefuseUnknown("effort")
 
 	return value
 }

@@ -1,7 +1,7 @@
 //! What the router needs of one operation, and the refusal of the forms it does not serve yet.
 
 use indexmap::IndexMap;
-use seampact_code_model::{EACH_VALUE, principal_schema, refuse_open_variant};
+use seampact_code_model::{principal_schema, refuse_open_variant, refuse_restricted_items};
 use seampact_family_rust::{
     HookMethodNames, HookRequest, OperationOutcomeNames, RustNames, ScopeValueNames,
     takes_input_rules,
@@ -275,14 +275,10 @@ fn refuse_unread_members(
         }
 
         match &field_right.direction {
-            Direction::Input if field_right.pointer.split('/').any(|key| key == EACH_VALUE) => {
-                refusals.waiting_with_fix(
-                    "fieldRight.pointer.items",
-                    "A right on a member of each item of a list or a map of the request",
-                    &at.below(&["pointer"]),
-                    Delivery::LaterRelease,
-                    OPERATION_FIX,
-                );
+            Direction::Input => {
+                if !refuse_restricted_items(field_right, &at, refusals) {
+                    continue;
+                }
             }
             Direction::Unknown(unknown) => {
                 refusals.unknown_value(&at.below(&["direction"]), unknown.as_str());
@@ -292,7 +288,6 @@ fn refuse_unread_members(
                     continue;
                 }
             }
-            Direction::Input => continue,
         }
 
         is_served = false;

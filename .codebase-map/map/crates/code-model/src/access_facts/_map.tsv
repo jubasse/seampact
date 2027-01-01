@@ -25,6 +25,8 @@ sym	crates/code-model/src/access_facts/presence.rs	principal_facts	function	pub	
 sym	crates/code-model/src/access_facts/presence.rs	refuse_several_principals	function	pub		Refuses the right or rule `id`, of the `kind` given, asked by callers of different principals: its hook has no one type for them.
 sym	crates/code-model/src/access_facts/presence.rs	scope_ids	function	pub		The scopes `operation` resolves, in its order.
 sym	crates/code-model/src/access_facts/presence.rs	scope_presences	function	pub		Each scope of `resolved`, a list per operation, in the order first met.
+file	crates/code-model/src/access_facts/restricted_items.rs	A right on a member of each item of a list or a map of the request, which no boundary looks for yet.
+sym	crates/code-model/src/access_facts/restricted_items.rs	refuse_restricted_items	function	pub		Refuses the right of the input field right at `at` when its pointer goes through each item of a list or a map; true when it is refused.
 file	crates/code-model/src/access_facts/right_asks.rs	How the operations ask a right, and what each ask tells a hook of its subject.
 sym	crates/code-model/src/access_facts/right_asks.rs	RightAsk	struct	pub		One ask of a right by an operation.
 sym	crates/code-model/src/access_facts/right_asks.rs	asked_caller_presence	function	pub		Whether the hook of a right asked at `asks` always has a caller.

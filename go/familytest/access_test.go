@@ -75,7 +75,7 @@ func (h *scriptedHooks) ResolveChannel(
 func (h *scriptedHooks) DecideRightRoles(
 	_ *http.Request, req calls.DecideRightRolesRequest,
 ) (seampact.Decision, error) {
-	if req.Purpose.Pointer == effortPointer {
+	if strings.HasSuffix(req.Purpose.Pointer, effortPointer) {
 		return answered(h, req, h.decideEffort, seampact.Allow)
 	}
 

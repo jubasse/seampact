@@ -19,6 +19,15 @@ func cloneUserPrincipal(value schemas.UserPrincipal) schemas.UserPrincipal {
 	return value
 }
 
+// cloneCreateTask copies value in depth: no change of the copy reaches it.
+func cloneCreateTask(value schemas.CreateTask) schemas.CreateTask {
+	if value.Planning != nil {
+		value.Planning = new(clonePlanning(*value.Planning))
+	}
+
+	return value
+}
+
 // cloneGetTasksBatchInput copies value in depth: no change of the copy reaches it.
 func cloneGetTasksBatchInput(value schemas.GetTasksBatchInput) schemas.GetTasksBatchInput {
 	value.IDs = slices.Clone(value.IDs)
@@ -63,6 +72,15 @@ func cloneUpdateTask(value schemas.UpdateTask) schemas.UpdateTask {
 		value.State = new(*value.State)
 	}
 
+	if value.Effort != nil {
+		value.Effort = new(*value.Effort)
+	}
+
+	return value
+}
+
+// clonePlanning copies value in depth: no change of the copy reaches it.
+func clonePlanning(value schemas.Planning) schemas.Planning {
 	if value.Effort != nil {
 		value.Effort = new(*value.Effort)
 	}

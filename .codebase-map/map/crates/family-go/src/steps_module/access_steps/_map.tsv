@@ -36,5 +36,5 @@ sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	write_hidd
 file	crates/family-go/src/steps_module/access_steps/restricted_members.rs	The rights of the members of the request only some callers may send, asked once the whole request is checked.
 sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	AccessSteps.restricted_members	method	pub(incrate::steps_module)	2	Writes the question of each restricted member that was sent, in the order of the contract.
 sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	SENT_MEMBER_FUNCTIONS	constant	private		The functions the questions of [`AccessSteps::restricted_members`] call.
-sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	member_name	function	private	2	The member of the body, or of each of its items, a field right restricts.
+sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	member_path	function	private	2	The names that lead from the body, or from each of its items, to the member a field right restricts.
 sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	write_sent_member_functions	function	pub(incrate::steps_module)		Writes the functions that look for a restricted member, when one of `operations` has any.

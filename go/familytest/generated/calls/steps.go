@@ -474,6 +474,19 @@ func (value *CreateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 		}
 	}
 
+	if sendsMember(x, "planning", "effort") {
+		decision, err := hooks.DecideRightRoles(c, DecideRightRolesRequest{
+			Operation: OperationIDCreateTask,
+			Principal: value.Principal,
+			Params:    schemas.RolesParams{Allowed: []schemas.Role{schemas.RoleOwner}},
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/planning/effort", Direction: seampact.FieldInput},
+		})
+		if err = seampact.DecideField("/planning/effort", decision, err, "api.forbidden"); err != nil {
+			return err
+		}
+	}
+
 	return nil
 }
 
@@ -499,7 +512,10 @@ func (value *CreateTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 	}
 
 	if rule := rules.CreateTask.Body; rule != nil {
-		if err := x.ApplyRule(issues, seampact.InBody, rule, value.Body); err != nil {
+		body := value.Body
+		body = cloneCreateTask(body)
+
+		if err := x.ApplyRule(issues, seampact.InBody, rule, body); err != nil {
 			return err
 		}
 	}
@@ -2707,6 +2723,19 @@ func (value *ImportTasksInput) check(c *http.Request, x *seampact.Exchange, hook
 		}
 	}
 
+	if sendsMember(x, "planning", "effort") {
+		decision, err := hooks.DecideRightRoles(c, DecideRightRolesRequest{
+			Operation: OperationIDImportTasks,
+			Principal: value.Principal,
+			Params:    schemas.RolesParams{Allowed: []schemas.Role{schemas.RoleOwner}},
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/planning/effort", Direction: seampact.FieldInput},
+		})
+		if err = seampact.DecideField("/planning/effort", decision, err, "api.forbidden"); err != nil {
+			return err
+		}
+	}
+
 	return nil
 }
 
@@ -2734,6 +2763,9 @@ func (value *ImportTasksInput) applyRules(x *seampact.Exchange, rules InputRules
 	if rule := rules.ImportTasks.Body; rule != nil {
 		body := value.Body
 		body = slices.Clone(body)
+		for index := range body {
+			body[index] = cloneCreateTask(body[index])
+		}
 
 		if err := x.ApplyRule(issues, seampact.InBody, rule, body); err != nil {
 			return err
@@ -3343,20 +3375,20 @@ func servePreviewTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndp
 	return x.Reply(reply)
 }
 
-// sendsMember tells whether the body has the member name, a null included, or one of its items does when it is a list.
-func sendsMember(x *seampact.Exchange, name string) bool {
+// sendsMember tells whether the body has the member at path, a null included, or one of its items does when it is a list.
+func sendsMember(x *seampact.Exchange, path ...string) bool {
 	// The body is checked already: these issues are of the values that are no object or no list.
 	body, isSent := x.OptionalBody(new(seampact.Issues))
 
-	return isSent && hasMember(body, name)
+	return isSent && hasMember(body, path)
 }
 
-func hasMember(sent seampact.Cursor, name string) bool {
+func hasMember(sent seampact.Cursor, path []string) bool {
 	if object, isObject := sent.Object(); isObject {
-		_, isPresent := object.Optional(name)
+		member, isPresent := object.Optional(path[0])
 
-		return isPresent
+		return isPresent && (len(path) == 1 || hasMember(member, path[1:]))
 	}
 
-	return slices.ContainsFunc(sent.Items(), func(item seampact.Cursor) bool { return hasMember(item, name) })
+	return slices.ContainsFunc(sent.Items(), func(item seampact.Cursor) bool { return hasMember(item, path) })
 }

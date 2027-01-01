@@ -203,6 +203,46 @@ func TestTheRightOfARestrictedMemberIsAskedWithTheCheckedInput(t *testing.T) {
 	})
 }
 
+func TestTheRightOfARestrictedMemberOfAMemberIsAskedWhenItIsSent(t *testing.T) {
+	bodies := map[string]struct {
+		body   string
+		isSent bool
+	}{
+		"without the object":    {`{"title":"Plain"}`, false},
+		"without it in the one": {`{"title":"Plain","planning":{}}`, false},
+		"sent":                  {`{"title":"Hard","planning":{"effort":3}}`, true},
+	}
+
+	for name, each := range bodies {
+		t.Run(name, func(t *testing.T) {
+			hooks := &scriptedHooks{decideEffort: denies[seampact.Decision](calls.APIForbiddenError{})}
+			reply := servedAccess(t, writeRequest("createTask", tasksPath, each.body), noRules(calls.CheckCreateTaskInput), hooks)
+
+			if !each.isSent {
+				assertLetIn(t, reply)
+				assertAsked(t, hooks, "identity", "channel", "throttle", "roles")
+
+				return
+			}
+
+			assertStopped(t, reply, http.StatusForbidden, "api.forbidden")
+			assertAsked(t, hooks, "identity", "channel", "throttle", "roles", "roles for /planning/effort")
+
+			if !strings.Contains(string(reply.response.Body), `"pointer":"/planning/effort"`) {
+				t.Errorf("the answer is %s", reply.response.Body)
+			}
+		})
+	}
+
+	t.Run("sent in an item of a list", func(t *testing.T) {
+		hooks := &scriptedHooks{decideEffort: denies[seampact.Decision](calls.APIForbiddenError{})}
+		sent := writeRequest("importTasks", tasksPath+"/import", `[{"title":"First"},{"title":"Second","planning":{"effort":3}}]`)
+
+		assertStopped(t, servedAccess(t, sent, noRules(calls.CheckImportTasksInput), hooks), http.StatusForbidden, "api.forbidden")
+		assertAsked(t, hooks, "identity", "channel", "throttle", "roles", "roles for /planning/effort")
+	})
+}
+
 func TestTheRightOfARestrictedMemberIsAskedOnceForAListOfBodies(t *testing.T) {
 	bodies := map[string]struct {
 		body   string

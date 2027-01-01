@@ -1,5 +1,6 @@
 //! The rights of the members of the request only some callers may send, asked once the whole request is checked.
 
+use seampact_code_model::refuse_restricted_items;
 use seampact_diagnostics::InternalError;
 use seampact_ir::{Direction, FieldRight, Operation};
 use seampact_json::pointer_segments;
@@ -12,22 +13,22 @@ use crate::steps_module::access_steps::{AccessSteps, AskedRight, Guarded, Moment
 
 /// The functions the questions of [`AccessSteps::restricted_members`] call. Those of a schema start with other verbs.
 const SENT_MEMBER_FUNCTIONS: &str = "\
-// sendsMember tells whether the body has the member name, a null included, or one of its items does when it is a list.
-func sendsMember(x *seampact.Exchange, name string) bool {
+// sendsMember tells whether the body has the member at path, a null included, or one of its items does when it is a list.
+func sendsMember(x *seampact.Exchange, path ...string) bool {
 	// The body is checked already: these issues are of the values that are no object or no list.
 	body, isSent := x.OptionalBody(new(seampact.Issues))
 
-	return isSent && hasMember(body, name)
+	return isSent && hasMember(body, path)
 }
 
-func hasMember(sent seampact.Cursor, name string) bool {
+func hasMember(sent seampact.Cursor, path []string) bool {
 	if object, isObject := sent.Object(); isObject {
-		_, isPresent := object.Optional(name)
+		member, isPresent := object.Optional(path[0])
 
-		return isPresent
+		return isPresent && (len(path) == 1 || hasMember(member, path[1:]))
 	}
 
-	return slices.ContainsFunc(sent.Items(), func(item seampact.Cursor) bool { return hasMember(item, name) })
+	return slices.ContainsFunc(sent.Items(), func(item seampact.Cursor) bool { return hasMember(item, path) })
 }";
 
 impl AccessSteps<'_, '_> {
@@ -50,7 +51,11 @@ impl AccessSteps<'_, '_> {
             }
 
             match &field_right.direction {
-                Direction::Input => {}
+                Direction::Input => {
+                    if refuse_restricted_items(field_right, &at, self.refusals) {
+                        continue;
+                    }
+                }
                 Direction::Output => continue,
                 Direction::Unknown(unknown) => {
                     self.refusals
@@ -60,7 +65,11 @@ impl AccessSteps<'_, '_> {
                 }
             }
 
-            let member = member_name(field_right)?;
+            let path = member_path(field_right)?
+                .iter()
+                .map(|name| string_literal(name))
+                .collect::<Vec<_>>()
+                .join(", ");
             let before = std::mem::take(&mut self.body);
 
             // What each question declares is local to its block.
@@ -77,10 +86,10 @@ impl AccessSteps<'_, '_> {
 
             let question = std::mem::replace(&mut self.body, before).finish();
 
-            self.body.block(
-                &format!("if sendsMember(x, {})", string_literal(&member)),
-                |sent| sent.line(question.trim_matches('\n')),
-            );
+            self.body
+                .block(&format!("if sendsMember(x, {path})"), |sent| {
+                    sent.line(question.trim_matches('\n'))
+                });
             self.body.blank_line();
         }
 
@@ -88,15 +97,11 @@ impl AccessSteps<'_, '_> {
     }
 }
 
-/// The member of the body, or of each of its items, a field right restricts.
-///
-/// The planner refuses a pointer to a deeper one by name.
-fn member_name(field_right: &FieldRight) -> Result<String, InternalError> {
-    let segments = pointer_segments(&field_right.pointer).unwrap_or_default();
-
-    <[String; 1]>::try_from(segments)
-        .map(|[name]| name)
-        .map_err(|_| {
+/// The names that lead from the body, or from each of its items, to the member a field right restricts.
+fn member_path(field_right: &FieldRight) -> Result<Vec<String>, InternalError> {
+    pointer_segments(&field_right.pointer)
+        .filter(|names| !names.is_empty())
+        .ok_or_else(|| {
             InternalError::new(format!(
                 "the restricted member '{}' is not one of the body",
                 field_right.pointer
