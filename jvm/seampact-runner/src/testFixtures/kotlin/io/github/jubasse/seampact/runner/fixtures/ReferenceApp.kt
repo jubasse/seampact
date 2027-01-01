@@ -114,7 +114,7 @@ public object ReferenceApp {
      * version constant, which is all the generate-time check reads (ADR 0025, G2), with its POM and checksums.
      */
     public fun publishSpringRuntime(repository: Path, version: String) {
-        val directory = repository.resolve("io/github/jubasse/seampact-spring-runtime/$version").createDirectories()
+        val directory = repository.resolve("io/github/jubasse/seampact/seampact-spring-runtime/$version").createDirectories()
 
         writeWithChecksums(directory.resolve("seampact-spring-runtime-$version.jar"), runtimeVersionJar(repository, version))
         writeWithChecksums(
@@ -122,7 +122,7 @@ public object ReferenceApp {
             """
             <project xmlns="http://maven.apache.org/POM/4.0.0">
               <modelVersion>4.0.0</modelVersion>
-              <groupId>io.github.jubasse</groupId>
+              <groupId>io.github.jubasse.seampact</groupId>
               <artifactId>seampact-spring-runtime</artifactId>
               <version>$version</version>
             </project>

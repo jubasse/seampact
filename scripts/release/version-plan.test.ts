@@ -115,7 +115,7 @@ plugins {
 
 \`\`\`xml
 <plugin>
-  <groupId>io.github.jubasse</groupId>
+  <groupId>io.github.jubasse.seampact</groupId>
   <artifactId>seampact-maven-plugin</artifactId>
   <version>1.0.0</version>
 </plugin>

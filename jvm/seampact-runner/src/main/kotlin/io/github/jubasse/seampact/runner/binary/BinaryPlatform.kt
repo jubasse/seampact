@@ -3,7 +3,7 @@ package io.github.jubasse.seampact.runner.binary
 /**
  * The platforms the standalone compiler binary is built for (ADR 0010): the release asset name, as
  * `scripts/release/binary-names.mjs` lists it, and the Maven classifier of
- * `io.github.jubasse:seampact-compiler`, protoc's names for the same platform. [hostName] is the host it runs on, as
+ * `io.github.jubasse.seampact:seampact-compiler`, protoc's names for the same platform. [hostName] is the host it runs on, as
  * [HostPlatform.name] writes it.
  */
 public enum class BinaryPlatform(public val assetName: String, public val classifier: String, public val hostName: String) {
@@ -16,7 +16,7 @@ public enum class BinaryPlatform(public val assetName: String, public val classi
 
     public companion object {
         /** The Maven coordinates' group, artifact and type of the binary artefacts. */
-        public const val GROUP_ID: String = "io.github.jubasse"
+        public const val GROUP_ID: String = "io.github.jubasse.seampact"
         public const val ARTIFACT_ID: String = "seampact-compiler"
         public const val ARTIFACT_TYPE: String = "exe.gz"
 

@@ -58,7 +58,7 @@ class BinaryArtefactTest {
 
     // A POM and the gzipped stub under every classifier, as a release publishes them.
     private fun publishStub(stub: Path, version: String) {
-        val module = repository.resolve("io/github/jubasse/${BinaryPlatform.ARTIFACT_ID}/$version").createDirectories()
+        val module = repository.resolve("io/github/jubasse/seampact/${BinaryPlatform.ARTIFACT_ID}/$version").createDirectories()
         module.resolve("${BinaryPlatform.ARTIFACT_ID}-$version.pom").writeText(
             """
             <project xmlns="http://maven.apache.org/POM/4.0.0">

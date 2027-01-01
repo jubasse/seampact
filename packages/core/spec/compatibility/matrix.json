@@ -346,7 +346,7 @@
   ],
   "jvmTargets": [
     {
-      "package": "io.github.jubasse:seampact-spring-boot",
+      "package": "io.github.jubasse.seampact:seampact-spring-boot",
       "framework": {
         "id": "spring-boot",
         "package": "org.springframework.boot:spring-boot",

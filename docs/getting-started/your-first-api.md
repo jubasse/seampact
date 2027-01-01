@@ -846,7 +846,7 @@ plugins {
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-validation")
-    implementation("io.github.jubasse:seampact-hooks")
+    implementation("io.github.jubasse.seampact:seampact-hooks")
 }
 ```
 
@@ -868,7 +868,7 @@ Maven? Add the runtime and the plugin to `pom.xml` instead, at the same version 
 
 ```xml
 <dependency>
-  <groupId>io.github.jubasse</groupId>
+  <groupId>io.github.jubasse.seampact</groupId>
   <artifactId>seampact-spring-runtime</artifactId>
   <version>${seampact.version}</version>
 </dependency>
@@ -876,7 +876,7 @@ Maven? Add the runtime and the plugin to `pom.xml` instead, at the same version 
 
 ```xml
 <plugin>
-  <groupId>io.github.jubasse</groupId>
+  <groupId>io.github.jubasse.seampact</groupId>
   <artifactId>seampact-maven-plugin</artifactId>
   <version>${seampact.version}</version>
   <executions>

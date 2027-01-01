@@ -20,7 +20,7 @@ const SECURITY_CONFIG: &str = "org.springframework.security:spring-security-conf
 
 /// The runtime at the generator's own version, which always serves.
 const RUNTIME: &str = concat!(
-    "io.github.jubasse:seampact-spring-runtime=",
+    "io.github.jubasse.seampact:seampact-spring-runtime=",
     env!("CARGO_PKG_VERSION")
 );
 
@@ -173,7 +173,7 @@ fn a_runtime_of_another_version_is_refused() -> TestResult {
     let text = refused_text(
         &[
             SPRING_BOOT,
-            "io.github.jubasse:seampact-spring-runtime=1.1.0",
+            "io.github.jubasse.seampact:seampact-spring-runtime=1.1.0",
         ],
         "runtime.version-mismatch",
         "",

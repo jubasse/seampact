@@ -40,12 +40,12 @@
       <artifactId>spring-boot-starter-security</artifactId>
     </dependency>
     <dependency>
-      <groupId>io.github.jubasse</groupId>
+      <groupId>io.github.jubasse.seampact</groupId>
       <artifactId>seampact-hooks</artifactId>
       <version>${seampact.version}</version>
     </dependency>
     <dependency>
-      <groupId>io.github.jubasse</groupId>
+      <groupId>io.github.jubasse.seampact</groupId>
       <artifactId>seampact-spring-runtime</artifactId>
       <version>${seampact.version}</version>
     </dependency>
@@ -65,7 +65,7 @@
     <finalName>consumer</finalName>
     <plugins>
       <plugin>
-        <groupId>io.github.jubasse</groupId>
+        <groupId>io.github.jubasse.seampact</groupId>
         <artifactId>seampact-maven-plugin</artifactId>
         <version>${seampact.version}</version>
         <executions>

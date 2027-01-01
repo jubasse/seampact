@@ -23,7 +23,7 @@ use support::entry_of;
 
 const GENERATOR_VERSION: &str = "1.4.2";
 
-const TARGET_PACKAGE: &str = "io.github.jubasse:seampact-spring-boot";
+const TARGET_PACKAGE: &str = "io.github.jubasse.seampact:seampact-spring-boot";
 
 /// The outcome of one Spring entry on a tested Spring Boot with the runtime `runtime_version`.
 fn outcome_with_runtime(runtime_version: &str) -> CompatibilityOutcome {

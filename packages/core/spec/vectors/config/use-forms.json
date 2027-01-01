@@ -2,7 +2,7 @@
   "accepted": [
     { "use": "@seampact/codegen-express", "ecosystem": "npm" },
     { "use": "seampact-codegen-zod", "ecosystem": "npm" },
-    { "use": "io.github.jubasse:seampact-spring-boot", "ecosystem": "maven" },
+    { "use": "io.github.jubasse.seampact:seampact-spring-boot", "ecosystem": "maven" },
     { "use": "seampact/laravel", "ecosystem": "composer" },
     { "use": "pypi:seampact-fastapi", "ecosystem": "pypi" },
     { "use": "pypi:seampact2", "ecosystem": "pypi" }

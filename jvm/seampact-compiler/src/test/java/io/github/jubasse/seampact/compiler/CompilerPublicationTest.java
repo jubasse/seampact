@@ -37,7 +37,7 @@ class CompilerPublicationTest {
 
         publish(binaries, repository).build();
 
-        Path published = repository.resolve("io/github/jubasse/seampact-compiler/" + VERSION);
+        Path published = repository.resolve("io/github/jubasse/seampact/seampact-compiler/" + VERSION);
         for (BinaryPlatform platform : BinaryPlatform.getEntries()) {
             Path artefact = published.resolve("seampact-compiler-" + VERSION + "-" + platform.getClassifier() + "." + BinaryPlatform.ARTIFACT_TYPE);
             assertTrue(Files.isRegularFile(artefact), "missing " + artefact);
@@ -54,7 +54,7 @@ class CompilerPublicationTest {
         BuildResult result = publish(binaries, work.resolve("repository")).buildAndFail();
 
         assertTrue(result.getOutput().contains("seampact-darwin-arm64' has the SHA-256"), result.getOutput());
-        assertTrue(Files.notExists(work.resolve("repository/io/github/jubasse/seampact-compiler")));
+        assertTrue(Files.notExists(work.resolve("repository/io/github/jubasse/seampact/seampact-compiler")));
     }
 
     @Test
@@ -68,7 +68,7 @@ class CompilerPublicationTest {
         BuildResult result = publish(binaries, work.resolve("repository")).buildAndFail();
 
         assertTrue(result.getOutput().contains("lists 'seampact-linux-x64' twice"), result.getOutput());
-        assertTrue(Files.notExists(work.resolve("repository/io/github/jubasse/seampact-compiler")));
+        assertTrue(Files.notExists(work.resolve("repository/io/github/jubasse/seampact/seampact-compiler")));
     }
 
     private GradleRunner publish(Path binaries, Path repository) throws IOException {
@@ -77,7 +77,7 @@ class CompilerPublicationTest {
         Files.writeString(project.resolve("settings.gradle.kts"), "rootProject.name = \"seampact-compiler\"\n");
         Files.writeString(
                 project.resolve("build.gradle.kts"),
-                "group = \"io.github.jubasse\"\napply(from = \"" + escaped(PUBLICATION_SCRIPT) + "\")\n");
+                "group = \"io.github.jubasse.seampact\"\napply(from = \"" + escaped(PUBLICATION_SCRIPT) + "\")\n");
 
         return GradleRunner.create()
                 .withProjectDir(project.toFile())

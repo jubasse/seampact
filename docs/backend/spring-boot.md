@@ -6,7 +6,7 @@ Spring Boot 4 on Java 21 or later. See [Versions](#versions) and [Supported vers
 
 ## Set up
 
-The runtime, the hooks and the Maven plugin are on Maven Central under `io.github.jubasse`. The Gradle plugin is on the Gradle Plugin Portal. For a release the Portal does not serve yet, add Maven Central to the plugin repositories in `settings.gradle.kts`:
+The runtime, the hooks and the Maven plugin are on Maven Central under `io.github.jubasse.seampact`. The Gradle plugin is on the Gradle Plugin Portal. For a release the Portal does not serve yet, add Maven Central to the plugin repositories in `settings.gradle.kts`:
 
 ```kotlin
 pluginManagement {
@@ -29,7 +29,7 @@ plugins {
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-validation")
-    implementation("io.github.jubasse:seampact-hooks")
+    implementation("io.github.jubasse.seampact:seampact-hooks")
 }
 ```
 
@@ -45,7 +45,7 @@ targets:
 
 The records and the checks on them are described in [Java records](../types-and-validation/java-records.md); see [Types and validation](../types-and-validation/README.md).
 
-The plugin adds `io.github.jubasse:seampact-spring-runtime` at its own version: the generated code imports its boundary runtime from there. `./gradlew build` generates the code, then compiles it with yours. The build runs `check` too (`./gradlew seampactCheck` alone). Whether to commit the generated code: [Generated files](../configuration/config-file.md#generated-files); the other commands: [Commands per stack](../features/commands-per-stack.md).
+The plugin adds `io.github.jubasse.seampact:seampact-spring-runtime` at its own version: the generated code imports its boundary runtime from there. `./gradlew build` generates the code, then compiles it with yours. The build runs `check` too (`./gradlew seampactCheck` alone). Whether to commit the generated code: [Generated files](../configuration/config-file.md#generated-files); the other commands: [Commands per stack](../features/commands-per-stack.md).
 
 The Node CLI does not generate a Spring Boot entry: `seampact generate` refuses it with `config.target.native`.
 
@@ -55,7 +55,7 @@ Add the runtime and the plugin to `pom.xml`, next to `seampact-hooks`, at the sa
 
 ```xml
 <dependency>
-  <groupId>io.github.jubasse</groupId>
+  <groupId>io.github.jubasse.seampact</groupId>
   <artifactId>seampact-spring-runtime</artifactId>
   <version>${seampact.version}</version>
 </dependency>
@@ -63,7 +63,7 @@ Add the runtime and the plugin to `pom.xml`, next to `seampact-hooks`, at the sa
 
 ```xml
 <plugin>
-  <groupId>io.github.jubasse</groupId>
+  <groupId>io.github.jubasse.seampact</groupId>
   <artifactId>seampact-maven-plugin</artifactId>
   <version>${seampact.version}</version>
   <executions>

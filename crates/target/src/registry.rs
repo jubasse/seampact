@@ -42,7 +42,7 @@ pub const FIRST_PARTY_TARGETS: &[FirstPartyTarget] = &[
     first_party("laravel", &["seampact/laravel"]),
     first_party("symfony", &["seampact/symfony"]),
     first_party("api-platform", &["seampact/api-platform"]),
-    first_party("spring-boot", &["io.github.jubasse:seampact-spring-boot"]),
+    first_party("spring-boot", &["io.github.jubasse.seampact:seampact-spring-boot"]),
     first_party("fastapi", &["pypi:seampact-fastapi"]),
     first_party("drf", &["pypi:seampact-drf"]),
     first_party("ninja", &["pypi:seampact-ninja"]),

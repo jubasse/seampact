@@ -237,7 +237,7 @@ describe("package rules", () => {
     const g = fixture("gradle", "fail");
 
     expect(g).toHaveLength(2);
-    expect(g.join("\n")).toContain('Gradle group "com.acme" must be io.github.jubasse');
+    expect(g.join("\n")).toContain('Gradle group "com.acme" must be io.github.jubasse.seampact');
     expect(g.join("\n")).toContain('Gradle plugin id "com.acme.seampact"');
 
     proves("composer", "namespaces", "php/laravel/composer.json", 'Composer name "acme/laravel"');

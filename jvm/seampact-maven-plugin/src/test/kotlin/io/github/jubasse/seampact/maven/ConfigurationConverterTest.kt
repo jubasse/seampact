@@ -39,7 +39,7 @@ class ConfigurationConverterTest {
                 <targets>
                   <target>
                     <id>server</id>
-                    <use>io.github.jubasse:seampact-spring-boot</use>
+                    <use>io.github.jubasse.seampact:seampact-spring-boot</use>
                     <api>tasks</api>
                     <operations><include><operation>getTask</operation></include><exclude/></operations>
                     <options><package>com.example.api</package><indent>2</indent><bodyValidation>true</bodyValidation></options>
@@ -61,7 +61,7 @@ class ConfigurationConverterTest {
               "targets": [
                 {
                   "id": "server",
-                  "use": "io.github.jubasse:seampact-spring-boot",
+                  "use": "io.github.jubasse.seampact:seampact-spring-boot",
                   "api": "tasks",
                   "operations": { "include": ["getTask"], "exclude": [] },
                   "options": { "package": "com.example.api", "indent": 2, "bodyValidation": true },

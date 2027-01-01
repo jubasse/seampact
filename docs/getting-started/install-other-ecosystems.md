@@ -35,13 +35,13 @@ Maven, in `pom.xml`:
 
 ```xml
 <plugin>
-  <groupId>io.github.jubasse</groupId>
+  <groupId>io.github.jubasse.seampact</groupId>
   <artifactId>seampact-maven-plugin</artifactId>
   <version>1.1.0</version>
 </plugin>
 ```
 
-The runtime and the hooks are `io.github.jubasse:seampact-spring-runtime` and `io.github.jubasse:seampact-hooks`. The [Spring Boot guide](../backend/spring-boot.md) has the full build.
+The runtime and the hooks are `io.github.jubasse.seampact:seampact-spring-runtime` and `io.github.jubasse.seampact:seampact-hooks`. The [Spring Boot guide](../backend/spring-boot.md) has the full build.
 
 ## Composer (Packagist)
 

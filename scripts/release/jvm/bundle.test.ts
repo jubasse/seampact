@@ -126,7 +126,7 @@ describe("the bundle manifest", () => {
     const manifest = bundleManifest(repository);
 
     expect(manifest).toContainEqual({
-      path: `io/github/jubasse/seampact-hooks/${VERSION}/seampact-hooks-${VERSION}.jar`,
+      path: `io/github/jubasse/seampact/seampact-hooks/${VERSION}/seampact-hooks-${VERSION}.jar`,
       sha256: digest("sha256", "classes"),
     });
     expect(() => checkBundleAgainstManifest(repository, manifest)).not.toThrow();
@@ -161,12 +161,15 @@ describe("the bundle layout check", () => {
     rmSync(libraryFile(repository, `seampact-hooks-${VERSION}-javadoc.jar.asc`));
     writeFile(libraryFile(repository, `seampact-hooks-${VERSION}.jar.md5`), "0");
     writeStaged(repository, LIBRARY, `seampact-hooks-${VERSION}.pom`, pom(LIBRARY, false));
-    writeFile(join(repository, "io/github/jubasse/seampact-hooks/maven-metadata.xml"), "metadata");
+    writeFile(
+      join(repository, "io/github/jubasse/seampact/seampact-hooks/maven-metadata.xml"),
+      "metadata",
+    );
 
     const problems = layoutProblems(repository);
 
     expect(problems).toContain(
-      `io/github/jubasse/seampact-hooks/maven-metadata.xml is no file of an expected artefact at ${VERSION}`,
+      `io/github/jubasse/seampact/seampact-hooks/maven-metadata.xml is no file of an expected artefact at ${VERSION}`,
     );
     expect(problems.join("\n")).toMatch(/has a jar but no seampact-hooks-1\.2\.3-sources\.jar/);
     expect(problems.join("\n")).toMatch(/javadoc\.jar has no signature/);
@@ -185,14 +188,14 @@ describe("the bundle layout check", () => {
     );
 
     expect(layoutProblems(repository)).toContain(
-      `io/github/jubasse/seampact-hooks/${VERSION}/seampact-hooks-${VERSION}.pom has no developer name, which Central requires`,
+      `io/github/jubasse/seampact/seampact-hooks/${VERSION}/seampact-hooks-${VERSION}.pom has no developer name, which Central requires`,
     );
   });
 
   it("takes a POM url on a page of the docs site and names one elsewhere", () => {
     const repository = stagedBundle();
     const pomFile = `seampact-hooks-${VERSION}.pom`;
-    const pomPath = `io/github/jubasse/seampact-hooks/${VERSION}/${pomFile}`;
+    const pomPath = `io/github/jubasse/seampact/seampact-hooks/${VERSION}/${pomFile}`;
     const pomWithUrl = (url: string) =>
       pom(LIBRARY).replace(`<url>${DOCS_URL}</url>`, `<url>${url}</url>`);
 
@@ -219,7 +222,7 @@ describe("the bundle layout check", () => {
       ),
     );
     expect(problems).toMatch(
-      /io\.github\.jubasse:seampact-hooks:1\.2\.3 has no file in the bundle/,
+      /io\.github\.jubasse\.seampact:seampact-hooks:1\.2\.3 has no file in the bundle/,
     );
   });
 
@@ -246,7 +249,7 @@ describe("the unsigned bundle build-jvm stages", () => {
     writeFile(libraryFile(repository, `seampact-hooks-${VERSION}.jar.asc`), "signature");
 
     expect(layoutProblems(repository, "unsigned")).toEqual([
-      `io/github/jubasse/seampact-hooks/${VERSION}/seampact-hooks-${VERSION}.jar is signed already: build-jvm stages unsigned bundles, which publish-maven-central signs`,
+      `io/github/jubasse/seampact/seampact-hooks/${VERSION}/seampact-hooks-${VERSION}.jar is signed already: build-jvm stages unsigned bundles, which publish-maven-central signs`,
     ]);
   });
 });
@@ -299,7 +302,7 @@ describe("the bundle signature check", () => {
     writeFileSync(file, "replaced");
 
     expect(bundleSignatureProblems(repository, files, keyFile)).toEqual([
-      `io/github/jubasse/seampact-hooks/${VERSION}/seampact-hooks-${VERSION}.jar.asc is no good signature of its file by the release key`,
+      `io/github/jubasse/seampact/seampact-hooks/${VERSION}/seampact-hooks-${VERSION}.jar.asc is no good signature of its file by the release key`,
     ]);
   });
 });
@@ -375,7 +378,7 @@ describe("the rebuilt Gradle plugin check", () => {
   it("accepts outputs equal to the manifest and names one that differs", () => {
     const root = temporaryDirectory("jvm-root-");
     const build = join(root, "jvm/seampact-gradle-plugin/build");
-    const plugin = `io/github/jubasse/seampact-gradle-plugin/${VERSION}/seampact-gradle-plugin-${VERSION}`;
+    const plugin = `io/github/jubasse/seampact/seampact-gradle-plugin/${VERSION}/seampact-gradle-plugin-${VERSION}`;
     const marker = `io/github/jubasse/seampact/io.github.jubasse.seampact.gradle.plugin/${VERSION}/io.github.jubasse.seampact.gradle.plugin-${VERSION}.pom`;
     const outputs: [string, string][] = [
       [`${plugin}.jar`, `libs/seampact-gradle-plugin-${VERSION}.jar`],

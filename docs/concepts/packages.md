@@ -40,7 +40,7 @@ These run with no Node.js installed. The standalone compiler binary (built for l
 
 | Framework | Install |
 |---|---|
-| Spring Boot 4 | the Gradle plugin `io.github.jubasse.seampact` or the Maven plugin `io.github.jubasse:seampact-maven-plugin`, `io.github.jubasse:seampact-spring-runtime` (the Gradle plugin adds it, Maven declares it; the app provides Spring Boot itself), and `io.github.jubasse:seampact-hooks` unless the target vendors its types |
+| Spring Boot 4 | the Gradle plugin `io.github.jubasse.seampact` or the Maven plugin `io.github.jubasse.seampact:seampact-maven-plugin`, `io.github.jubasse.seampact:seampact-spring-runtime` (the Gradle plugin adds it, Maven declares it; the app provides Spring Boot itself), and `io.github.jubasse.seampact:seampact-hooks` unless the target vendors its types |
 | Laravel | `seampact/laravel` as a dependency (not `--dev`), `seampact/compiler` with `--dev` for the `seampact` command, and `seampact/hooks` unless the target vendors its types |
 | Symfony | `seampact/symfony` as a dependency (not `--dev`), `seampact/compiler` with `--dev` for the `seampact` command, and `seampact/hooks` unless the target vendors its types |
 | API Platform 5 | `seampact/api-platform` as a dependency (not `--dev`), `seampact/compiler` with `--dev` for the `seampact` command, and `seampact/hooks` unless the target vendors its types |

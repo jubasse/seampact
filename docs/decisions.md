@@ -87,7 +87,7 @@ The ADRs also cite six design lessons, listed under [Lessons](#lessons) below, a
 **A26.** Distribution is complete in 1.0: bundles ship as an npm package, a release asset and a git tag, and the standalone compiler binary ships for Linux x64 and arm64, macOS x64 and arm64 and Windows x64, each with a CI smoke test.
 
 <a id="a27"></a>
-**A27.** Namespaces: Maven groupId `io.github.jubasse`, Gradle plugin id `io.github.jubasse.seampact`, Composer vendor `seampact` (`seampact/laravel`, `seampact/symfony`, `seampact/api-platform`) and npm scope `@seampact`. They are claimed only at publication.
+**A27.** Namespaces: Maven groupId `io.github.jubasse.seampact`, Gradle plugin id `io.github.jubasse.seampact`, Composer vendor `seampact` (`seampact/laravel`, `seampact/symfony`, `seampact/api-platform`) and npm scope `@seampact`. They are claimed only at publication.
 
 <a id="a28"></a>
 **A28.** seampact adapts to API Platform rather than disabling it: API Platform's native formats (JSON-LD, Hydra paging, Hydra or problem+json errors) come through an opt-in api-platform convention pack (refined by A30, A32, A43).

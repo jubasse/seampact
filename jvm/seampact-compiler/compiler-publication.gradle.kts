@@ -1,5 +1,5 @@
 // The standalone compiler binaries as Maven artefacts (ADR 0010 section 5, The standalone compiler binary): one publication,
-// `io.github.jubasse:seampact-compiler:<version>`, with one artefact of type `exe.gz` per platform classifier, the
+// `io.github.jubasse.seampact:seampact-compiler:<version>`, with one artefact of type `exe.gz` per platform classifier, the
 // gzipped binary. The binaries come from `-PseampactBinariesDir=<dir>`, the release assets beside their `SHA256SUMS`;
 // each is checked against the manifest before it is compressed, so a published file always unpacks to the hash the
 // release lists.

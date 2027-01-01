@@ -6,7 +6,7 @@ import org.gradle.api.publish.PublishingExtension;
 import org.gradle.api.publish.maven.MavenPublication;
 
 /**
- * A published module whose one publication is its `java` component, `io.github.jubasse:<module>:<version>`. A module
+ * A published module whose one publication is its `java` component, `io.github.jubasse.seampact:<module>:<version>`. A module
  * whose plugin creates its own publications (the Gradle plugin, the compiler binaries) applies
  * {@link PublishedModulePlugin} alone.
  */
