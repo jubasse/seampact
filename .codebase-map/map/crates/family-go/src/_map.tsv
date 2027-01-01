@@ -157,6 +157,7 @@ sym	crates/family-go/src/go_literal.rs	string_literal	function	pub		`text` as a 
 file	crates/family-go/src/go_names.rs	The Go names of one api: a type per schema and per enum, a field per member of an object, a constant per value of an enum, and a wrapper ...
 sym	crates/family-go/src/go_names.rs	ENUM_VALUE_KIND	constant	private		
 sym	crates/family-go/src/go_names.rs	GoNames	struct	pub		The names of an api's generated packages.
+sym	crates/family-go/src/go_names.rs	GoNames.endpoints_of	method	pub(crate)		The interface that holds the handler of the operation `id`.
 sym	crates/family-go/src/go_names.rs	MEMBER_KIND	constant	private		
 sym	crates/family-go/src/go_names.rs	TYPE_KIND	constant	private		
 sym	crates/family-go/src/go_names.rs	VARIANT_KIND	constant	private		
@@ -455,10 +456,11 @@ file	crates/family-go/src/steps_module.rs	The file of the steps around the handl
 sym	crates/family-go/src/steps_module.rs	access_steps	module	private		
 sym	crates/family-go/src/steps_module.rs	claim_steps	module	private		
 sym	crates/family-go/src/steps_module.rs	input_steps	module	private		
-sym	crates/family-go/src/steps_module.rs	nameless	function	private	2	The error of the declaration `id` of the `kind` given, which got no Go name although nothing was refused.
+sym	crates/family-go/src/steps_module.rs	nameless	function	private	3	The error of the declaration `id` of the `kind` given, which got no Go name although nothing was refused.
 sym	crates/family-go/src/steps_module.rs	params_literal	module	private		
 sym	crates/family-go/src/steps_module.rs	rule_steps	module	private		
-sym	crates/family-go/src/steps_module.rs	steps_module	function	pub	5	The file `steps.go` of `package`: the method `access` of each operation's input, which tells who calls, then asks the scopes, rights and ...
+sym	crates/family-go/src/steps_module.rs	serve_function	module	private		
+sym	crates/family-go/src/steps_module.rs	steps_module	function	pub	6	The file `steps.go` of `package`: the method `access` of each operation's input, which tells who calls, then asks the scopes, rights and ...
 file	crates/family-go/src/struct_member.rs	A struct of the package of an api, with the methods that hide what is secret in it.
 sym	crates/family-go/src/struct_member.rs	StructMember	struct	pub(crate)		A field of a struct of the package, as the struct prints it.
 sym	crates/family-go/src/struct_member.rs	StructMember.holding	method	pub(crate)		A member that holds a value of `type_use`, as the Go type `type_text`.

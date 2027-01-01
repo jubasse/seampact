@@ -58,3 +58,9 @@ sym	crates/family-go/src/steps_module/rule_steps.rs	RULES	constant	private		The 
 sym	crates/family-go/src/steps_module/rule_steps.rs	write_rule_call	function	private	3	Writes the call of the rule of one part, when the app set it, with `copy`: an expression, or the variable of the body that the statements...
 sym	crates/family-go/src/steps_module/rule_steps.rs	write_rule_calls	function	private	2	
 sym	crates/family-go/src/steps_module/rule_steps.rs	write_rules_method	function	pub(super)		Writes the method that asks each rule of `operation`, then refuses what they found; none for a relay or an operation without an input.
+file	crates/family-go/src/steps_module/serve_function.rs	The function that serves one operation: its steps in the check order, then the app's handler and its reply.
+sym	crates/family-go/src/steps_module/serve_function.rs	INPUT	constant	private		
+sym	crates/family-go/src/steps_module/serve_function.rs	write_handler_call	function	private	2	
+sym	crates/family-go/src/steps_module/serve_function.rs	write_return_on_error	function	private	3	
+sym	crates/family-go/src/steps_module/serve_function.rs	write_serve_function	function	pub(super)		Writes the function `seampact.Serve` runs for `operation`, whose handler `interface` holds.
+sym	crates/family-go/src/steps_module/serve_function.rs	write_step	function	private	5	Writes the call of a `step` that answers an error alone, and stops the request on it.

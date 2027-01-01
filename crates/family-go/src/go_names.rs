@@ -42,6 +42,16 @@ pub struct GoNames {
     pub hooks: HookNames,
 }
 
+impl GoNames {
+    /// The interface that holds the handler of the operation `id`.
+    pub(crate) fn endpoints_of(&self, id: &str) -> Option<&str> {
+        self.endpoints
+            .iter()
+            .find(|(_, held)| held.iter().any(|held_id| held_id == id))
+            .map(|(interface, _)| interface.as_str())
+    }
+}
+
 /// The names of `ir`'s schemas, enums, operations, errors and hooks.
 ///
 /// Two names of one package or of one struct that are equal once written in Go are refused as `name.collision`, naming

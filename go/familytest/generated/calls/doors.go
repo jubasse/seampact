@@ -110,6 +110,11 @@ func CheckArchiveTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, s
 	return input, nil, nil
 }
 
+// ServeArchiveTask is the reply of ArchiveTask to a request.
+func ServeArchiveTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveArchiveTask(c, x, handlers, hooks, store, rules)
+}
+
 // ReplyArchiveTaskResult is the reply of a ArchiveTaskResult.
 func ReplyArchiveTaskResult(result ArchiveTaskResult) (seampact.Reply, error) {
 	return result.archiveTaskResult()
@@ -161,6 +166,11 @@ func CheckAssignTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, st
 	}
 
 	return input, nil, nil
+}
+
+// ServeAssignTask is the reply of AssignTask to a request.
+func ServeAssignTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveAssignTask(c, x, handlers, hooks, store, rules)
 }
 
 // ReplyAssignTaskResult is the reply of a AssignTaskResult.
@@ -216,6 +226,11 @@ func CheckCreateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, st
 	return input, nil, nil
 }
 
+// ServeCreateTask is the reply of CreateTask to a request.
+func ServeCreateTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveCreateTask(c, x, handlers, hooks, store, rules)
+}
+
 // ReplyCreateTaskResult is the reply of a CreateTaskResult.
 func ReplyCreateTaskResult(result CreateTaskResult) (seampact.Reply, error) {
 	return result.createTaskResult()
@@ -269,6 +284,11 @@ func CheckDeleteDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks, s
 	return input, nil, nil
 }
 
+// ServeDeleteDraft is the reply of DeleteDraft to a request.
+func ServeDeleteDraft(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveDeleteDraft(c, x, handlers, hooks, store, rules)
+}
+
 // ReplyDeleteDraftResult is the reply of a DeleteDraftResult.
 func ReplyDeleteDraftResult(result DeleteDraftResult) (seampact.Reply, error) {
 	return result.deleteDraftResult()
@@ -311,6 +331,11 @@ func CheckGetChannelInput(c *http.Request, x *seampact.Exchange, hooks Hooks, st
 	}
 
 	return input, nil, nil
+}
+
+// ServeGetChannel is the reply of GetChannel to a request.
+func ServeGetChannel(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveGetChannel(c, x, handlers, hooks, rules)
 }
 
 // ReplyGetChannelResult is the reply of a GetChannelResult.
@@ -357,6 +382,11 @@ func CheckGetDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks, stor
 	return input, nil, nil
 }
 
+// ServeGetDraft is the reply of GetDraft to a request.
+func ServeGetDraft(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveGetDraft(c, x, handlers, hooks, rules)
+}
+
 // ReplyGetDraftResult is the reply of a GetDraftResult.
 func ReplyGetDraftResult(result GetDraftResult) (seampact.Reply, error) {
 	return result.getDraftResult()
@@ -399,6 +429,11 @@ func CheckGetPreferencesInput(c *http.Request, x *seampact.Exchange, hooks Hooks
 	}
 
 	return input, nil, nil
+}
+
+// ServeGetPreferences is the reply of GetPreferences to a request.
+func ServeGetPreferences(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveGetPreferences(c, x, handlers, hooks, rules)
 }
 
 // ReplyGetPreferencesResult is the reply of a GetPreferencesResult.
@@ -450,6 +485,11 @@ func CheckGetTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store
 	return input, nil, nil
 }
 
+// ServeGetTask is the reply of GetTask to a request.
+func ServeGetTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveGetTask(c, x, handlers, hooks, rules)
+}
+
 // ReplyGetTaskResult is the reply of a GetTaskResult.
 func ReplyGetTaskResult(result GetTaskResult) (seampact.Reply, error) {
 	return result.getTaskResult()
@@ -494,6 +534,11 @@ func CheckGetTasksBatchInput(c *http.Request, x *seampact.Exchange, hooks Hooks,
 	return input, nil, nil
 }
 
+// ServeGetTasksBatch is the reply of GetTasksBatch to a request.
+func ServeGetTasksBatch(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveGetTasksBatch(c, x, handlers, hooks, rules)
+}
+
 // ReplyGetTasksBatchResult is the reply of a GetTasksBatchResult.
 func ReplyGetTasksBatchResult(result GetTasksBatchResult) (seampact.Reply, error) {
 	return result.getTasksBatchResult()
@@ -531,6 +576,11 @@ func CheckHealthInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store 
 	}
 
 	return input, nil, nil
+}
+
+// ServeHealth is the reply of Health to a request.
+func ServeHealth(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveHealth(c, x, handlers, hooks)
 }
 
 // ReplyHealthResult is the reply of a HealthResult.
@@ -575,6 +625,11 @@ func CheckListChannelsInput(c *http.Request, x *seampact.Exchange, hooks Hooks, 
 	}
 
 	return input, nil, nil
+}
+
+// ServeListChannels is the reply of ListChannels to a request.
+func ServeListChannels(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveListChannels(c, x, handlers, hooks, rules)
 }
 
 // ReplyListChannelsResult is the reply of a ListChannelsResult.
@@ -626,6 +681,11 @@ func CheckListTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks, sto
 	return input, nil, nil
 }
 
+// ServeListTasks is the reply of ListTasks to a request.
+func ServeListTasks(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveListTasks(c, x, handlers, hooks, rules)
+}
+
 // ReplyListTasksResult is the reply of a ListTasksResult.
 func ReplyListTasksResult(result ListTasksResult) (seampact.Reply, error) {
 	return result.listTasksResult()
@@ -673,6 +733,11 @@ func CheckPaymentsInput(c *http.Request, x *seampact.Exchange, hooks Hooks, stor
 	}
 
 	return input, nil, nil
+}
+
+// ServePayments is the reply of Payments to a request.
+func ServePayments(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return servePayments(c, x, handlers, hooks, rules)
 }
 
 // ReplyPaymentsResult is the reply of a PaymentsResult.
@@ -728,6 +793,11 @@ func CheckPurgeTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, sto
 	return input, nil, nil
 }
 
+// ServePurgeTask is the reply of PurgeTask to a request.
+func ServePurgeTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return servePurgeTask(c, x, handlers, hooks, store, rules)
+}
+
 // ReplyPurgeTaskResult is the reply of a PurgeTaskResult.
 func ReplyPurgeTaskResult(result PurgeTaskResult) (seampact.Reply, error) {
 	return result.purgeTaskResult()
@@ -770,6 +840,11 @@ func CheckSearchTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks, s
 	}
 
 	return input, nil, nil
+}
+
+// ServeSearchTasks is the reply of SearchTasks to a request.
+func ServeSearchTasks(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveSearchTasks(c, x, handlers, hooks, rules)
 }
 
 // ReplySearchTasksResult is the reply of a SearchTasksResult.
@@ -830,6 +905,11 @@ func CheckUpdatePreferencesInput(c *http.Request, x *seampact.Exchange, hooks Ho
 	return input, nil, nil
 }
 
+// ServeUpdatePreferences is the reply of UpdatePreferences to a request.
+func ServeUpdatePreferences(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveUpdatePreferences(c, x, handlers, hooks, store, rules)
+}
+
 // ReplyUpdatePreferencesResult is the reply of a UpdatePreferencesResult.
 func ReplyUpdatePreferencesResult(result UpdatePreferencesResult) (seampact.Reply, error) {
 	return result.updatePreferencesResult()
@@ -883,6 +963,11 @@ func CheckUpdateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, st
 	return input, nil, nil
 }
 
+// ServeUpdateTask is the reply of UpdateTask to a request.
+func ServeUpdateTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveUpdateTask(c, x, handlers, hooks, store, rules)
+}
+
 // ReplyUpdateTaskResult is the reply of a UpdateTaskResult.
 func ReplyUpdateTaskResult(result UpdateTaskResult) (seampact.Reply, error) {
 	return result.updateTaskResult()
@@ -934,6 +1019,11 @@ func CheckDiscardDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks, 
 	}
 
 	return input, nil, nil
+}
+
+// ServeDiscardDraft is the reply of DiscardDraft to a request.
+func ServeDiscardDraft(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveDiscardDraft(c, x, handlers, hooks, store, rules)
 }
 
 // ReplyDiscardDraftResult is the reply of a DiscardDraftResult.
@@ -992,6 +1082,11 @@ func CheckImportTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks, s
 	}
 
 	return input, nil, nil
+}
+
+// ServeImportTasks is the reply of ImportTasks to a request.
+func ServeImportTasks(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveImportTasks(c, x, handlers, hooks, store, rules)
 }
 
 // ReplyImportTasksResult is the reply of a ImportTasksResult.

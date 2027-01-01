@@ -3,6 +3,8 @@
 
 mod results;
 
+pub(crate) use self::results::result_method;
+
 use seampact_code_model::{access_identity, principal_schema};
 use seampact_ir::{Access, ContractIr, Operation, Param};
 use seampact_plan::server_forms::{

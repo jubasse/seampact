@@ -3,6 +3,7 @@
 package calls
 
 import (
+	"errors"
 	"net/http"
 	"slices"
 	"time"
@@ -104,6 +105,48 @@ func (value *ArchiveTaskInput) applyRules(x *seampact.Exchange, rules InputRules
 	}
 
 	return nil
+}
+
+// serveArchiveTask answers archiveTask: the steps in the order of the contract, then the handler and its reply.
+func serveArchiveTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	var input ArchiveTaskInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if replay, isReplay, err := input.claim(x, store); isReplay || err != nil {
+		return replay, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.ArchiveTask(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"archiveTask\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.archiveTaskResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
 }
 
 // access tells who calls assignTask, then asks its scopes, rights and rules in the order of the contract.
@@ -213,6 +256,48 @@ func (value *AssignTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 	}
 
 	return nil
+}
+
+// serveAssignTask answers assignTask: the steps in the order of the contract, then the handler and its reply.
+func serveAssignTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	var input AssignTaskInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if replay, isReplay, err := input.claim(x, store); isReplay || err != nil {
+		return replay, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.AssignTask(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"assignTask\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.assignTaskResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
 }
 
 // access tells who calls createTask, then asks its scopes, rights and rules in the order of the contract.
@@ -348,6 +433,48 @@ func (value *CreateTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 	return nil
 }
 
+// serveCreateTask answers createTask: the steps in the order of the contract, then the handler and its reply.
+func serveCreateTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	var input CreateTaskInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if replay, isReplay, err := input.claim(x, store); isReplay || err != nil {
+		return replay, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.CreateTask(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"createTask\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.createTaskResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
+}
+
 // access tells who calls deleteDraft, then asks its scopes, rights and rules in the order of the contract.
 func (value *DeleteDraftInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, isKnown, err := x.Credentials(identityDeleteDraft)
@@ -425,6 +552,48 @@ func (value *DeleteDraftInput) applyRules(x *seampact.Exchange, rules InputRules
 	}
 
 	return nil
+}
+
+// serveDeleteDraft answers deleteDraft: the steps in the order of the contract, then the handler and its reply.
+func serveDeleteDraft(c *http.Request, x *seampact.Exchange, handlers DraftsEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	var input DeleteDraftInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if replay, isReplay, err := input.claim(x, store); isReplay || err != nil {
+		return replay, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.DeleteDraft(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"deleteDraft\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.deleteDraftResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
 }
 
 // access tells who calls getChannel, then asks its scopes, rights and rules in the order of the contract.
@@ -513,6 +682,44 @@ func (value *GetChannelInput) applyRules(x *seampact.Exchange, rules InputRules)
 	return nil
 }
 
+// serveGetChannel answers getChannel: the steps in the order of the contract, then the handler and its reply.
+func serveGetChannel(c *http.Request, x *seampact.Exchange, handlers ChannelsEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
+	var input GetChannelInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.GetChannel(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"getChannel\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.getChannelResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
+}
+
 // access tells who calls getDraft, then asks its scopes, rights and rules in the order of the contract.
 func (value *GetDraftInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, err := x.RequiredCredentials(identityGetDraft)
@@ -568,6 +775,44 @@ func (value *GetDraftInput) applyRules(x *seampact.Exchange, rules InputRules) e
 	return nil
 }
 
+// serveGetDraft answers getDraft: the steps in the order of the contract, then the handler and its reply.
+func serveGetDraft(c *http.Request, x *seampact.Exchange, handlers DraftsEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
+	var input GetDraftInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.GetDraft(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"getDraft\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.getDraftResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
+}
+
 // access tells who calls getPreferences, then asks its scopes, rights and rules in the order of the contract.
 func (value *GetPreferencesInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, err := x.RequiredCredentials(identityGetPreferences)
@@ -621,6 +866,44 @@ func (value *GetPreferencesInput) applyRules(x *seampact.Exchange, rules InputRu
 	}
 
 	return nil
+}
+
+// serveGetPreferences answers getPreferences: the steps in the order of the contract, then the handler and its reply.
+func serveGetPreferences(c *http.Request, x *seampact.Exchange, handlers PreferencesEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
+	var input GetPreferencesInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.GetPreferences(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"getPreferences\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.getPreferencesResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
 }
 
 // access tells who calls getTask, then asks its scopes, rights and rules in the order of the contract.
@@ -699,6 +982,44 @@ func (value *GetTaskInput) applyRules(x *seampact.Exchange, rules InputRules) er
 	}
 
 	return nil
+}
+
+// serveGetTask answers getTask: the steps in the order of the contract, then the handler and its reply.
+func serveGetTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
+	var input GetTaskInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.GetTask(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"getTask\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.getTaskResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
 }
 
 // access tells who calls getTasksBatch, then asks its scopes, rights and rules in the order of the contract.
@@ -788,6 +1109,44 @@ func (value *GetTasksBatchInput) applyRules(x *seampact.Exchange, rules InputRul
 	return nil
 }
 
+// serveGetTasksBatch answers getTasksBatch: the steps in the order of the contract, then the handler and its reply.
+func serveGetTasksBatch(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
+	var input GetTasksBatchInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.GetTasksBatch(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"getTasksBatch\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.getTasksBatchResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
+}
+
 // access tells who calls health, then asks its scopes, rights and rules in the order of the contract.
 func (value *HealthInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	return nil
@@ -803,6 +1162,40 @@ func (value *HealthInput) check(c *http.Request, x *seampact.Exchange, hooks Hoo
 	}
 
 	return nil
+}
+
+// serveHealth answers health: the steps in the order of the contract, then the handler and its reply.
+func serveHealth(c *http.Request, x *seampact.Exchange, handlers AppEndpoints, hooks Hooks) (seampact.StoredResponse, error) {
+	var input HealthInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.Health(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"health\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.healthResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
 }
 
 // access tells who calls listChannels, then asks its scopes, rights and rules in the order of the contract.
@@ -864,6 +1257,44 @@ func (value *ListChannelsInput) applyRules(x *seampact.Exchange, rules InputRule
 	}
 
 	return nil
+}
+
+// serveListChannels answers listChannels: the steps in the order of the contract, then the handler and its reply.
+func serveListChannels(c *http.Request, x *seampact.Exchange, handlers ChannelsEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
+	var input ListChannelsInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.ListChannels(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"listChannels\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.listChannelsResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
 }
 
 // access tells who calls listTasks, then asks its scopes, rights and rules in the order of the contract.
@@ -958,6 +1389,44 @@ func (value *ListTasksInput) applyRules(x *seampact.Exchange, rules InputRules) 
 	return nil
 }
 
+// serveListTasks answers listTasks: the steps in the order of the contract, then the handler and its reply.
+func serveListTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
+	var input ListTasksInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.ListTasks(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"listTasks\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.listTasksResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
+}
+
 // access tells who calls payments, then asks its scopes, rights and rules in the order of the contract.
 func (value *PaymentsInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	principal, err := hooks.AuthenticateStripe(c, AuthenticateStripeRequest{
@@ -1009,6 +1478,44 @@ func (value *PaymentsInput) applyRules(x *seampact.Exchange, rules InputRules) e
 	}
 
 	return nil
+}
+
+// servePayments answers payments: the steps in the order of the contract, then the handler and its reply.
+func servePayments(c *http.Request, x *seampact.Exchange, handlers HooksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
+	var input PaymentsInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.Payments(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"payments\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.paymentsResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
 }
 
 // access tells who calls purgeTask, then asks its scopes, rights and rules in the order of the contract.
@@ -1131,6 +1638,48 @@ func (value *PurgeTaskInput) applyRules(x *seampact.Exchange, rules InputRules) 
 	return nil
 }
 
+// servePurgeTask answers purgeTask: the steps in the order of the contract, then the handler and its reply.
+func servePurgeTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	var input PurgeTaskInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if replay, isReplay, err := input.claim(x, store); isReplay || err != nil {
+		return replay, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.PurgeTask(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"purgeTask\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.purgeTaskResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
+}
+
 // access tells who calls searchTasks, then asks its scopes, rights and rules in the order of the contract.
 func (value *SearchTasksInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, err := x.RequiredCredentials(identitySearchTasks)
@@ -1241,6 +1790,44 @@ func (value *SearchTasksInput) applyRules(x *seampact.Exchange, rules InputRules
 	return nil
 }
 
+// serveSearchTasks answers searchTasks: the steps in the order of the contract, then the handler and its reply.
+func serveSearchTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
+	var input SearchTasksInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.SearchTasks(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"searchTasks\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.searchTasksResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
+}
+
 // access tells who calls updatePreferences, then asks its scopes, rights and rules in the order of the contract.
 func (value *UpdatePreferencesInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	credentials, err := x.RequiredCredentials(identityUpdatePreferences)
@@ -1319,6 +1906,48 @@ func (value *UpdatePreferencesInput) applyRules(x *seampact.Exchange, rules Inpu
 	}
 
 	return nil
+}
+
+// serveUpdatePreferences answers updatePreferences: the steps in the order of the contract, then the handler and its reply.
+func serveUpdatePreferences(c *http.Request, x *seampact.Exchange, handlers PreferencesEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	var input UpdatePreferencesInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if replay, isReplay, err := input.claim(x, store); isReplay || err != nil {
+		return replay, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.UpdatePreferences(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"updatePreferences\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.updatePreferencesResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
 }
 
 // access tells who calls updateTask, then asks its scopes, rights and rules in the order of the contract.
@@ -1452,6 +2081,48 @@ func (value *UpdateTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 	return nil
 }
 
+// serveUpdateTask answers updateTask: the steps in the order of the contract, then the handler and its reply.
+func serveUpdateTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	var input UpdateTaskInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if replay, isReplay, err := input.claim(x, store); isReplay || err != nil {
+		return replay, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.UpdateTask(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"updateTask\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.updateTaskResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
+}
+
 // access tells who calls discardDraft, then asks its scopes, rights and rules in the order of the contract.
 func (value *DiscardDraftInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	return nil
@@ -1495,6 +2166,48 @@ func (value *DiscardDraftInput) applyRules(x *seampact.Exchange, rules InputRule
 	}
 
 	return nil
+}
+
+// serveDiscardDraft answers discardDraft: the steps in the order of the contract, then the handler and its reply.
+func serveDiscardDraft(c *http.Request, x *seampact.Exchange, handlers DraftsEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	var input DiscardDraftInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if replay, isReplay, err := input.claim(x, store); isReplay || err != nil {
+		return replay, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.DiscardDraft(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"discardDraft\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.discardDraftResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
 }
 
 // access tells who calls importTasks, then asks its scopes, rights and rules in the order of the contract.
@@ -1631,6 +2344,48 @@ func (value *ImportTasksInput) applyRules(x *seampact.Exchange, rules InputRules
 	}
 
 	return nil
+}
+
+// serveImportTasks answers importTasks: the steps in the order of the contract, then the handler and its reply.
+func serveImportTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	var input ImportTasksInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if replay, isReplay, err := input.claim(x, store); isReplay || err != nil {
+		return replay, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.ImportTasks(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"importTasks\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.importTasksResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
 }
 
 // sendsMember tells whether the body has the member name, a null included, or one of its items does when it is a list.

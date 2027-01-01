@@ -46,7 +46,7 @@ impl<'run> OperationsModule<'_, 'run> {
         at: &IrLocation,
     ) {
         let result = &names.result;
-        let method = format!("{}()", unexported(result));
+        let method = format!("{}()", result_method(result));
 
         self.imports.module(RUNTIME_PACKAGE);
         self.writer.blank_line();
@@ -359,9 +359,10 @@ fn header_text(
     }
 }
 
-/// The unexported name of the method of `type_name`. One letter alone changes, so that two types never share it.
-fn unexported(type_name: &str) -> String {
-    let mut characters = type_name.chars();
+/// The unexported method that turns a success of the type `result` into a reply. One letter alone changes, so that two
+/// types never share it.
+pub(crate) fn result_method(result: &str) -> String {
+    let mut characters = result.chars();
 
     characters
         .next()

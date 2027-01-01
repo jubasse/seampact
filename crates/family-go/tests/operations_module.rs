@@ -181,6 +181,7 @@ fn doors(
 
     for operation in names.operations.values() {
         input_doors(operation, steps, &mut writer);
+        serve_door(operation, steps, &mut writer);
 
         let result = &operation.result;
         let (first, others) = result.split_at_checked(1).unwrap_or((result, ""));
@@ -282,6 +283,31 @@ fn input_doors(operation: &OperationNames, steps: &str, writer: &mut GoWriter) {
 
             body.line("return input, nil, nil");
         },
+    );
+}
+
+/// The function that serves one operation, with the same arguments whatever the operation.
+fn serve_door(operation: &OperationNames, steps: &str, writer: &mut GoWriter) {
+    let method = &operation.method;
+    let mut arguments = vec!["c", "x", "handlers", "hooks"];
+
+    if steps.contains(&format!("(value *{}) claim(", operation.input)) {
+        arguments.push("store");
+    }
+
+    if operation.input_rules.is_some() {
+        arguments.push("rules");
+    }
+
+    writer.blank_line();
+    writer.line(&format!(
+        "// Serve{method} is the reply of {method} to a request."
+    ));
+    writer.block(
+        &format!(
+            "func Serve{method}(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error)"
+        ),
+        |body| body.line(&format!("return serve{method}({})", arguments.join(", "))),
     );
 }
 

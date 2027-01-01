@@ -14,4 +14,4 @@ sym	crates/family-go/src/operations_module/results.rs	RETURN_TYPES	constant	priv
 sym	crates/family-go/src/operations_module/results.rs	ReplyBody	struct	private		What a reply holds of the contract's type `item`.
 sym	crates/family-go/src/operations_module/results.rs	TEXT_CONVERSION_PACKAGE	constant	private		
 sym	crates/family-go/src/operations_module/results.rs	header_text	function	private	2	The expression of the text of a header that `held` is the value of, and the package it needs; `place` is the field, which a method takes ...
-sym	crates/family-go/src/operations_module/results.rs	unexported	function	private	3	The unexported name of the method of `type_name`.
+sym	crates/family-go/src/operations_module/results.rs	result_method	function	pub(crate)	2	The unexported method that turns a success of the type `result` into a reply.

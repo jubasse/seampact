@@ -193,7 +193,33 @@ func servedSteps[Input any](
 ) accessReply[Input] {
 	t.Helper()
 
-	var reply accessReply[Input]
+	var admitted *Input
+
+	response, unexpected := servedReply(t, sent, func(c *http.Request, x *seampact.Exchange) (seampact.StoredResponse, error) {
+		input, replay, err := steps(c, x)
+		if err != nil {
+			return seampact.StoredResponse{}, err
+		}
+
+		if replay != nil {
+			return *replay, nil
+		}
+
+		admitted = &input
+
+		return seampact.StoredResponse{Status: http.StatusNoContent}, nil
+	})
+
+	return accessReply[Input]{response: response, input: admitted, unexpected: unexpected}
+}
+
+// servedReply is the answer of Serve, and the errors reported to the app.
+func servedReply(
+	t *testing.T, sent accessRequest, steps func(c *http.Request, x *seampact.Exchange) (seampact.StoredResponse, error),
+) (seampact.StoredResponse, []error) {
+	t.Helper()
+
+	var unexpected []error
 
 	operation := generatedOperation(t, sent.operation)
 	header := http.Header{}
@@ -207,7 +233,7 @@ func servedSteps[Input any](
 		ReceivedPath:     sent.path,
 		RawQuery:         sent.query,
 		Header:           header,
-		ReportUnexpected: func(err error, _ seampact.Failure) { reply.unexpected = append(reply.unexpected, err) },
+		ReportUnexpected: func(err error, _ seampact.Failure) { unexpected = append(unexpected, err) },
 	}
 
 	if sent.body != "" {
@@ -219,24 +245,9 @@ func servedSteps[Input any](
 
 	framework := (&http.Request{Method: operation.Method}).WithContext(t.Context())
 	outcome := seampact.Serve(func() context.Context { return framework.Context() }, calls.API(), operation, request,
-		func(x *seampact.Exchange) (seampact.StoredResponse, error) {
-			input, replay, err := steps(framework, x)
-			if err != nil {
-				return seampact.StoredResponse{}, err
-			}
+		func(x *seampact.Exchange) (seampact.StoredResponse, error) { return steps(framework, x) })
 
-			if replay != nil {
-				return *replay, nil
-			}
-
-			reply.input = &input
-
-			return seampact.StoredResponse{Status: http.StatusNoContent}, nil
-		})
-
-	reply.response = outcome.Response
-
-	return reply
+	return outcome.Response, unexpected
 }
 
 // ruledSteps are the steps of a request up to the app's own rules.
