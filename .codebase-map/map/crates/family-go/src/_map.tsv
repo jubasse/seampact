@@ -46,7 +46,6 @@ sym	crates/family-go/src/checks_module.rs	MEMBER	constant	private		The variable 
 sym	crates/family-go/src/checks_module.rs	NOT_KEPT	constant	private		The target of a value that is checked and not kept.
 sym	crates/family-go/src/checks_module.rs	OBJECT	constant	private		The variable that holds an object as it was sent.
 sym	crates/family-go/src/checks_module.rs	Output	struct	private		Where the statements of a function go, with what they need around them.
-sym	crates/family-go/src/checks_module.rs	PATTERN_REFUSED_CODE	constant	private		
 sym	crates/family-go/src/checks_module.rs	PRINCIPAL_VERB	constant	private		The first word of the name of each function that checks what a hook answers for the caller.
 sym	crates/family-go/src/checks_module.rs	REGEXP_PACKAGE	constant	private		
 sym	crates/family-go/src/checks_module.rs	REQUEST_VERB	constant	private		The first word of the name of each function that reads a request.
@@ -137,6 +136,15 @@ sym	crates/family-go/src/doc_comment.rs	visible	function	private	2	`line` with i
 sym	crates/family-go/src/doc_comment.rs	without_build_constraint	function	private	2	`line` with the start of a build constraint quoted: `gofmt` moves such a line to the top of the file, wherever it is.
 sym	crates/family-go/src/doc_comment.rs	without_empty_code	function	private	2	`blocks` without the empty code blocks.
 sym	crates/family-go/src/doc_comment.rs	without_lists_beside_code	function	private	2	`blocks` with each list beside a code block as a paragraph: Go reads the two as one block.
+file	crates/family-go/src/entry_settings.rs	What a Go server entry asks: its options and artefact switches, each refusal collected.
+sym	crates/family-go/src/entry_settings.rs	BODY_VALIDATION_KEY	constant	private		
+sym	crates/family-go/src/entry_settings.rs	CATCH_ALL_KEY	constant	private		
+sym	crates/family-go/src/entry_settings.rs	GoEntry	struct	pub		The parts of a target entry a Go server target reads beside its mount and its route check.
+sym	crates/family-go/src/entry_settings.rs	HOOKS_KEY	constant	private		
+sym	crates/family-go/src/entry_settings.rs	RESPONSES_KEY	constant	private		
+sym	crates/family-go/src/entry_settings.rs	read_entry_settings	function	pub		Reads the entry of the `target` target and how it renames identifiers; every refusal goes to `refusals`.
+sym	crates/family-go/src/entry_settings.rs	refuse_artefact_switches	function	private	2	
+sym	crates/family-go/src/entry_settings.rs	refuse_option	function	private	2	
 file	crates/family-go/src/errors_module.rs	The file of an api's errors: a value type per code, which a handler or a hook returns as an `error`.
 sym	crates/family-go/src/errors_module.rs	ErrorType	struct	private	2	
 sym	crates/family-go/src/errors_module.rs	ErrorType.write	method	private	2	
@@ -186,7 +194,6 @@ sym	crates/family-go/src/go_pattern.rs	copy_group_kind	function	private	2	Copies
 sym	crates/family-go/src/go_pattern.rs	go_pattern	function	pub(crate)		`normalized` for `regexp`, or why that package cannot compile it.
 sym	crates/family-go/src/go_pattern.rs	repetition	function	private	3	Reads a repetition after its brace: its text and its count.
 file	crates/family-go/src/go_types.rs	The Go type of each use of a contract's types.
-sym	crates/family-go/src/go_types.rs	ENDLESS_CODE	constant	private		The refusal code of an object no finite JSON can write.
 sym	crates/family-go/src/go_types.rs	GoTypes	struct	pub		The types of an api, as the generated files name them.
 sym	crates/family-go/src/go_types.rs	GoTypes.beside_schemas	method	pub		The types of `ir`, under `names`, as a package that imports `schemas` from `schemas_path` names them.
 sym	crates/family-go/src/go_types.rs	GoTypes.item_shape	method	pub(crate)	2	How a list or a variable holds a value of `type_use`.
@@ -200,7 +207,7 @@ sym	crates/family-go/src/go_types.rs	GoTypes.optional_type	method	pub(crate)		Th
 sym	crates/family-go/src/go_types.rs	GoTypes.param_shape	method	pub(crate)	2	How a field holds the parameter `param`.
 sym	crates/family-go/src/go_types.rs	GoTypes.param_type	method	pub(crate)		The type of the parameter `param`, according to its presence.
 sym	crates/family-go/src/go_types.rs	GoTypes.plain_type	method	pub(crate)	5	The type of `type_use` when it is not `null`.
-sym	crates/family-go/src/go_types.rs	GoTypes.schema	method	private	7	
+sym	crates/family-go/src/go_types.rs	GoTypes.schema	method	private	6	
 sym	crates/family-go/src/go_types.rs	GoTypes.schema_type	method	pub(crate)		The type of the schema `id`.
 sym	crates/family-go/src/go_types.rs	GoTypes.shape_under	method	private	3	How a field holds a value of `type_use` under `presence`; `is_endless` tells whether it leads back to its struct.
 sym	crates/family-go/src/go_types.rs	GoTypes.type_text	method	pub	2	The type of `type_use`, a pointer when it may be `null` and has no nil of its own.
@@ -211,7 +218,7 @@ sym	crates/family-go/src/go_types.rs	OPAQUE	constant	private
 sym	crates/family-go/src/go_types.rs	Presence	enum	private	17	
 sym	crates/family-go/src/go_types.rs	Presence.holds_its_value	method	private	2	Whether the struct holds the value of such a member itself, not a pointer to it.
 sym	crates/family-go/src/go_types.rs	Presence.new	method	private	5	
-sym	crates/family-go/src/go_types.rs	Presence.of	method	private	27	
+sym	crates/family-go/src/go_types.rs	Presence.of	method	private	26	
 sym	crates/family-go/src/go_types.rs	Presence.of_param	method	private	3	
 sym	crates/family-go/src/go_types.rs	RUNTIME_PACKAGE	constant	pub		The import path of the runtime every generated package calls.
 sym	crates/family-go/src/go_types.rs	Shape	enum	pub(crate)		How Go holds a value of a contract's type.
@@ -323,6 +330,7 @@ sym	crates/family-go/src/lib.rs	checks_module	module	private
 sym	crates/family-go/src/lib.rs	clone_functions	module	private		
 sym	crates/family-go/src/lib.rs	contract_tables	module	private		
 sym	crates/family-go/src/lib.rs	doc_comment	module	private		
+sym	crates/family-go/src/lib.rs	entry_settings	module	private		
 sym	crates/family-go/src/lib.rs	errors_module	module	private		
 sym	crates/family-go/src/lib.rs	go_file	module	private		
 sym	crates/family-go/src/lib.rs	go_framework	module	private		
@@ -343,15 +351,13 @@ sym	crates/family-go/src/lib.rs	operations_module	module	private
 sym	crates/family-go/src/lib.rs	package_place	module	private		
 sym	crates/family-go/src/lib.rs	reached_schemas	module	private		
 sym	crates/family-go/src/lib.rs	redaction	module	private		
+sym	crates/family-go/src/lib.rs	refusal_code	module	pub		The literal refusal codes of the Go server library.
 sym	crates/family-go/src/lib.rs	rules_module	module	private		
 sym	crates/family-go/src/lib.rs	schemas_module	module	private		
 sym	crates/family-go/src/lib.rs	steps_module	module	private		
 sym	crates/family-go/src/lib.rs	struct_member	module	private		
 sym	crates/family-go/src/lib.rs	value_walk	module	private		
 file	crates/family-go/src/name_scope.rs	The names one Go package or struct already holds.
-sym	crates/family-go/src/name_scope.rs	COLLISION_CODE	constant	pub(crate)		The refusal code of two items of one scope that give one Go name.
-sym	crates/family-go/src/name_scope.rs	INVALID_CODE	constant	private		The refusal code of a name ADR 0007 builds no identifier from.
-sym	crates/family-go/src/name_scope.rs	NO_SEGMENT_CODE	constant	private		The refusal code of a name with no word to write an identifier from.
 sym	crates/family-go/src/name_scope.rs	NameScope	struct	pub(crate)		The names of a package or a struct, each with what took it.
 sym	crates/family-go/src/name_scope.rs	NameScope.take	method	pub(crate)		Takes `written` for the item of `kind` at `at`.
 sym	crates/family-go/src/name_scope.rs	Owner	struct	private	2	
@@ -360,9 +366,9 @@ sym	crates/family-go/src/name_scope.rs	planned_identifier	function	pub(crate)		T
 sym	crates/family-go/src/name_scope.rs	status_identifier	function	pub(crate)	2	[`wire_identifier`], for a name that ends with the `status` of a response.
 sym	crates/family-go/src/name_scope.rs	wire_identifier	function	pub(crate)		The Go identifier of the item of `kind` the contract calls `wire_name`; none when it has no word, which is refused.
 file	crates/family-go/src/naming_options.rs	The options of a Go target that rename its identifiers: `suffixes` and `escape` (ADR 0007 section 5).
-sym	crates/family-go/src/naming_options.rs	ESCAPE_OPTION	constant	private		
+sym	crates/family-go/src/naming_options.rs	ESCAPE_OPTION	constant	pub(crate)		
 sym	crates/family-go/src/naming_options.rs	POSITION_MEMBER	constant	private		
-sym	crates/family-go/src/naming_options.rs	SUFFIXES_OPTION	constant	private		
+sym	crates/family-go/src/naming_options.rs	SUFFIXES_OPTION	constant	pub(crate)		
 sym	crates/family-go/src/naming_options.rs	TEXT_MEMBER	constant	private		
 sym	crates/family-go/src/naming_options.rs	escape_of	function	private	2	
 sym	crates/family-go/src/naming_options.rs	identifier_options	function	pub		The naming the options of an entry ask for.
@@ -382,7 +388,6 @@ sym	crates/family-go/src/operation_names.rs	HEADER_KIND	constant	private
 sym	crates/family-go/src/operation_names.rs	INPUT_RULES_KIND	constant	private		
 sym	crates/family-go/src/operation_names.rs	INPUT_RULES_TYPE	constant	pub(crate)		The type of the app's rules, which ends the name of the struct of each operation.
 sym	crates/family-go/src/operation_names.rs	MemberNames	struct	pub	5	A struct and its fields.
-sym	crates/family-go/src/operation_names.rs	NO_OWNER_SEGMENT_CODE	constant	private		The refusal code of an operation whose resource and surface have no word to name an interface from.
 sym	crates/family-go/src/operation_names.rs	OPERATION_ID_KIND	constant	private		
 sym	crates/family-go/src/operation_names.rs	OPERATION_ID_TYPE	constant	pub(crate)		The type of an operation id, which starts the name of each of its constants.
 sym	crates/family-go/src/operation_names.rs	OperationNames	struct	pub		The types of one operation.
@@ -423,10 +428,8 @@ sym	crates/family-go/src/operations_module.rs	results	module	private
 sym	crates/family-go/src/operations_module.rs	unwritten_members	module	private		
 sym	crates/family-go/src/operations_module.rs	write_part_copy	function	private	2	Writes the method that copies a part of an input with the statements `copies`.
 file	crates/family-go/src/package_place.rs	Where the package of an api goes: its name, and the output path the `go` command must not skip (ADR 0032 "The generated tree").
-sym	crates/family-go/src/package_place.rs	NAME_CODE	constant	private		The refusal code of a name no Go package takes.
-sym	crates/family-go/src/package_place.rs	OUTPUT_CODE	constant	private		The refusal code of an output path `./...` skips.
 sym	crates/family-go/src/package_place.rs	OUT_OPTION	constant	private		
-sym	crates/family-go/src/package_place.rs	PACKAGE_OPTION	constant	private		
+sym	crates/family-go/src/package_place.rs	PACKAGE_OPTION	constant	pub(crate)		
 sym	crates/family-go/src/package_place.rs	is_package_identifier	function	private	2	
 sym	crates/family-go/src/package_place.rs	package_name	function	pub		The name of the package of the api of `ir`: the option `package`, else the api's segments joined.
 sym	crates/family-go/src/package_place.rs	refuse_skipped_output_path	function	pub		Refuses the output path `path_below_module`, written with `/` from the directory of `go.mod`, when `./...` skips one of its elements; tru...
@@ -452,6 +455,19 @@ sym	crates/family-go/src/redaction.rs	log_attribute	function	private	2
 sym	crates/family-go/src/redaction.rs	printed_text	function	private	2	The expression of the text `Type{Name:value Secret:[redacted]}`.
 sym	crates/family-go/src/redaction.rs	text_attribute	function	private	4	
 sym	crates/family-go/src/redaction.rs	write_redacted_methods	function	pub(crate)		Writes the methods through which `fmt` and `slog` show the struct `type_name` without its sensitive values.
+file	crates/family-go/src/refusal_code.rs	The literal refusal codes of the Go server library, one `const` each, and their list.
+sym	crates/family-go/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order: the list each Go target's metadata names among its `shared` lists.
+sym	crates/family-go/src/refusal_code.rs	ARTEFACTS_BOOT_CHECK_HOOKS_UNSUPPORTED	constant	pub		`artefacts.bootCheck.hooks` is not `error`, but a missing hook does not compile.
+sym	crates/family-go/src/refusal_code.rs	ENDPOINTS_OWNER_NO_SEGMENT	constant	pub		An operation has no segment to name the interface of its endpoints.
+sym	crates/family-go/src/refusal_code.rs	MEMBER_NAME_UNSUPPORTED	constant	pub		The wire name of a member or of a union tag cannot be written in a struct tag.
+sym	crates/family-go/src/refusal_code.rs	NAME_COLLISION	constant	pub		Two identifiers are equal in one package, struct or interface.
+sym	crates/family-go/src/refusal_code.rs	NAME_INVALID	constant	pub		A name gives a text that is no Go identifier.
+sym	crates/family-go/src/refusal_code.rs	NAME_SEGMENT_MISSING	constant	pub		A name has no segment to write an identifier from.
+sym	crates/family-go/src/refusal_code.rs	OPTIONS_HOOKS_UNSUPPORTED	constant	pub		`hooks` is set, but the package imports the published core.
+sym	crates/family-go/src/refusal_code.rs	OUT_PACKAGE_UNSUPPORTED	constant	pub		The `./...` pattern of the `go` command skips the output path.
+sym	crates/family-go/src/refusal_code.rs	PACKAGE_NAME_UNSUPPORTED	constant	pub		The package name is a keyword of Go, `main`, `_` or no Go identifier.
+sym	crates/family-go/src/refusal_code.rs	SCALAR_PATTERN_UNSUPPORTED	constant	pub		A pattern is past a limit of Go's `regexp`.
+sym	crates/family-go/src/refusal_code.rs	SCHEMA_RECURSION_ENDLESS	constant	pub		An object leads back to itself through required members alone: no JSON satisfies it.
 file	crates/family-go/src/rules_module.rs	The file of the rules an app adds to the inputs: a struct per operation, with a function per part of its request.
 sym	crates/family-go/src/rules_module.rs	field	function	private	4	
 sym	crates/family-go/src/rules_module.rs	rule_fields	function	private	2	The function of each part of an operation's request, `body` the type of the body of one that has a body.
@@ -461,7 +477,6 @@ sym	crates/family-go/src/schemas_module.rs	HIDDEN_FIELD_NAME	constant	private		T
 sym	crates/family-go/src/schemas_module.rs	INLINED_LOG_KEY	constant	private		The key under which `slog` writes the members of a group beside the others, as the JSON of a variant does.
 sym	crates/family-go/src/schemas_module.rs	JSON_KEY	constant	private		
 sym	crates/family-go/src/schemas_module.rs	JSON_PACKAGE	constant	private		
-sym	crates/family-go/src/schemas_module.rs	NAME_CODE	constant	private		
 sym	crates/family-go/src/schemas_module.rs	NEVER_IN_A_JSON_NAME	constant	private		The characters `encoding/json/v2` reads as the end or the quoting of a name in a `json` tag.
 sym	crates/family-go/src/schemas_module.rs	PACKAGE_LINE	constant	private		
 sym	crates/family-go/src/schemas_module.rs	SCHEMAS_PACKAGE	constant	pub(crate)		

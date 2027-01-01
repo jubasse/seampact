@@ -5,8 +5,8 @@ use seampact_naming::{Escape, EscapePosition, IdentifierOptions, Role, Suffixes,
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, refusal_code};
 
-const SUFFIXES_OPTION: &str = "suffixes";
-const ESCAPE_OPTION: &str = "escape";
+pub(crate) const SUFFIXES_OPTION: &str = "suffixes";
+pub(crate) const ESCAPE_OPTION: &str = "escape";
 const POSITION_MEMBER: &str = "position";
 const TEXT_MEMBER: &str = "text";
 

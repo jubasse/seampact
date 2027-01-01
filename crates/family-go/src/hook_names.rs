@@ -9,8 +9,9 @@ use seampact_naming::{IdentifierOptions, Role};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
 
-use crate::name_scope::{COLLISION_CODE, NameScope, wire_identifier};
+use crate::name_scope::{NameScope, wire_identifier};
 use crate::operation_names::SCOPE_KIND;
+use crate::refusal_code::NAME_COLLISION;
 
 const HOOK_KIND: &str = "hook";
 /// The end of the type of what a hook is asked.
@@ -175,7 +176,7 @@ fn scope_fields(
 
         if FIELDS_BESIDE_SCOPES.contains(&field.as_str()) {
             refusals.add(
-                COLLISION_CODE,
+                NAME_COLLISION,
                 format!(
                     "The scope at {} gives the Go name '{field}', which the requests of the hooks keep for a field of \
                      their own.",

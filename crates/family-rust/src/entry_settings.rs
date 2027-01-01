@@ -4,10 +4,12 @@
 use seampact_json::{JsonObject, JsonValue, stringify_json};
 use seampact_plan::refusal_code::{
     BOOT_CHECK_FRAMEWORK_ROUTES_UNSUPPORTED, FRAMEWORK_ROUTES_UNSUPPORTED,
-    OPTIONS_HANDLERS_UNSUPPORTED, OPTIONS_NAMING_UNSUPPORTED,
+    OPTIONS_BODY_VALIDATION_UNSUPPORTED, OPTIONS_HANDLERS_UNSUPPORTED, OPTIONS_NAMING_UNSUPPORTED,
+    OPTIONS_RESPONSES_UNSUPPORTED,
 };
 use seampact_plan::server_forms::{
-    Refusals, refuse_boot_check_off, refuse_hooks_off, refuse_hooks_warn, refuse_native_access,
+    NATIVE_ACCESS_DESCRIPTION, Refusals, refuse_boot_check_off, refuse_hooks_off,
+    refuse_hooks_warn, refuse_native_access,
 };
 use seampact_plan::target_options::read_flag_option;
 use seampact_target::{
@@ -15,10 +17,7 @@ use seampact_target::{
     IrLocation, TargetId, refusal_code as target_refusal_code,
 };
 
-use crate::refusal_code::{
-    OPTIONS_BODY_VALIDATION_UNSUPPORTED, OPTIONS_FRAMEWORK_ETAG_UNSUPPORTED,
-    OPTIONS_RESPONSES_UNSUPPORTED,
-};
+use crate::refusal_code::OPTIONS_FRAMEWORK_ETAG_UNSUPPORTED;
 
 const CATCH_ALL_KEY: &str = "catchAll";
 const HANDLERS_KEY: &str = "handlers";
@@ -27,7 +26,6 @@ const NAMING_KEYS: [&str; 3] = ["suffixes", "escape", "enumCase"];
 const RESPONSES_KEY: &str = "responses";
 const BODY_VALIDATION_KEY: &str = "bodyValidation";
 const FRAMEWORK_ETAG_KEY: &str = "frameworkEtag";
-const NATIVE_ACCESS_DESCRIPTION: &str = "'accessHooks: false' (native access)";
 
 /// The parts of a target entry a Rust server target reads.
 #[derive(Debug, Clone, Copy)]

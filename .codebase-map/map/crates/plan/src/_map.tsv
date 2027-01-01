@@ -131,11 +131,14 @@ sym	crates/plan/src/refusal_code.rs	LINK_TYPES_OPERATION_MISSING	constant	pub		T
 sym	crates/plan/src/refusal_code.rs	MULTIPLE_OF_INVALID	constant	pub		A `multipleOf` step on a native server target's member that is not a nonzero step on an integer.
 sym	crates/plan/src/refusal_code.rs	NAMES_COLLISION	constant	pub		A generated name that another member of the same scope already has.
 sym	crates/plan/src/refusal_code.rs	OPTIONS_BODY_VALIDATION_INVALID	constant	pub		The `bodyValidation` option is not a boolean.
+sym	crates/plan/src/refusal_code.rs	OPTIONS_BODY_VALIDATION_UNSUPPORTED	constant	pub		`bodyValidation` is set, but the target checks no reply as it says.
 sym	crates/plan/src/refusal_code.rs	OPTIONS_CATCH_ALL_INVALID	constant	pub		The `catchAll` option is not a boolean.
+sym	crates/plan/src/refusal_code.rs	OPTIONS_CATCH_ALL_UNSUPPORTED	constant	pub		`catchAll` is set, but the target cannot leave, or take, the unknown paths as it says.
 sym	crates/plan/src/refusal_code.rs	OPTIONS_FRAMEWORK_ETAG_INVALID	constant	pub		The `frameworkEtag` option is not one of the modes.
 sym	crates/plan/src/refusal_code.rs	OPTIONS_HANDLERS_UNSUPPORTED	constant	pub		The `handlers` option of a native target is something else than `perResource`.
 sym	crates/plan/src/refusal_code.rs	OPTIONS_NAMING_UNSUPPORTED	constant	pub		A naming option of ADR 0007 is set on a native target, which names with the defaults.
 sym	crates/plan/src/refusal_code.rs	OPTIONS_RESPONSES_INVALID	constant	pub		The `responses` option is not one of the modes.
+sym	crates/plan/src/refusal_code.rs	OPTIONS_RESPONSES_UNSUPPORTED	constant	pub		`responses` is set, but the target checks no reply as it says.
 sym	crates/plan/src/refusal_code.rs	OPTIONS_RULES_INVALID	constant	pub		The `rules` option is not one of the rule modes.
 sym	crates/plan/src/refusal_code.rs	PAGING_DEFAULT_LIMIT_MISSING	constant	pub		A page or offset list without a default limit.
 sym	crates/plan/src/refusal_code.rs	PAGING_INFINITE_SKIPPED	constant	pub		A paged query whose style gives no next page keeps its plain query: a warning, not a refusal.

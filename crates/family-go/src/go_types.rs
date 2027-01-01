@@ -13,6 +13,7 @@ use seampact_target::IrLocation;
 
 use crate::go_file::GoImports;
 use crate::go_names::GoNames;
+use crate::refusal_code::SCHEMA_RECURSION_ENDLESS;
 use crate::schemas_module::SCHEMAS_PACKAGE;
 
 /// The import path of the runtime every generated package calls.
@@ -24,8 +25,6 @@ const TIME: &str = "time.Time";
 const OPAQUE: &str = "jsontext.Value";
 /// The number formats a contract sends as text, which a plain `string` would leave unchecked.
 const WIDE_FORMATS: [&str; 2] = ["int64", "decimal"];
-/// The refusal code of an object no finite JSON can write.
-const ENDLESS_CODE: &str = "schema.recursion.endless";
 
 /// The types of an api, as the generated files name them.
 #[derive(Debug, Clone, Copy)]
@@ -148,7 +147,7 @@ impl<'run> GoTypes<'run> {
             && self.leads_back(property, owner, |presence| presence == Presence::Required)
         {
             refusals.add(
-                ENDLESS_CODE,
+                SCHEMA_RECURSION_ENDLESS,
                 "The member leads back to its own object through required members alone, so \
                  no JSON satisfies it and Go has no type for it."
                     .to_owned(),

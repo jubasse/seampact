@@ -27,7 +27,8 @@ pub use access_kind::{AccessKind, access_kind_of, is_signed, reads_cookie};
 pub use api_member_refusals::refuse_api_members;
 pub use handler_forms::handler_form_warnings;
 pub use hook_artefact_refusals::{
-    refuse_boot_check_off, refuse_hooks_off, refuse_hooks_warn, refuse_native_access,
+    NATIVE_ACCESS_DESCRIPTION, refuse_boot_check_off, refuse_hooks_off, refuse_hooks_warn,
+    refuse_native_access,
 };
 pub use integer_step::{integer_step_of, integer_step_of_member, is_nonzero_decimal};
 pub use kept_forms::{

@@ -11,6 +11,7 @@ use seampact_plan::server_forms::{Refusals, handler_headers, param_location};
 use seampact_target::{IrLocation, TargetFailure};
 
 use crate::name_scope::{NameScope, status_identifier, wire_identifier};
+use crate::refusal_code::ENDPOINTS_OWNER_NO_SEGMENT;
 
 const PARAMETER_KIND: &str = "parameter";
 pub(crate) const SCOPE_KIND: &str = "scope";
@@ -24,8 +25,6 @@ const INPUT_RULES_KIND: &str = "input rules type";
 pub(crate) const OPERATION_ID_TYPE: &str = "OperationID";
 /// The type of the app's rules, which ends the name of the struct of each operation.
 pub(crate) const INPUT_RULES_TYPE: &str = "InputRules";
-/// The refusal code of an operation whose resource and surface have no word to name an interface from.
-const NO_OWNER_SEGMENT_CODE: &str = "endpoints.owner.no-segment";
 /// The field of a response that holds its body.
 pub(crate) const BODY_FIELD: &str = "Body";
 
@@ -162,7 +161,7 @@ pub(crate) fn endpoints_interfaces(
         let id = operation.id.to_string();
         let Some(segments) = endpoints_owner(ir, operation)? else {
             refusals.inconsistent(
-                NO_OWNER_SEGMENT_CODE,
+                ENDPOINTS_OWNER_NO_SEGMENT,
                 &format!(
                     "The operation '{id}' has no resource or surface that yields a name segment for its endpoints \
                      interface"
