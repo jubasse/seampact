@@ -310,13 +310,14 @@ sym	crates/pass-tree-schemas/src/operations.rs	VERSIONED_OPS	constant	private
 sym	crates/pass-tree-schemas/src/operations.rs	Version	struct	private		A versioned write: where its version is read and the item property it is compared with.
 sym	crates/pass-tree-schemas/src/operations.rs	add_version_property	function	private	2	
 sym	crates/pass-tree-schemas/src/operations.rs	batch_ids	function	private	2	
-sym	crates/pass-tree-schemas/src/operations.rs	check_version_field	function	private	2	The item of a `concurrency` owner has the property `field`, whatever the version source.
+sym	crates/pass-tree-schemas/src/operations.rs	check_version_field	function	private	2	The item of a `concurrency` owner has the property `field`, which asks no right, whatever the version source: a caller that cannot read a...
 sym	crates/pass-tree-schemas/src/operations.rs	collected_object_mut	function	private	3	The object schema a versioned input was collected under: any other kind is a bug.
 sym	crates/pass-tree-schemas/src/operations.rs	encoded	function	pub(crate)	3	An IR value as the JSON the walk of `refers_to_schema` reads.
 sym	crates/pass-tree-schemas/src/operations.rs	field_type	function	private	2	
 sym	crates/pass-tree-schemas/src/operations.rs	id_type_of	function	private	2	
 sym	crates/pass-tree-schemas/src/operations.rs	integer_count	function	private	2	`maxIds` as an IR count: a whole number in the safe range.
 sym	crates/pass-tree-schemas/src/operations.rs	item_property	function	private	2	
+sym	crates/pass-tree-schemas/src/operations.rs	item_schema_is_refused	function	private	2	The item names a schema that was refused, so reported, where it is written.
 sym	crates/pass-tree-schemas/src/operations.rs	refers_to_schema	function	private	4	
 sym	crates/pass-tree-schemas/src/operations.rs	refuse_non_object_input	function	private	2	
 sym	crates/pass-tree-schemas/src/operations.rs	tree_schemas_compile_batch_inputs	function	pub(crate)		Writes the ids input of each `batch` op without a declared `input`, and its use at the op entry.

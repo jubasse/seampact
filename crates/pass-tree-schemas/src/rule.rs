@@ -10,6 +10,7 @@ pub(crate) enum TreeSchemasRule {
     AnnotationPosition,
     BatchIds,
     ConcurrencyField,
+    ConcurrencyFieldRestricted,
     ConcurrencyVersion,
     DerivedField,
     DerivedOverlay,
@@ -68,6 +69,9 @@ impl TreeSchemasRule {
             Self::AnnotationPosition => RuleId::from_static("seampact/tree/annotation-position"),
             Self::BatchIds => RuleId::from_static("seampact/tree/batch-ids"),
             Self::ConcurrencyField => RuleId::from_static("seampact/tree/concurrency-field"),
+            Self::ConcurrencyFieldRestricted => {
+                RuleId::from_static("seampact/tree/concurrency-field-restricted")
+            }
             Self::ConcurrencyVersion => RuleId::from_static("seampact/tree/concurrency-version"),
             Self::DerivedField => RuleId::from_static("seampact/tree/derived-field"),
             Self::DerivedOverlay => RuleId::from_static("seampact/tree/derived-overlay"),

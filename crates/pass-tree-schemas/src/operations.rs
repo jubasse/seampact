@@ -531,7 +531,8 @@ fn refers_to_schema(value: &JsonValue, schema: &str) -> bool {
     }
 }
 
-/// The item of a `concurrency` owner has the property `field`, whatever the version source.
+/// The item of a `concurrency` owner has the property `field`, which asks no right, whatever the
+/// version source: a caller that cannot read a version cannot send it back.
 fn check_version_field(
     compiler: &mut TreeSchemasCompiler<'_, '_, '_>,
     owner: &TreeNode<'_>,
@@ -547,17 +548,50 @@ fn check_version_field(
         return Ok(());
     }
 
-    if item_property(compiler, owner, field)?.is_some() {
-        return Ok(());
-    }
+    let restricted =
+        item_property(compiler, owner, field)?.map(|property| property.restricted_to.is_some());
+    let (rule, message, fix) = match restricted {
+        Some(false) => return Ok(()),
+        Some(true) => (
+            TreeSchemasRule::ConcurrencyFieldRestricted,
+            format!(
+                "the version field '{field}' asks a right, and its ETag would tell the value to a caller without it"
+            ),
+            "write the version in a member every caller may read",
+        ),
+        None if item_schema_is_refused(compiler, owner)? => return Ok(()),
+        None => (
+            TreeSchemasRule::ConcurrencyField,
+            format!("the item has no property '{field}' to compare the version with"),
+            "name a property of the item schema in 'field'",
+        ),
+    };
 
     compiler.reporter.error(TreeSchemasProblem {
-        rule: TreeSchemasRule::ConcurrencyField,
+        rule,
         pointer: tree_schemas_pointer(&owner.pointer, &["concurrency", "field"]),
-        message: format!("the item has no property '{field}' to compare the version with"),
-        fix: "name a property of the item schema in 'field'".to_owned(),
+        message,
+        fix: fix.to_owned(),
         related: None,
     })
+}
+
+/// The item names a schema that was refused, so reported, where it is written.
+fn item_schema_is_refused(
+    compiler: &TreeSchemasCompiler<'_, '_, '_>,
+    owner: &TreeNode<'_>,
+) -> Result<bool, PassError> {
+    let Some(item) = compiler
+        .uses
+        .get(&tree_schemas_pointer(&owner.pointer, &["item"]))
+    else {
+        return Ok(false);
+    };
+    let KnownTypeUseRef::Ref(reference) = KnownTypeUseRef::try_from(item)? else {
+        return Ok(false);
+    };
+
+    Ok(!compiler.schemas.contains_key(reference.schema.as_str()))
 }
 
 fn item_property<'compiler>(

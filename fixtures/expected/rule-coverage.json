@@ -733,6 +733,9 @@
     "converted/tree.schemas/routes/an-input-shared-with-an-unversioned-route-a-4",
     "passes/tree-nodes/shapes-refused"
   ],
+  "seampact/tree/concurrency-field-restricted": [
+    "rules/tree-concurrency-field-restricted"
+  ],
   "seampact/tree/concurrency-inherit": [
     "rules/tree-concurrency-inherit"
   ],
@@ -1145,6 +1148,7 @@
     "converted/tree.schemas/derived/a-field-the-source-lacks-a-bad-overlay-or",
     "converted/tree.schemas/schemas/a-type-object-required-b-properties-b-type",
     "converted/tree.schemas/schemas/a-type-object-required-b-properties-b-type-2",
+    "rules/tree-concurrency-field-restricted",
     "rules/tree-required-property"
   ],
   "seampact/tree/required-unknown": [
