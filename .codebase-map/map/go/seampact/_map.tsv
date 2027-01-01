@@ -117,10 +117,12 @@ sym	go/seampact/cursor.go	Cursor.unsafeInteger	method	private	3	unsafeInteger re
 sym	go/seampact/cursor.go	ObjectCursor	struct	export	5	ObjectCursor is an object under check.
 sym	go/seampact/cursor.go	ObjectCursor.Members	method	export	2	Members gives every member in the order sent, for a map.
 sym	go/seampact/cursor.go	ObjectCursor.Optional	method	export	2	Optional reads a member; it is false when the member is absent.
+sym	go/seampact/cursor.go	ObjectCursor.RefuseBothCursors	method	export	2	RefuseBothCursors refuses the member before when after was sent too: a page starts from one cursor, even an empty one.
 sym	go/seampact/cursor.go	ObjectCursor.RefuseMember	method	export	3	RefuseMember records the rule the absence of a member breaks.
 sym	go/seampact/cursor.go	ObjectCursor.RefuseUnknown	method	export	2	RefuseUnknown refuses each member the contract does not name.
 sym	go/seampact/cursor.go	ObjectCursor.Required	method	export	2	Required reads a member and refuses its absence.
 sym	go/seampact/cursor.go	maxSafeInteger	constant	private	2	maxSafeInteger is the largest whole number every server and client reads exactly; a larger one needs int64.
+sym	go/seampact/cursor.go	ruleExclusiveCursors	constant	private		
 sym	go/seampact/cursor.go	ruleFormat	constant	private		
 sym	go/seampact/cursor.go	ruleMaximum	constant	private		
 sym	go/seampact/cursor.go	ruleMinimum	constant	private		

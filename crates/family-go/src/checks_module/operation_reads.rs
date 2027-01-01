@@ -2,6 +2,7 @@
 
 use seampact_diagnostics::InternalError;
 use seampact_ir::{Operation, OperationInput, Param};
+use seampact_plan::paging::paging_entry;
 use seampact_plan::server_forms::Refusals;
 use seampact_plan::validators::{BodyPlan, FieldPlan, ObjectPlan, OperationInputPlan, UnknownKeys};
 use seampact_target::IrLocation;
@@ -175,6 +176,8 @@ impl ReadFunctions<'_> {
 
             self.requests
                 .input(operation, plan, operation_names, &at, &mut inside)?;
+            self.requests
+                .both_cursors(operation, &at, inside.refusals, inside.writer);
 
             let body = body.finish();
             let input = &operation_names.input;
@@ -246,6 +249,32 @@ impl<'run> SchemaReads<'run> {
         }
 
         Ok(())
+    }
+
+    /// Refuses the two cursors of a list sent at once, after every other issue of the request.
+    fn both_cursors(
+        &self,
+        operation: &Operation,
+        at: &IrLocation,
+        refusals: &mut Refusals,
+        writer: &mut GoWriter,
+    ) {
+        let mut found = Vec::new();
+        let paging = paging_entry(self.walk.ir, operation, at, &mut found);
+
+        refusals.add_at_free_places(found);
+
+        let Some(paging) = paging else { return };
+        let Some(before) = &paging.before_param else {
+            return;
+        };
+
+        writer.blank_line();
+        writer.line(&format!(
+            "x.Query(issues).RefuseBothCursors({}, {})",
+            string_literal(&paging.position_param),
+            string_literal(before)
+        ));
     }
 
     fn params(

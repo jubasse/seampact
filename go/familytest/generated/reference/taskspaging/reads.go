@@ -93,6 +93,8 @@ func (value *ListNotesInput) read(x *seampact.Exchange, issues *seampact.Issues)
 	if member, isPresent := headers.Optional("authorization"); isPresent {
 		_ = member.Text()
 	}
+
+	x.Query(issues).RefuseBothCursors("starting_after", "ending_before")
 }
 
 var ruleMinimum1 = seampact.Minimum[int64](1)

@@ -5,6 +5,7 @@ package familytest_test
 
 import (
 	"context"
+	"encoding/json/v2"
 	"net/http"
 	"slices"
 	"strconv"
@@ -282,7 +283,7 @@ func TestAPageByCursorLinksWithTheTokensOfTheHandler(t *testing.T) {
 			relations("next", "limit=2&starting_after=n", "prev", "limit=2&ending_before=p"),
 		},
 		"the last page": {
-			"ending_before=x&limit=2&starting_after=y", 1, nil, &previous,
+			"ending_before=x&limit=2", 1, nil, &previous,
 			relations("prev", "limit=2&ending_before=p"),
 		},
 		"an empty list": {"", 0, nil, nil, ""},
@@ -511,5 +512,53 @@ func TestTheSharedCasesOfThePagingApiAreAnswered(t *testing.T) {
 
 			assertPage(t, reply, unexpected, wantedPage{body: each.body})
 		})
+	}
+}
+
+// A page starts from one cursor. The issues and their order are those of the Rust runtime and of Node: the two cursors
+// are refused after every other issue, and an empty one is a cursor sent.
+func TestTwoCursorsAtOnceAreRefused(t *testing.T) {
+	bothCursors := readIssue{Pointer: "/ending_before", Rule: "exclusiveCursors"}
+
+	cases := map[string]struct {
+		query  string
+		issues []readIssue
+	}{
+		"the two cursors of the shared case": {
+			"starting_after=" + noteID + "&ending_before=30000000-0000-4000-8000-000000000002",
+			[]readIssue{bothCursors},
+		},
+		"beside other wrong parameters": {
+			"starting_after=a&ending_before=b&limit=101&other=1",
+			[]readIssue{{Pointer: "/limit", Rule: "maximum"}, {Pointer: "/other", Rule: "unknownKeys"}, bothCursors},
+		},
+		"an empty after cursor": {"starting_after=&ending_before=b", []readIssue{bothCursors}},
+		"two empty cursors":     {"starting_after=&ending_before=", []readIssue{bothCursors}},
+	}
+
+	for name, each := range cases {
+		t.Run(name, func(t *testing.T) {
+			reply, unexpected := servedPaging(t, "listNotes", each.query, answeredPaging{})
+
+			assertReplyCode(t, reply, http.StatusBadRequest, "api.schema_invalid")
+			assertRefusedIssues(t, reply, each.issues...)
+			assertReports(t, unexpected, 0)
+		})
+	}
+}
+
+func assertRefusedIssues(t *testing.T, reply seampact.StoredResponse, want ...readIssue) {
+	t.Helper()
+
+	var body struct {
+		Issues []readIssue `json:"issues"`
+	}
+
+	if err := json.Unmarshal(reply.Body, &body); err != nil {
+		t.Fatalf("the body %q is not JSON: %v", reply.Body, err)
+	}
+
+	if !slices.Equal(body.Issues, want) {
+		t.Errorf("the issues are %v, want %v", body.Issues, want)
 	}
 }
