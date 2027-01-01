@@ -3,6 +3,8 @@
 use std::fmt;
 use std::sync::Arc;
 
+use tracing::Instrument;
+
 use crate::failure::Failure;
 use crate::idempotency_store::{IdempotencyClaim, IdempotencyStore, StoredReply};
 use crate::operation::OperationContract;
@@ -10,6 +12,10 @@ use crate::reply::{CLIENT_ERROR_STATUS, Reply, SERVER_ERROR_STATUS};
 use crate::task_spawner::{TaskEnd, TaskSpawner};
 
 const NO_STORE_DIRECTIVE: &str = "no-store";
+
+const REPLY_ENDED_EARLY: &str = "\
+the task that ends a reply ended early; a retry with the same key is refused as in progress until the record expires. \
+Check that the app's runtime outlives its requests";
 
 /// The claim of a request that runs, from before the store records it until its reply is settled.
 ///
@@ -120,6 +126,39 @@ impl<Store: IdempotencyStore> IdempotencyGuard<Store> {
         self.settle(&reply).await;
 
         Ok(reply)
+    }
+
+    /// Settles the claim with an outcome that still has the app to ask, in a task that goes on when the client is gone.
+    ///
+    /// For what follows the answer of the handler: a request cancelled there would otherwise release the claim, and a
+    /// retry would run the handler again. The task keeps the `tracing` span of the request.
+    ///
+    /// The `outcome` turns a panic of the app's code into a failure. One that panics, or that its executor drops,
+    /// leaves the claim to expire.
+    ///
+    /// # Errors
+    ///
+    /// The unexpected failure of the outcome, once the claim is released, or that of a task that ended early.
+    pub async fn settle_in_task(
+        mut self,
+        operation: &'static OperationContract,
+        outcome: impl Future<Output = Result<Reply, Failure>> + Send + 'static,
+    ) -> Result<Reply, Failure> {
+        let spawner = self.spawner.clone();
+
+        // The handler has run: dropped before its outcome, the guard must not release the claim.
+        let claim = self.claim.take();
+        let settling = async move {
+            let outcome = outcome.await;
+
+            self.claim = claim;
+            self.settle_outcome(operation, outcome).await
+        };
+
+        match spawner.run(settling.in_current_span()).await {
+            TaskEnd::Finished(settled) => settled,
+            TaskEnd::Dropped => Err(Failure::unexpected(REPLY_ENDED_EARLY)),
+        }
     }
 
     /// Releases the claim of a request that an input rule of the app refuses, before its reply goes out.

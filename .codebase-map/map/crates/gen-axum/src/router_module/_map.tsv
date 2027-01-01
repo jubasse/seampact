@@ -60,7 +60,9 @@ file	crates/gen-axum/src/router_module/planned_route.rs	What the router needs of
 sym	crates/gen-axum/src/router_module/planned_route.rs	Caller	enum	pub(super)	2	Who may call an operation.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Guests	enum	pub(super)	2	Which callers an operation takes for a guest, who has no principal.
 sym	crates/gen-axum/src/router_module/planned_route.rs	PlannedRoute	struct	pub(super)		One operation, by the names its route calls.
+sym	crates/gen-axum/src/router_module/planned_route.rs	PlannedRoute.asks_on_its_reply	method	pub(super)		Whether a hook is asked between the answer of the handler and the reply.
 sym	crates/gen-axum/src/router_module/planned_route.rs	PlannedRoute.keeps_principal	method	pub(super)		Whether a later step reads the JSON of the principal: the idempotency key, or that of a bucket.
+sym	crates/gen-axum/src/router_module/planned_route.rs	PlannedRoute.replies_in_a_task	method	pub(super)		Whether the reply of the handler's answer is made in a task of its own, so that a client that leaves while its hooks are asked does not m...
 sym	crates/gen-axum/src/router_module/planned_route.rs	Proof	enum	pub(super)	2	What an authenticate hook judges.
 sym	crates/gen-axum/src/router_module/planned_route.rs	ServedLimit	struct	pub(super)	2	The limit a list serves its handler and its page, where it is not the one sent.
 sym	crates/gen-axum/src/router_module/planned_route.rs	WAITING_MEMBERS	constant	private		The members the router has no step for yet that the other native targets refuse too.
@@ -78,9 +80,12 @@ sym	crates/gen-axum/src/router_module/route_steps.rs	CALLER_OR_GUEST	constant	pr
 sym	crates/gen-axum/src/router_module/route_steps.rs	CHECKED_PRINCIPAL	constant	private		
 sym	crates/gen-axum/src/router_module/route_steps.rs	CHECKED_PRINCIPAL_OR_GUEST	constant	private		
 sym	crates/gen-axum/src/router_module/route_steps.rs	CLAIM	constant	private		
+sym	crates/gen-axum/src/router_module/route_steps.rs	HOOK_REQUEST	constant	private		
 sym	crates/gen-axum/src/router_module/route_steps.rs	RELEASING_RULE_CHECK	constant	private		
 sym	crates/gen-axum/src/router_module/route_steps.rs	SETTLED_ANSWER	constant	private		
+sym	crates/gen-axum/src/router_module/route_steps.rs	SETTLED_IN_TASK	constant	private		The client may leave while the hooks are asked: the task goes on, so that a retry gets this reply.
 sym	crates/gen-axum/src/router_module/route_steps.rs	SETTLED_RESTRICTED_ANSWER	constant	private		A hook of a restricted member that fails is an outcome of the operation: its claim is given up, and the store keeps only what the caller ...
+sym	crates/gen-axum/src/router_module/route_steps.rs	SHARED_WITH_REPLY_TASK	constant	private		What the task of a reply shares with its request.
 sym	crates/gen-axum/src/router_module/route_steps.rs	context_field	function	private	2	The field `name` of the context, from the variable of that name: a copy when a question on the reply reads it too.
 sym	crates/gen-axum/src/router_module/route_steps.rs	credentials_field	function	private	3	
 sym	crates/gen-axum/src/router_module/route_steps.rs	reply_arguments	function	private		The arguments of `into_reply` before the body the hooks saw.
@@ -92,8 +97,9 @@ sym	crates/gen-axum/src/router_module/route_steps.rs	write_kept_principal	functi
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_optional_authentication	function	private	2	Writes the authentication of a caller who is a guest without credentials.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_principal_check	function	private	3	Writes the check of `principal`, a borrowed value of the schema type `type_name`.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_question	function	pub(super)	3	Writes the call of `hook`, asked with the operation, the request and `own_fields`.
-sym	crates/gen-axum/src/router_module/route_steps.rs	write_reply	function	private	3	Writes the reply of the handler's answer, without the members the caller has no right to see.
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_reply	function	private	4	Writes the reply of the handler's answer, without the members the caller has no right to see.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_route_steps	function	pub(super)		Writes the function of `route`.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_served_limit	function	private	2	Writes the limit the handler is served in the request.
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_settled_reply	function	private	2	Writes the reply of the handler's answer, and the settlement of the claim with it.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_steps	function	private	2	
-sym	crates/gen-axum/src/router_module/route_steps.rs	write_text	function	private	6	
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_text	function	private	8	

@@ -27,6 +27,7 @@ use served_api::guarded::schemas::{
 use tokio::sync::Notify;
 use tower::ServiceExt;
 
+mod gone_client;
 mod store;
 
 use store::{MemoryStore, add, copy_of};
@@ -48,6 +49,10 @@ const FOREIGN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000aa";
 const PLANNED_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000cc";
 /// The hook cannot tell who may change or see its effort.
 const EFFORTLESS_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000bb";
+/// The hook that tells who sees its effort waits.
+const AWAITED_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000dd";
+/// The same hook panics.
+const PANICKING_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000ee";
 const HIDDEN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000ff";
 const WORKSPACE: &str = "/v1/workspaces/30000000-0000-4000-8000-000000000001";
 const HIDDEN_WORKSPACE: &str = "/v1/workspaces/30000000-0000-4000-8000-0000000000ff";
@@ -77,9 +82,9 @@ struct Shared {
     buckets: Mutex<Vec<ThrottleBucket>>,
     /// The titles the handlers were given.
     handled: Mutex<Vec<String>>,
-    /// Told when a handler waits.
+    /// Told when a handler or a hook waits.
     waits: Notify,
-    /// Lets the handler that waits go on.
+    /// Lets the one that waits go on.
     goes_on: Notify,
 }
 
@@ -552,6 +557,13 @@ impl TasksHooks for Hooks {
                 ApiForbiddenParams { pointer: None },
             )),
             "bb" => Decision::Internal("the efforts are gone".into()),
+            "dd" => {
+                self.shared.waits.notify_one();
+                self.shared.goes_on.notified().await;
+
+                Decision::Allow
+            }
+            "ee" => panic!("no effort"),
             _ => Decision::Allow,
         }
     }

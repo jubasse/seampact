@@ -165,11 +165,13 @@ sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.disarm	metho
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.drop	method	public	2	
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.fmt	method	public	3	
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.new	method	pub(crate)		
-sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.release	method	pub	3	Releases the claim of a request that an input rule of the app refuses, before its reply goes out.
+sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.release	method	pub	5	Releases the claim of a request that an input rule of the app refuses, before its reply goes out.
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.settle	method	pub		Settles the claim with the reply that goes out, before it does.
+sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.settle_in_task	method	pub		Settles the claim with an outcome that still has the app to ask, in a task that goes on when the client is gone.
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.settle_outcome	method	pub		Settles the claim with the outcome of the handler, and hands back what goes out.
 sym	rust/seampact-runtime/src/idempotency_guard.rs	IdempotencyGuard.store	method	pub(crate)	7	
 sym	rust/seampact-runtime/src/idempotency_guard.rs	NO_STORE_DIRECTIVE	constant	private		
+sym	rust/seampact-runtime/src/idempotency_guard.rs	REPLY_ENDED_EARLY	constant	private		
 sym	rust/seampact-runtime/src/idempotency_guard.rs	abandon	function	private	3	
 sym	rust/seampact-runtime/src/idempotency_guard.rs	is_kept_for_replay	function	private	2	A success marked `no-store` is kept too: without it, a retry would run the write twice.
 sym	rust/seampact-runtime/src/idempotency_guard.rs	says_no_store	function	private	2	

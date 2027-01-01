@@ -3,7 +3,6 @@
 use seampact_family_rust::{HookMethodNames, RustWriter, STRUCT_VALUE_WIDTH, string_literal};
 
 use super::Bounds;
-use super::access_steps::AccessStep;
 use super::planned_route::{Caller, Guests, PlannedRoute, Proof, ServedLimit};
 
 const CHECKED_PRINCIPAL: &str =
@@ -14,6 +13,8 @@ let checked_principal = match &principal {
     Some(principal) => Some(identity.checked_principal(principal, read_principal)?),
     None => None,
 };";
+
+const HOOK_REQUEST: &str = "let hook_request = HookRequest::new(&parts);";
 
 const CLAIM: &str = "\
 let spawner = store_spawner()?;
@@ -57,6 +58,17 @@ const SETTLED_RESTRICTED_ANSWER: &str = "\
 
 guard.settle_outcome(operation, outcome).await";
 
+/// What the task of a reply shares with its request.
+const SHARED_WITH_REPLY_TASK: &str = "\
+let server = Arc::clone(&server);
+let parts = Arc::clone(&parts);";
+
+/// The client may leave while the hooks are asked: the task goes on, so that a retry gets this reply.
+const SETTLED_IN_TASK: &str = "\
+});
+
+guard.settle_in_task(operation, outcome).await";
+
 /// Writes the function of `route`.
 ///
 /// Every call of the app goes through its trait: a method call on an operation named `into` or `clone` would reach the
@@ -77,6 +89,11 @@ pub(super) fn write_route_steps(
         body.binding("operation", &format!("&contract::{prefix}_OPERATION"));
         body.binding("expected", &format!("&contract::{prefix}_REQUEST"));
         body.line("let (parts, body) = request.into_parts();");
+
+        if route.replies_in_a_task() {
+            body.line("let parts = Arc::new(parts);");
+        }
+
         body.line("let steps = async {");
         body.indented(|steps| write_steps(steps, route, bounds));
         body.line("};");
@@ -111,9 +128,9 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     if matches!(route.caller, Caller::Authenticated { .. })
         || !route.access_steps.is_empty()
         || !route.member_steps.is_empty()
-        || route.reply_steps.iter().any(AccessStep::asks_its_hook)
+        || (route.asks_on_its_reply() && !route.is_idempotent)
     {
-        steps.line("let hook_request = HookRequest::new(&parts);");
+        steps.line(HOOK_REQUEST);
     }
 
     if let Caller::Authenticated {
@@ -198,15 +215,30 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         &["&server.api", "context", "input"].map(str::to_owned),
     );
 
-    if !route.is_idempotent {
+    if route.is_idempotent {
+        write_settled_reply(steps, route, bounds);
+    } else {
         write_reply(steps, route, bounds);
+    }
+}
+
+/// Writes the reply of the handler's answer, and the settlement of the claim with it.
+fn write_settled_reply(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds) {
+    // The constant answer passes the path only, which a page is not written from.
+    if route.reply_steps.is_empty() && route.outcomes.page.is_none() {
+        write_text(steps, SETTLED_ANSWER);
 
         return;
     }
 
-    // The constant answer passes the path only, which a page is not written from.
-    if route.reply_steps.is_empty() && route.outcomes.page.is_none() {
-        write_text(steps, SETTLED_ANSWER);
+    if route.replies_in_a_task() {
+        write_text(steps, SHARED_WITH_REPLY_TASK);
+        steps.line("let outcome = catch_panic(async move {");
+        steps.indented(|outcome| {
+            outcome.line(HOOK_REQUEST);
+            write_reply(outcome, route, bounds);
+        });
+        write_text(steps, SETTLED_IN_TASK);
 
         return;
     }

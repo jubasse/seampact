@@ -25,6 +25,7 @@ const RUST_WORKSPACE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust");
 const SERVED_TEST: &str = include_str!("compiled/served.rs");
 const GUESTS_TEST: &str = include_str!("compiled/guests.rs");
 const GUARDED_TEST: &str = include_str!("compiled/guarded.rs");
+const GONE_CLIENT_MODULE: &str = include_str!("compiled/gone_client.rs");
 const PAGED_TEST: &str = include_str!("compiled/paged.rs");
 const STORE_MODULE: &str = include_str!("compiled/store.rs");
 /// Where the service serves its api, before the paths of the contract.
@@ -835,7 +836,7 @@ fn served_crate() -> TestResult<PathBuf> {
          seampact-axum = {{ path = \"{RUST_WORKSPACE}/seampact-axum\" }}\n\
          seampact-runtime = {{ path = \"{RUST_WORKSPACE}/seampact-runtime\" }}\n\
          serde = {{ version = \"1\", features = [\"derive\"] }}\nserde_json = \"1\"\n\n\
-         [dev-dependencies]\ntokio = {{ version = \"1\", features = [\"macros\", \"rt\", \"sync\"] }}\n\
+         [dev-dependencies]\ntokio = {{ version = \"1\", features = [\"macros\", \"rt\", \"sync\", \"time\"] }}\n\
          tower = {{ version = \"0.5\", features = [\"util\"] }}\n\n[workspace]\n"
     );
 
@@ -861,6 +862,7 @@ fn served_crate() -> TestResult<PathBuf> {
         "",
         Some(&left_to_app),
     )?;
+    fs::create_dir_all(root.join("tests/gone_client"))?;
     fs::create_dir_all(root.join("tests/store"))?;
     fs::write(root.join("Cargo.toml"), manifest)?;
     copy_rust_lock_file(&root)?;
@@ -872,6 +874,7 @@ fn served_crate() -> TestResult<PathBuf> {
     fs::write(root.join("tests/guests.rs"), GUESTS_TEST)?;
     fs::write(root.join("tests/guarded.rs"), GUARDED_TEST)?;
     fs::write(root.join("tests/paged.rs"), PAGED_TEST)?;
+    fs::write(root.join("tests/gone_client/mod.rs"), GONE_CLIENT_MODULE)?;
     fs::write(root.join("tests/store/mod.rs"), STORE_MODULE)?;
 
     Ok(root)

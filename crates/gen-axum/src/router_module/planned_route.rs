@@ -90,6 +90,17 @@ impl PlannedRoute<'_> {
                 .iter()
                 .any(AccessStep::counts_the_principal)
     }
+
+    /// Whether a hook is asked between the answer of the handler and the reply.
+    pub(super) fn asks_on_its_reply(&self) -> bool {
+        self.reply_steps.iter().any(AccessStep::asks_its_hook)
+    }
+
+    /// Whether the reply of the handler's answer is made in a task of its own, so that a client that leaves while its
+    /// hooks are asked does not make a retry run the handler again.
+    pub(super) fn replies_in_a_task(&self) -> bool {
+        self.is_idempotent && self.asks_on_its_reply()
+    }
 }
 
 /// Who may call an operation.
