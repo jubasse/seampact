@@ -10,7 +10,7 @@ use Seampact\Codegen\Runtime\ApiContract;
 use Seampact\Codegen\Runtime\BoundaryFailure;
 use Seampact\Codegen\Runtime\WireCodec;
 
-/** The reply side of the codec: date-times, maps, and opaque values, whose `null` needs a nullable contract. */
+/** Maps, date-times and opaque values between the wire and the generated PHP types. */
 final class WireCodecTest extends TestCase
 {
     private const OPAQUE = ['kind' => 'opaque', 'reason' => 'any webhook payload'];
@@ -130,6 +130,26 @@ final class WireCodecTest extends TestCase
         $this->expectException(BoundaryFailure::class);
 
         self::writtenAsRef('Parts', new \ArrayObject([]));
+    }
+
+    public function testTheValuesOfAMapOfARequestAreReadByTheirSchemaUnderTheirKeys(): void
+    {
+        $body = json_decode('{"byName":{"b":{"partId":"p1","x/y":1},"0":{"partId":"p2"}},"grid":{"a":{"b":{"partId":"p3"}},"empty":{}},"dates":{"set":"2026-10-27T08:30:00+02:00","unset":null},"lists":{"l":[{"partId":"p4"}]},"listOfMaps":[{"k":{"partId":"p5"}}]}', flags: JSON_THROW_ON_ERROR);
+
+        $board = WireCodec::decode(ApiContract::of(MapsContract::class), ['kind' => 'ref', 'schema' => 'Board'], $body);
+
+        self::assertEquals(
+            new MapsBoard(
+                byName: ['b' => new MapsPart('p1', 1), '0' => new MapsPart('p2')],
+                grid: ['a' => ['b' => new MapsPart('p3')], 'empty' => []],
+                dates: ['set' => new \DateTimeImmutable('2026-10-27T08:30:00+02:00'), 'unset' => null],
+                lists: ['l' => [new MapsPart('p4')]],
+                listOfMaps: [['k' => new MapsPart('p5')]],
+            ),
+            $board,
+        );
+        self::assertInstanceOf(MapsBoard::class, $board);
+        self::assertSame(['b', 0], array_keys($board->byName));
     }
 
     private static function writtenAsRef(string $schemaId, mixed $value): string

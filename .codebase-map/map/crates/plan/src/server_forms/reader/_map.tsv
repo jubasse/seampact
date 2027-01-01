@@ -50,6 +50,7 @@ file	crates/plan/src/server_forms/reader/map_capability.rs	The map schemas, whic
 sym	crates/plan/src/server_forms/reader/map_capability.rs	KeptFormsReader.read_map	method	pub(super)		A map schema the target writes, as the type of an object property only: its values are read like any type, its keys are refused (a PHP ar...
 sym	crates/plan/src/server_forms/reader/map_capability.rs	MAP_TARGETS	constant	private		The targets that write a map schema as an inline PHP `array`.
 sym	crates/plan/src/server_forms/reader/map_capability.rs	generates_maps	function	private	2	
+sym	crates/plan/src/server_forms/reader/map_capability.rs	holds_itself	function	private	2	Whether a value of the map is that map again, through lists and maps only: an object is a class of its own, which ends the type.
 file	crates/plan/src/server_forms/reader/path_segments.rs	The static path segments a client sends percent-encoded, which no native router matches.
 sym	crates/plan/src/server_forms/reader/path_segments.rs	DELETE	constant	private		The delete character: it and every character from it up are in the percent-encode set.
 sym	crates/plan/src/server_forms/reader/path_segments.rs	ENCODED_SEGMENT_FIX	constant	private		

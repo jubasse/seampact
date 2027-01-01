@@ -681,6 +681,7 @@ sym	php/codegen/runtime/WireCodec.php	WireCodec.arguments	method	public	2	Named 
 sym	php/codegen/runtime/WireCodec.php	WireCodec.dateTimeText	method	public		RFC 3339 with the fraction the value holds, without trailing zeros (ADR 0003 section 8).
 sym	php/codegen/runtime/WireCodec.php	WireCodec.decode	method	public		A value the step 6 rules accepted, as its generated PHP type.
 sym	php/codegen/runtime/WireCodec.php	WireCodec.decodeObject	method	private	2	
+sym	php/codegen/runtime/WireCodec.php	WireCodec.decodeRef	method	private	2	
 sym	php/codegen/runtime/WireCodec.php	WireCodec.decodeScalar	method	private	2	
 sym	php/codegen/runtime/WireCodec.php	WireCodec.encode	method	public		A generated PHP value as the wire writes it: objects and maps as `stdClass`, lists as arrays.
 sym	php/codegen/runtime/WireCodec.php	WireCodec.encodeBody	method	public		A response body as the wire writes it: a table's values keyed as the handler keyed them.

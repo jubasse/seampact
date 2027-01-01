@@ -1,5 +1,5 @@
 //! The validation rules of one operation as values (`MemberRules.php`): per rule key (`path.x`,
-//! `query.x`, `body.a.*`), `bail`, `nullable` on a nullable member, the generated type rule,
+//! `query.x`, `body.a.*`, where `*` is each item of a list or each value of a map), `bail`, `nullable` on a nullable member, the generated type rule,
 //! which also checks that a required member is there, then the value rules. Under
 //! `rules: native` a value rule is Laravel's own where it has one; unknown keys, enums and
 //! formats Laravel lacks are generated rules in both modes. Nothing here is PHP text.
@@ -8,8 +8,8 @@ use indexmap::IndexMap;
 use seampact_diagnostics::InternalError;
 use seampact_family_php::{pcre_pattern_of, refuse_pcre_delimiter};
 use seampact_ir::{
-    ArrayTypeUse, ContractIr, EnumTypeUse, KnownTypeUseRef, ObjectSchema, Operation, Param,
-    RefTypeUse, Refinements, ScalarType, ScalarTypeUse, Schema, TypeUse, UnknownKeysPolicy,
+    ArrayTypeUse, ContractIr, EnumTypeUse, KnownTypeUseRef, MapSchema, ObjectSchema, Operation,
+    Param, RefTypeUse, Refinements, ScalarType, ScalarTypeUse, Schema, TypeUse, UnknownKeysPolicy,
     UnknownQuery,
 };
 use seampact_plan::server_forms::{
@@ -23,7 +23,8 @@ const CONSISTENT_PATTERN_MODIFIERS: &str = "uD";
 const QUERY_PART: &str = "query";
 const BODY_PART: &str = "body";
 const KEY_SEPARATOR: &str = ".";
-const ITEM_KEY: &str = "*";
+// Each item of a list, or each value of a map.
+const EACH_KEY: &str = "*";
 const RECURSIVE_SCHEMA_FORM: &str = "schema.recursive";
 
 /// Whether the generated type rule requires the member.
@@ -47,7 +48,7 @@ pub(crate) enum Nullability {
 /// Where in the input a rule reads its value.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Position {
-    /// A named member.
+    /// A named member, or a value of a map.
     Member,
     /// An item of a list.
     Item,
@@ -351,7 +352,7 @@ impl<'run> RulePlanner<'run> {
 
                 Ok(())
             }
-            KnownTypeUseRef::Ref(reference) => self.object(key, reference, member.position),
+            KnownTypeUseRef::Ref(reference) => self.reference(key, reference, member.position),
             KnownTypeUseRef::Array(array) => self.list(key, array, member.position, at),
             KnownTypeUseRef::Opaque(_) => Ok(()),
             KnownTypeUseRef::File(_) => {
@@ -558,14 +559,15 @@ impl<'run> RulePlanner<'run> {
         self.push_generated(key, GeneratedRule::Enum { position, values });
     }
 
-    fn object(
+    fn reference(
         &mut self,
         key: &str,
         reference: &RefTypeUse,
         position: Position,
     ) -> Result<(), TargetFailure> {
         let schema_id = reference.schema.as_str();
-        let Some(Schema::Object(schema)) = self.ir.schemas.get(schema_id) else {
+        let ir = self.ir;
+        let Some(schema @ (Schema::Object(_) | Schema::Map(_))) = ir.schemas.get(schema_id) else {
             return Ok(());
         };
 
@@ -580,17 +582,25 @@ impl<'run> RulePlanner<'run> {
             return Ok(());
         }
 
-        let policy_refuses = reference
-            .unknown_keys
-            .as_ref()
-            .is_none_or(|keys| keys.policy == UnknownKeysPolicy::Refuse);
+        self.visiting.push(schema_id.to_owned());
 
-        if policy_refuses {
-            self.refuse_unknown_keys(key, schema, position);
+        match schema {
+            Schema::Object(object) => {
+                let policy_refuses = reference
+                    .unknown_keys
+                    .as_ref()
+                    .is_none_or(|keys| keys.policy == UnknownKeysPolicy::Refuse);
+
+                if policy_refuses {
+                    self.refuse_unknown_keys(key, object, position);
+                }
+
+                self.properties(key, schema_id, object)?;
+            }
+            Schema::Map(map) => self.map_values(key, schema_id, map)?,
+            _ => {}
         }
 
-        self.visiting.push(schema_id.to_owned());
-        self.properties(key, schema_id, schema)?;
         self.visiting.pop();
 
         Ok(())
@@ -648,6 +658,25 @@ impl<'run> RulePlanner<'run> {
         Ok(())
     }
 
+    // Laravel expands `*` to each key the map holds, whatever the key: the input tree escapes it.
+    fn map_values(
+        &mut self,
+        key: &str,
+        schema_id: &str,
+        map: &MapSchema,
+    ) -> Result<(), TargetFailure> {
+        self.member(
+            &format!("{key}{KEY_SEPARATOR}{EACH_KEY}"),
+            &map.values,
+            Member {
+                presence: Presence::Required,
+                declared: Nullability::NotNull,
+                position: Position::Member,
+            },
+            &IrLocation::root().below(&["schemas", schema_id, "values"]),
+        )
+    }
+
     fn list(
         &mut self,
         key: &str,
@@ -677,7 +706,7 @@ impl<'run> RulePlanner<'run> {
         }
 
         self.member(
-            &format!("{key}{KEY_SEPARATOR}{ITEM_KEY}"),
+            &format!("{key}{KEY_SEPARATOR}{EACH_KEY}"),
             &array.items,
             Member {
                 presence: Presence::Required,
@@ -802,8 +831,8 @@ pub(crate) fn plan_operation_rules(
     Ok(planner.finish())
 }
 
-/// The wire name as a rule key segment: `~`, `.` and `*` escaped, so a name never reads as a
-/// path (`InputTree::escape`).
+/// The wire name as a rule key segment: `~`, `.`, `*` and `\` escaped, so a name never reads as
+/// a path (`InputTree::escape`). Laravel reads `\.` in a rule key as a dot of the name.
 pub(crate) fn escape_wire_name(wire_name: &str) -> String {
     let mut escaped = String::with_capacity(wire_name.len());
 
@@ -812,6 +841,7 @@ pub(crate) fn escape_wire_name(wire_name: &str) -> String {
             '~' => escaped.push_str("~0"),
             '.' => escaped.push_str("~1"),
             '*' => escaped.push_str("~2"),
+            '\\' => escaped.push_str("~3"),
             other => escaped.push(other),
         }
     }
@@ -826,6 +856,7 @@ mod tests {
     #[test]
     fn a_wire_name_escapes_the_characters_a_key_path_reads() {
         assert_eq!(escape_wire_name("a.b*c~d"), "a~1b~2c~0d");
+        assert_eq!(escape_wire_name("a\\"), "a~3");
         assert_eq!(escape_wire_name("Idempotency-Key"), "Idempotency-Key");
     }
 }
