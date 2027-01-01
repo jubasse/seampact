@@ -41,7 +41,8 @@ func TestBoundary_Register_KeepsACatchAllOfTheAppFromTheBasePath(t *testing.T) {
 			t.Run(name, func(t *testing.T) {
 				engine := echo.New()
 				boundary := boundaryOf("api", "/v1",
-					get("read", "/v1/tasks/{id}"), operation(http.MethodPost, "create", "/v1/tasks"), get("tags", "/v1/tasks/{id}/tags"))
+					get("read", "/v1/tasks/{id}"), operation(http.MethodPost, "create", "/v1/tasks"), get("tags", "/v1/tasks/{id}/tags"),
+					get("note", "/v1/notes/{id}"))
 
 				if isBefore {
 					test.add(engine)
@@ -60,7 +61,7 @@ func TestBoundary_Register_KeepsACatchAllOfTheAppFromTheBasePath(t *testing.T) {
 
 				for _, request := range []string{
 					"GET /v1", "GET /v1/", "GET /v1/unknown", "GET /v1/a/b/c", "GET /v1/tasks", "OPTIONS /v1/unknown",
-					"DELETE /v1/tasks/7", "GET /v1/tasks/", "GET /v1/tasks/7/",
+					"DELETE /v1/tasks/7", "GET /v1/tasks/", "GET /v1/tasks/7/", "GET /v1/notes/",
 				} {
 					method, path, _ := strings.Cut(request, " ")
 					assertAnswer(t, mustSend(t, server, method, path, nil), request, 404, notFoundOf("api"))

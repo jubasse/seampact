@@ -115,7 +115,7 @@ func TestBoundary_AnswersAnEmptyOrSlashedParameterWithTheNotFoundAndDecodesTheOt
 	)
 	server := serve(t, boundary, echo.New())
 
-	// echo gives an empty last parameter no route: that 404 is the router's.
+	// An empty last parameter has no route in echo: the 404 route of the api answers it, not its operation.
 	for _, path := range []string{"/v1/notes//tags", "/v1/tasks/a/b"} {
 		got := mustSend(t, server, http.MethodGet, path, nil)
 		if got.status != 404 || got.body != `{"code":"api.not_found"}` {
