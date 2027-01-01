@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { lstatSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,6 +31,7 @@ function repositoryVersion(): string {
   return manifest.version;
 }
 
+// A tracked link is left out: what it points to is tracked at its own path.
 function trackedFiles(): string[] {
   return execFileSync("git", ["ls-files", "-z"], {
     cwd: REPOSITORY_ROOT,
@@ -38,7 +39,7 @@ function trackedFiles(): string[] {
     maxBuffer: 1 << 28,
   })
     .split("\0")
-    .filter((file) => file !== "");
+    .filter((file) => file !== "" && !lstatSync(join(REPOSITORY_ROOT, file)).isSymbolicLink());
 }
 
 function isUnderGoldenTree(file: string): boolean {
