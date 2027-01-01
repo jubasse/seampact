@@ -42,13 +42,14 @@ struct ResultMethods<'text> {
 /// What a method gives its reply as the body.
 enum SentBody<'run> {
     Nothing,
-    Handler,
-    /// The items of the page the handler returns.
-    Items,
-    /// The body the runtime function `constructor` makes of the one of the handler, whose field pointers start at `schema`.
+    /// The expression of what the handler returns.
+    Handler(String),
+    /// The body the runtime function `constructor` makes of `answered`, the expression of what the handler returns. Its
+    /// field pointers start at `schema`.
     Restricted {
         constructor: &'static str,
         schema: &'run str,
+        answered: String,
     },
 }
 
@@ -367,14 +368,8 @@ impl<'run> OperationsModule<'_, 'run> {
 
         match sent {
             SentBody::Nothing => {}
-            SentBody::Handler => {
-                entries.push(("Body".to_owned(), format!("{RESPONSE}.{BODY_FIELD}")));
-            }
-            SentBody::Items => {
-                entries.push((
-                    "Body".to_owned(),
-                    format!("{RESPONSE}.{BODY_FIELD}.{ITEMS_FIELD}"),
-                ));
+            SentBody::Handler(answered) => {
+                entries.push(("Body".to_owned(), answered.clone()));
             }
             SentBody::Restricted { .. } => {
                 entries.push(("Body".to_owned(), RESTRICTED_BODY.to_owned()));
@@ -408,9 +403,15 @@ impl<'run> OperationsModule<'_, 'run> {
                 if let SentBody::Restricted {
                     constructor,
                     schema,
+                    answered,
                 } = sent
                 {
-                    write_restricted_body(constructor, schema, is_checked, body);
+                    let restricted = format!(
+                        "seampact.{constructor}({}, {answered})",
+                        string_literal(schema)
+                    );
+
+                    write_restricted_body(&restricted, is_checked, body);
                 }
 
                 body.line(&format!("return {reply}, {error}"));
@@ -445,11 +446,12 @@ fn sent_body<'run>(
     let Some(body) = body else {
         return SentBody::Nothing;
     };
+    let answered = match body.holds {
+        Holds::Page => format!("{RESPONSE}.{BODY_FIELD}.{ITEMS_FIELD}"),
+        Holds::Item | Holds::List | Holds::Table => format!("{RESPONSE}.{BODY_FIELD}"),
+    };
     let Some(field_right) = rights_of_response(operation, response).next() else {
-        return match body.holds {
-            Holds::Page => SentBody::Items,
-            Holds::Item | Holds::List | Holds::Table => SentBody::Handler,
-        };
+        return SentBody::Handler(answered);
     };
 
     SentBody::Restricted {
@@ -458,11 +460,12 @@ fn sent_body<'run>(
             Holds::Table => "NewRestrictedTable",
         },
         schema: field_right.schema.as_str(),
+        answered,
     }
 }
 
-/// Writes the variable of the restricted body, once the contract allows the one of the handler.
-fn write_restricted_body(constructor: &str, schema: &str, is_checked: bool, method: &mut GoWriter) {
+/// Writes the variable of the `restricted` body, once the contract allows the one of the handler.
+fn write_restricted_body(restricted: &str, is_checked: bool, method: &mut GoWriter) {
     let give_up = |failed: &mut GoWriter| {
         failed.line("return seampact.Reply{}, err");
     };
@@ -475,10 +478,7 @@ fn write_restricted_body(constructor: &str, schema: &str, is_checked: bool, meth
         method.blank_line();
     }
 
-    method.line(&format!(
-        "{RESTRICTED_BODY}, err := seampact.{constructor}({}, {RESPONSE}.{BODY_FIELD})",
-        string_literal(schema)
-    ));
+    method.line(&format!("{RESTRICTED_BODY}, err := {restricted}"));
     method.block("if err != nil", give_up);
     method.blank_line();
 }

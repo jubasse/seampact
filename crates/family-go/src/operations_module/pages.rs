@@ -1,6 +1,5 @@
 //! The page a list answers: the struct its handler returns as the body, with the facts its paging style asks.
 
-use seampact_code_model::rights_of_response;
 use seampact_ir::{HandlerResultMember, Operation, Response, TypeUse};
 use seampact_plan::paging::paging_entry;
 use seampact_plan::refuse_page_without_paging_style;
@@ -121,17 +120,7 @@ impl<'run> OperationsModule<'_, 'run> {
             return false;
         }
 
-        let is_restricted = rights_of_response(operation, response).next().is_some();
         let is_tagged = operation.cache.as_ref().is_some_and(|cache| cache.etag);
-
-        if is_restricted {
-            self.refusals.waiting(
-                "response.page.restricted",
-                "A page whose items hold a member that asks a right",
-                at,
-                Delivery::LaterRelease,
-            );
-        }
 
         // The runtime writes a page without a tag.
         if is_tagged {
@@ -143,7 +132,7 @@ impl<'run> OperationsModule<'_, 'run> {
             );
         }
 
-        !is_restricted && !is_tagged
+        !is_tagged
     }
 
     /// Writes the method `method` of the success `type_name` of a paged operation, which gives the facts of its page;

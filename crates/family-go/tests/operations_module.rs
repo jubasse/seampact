@@ -813,10 +813,6 @@ fn the_forms_no_app_needs_yet_are_refused_by_name() -> TestResult {
 #[test]
 fn a_page_the_runtime_does_not_write_is_refused_by_name() -> TestResult {
     let messages = refused(|document| {
-        let restricted = operation_mut(document, "listTasks")?;
-
-        *json_at_mut(restricted, "/responses/0/shape")? = json!("page");
-
         let channels = operation_mut(document, "listChannels")?;
 
         *json_at_mut(channels, "/responses/0/shape")? = json!("page");
@@ -844,7 +840,6 @@ fn a_page_the_runtime_does_not_write_is_refused_by_name() -> TestResult {
         [
             "format.success.headers.unsupported",
             "response.page.etag.unsupported",
-            "response.page.restricted.unsupported",
             "response.page.several.unsupported",
         ],
         "{messages:?}"

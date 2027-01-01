@@ -23,7 +23,6 @@ const REFUSED: [(&str, &[&str]); 9] = [
         "tasks",
         &[
             "listTasks: filteredBy.unsupported",
-            "listTasks: response.page.restricted.unsupported",
             "searchTasks: deadline.unsupported",
             "updatePreferences: fieldRight.inputPolicy.strip.unsupported",
         ],
