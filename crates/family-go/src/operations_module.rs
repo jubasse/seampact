@@ -2,6 +2,7 @@
 //! its successes behind a sealed interface.
 
 mod derived_headers;
+mod pages;
 mod results;
 mod unwritten_members;
 

@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 use indexmap::IndexMap;
 use seampact_code_model::{endpoints_owner, split_wire_name};
-use seampact_ir::{ContractIr, Operation, Param, Response};
+use seampact_ir::{ContractIr, Operation, Param, Response, ResponseShape};
 use seampact_naming::{IdentifierOptions, Name, Role};
 use seampact_plan::is_answered_by_boundary;
 use seampact_plan::server_forms::{Refusals, handler_headers, param_location};
@@ -52,6 +52,8 @@ pub struct OperationNames {
     pub result: String,
     /// The successes its handler answers, by status.
     pub responses: IndexMap<i64, ResponseNames>,
+    /// The struct of its page; none without a page.
+    pub page: Option<String>,
 }
 
 impl OperationNames {
@@ -245,6 +247,7 @@ impl OperationTypes<'_> {
         let scopes = self.scopes_type()?;
         let result = self.operation_type("result type", &["result"], Role::Schema)?;
         let responses = self.responses()?;
+        let page = self.page_type()?;
 
         let (Some(input), Some(result)) = (input, result) else {
             return Ok(None);
@@ -283,6 +286,7 @@ impl OperationTypes<'_> {
             scopes,
             result,
             responses,
+            page,
         }))
     }
 
@@ -409,6 +413,19 @@ impl OperationTypes<'_> {
         }
 
         Ok(responses)
+    }
+
+    /// The struct of a page its handler returns. Several pages of one operation are refused where they are written.
+    fn page_type(&mut self) -> Result<Option<String>, TargetFailure> {
+        let has_page = self.operation.responses.iter().any(|response| {
+            response.shape == ResponseShape::Page && !is_answered_by_boundary(response)
+        });
+
+        if !has_page {
+            return Ok(None);
+        }
+
+        self.operation_type("page type", &["page"], Role::Schema)
     }
 
     /// The headers the handler answers, those the boundary writes itself left out.

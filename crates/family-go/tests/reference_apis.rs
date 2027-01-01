@@ -62,7 +62,13 @@ const REFUSED: [(&str, &[&str]); 9] = [
             "createTask: relays.unsupported",
         ],
     ),
-    ("tasksSplitSort", &["listNotes: response.shape.unsupported"]),
+    (
+        "tasksSplitSort",
+        &[
+            "api: paging.sort.style.unsupported",
+            "listNotes: response.shape.unsupported",
+        ],
+    ),
 ];
 
 /// The names of the apis the reference contract has.

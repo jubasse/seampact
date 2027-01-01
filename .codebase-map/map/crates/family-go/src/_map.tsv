@@ -391,6 +391,7 @@ sym	crates/family-go/src/operation_names.rs	OperationTypes.header_fields	method	
 sym	crates/family-go/src/operation_names.rs	OperationTypes.member_type	method	private	3	A struct with a field per name of `members`, each of `member_kind`; none without a member.
 sym	crates/family-go/src/operation_names.rs	OperationTypes.names	method	private	11	
 sym	crates/family-go/src/operation_names.rs	OperationTypes.operation_type	method	private	3	The type named after the operation, then `words`, then the suffix of `role`.
+sym	crates/family-go/src/operation_names.rs	OperationTypes.page_type	method	private	2	The struct of a page its handler returns.
 sym	crates/family-go/src/operation_names.rs	OperationTypes.params_type	method	private	4	
 sym	crates/family-go/src/operation_names.rs	OperationTypes.responses	method	private	4	
 sym	crates/family-go/src/operation_names.rs	OperationTypes.scopes_type	method	private	2	
@@ -415,6 +416,7 @@ sym	crates/family-go/src/operations_module.rs	OperationsModule.structure	method	
 sym	crates/family-go/src/operations_module.rs	ServerPackage	struct	pub		The package an api's server is written to.
 sym	crates/family-go/src/operations_module.rs	derived_headers	module	private		
 sym	crates/family-go/src/operations_module.rs	operations_module	function	pub		The file `operations.go` of `package`, in the order of the contract's operations, whose routes are served under `mount`.
+sym	crates/family-go/src/operations_module.rs	pages	module	private		
 sym	crates/family-go/src/operations_module.rs	results	module	private		
 sym	crates/family-go/src/operations_module.rs	unwritten_members	module	private		
 sym	crates/family-go/src/operations_module.rs	write_part_copy	function	private	2	Writes the method that copies a part of an input with the statements `copies`.

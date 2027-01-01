@@ -12,6 +12,7 @@ use seampact_target::{IrLocation, TargetFailure};
 
 use super::OperationsModule;
 use super::derived_headers::links_to_successor;
+use super::pages::ITEMS_FIELD;
 use crate::doc_comment::declaration_comment;
 use crate::go_literal::string_literal;
 use crate::go_types::RUNTIME_PACKAGE;
@@ -33,6 +34,8 @@ const RESTRICTED_BODY: &str = "body";
 enum SentBody<'run> {
     Nothing,
     Handler,
+    /// The items of the page the handler returns.
+    Items,
     /// The body the runtime function `constructor` makes of the one of the handler, whose field pointers start at `schema`.
     Restricted {
         constructor: &'static str,
@@ -52,6 +55,7 @@ enum Holds {
     Item,
     List,
     Table,
+    Page,
 }
 
 impl<'run> OperationsModule<'_, 'run> {
@@ -93,7 +97,16 @@ impl<'run> OperationsModule<'_, 'run> {
             if let Some(response_names) = names.responses.get(&response.status) {
                 let response_at = at.below_index("responses", index);
 
-                self.response(operation, response, response_names, &method, &response_at)?;
+                let page_type = names.page.as_deref();
+
+                self.response(
+                    operation,
+                    response,
+                    response_names,
+                    page_type,
+                    &method,
+                    &response_at,
+                )?;
             }
         }
 
@@ -105,6 +118,7 @@ impl<'run> OperationsModule<'_, 'run> {
         operation: &Operation,
         response: &'run Response,
         names: &ResponseNames,
+        page_type: Option<&str>,
         method: &str,
         at: &IrLocation,
     ) -> Result<(), TargetFailure> {
@@ -116,17 +130,24 @@ impl<'run> OperationsModule<'_, 'run> {
                 self.types
                     .type_text(item, &at.below(&["body"]), &mut self.imports, self.refusals);
             let type_text = match holds {
-                Holds::Item => item_type,
-                Holds::List => format!("[]{item_type}"),
-                Holds::Table => format!("map[string]{item_type}"),
+                Holds::Item => Some(item_type),
+                Holds::List => Some(format!("[]{item_type}")),
+                Holds::Table => Some(format!("map[string]{item_type}")),
+                // A name that is missing was refused with the names.
+                Holds::Page => page_type.and_then(|page| {
+                    self.page_struct(operation, page, item, &item_type, at)
+                        .map(|_| page.to_owned())
+                }),
             };
 
-            members.push(StructMember::holding(
-                BODY_FIELD,
-                type_text,
-                item,
-                &self.sensitive,
-            ));
+            if let Some(type_text) = type_text {
+                members.push(StructMember::holding(
+                    BODY_FIELD,
+                    type_text,
+                    item,
+                    &self.sensitive,
+                ));
+            }
         }
 
         let mut written_headers = GoWriter::new();
@@ -179,10 +200,12 @@ impl<'run> OperationsModule<'_, 'run> {
             ResponseShape::Item => Holds::Item,
             ResponseShape::List => Holds::List,
             ResponseShape::Table => Holds::Table,
-            ResponseShape::Page
-            | ResponseShape::Binary
-            | ResponseShape::Redirect
-            | ResponseShape::Unknown(_) => {
+            ResponseShape::Page => {
+                refuse_unwritten_shape(response, at, self.refusals);
+
+                Holds::Page
+            }
+            ResponseShape::Binary | ResponseShape::Redirect | ResponseShape::Unknown(_) => {
                 refuse_unwritten_shape(response, at, self.refusals);
 
                 return None;
@@ -268,6 +291,13 @@ impl<'run> OperationsModule<'_, 'run> {
                 self.checks
                     .check_items(&place, item, &context, &mut self.imports, &mut statements);
             }
+            Holds::Page => {
+                let items = Place::new(&format!("{}.{ITEMS_FIELD}", place.text()));
+                let context = format!("the items of the {status} of {} at #", operation.id);
+
+                self.checks
+                    .check_items(&items, item, &context, &mut self.imports, &mut statements);
+            }
             Holds::Table => {
                 let context = format!("a member of {context}");
                 let mut checked = GoWriter::new();
@@ -315,6 +345,12 @@ impl<'run> OperationsModule<'_, 'run> {
             SentBody::Nothing => {}
             SentBody::Handler => {
                 entries.push(("Body".to_owned(), format!("{RESPONSE}.{BODY_FIELD}")));
+            }
+            SentBody::Items => {
+                entries.push((
+                    "Body".to_owned(),
+                    format!("{RESPONSE}.{BODY_FIELD}.{ITEMS_FIELD}"),
+                ));
             }
             SentBody::Restricted { .. } => {
                 entries.push(("Body".to_owned(), RESTRICTED_BODY.to_owned()));
@@ -386,12 +422,15 @@ fn sent_body<'run>(
         return SentBody::Nothing;
     };
     let Some(field_right) = rights_of_response(operation, response).next() else {
-        return SentBody::Handler;
+        return match body.holds {
+            Holds::Page => SentBody::Items,
+            Holds::Item | Holds::List | Holds::Table => SentBody::Handler,
+        };
     };
 
     SentBody::Restricted {
         constructor: match body.holds {
-            Holds::Item | Holds::List => "NewRestrictedBody",
+            Holds::Item | Holds::List | Holds::Page => "NewRestrictedBody",
             Holds::Table => "NewRestrictedTable",
         },
         schema: field_right.schema.as_str(),
