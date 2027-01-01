@@ -258,11 +258,9 @@ describe("the expected JVM release", () => {
     expect(central.coordinates.map((coordinate) => coordinate.artifactId).sort()).toEqual([
       "seampact-compiler",
       "seampact-hooks",
-      "seampact-ir",
       "seampact-maven-plugin",
       "seampact-runner",
       "seampact-signed-webhooks",
-      "seampact-spring-boot",
       "seampact-spring-runtime",
     ]);
     expect(central.compilerClassifiers.get("seampact-win32-x64.exe")).toBe("windows-x86_64");

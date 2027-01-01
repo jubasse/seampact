@@ -19,12 +19,10 @@ dependencyResolutionManagement {
 
 rootProject.name = "seampact-jvm"
 
-include("seampact-ir")
 include("seampact-hooks")
 include("seampact-signed-webhooks")
 include("seampact-compiler")
 include("seampact-spring-runtime")
-include("seampact-spring-boot")
 include("seampact-runner")
 include("seampact-gradle-plugin")
 include("seampact-maven-plugin")
