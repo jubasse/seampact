@@ -14,6 +14,7 @@ use seampact_code_model::{
 };
 use seampact_diagnostics::InternalError;
 use seampact_json::{JsonObject, JsonValue, stringify_json};
+use seampact_plan::mark_guest_field_rights;
 use seampact_target::TargetFailure;
 
 use crate::java_declarations::{java_method, public_declaration};
@@ -152,11 +153,15 @@ fn contract_table(
     let operations: Vec<JsonValue> = ir
         .array_member("operations")
         .iter()
-        .filter(|operation| {
-            matches!(operation, JsonValue::Object(object)
-                if object.text_member("id").is_some_and(|id| kept_operations.contains(id)))
+        .zip(&layout.ir().operations)
+        .filter(|(_, operation)| kept_operations.contains(operation.id.as_str()))
+        .map(|(view, operation)| {
+            let mut view = view.clone();
+
+            mark_guest_field_rights(layout.ir(), operation, &mut view);
+
+            view
         })
-        .cloned()
         .collect();
     let kept_schemas: HashSet<&str> = layout
         .kept()

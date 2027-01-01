@@ -414,6 +414,7 @@ sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springb
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.allowed	method	private	2	
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.apply	method	package		
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.holders	method	private	2	The objects holding the pointer's last member; `*` walks every item of an array.
+sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.isHiddenWithoutDecision	method	private	2	A doubt hides the field without asking its decider: the right is not open to guests and there is no principal, or the holder does not nam...
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.schemaInstances	method	package	2	A table's values and a list's items are each an instance of the body's schema.
 sym	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/OutputFieldRights.java	OutputFieldRights.subjectOf	method	private	2	
 file	jvm/seampact-spring-runtime/src/main/java/io/github/jubasse/seampact/springboot/runtime/PageReply.java	

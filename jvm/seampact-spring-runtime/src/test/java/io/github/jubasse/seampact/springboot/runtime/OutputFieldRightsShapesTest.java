@@ -118,6 +118,7 @@ class OutputFieldRightsShapesTest {
         ContractRoute route = boundary.table().routes().getFirst();
         BoundaryExchange exchange = new BoundaryExchange(new ContractTable.RouteMatch(route, Map.of()), "/tasks",
                 new CheckingResponse(TestServletProxies.unusedResponse(), false));
+        exchange.principal = "caller";
         JsonNode response = MAPPER.readTree("{\"body\": {\"schema\": \"Task\"}, \"shape\": \"" + shape + "\"}");
 
         OutputFieldRights.apply(boundary, exchange, new RequestView("GET", "/tasks", Map.of(), Optional.empty()), response, body);
