@@ -46,13 +46,13 @@ doc	docs/troubleshooting/config.md	##	Targets and apis
 doc	docs/troubleshooting/config.md	##	Output and artefacts		
 doc	docs/troubleshooting/config.md	##	Framework versions		compiler
 file	docs/troubleshooting/generate.md	seampact generate refuses a target option it does not know, or a form of your contract that a target does not generate yet.
-doc	docs/troubleshooting/generate.md	#	Generate errors		generate hooks ir openapi server-runtime
+doc	docs/troubleshooting/generate.md	#	Generate errors		compiler generate hooks openapi server-runtime
 doc	docs/troubleshooting/generate.md	##	Clients		
 doc	docs/troubleshooting/generate.md	##	Node servers		
 doc	docs/troubleshooting/generate.md	##	Every Node target		
 doc	docs/troubleshooting/generate.md	##	Spring Boot		
 doc	docs/troubleshooting/generate.md	##	PHP		
-doc	docs/troubleshooting/generate.md	##	Python		hooks ir
+doc	docs/troubleshooting/generate.md	##	Python		compiler hooks
 doc	docs/troubleshooting/generate.md	##	Spring Boot, PHP and Python		
 doc	docs/troubleshooting/generate.md	##	Every server		server-runtime
 doc	docs/troubleshooting/generate.md	##	OpenAPI documents		generate openapi

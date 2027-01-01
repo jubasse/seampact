@@ -241,8 +241,6 @@ pub enum NotGeneratedForm {
     OpenapiSchemeBearer,
     /// `openapi.format.error.headers`.
     OpenapiFormatErrorHeaders,
-    /// `openapi.error.formats`.
-    OpenapiErrorFormats,
     /// `openapi.paging.headers`.
     OpenapiPagingHeaders,
     /// `openapi.sensitive.shape`.
@@ -444,7 +442,6 @@ impl NotGeneratedForm {
         Self::PathSegmentEncoded,
         Self::OpenapiSchemeBearer,
         Self::OpenapiFormatErrorHeaders,
-        Self::OpenapiErrorFormats,
         Self::OpenapiPagingHeaders,
         Self::OpenapiSensitiveShape,
         Self::OpenapiResponseShape,
@@ -990,11 +987,6 @@ impl NotGeneratedForm {
             Self::OpenapiFormatErrorHeaders => NotGeneratedFix {
                 key: "openapi.format.error.headers",
                 fix: "Ask the user first: use an error format with no headers.",
-                section: GenerateTroubleshootingSection::OpenapiDocuments,
-            },
-            Self::OpenapiErrorFormats => NotGeneratedFix {
-                key: "openapi.error.formats",
-                fix: "Ask the user first: answer the error in one format.",
                 section: GenerateTroubleshootingSection::OpenapiDocuments,
             },
             Self::OpenapiPagingHeaders => NotGeneratedFix {
