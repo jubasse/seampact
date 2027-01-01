@@ -321,10 +321,12 @@ fn text(parts: &[TextPart], scope: Scope<'_>) -> Option<String> {
         .collect()
 }
 
-/// A string as it is, a number or a boolean as JavaScript writes it; nothing else reads as text.
+/// A string as it is, an integer by every digit the body writes, another number or a boolean as JavaScript writes it;
+/// nothing else reads as text.
 pub(crate) fn scalar_text(value: &Value) -> Option<String> {
     match value {
         Value::String(text) => Some(text.clone()),
+        Value::Number(number) if number.is_i64() || number.is_u64() => Some(number.to_string()),
         Value::Number(_) | Value::Bool(_) => Some(canonical_json::canonical_value(value)),
         Value::Null | Value::Array(_) | Value::Object(_) => None,
     }

@@ -7,7 +7,7 @@ use std::error::Error;
 use seampact_runtime::{
     AbsentMember, Failure, Headers, MemberName, ObjectTemplate, PageContract, PageFacts,
     PageHeader, PageLink, PagePosition, PageRequest, Reply, SlotPath, Template, TemplateMember,
-    UrlRole,
+    TextPart, UrlRole,
 };
 use serde_json::{Map, Value, json};
 
@@ -219,6 +219,55 @@ fn the_page_headers_follow_the_media_type_and_those_of_the_handler() -> Result<(
             ("x-trace", b"a".as_slice()),
             ("x-total-count", b"7".as_slice()),
         ]
+    );
+
+    Ok(())
+}
+
+/// Node rounds a count past 2^53; here the header writes the digits the body writes.
+#[test]
+fn a_page_header_keeps_every_digit_of_a_count_past_the_largest_safe_integer() -> Result<(), Failure>
+{
+    const COUNTED: PageContract = PageContract::new(
+        200,
+        MEDIA,
+        PagePosition::Offset,
+        "offset",
+        Template::Object(ObjectTemplate::new(&[member("items"), member("total")])),
+        AbsentMember::Omitted,
+    )
+    .with_default_limit(2)
+    .with_headers(&[
+        PageHeader::new("X-Total-Count", slot("total")),
+        PageHeader::new(
+            "Content-Range",
+            Template::Text(&[
+                TextPart::Fixed("items */"),
+                TextPart::Slot(SlotPath::new("total", &[])),
+            ]),
+        ),
+        PageHeader::new("X-From", slot("from")),
+    ]);
+
+    let reply = Asked {
+        raw_query: "offset=45035996273704950",
+        query: json!({ "offset": 45_035_996_273_704_950_i64 }),
+        item_count: 1,
+        facts: total(u64::MAX),
+    }
+    .reply(&COUNTED, Headers::new())?;
+
+    assert_eq!(
+        header(&reply, "x-total-count").as_deref(),
+        Some("18446744073709551615")
+    );
+    assert_eq!(
+        header(&reply, "content-range").as_deref(),
+        Some("items */18446744073709551615")
+    );
+    assert_eq!(
+        header(&reply, "x-from").as_deref(),
+        Some("45035996273704951")
     );
 
     Ok(())

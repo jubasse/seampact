@@ -609,7 +609,7 @@ sym	rust/seampact-runtime/src/template.rs	TextPart	enum	pub		A piece of a text a
 sym	rust/seampact-runtime/src/template.rs	group	function	private	2	
 sym	rust/seampact-runtime/src/template.rs	member_name	function	private	2	
 sym	rust/seampact-runtime/src/template.rs	object	function	private	9	
-sym	rust/seampact-runtime/src/template.rs	scalar_text	function	pub(crate)	3	A string as it is, a number or a boolean as JavaScript writes it; nothing else reads as text.
+sym	rust/seampact-runtime/src/template.rs	scalar_text	function	pub(crate)	3	A string as it is, an integer by every digit the body writes, another number or a boolean as JavaScript writes it; nothing else reads as ...
 sym	rust/seampact-runtime/src/template.rs	text	function	private	6	
 file	rust/seampact-runtime/src/text_format.rs	The formats of a contract's texts.
 sym	rust/seampact-runtime/src/text_format.rs	CLOCK_LENGTH	constant	private		
