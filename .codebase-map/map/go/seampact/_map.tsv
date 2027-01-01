@@ -323,7 +323,7 @@ sym	go/seampact/issue.go	pointerEscapes	variable	private
 sym	go/seampact/issue.go	pointerStep	function	private	2	pointerStep is a name as one step of a JSON Pointer.
 sym	go/seampact/issue.go	ruleType	constant	private	2	ruleType is the rule a value breaks when it is not of the contract's type, or cannot be read at all.
 file	go/seampact/json_encoding.go	
-sym	go/seampact/json_encoding.go	appendJSON	function	private	2	appendJSON writes a value with its members and its numbers as they are.
+sym	go/seampact/json_encoding.go	appendJSON	function	private	3	appendJSON writes a value with its members and its numbers as they are.
 sym	go/seampact/json_encoding.go	encodeJSON	function	private	3	encodeJSON sorts the names of a map, so that equal replies have equal bytes, and one strong ETag.
 sym	go/seampact/json_encoding.go	jsonValueOf	function	private	2	jsonValueOf is a Go value as the JSON a reply writes.
 file	go/seampact/json_number.go	
@@ -475,6 +475,23 @@ sym	go/seampact/response_contract.go	ResponseContract.reply	method	private	4	rep
 sym	go/seampact/response_contract.go	holdsTag	function	private	3	holdsTag reads an If-None-Match, whose comparison is weak.
 sym	go/seampact/response_contract.go	isControl	function	private	2	
 sym	go/seampact/response_contract.go	sendableHeader	function	private	3	sendableHeader copies the header of a handler's result under canonical names.
+file	go/seampact/restricted_body.go	
+sym	go/seampact/restricted_body.go	NewRestrictedBody	function	export	2	NewRestrictedBody holds the JSON of a value of the schema, or of a list of them.
+sym	go/seampact/restricted_body.go	NewRestrictedTable	function	export	2	NewRestrictedTable holds the JSON of values of the schema by their key.
+sym	go/seampact/restricted_body.go	RestrictedBody	struct	export	2	RestrictedBody is the JSON of a handler's body, from which the boundary removes each member the caller has no right to.
+sym	go/seampact/restricted_body.go	RestrictedBody.Hide	method	export	4	Hide removes the restricted member of a holder whose right cannot be asked.
+sym	go/seampact/restricted_body.go	RestrictedBody.Holders	method	export	2	Holders are the objects that have the member at the field pointer of the schema, null included, in their order.
+sym	go/seampact/restricted_body.go	RestrictedBody.Settle	method	export	2	Settle keeps the restricted member of a holder when Decide or DecideField returned no error, and removes it otherwise.
+sym	go/seampact/restricted_body.go	RestrictedBody.Subject	method	export	2	Subject is the text member of a holder that its right is asked of.
+sym	go/seampact/restricted_body.go	RestrictedHolder	struct	export	2	RestrictedHolder is an object of a RestrictedBody that has a restricted member, so that its right has to be decided.
+sym	go/seampact/restricted_body.go	appendHolders	function	private	3	appendHolders adds the objects of a value, reached by the steps, that have the member the segments lead to.
+sym	go/seampact/restricted_body.go	appendRootHolders	function	private	4	appendRootHolders adds the holders of a value of the schema, or of each in a list.
+sym	go/seampact/restricted_body.go	bodyStep	struct	private	3	bodyStep leads from a list to an item by its position, or from an object to a member by its name, which was at that position when the hol...
+sym	go/seampact/restricted_body.go	eachValue	constant	private	2	eachValue is the segment of a field pointer that stands for each item of a list or each value of a map.
+sym	go/seampact/restricted_body.go	jsonValue.at	method	private	8	at is the value the steps lead to, nil when one of its members has been removed.
+sym	go/seampact/restricted_body.go	jsonValue.child	method	private	2	
+sym	go/seampact/restricted_body.go	nextSteps	function	private	5	nextSteps never writes into the steps, which several holders share.
+sym	go/seampact/restricted_body.go	pointerUnescaper	variable	private		
 file	go/seampact/serve.go	
 sym	go/seampact/serve.go	Exchange.run	method	private	3	
 sym	go/seampact/serve.go	Outcome	struct	export	2	Outcome is what an adapter does with a request.

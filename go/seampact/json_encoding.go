@@ -21,7 +21,12 @@ func jsonValueOf(value any) (jsonValue, error) {
 }
 
 // encodeJSON sorts the names of a map, so that equal replies have equal bytes, and one strong ETag.
+// Of a RestrictedBody it writes what is left.
 func encodeJSON(value any) ([]byte, error) {
+	if restricted, isRestricted := value.(*RestrictedBody); isRestricted {
+		return appendJSON(nil, restricted.value), nil
+	}
+
 	encoded, err := json.Marshal(value, json.Deterministic(true))
 	if err != nil {
 		return nil, fmt.Errorf("write a %T as JSON: %w", value, err)
