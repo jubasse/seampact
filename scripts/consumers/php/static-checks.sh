@@ -18,7 +18,7 @@ repo=$(cd "$here/../../.." && pwd)
 tools=${SEAMPACT_STATIC_TOOLS:-$app/../static-tools}
 cd "$app"
 
-# The launcher of `seampact/compiler`: in a Symfony app `vendor/bin/seampact` may be another one.
+# The launcher of `seampact/compiler`.
 seampact=vendor/bin/seampact
 
 # One line: the target, then the directory the app's tree is generated in.
