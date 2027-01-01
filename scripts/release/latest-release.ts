@@ -4,7 +4,12 @@
 //   gh release list --exclude-drafts --json tagName --jq '.[].tagName' | node scripts/release/latest-release.ts <version>
 import { readFileSync } from "node:fs";
 import { parsedArguments, runReleaseCommand } from "./release-cli.ts";
-import { hasReleaseForm, isReleaseCandidate, releaseVersion } from "./release-version.ts";
+import {
+  compareVersions,
+  hasReleaseForm,
+  isReleaseCandidate,
+  releaseVersion,
+} from "./release-version.ts";
 
 const TAG_PREFIX = "v";
 const STANDARD_INPUT = 0;
@@ -22,19 +27,6 @@ export function isLatestRelease(version: string, publishedTags: readonly string[
     .filter((published) => hasReleaseForm(published) && !isReleaseCandidate(published));
 
   return released.every((other) => compareVersions(version, other) > 0);
-}
-
-function compareVersions(left: string, right: string): number {
-  const leftParts = left.split(".").map(Number);
-  const rightParts = right.split(".").map(Number);
-
-  for (const [index, part] of leftParts.entries()) {
-    const difference = part - (rightParts[index] ?? 0);
-
-    if (difference !== 0) return difference;
-  }
-
-  return 0;
 }
 
 if (import.meta.main)

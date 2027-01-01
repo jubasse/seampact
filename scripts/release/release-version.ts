@@ -27,6 +27,20 @@ export function isReleaseCandidate(version: string): boolean {
   return version.includes(CANDIDATE_MARK);
 }
 
+/** Positive when `left` is above `right`, both `MAJOR.MINOR.PATCH`. */
+export function compareVersions(left: string, right: string): number {
+  const leftParts = left.split(".").map(Number);
+  const rightParts = right.split(".").map(Number);
+
+  for (const [index, part] of leftParts.entries()) {
+    const difference = part - (rightParts[index] ?? 0);
+
+    if (difference !== 0) return difference;
+  }
+
+  return 0;
+}
+
 /**
  * The version as PEP 440 spells it, `0.1.0rc1` for `0.1.0-rc.1`: what pip and uv read in a project, a lock and a
  * distribution's file name. A version the generated code or a runtime carries keeps the release's own spelling.

@@ -35,6 +35,16 @@ sym	scripts/release/changeset-access.ts	RELEASE_CHANGESET_ACCESS	constant	export
 sym	scripts/release/changeset-access.ts	changesetAccessEdit	function	export		
 file	scripts/release/check-version.ts	The version check of a release: every version field of the checkout is at the release version, as the stamp writes it.
 sym	scripts/release/check-version.ts	USAGE	constant	private		
+file	scripts/release/distribution-tag.ts	The npm tag a publish run goes under: the one the run names, else `next` for a release candidate and `latest` for a release, refused when...
+sym	scripts/release/distribution-tag.ts	CANDIDATE_TAG	constant	private		
+sym	scripts/release/distribution-tag.ts	COMPARED_PART	constant	private		
+sym	scripts/release/distribution-tag.ts	GIVE_THE_TAG	constant	private		
+sym	scripts/release/distribution-tag.ts	HeldLatest	interface	export		The version a package of the run has under `latest` on the registry.
+sym	scripts/release/distribution-tag.ts	RELEASE_TAG	constant	private		
+sym	scripts/release/distribution-tag.ts	TAG_NAME	constant	private		A name starting with a letter that does not read as a version: npm refuses `1.x`, `v0.1` or `x` as a tag.
+sym	scripts/release/distribution-tag.ts	distributionTag	function	export		
+sym	scripts/release/distribution-tag.ts	givenTag	function	export		The tag given on the command line, if any; throws on one npm does not take.
+sym	scripts/release/distribution-tag.ts	isAbove	function	private	2	A release candidate of the version itself is below it, so the numbers alone decide.
 file	scripts/release/docs-versions.ts	The docs side of the stamp: the release version the install snippets show, so a reader who copies them gets the release the docs describe.
 sym	scripts/release/docs-versions.ts	DOCS_VERSION_FILES	constant	export		
 sym	scripts/release/docs-versions.ts	GRADLE_PLUGIN	constant	private		
@@ -68,7 +78,6 @@ sym	scripts/release/jvm-versions.ts	jvmVersionEdits	function	export
 file	scripts/release/latest-release.ts	Whether a release is marked latest on GitHub: only when its version is above every published release, so a hotfix of an older line never ...
 sym	scripts/release/latest-release.ts	STANDARD_INPUT	constant	private		
 sym	scripts/release/latest-release.ts	TAG_PREFIX	constant	private		
-sym	scripts/release/latest-release.ts	compareVersions	function	private	2	
 sym	scripts/release/latest-release.ts	isLatestRelease	function	export		Tags outside the `v<version>` form this workflow writes are no release of it, and are not compared; nor is a release candidate, which hol...
 file	scripts/release/manifest.mjs	The SHA-256 manifest of the release binaries, in `sha256sum` format.
 sym	scripts/release/manifest.mjs	checkManifest	function	private		
@@ -102,7 +111,6 @@ sym	scripts/release/pack-versions.ts	packEntry	function	export		The pack manifes
 sym	scripts/release/pack-versions.ts	packManifest	function	private	2	The repository-relative path of the pack manifest the package's `seampact.pack` names.
 sym	scripts/release/pack-versions.ts	packVersionEdits	function	export		
 file	scripts/release/publish-npm.ts	The idempotent npm publish of the packed tarballs: exactly the ones pack-npm's manifest lists, checked against it and against the package...
-sym	scripts/release/publish-npm.ts	CANDIDATE_TAG	constant	private		
 sym	scripts/release/publish-npm.ts	FIRST_RATE_LIMIT_PAUSE_MILLISECONDS	constant	private		The pauses on a 429 double from the first; their total stays well under the publish job's 20-minute timeout.
 sym	scripts/release/publish-npm.ts	HTTP_NOT_FOUND	constant	private		
 sym	scripts/release/publish-npm.ts	HTTP_TOO_MANY_REQUESTS	constant	private		
@@ -113,13 +121,12 @@ sym	scripts/release/publish-npm.ts	PlannedPublish	interface	export
 sym	scripts/release/publish-npm.ts	PublishOutcome	alias	export		What publishing one tarball gave: published, or refused for the registry's rate.
 sym	scripts/release/publish-npm.ts	PublishPlan	interface	export		
 sym	scripts/release/publish-npm.ts	REGISTRY_TIMEOUT_MILLISECONDS	constant	private		A registry that does not answer within this time fails the job instead of holding it to its timeout.
-sym	scripts/release/publish-npm.ts	RELEASE_TAG	constant	private		
 sym	scripts/release/publish-npm.ts	RateLimitStop	interface	private		
 sym	scripts/release/publish-npm.ts	RegistryHolding	alias	private		
 sym	scripts/release/publish-npm.ts	TOTAL_RATE_LIMIT_WAIT_MILLISECONDS	constant	private		
 sym	scripts/release/publish-npm.ts	USAGE	constant	private		
-sym	scripts/release/publish-npm.ts	distributionTag	function	private		
 sym	scripts/release/publish-npm.ts	fetchPackument	function	private	3	
+sym	scripts/release/publish-npm.ts	latestVersion	function	private	2	The version a bare install takes; a package whose every version was unpublished has none.
 sym	scripts/release/publish-npm.ts	publish	function	private	9	
 sym	scripts/release/publish-npm.ts	publishInOrder	function	export		Publishes the plan in order and answers how many were published.
 sym	scripts/release/publish-npm.ts	publishPlan	function	export		Asks the registry for each version; throws a `ReleaseError` naming every version held with other bytes.
@@ -178,6 +185,7 @@ sym	scripts/release/release-version.ts	RELEASE_VERSION_PATTERN	constant	private	
 sym	scripts/release/release-version.ts	RUN_MODES	constant	export		
 sym	scripts/release/release-version.ts	ReleaseError	class	export		A release input or checkout the release cannot go on with; the message names the file and the fix.
 sym	scripts/release/release-version.ts	RunMode	alias	export		
+sym	scripts/release/release-version.ts	compareVersions	function	export		Positive when `left` is above `right`, both `MAJOR.MINOR.PATCH`.
 sym	scripts/release/release-version.ts	hasReleaseForm	function	export		A release or a release candidate, the development version included.
 sym	scripts/release/release-version.ts	isReleaseCandidate	function	export		Whether a version of the release form is a release candidate.
 sym	scripts/release/release-version.ts	isReleaseVersion	function	export		

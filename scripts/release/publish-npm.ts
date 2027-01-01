@@ -3,19 +3,19 @@
 // bytes is skipped; one it holds with other bytes fails by name before anything is published, since a published
 // version never changes. A failed run can so be rerun as is. A registry's 429 Too Many Requests is waited out
 // (its `Retry-After`, else a doubling pause) under one total wait; npm's cap on new packages a day, which no wait
-// beats, stops the run by name with the packages left. A release candidate goes under the tag `next`, so a bare
-// install never takes it; a release goes under `latest`, always named, since npm refuses to move that tag to a lower
-// version by itself.
+// beats, stops the run by name with the packages left. The tag is always named (`distribution-tag.ts`): a release
+// candidate goes under `next`, so a bare install never takes it.
 //   node scripts/release/publish-npm.ts <tarball-dir> --manifest <file> --version <version> --registry <url>
-//     [--provenance] [--root <dir>]
+//     [--tag <name>] [--provenance] [--root <dir>]
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { distributionTag, givenTag, type HeldLatest } from "./distribution-tag.ts";
 import { isJsonRecord } from "./json-record.ts";
 import { publishedPackageNames } from "./npm-versions.ts";
 import { RateLimitWait, retryAfterMilliseconds } from "./rate-limit-wait.ts";
 import { parsedArguments, ROOT_OPTION, repositoryRoot, runReleaseCommand } from "./release-cli.ts";
-import { isReleaseCandidate, ReleaseError, releaseVersion } from "./release-version.ts";
+import { ReleaseError, releaseVersion } from "./release-version.ts";
 import { manifestTarballs, parsedTarballManifest, type Tarball } from "./tarball-manifest.ts";
 
 const HTTP_NOT_FOUND = 404;
@@ -29,8 +29,6 @@ const FIRST_RATE_LIMIT_PAUSE_MILLISECONDS = 30_000;
 const TOTAL_RATE_LIMIT_WAIT_MILLISECONDS = 8 * 60_000;
 // A registry that does not answer within this time fails the job instead of holding it to its timeout.
 const REGISTRY_TIMEOUT_MILLISECONDS = 30_000;
-const RELEASE_TAG = "latest";
-const CANDIDATE_TAG = "next";
 const NPM = process.platform === "win32" ? "npm.cmd" : "npm";
 
 export interface PlannedPublish {
@@ -42,12 +40,18 @@ export interface PlannedPublish {
 export interface PublishPlan {
   readonly toPublish: readonly PlannedPublish[];
   readonly alreadyPublished: readonly Tarball[];
+  /** The `latest` of each package the registry has one for. */
+  readonly latestHeld: readonly HeldLatest[];
 }
 
 type RegistryHolding =
   | { readonly kind: "no-package" }
-  | { readonly kind: "no-version" }
-  | { readonly kind: "version"; readonly integrity: string };
+  | { readonly kind: "no-version"; readonly latest: string | undefined }
+  | {
+      readonly kind: "version";
+      readonly integrity: string;
+      readonly latest: string | undefined;
+    };
 
 /** What publishing one tarball gave: published, or refused for the registry's rate. */
 export type PublishOutcome = "published" | "rate-limited";
@@ -63,10 +67,14 @@ export async function publishPlan(
 ): Promise<PublishPlan> {
   const toPublish: PlannedPublish[] = [];
   const alreadyPublished: Tarball[] = [];
+  const latestHeld: HeldLatest[] = [];
   const conflicts: string[] = [];
 
   for (const tarball of tarballs) {
     const holding = await registryHolding(registry, tarball, wait);
+
+    if (holding.kind !== "no-package" && holding.latest !== undefined)
+      latestHeld.push({ name: tarball.name, latest: holding.latest });
 
     if (holding.kind !== "version")
       toPublish.push({ tarball, firstPublish: holding.kind === "no-package" });
@@ -84,7 +92,7 @@ export async function publishPlan(
         "new patch version",
     );
 
-  return { toPublish, alreadyPublished };
+  return { toPublish, alreadyPublished, latestHeld };
 }
 
 async function registryHolding(
@@ -118,7 +126,19 @@ async function registryHolding(
       `${url} lists ${tarball.name}@${tarball.version} without a \`dist.integrity\``,
     );
 
-  return integrity === undefined ? { kind: "no-version" } : { kind: "version", integrity };
+  const latest = latestVersion(packument);
+
+  return integrity === undefined
+    ? { kind: "no-version", latest }
+    : { kind: "version", integrity, latest };
+}
+
+// The version a bare install takes; a package whose every version was unpublished has none.
+function latestVersion(packument: unknown): string | undefined {
+  const tags = isJsonRecord(packument) ? packument["dist-tags"] : undefined;
+  const latest = isJsonRecord(tags) ? tags.latest : undefined;
+
+  return typeof latest === "string" ? latest : undefined;
 }
 
 async function fetchPackument(url: string, name: string): Promise<Response> {
@@ -154,7 +174,7 @@ function versionIntegrity(packument: unknown, version: string): string | undefin
  * there. Either stop, or a wait spent, throws a `ReleaseError` naming the packages left; the ones published stay.
  */
 export async function publishInOrder(
-  plan: PublishPlan,
+  plan: Pick<PublishPlan, "toPublish">,
   publishOne: (tarball: Tarball) => PublishOutcome,
   wait: RateLimitWait,
 ): Promise<number> {
@@ -219,13 +239,10 @@ function rateLimitStop(run: RateLimitStop): string {
   );
 }
 
-const distributionTag = (version: string): string =>
-  isReleaseCandidate(version) ? CANDIDATE_TAG : RELEASE_TAG;
-
 function publish(
   registry: string,
   tarball: Tarball,
-  extraArguments: readonly string[],
+  publishArguments: readonly string[],
 ): PublishOutcome {
   const args = [
     "publish",
@@ -234,9 +251,7 @@ function publish(
     "public",
     "--registry",
     registry,
-    "--tag",
-    distributionTag(tarball.version),
-    ...extraArguments,
+    ...publishArguments,
   ];
 
   console.log(`\n> ${NPM} ${args.join(" ")}`);
@@ -270,7 +285,7 @@ function publish(
 
 const USAGE =
   "node scripts/release/publish-npm.ts <tarball-dir> --manifest <file> --version <version> --registry <url> " +
-  "[--provenance] [--root <dir>]";
+  "[--tag <name>] [--provenance] [--root <dir>]";
 
 if (import.meta.main)
   await runReleaseCommand("publish-npm", async () => {
@@ -280,6 +295,7 @@ if (import.meta.main)
         manifest: { type: "string" },
         version: { type: "string" },
         registry: { type: "string" },
+        tag: { type: "string" },
         provenance: { type: "boolean" },
       },
       USAGE,
@@ -292,6 +308,7 @@ if (import.meta.main)
       );
 
     const version = releaseVersion(values.version);
+    const namedTag = givenTag(values.tag);
     const manifest = parsedTarballManifest(readFileSync(values.manifest, "utf8"), values.manifest);
     const tarballs = manifestTarballs(resolve(directory), manifest, {
       version,
@@ -299,17 +316,22 @@ if (import.meta.main)
     });
     const wait = rateLimitWait();
     const plan = await publishPlan(values.registry, tarballs, wait);
+    const tag = distributionTag(version, namedTag, plan.latestHeld);
 
     for (const tarball of plan.alreadyPublished)
       console.log(
         `publish-npm: ${tarball.name}@${tarball.version} is already published with these bytes, skipped`,
       );
 
-    const extraArguments = values.provenance === true ? ["--provenance"] : [];
+    const publishArguments = [
+      "--tag",
+      tag,
+      ...(values.provenance === true ? ["--provenance"] : []),
+    ];
     const registry = values.registry;
     const published = await publishInOrder(
       plan,
-      (tarball) => publish(registry, tarball, extraArguments),
+      (tarball) => publish(registry, tarball, publishArguments),
       wait,
     );
 

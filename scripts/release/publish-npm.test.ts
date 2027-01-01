@@ -279,9 +279,22 @@ describe("the tarballs a publish takes", () => {
 
 const run = promisify(execFile);
 
+// The packument of each package of the release named in [latestByName], holding that `latest` and no version of the run.
+const packumentsWithLatest = (latestByName: Readonly<Record<string, string>>) =>
+  new Map<string, unknown>(
+    Object.entries(latestByName).map(([name, latest]) => [
+      `/${name.replace("/", "%2f")}`,
+      { "dist-tags": { latest }, versions: {} },
+    ]),
+  );
+
 // Runs the command on a whole release at the version, with an `npm` that writes its arguments and publishes nothing,
-// and returns the arguments of each call, without the tarball.
-async function capturedPublishes(version: string, options: readonly string[]): Promise<string[]> {
+// and returns what the command gave and the arguments of each call, without the tarball.
+async function capturedRun(
+  version: string,
+  options: readonly string[],
+  packuments: ReadonlyMap<string, unknown> = new Map(),
+) {
   const directory = temporaryDirectory("release-publish-");
   const tools = temporaryDirectory("release-npm-");
   const calls = join(tools, "calls.txt");
@@ -295,9 +308,9 @@ async function capturedPublishes(version: string, options: readonly string[]): P
     mode: 0o755,
   });
 
-  const url = await registry(new Map());
+  const url = await registry(packuments);
 
-  await run(
+  const outcome = await run(
     process.execPath,
     [
       join(import.meta.dirname, "publish-npm.ts"),
@@ -305,20 +318,37 @@ async function capturedPublishes(version: string, options: readonly string[]): P
       ...["--manifest", manifestFile, "--version", version, "--registry", url, ...options],
     ],
     { env: { ...process.env, PATH: `${tools}${delimiter}${process.env.PATH ?? ""}` } },
+  ).then(
+    () => ({ failure: undefined }),
+    (error: { stderr: string }) => ({ failure: error.stderr }),
   );
 
-  expect(existsSync(calls), "npm was not called").toBe(true);
+  const publishes = existsSync(calls)
+    ? readFileSync(calls, "utf8")
+        .trimEnd()
+        .split("\n")
+        .map((call) =>
+          call
+            .replace(`${directory}/`, "")
+            .replace(/ \S+\.tgz /, " <tarball> ")
+            .replace(url, "<registry>"),
+        )
+    : [];
 
-  const publishes = readFileSync(calls, "utf8").trimEnd().split("\n");
+  return { ...outcome, publishes, packageCount: files.length };
+}
 
-  expect(publishes).toHaveLength(files.length);
+async function capturedPublishes(
+  version: string,
+  options: readonly string[],
+  packuments?: ReadonlyMap<string, unknown>,
+): Promise<string[]> {
+  const { failure, publishes, packageCount } = await capturedRun(version, options, packuments);
 
-  return publishes.map((call) =>
-    call
-      .replace(`${directory}/`, "")
-      .replace(/ \S+\.tgz /, " <tarball> ")
-      .replace(url, "<registry>"),
-  );
+  expect(failure).toBeUndefined();
+  expect(publishes).toHaveLength(packageCount);
+
+  return publishes;
 }
 
 describe("the command a publish runs", () => {
@@ -335,6 +365,65 @@ describe("the command a publish runs", () => {
 
     expect(new Set(publishes)).toEqual(new Set([`${PUBLISH} --tag latest --provenance`]));
   });
+
+  it("puts a release under `latest` when no package's `latest` is higher, a candidate of it included", async () => {
+    const publishes = await capturedPublishes(
+      "0.10.0",
+      [],
+      packumentsWithLatest({ "@seampact/cli": "0.9.1", "@seampact/spec": "0.10.0-rc.1" }),
+    );
+
+    expect(new Set(publishes)).toEqual(new Set([`${PUBLISH} --tag latest`]));
+  });
+
+  it("stops before publishing anything when a package's `latest` is higher, naming it and the option", async () => {
+    const { failure, publishes } = await capturedRun(
+      "0.1.5",
+      [],
+      packumentsWithLatest({ "@seampact/cli": "0.1.4", "@seampact/spec": "2.0.0-alpha.1" }),
+    );
+
+    expect(publishes).toEqual([]);
+    expect(failure).toContain("@seampact/spec is at 2.0.0-alpha.1");
+    expect(failure).not.toContain("@seampact/cli is at");
+    expect(failure).toContain("--tag <name>");
+  });
+
+  it("stops before publishing anything on a `latest` it cannot compare", async () => {
+    const { failure, publishes } = await capturedRun(
+      "0.1.0",
+      [],
+      packumentsWithLatest({ "@seampact/spec": "newest" }),
+    );
+
+    expect(publishes).toEqual([]);
+    expect(failure).toContain('"newest"');
+    expect(failure).toContain("--tag <name>");
+  });
+
+  it.each([
+    ["0.1.0", "latest"],
+    ["0.1.5", "release-0.1"],
+    ["0.1.0-rc.1", "vnext"],
+  ])("puts %s under the tag given, `%s`, for every package", async (version, tag) => {
+    const publishes = await capturedPublishes(
+      version,
+      ["--tag", tag],
+      packumentsWithLatest({ "@seampact/spec": "1.1.0" }),
+    );
+
+    expect(new Set(publishes)).toEqual(new Set([`${PUBLISH} --tag ${tag}`]));
+  });
+
+  it.each(["0.1", "v0.1", "v1", "1.x", "x", "X.2", "*", "^1", ">=1", ""])(
+    "refuses the tag `%s`, which npm reads as a version range or not at all",
+    async (tag) => {
+      const { failure, publishes } = await capturedRun("0.1.0", [`--tag=${tag}`]);
+
+      expect(publishes).toEqual([]);
+      expect(failure).toContain(`--tag "${tag}" is not a tag name`);
+    },
+  );
 });
 
 // A wait of 10 then 20 milliseconds and so on, [total] in all, that records each pause instead of sleeping.
