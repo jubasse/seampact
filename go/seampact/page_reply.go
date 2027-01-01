@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 )
 
 // PagePosition is where the request of a list carries its position. For generated code.
@@ -108,6 +109,13 @@ func (x *Exchange) ReplyPage(page PageContract, header http.Header, items any, f
 
 // checkTokens refuses a token a page cannot carry.
 func (f PageFacts) checkTokens() error {
+	for _, token := range f.tokens() {
+		// The body would write U+FFFD for the bytes the link encodes: two different tokens.
+		if token.value != nil && !utf8.ValidString(*token.value) {
+			return fmt.Errorf("%q is not valid UTF-8", token.name)
+		}
+	}
+
 	// A generated page holds nextSince as a plain string: an empty one is a token the handler did not set.
 	if f.NextSince != nil && *f.NextSince == "" {
 		return errors.New(`"nextSince" is empty`)
@@ -366,14 +374,21 @@ func (c PageContract) tokenURLs(rawQuery string, nextToken, previousToken *strin
 	return slots
 }
 
+// pageToken is a token of the handler under the name a paging style reads, nil when it returned none.
+type pageToken struct {
+	name  string
+	value *string
+}
+
+func (f PageFacts) tokens() []pageToken {
+	return []pageToken{{"nextCursor", f.NextCursor}, {"previousCursor", f.PreviousCursor}, {"nextSince", f.NextSince}}
+}
+
 // slots are the facts the handler returned, each under the name a paging style reads.
 func (f PageFacts) slots() []member {
 	var slots []member
 
-	for _, token := range []struct {
-		name  string
-		value *string
-	}{{"nextCursor", f.NextCursor}, {"previousCursor", f.PreviousCursor}, {"nextSince", f.NextSince}} {
+	for _, token := range f.tokens() {
 		if token.value != nil {
 			slots = append(slots, member{name: token.name, value: textValue(*token.value)})
 		}

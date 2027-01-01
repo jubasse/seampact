@@ -638,6 +638,25 @@ func TestExchange_ReplyPage_AnEmptyNextSinceIsUnexpected(t *testing.T) {
 	}
 }
 
+// The body would write U+FFFD and the link the raw bytes: two different tokens.
+func TestExchange_ReplyPage_ATokenThatIsNotUTF8IsUnexpected(t *testing.T) {
+	exchange := &Exchange{operation: &Operation{ID: "listNotes"}}
+	raw := "\xff\xfe"
+
+	for name, facts := range map[string]PageFacts{
+		"nextCursor":     {NextCursor: &raw},
+		"previousCursor": {PreviousCursor: &raw},
+		"nextSince":      {NextSince: &raw},
+	} {
+		_, err := exchange.ReplyPage(sincePage(), nil, []pageItem{{N: 7}}, facts)
+		want := `the handler of "listNotes" returned a page whose "` + name + `" is not valid UTF-8`
+
+		if err == nil || err.Error() != want {
+			t.Errorf("%s: the error is %v", name, err)
+		}
+	}
+}
+
 func TestExchange_ReplyPage(t *testing.T) {
 	const rawQuery = "size=3&page=2"
 

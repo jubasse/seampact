@@ -412,6 +412,7 @@ sym	go/seampact/page_reply.go	PageFacts	struct	export	2	PageFacts is what a hand
 sym	go/seampact/page_reply.go	PageFacts.checkTokens	method	private	3	checkTokens refuses a token a page cannot carry.
 sym	go/seampact/page_reply.go	PageFacts.hasRecordsFrom	method	private	3	hasRecordsFrom is what the handler says of records after the page, or else what its total gives.
 sym	go/seampact/page_reply.go	PageFacts.slots	method	private	25	slots are the facts the handler returned, each under the name a paging style reads.
+sym	go/seampact/page_reply.go	PageFacts.tokens	method	private	4	
 sym	go/seampact/page_reply.go	PageHeader	struct	export	2	PageHeader is a response header a paging style writes.
 sym	go/seampact/page_reply.go	PageLink	struct	export	2	PageLink is a Link relation a paging style writes, and the page URL it links to.
 sym	go/seampact/page_reply.go	PagePosition	type	export	2	PagePosition is where the request of a list carries its position.
@@ -440,6 +441,7 @@ sym	go/seampact/page_reply.go	pageNumber.minus	method	private	3
 sym	go/seampact/page_reply.go	pageNumber.over	method	private	3	
 sym	go/seampact/page_reply.go	pageNumber.plus	method	private	5	
 sym	go/seampact/page_reply.go	pageNumber.times	method	private	3	
+sym	go/seampact/page_reply.go	pageToken	struct	private	2	pageToken is a token of the handler under the name a paging style reads, nil when it returned none.
 sym	go/seampact/page_reply.go	pageURL	function	private	6	pageURL is a query-only reference (RFC 3986): it resolves against the URL the client called, so it keeps a path prefix a reverse proxy st...
 sym	go/seampact/page_reply.go	queryPunctuation	constant	private	2	queryPunctuation is what an RFC 3986 query holds beside letters, digits and escapes.
 sym	go/seampact/page_reply.go	unknownNumber	variable	private	7	
