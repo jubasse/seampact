@@ -2,7 +2,7 @@
 
 use seampact_ir::{ContractIr, Operation};
 
-use crate::access_types::{AccessTypes, scope_ids};
+use crate::access_types::{AccessTypes, scope_ids, write_scope_type};
 use crate::doc_comment::declaration_comment;
 use crate::rust_names::{EndpointsNames, RustNames};
 use crate::rust_writer::RustWriter;
@@ -61,10 +61,7 @@ fn endpoints_trait(
                     continue;
                 }
 
-                let type_name = &value.type_name;
-
-                body.line(&format!("/// The app's value of the scope `{id}`."));
-                body.line(&format!("type {type_name}: Send + Sync + 'static;"));
+                write_scope_type(body, id, &value.type_name);
                 body.blank_line();
             }
 

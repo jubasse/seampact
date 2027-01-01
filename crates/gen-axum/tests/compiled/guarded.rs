@@ -142,11 +142,13 @@ impl IdempotencyStore for MemoryStore {
     }
 }
 
-/// The app's value of a channel, which borrows nothing and is no `Clone`.
+/// The app's value of a channel, which borrows nothing.
+#[derive(Clone)]
 struct Membership {
     channel_name: String,
 }
 
+#[derive(Clone)]
 struct Workspace {
     name: String,
 }

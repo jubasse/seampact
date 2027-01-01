@@ -15,6 +15,7 @@ sym	crates/family-rust/src/access_types.rs	Presence.wrap	method	pub(crate)		`typ
 sym	crates/family-rust/src/access_types.rs	PrincipalType	struct	pub(crate)		The caller of some operations.
 sym	crates/family-rust/src/access_types.rs	ScopeUse	struct	pub(crate)		A scope some operations resolve.
 sym	crates/family-rust/src/access_types.rs	scope_ids	function	pub(crate)		The scopes `operation` resolves, in its order.
+sym	crates/family-rust/src/access_types.rs	write_scope_type	function	pub(crate)		Writes the associated type `type_name` of a trait of the app: its value of the scope `id`.
 file	crates/family-rust/src/contract_module.rs	The `contract` module: what the contract says of the api and of each operation, as the tables the runtime's steps read.
 sym	crates/family-rust/src/contract_module.rs	Addition	struct	private	2	A call `value.method(argument)`, which adds to a table's value.
 sym	crates/family-rust/src/contract_module.rs	Addition.call	method	private	9	

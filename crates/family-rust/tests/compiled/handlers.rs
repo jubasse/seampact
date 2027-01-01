@@ -14,6 +14,7 @@ use generated_schemas::access::operations::{
 use generated_schemas::access::schemas::{Channel, UserPrincipal};
 
 /// The app's own value of the scope `channel`.
+#[derive(Clone)]
 struct OpenChannel {
     name: String,
 }

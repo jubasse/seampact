@@ -11,7 +11,7 @@ use seampact_ir::{ContractIr, Docs, Identity, Operation};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::IrLocation;
 
-use crate::access_types::AccessTypes;
+use crate::access_types::{AccessTypes, write_scope_type};
 use crate::doc_comment::doc_comment;
 use crate::rust_names::{HookMethodNames, RustNames};
 use crate::rust_types::RustTypes;
@@ -259,10 +259,7 @@ fn hooks_trait(writer: &mut RustWriter, trait_name: &str, names: &RustNames, hoo
         &format!("pub trait {trait_name}: Send + Sync + 'static"),
         |body| {
             for (id, value) in &names.hooks.scope_values {
-                let type_name = &value.type_name;
-
-                body.line(&format!("/// The app's value of the scope `{id}`."));
-                body.line(&format!("type {type_name}: Send + Sync + 'static;"));
+                write_scope_type(body, id, &value.type_name);
                 body.line("");
             }
 
