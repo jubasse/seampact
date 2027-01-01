@@ -54,7 +54,6 @@ sym	crates/gen-axum/src/router_module/asked_bucket.rs	CountedValue.is_of_the_pri
 sym	crates/gen-axum/src/router_module/asked_bucket.rs	optional	function	private	3	
 file	crates/gen-axum/src/router_module/planned_route.rs	What the router needs of one operation, and the refusal of the forms it does not serve yet.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Caller	enum	pub(super)	2	Who may call an operation.
-sym	crates/gen-axum/src/router_module/planned_route.rs	EACH_ITEM	constant	private		The segment of a field pointer that stands for each item of a list or a map.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Guests	enum	pub(super)	2	Which callers an operation takes for a guest, who has no principal.
 sym	crates/gen-axum/src/router_module/planned_route.rs	PlannedRoute	struct	pub(super)		One operation, by the names its route calls.
 sym	crates/gen-axum/src/router_module/planned_route.rs	PlannedRoute.keeps_principal	method	pub(super)		Whether a later step reads the JSON of the principal: the idempotency key, or that of a bucket.

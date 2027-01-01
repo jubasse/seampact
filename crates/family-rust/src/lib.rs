@@ -24,7 +24,9 @@ mod validate_module;
 pub use contract_module::{contract_module, field_right_params_table, requirement_params_table};
 pub use entry_settings::{RustEntry, UnknownPaths, read_entry_settings};
 pub use handlers_module::handlers_module;
-pub use hooks_module::{HookRequest, HookRequestField, HookValue, hook_requests, hooks_module};
+pub use hooks_module::{
+    EACH_VALUE, HookRequest, HookRequestField, HookValue, hook_requests, hooks_module,
+};
 pub use module_lints::MODULE_LINTS;
 pub use operations_module::operations_module;
 pub use rules_module::{rules_module, takes_input_rules};

@@ -20,7 +20,7 @@ use crate::rust_writer::RustWriter;
 const BORROWED_TEXT: &str = "&'request str";
 
 /// The segment of a field pointer that stands for each item of a list or each value of a map.
-const EACH_VALUE: &str = "*";
+pub const EACH_VALUE: &str = "*";
 
 /// The struct a hook is asked with.
 pub struct HookRequest {

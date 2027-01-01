@@ -7,7 +7,7 @@ sym	crates/family-rust/src/hooks_module/denials.rs	failure_conversion	function	p
 sym	crates/family-rust/src/hooks_module/denials.rs	is_same_header	function	private	2	
 file	crates/family-rust/src/hooks_module/requests.rs	What each hook is asked: a struct that borrows from the request.
 sym	crates/family-rust/src/hooks_module/requests.rs	BORROWED_TEXT	constant	private		The type of a text a question borrows.
-sym	crates/family-rust/src/hooks_module/requests.rs	EACH_VALUE	constant	private		The segment of a field pointer that stands for each item of a list or each value of a map.
+sym	crates/family-rust/src/hooks_module/requests.rs	EACH_VALUE	constant	pub		The segment of a field pointer that stands for each item of a list or each value of a map.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest	struct	pub		The struct a hook is asked with.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.add	method	private		Adds a field every operation fills.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.add_scopes	method	private		

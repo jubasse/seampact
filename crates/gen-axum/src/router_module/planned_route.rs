@@ -3,7 +3,7 @@
 use indexmap::IndexMap;
 use seampact_code_model::principal_schema;
 use seampact_family_rust::{
-    HookMethodNames, HookRequest, OperationOutcomeNames, RustNames, ScopeValueNames,
+    EACH_VALUE, HookMethodNames, HookRequest, OperationOutcomeNames, RustNames, ScopeValueNames,
     takes_input_rules,
 };
 use seampact_ir::{
@@ -37,8 +37,6 @@ const WAITING_MEMBERS: [FormRelease; 4] = [
         arrival: FormArrival::Later(Delivery::Consumer),
     },
 ];
-/// The segment of a field pointer that stands for each item of a list or a map.
-const EACH_ITEM: &str = "*";
 
 /// One operation, by the names its route calls.
 pub(super) struct PlannedRoute<'run> {
@@ -227,7 +225,7 @@ fn refuse_unread_members(operation: &Operation, at: &IrLocation, refusals: &mut 
         }
 
         match &field_right.direction {
-            Direction::Input if field_right.pointer.split('/').any(|key| key == EACH_ITEM) => {
+            Direction::Input if field_right.pointer.split('/').any(|key| key == EACH_VALUE) => {
                 refusals.waiting_with_fix(
                     "fieldRight.pointer.items",
                     "A right on a member of each item of a list or a map of the request",
