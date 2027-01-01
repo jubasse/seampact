@@ -1262,6 +1262,63 @@ fn a_member_the_router_has_no_step_for_is_refused_by_name() -> TestResult {
 }
 
 #[test]
+fn an_etag_on_an_operation_with_an_idempotency_key_is_refused_by_name() -> TestResult {
+    let ir = cached_ir(|rotate| {
+        *json_at_mut(rotate, "/cache/etag")? = json!(true);
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        refused_on(&ir, "rotate")?,
+        [(
+            "cache.etag.idempotency.unsupported".to_owned(),
+            "/operations/4/cache/etag".to_owned()
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_header_the_cache_writes_is_refused_when_the_handler_answers_it() -> TestResult {
+    for name in ["ETag", "Cache-Control"] {
+        // The derived `ETag` of the reply, turned into a header the handler answers.
+        let ir = preferences_ir(|operation| {
+            let header = json_at_mut(operation, "/responses/0/headers/0")?
+                .as_object_mut()
+                .ok_or("no header")?;
+
+            header.remove("derivedFrom");
+            header.insert("name".to_owned(), json!(name));
+
+            Ok(())
+        })?;
+        let failure = match generate(&ir, MOUNT, None) {
+            Ok(_) => return Err(format!("{name} is accepted").into()),
+            Err(error) => error.downcast::<TargetFailure>()?,
+        };
+        let TargetFailure::Refused(Refused(found)) = *failure else {
+            return Err(format!("{name} is not refused: {failure:?}").into());
+        };
+        let [refusal] = found.as_slice() else {
+            return Err(format!("{name}: {found:?}").into());
+        };
+
+        assert_eq!(refusal.code.as_str(), "response.header.unsupported");
+        assert!(
+            refusal
+                .message
+                .contains(&format!("The response header '{name}', which the cache")),
+            "{}",
+            refusal.message
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
 fn a_restricted_member_the_router_cannot_look_for_is_refused() -> TestResult {
     for (place, member, value, form) in [
         (1, "pointer", "/steps/*/effort", "fieldRight.pointer.items"),
