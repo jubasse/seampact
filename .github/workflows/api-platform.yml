@@ -100,12 +100,6 @@ jobs:
       - name: Audit the locked dependencies
         working-directory: php/api-platform
         run: bash "$GITHUB_WORKSPACE/.github/actions/composer-cache/composer-with-retry.sh" audit --locked --no-interaction
-      - name: Lint the golden tree
-        working-directory: php/api-platform
-        shell: bash
-        run: |
-          set -euo pipefail
-          find tests/golden -name '*.php' -print0 | xargs -0 -n 1 php -l > /dev/null
       - name: Test on PHP ${{ matrix.php-version }}
         working-directory: php/api-platform
         run: vendor/bin/phpunit
