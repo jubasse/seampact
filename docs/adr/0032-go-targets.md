@@ -522,6 +522,7 @@ Each lane is one PR and ends green.
 | gin-1 | `go/seampactgin`, the `gin` generator, its compatibility row | golden compiled; `govulncheck` |
 | gin-2 | the sample app, its workflow, `docs/backend/gin.md` | the suite, `input-rules` included |
 | go-4 | `go/seampactvalidator`; the release step that tags the core, then the modules that require it | unit tests; an install from the published tags |
+| go-5 | paged lists: the page reply of `go/seampact`, and the page structs and page contracts of the generator | unit tests; generated packages called through `seampact.Serve` |
 
 ## What rests on reading alone
 
