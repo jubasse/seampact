@@ -382,9 +382,19 @@ fn add_versioned_copy(document: &mut Value) -> TestResult {
     Ok(())
 }
 
-/// Keeps `searchTasks` to the rights of its reply, and adds three copies of `getTasksBatch`: `review`, which answers a
-/// list; `reveal`, which asks the right of `/taskId` before that of `/effort`; and `gather`, which answers a list of
-/// boards whose estimates may have no id, and asks another right.
+/// Makes `field_right` ask `roles` of the channel for editors, a right that takes parameters.
+fn ask_editors_of(field_right: &mut Value) -> TestResult {
+    *json_at_mut(field_right, "/right")? = json!("roles");
+    *json_at_mut(field_right, "/subject")? =
+        json!({ "source": { "in": "scope", "name": "channel" } });
+    field_right["params"] = json!({ "allowed": ["editor"] });
+
+    Ok(())
+}
+
+/// Keeps `searchTasks` to the rights of its reply, and adds four copies of `getTasksBatch`: `review`, which answers a
+/// list; `reveal`, which asks the right of `/taskId` before that of `/effort`; `gather`, which answers a list of boards
+/// whose estimates may have no id, and asks another right; and `grade`, which asks a right with parameters.
 fn add_reply_copies(document: &mut Value) -> TestResult {
     let mut see_estimate = json_at_mut(document, "/rights/tasks.seeEffort")?.clone();
 
@@ -428,7 +438,7 @@ fn add_reply_copies(document: &mut Value) -> TestResult {
     let operations = operations_of(document)?;
     let batch = operation_named(operations, "getTasksBatch")?;
 
-    for id in ["review", "reveal", "gather"] {
+    for id in ["review", "reveal", "gather", "grade"] {
         let path = format!("/v1/channels/{{channelId}}/tasks/{id}");
         let mut copy = renamed(&batch, id, "post", &path)?;
 
@@ -441,6 +451,10 @@ fn add_reply_copies(document: &mut Value) -> TestResult {
 
             *json_at_mut(&mut id_right, "/pointer")? = json!("/taskId");
             rights.as_array_mut().ok_or("no list")?.insert(0, id_right);
+        }
+
+        if id == "grade" {
+            ask_editors_of(json_at_mut(rights, "/0")?)?;
         }
 
         if id == "gather" {
@@ -748,12 +762,17 @@ fn signed_hooks(tolerance_ms: u64) -> TestResult<String> {
 
         Ok(())
     })?;
-    generate(&ir, MOUNT, None)?
+    generated_file(&ir, "hooks.rs")
+}
+
+/// The contents of the file `name` the target generates for `ir`.
+fn generated_file(ir: &ContractIr, name: &str) -> TestResult<String> {
+    generate(ir, MOUNT, None)?
         .files
         .into_iter()
-        .find(|file| file.path.as_str() == "hooks.rs")
+        .find(|file| file.path.as_str() == name)
         .map(|file| file.contents)
-        .ok_or_else(|| "no hooks.rs".into())
+        .ok_or_else(|| format!("no {name}").into())
 }
 
 #[test]
@@ -782,6 +801,19 @@ fn update_task_ir(change: impl FnOnce(&mut Value) -> TestResult) -> TestResult<C
 
         Ok(())
     })
+}
+
+#[test]
+fn the_parameters_of_a_right_on_a_member_of_a_reply_are_in_the_contract() -> TestResult {
+    let ir = update_task_ir(|operation| ask_editors_of(json_at_mut(operation, "/fieldRights/0")?))?;
+    let contract = generated_file(&ir, "contract.rs")?;
+
+    assert!(
+        contract.contains("UPDATE_TASK_FIELD_RIGHTS_0_PARAMS"),
+        "{contract}"
+    );
+
+    Ok(())
 }
 
 #[test]

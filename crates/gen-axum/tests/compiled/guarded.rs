@@ -412,6 +412,14 @@ impl TasksEndpoints for App {
         Ok(weighed_tasks(input.body.ids).into())
     }
 
+    async fn grade(
+        &self,
+        _: GradeContext<Membership>,
+        input: GradeInput,
+    ) -> Result<GradeResult, GradeErrors> {
+        Ok(weighed_tasks(input.body.ids).into())
+    }
+
     /// A board for each id, with the estimate of that task, then one of no task.
     async fn gather(
         &self,
@@ -1379,6 +1387,24 @@ async fn the_right_of_a_member_is_asked_of_the_id_of_each_value_of_a_table() -> 
         table.asked[1..],
         ["effort 02 to see /effort", "effort cc to see /effort"]
     );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn the_right_of_a_member_of_a_reply_is_asked_with_its_parameters() -> TestResult {
+    let body = || Some(json!({ "ids": ids_of(&[TASK]) }));
+    let allowed = answer("POST", &format!("{EDITED_CHANNEL}/tasks/grade"), body()).await?;
+    let denied = answer("POST", &format!("{READ_ONLY_CHANNEL}/tasks/grade"), body()).await?;
+
+    for (answer, task) in [
+        (allowed, listed_task(TASK)),
+        (denied, task_without_effort(TASK, "listed")),
+    ] {
+        assert_eq!(answer.status, 200, "{}", answer.body);
+        assert_eq!(answer.body, json!([task]));
+        assert_eq!(answer.asked[1..], ["roles [Editor] to see /effort"]);
+    }
 
     Ok(())
 }
