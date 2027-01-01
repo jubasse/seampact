@@ -11,6 +11,7 @@ use seampact_code_model::{
 use seampact_diagnostics::InternalError;
 use seampact_ir::{ContractIr, Operation, Param, SchemaId};
 use seampact_json::{JsonValue, object_of};
+use seampact_plan::mark_guest_field_rights;
 use seampact_plan::server_forms::{Refusals, handler_headers};
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -161,7 +162,15 @@ fn ir_view(ir: &ContractIr) -> Result<JsonValue, TargetFailure> {
         return Err(InternalError::new("the IR has no operations member").into());
     };
 
-    view.push(("operations", operations.clone()));
+    let mut operations = operations.clone();
+
+    if let JsonValue::Array(views) = &mut operations {
+        for (operation, view) in ir.operations.iter().zip(views) {
+            mark_guest_field_rights(ir, operation, view);
+        }
+    }
+
+    view.push(("operations", operations));
 
     Ok(JsonValue::object(view))
 }

@@ -152,6 +152,7 @@ sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_WILDCARD	variab
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_allowed	function	protected	2	
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_body_objects	function	protected	2	The objects an input pointer starts at: the body, or each object of a list body.
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_forbidden_field	function	protected	2	
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_holder_id	function	protected	2	The subject id the holder names; None for a member that is missing or is no id.
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_holders	function	protected	2	The objects a pointer's parent segments reach, `*` standing for every item of an array.
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_instances	function	protected	2	A table's values and a list's or page's items are each an instance of the body's schema.
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_pointer_segments	function	protected	3	The member names a JSON pointer walks, `~1` and `~0` unescaped.

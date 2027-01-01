@@ -108,16 +108,22 @@ async def _allowed(
     if ir_string(field_right, "always") == _ABSENT:
         return False
 
-    right = ir_string(field_right, "right") or ""
     source = ir_map(ir_map(field_right, "subject"), "source")
+    is_holder_subject = ir_string(source, "in") == _HOLDER_FIELD
+    holder_id = _holder_id(holder, ir_string(source, "name") or "") if is_holder_subject else None
+
+    # A doubt hides the field without asking its decider: the right is not open to guests and there is no principal,
+    # or the holder does not name the subject, such as an id that an earlier right has hidden.
+    is_closed_to_caller = state.principal is None and field_right.get("guest") is not True
+
+    if is_closed_to_caller or (is_holder_subject and holder_id is None):
+        return False
+
+    right = ir_string(field_right, "right") or ""
     subject = None
 
-    if ir_string(source, "in") == _HOLDER_FIELD:
-        holder_id = holder.get(ir_string(source, "name") or "")
-
-        # A holder without a usable id names no subject: the decider is asked with none.
-        if isinstance(holder_id, str | int) and not isinstance(holder_id, bool):
-            subject = SubjectRef(type=subject_type(state.contract, right), id=holder_id)
+    if holder_id is not None:
+        subject = SubjectRef(type=subject_type(state.contract, right), id=holder_id)
     elif source:
         subject = subject_of(state, ir_map(field_right, "subject"), right)
 
@@ -131,6 +137,16 @@ async def _allowed(
         decisions[key] = isinstance(answer, decision.Allowed)
 
     return decisions[key]
+
+
+def _holder_id(holder: Mapping[str, object], member: str) -> str | int | None:
+    """The subject id the holder names; None for a member that is missing or is no id."""
+    holder_id = holder.get(member)
+
+    if isinstance(holder_id, str | int) and not isinstance(holder_id, bool):
+        return holder_id
+
+    return None
 
 
 def _pointer_segments(pointer: str) -> list[str]:
