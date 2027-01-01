@@ -1,6 +1,8 @@
 //! The successes of an operation: a sealed interface, and the struct of each status that turns itself into a reply.
 
-use seampact_code_model::is_nullable;
+use seampact_code_model::{
+    is_nullable, output_rights, refuse_open_variant, refuse_unheld_rights, rights_of_response,
+};
 use seampact_ir::{Operation, Response, ResponseHeader, ResponseShape, ScalarType, TypeUse};
 use seampact_plan::server_forms::{
     FORMAT_DATE_TIME, refuse_header_type, refuse_missing_body, refuse_server_header,
@@ -10,7 +12,6 @@ use seampact_target::{IrLocation, TargetFailure};
 
 use super::OperationsModule;
 use super::derived_headers::links_to_successor;
-use super::restricted_replies::rights_of_response;
 use crate::doc_comment::declaration_comment;
 use crate::go_literal::string_literal;
 use crate::go_types::RUNTIME_PACKAGE;
@@ -68,7 +69,14 @@ impl<'run> OperationsModule<'_, 'run> {
         };
         let method = format!("{}({parameter})", result_method(result));
 
-        self.refuse_unheld_rights(operation, at);
+        refuse_unheld_rights(operation, at, self.refusals);
+
+        for (index, field_right) in output_rights(operation) {
+            let at = at.below_index("fieldRights", index);
+
+            refuse_open_variant(self.ir, operation, field_right, &at, self.refusals);
+        }
+
         self.imports.module(RUNTIME_PACKAGE);
         self.writer.blank_line();
         self.writer.line(&format!(

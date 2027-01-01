@@ -1,6 +1,6 @@
 //! The successes of an operation: an enum with a variant per status, and the struct each variant holds.
 
-use seampact_code_model::is_nullable;
+use seampact_code_model::{is_nullable, refuse_unheld_rights};
 use seampact_ir::{Operation, Response, ResponseHeader, ResponseShape, ScalarType, TypeUse};
 use seampact_plan::bodies;
 use seampact_plan::server_forms::{
@@ -99,7 +99,7 @@ impl OperationsModule<'_> {
 
         self.body_conversion(&names.result, &successes);
         self.reply_conversion(operation, &names.result, &successes);
-        self.refuse_unheld_rights(operation, at);
+        refuse_unheld_rights(operation, at, self.refusals);
 
         Ok(())
     }

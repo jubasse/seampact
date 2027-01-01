@@ -4,8 +4,10 @@ sub	crates/code-model/src/api_declarations
 sub	crates/code-model/src/languages	
 sub	crates/code-model/src/printer	
 sub	crates/code-model/src/tree	
-file	crates/code-model/src/access_facts.rs	What a hook of an api is told about a caller, in no language: who is there on each operation that asks, and how each right is asked.
+file	crates/code-model/src/access_facts.rs	What a hook of an api is told about a caller, in no language: who is there on each operation that asks, how each right is asked, and whic...
 sym	crates/code-model/src/access_facts.rs	held_members	module	private		
+sym	crates/code-model/src/access_facts.rs	open_variant	module	private		
+sym	crates/code-model/src/access_facts.rs	output_rights	module	private		
 sym	crates/code-model/src/access_facts.rs	presence	module	private		
 sym	crates/code-model/src/access_facts.rs	right_asks	module	private		
 file	crates/code-model/src/api_declarations.rs	The api-declarations builder: which records, interfaces, enums and exceptions an api has in a language, with their members, nullability a...

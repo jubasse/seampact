@@ -43,11 +43,11 @@ func (appHooks) DecideRightTasksRead(*http.Request, calls.DecideRightTasksReadRe
 	return seampact.Allow, nil
 }
 
-// DecideRightTasksSeeEffort has no subject on the operations that list tasks.
+// DecideRightTasksSeeEffort is always asked of a task.
 func (appHooks) DecideRightTasksSeeEffort(
 	_ *http.Request, req calls.DecideRightTasksSeeEffortRequest,
 ) (seampact.Decision, error) {
-	if req.SubjectID == nil && req.Purpose.Direction != seampact.FieldOutput {
+	if req.SubjectID == "" {
 		return seampact.Undecided, errNotServed
 	}
 

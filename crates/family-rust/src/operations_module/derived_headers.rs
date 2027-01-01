@@ -1,6 +1,7 @@
 //! The headers the boundary writes on a success by itself: the entity tag of a versioned item, and those of a deprecated
 //! operation.
 
+use seampact_code_model::rights_of_response;
 use seampact_ir::{Operation, Response, ResponseShape, TypeUse};
 use seampact_json::pointer_below;
 use seampact_plan::refusal_code::CONCURRENCY_ETAG_FIELD;
@@ -10,7 +11,6 @@ use seampact_plan::server_forms::{
 use seampact_target::{IrLocation, TargetFailure};
 
 use super::OperationsModule;
-use super::replies::{output_rights, root_schema};
 use crate::rust_names::BODY_FIELD;
 use crate::rust_writer::{RustWriter, string_literal};
 
@@ -162,9 +162,8 @@ impl OperationsModule<'_> {
     ) {
         let pointer = pointer_below("", &[property]);
 
-        let is_restricted = output_rights(operation).any(|(_, field_right)| {
-            field_right.pointer == pointer && root_schema(response) == Some(&field_right.schema)
-        });
+        let is_restricted = rights_of_response(operation, response)
+            .any(|field_right| field_right.pointer == pointer);
 
         if is_restricted {
             self.refusals.waiting(

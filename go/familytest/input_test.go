@@ -197,7 +197,7 @@ func TestTheRightOfARestrictedMemberIsAskedWithTheCheckedInput(t *testing.T) {
 
 		asked := askedWith[calls.DecideRightTasksSeeEffortRequest](t, hooks)
 
-		if asked.Purpose != purpose || asked.SubjectID == nil || *asked.SubjectID != taskID {
+		if asked.Purpose != purpose || asked.SubjectID != taskID {
 			t.Errorf("the right is asked for %+v on %v", asked.Purpose, asked.SubjectID)
 		}
 	})

@@ -2,6 +2,7 @@
 
 use std::mem;
 
+use seampact_code_model::output_rights;
 use seampact_diagnostics::InternalError;
 use seampact_ir::ValueSource;
 use seampact_plan::server_forms::Delivery;
@@ -9,7 +10,6 @@ use seampact_target::IrLocation;
 
 use crate::go_literal::string_literal;
 use crate::hook_names::{HookMethodNames, SUBJECT_ID_FIELD};
-use crate::operations_module::output_rights;
 use crate::steps_module::access_steps::{AccessSteps, AskedRight, Given, Guarded, Moment};
 
 /// The variable of the JSON of the reply, in the method `restrict`.

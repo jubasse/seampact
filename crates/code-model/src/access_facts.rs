@@ -1,11 +1,15 @@
 //! What a hook of an api is told about a caller, in no language: who is there on each operation
-//! that asks, and how each right is asked.
+//! that asks, how each right is asked, and which members of a reply ask one.
 
 mod held_members;
+mod open_variant;
+mod output_rights;
 mod presence;
 mod right_asks;
 
 pub use held_members::EACH_VALUE;
+pub use open_variant::refuse_open_variant;
+pub use output_rights::{output_rights, refuse_unheld_rights, rights_of_response, root_schema};
 pub use presence::{
     AccessPresence, PrincipalFacts, principal_facts, refuse_several_principals, scope_ids,
     scope_presences,

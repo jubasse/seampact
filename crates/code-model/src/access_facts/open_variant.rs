@@ -1,12 +1,45 @@
 //! The variant of a union that sends a member without the restriction another variant puts on it.
 
-use seampact_code_model::EACH_VALUE;
-use seampact_ir::{ContractIr, Schema, TypeUse};
+use seampact_ir::{ContractIr, FieldRight, Operation, Schema, TypeUse};
+use seampact_json::pointer_segments;
+use seampact_plan::server_forms::{OPERATION_FIX, Refusals};
+use seampact_target::IrLocation;
 
-/// The variant of a union whose member at the end of `segments` below `schema_id` asks no right. The router finds the
-/// member of a right by its pointer, so it would hide that one too. `variant` is the one of the union entered so far,
-/// none at the start.
-pub(super) fn open_variant<'ir>(
+use super::held_members::EACH_VALUE;
+
+/// Refuses the right of a reply's member that another variant of a union sends without that
+/// restriction, for the field right at `at`; true when it is refused. A boundary finds the member
+/// by its pointer, so it would hide that of the other variant too.
+pub fn refuse_open_variant(
+    ir: &ContractIr,
+    operation: &Operation,
+    field_right: &FieldRight,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> bool {
+    let Some(variant) = pointer_segments(&field_right.pointer)
+        .and_then(|segments| open_variant(ir, field_right.schema.as_str(), &segments, None))
+    else {
+        return false;
+    };
+
+    refusals.add(
+        "fieldRight.union.unsupported",
+        format!(
+            "The route '{}' asks a right for the member '{}', which the variant '{variant}' of a union sends without that restriction: restrict it with the same right in both variants, or rename one of the two members.",
+            operation.id.as_str(),
+            field_right.pointer
+        ),
+        OPERATION_FIX,
+        &at.below(&["pointer"]),
+    );
+
+    true
+}
+
+/// The variant of a union whose member at the end of `segments` below `schema_id` asks no right.
+/// `variant` is the one of the union entered so far, none at the start.
+fn open_variant<'ir>(
     ir: &'ir ContractIr,
     schema_id: &str,
     segments: &[String],

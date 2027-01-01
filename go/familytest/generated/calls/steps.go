@@ -126,7 +126,7 @@ func (value *ArchiveTaskInput) restrict(c *http.Request, hooks Hooks, reply seam
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDArchiveTask,
 			Principal: new(value.Principal),
-			SubjectID: new(subjectID),
+			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
 		})
@@ -316,7 +316,7 @@ func (value *AssignTaskInput) restrict(c *http.Request, hooks Hooks, reply seamp
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDAssignTask,
 			Principal: new(value.Principal),
-			SubjectID: new(subjectID),
+			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
 		})
@@ -530,7 +530,7 @@ func (value *CreateTaskInput) restrict(c *http.Request, hooks Hooks, reply seamp
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDCreateTask,
 			Principal: new(value.Principal),
-			SubjectID: new(subjectID),
+			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
 		})
@@ -1160,7 +1160,7 @@ func (value *GetTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDGetTask,
 			Principal: new(value.Principal),
-			SubjectID: new(subjectID),
+			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
 		})
@@ -1328,7 +1328,7 @@ func (value *GetTasksBatchInput) restrict(c *http.Request, hooks Hooks, reply se
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDGetTasksBatch,
 			Principal: value.Principal,
-			SubjectID: new(subjectID),
+			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
 		})
@@ -1666,7 +1666,7 @@ func (value *ListTasksInput) restrict(c *http.Request, hooks Hooks, reply seampa
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDListTasks,
 			Principal: new(value.Principal),
-			SubjectID: new(subjectID),
+			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
 		})
@@ -2106,7 +2106,7 @@ func (value *SearchTasksInput) restrict(c *http.Request, hooks Hooks, reply seam
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDSearchTasks,
 			Principal: new(value.Principal),
-			SubjectID: new(subjectID),
+			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/items/*/effort", Direction: seampact.FieldOutput},
 		})
@@ -2368,7 +2368,7 @@ func (value *UpdateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDUpdateTask,
 			Principal: new(value.Principal),
-			SubjectID: new(value.Path.TaskID),
+			SubjectID: value.Path.TaskID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldInput},
 		})
@@ -2436,7 +2436,7 @@ func (value *UpdateTaskInput) restrict(c *http.Request, hooks Hooks, reply seamp
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDUpdateTask,
 			Principal: new(value.Principal),
-			SubjectID: new(subjectID),
+			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
 		})
@@ -2740,7 +2740,7 @@ func (value *ImportTasksInput) restrict(c *http.Request, hooks Hooks, reply seam
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDImportTasks,
 			Principal: new(value.Principal),
-			SubjectID: new(subjectID),
+			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
 		})
@@ -2891,7 +2891,7 @@ func (value *ReviseTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDReviseTask,
 			Principal: new(value.Principal),
-			SubjectID: new(value.Path.TaskID),
+			SubjectID: value.Path.TaskID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldInput},
 		})
@@ -2959,7 +2959,7 @@ func (value *ReviseTaskInput) restrict(c *http.Request, hooks Hooks, reply seamp
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDReviseTask,
 			Principal: new(value.Principal),
-			SubjectID: new(subjectID),
+			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
 		})
@@ -3118,7 +3118,7 @@ func (value *ReadTaskInput) restrict(c *http.Request, hooks Hooks, reply seampac
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDReadTask,
 			Principal: new(value.Principal),
-			SubjectID: new(subjectID),
+			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
 		})

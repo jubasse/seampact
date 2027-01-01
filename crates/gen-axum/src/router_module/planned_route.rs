@@ -1,7 +1,7 @@
 //! What the router needs of one operation, and the refusal of the forms it does not serve yet.
 
 use indexmap::IndexMap;
-use seampact_code_model::{EACH_VALUE, principal_schema};
+use seampact_code_model::{EACH_VALUE, principal_schema, refuse_open_variant};
 use seampact_family_rust::{
     HookMethodNames, HookRequest, OperationOutcomeNames, RustNames, ScopeValueNames,
     takes_input_rules,
@@ -10,7 +10,6 @@ use seampact_ir::{
     Access, ContractIr, Direction, HttpMethod, Idempotency, Identity, IdentityId, Operation,
     RefusedCredential, ValueSourceIn,
 };
-use seampact_json::pointer_segments;
 use seampact_plan::paging::paging_entry;
 use seampact_plan::server_forms::{
     Delivery, FormArrival, FormRelease, OPERATION_FIX, PendingForm, Refusals, is_signed,
@@ -20,7 +19,6 @@ use seampact_plan::server_forms::{
 use seampact_target::IrLocation;
 
 use super::access_steps::{AccessPlan, AccessStep};
-use super::open_variant::open_variant;
 
 /// The members the router has no step for yet that the other native targets refuse too.
 const WAITING_MEMBERS: [FormRelease; 4] = [
@@ -284,22 +282,9 @@ fn refuse_unread_members(
                 refusals.unknown_value(&at.below(&["direction"]), unknown.as_str());
             }
             Direction::Output => {
-                let Some(variant) = pointer_segments(&field_right.pointer).and_then(|segments| {
-                    open_variant(ir, field_right.schema.as_str(), &segments, None)
-                }) else {
+                if !refuse_open_variant(ir, operation, field_right, &at, refusals) {
                     continue;
-                };
-
-                refusals.add(
-                    "fieldRight.union.unsupported",
-                    format!(
-                        "The route '{}' asks a right for the member '{}', which the variant '{variant}' of a union sends without that restriction: restrict it with the same right in both variants, or rename one of the two members.",
-                        operation.id.as_str(),
-                        field_right.pointer
-                    ),
-                    OPERATION_FIX,
-                    &at.below(&["pointer"]),
-                );
+                }
             }
             Direction::Input => continue,
         }

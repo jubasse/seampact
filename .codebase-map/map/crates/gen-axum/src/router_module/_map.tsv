@@ -52,9 +52,6 @@ sym	crates/gen-axum/src/router_module/asked_bucket.rs	CountedValue	enum	pub(supe
 sym	crates/gen-axum/src/router_module/asked_bucket.rs	CountedValue.expression	method	private		The JSON of the value.
 sym	crates/gen-axum/src/router_module/asked_bucket.rs	CountedValue.is_of_the_principal	method	private		
 sym	crates/gen-axum/src/router_module/asked_bucket.rs	optional	function	private	3	
-file	crates/gen-axum/src/router_module/open_variant.rs	The variant of a union that sends a member without the restriction another variant puts on it.
-sym	crates/gen-axum/src/router_module/open_variant.rs	open_variant	function	pub(super)		The variant of a union whose member at the end of `segments` below `schema_id` asks no right.
-sym	crates/gen-axum/src/router_module/open_variant.rs	open_variant_below	function	private	3	The same below a value of `type_use`, in which `*` stands for each item of a list.
 file	crates/gen-axum/src/router_module/planned_route.rs	What the router needs of one operation, and the refusal of the forms it does not serve yet.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Caller	enum	pub(super)	2	Who may call an operation.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Guests	enum	pub(super)	2	Which callers an operation takes for a guest, who has no principal.

@@ -36,7 +36,7 @@ func (h *effortHooks) DecideRightTasksSeeEffort(
 ) (seampact.Decision, error) {
 	h.efforts = append(h.efforts, req)
 
-	if err := h.refusals[*req.SubjectID]; err != nil {
+	if err := h.refusals[req.SubjectID]; err != nil {
 		return seampact.Undecided, err
 	}
 
@@ -52,7 +52,7 @@ func (h *effortHooks) assertAsked(t *testing.T, want ...string) {
 
 	got := make([]string, 0, len(h.efforts))
 	for _, request := range h.efforts {
-		got = append(got, *request.SubjectID)
+		got = append(got, request.SubjectID)
 	}
 
 	if !slices.Equal(got, want) {

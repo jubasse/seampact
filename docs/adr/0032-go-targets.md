@@ -480,6 +480,7 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | both | a member an operation never sends, until a contract needs it | `fieldRight.always.unsupported` | leave the member out of the operation's schema |
 | both | a right on a member of a reply asked of an id that is no text, until a contract needs it | `fieldRight.subject.type.unsupported` | make the id a string |
 | both | an `ETag` written from a member that asks a right, until a contract needs it | `fieldRight.entityTag.unsupported` | write the version in a member every caller sees |
+| both | a right on a member of a reply that another variant of a union sends without the restriction: the boundary finds the member by its pointer, so it would hide that one too | `fieldRight.union.unsupported` | restrict it with the same right in both variants, rename one of the two members, or remove the operation from `operations` |
 | both | `catchAll`: the wrappers take its place | `options.catchAll.unsupported` | install or leave out the wrapper |
 | both | `artefacts.bootCheck.hooks` other than `error`: the compiler already refuses a missing hook | `artefacts.bootCheck.hooks.unsupported` | remove the key |
 | both | `hooks: vendored` | `options.hooks.unsupported` | the published core |

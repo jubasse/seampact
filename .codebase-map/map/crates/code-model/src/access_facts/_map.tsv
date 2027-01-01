@@ -5,6 +5,16 @@ sym	crates/code-model/src/access_facts/held_members.rs	every_held_has	function	p
 sym	crates/code-model/src/access_facts/held_members.rs	every_holder_has	function	private	2	Whether every object in a value of the schema `schema_id` that holds the field `segments` lead to has the member `name`.
 sym	crates/code-model/src/access_facts/held_members.rs	has_holder_member	function	pub(super)		Whether every object that holds the field of `field_right` has the member `name`.
 sym	crates/code-model/src/access_facts/held_members.rs	has_member	function	pub(super)	2	Whether every value of the schema `schema_id` has the member `name`.
+file	crates/code-model/src/access_facts/open_variant.rs	The variant of a union that sends a member without the restriction another variant puts on it.
+sym	crates/code-model/src/access_facts/open_variant.rs	open_variant	function	private	2	The variant of a union whose member at the end of `segments` below `schema_id` asks no right.
+sym	crates/code-model/src/access_facts/open_variant.rs	open_variant_below	function	private	3	The same below a value of `type_use`, in which `*` stands for each item of a list.
+sym	crates/code-model/src/access_facts/open_variant.rs	refuse_open_variant	function	pub		Refuses the right of a reply's member that another variant of a union sends without that restriction, for the field right at `at`; true w...
+file	crates/code-model/src/access_facts/output_rights.rs	The rights an operation asks on the members of its replies, and the response that holds each.
+sym	crates/code-model/src/access_facts/output_rights.rs	FIELD_RIGHT_RESPONSE_MISSING	constant	private		An output right names a schema that is the body of no response.
+sym	crates/code-model/src/access_facts/output_rights.rs	output_rights	function	pub		The rights `operation` asks on the members of its replies, each with its place among the field rights.
+sym	crates/code-model/src/access_facts/output_rights.rs	refuse_unheld_rights	function	pub		Refuses each output right of the `operation` at `at` that no response holds: nothing would ask it.
+sym	crates/code-model/src/access_facts/output_rights.rs	rights_of_response	function	pub		The rights `operation` asks on the members of the body of `response`.
+sym	crates/code-model/src/access_facts/output_rights.rs	root_schema	function	pub	2	The schema the field pointers of `response` start at: that of its body, or of each item of a list.
 file	crates/code-model/src/access_facts/presence.rs	Whether the caller and each resolved scope are there on every operation that reads them.
 sym	crates/code-model/src/access_facts/presence.rs	AccessPresence	enum	pub		Whether a value is there on each operation that reads it.
 sym	crates/code-model/src/access_facts/presence.rs	AccessPresence.always_if	method	pub		`Always` for a value nothing lets be missing.

@@ -1,6 +1,7 @@
 //! The headers a success sends beside those its handler answers: the entity tag of a versioned item, and those of a
 //! deprecated operation.
 
+use seampact_code_model::rights_of_response;
 use seampact_ir::{ContractIr, Operation, Response, ResponseShape, TypeUse};
 use seampact_json::pointer_below;
 use seampact_plan::headers::{ResponseHeaderEntry, response_header_entries};
@@ -9,7 +10,6 @@ use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::{IrLocation, TargetFailure};
 
 use super::OperationsModule;
-use super::restricted_replies::rights_of_response;
 use super::results::RESPONSE;
 use crate::go_literal::string_literal;
 use crate::go_writer::GoWriter;

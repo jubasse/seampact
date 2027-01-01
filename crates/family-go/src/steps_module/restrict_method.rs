@@ -1,6 +1,6 @@
 //! The method `restrict`: what the caller may not see of a reply leaves it before it is sent.
 
-use seampact_code_model::{access_identity, principal_schema};
+use seampact_code_model::{access_identity, output_rights, principal_schema};
 use seampact_ir::{ContractIr, Operation};
 
 use crate::clone_functions::CloneFunctions;
@@ -8,7 +8,6 @@ use crate::go_framework::GoFramework;
 use crate::go_writer::GoWriter;
 use crate::hooks_module::HOOKS_INTERFACE;
 use crate::operation_names::OperationNames;
-use crate::operations_module::output_rights;
 use crate::steps_module::access_steps::RESTRICTED_BODY;
 use crate::value_walk::VALUE;
 

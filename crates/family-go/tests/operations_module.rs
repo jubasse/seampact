@@ -1142,6 +1142,115 @@ fn a_right_on_a_member_of_a_reply_no_step_can_ask_is_refused() -> TestResult {
     Ok(())
 }
 
+/// Has `getTask` answer the union `Entry` of `Task` and of a note, whose members are `note_members`, and ask its right of
+/// the member at `pointer` of `body`: `Entry` itself, or `Board`, which holds a list of entries.
+fn answer_an_entry(
+    document: &mut Value,
+    note_members: &[Value],
+    body: &str,
+    pointer: &str,
+) -> TestResult {
+    let entry = json!({
+        "kind": "union",
+        "tag": { "in": "body", "property": "kind" },
+        "variants": [
+            { "tag": "task", "schema": "Task" },
+            { "tag": "note", "schema": "Note" },
+        ],
+    });
+    let entries = json!({ "kind": "array", "items": reference("Entry") });
+
+    add_object(document, "Note", &["note"], note_members)?;
+    add_schema(document, "Entry", &["entry"], &entry)?;
+    add_object(
+        document,
+        "Board",
+        &["board"],
+        &[property("entries", &entries, &json!({}))],
+    )?;
+
+    let read = operation_mut(document, "getTask")?;
+
+    *json_at_mut(read, "/responses/0/body")? = reference(body);
+    *json_at_mut(read, "/fieldRights/0/schema")? = json!(body);
+    *json_at_mut(read, "/fieldRights/0/pointer")? = json!(pointer);
+
+    Ok(())
+}
+
+/// The bodies that hold an `Entry`, each with the pointer to the effort of its entries.
+const ENTRY_PLACES: [(&str, &str); 2] = [("Entry", "/effort"), ("Board", "/entries/*/effort")];
+
+#[test]
+fn a_member_of_a_reply_that_another_variant_leaves_open_is_refused_by_name() -> TestResult {
+    let note = [
+        property("taskId", &text(), &json!({})),
+        property("effort", &scalar("integer"), &json!({})),
+    ];
+
+    for (body, pointer) in ENTRY_PLACES {
+        let messages = refused(|document| answer_an_entry(document, &note, body, pointer))?;
+
+        assert_eq!(
+            messages,
+            [format!(
+                "fieldRight.union.unsupported: The route 'getTask' asks a right for the member \
+                 '{pointer}', which the variant 'Note' of a union sends without that restriction: \
+                 restrict it with the same right in both variants, or rename one of the two members."
+            )]
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_member_of_a_reply_that_the_other_variant_lacks_is_accepted() -> TestResult {
+    let note = [property("taskId", &text(), &json!({}))];
+
+    for (body, pointer) in ENTRY_PLACES {
+        let messages = refused(|document| answer_an_entry(document, &note, body, pointer))?;
+
+        assert_eq!(messages, [""; 0], "{body}");
+    }
+
+    Ok(())
+}
+
+#[test]
+fn the_subject_of_a_right_is_a_pointer_when_an_object_of_a_reply_may_lack_it() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        answer_every_written_form(document)?;
+        reject_stripped_fields(document)?;
+        json_items_at_mut(document, "/schemas/Task/properties")?.push(property(
+            "ownerId",
+            &text(),
+            &json!({ "optional": true }),
+        ));
+        *json_at_mut(
+            operation_mut(document, "getTask")?,
+            "/fieldRights/0/subject/source/name",
+        )? = json!("ownerId");
+
+        Ok(())
+    })?;
+    let (files, refusals) = printed(&ir)?;
+
+    assert_eq!(refusals, []);
+    assert!(
+        files.hooks.contains("\tSubjectID *string\n"),
+        "{}",
+        files.hooks
+    );
+    assert!(
+        files.steps.contains("SubjectID: new(subjectID),"),
+        "{}",
+        files.steps
+    );
+
+    Ok(())
+}
+
 /// Has the hook that decides the only right of `updateTask` told about a value of `source`.
 fn read_the_subject_from(document: &mut Value, source: &Value) -> TestResult {
     let update = operation_mut(document, "updateTask")?;

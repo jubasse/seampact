@@ -7,12 +7,6 @@ sym	crates/family-go/src/operations_module/derived_headers.rs	derived_headers	fu
 sym	crates/family-go/src/operations_module/derived_headers.rs	links_to_successor	function	pub(crate)		Whether the successes of `operation` link to its successor, whose path takes the parameters of the request: their method then reads the e...
 sym	crates/family-go/src/operations_module/derived_headers.rs	write_added	function	private	2	
 sym	crates/family-go/src/operations_module/derived_headers.rs	write_computed	function	private	3	Writes the header whose value `variable` takes from `call`, which may fail.
-file	crates/family-go/src/operations_module/restricted_replies.rs	The members of a reply only some callers may see: where an operation answers them.
-sym	crates/family-go/src/operations_module/restricted_replies.rs	FIELD_RIGHT_RESPONSE_MISSING	constant	private		An output right names a schema that is the body of no response.
-sym	crates/family-go/src/operations_module/restricted_replies.rs	OperationsModule.refuse_unheld_rights	method	pub(super)		Refuses each output right of `operation` that no response holds: nothing would ask it.
-sym	crates/family-go/src/operations_module/restricted_replies.rs	output_rights	function	pub(crate)		The rights `operation` asks on the members of its replies, each with its place among the field rights.
-sym	crates/family-go/src/operations_module/restricted_replies.rs	rights_of_response	function	pub(super)		The rights `operation` asks on the members of the body of `response`.
-sym	crates/family-go/src/operations_module/restricted_replies.rs	root_schema	function	private	2	The schema the field pointers of `response` start at: that of its body, or of each item of a list.
 file	crates/family-go/src/operations_module/results.rs	The successes of an operation: a sealed interface, and the struct of each status that turns itself into a reply.
 sym	crates/family-go/src/operations_module/results.rs	HTTP_PACKAGE	constant	private		
 sym	crates/family-go/src/operations_module/results.rs	Holds	enum	private	2	

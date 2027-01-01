@@ -121,8 +121,8 @@ type DecideRightTasksSeeEffortRequest struct {
 	Operation OperationID
 	// Principal is the caller, nil for a guest.
 	Principal *schemas.UserPrincipal
-	// SubjectID is the id of the resource the right is asked on, nil when the request gives none.
-	SubjectID *string
+	// SubjectID is the id of the resource the right is asked on.
+	SubjectID string
 	// Channel is the resolved scope channel.
 	Channel seampact.ResolvedScope
 	// Purpose tells whether the operation asks, its zero value, or one of its fields.
