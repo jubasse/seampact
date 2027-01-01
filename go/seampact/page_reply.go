@@ -294,8 +294,7 @@ func (c PageContract) numberedSlots(
 		nextPosition = positionAt(offset.over(limit).plus(numberOf(1)))
 	}
 
-	// A route refuses a position past 2^53 - 1, so no page links to one.
-	if !hasNext || nextPosition.value > maxSafeInteger {
+	if !hasNext {
 		nextPosition = unknownNumber
 	}
 
@@ -329,8 +328,8 @@ func (c PageContract) numberedSlots(
 	}{
 		{PageURLFirst, positionAt(numberOf(0))},
 		{PageURLPrevious, previousPosition},
-		{PageURLNext, nextPosition},
-		{PageURLLast, positionAt(lastIndex)},
+		{PageURLNext, nextPosition.linkable()},
+		{PageURLLast, positionAt(lastIndex).linkable()},
 	} {
 		if each.position.isKnown {
 			written := withQueryMember(rawQuery, c.PositionParam, strconv.FormatInt(each.position.value, 10))
@@ -474,6 +473,11 @@ func (n pageNumber) over(other pageNumber) pageNumber {
 	}
 
 	return pageNumber{value: n.value / other.value, isKnown: n.isKnown && other.isKnown}
+}
+
+// linkable is the position when a page can link to it: a route refuses one past 2^53 - 1.
+func (n pageNumber) linkable() pageNumber {
+	return pageNumber{value: n.value, isKnown: n.isKnown && n.value <= maxSafeInteger}
 }
 
 func appendNumberSlot(slots []member, name string, number pageNumber) []member {

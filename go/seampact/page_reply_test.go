@@ -2,6 +2,7 @@
 package seampact
 
 import (
+	"fmt"
 	"math"
 	"net/http"
 	"slices"
@@ -485,6 +486,35 @@ func TestPageReply_NoNextLinkLeadsPastTheLargestSafeInteger(t *testing.T) {
 
 			if hasNextMember != test.hasNext || hasNextLink != test.hasNext {
 				t.Errorf("next member %t, next link %t, want %t", hasNextMember, hasNextLink, test.hasNext)
+			}
+		})
+	}
+}
+
+func TestPageReply_NoLastLinkLeadsPastTheLargestSafeInteger(t *testing.T) {
+	for _, test := range []struct {
+		contract        PageContract
+		rawQuery, query string
+		total           uint64
+		last            string
+	}{
+		{numberedPage(), "size=1", `{"size":1}`, 9007199254740991, `"?size=1&page=9007199254740991"`},
+		{numberedPage(), "size=1", `{"size":1}`, 9007199254740992, noValue},
+		{numberedPage(), "size=7", `{"size":7}`, math.MaxUint64, noValue},
+		{offsetPage(), "limit=2", `{"limit":2}`, 9007199254740992, `"?limit=2&offset=9007199254740990"`},
+		{offsetPage(), "limit=2", `{"limit":2}`, 9007199254740994, noValue},
+	} {
+		t.Run(fmt.Sprintf("%s of %d", test.rawQuery, test.total), func(t *testing.T) {
+			body, link := askedPage{
+				rawQuery: test.rawQuery, query: test.query, itemCount: 1, facts: totalOf(test.total),
+			}.rendered(t, test.contract)
+
+			if got := written(body, "last"); got != test.last {
+				t.Errorf("last is %s, want %s", got, test.last)
+			}
+
+			if hasLastLink := strings.Contains(link, `rel="last"`); hasLastLink != (test.last != noValue) {
+				t.Errorf("the Link is %q", link)
 			}
 		})
 	}

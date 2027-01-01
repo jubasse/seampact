@@ -435,6 +435,7 @@ sym	go/seampact/page_reply.go	numberOfUnsigned	function	private	2
 sym	go/seampact/page_reply.go	numberOfValue	function	private	3	
 sym	go/seampact/page_reply.go	pageCount	function	private	3	pageCount is the number of pages of the whole list, unknown without a total or a positive limit.
 sym	go/seampact/page_reply.go	pageNumber	struct	private	7	pageNumber is a whole number of a page, unknown when the request or the arithmetic cannot hold it.
+sym	go/seampact/page_reply.go	pageNumber.linkable	method	private	4	linkable is the position when a page can link to it: a route refuses one past 2^53 - 1.
 sym	go/seampact/page_reply.go	pageNumber.minus	method	private	3	
 sym	go/seampact/page_reply.go	pageNumber.over	method	private	3	
 sym	go/seampact/page_reply.go	pageNumber.plus	method	private	5	
