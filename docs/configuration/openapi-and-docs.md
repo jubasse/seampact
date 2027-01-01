@@ -91,7 +91,7 @@ The boot check reads only the routes under the api's paths. When the api serves 
 
 Run `seampact generate`. It writes `native_docs.json` beside the code, and `bind_<api>()` adds it to `app.openapi()`.
 
-- It needs the compiler, which writes the document. Install `seampact-ir[compiler]` or the compiler binary: see [install the compiler](../getting-started/install-other-ecosystems.md#the-compiler-binary).
+- It needs the compiler, which writes the document. The `generate` extra installs it, or take the compiler binary: see [install the compiler](../getting-started/install-other-ecosystems.md#the-compiler-binary).
 - Name the document with `document` on the entry when the api declares several. One of them must hold every operation the entry generates (`nativeDocs.document.ambiguous`, `artefacts.nativeDocs.operation-missing`: see [Generate errors](../troubleshooting/generate.md)).
 - `frameworkDocs: off` removes FastAPI's own `/openapi.json`, `/docs` and `/redoc`.
 

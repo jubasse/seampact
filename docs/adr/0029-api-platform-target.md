@@ -156,7 +156,7 @@ Worker runtimes are refused as on Symfony, by the same two guards.
 
 ### What the generated code depends on
 
-At run time: `api-platform/symfony` 5 and the Symfony lines of ADR 0024 that it installs on, `seampact/symfony` for the boundary runtime, and `seampact/hooks` and `seampact/ir` as on Symfony, at the generator's version (ADR 0025). The matrix rows are the Symfony target's rows on which API Platform 5 installs; api-platform-1 records them.
+At run time: `api-platform/symfony` 5 and the Symfony lines of ADR 0024 that it installs on, `seampact/symfony` for the boundary runtime, and `seampact/hooks` as on Symfony, at the generator's version (ADR 0025). The matrix rows are the Symfony target's rows on which API Platform 5 installs; api-platform-1 records them.
 
 ### The consumer and the proof
 

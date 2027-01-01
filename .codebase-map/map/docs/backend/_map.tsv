@@ -28,8 +28,8 @@ doc	docs/backend/api-platform.md	##	Security
 doc	docs/backend/api-platform.md	##	The API Platform pack		generate pack-api-platform
 doc	docs/backend/api-platform.md	##	Refusals		generate validate
 file	docs/backend/drf.md	seampact-drf generates the contract's Python code for Django REST Framework.
-doc	docs/backend/drf.md	#	Django REST Framework		compiler generate hooks ir
-doc	docs/backend/drf.md	##	Set up		compiler ir
+doc	docs/backend/drf.md	#	Django REST Framework		compiler generate hooks
+doc	docs/backend/drf.md	##	Set up		compiler generate
 doc	docs/backend/drf.md	##	Write a handler		
 doc	docs/backend/drf.md	###	Who is calling		
 doc	docs/backend/drf.md	##	Wire it in		
@@ -63,8 +63,8 @@ doc	docs/backend/express.md	##	Deploy
 doc	docs/backend/express.md	##	Limits		generate
 doc	docs/backend/express.md	##	Next		
 file	docs/backend/fastapi.md	seampact-fastapi generates the contract's Python code for FastAPI.
-doc	docs/backend/fastapi.md	#	FastAPI		compiler generate hooks ir
-doc	docs/backend/fastapi.md	##	Set up		compiler ir
+doc	docs/backend/fastapi.md	#	FastAPI		compiler generate hooks
+doc	docs/backend/fastapi.md	##	Set up		compiler generate
 doc	docs/backend/fastapi.md	##	Write a handler		
 doc	docs/backend/fastapi.md	###	Who is calling		
 doc	docs/backend/fastapi.md	##	Wire it in		
@@ -73,7 +73,7 @@ doc	docs/backend/fastapi.md	###	Use FastAPI's own auth
 doc	docs/backend/fastapi.md	##	Options		
 doc	docs/backend/fastapi.md	###	Change a setting at run time		
 doc	docs/backend/fastapi.md	##	Paging		
-doc	docs/backend/fastapi.md	##	Docs		generate ir
+doc	docs/backend/fastapi.md	##	Docs		generate
 doc	docs/backend/fastapi.md	##	Test your routes		
 doc	docs/backend/fastapi.md	###	Debug locally		
 doc	docs/backend/fastapi.md	##	Deploy		generate hooks
@@ -174,8 +174,8 @@ doc	docs/backend/nextjs.md	##	Deploy
 doc	docs/backend/nextjs.md	##	Limits		generate
 doc	docs/backend/nextjs.md	##	Next		
 file	docs/backend/ninja.md	seampact-ninja generates the contract's Python code for Django Ninja.
-doc	docs/backend/ninja.md	#	Django Ninja		compiler generate hooks ir
-doc	docs/backend/ninja.md	##	Set up		compiler ir
+doc	docs/backend/ninja.md	#	Django Ninja		compiler generate hooks
+doc	docs/backend/ninja.md	##	Set up		compiler generate
 doc	docs/backend/ninja.md	##	Write a handler		
 doc	docs/backend/ninja.md	###	Who is calling		
 doc	docs/backend/ninja.md	##	Wire it in		
@@ -183,7 +183,7 @@ doc	docs/backend/ninja.md	##	Write the hooks
 doc	docs/backend/ninja.md	###	Use Ninja's own auth		
 doc	docs/backend/ninja.md	##	Options		
 doc	docs/backend/ninja.md	##	Paging		
-doc	docs/backend/ninja.md	##	Docs		generate ir
+doc	docs/backend/ninja.md	##	Docs		generate
 doc	docs/backend/ninja.md	##	Test your routes		
 doc	docs/backend/ninja.md	###	Debug locally		
 doc	docs/backend/ninja.md	##	Deploy		generate hooks

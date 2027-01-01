@@ -14,12 +14,12 @@ file	docs/configuration/monorepo.md	Use a root config to run every app of a mono
 doc	docs/configuration/monorepo.md	#	Monorepo		
 doc	docs/configuration/monorepo.md	##	Next		
 file	docs/configuration/openapi-and-docs.md	Use this page to write OpenAPI documents and to add the contract to the one your framework serves.
-doc	docs/configuration/openapi-and-docs.md	#	OpenAPI and docs		ir
+doc	docs/configuration/openapi-and-docs.md	#	OpenAPI and docs		generate
 doc	docs/configuration/openapi-and-docs.md	##	Write OpenAPI documents		
 doc	docs/configuration/openapi-and-docs.md	##	Which server serves docs		
 doc	docs/configuration/openapi-and-docs.md	##	Serve Swagger on Fastify		
 doc	docs/configuration/openapi-and-docs.md	##	Serve Swagger on NestJS		
-doc	docs/configuration/openapi-and-docs.md	##	Serve the contract in FastAPI's docs		ir
+doc	docs/configuration/openapi-and-docs.md	##	Serve the contract in FastAPI's docs		generate
 doc	docs/configuration/openapi-and-docs.md	##	Next		
 file	docs/configuration/reference.md	Use this page to look up a key of seampact.config.yaml, with its default.
 doc	docs/configuration/reference.md	#	Config reference		diff openapi
@@ -60,11 +60,11 @@ doc	docs/configuration/reference.md	###	fastapi
 doc	docs/configuration/reference.md	###	drf		
 doc	docs/configuration/reference.md	###	ninja		
 file	docs/configuration/targets-and-links.md	Use this page to add targets and to link them (see the [glossary](../concepts/glossary.md)).
-doc	docs/configuration/targets-and-links.md	#	Targets and links		generate ir
+doc	docs/configuration/targets-and-links.md	#	Targets and links		generate
 doc	docs/configuration/targets-and-links.md	##	Add a target		
 doc	docs/configuration/targets-and-links.md	##	Which generators combine		
 doc	docs/configuration/targets-and-links.md	##	The entry of each stack		
-doc	docs/configuration/targets-and-links.md	##	Python targets		generate ir
+doc	docs/configuration/targets-and-links.md	##	Python targets		generate
 doc	docs/configuration/targets-and-links.md	##	Next		
 file	docs/configuration/validators.md	A validator checks the data a request carries against the contract.
 doc	docs/configuration/validators.md	#	Switch the validator		format generate

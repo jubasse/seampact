@@ -49,18 +49,21 @@ For Laravel:
 
 ```sh
 composer require seampact/laravel seampact/hooks
+composer require --dev seampact/compiler
 ```
 
 For Symfony:
 
 ```sh
 composer require seampact/symfony
+composer require --dev seampact/compiler
 ```
 
 For API Platform 5 (on Symfony):
 
 ```sh
 composer require seampact/api-platform api-platform/symfony
+composer require --dev seampact/compiler
 ```
 
 The packages are read-only mirrors of this repository: report problems on GitHub, not on the mirror. Follow the [Laravel](../backend/laravel.md), [Symfony](../backend/symfony.md) or [API Platform](../backend/api-platform.md) guide.
@@ -75,7 +78,7 @@ pip install "seampact-fastapi[generate]"
 
 Use `seampact-drf` or `seampact-ninja` for Django REST Framework or Django Ninja. Set `use: fastapi` (or `drf`, `ninja`) in `seampact.config.yaml`, then run `seampact generate`. The steps are in the guide of your framework: [FastAPI](../backend/fastapi.md#set-up), [Django REST Framework](../backend/drf.md#set-up) or [Django Ninja](../backend/ninja.md#set-up).
 
-The Python `seampact` command has `generate` and `check` only. It reads the contract as a [bundle](../concepts/glossary.md): a packed, versioned copy. Make it with `seampact bundle`, from the npm CLI or the compiler binary (see [Sharing a contract](../features/sharing-contracts.md)). A `path` source or the OpenAPI documents need the compiler: install `seampact-ir[compiler]`.
+The Python `seampact` command runs the compiler binary, which the `generate` extra installs. It reads the contract as a [bundle](../concepts/glossary.md), a packed, versioned copy, or as a `path` source. Make a bundle with `seampact bundle` (see [Sharing a contract](../features/sharing-contracts.md)).
 
 ## The compiler binary
 

@@ -17,7 +17,7 @@ Every page of this guide writes `seampact <command>`. This page gives the line t
 - `init` writes the config and an example contract. On the other stacks, write `seampact.config.yaml` by hand: [the config file](../configuration/config-file.md) shows how.
 - Laravel also runs `php artisan seampact:generate`. Symfony runs `bin/console seampact:generate` after you list its commands bundle. API Platform runs `vendor/bin/seampact generate` and the Symfony commands. Django runs `python manage.py seampact_generate` and `python manage.py seampact_check`.
 - On Maven, the plugin runs `generate` before the compile and `check` in `verify`. On Gradle, `./gradlew check` also runs `seampactCheck`.
-- The Python `seampact` command has `generate` and `check` only. It reads a [bundle](../concepts/glossary.md), which you make with `bundle`.
+- The Python `seampact` command, installed by the `generate` extra, runs the compiler binary with your arguments.
 - `test client` proves a generated client against scripted responses, and `test server` proves a running server with the server conformance cases. `seampact help` lists their options.
 
 Where each stack writes the generated files: [Generated files](../configuration/config-file.md#generated-files). To run `check` in CI: [Check in CI](check-in-ci.md).

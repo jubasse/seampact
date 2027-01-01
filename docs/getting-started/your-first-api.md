@@ -933,6 +933,7 @@ Install seampact from Packagist.
 
 ```sh
 composer require seampact/laravel
+composer require --dev seampact/compiler
 ```
 
 Add the entry to `seampact.config.yaml`, then generate. The classes go into `App\Generated\Notes`.
@@ -1008,6 +1009,7 @@ Install seampact from Packagist.
 
 ```sh
 composer require seampact/symfony
+composer require --dev seampact/compiler
 ```
 
 Add the entry to `seampact.config.yaml`. Map `outDir` in `composer.json` (`"App\\": "src/"` covers `src/Generated`). Then generate.
@@ -1082,6 +1084,7 @@ Install seampact from Packagist, with API Platform 5 on Symfony 7.4 or 8.
 
 ```sh
 composer require seampact/api-platform api-platform/symfony
+composer require --dev seampact/compiler
 ```
 
 Add the entry to `seampact.config.yaml`. Map `outDir` in `composer.json` (`"App\\": "src/"` covers `src/Generated`). Then generate.
@@ -1166,7 +1169,6 @@ Install seampact from PyPI, with the compiler it needs to read a contract folder
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
 pip install "seampact-fastapi[generate]"
-pip install "seampact-ir[compiler]"
 ```
 
 Add the entry to `seampact.config.yaml`, then generate. The code goes into `generated/notes/`.
@@ -1245,7 +1247,6 @@ Install seampact from PyPI, with the compiler it needs to read a contract folder
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
 pip install "seampact-drf[generate]"
-pip install "seampact-ir[compiler]"
 ```
 
 Add the entry to `seampact.config.yaml`, then generate. The code goes into `generated/notes/`.
@@ -1343,7 +1344,6 @@ Install seampact from PyPI, with the compiler it needs to read a contract folder
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
 pip install "seampact-ninja[generate]"
-pip install "seampact-ir[compiler]"
 ```
 
 Add the entry to `seampact.config.yaml`, then generate. The code goes into `generated/notes/`.

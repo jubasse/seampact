@@ -10,6 +10,7 @@ API Platform 5 on Symfony 7.4 and 8, PHP 8.3, 8.4 or 8.5. API Platform 4 is not 
 
 ```sh
 composer require seampact/api-platform api-platform/symfony
+composer require --dev seampact/compiler
 ```
 
 In `seampact.config.yaml`, use the target for each api:

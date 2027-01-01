@@ -28,9 +28,9 @@ doc	docs/troubleshooting/bundle.md	##	Publishing it (`seampact bundle`)
 file	docs/troubleshooting/check.md	seampact check and seampact generate fail with these codes.
 doc	docs/troubleshooting/check.md	#	Check errors		generate
 file	docs/troubleshooting/cli.md	The command line, the Gradle and Maven plugins and the Python and PHP commands print these.
-doc	docs/troubleshooting/cli.md	#	CLI errors		bundle compiler format generate ir lint
+doc	docs/troubleshooting/cli.md	#	CLI errors		bundle compiler format generate lint
 doc	docs/troubleshooting/cli.md	##	Commands		lint
-doc	docs/troubleshooting/cli.md	##	Compiler binary		compiler format generate ir
+doc	docs/troubleshooting/cli.md	##	Compiler binary		compiler format generate
 doc	docs/troubleshooting/cli.md	##	IR		
 doc	docs/troubleshooting/cli.md	##	Bundle command		bundle
 doc	docs/troubleshooting/cli.md	##	Next		generate
@@ -39,12 +39,12 @@ doc	docs/troubleshooting/config-root.md	#	Monorepo and OpenAPI errors		openapi
 doc	docs/troubleshooting/config-root.md	##	Monorepo		
 doc	docs/troubleshooting/config-root.md	##	OpenAPI documents		openapi
 file	docs/troubleshooting/config.md	Codes that start with config.
-doc	docs/troubleshooting/config.md	#	Config errors		ir
+doc	docs/troubleshooting/config.md	#	Config errors		compiler
 doc	docs/troubleshooting/config.md	##	The file		
 doc	docs/troubleshooting/config.md	##	Sources		
 doc	docs/troubleshooting/config.md	##	Targets and apis		
 doc	docs/troubleshooting/config.md	##	Output and artefacts		
-doc	docs/troubleshooting/config.md	##	Framework versions		ir
+doc	docs/troubleshooting/config.md	##	Framework versions		compiler
 file	docs/troubleshooting/generate.md	seampact generate refuses a target option it does not know, or a form of your contract that a target does not generate yet.
 doc	docs/troubleshooting/generate.md	#	Generate errors		generate hooks ir openapi server-runtime
 doc	docs/troubleshooting/generate.md	##	Clients		
