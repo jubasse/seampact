@@ -5,6 +5,7 @@ mod api;
 mod error_contracts;
 mod idempotency;
 mod identities;
+mod pages;
 mod refusals;
 mod requests;
 mod responses;
@@ -53,6 +54,7 @@ pub fn contract_tables(
         formats: IndexMap::new(),
         errors: IndexMap::new(),
         identities: Vec::new(),
+        pages: Vec::new(),
         operations: Vec::new(),
         api_codes: ApiCodes::default(),
     };
@@ -75,6 +77,7 @@ pub fn contract_tables(
         .into_iter()
         .chain(tables.errors)
         .chain(tables.identities)
+        .chain(tables.pages)
         .chain(tables.operations)
         .chain([("api".to_owned(), api)]);
 
@@ -99,6 +102,7 @@ struct ContractTables<'module, 'run> {
     /// The error codes the operations refer to, by the name of their value.
     errors: IndexMap<String, String>,
     identities: Vec<(String, String)>,
+    pages: Vec<(String, String)>,
     /// In the order a path is matched.
     operations: Vec<(String, String)>,
     api_codes: ApiCodes,
@@ -193,6 +197,10 @@ impl<'run> ContractTables<'_, 'run> {
 
         if let Some(identity) = self.identity_contract(operation, at) {
             self.identities.push((format!("identity{stem}"), identity));
+        }
+
+        if let Some(page) = self.page_contract(operation, at) {
+            self.pages.push((format!("page{stem}"), page));
         }
 
         self.operations
