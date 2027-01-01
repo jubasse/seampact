@@ -27,3 +27,4 @@ sym	crates/family-rust/src/rust_names/outcome_names.rs	error_constants	function	
 sym	crates/family-rust/src/rust_names/outcome_names.rs	error_variants	function	private	4	
 sym	crates/family-rust/src/rust_names/outcome_names.rs	header_fields	function	private	2	The headers the handler answers, those the boundary writes itself left out.
 sym	crates/family-rust/src/rust_names/outcome_names.rs	operation_outcome_names	function	pub(super)		
+sym	crates/family-rust/src/rust_names/outcome_names.rs	page_response	function	pub(crate)	2	The page success of `operation`, whose table the contract holds; an operation has one.

@@ -20,7 +20,7 @@ use seampact_target::{IrLocation, TargetFailure};
 
 pub use endpoints_names::EndpointsNames;
 pub use hook_names::{HookMethodNames, HookNames, ScopeValueNames};
-pub(crate) use outcome_names::BODY_FIELD;
+pub(crate) use outcome_names::{BODY_FIELD, page_response};
 pub use outcome_names::{OperationOutcomeNames, ResponseNames};
 
 /// The refusal code of two items of one scope that give one Rust name.

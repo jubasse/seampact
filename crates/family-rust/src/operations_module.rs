@@ -4,6 +4,7 @@
 mod context;
 mod derived_headers;
 pub(crate) mod errors;
+mod pages;
 mod replies;
 mod results;
 
@@ -59,6 +60,15 @@ pub fn operations_module(
 
     module.writer.blank_line();
     module.writer.line(RUNTIME_IMPORT);
+
+    if names
+        .operation_outcomes
+        .values()
+        .any(|outcome| outcome.page.is_some())
+    {
+        module.writer.line(pages::PAGE_IMPORT);
+    }
+
     module.writer.blank_line();
     module.writer.line(SCHEMAS_IMPORT);
     module.error_constants(names);

@@ -2,6 +2,7 @@
 
 use seampact_ir::{GroupKey, MemberName, ObjectTemplate, Template, TextPart};
 use seampact_json::JsonValue;
+use seampact_plan::bodies::{NamedRuntimeTemplate, RuntimeTemplate};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
 
@@ -67,6 +68,58 @@ pub(super) fn template_expression(
             Expression::text(REFUSED_TEMPLATE)
         }
     }
+}
+
+/// The value of type `Template` that writes what the plan's `template`, found at `at`, says.
+pub(super) fn runtime_template_expression(
+    template: &RuntimeTemplate,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> Expression {
+    match template {
+        RuntimeTemplate::Slot { slot, path } => {
+            Expression::call("Template::Slot", vec![slot_path(slot.as_str(), path)])
+        }
+        RuntimeTemplate::Literal { value } => literal_expression(value, at, refusals),
+        RuntimeTemplate::Each { of, r#as } => {
+            let item = runtime_template_expression(r#as, &at.below(&["as"]), refusals);
+            let arguments = vec![text_value(of.as_str()), item.borrowed()];
+
+            Expression::call(
+                "Template::Each",
+                vec![Expression::call("EachTemplate::new", arguments)],
+            )
+        }
+        RuntimeTemplate::Object { members } => {
+            let members = members
+                .iter()
+                .enumerate()
+                .map(|(index, member)| {
+                    template_member(member, &at.below_index("members", index), refusals)
+                })
+                .collect();
+            let object = Expression::call(
+                "ObjectTemplate::new",
+                vec![Expression::borrowed_array(members)],
+            );
+
+            Expression::call("Template::Object", vec![object])
+        }
+        // Refused where it was planned, so this text is never printed.
+        RuntimeTemplate::Refused => Expression::text(REFUSED_TEMPLATE),
+    }
+}
+
+/// The value of type `TemplateMember` of a named template of the plan, found at `at`.
+pub(super) fn template_member(
+    member: &NamedRuntimeTemplate,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> Expression {
+    let name = Expression::call("MemberName::Fixed", vec![text_value(&member.name)]);
+    let value = runtime_template_expression(&member.value, &at.below(&["value"]), refusals);
+
+    Expression::call("TemplateMember::new", vec![name, value])
 }
 
 fn object_expression(

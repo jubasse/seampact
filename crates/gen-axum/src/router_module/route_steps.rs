@@ -3,7 +3,7 @@
 use seampact_family_rust::{HookMethodNames, RustWriter, STRUCT_VALUE_WIDTH, string_literal};
 
 use super::Bounds;
-use super::planned_route::{Caller, Guests, PlannedRoute, Proof};
+use super::planned_route::{Caller, Guests, PlannedRoute, Proof, ServedLimit};
 
 const CHECKED_PRINCIPAL: &str =
     "let checked_principal = identity.checked_principal(&principal, read_principal)?;";
@@ -100,7 +100,7 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     steps.line("let headers = request_headers(&parts.headers);");
     steps.line(&format!(
         "let {request} = read_request(expected, &parts, &headers, body).await?;",
-        request = if route.reads_version_header {
+        request = if route.reads_version_header || route.served_limit.is_some() {
             "mut request"
         } else {
             "request"
@@ -163,6 +163,10 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         steps.blank_line();
     }
 
+    if let Some(limit) = &route.served_limit {
+        write_served_limit(steps, limit);
+    }
+
     steps.call_after(
         "let input =",
         &format!("validate::{function}("),
@@ -199,7 +203,8 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         return;
     }
 
-    if route.reply_steps.is_empty() {
+    // The constant answer passes the path only, which a page is not written from.
+    if route.reply_steps.is_empty() && route.outcomes.page.is_none() {
         write_text(steps, SETTLED_ANSWER);
 
         return;
@@ -208,6 +213,38 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     steps.line("let outcome = async {");
     steps.indented(|outcome| write_reply(outcome, route, bounds));
     write_text(steps, SETTLED_RESTRICTED_ANSWER);
+}
+
+/// Writes the limit the handler is served in the request. A wrong sent value is kept, so its validation refuses it.
+fn write_served_limit(steps: &mut RustWriter, limit: &ServedLimit) {
+    let bound = |bound: Option<i64>| match bound {
+        Some(bound) => format!("Some({bound})"),
+        None => "None".to_owned(),
+    };
+
+    steps.line("// A wrong sent limit is kept, for the validation to refuse.");
+    steps.call(
+        "request.serve_limit(",
+        &[
+            string_literal(&limit.param),
+            bound(limit.default_limit),
+            bound(limit.clamped_limit),
+        ],
+        ");",
+    );
+    steps.blank_line();
+}
+
+/// The arguments of `into_reply` before the body the hooks saw.
+fn reply_arguments(route: &PlannedRoute<'_>) -> Vec<String> {
+    let mut arguments = vec!["parts.uri.path()".to_owned()];
+
+    if route.outcomes.page.is_some() {
+        arguments.push("parts.uri.query().unwrap_or_default()".to_owned());
+        arguments.push("request.query()".to_owned());
+    }
+
+    arguments
 }
 
 /// Writes the reply of the handler's answer, without the members the caller has no right to see.
@@ -222,9 +259,11 @@ fn write_reply(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         ")?;",
     );
 
+    let mut arguments = reply_arguments(route);
+
     if route.reply_steps.is_empty() {
         steps.blank_line();
-        steps.line("result.into_reply(parts.uri.path())");
+        steps.call("result.into_reply(", &arguments, ")");
 
         return;
     }
@@ -235,7 +274,8 @@ fn write_reply(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         step.write(steps, route, bounds);
     }
 
-    steps.line("result.into_reply(parts.uri.path(), &reply_body)");
+    arguments.push("&reply_body".to_owned());
+    steps.call("result.into_reply(", &arguments, ")");
 }
 
 /// Writes the claim of the request on its idempotency key, or the reply of the first request with that key.

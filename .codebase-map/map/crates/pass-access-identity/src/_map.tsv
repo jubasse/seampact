@@ -163,8 +163,6 @@ sym	crates/pass-access-identity/src/schemes.rs	check_name	function	private	2	The
 sym	crates/pass-access-identity/src/schemes.rs	check_payload	function	private	2	
 sym	crates/pass-access-identity/src/schemes.rs	cookie_scheme	function	private	2	
 sym	crates/pass-access-identity/src/schemes.rs	count_of	function	pub(crate)		
-sym	crates/pass-access-identity/src/schemes.rs	is_http_token	function	private		
-sym	crates/pass-access-identity/src/schemes.rs	is_http_token_character	function	private		An HTTP token (RFC 9110, RFC 6265), as the authoring `headerName` is: ASCII letters, digits and
 sym	crates/pass-access-identity/src/schemes.rs	is_pair_format	function	private		Comma-separated `name={placeholder}` pairs whose names are distinct tokens.
 sym	crates/pass-access-identity/src/schemes.rs	is_prefix_format	function	private		A literal prefix without braces, then `{sig}`.
 sym	crates/pass-access-identity/src/schemes.rs	is_query_name	function	private		A query name keeps to the unreserved characters (RFC 3986), so no name needs escaping or can split its line.

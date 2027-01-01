@@ -10,6 +10,7 @@ use seampact_plan::server_forms::{
 use seampact_target::{IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet};
 
 use super::derived_headers::DerivedHeader;
+use super::pages::PageBody;
 use super::{OperationsModule, STRUCT_DERIVES, plain_field};
 use crate::doc_comment::doc_comment;
 use crate::rust_names::{BODY_FIELD, OperationOutcomeNames, ResponseNames};
@@ -21,6 +22,19 @@ pub(super) enum SuccessBody {
     Empty,
     /// JSON of that Rust type.
     Json(String),
+    /// A page, which the boundary renders from what the handler returns.
+    Page(PageBody),
+}
+
+impl SuccessBody {
+    /// The Rust type of the `body` field; none without a body.
+    fn type_text(&self) -> Option<&str> {
+        match self {
+            Self::Empty => None,
+            Self::Json(type_text) => Some(type_text),
+            Self::Page(page) => Some(&page.type_name),
+        }
+    }
 }
 
 /// A success the handler answers.
@@ -54,6 +68,7 @@ impl OperationsModule<'_> {
 
                 successes.extend(self.success(
                     operation,
+                    names,
                     response,
                     response_names,
                     &response_at,
@@ -62,6 +77,10 @@ impl OperationsModule<'_> {
         }
 
         for success in &successes {
+            if let SuccessBody::Page(page) = &success.body {
+                self.page_struct(page);
+            }
+
             self.response_struct(success);
         }
 
@@ -89,11 +108,12 @@ impl OperationsModule<'_> {
     fn success<'run>(
         &mut self,
         operation: &Operation,
+        outcome: &OperationOutcomeNames,
         response: &'run Response,
         names: &'run ResponseNames,
         at: &IrLocation,
     ) -> Result<Option<Success<'run>>, TargetFailure> {
-        let Some(body) = self.response_body(operation, response, at) else {
+        let Some(body) = self.response_body(operation, outcome, response, at) else {
             return Ok(None);
         };
         let mut headers = Vec::with_capacity(names.headers.len());
@@ -122,18 +142,16 @@ impl OperationsModule<'_> {
     fn response_body(
         &mut self,
         operation: &Operation,
+        outcome: &OperationOutcomeNames,
         response: &Response,
         at: &IrLocation,
     ) -> Option<SuccessBody> {
         let container = match &response.shape {
             ResponseShape::Empty => return Some(SuccessBody::Empty),
-            ResponseShape::Item => None,
+            ResponseShape::Item | ResponseShape::Page => None,
             ResponseShape::List => Some("Vec<"),
             ResponseShape::Table => Some("::std::collections::BTreeMap<String, "),
-            ResponseShape::Page
-            | ResponseShape::Binary
-            | ResponseShape::Redirect
-            | ResponseShape::Unknown(_) => {
+            ResponseShape::Binary | ResponseShape::Redirect | ResponseShape::Unknown(_) => {
                 refuse_unwritten_shape(response, at, self.refusals);
 
                 return None;
@@ -146,6 +164,14 @@ impl OperationsModule<'_> {
         };
 
         refuse_unwritten_media(response, at, self.refusals);
+
+        // The paging style writes the whole body of a page, so no format adds to it.
+        if response.shape == ResponseShape::Page {
+            return self
+                .page_body(operation, outcome, response, body, at)
+                .map(SuccessBody::Page);
+        }
+
         self.refuse_envelope(operation, response);
 
         let type_text = self
@@ -187,11 +213,12 @@ impl OperationsModule<'_> {
     fn response_struct(&mut self, success: &Success<'_>) {
         let mut fields = Vec::with_capacity(success.headers.len() + 1);
 
-        if let (Some(body), SuccessBody::Json(body_type)) = (&success.response.body, &success.body)
-        {
-            let mut field = plain_field(BODY_FIELD, body_type.clone());
+        if let (Some(body), Some(body_type)) = (&success.response.body, success.body.type_text()) {
+            let mut field = plain_field(BODY_FIELD, body_type.to_owned());
 
-            field.is_sensitive = is_sensitive(body);
+            // A page redacts its own items.
+            field.is_sensitive =
+                !matches!(success.body, SuccessBody::Page(_)) && is_sensitive(body);
             fields.push(field);
         }
 
@@ -226,7 +253,7 @@ impl OperationsModule<'_> {
         let [success] = successes else {
             return;
         };
-        let SuccessBody::Json(body_type) = &success.body else {
+        let Some(body_type) = success.body.type_text() else {
             return;
         };
 

@@ -185,8 +185,17 @@ pub enum Template {
 impl Template {
     /// The value written at the top of a body or of an error's parameters: `{}` when it has none.
     pub(crate) fn render(&self, slots: &Map<String, Value>, absent: AbsentMember) -> Value {
-        self.render_in(Scope { slots, item: None }, absent)
+        self.render_value(slots, absent)
             .unwrap_or_else(|| Value::Object(Map::new()))
+    }
+
+    /// The value written over the slots of a reply, `None` when it has none.
+    pub(crate) fn render_value(
+        &self,
+        slots: &Map<String, Value>,
+        absent: AbsentMember,
+    ) -> Option<Value> {
+        self.render_in(Scope { slots, item: None }, absent)
     }
 
     fn render_in(&self, scope: Scope<'_>, absent: AbsentMember) -> Option<Value> {
@@ -312,10 +321,12 @@ fn text(parts: &[TextPart], scope: Scope<'_>) -> Option<String> {
         .collect()
 }
 
-/// A string as it is, a number or a boolean as JavaScript writes it; nothing else reads as text.
-fn scalar_text(value: &Value) -> Option<String> {
+/// A string as it is, an integer by every digit the body writes, another number or a boolean as JavaScript writes it;
+/// nothing else reads as text.
+pub(crate) fn scalar_text(value: &Value) -> Option<String> {
     match value {
         Value::String(text) => Some(text.clone()),
+        Value::Number(number) if number.is_i64() || number.is_u64() => Some(number.to_string()),
         Value::Number(_) | Value::Bool(_) => Some(canonical_json::canonical_value(value)),
         Value::Null | Value::Array(_) | Value::Object(_) => None,
     }

@@ -6,6 +6,7 @@ use seampact_target::IrLocation;
 
 use super::OperationsModule;
 use super::derived_headers::DerivedHeader;
+use super::pages::{reads_page, write_page_reply};
 use super::results::{AnsweredHeader, Success, SuccessBody, header_type};
 use crate::rust_names::BODY_FIELD;
 use crate::rust_types::TEXT;
@@ -81,8 +82,11 @@ impl OperationsModule<'_> {
         } else {
             BodySource::Handler
         };
+        let has_page = successes
+            .iter()
+            .any(|success| matches!(success.body, SuccessBody::Page(_)));
         let reads_path = successes.iter().any(|success| {
-            matches!(success.body, SuccessBody::Json(_))
+            !matches!(success.body, SuccessBody::Empty)
                 || success
                     .derived_headers
                     .iter()
@@ -90,6 +94,11 @@ impl OperationsModule<'_> {
         });
         let raw_path = if reads_path { "raw_path" } else { "_raw_path" };
         let mut parameters = vec!["self".to_owned(), format!("{raw_path}: &str")];
+
+        if has_page {
+            parameters.push("raw_query: &str".to_owned());
+            parameters.push("query: &::serde_json::Map<String, ::serde_json::Value>".to_owned());
+        }
 
         if source == BodySource::Restricted {
             parameters.push("body: &RestrictedBody".to_owned());
@@ -150,9 +159,14 @@ fn restricted_body_arm(arms: &mut RustWriter, success: &Success<'_>) {
         return;
     }
 
+    let items = if matches!(success.body, SuccessBody::Page(_)) {
+        format!("{BODY_FIELD}.items")
+    } else {
+        BODY_FIELD.to_owned()
+    };
     let Some(schema) = root_schema(success.response) else {
         arms.line(&format!(
-            "Self::{variant}(response) => RestrictedBody::unrestricted(&response.{BODY_FIELD}),"
+            "Self::{variant}(response) => RestrictedBody::unrestricted(&response.{items}),"
         ));
 
         return;
@@ -167,7 +181,7 @@ fn restricted_body_arm(arms: &mut RustWriter, success: &Success<'_>) {
         arm.binding("schema", &string_literal(schema.as_str()));
         arm.blank_line();
         arm.line(&format!(
-            "RestrictedBody::{constructor}(schema, &response.{BODY_FIELD})"
+            "RestrictedBody::{constructor}(schema, &response.{items})"
         ));
     });
 }
@@ -194,17 +208,20 @@ fn reply_arm(arms: &mut RustWriter, success: &Success<'_>, source: BodySource) {
                 .derived_headers
                 .iter()
                 .any(DerivedHeader::is_entity_tag));
-    let response = if reads_body || !success.headers.is_empty() {
-        "response"
-    } else {
-        "_"
+    let is_restricted = source == BodySource::Restricted;
+    let reads_response = match &success.body {
+        SuccessBody::Page(page) => reads_page(success, page, is_restricted),
+        SuccessBody::Empty | SuccessBody::Json(_) => reads_body || !success.headers.is_empty(),
     };
+    let response = if reads_response { "response" } else { "_" };
 
     arms.block(&format!("Self::{variant}({response}) =>"), |arm| {
         match success.body {
             SuccessBody::Empty => {
                 arm.line(&format!("let contract = EmptyResponse::new({status});"));
             }
+            // The table of the page holds its status and media type.
+            SuccessBody::Page(_) => {}
             SuccessBody::Json(_) => {
                 let media = success.response.media.as_deref().unwrap_or(JSON_MEDIA_TYPE);
 
@@ -231,7 +248,13 @@ fn reply_arm(arms: &mut RustWriter, success: &Success<'_>, source: BodySource) {
         }
 
         arm.blank_line();
-        arm.line(&match (&success.body, source) {
+
+        let line = match (&success.body, source) {
+            (SuccessBody::Page(page), _) => {
+                write_page_reply(arm, page, headers, is_restricted);
+
+                return;
+            }
             (SuccessBody::Empty, _) => format!("contract.reply({headers})"),
             (SuccessBody::Json(_), BodySource::Handler) => {
                 format!("contract.reply({headers}, raw_path, &response.{BODY_FIELD})")
@@ -239,7 +262,9 @@ fn reply_arm(arms: &mut RustWriter, success: &Success<'_>, source: BodySource) {
             (SuccessBody::Json(_), BodySource::Restricted) => {
                 format!("contract.reply({headers}, raw_path, body)")
             }
-        });
+        };
+
+        arm.line(&line);
     });
 }
 

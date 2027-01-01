@@ -15,7 +15,7 @@ use served_api::tasks::hooks::*;
 use served_api::tasks::operations::*;
 use served_api::tasks::router::{not_served, router};
 use served_api::tasks::rules::{InputRuleResult, TasksInputRules};
-use served_api::tasks::schemas::{Draft, Health, UserPrincipal, WebhookCaller};
+use served_api::tasks::schemas::{Channel, Draft, Health, UserPrincipal, WebhookCaller};
 use tower::ServiceExt;
 
 const DRAFT: &str = "/tasks-service/v1/me/drafts/0b5c1f4e-6b0a-4c55-9d5c-0f1f3a2b4c5d";
@@ -63,6 +63,27 @@ impl DraftsEndpoints for App {
         LlllllllllllllllllllllllllllllllllllllllllllllllllllllllllllErrors,
     > {
         Ok(draft(input.path.draft_id, "a copy".to_owned()).into())
+    }
+}
+
+impl ChannelsEndpoints for App {
+    /// One channel, named after the limit the handler is served, and a cursor for more.
+    async fn list_channels(
+        &self,
+        _: ListChannelsContext,
+        input: ListChannelsInput,
+    ) -> Result<ListChannelsResult, ListChannelsErrors> {
+        let limit = input.query.limit.unwrap_or_default();
+        let channel = Channel {
+            channel_id: "c1".to_owned(),
+            name: format!("limit {limit}"),
+        };
+
+        Ok(ListChannelsPage {
+            items: vec![channel],
+            next_cursor: Some("c2".to_owned()),
+        }
+        .into())
     }
 }
 
@@ -165,6 +186,8 @@ struct Answer {
     status: u16,
     /// The methods the path serves, in the order of the alphabet.
     allowed: Vec<String>,
+    /// The `Link` header of a page.
+    link: Option<String>,
     body: Value,
     /// What the app was told of an unexpected error.
     unexpected: Vec<String>,
@@ -258,6 +281,11 @@ async fn answer(
 
     allowed.sort();
 
+    let link = match response.headers().get("link") {
+        Some(links) => Some(links.to_str()?.to_owned()),
+        None => None,
+    };
+
     let bytes = to_bytes(response.into_body(), usize::MAX).await?;
     let body = if bytes.is_empty() {
         Value::Null
@@ -269,6 +297,7 @@ async fn answer(
     Ok(Answer {
         status,
         allowed,
+        link,
         body,
         unexpected: unexpected.to_vec(),
     })
@@ -289,6 +318,41 @@ async fn a_public_operation_answers_without_a_credential() -> TestResult {
         (answer.status, answer.body),
         (200, json!({ "status": "up" }))
     );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_page_is_served_with_its_link_and_the_limit_the_handler_is_handed() -> TestResult {
+    let path = "/tasks-service/v1/channels";
+
+    for (query, served, next) in [
+        ("", "limit 2", "<?cursor=c2>; rel=\"next\""),
+        ("?limit=1", "limit 1", "<?limit=1&cursor=c2>; rel=\"next\""),
+        ("?limit=500", "limit 3", "<?limit=500&cursor=c2>; rel=\"next\""),
+    ] {
+        let sent = format!("{path}{query}");
+        let answer = answer("GET", &sent, &[("authorization", ADA)], "").await?;
+
+        assert_eq!(
+            (answer.status, answer.body),
+            (200, json!([{ "channelId": "c1", "name": served }])),
+            "{query:?}"
+        );
+        assert_eq!(answer.link.as_deref(), Some(next), "{query:?}");
+    }
+
+    for query in ["?limit=0", "?limit=x"] {
+        let sent = format!("{path}{query}");
+        let refused = answer("GET", &sent, &[("authorization", ADA)], "").await?;
+
+        assert_refused(&refused, 400, "api.schema_invalid");
+        assert!(
+            refused.body.to_string().contains(r#""pointer":"/limit""#),
+            "{query}: {}",
+            refused.body
+        );
+    }
 
     Ok(())
 }

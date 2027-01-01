@@ -11,10 +11,13 @@ use seampact_gen_axum::{AXUM, router_module};
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::Refusals;
-use seampact_target::{ArtefactSet, GenerateRequest, Generated, Generator, Refusal, TargetId};
+use seampact_target::{
+    ArtefactSet, GenerateRequest, Generated, Generator, Refusal, Refused, TargetFailure, TargetId,
+};
 use seampact_target_testing::{
-    TestResult, add_object, assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file,
-    json_at_mut, operation_mut, property, reference, reference_ir, reference_ir_with, text,
+    TestResult, add_object, add_paging_positions, assert_succeeds, cargo, cargo_doc, check_format,
+    copy_rust_lock_file, json_at_mut, operation_mut, property, reference, reference_ir,
+    reference_ir_with, reject_stripped_fields, text,
 };
 use serde_json::{Value, json};
 
@@ -22,9 +25,17 @@ const RUST_WORKSPACE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust");
 const SERVED_TEST: &str = include_str!("compiled/served.rs");
 const GUESTS_TEST: &str = include_str!("compiled/guests.rs");
 const GUARDED_TEST: &str = include_str!("compiled/guarded.rs");
+const PAGED_TEST: &str = include_str!("compiled/paged.rs");
+const STORE_MODULE: &str = include_str!("compiled/store.rs");
 /// Where the service serves its api, before the paths of the contract.
 const MOUNT: &str = "/tasks-service";
-const SERVED_OPERATIONS: [&str; 4] = ["health", "getDraft", "getPreferences", "payments"];
+const SERVED_OPERATIONS: [&str; 5] = [
+    "health",
+    "getDraft",
+    "getPreferences",
+    "payments",
+    "listChannels",
+];
 /// Those inside a scope; all but the first ask a right or a rule, or the right of a member of a body.
 const GUARDED_OPERATIONS: [&str; 7] = [
     "getChannel",
@@ -70,6 +81,133 @@ fn operation_named(operations: &[Value], id: &str) -> TestResult<Value> {
         .ok_or_else(|| format!("no operation {id}").into())
 }
 
+/// Makes the list `id` clamp its limit, with a default and a maximum small enough to send more than.
+fn clamp_pages(operations: &mut [Value], id: &str) -> TestResult {
+    let list = operations
+        .iter_mut()
+        .find(|operation| has_id(operation, id))
+        .ok_or_else(|| format!("no operation {id}"))?;
+
+    *json_at_mut(list, "/paging/defaultLimit")? = json!(2);
+    *json_at_mut(list, "/paging/maxLimit")? = json!(3);
+    *json_at_mut(list, "/paging/overLimit")? = json!("clamp");
+
+    // The compiler writes no maximum on the parameter of a clamped limit.
+    let limit = json_at_mut(list, "/params/query")?
+        .as_array_mut()
+        .into_iter()
+        .flatten()
+        .find(|param| param["name"] == "limit")
+        .ok_or("no limit")?;
+
+    if let Some(refinements) = json_at_mut(limit, "/type/refinements")?.as_object_mut() {
+        refinements.remove("maximum");
+    }
+
+    Ok(())
+}
+
+/// The paging contract with a style of each position, `listCapped` clamped and the offset of `listEvents` a number.
+fn positions_ir() -> TestResult<ContractIr> {
+    reference_ir_with("tasksPaging", |document| {
+        add_paging_positions(document)?;
+
+        let events = operation_mut(document, "listEvents")?;
+        let offset = json_at_mut(events, "/params/query/0/type")?;
+
+        *offset = json!({ "kind": "scalar", "type": "integer", "refinements": {} });
+
+        *json_at_mut(events, "/params/query/0/wire/kind")? = json!("number");
+
+        clamp_pages(operations_of(document)?, "listCapped")
+    })
+}
+
+/// Adds `find`, a copy of `listTasks` that writes under the idempotency of `createTask`, and `browse`, one that a guest
+/// may call.
+fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestResult {
+    let list = operation_named(operations, "listTasks")?;
+    let mut find = renamed(&list, "find", "post", "/v1/channels/{channelId}/tasks/find")?;
+    let mut written = create_task.clone();
+
+    *json_at_mut(&mut find, "/safe")? = json!(false);
+    find.as_object_mut().ok_or("no operation")?.insert(
+        "idempotency".to_owned(),
+        json_at_mut(&mut written, "/idempotency")?.clone(),
+    );
+
+    for (list, key, name) in [
+        ("/params/header", "name", "Idempotency-Key"),
+        ("/errors", "code", "api.idempotency_in_progress"),
+        ("/errors", "code", "api.idempotency_key_reused"),
+        ("/responses/0/headers", "name", "Idempotency-Replayed"),
+    ] {
+        let declared = written.pointer(list).and_then(Value::as_array);
+        let copied = declared
+            .into_iter()
+            .flatten()
+            .find(|item| item[key] == name)
+            .ok_or_else(|| format!("no {name}"))?
+            .clone();
+
+        json_at_mut(&mut find, list)?
+            .as_array_mut()
+            .ok_or("no list")?
+            .push(copied);
+    }
+
+    let mut browse = renamed(
+        &list,
+        "browse",
+        "get",
+        "/v1/channels/{channelId}/tasks/browse",
+    )?;
+
+    *json_at_mut(&mut browse, "/access")? = json!({
+        "kind": "optional", "identity": "user", "onRefused": "reject", "reason": "Guests too.",
+        "schemes": ["bearer"], "origin": { "layer": "api", "pointer": "" }
+    });
+    *json_at_mut(&mut browse, "/scopes")? = json!([]);
+
+    operations.extend([find, browse]);
+
+    Ok(())
+}
+
+/// The list of tasks and the copies of `add_listed_copies`, whose items keep the member `x/y` behind the right of
+/// `effort`.
+fn listed_ir() -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        reject_stripped_fields(document)?;
+
+        let properties = json_at_mut(document, "/schemas/Task/properties")?
+            .as_array_mut()
+            .ok_or("no properties")?;
+        let mut guarded = properties
+            .iter()
+            .find(|property| property["name"] == "effort")
+            .ok_or("no effort")?
+            .clone();
+
+        *json_at_mut(&mut guarded, "/name")? = json!("x/y");
+        properties.push(guarded);
+
+        let operations = operations_of(document)?;
+        let create_task = operation_named(operations, "createTask")?;
+
+        operations.retain(|operation| has_id(operation, "listTasks"));
+
+        let list = operations.first_mut().ok_or("no listTasks")?;
+
+        list.as_object_mut()
+            .ok_or("no operation")?
+            .remove("filteredBy");
+        *json_at_mut(list, "/fieldRights/0/pointer")? = json!("/x~1y");
+
+        add_listed_copies(operations, &create_task)
+    })
+}
+
 /// The operations the router serves, and three more: `into` on the path of `getDraft` under another parameter name,
 /// `clone` on that of `health`, and one with a long name.
 fn served_ir() -> TestResult<ContractIr> {
@@ -94,6 +232,7 @@ fn served_ir() -> TestResult<ContractIr> {
         let long_name = "l".repeat(LONGEST_OPERATION_NAME);
 
         *json_at_mut(&mut into, "/params/path/0/name")? = json!("draft");
+        clamp_pages(operations, "listChannels")?;
         operations.push(into);
         operations.push(renamed(&health, "clone", "post", "/v1/health")?);
         operations.push(renamed(
@@ -574,7 +713,7 @@ fn write_api(api: &Path, ir: &ContractIr, mount: &str, options: Option<&JsonValu
     Ok(())
 }
 
-/// Writes the crate that serves three apis, under the lock file of the runtime crates.
+/// Writes the crate that serves five apis, under the lock file of the runtime crates.
 fn served_crate() -> TestResult<PathBuf> {
     let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("served-crate");
 
@@ -603,16 +742,30 @@ fn served_crate() -> TestResult<PathBuf> {
         "",
         Some(&left_to_app),
     )?;
-    fs::create_dir_all(root.join("tests"))?;
+    write_api(
+        &root.join("src/paged"),
+        &positions_ir()?,
+        "",
+        Some(&left_to_app),
+    )?;
+    write_api(
+        &root.join("src/listed"),
+        &listed_ir()?,
+        "",
+        Some(&left_to_app),
+    )?;
+    fs::create_dir_all(root.join("tests/store"))?;
     fs::write(root.join("Cargo.toml"), manifest)?;
     copy_rust_lock_file(&root)?;
     fs::write(
         root.join("src/lib.rs"),
-        "pub mod guarded;\npub mod tasks;\npub mod welcome;\n",
+        "pub mod guarded;\npub mod listed;\npub mod paged;\npub mod tasks;\npub mod welcome;\n",
     )?;
     fs::write(root.join("tests/served.rs"), SERVED_TEST)?;
     fs::write(root.join("tests/guests.rs"), GUESTS_TEST)?;
     fs::write(root.join("tests/guarded.rs"), GUARDED_TEST)?;
+    fs::write(root.join("tests/paged.rs"), PAGED_TEST)?;
+    fs::write(root.join("tests/store/mod.rs"), STORE_MODULE)?;
 
     Ok(root)
 }
@@ -629,6 +782,10 @@ fn the_router_compiles_and_serves_requests() -> TestResult {
                 "src/tasks/mod.rs",
                 "src/welcome/mod.rs",
                 "src/guarded/mod.rs",
+                "src/paged/mod.rs",
+                "src/listed/mod.rs",
+                "src/paged/router.rs",
+                "src/listed/router.rs",
                 "src/tasks/router.rs",
                 "src/welcome/router.rs",
                 "src/guarded/router.rs",
@@ -688,9 +845,9 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
     let ir = reference_ir("tasks")?;
 
     for (operation, expected) in [
-        ("updateTask", &[][..]),
+        ("updateTask", &[] as &[&str]),
         ("createTask", &[]),
-        ("listChannels", &["paging"]),
+        ("listChannels", &[]),
         ("getDraft", &[]),
     ] {
         let codes: Vec<String> = refused_on(&ir, operation)?
@@ -724,6 +881,75 @@ fn a_refusal_says_a_later_release_generates_the_form_and_names_none() -> TestRes
     assert!(
         !messages.iter().any(|message| message.contains("axum-")),
         "{messages:?}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_contract_that_writes_absolute_urls_is_refused_at_the_api_level() -> TestResult {
+    let refused: Vec<(String, String)> = router_refusals(&reference_ir("tasksAbsoluteUrls")?)?
+        .into_iter()
+        .filter(|refusal| refusal.operation.is_none())
+        .map(|refusal| {
+            (
+                refusal.code.as_str().to_owned(),
+                refusal.member.unwrap_or_default(),
+            )
+        })
+        .collect();
+
+    assert_eq!(
+        refused,
+        [(
+            "urls.absolute.unsupported".to_owned(),
+            "/api/wire/urls".to_owned()
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_style_header_no_reply_can_carry_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasksPaging", |document| {
+        add_paging_positions(document)?;
+
+        *json_at_mut(document, "/pagings/cappedPages/response/headers")? = json!([
+            { "name": "X I:", "value": { "kind": "slot", "slot": "total", "path": [] } },
+            { "name": "X-Note", "value": { "kind": "literal", "value": "a\r\nb" } },
+            { "name": "X-Tabbed", "value": { "kind": "literal", "value": "a\tb" } },
+        ]);
+
+        Ok(())
+    })?;
+    let refused: Vec<(String, String)> =
+        match Generator::generate(&AXUM, &GenerateRequest::new(&ir).with_mount(Some(MOUNT))) {
+            Err(TargetFailure::Refused(Refused(found))) => found
+                .into_iter()
+                .filter(|refusal| refusal.code.as_str().starts_with("paging.header."))
+                .map(|refusal| {
+                    (
+                        refusal.code.as_str().to_owned(),
+                        refusal.member.unwrap_or_default(),
+                    )
+                })
+                .collect(),
+            other => return Err(format!("not refused: {other:?}").into()),
+        };
+
+    assert_eq!(
+        refused,
+        [
+            (
+                "paging.header.name.unsupported".to_owned(),
+                "/pagings/cappedPages/response/headers/0/name".to_owned()
+            ),
+            (
+                "paging.header.value.unsupported".to_owned(),
+                "/pagings/cappedPages/response/headers/1/value".to_owned()
+            ),
+        ]
     );
 
     Ok(())
@@ -1191,6 +1417,37 @@ fn a_segment_axum_reads_as_syntax_and_an_unknown_method_are_refused() -> TestRes
 
     assert_eq!(refused.len(), 1, "{refused:?}");
     assert!(refused[0].1.ends_with("method"), "{refused:?}");
+
+    Ok(())
+}
+
+#[test]
+fn the_members_of_the_api_the_router_writes_nothing_of_are_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        document["api"]["wire"]["urls"] = json!("absolute");
+        document["extensionKeys"] = json!({
+            "rank": {
+                "id": "rank",
+                "prefix": "acme",
+                "key": "rank",
+                "schema": { "kind": "scalar", "type": "integer", "refinements": {} },
+                "places": [],
+                "origin": { "layer": "api", "pointer": "/x" },
+            },
+        });
+
+        Ok(())
+    })?;
+    let codes: Vec<String> = router_refusals(&ir)?
+        .into_iter()
+        .filter(|refusal| refusal.operation.is_none())
+        .map(|refusal| refusal.code.as_str().to_owned())
+        .collect();
+
+    assert_eq!(
+        codes,
+        ["urls.absolute.unsupported", "extensionKeys.unsupported"]
+    );
 
     Ok(())
 }

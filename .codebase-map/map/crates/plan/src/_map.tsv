@@ -163,6 +163,7 @@ sym	crates/plan/src/schema_direction.rs	SchemaDirection	enum	pub		A direction of
 sym	crates/plan/src/schema_direction.rs	SchemaDirection.as_str	method	pub		The direction as the IR writes it in a schema's `directions`.
 file	crates/plan/src/server_forms.rs	The planning every PHP, Python and Java server target shares, ported once from the PHP family: the forms an entry keeps, the forms a targ...
 sym	crates/plan/src/server_forms.rs	access_kind	module	private		
+sym	crates/plan/src/server_forms.rs	api_member_refusals	module	private		
 sym	crates/plan/src/server_forms.rs	handler_forms	module	private		
 sym	crates/plan/src/server_forms.rs	hook_artefact_refusals	module	private		
 sym	crates/plan/src/server_forms.rs	integer_step	module	private		

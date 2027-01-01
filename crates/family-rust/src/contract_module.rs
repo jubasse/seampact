@@ -1,6 +1,7 @@
 //! The `contract` module: what the contract says of the api and of each operation, as the tables the runtime's steps read.
 
 mod access;
+mod pages;
 mod requests;
 mod requirement_params;
 mod templates;
@@ -17,7 +18,7 @@ use seampact_target::{IrLocation, NotGeneratedForm, refuse_not_generated_yet};
 
 use crate::operations_module::errors::delay_unit;
 use crate::rust_expression::Expression;
-use crate::rust_names::RustNames;
+use crate::rust_names::{RustNames, page_response};
 use crate::rust_writer::RustWriter;
 use templates::{template_expression, text_value};
 
@@ -64,7 +65,18 @@ pub fn contract_module(
 
     module.writer.blank_line();
 
+    let has_page = ir
+        .operations
+        .iter()
+        .any(|operation| page_response(operation).is_some());
+
     for line in IMPORTS.lines() {
+        // Beside the runtime's other names, before the modules of the api.
+        if has_page && line.starts_with("use super::") {
+            module.writer.line(pages::PAGE_IMPORT);
+            module.writer.blank_line();
+        }
+
         module.writer.line(line);
     }
 
@@ -83,6 +95,7 @@ pub fn contract_module(
             module.requirement_params(operation, &prefix, &at);
             module.field_right_params(operation, &prefix, &at);
             module.idempotency(operation, &prefix, &at);
+            module.page(operation, &prefix, &at);
         }
     }
 

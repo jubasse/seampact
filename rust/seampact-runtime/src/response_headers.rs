@@ -11,7 +11,7 @@ use crate::json_number;
 use crate::request::RequestContract;
 
 /// Every byte but RFC 3986 `unreserved`, so a value never breaks out of its path segment or of the link.
-const NOT_UNRESERVED: &AsciiSet = &NON_ALPHANUMERIC
+pub(crate) const NOT_UNRESERVED: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'-')
     .remove(b'.')
     .remove(b'_')

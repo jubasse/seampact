@@ -18,7 +18,7 @@ use seampact_plan::routes::{
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{GENERATOR_VERSION, IrLocation};
 
-use planned_route::{PlannedRoute, planned_route, scope_value_names};
+use planned_route::{PlannedRoute, planned_route, refuse_waiting_api_members, scope_value_names};
 use route_steps::write_route_steps;
 
 /// The type through which a hook sees the request, as the `hooks` module names it.
@@ -85,6 +85,7 @@ pub fn router_module(
     refusals: &mut Refusals,
 ) -> String {
     refusals.add_at_free_places(refuse_router_segments(ir, &AXUM_SYNTAX));
+    refuse_waiting_api_members(ir, refusals);
 
     let mut operations: Vec<(usize, &Operation)> = ir.operations.iter().enumerate().collect();
 

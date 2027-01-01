@@ -1,11 +1,44 @@
-//! The query parameters, decoded from the raw query as a form.
+//! The query parameters, decoded from the raw query as a form, and the raw query a link is rewritten from.
 
 use std::collections::BTreeMap;
 
-use percent_encoding::percent_decode_str;
+use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, percent_decode_str, utf8_percent_encode};
 use serde_json::{Map, Value};
 
 use crate::parameter::{ParameterRule, WireDecoding};
+use crate::response_headers::NOT_UNRESERVED;
+
+/// The bytes a URI component encodes, as JavaScript's `encodeURIComponent` does.
+const NOT_URI_COMPONENT: &AsciiSet = &NOT_UNRESERVED
+    .remove(b'!')
+    .remove(b'*')
+    .remove(b'\'')
+    .remove(b'(')
+    .remove(b')');
+
+/// The bytes outside the RFC 3986 query set. `%` is treated apart, since an escape is kept as sent.
+const NOT_QUERY_SAFE: &AsciiSet = &NON_ALPHANUMERIC
+    .remove(b'-')
+    .remove(b'.')
+    .remove(b'_')
+    .remove(b'~')
+    .remove(b'!')
+    .remove(b'$')
+    .remove(b'&')
+    .remove(b'\'')
+    .remove(b'(')
+    .remove(b')')
+    .remove(b'*')
+    .remove(b'+')
+    .remove(b',')
+    .remove(b';')
+    .remove(b'=')
+    .remove(b':')
+    .remove(b'@')
+    .remove(b'/')
+    .remove(b'?');
+
+const ESCAPE_DIGITS: usize = 2;
 
 /// The members of a raw query by name.
 ///
@@ -34,6 +67,61 @@ pub(crate) fn decode(rules: &[ParameterRule], raw_query: &str) -> Map<String, Va
             (name, value)
         })
         .collect()
+}
+
+/// The raw query without the members of those names, every other pair kept as received, made link-safe.
+pub(crate) fn without_members(raw_query: &str, names: &[&str]) -> String {
+    kept_pairs(raw_query, names).join("&")
+}
+
+/// The raw query with the member `name` set to `value` after the others, which are kept as received.
+pub(crate) fn with_member(raw_query: &str, name: &str, value: &str) -> String {
+    let mut pairs = kept_pairs(raw_query, &[name]);
+
+    pairs.push(format!(
+        "{}={}",
+        utf8_percent_encode(name, NOT_URI_COMPONENT),
+        utf8_percent_encode(value, NOT_URI_COMPONENT)
+    ));
+
+    pairs.join("&")
+}
+
+fn kept_pairs(raw_query: &str, left_out: &[&str]) -> Vec<String> {
+    raw_query
+        .split('&')
+        .filter(|pair| !pair.is_empty())
+        .filter(|pair| {
+            let raw_name = pair.split_once('=').map_or(*pair, |(raw_name, _)| raw_name);
+
+            !left_out.contains(&decode_component(raw_name).as_str())
+        })
+        .map(link_safe)
+        .collect()
+}
+
+/// A raw `>` or `"` the server accepted would break the `Link` target built from the pair.
+fn link_safe(pair: &str) -> String {
+    let mut parts = pair.split('%');
+    let mut safe = String::new();
+
+    if let Some(before_any_percent) = parts.next() {
+        safe.extend(utf8_percent_encode(before_any_percent, NOT_QUERY_SAFE));
+    }
+
+    for after_percent in parts {
+        let is_escape = after_percent
+            .bytes()
+            .take(ESCAPE_DIGITS)
+            .filter(u8::is_ascii_hexdigit)
+            .count()
+            == ESCAPE_DIGITS;
+
+        safe.push_str(if is_escape { "%" } else { "%25" });
+        safe.extend(utf8_percent_encode(after_percent, NOT_QUERY_SAFE));
+    }
+
+    safe
 }
 
 fn find_rule<'rules>(rules: &'rules [ParameterRule], name: &str) -> Option<&'rules ParameterRule> {

@@ -781,3 +781,53 @@ fn add_every_error_length(document: &mut Value) -> TestResult {
 
     Ok(())
 }
+
+/// A slot template of a paging style.
+fn slot(name: &str) -> Value {
+    json!({ "kind": "slot", "slot": name, "path": [] })
+}
+
+/// Edits the paging contract to a style of each position and every part a style writes beside its body.
+///
+/// # Errors
+///
+/// When the contract is not the paging reference one.
+pub fn add_paging_positions(document: &mut Value) -> TestResult {
+    let request = json!([
+        { "in": "query", "name": "since", "role": "offset" },
+        { "in": "query", "name": "limit", "role": "limit" },
+    ]);
+    let offset = with_members(
+        json_at_mut(document, "/pagings/cappedPages")?.clone(),
+        &json!({ "id": "skipped", "position": "offset", "request": request }),
+    );
+
+    let pagings = json_at_mut(document, "/pagings")?;
+
+    *pagings = with_members(pagings.clone(), &json!({ "skipped": offset }));
+    *json_at_mut(operation_mut(document, "listEvents")?, "/paging/style")? = json!("skipped");
+
+    let capped = json_at_mut(document, "/pagings/cappedPages")?;
+    let links = ["self", "first", "previous", "next", "last"]
+        .map(|role| json!({ "rel": role, "role": role }));
+
+    *json_at_mut(capped, "/handlerResult")? = json!(["total", "more"]);
+    *json_at_mut(capped, "/response/headers")? =
+        json!([{ "name": "X-Total", "value": slot("total") }]);
+    *json_at_mut(capped, "/response/links")? = json!(links);
+
+    let changes = json_at_mut(document, "/pagings/changes")?;
+
+    *json_at_mut(changes, "/absent")? = json!("null");
+    *json_at_mut(changes, "/response/meta")? = json!([{ "name": "shown", "value": slot("limit") }]);
+    push(
+        changes,
+        "/response/body/members",
+        json!({ "name": { "kind": "text", "text": "meta" }, "value": slot("meta") }),
+    )?;
+
+    *json_at_mut(document, "/pagings/stripeList/handlerResult")? =
+        json!(["nextCursor", "previousCursor", "more"]);
+
+    Ok(())
+}

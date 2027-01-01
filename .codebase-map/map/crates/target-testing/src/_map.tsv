@@ -37,6 +37,7 @@ sym	crates/target-testing/src/every_form.rs	add_faulty_part_forms	function	priva
 sym	crates/target-testing/src/every_form.rs	add_folders_and_notices	function	private		Adds a folder that holds a folder, by itself and through a union: neither has a size without a box.
 sym	crates/target-testing/src/every_form.rs	add_object	function	pub		Adds the object schema `id`, whose name is made of `segments`, with these `properties`.
 sym	crates/target-testing/src/every_form.rs	add_operations_with_nested_bodies	function	private	2	Adds an operation whose body holds objects and itself, one whose body holds every member name, and one whose method reads as a constructor.
+sym	crates/target-testing/src/every_form.rs	add_paging_positions	function	pub		Edits the paging contract to a style of each position and every part a style writes beside its body.
 sym	crates/target-testing/src/every_form.rs	add_schema	function	pub		Adds the schema `id`, whose name is made of `segments`, with the members of `form`.
 sym	crates/target-testing/src/every_form.rs	answer_every_written_form	function	pub		Answers a list where the contract has a page, a form no module writes yet, and gives the headers of a creation to its handler.
 sym	crates/target-testing/src/every_form.rs	contract_with_every_form	function	pub		The reference contract, with the forms it does not hold and without those no server module writes.
@@ -49,6 +50,7 @@ sym	crates/target-testing/src/every_form.rs	property	function	pub		The required 
 sym	crates/target-testing/src/every_form.rs	push	function	pub		Adds `item` to the end of `list`, a JSON pointer into the document.
 sym	crates/target-testing/src/every_form.rs	reference	function	pub	2	The use of the schema `schema`, as the type of a member.
 sym	crates/target-testing/src/every_form.rs	reject_stripped_fields	function	pub		Sets the one input member removed when its right is denied to a refused one.
+sym	crates/target-testing/src/every_form.rs	slot	function	private	2	A slot template of a paging style.
 sym	crates/target-testing/src/every_form.rs	text	function	pub	2	A plain text, as the type of a member.
 sym	crates/target-testing/src/every_form.rs	with_members	function	pub		The object `base` with the members of `added`, which replace its own.
 file	crates/target-testing/src/lib.rs	Test helpers the generator targets share, a dev-dependency only: the reference IR with one edit, the golden IRs, JSON pointers into them,...

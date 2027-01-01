@@ -293,7 +293,9 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | A required enum member left out | the rule `required` | `enum`, zod's own wording |
 | Several unknown keys in one object | in alphabetical order | in the order sent |
 | The keys of a `table` answer | in alphabetical order, from a `BTreeMap` | in the order of the handler |
-| The members of an error body, and of a success inside an envelope of its format | in alphabetical order, from a sorted `serde_json::Map` | in the order of the format's template |
+| The members of an error body, of a page body and of a success inside an envelope of its format | in alphabetical order, from a sorted `serde_json::Map`, unless the app enables `preserve_order` | in the order of the format's or the paging style's template |
+| A count or a record number of a page past 2^53, in its body and headers; one past `i64` | exact; left out, with what follows from it | a rounded double |
+| The link to a next page number or offset past 2^53 - 1, which the route refuses | no `next` | a link Node rounds, such as to the page itself |
 | `Content-Type` of a success whose media ends in `+json` | the contract's media | `application/json` |
 | A text where a list with `minItems` goes | the rule `type` | `type`, then `minLength` when the text has fewer characters |
 
@@ -402,6 +404,9 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate` | a rule proof read from a header (`rule.proof.placement.unsupported`): no route reads one, until a contract needs it | declare the proof in the body, or remove the operation from `operations` |
 | `generate` | an input field right whose policy is `strip` (`fieldRight.inputPolicy.strip.unsupported`), until the first beta | set the policy to `reject`, or remove the operation from `operations` |
 | `generate` | a sort key restricted by a right (`paging.sortKey.right.unsupported`) | leave the key out of `sortable`, or remove the operation from `operations` |
+| `generate` | an operation with two page successes (`response.page.several.unsupported`): one page table per operation | keep one page response |
+| `generate` | a header of a paging style whose name is no HTTP token (`paging.header.name.unsupported`), or whose fixed value holds a control character (`paging.header.value.unsupported`): every request of the list would answer 500 | correct the header in the style, or remove the operations that use it from `operations` |
+| `generate` | absolute URLs (`urls.absolute.unsupported`), as the Node targets refuse them, until a later release, and typed extension values (`extensionKeys.unsupported`): both belong to the api, so no operation filter clears them | set `conventions.urls` to `relative`, or remove the `extensions` declarations and their values |
 | `generate` | a right, rule or scope asked by callers of two principal schemas (`right.principals.unsupported`, `rule.principals.unsupported`, `scope.principals.unsupported`): a hook takes one caller type | give the identities one principal schema, or remove the operation from `operations` |
 | `generate` | a right on a scope asked of another value than the resolved scope, or whose subject comes from the host, the subdomain, the client address or a resolver (`right.subject.source.unsupported`): the request of the hook holds the resolved scope, never an id. The same code refuses a right an operation requires whose subject is not a path parameter, the id of a scope or a member the principal always has: the query, the headers and the body are read after the hooks, and a guest has no principal | ask it of the resolved scope or of a path parameter, or remove the operation from `operations` |
 | `generate` | a bucket key that is not a path parameter, the id of a scope of the operation, or a scalar or enum member of the principal (`bucket.key.unsupported`) | count one of those, or remove the operation from `operations` |
