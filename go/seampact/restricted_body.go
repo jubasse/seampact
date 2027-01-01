@@ -1,6 +1,7 @@
 package seampact
 
 import (
+	"errors"
 	"slices"
 	"strings"
 )
@@ -9,6 +10,8 @@ import (
 const eachValue = "*"
 
 var pointerUnescaper = strings.NewReplacer("~1", "/", "~0", "~")
+
+var errMisplacedRestrictedBody = errors.New("a RestrictedBody is only written as the Body of a Reply, by the pointer its constructor returned")
 
 // RestrictedBody is the JSON of a handler's body, from which the boundary removes each member the caller has no right
 // to. It is the Body of a Reply; the app's own value is never changed. It prints as [redacted]. For generated code.
@@ -57,6 +60,11 @@ func NewRestrictedTable(schema string, payload any) (*RestrictedBody, error) {
 	table.isTable = true
 
 	return table, nil
+}
+
+// MarshalJSON always fails: the encoder only meets a RestrictedBody that is copied or inside another value.
+func (b *RestrictedBody) MarshalJSON() ([]byte, error) {
+	return nil, errMisplacedRestrictedBody
 }
 
 // Holders are the objects that have the member at the field pointer of the schema, null included, in their order.

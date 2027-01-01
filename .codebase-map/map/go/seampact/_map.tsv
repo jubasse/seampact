@@ -478,9 +478,10 @@ sym	go/seampact/response_contract.go	sendableHeader	function	private	3	sendableH
 file	go/seampact/restricted_body.go	
 sym	go/seampact/restricted_body.go	NewRestrictedBody	function	export	2	NewRestrictedBody holds the JSON of a value of the schema, or of a list of them.
 sym	go/seampact/restricted_body.go	NewRestrictedTable	function	export	2	NewRestrictedTable holds the JSON of values of the schema by their key.
-sym	go/seampact/restricted_body.go	RestrictedBody	struct	export	2	RestrictedBody is the JSON of a handler's body, from which the boundary removes each member the caller has no right to.
+sym	go/seampact/restricted_body.go	RestrictedBody	struct	export	3	RestrictedBody is the JSON of a handler's body, from which the boundary removes each member the caller has no right to.
 sym	go/seampact/restricted_body.go	RestrictedBody.Hide	method	export	4	Hide removes the restricted member of a holder whose right cannot be asked.
 sym	go/seampact/restricted_body.go	RestrictedBody.Holders	method	export	2	Holders are the objects that have the member at the field pointer of the schema, null included, in their order.
+sym	go/seampact/restricted_body.go	RestrictedBody.MarshalJSON	method	export	2	MarshalJSON always fails: the encoder only meets a RestrictedBody that is copied or inside another value.
 sym	go/seampact/restricted_body.go	RestrictedBody.Settle	method	export	2	Settle keeps the restricted member of a holder when Decide or DecideField returned no error, and removes it otherwise.
 sym	go/seampact/restricted_body.go	RestrictedBody.Subject	method	export	2	Subject is the text member of a holder that its right is asked of.
 sym	go/seampact/restricted_body.go	RestrictedHolder	struct	export	2	RestrictedHolder is an object of a RestrictedBody that has a restricted member, so that its right has to be decided.
@@ -488,6 +489,7 @@ sym	go/seampact/restricted_body.go	appendHolders	function	private	3	appendHolder
 sym	go/seampact/restricted_body.go	appendRootHolders	function	private	4	appendRootHolders adds the holders of a value of the schema, or of each in a list.
 sym	go/seampact/restricted_body.go	bodyStep	struct	private	3	bodyStep leads from a list to an item by its position, or from an object to a member by its name, which was at that position when the hol...
 sym	go/seampact/restricted_body.go	eachValue	constant	private	2	eachValue is the segment of a field pointer that stands for each item of a list or each value of a map.
+sym	go/seampact/restricted_body.go	errMisplacedRestrictedBody	variable	private		
 sym	go/seampact/restricted_body.go	jsonValue.at	method	private	8	at is the value the steps lead to, nil when one of its members has been removed.
 sym	go/seampact/restricted_body.go	jsonValue.child	method	private	2	
 sym	go/seampact/restricted_body.go	nextSteps	function	private	5	nextSteps never writes into the steps, which several holders share.

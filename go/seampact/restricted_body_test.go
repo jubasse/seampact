@@ -409,13 +409,18 @@ func TestRestrictedBody_RefusesWhatTheEncoderRefuses(t *testing.T) {
 	}
 }
 
-// TestRestrictedBody_InsideAnotherValue: only the body of a reply is written, so nothing leaves beside the rights.
+// TestRestrictedBody_InsideAnotherValue: only the body of a reply is written, so nothing leaves beside the rights, and
+// an empty object never stands for it.
 func TestRestrictedBody_InsideAnotherValue(t *testing.T) {
 	body := restrictedTask(t, json.RawMessage(`{"effort":"`+secret+`"}`))
 
-	for _, payload := range []any{*body, []any{body}, map[string]any{"data": body}} {
-		if reply, err := jsonReply.reply(Reply{Body: payload}, Request{}); err == nil && strings.Contains(string(reply.Body), secret) {
-			t.Errorf("a %T was sent as %s", payload, reply.Body)
+	for _, payload := range []any{*body, []any{body}, map[string]any{"data": body}, []RestrictedBody{*body}} {
+		if reply, err := jsonReply.reply(Reply{Body: payload}, Request{}); !errors.Is(err, errMisplacedRestrictedBody) {
+			t.Errorf("a %T was sent as %q with the error %v", payload, reply.Body, err)
+		}
+
+		if nested, err := NewRestrictedBody(restrictedSchema, payload); !errors.Is(err, errMisplacedRestrictedBody) {
+			t.Errorf("a %T made the body %v with the error %v", payload, nested, err)
 		}
 	}
 }
