@@ -35,8 +35,8 @@ use ::seampact_axum::{
     respond, store_spawner,
 };
 use ::seampact_runtime::{
-    Claimed, Failure, FieldDirection, IdempotencyStore, Purpose, ThrottleBucket, UrlForm,
-    throttle_key,
+    CallerKind, Claimed, Failure, FieldDirection, IdempotencyStore, Purpose, ThrottleBucket,
+    UrlForm, throttle_key,
 };
 
 use super::{contract, handlers, hooks, operations, rules, schemas, validate};

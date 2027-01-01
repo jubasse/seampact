@@ -3,7 +3,7 @@
 use seampact_family_rust::{HookMethodNames, RustWriter, STRUCT_VALUE_WIDTH, string_literal};
 
 use super::Bounds;
-use super::planned_route::{Caller, Guests, PlannedRoute, Proof, ServedLimit};
+use super::planned_route::{CachedCaller, Caller, Guests, PlannedRoute, Proof, ServedLimit};
 
 const CHECKED_PRINCIPAL: &str =
     "let checked_principal = identity.checked_principal(&principal, read_principal)?;";
@@ -57,6 +57,14 @@ const SETTLED_RESTRICTED_ANSWER: &str = "\
 .await;
 
 guard.settle_outcome(operation, outcome).await";
+
+/// Found before the context takes the principal.
+const KIND_OF_CALLER_OR_GUEST: &str = "\
+let caller_kind = if principal.is_some() {
+    CallerKind::Identified
+} else {
+    CallerKind::Anonymous
+};";
 
 /// What the task of a reply shares with its request.
 const SHARED_WITH_REPLY_TASK: &str = "\
@@ -208,6 +216,10 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         write_input_rules(steps, route, bounds);
     }
 
+    if route.cached_for == Some(CachedCaller::OfTheRequest) {
+        write_text(steps, KIND_OF_CALLER_OR_GUEST);
+    }
+
     write_context(steps, route);
     steps.awaited_call_after(
         "let answer =",
@@ -224,8 +236,8 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
 
 /// Writes the reply of the handler's answer, and the settlement of the claim with it.
 fn write_settled_reply(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds) {
-    // The constant answer passes the path only, which a page is not written from.
-    if route.reply_steps.is_empty() && route.outcomes.page.is_none() {
+    // The constant answer passes the path only, which a page is not written from, and has no step of the cache.
+    if route.reply_steps.is_empty() && route.outcomes.page.is_none() && route.cached_for.is_none() {
         write_text(steps, SETTLED_ANSWER);
 
         return;
@@ -296,7 +308,7 @@ fn write_reply(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
 
     if route.reply_steps.is_empty() {
         steps.blank_line();
-        steps.call("result.into_reply(", &arguments, ")");
+        write_last_step(steps, route, &arguments);
 
         return;
     }
@@ -308,7 +320,26 @@ fn write_reply(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     }
 
     arguments.push("&reply_body".to_owned());
-    steps.call("result.into_reply(", &arguments, ")");
+    write_last_step(steps, route, &arguments);
+}
+
+/// Writes the call that makes the reply, and the cache of it: the tag is of the body this caller may read.
+fn write_last_step(steps: &mut RustWriter, route: &PlannedRoute<'_>, arguments: &[String]) {
+    let Some(cached_for) = route.cached_for else {
+        steps.call("result.into_reply(", arguments, ")");
+
+        return;
+    };
+    let caller_kind = match cached_for {
+        CachedCaller::Anonymous => "CallerKind::Anonymous",
+        CachedCaller::Identified => "CallerKind::Identified",
+        CachedCaller::OfTheRequest => "caller_kind",
+    };
+
+    steps.call_after("let reply =", "result.into_reply(", arguments, ")?;");
+    steps.binding("cache", &format!("&contract::{}_CACHE", route.table_prefix));
+    steps.blank_line();
+    steps.line(&format!("Ok(cache.reply(reply, {caller_kind}, &headers))"));
 }
 
 /// Writes the claim of the request on its idempotency key, or the reply of the first request with that key.

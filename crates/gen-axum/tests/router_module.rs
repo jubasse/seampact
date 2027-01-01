@@ -242,12 +242,6 @@ fn served_ir() -> TestResult<ContractIr> {
                 .any(|served| has_id(operation, served))
         });
 
-        for operation in operations.iter_mut() {
-            if let Some(members) = operation.as_object_mut() {
-                members.remove("cache");
-            }
-        }
-
         let health = operation_named(operations, "health")?;
         let get_draft = operation_named(operations, "getDraft")?;
         let mut into = renamed(&get_draft, "into", "put", "/v1/me/drafts/{draft}")?;
@@ -977,7 +971,7 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
 
 #[test]
 fn a_refusal_says_a_later_release_generates_the_form_and_names_none() -> TestResult {
-    let messages: Vec<String> = router_refusals(&reference_ir("tasks")?)?
+    let messages: Vec<String> = router_refusals(&reference_ir("tasksAbsoluteUrls")?)?
         .into_iter()
         .map(|refusal| refusal.message)
         .collect();
@@ -1156,8 +1150,6 @@ fn the_parameters_of_a_right_on_a_member_of_a_reply_are_in_the_contract() -> Tes
 fn a_member_the_router_has_no_step_for_is_refused_by_name() -> TestResult {
     let origin = json!({ "layer": "api", "pointer": "" });
     let source = json!({ "in": "path", "name": "taskId" });
-    let cache = json!({ "family": "never", "anonymous": "private", "vary": [], "etag": false,
-        "perCallerKind": [], "noStore": true, "origin": origin });
 
     for (member, value, form) in [
         (
@@ -1178,7 +1170,6 @@ fn a_member_the_router_has_no_step_for_is_refused_by_name() -> TestResult {
             "degradable",
         ),
         ("filteredBy", json!("tasks.read"), "filteredBy"),
-        ("cache", cache, "cache"),
         ("budgetMs", json!(500), "deadline"),
         ("deadlineHeader", json!("X-Deadline"), "deadline"),
     ] {

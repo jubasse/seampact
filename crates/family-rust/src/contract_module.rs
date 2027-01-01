@@ -1,6 +1,7 @@
 //! The `contract` module: what the contract says of the api and of each operation, as the tables the runtime's steps read.
 
 mod access;
+mod cache;
 mod pages;
 mod requests;
 mod requirement_params;
@@ -43,7 +44,8 @@ use super::{operations, schemas};";
 ///
 /// The api's table is `API`. That of the operation whose function is `update_task` is `UPDATE_TASK_OPERATION`, and
 /// `UPDATE_TASK_REQUEST` reads its request; `UPDATE_TASK_IDENTITY` is there for an operation that authenticates, and
-/// `UPDATE_TASK_IDEMPOTENCY` for one whose retries are safe.
+/// `UPDATE_TASK_IDEMPOTENCY` for one whose retries are safe; `GET_PREFERENCES_CACHE` is there for one whose successes have
+/// cache headers.
 ///
 /// A form this library does not write is refused through `refusals`.
 pub fn contract_module(
@@ -70,10 +72,25 @@ pub fn contract_module(
         .iter()
         .any(|operation| page_response(operation).is_some());
 
+    let has_cache = ir
+        .operations
+        .iter()
+        .any(|operation| operation.cache.is_some());
+    let own_imports: Vec<&str> = [
+        has_cache.then_some(cache::CACHE_IMPORT),
+        has_page.then_some(pages::PAGE_IMPORT),
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+
     for line in IMPORTS.lines() {
         // Beside the runtime's other names, before the modules of the api.
-        if has_page && line.starts_with("use super::") {
-            module.writer.line(pages::PAGE_IMPORT);
+        if !own_imports.is_empty() && line.starts_with("use super::") {
+            for import in &own_imports {
+                module.writer.line(import);
+            }
+
             module.writer.blank_line();
         }
 
@@ -96,6 +113,7 @@ pub fn contract_module(
             module.field_right_params(operation, &prefix, &at);
             module.idempotency(operation, &prefix, &at);
             module.page(operation, &prefix, &at);
+            module.cache(operation, &prefix, &at);
         }
     }
 

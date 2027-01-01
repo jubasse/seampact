@@ -21,7 +21,7 @@ sym	crates/family-rust/src/contract_module.rs	ContractModule.api	method	private	
 sym	crates/family-rust/src/contract_module.rs	ContractModule.codes_of_role	method	private	3	The codes the operations answer `role` with, in the order first met.
 sym	crates/family-rust/src/contract_module.rs	ContractModule.declared_format	method	private	2	
 sym	crates/family-rust/src/contract_module.rs	ContractModule.error_format	method	private	2	Writes the format of the api's errors.
-sym	crates/family-rust/src/contract_module.rs	ContractModule.operation	method	private	19	
+sym	crates/family-rust/src/contract_module.rs	ContractModule.operation	method	private	21	
 sym	crates/family-rust/src/contract_module.rs	ContractModule.refusal_entries	method	private	2	The codes of the refusals the boundary gives by itself.
 sym	crates/family-rust/src/contract_module.rs	ContractModule.table	method	private	9	Writes `table`, its value made in steps when it has additions.
 sym	crates/family-rust/src/contract_module.rs	ContractModule.version_header	method	private	2	The header the version of a write comes in, in lower case.
@@ -29,6 +29,7 @@ sym	crates/family-rust/src/contract_module.rs	ContractModule.with_role_params	me
 sym	crates/family-rust/src/contract_module.rs	IMPORTS	constant	private		No table has one of these names, which are not in capitals.
 sym	crates/family-rust/src/contract_module.rs	Table	struct	private		A `static` of the module.
 sym	crates/family-rust/src/contract_module.rs	access	module	private		
+sym	crates/family-rust/src/contract_module.rs	cache	module	private		
 sym	crates/family-rust/src/contract_module.rs	contract_module	function	pub		The text of the `contract` module of `ir`, whose paths are under `mount`: a table for the api, then those of each operation, the most spe...
 sym	crates/family-rust/src/contract_module.rs	described_error	function	private	2	The error of `constant` as its operation answers it, with the header of its delay.
 sym	crates/family-rust/src/contract_module.rs	error_constant	function	private	3	The constant of an error, which the `operations` module writes.

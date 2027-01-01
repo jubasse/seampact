@@ -57,6 +57,8 @@ sym	crates/gen-axum/src/router_module/asked_bucket.rs	CountedValue.expression	me
 sym	crates/gen-axum/src/router_module/asked_bucket.rs	CountedValue.is_of_the_principal	method	private		
 sym	crates/gen-axum/src/router_module/asked_bucket.rs	optional	function	private	3	
 file	crates/gen-axum/src/router_module/planned_route.rs	What the router needs of one operation, and the refusal of the forms it does not serve yet.
+sym	crates/gen-axum/src/router_module/planned_route.rs	CachedCaller	enum	pub(super)	2	The kind of caller a cached success is for.
+sym	crates/gen-axum/src/router_module/planned_route.rs	CachedCaller.of	method	private	13	
 sym	crates/gen-axum/src/router_module/planned_route.rs	Caller	enum	pub(super)	2	Who may call an operation.
 sym	crates/gen-axum/src/router_module/planned_route.rs	Guests	enum	pub(super)	2	Which callers an operation takes for a guest, who has no principal.
 sym	crates/gen-axum/src/router_module/planned_route.rs	PlannedRoute	struct	pub(super)		One operation, by the names its route calls.
@@ -69,6 +71,7 @@ sym	crates/gen-axum/src/router_module/planned_route.rs	WAITING_MEMBERS	constant	
 sym	crates/gen-axum/src/router_module/planned_route.rs	planned_caller	function	private	2	Who calls `operation`, none for an access or an identity the `contract` module refuses.
 sym	crates/gen-axum/src/router_module/planned_route.rs	planned_guests	function	private		Who is a guest of an operation that lets a request leave its identity out.
 sym	crates/gen-axum/src/router_module/planned_route.rs	planned_route	function	pub(super)		The route of `operation`, none when a form or a name of it is refused.
+sym	crates/gen-axum/src/router_module/planned_route.rs	refuse_tagged_retries	function	private	2	Refuses an idempotent operation with a tag: its store would keep the 304 of one request for the retry of another.
 sym	crates/gen-axum/src/router_module/planned_route.rs	refuse_unread_members	function	private	2	Refuses each restricted member the router cannot look for or has no step for, and answers whether there is none.
 sym	crates/gen-axum/src/router_module/planned_route.rs	refuse_waiting_api_members	function	pub(super)		Refuses the members of the api the router writes nothing of.
 sym	crates/gen-axum/src/router_module/planned_route.rs	refuse_waiting_forms	function	private	2	Refuses the forms of `operation` the router has no step for, and answers whether it has none.
@@ -81,6 +84,7 @@ sym	crates/gen-axum/src/router_module/route_steps.rs	CHECKED_PRINCIPAL	constant	
 sym	crates/gen-axum/src/router_module/route_steps.rs	CHECKED_PRINCIPAL_OR_GUEST	constant	private		
 sym	crates/gen-axum/src/router_module/route_steps.rs	CLAIM	constant	private		
 sym	crates/gen-axum/src/router_module/route_steps.rs	HOOK_REQUEST	constant	private		
+sym	crates/gen-axum/src/router_module/route_steps.rs	KIND_OF_CALLER_OR_GUEST	constant	private		Found before the context takes the principal.
 sym	crates/gen-axum/src/router_module/route_steps.rs	RELEASING_RULE_CHECK	constant	private		
 sym	crates/gen-axum/src/router_module/route_steps.rs	SETTLED_ANSWER	constant	private		
 sym	crates/gen-axum/src/router_module/route_steps.rs	SETTLED_IN_TASK	constant	private		The client may leave while the hooks are asked: the task goes on, so that a retry gets this reply.
@@ -94,6 +98,7 @@ sym	crates/gen-axum/src/router_module/route_steps.rs	write_claim	function	privat
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_context	function	private	2	Writes what the handler is told of the call.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_input_rules	function	private	2	Writes the input rules of the app.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_kept_principal	function	private	3	Writes the same check where a later step needs the JSON of the principal.
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_last_step	function	private	3	Writes the call that makes the reply, and the cache of it: the tag is of the body this caller may read.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_optional_authentication	function	private	2	Writes the authentication of a caller who is a guest without credentials.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_principal_check	function	private	3	Writes the check of `principal`, a borrowed value of the schema type `type_name`.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_question	function	pub(super)	3	Writes the call of `hook`, asked with the operation, the request and `own_fields`.
@@ -102,4 +107,4 @@ sym	crates/gen-axum/src/router_module/route_steps.rs	write_route_steps	function	
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_served_limit	function	private	2	Writes the limit the handler is served in the request.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_settled_reply	function	private	2	Writes the reply of the handler's answer, and the settlement of the claim with it.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_steps	function	private	2	
-sym	crates/gen-axum/src/router_module/route_steps.rs	write_text	function	private	8	
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_text	function	private	9	

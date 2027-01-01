@@ -63,6 +63,8 @@ sym	crates/family-rust/src/operations_module/replies.rs	restricted_body	function
 sym	crates/family-rust/src/operations_module/replies.rs	restricted_body_arm	function	private	2	
 file	crates/family-rust/src/operations_module/results.rs	The successes of an operation: an enum with a variant per status, and the struct each variant holds.
 sym	crates/family-rust/src/operations_module/results.rs	AnsweredHeader	struct	pub(super)	2	A header the handler answers.
+sym	crates/family-rust/src/operations_module/results.rs	CACHE_CONTROL_HEADER	constant	private		
+sym	crates/family-rust/src/operations_module/results.rs	ETAG_HEADER	constant	private		
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.body_conversion	method	private	2	Lets a handler write `Ok(task.into())` when its only success is a body without headers.
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.refuse_envelope	method	private	2	Refuses a format that writes more than the handler's body, once for all the operations that have it.
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.refuse_unwritten_header	method	private	2	
@@ -76,3 +78,4 @@ sym	crates/family-rust/src/operations_module/results.rs	SuccessBody	enum	pub(sup
 sym	crates/family-rust/src/operations_module/results.rs	SuccessBody.type_text	method	private		The Rust type of the `body` field; none without a body.
 sym	crates/family-rust/src/operations_module/results.rs	header_type	function	pub(super)	2	The type of a header that is written as text; text for one that is refused.
 sym	crates/family-rust/src/operations_module/results.rs	is_written_as_text	function	private	2	
+sym	crates/family-rust/src/operations_module/results.rs	refuse_cache_header	function	private	2	Refuses `header`, which the handler answers, when the cache of `operation` writes it: the handler's value would be lost, or sent beside t...
