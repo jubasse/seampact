@@ -1584,3 +1584,24 @@ fn a_relay_has_no_rules() -> TestResult {
 
     Ok(())
 }
+
+#[test]
+fn a_right_no_guest_is_asked_for_always_has_a_caller() -> TestResult {
+    let (files, refusals) = printed(&contract_with_every_call()?)?;
+
+    assert_eq!(refusals, []);
+
+    let question = files
+        .hooks
+        .split("type DecideRightTasksSeeEffortRequest struct {")
+        .nth(1)
+        .and_then(|rest| rest.split("\n}").next())
+        .ok_or("the hooks have no question for the right `tasks.seeEffort`")?;
+
+    assert!(
+        question.contains("\tPrincipal schemas.UserPrincipal\n"),
+        "{question}"
+    );
+
+    Ok(())
+}

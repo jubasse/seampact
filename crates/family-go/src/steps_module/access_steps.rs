@@ -586,6 +586,10 @@ impl<'run> AccessSteps<'run, '_> {
                 {
                     format!("new({})", value.text)
                 }
+                // Such a hook is only asked where the route has found a caller.
+                (AccessPresence::Sometimes, AccessPresence::Always) if name == PRINCIPAL_FIELD => {
+                    format!("*{}", value.text)
+                }
                 (AccessPresence::Sometimes, AccessPresence::Always) => {
                     return Err(InternalError::new(format!(
                         "the field '{name}' of {} may have no value",

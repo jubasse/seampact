@@ -15,12 +15,14 @@ sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.arguments_in_tra
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.fields	method	pub	3	The fields, in the order of the struct.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.write	method	pub(super)		
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField	struct	pub	2	A field of what a hook is asked with.
+sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField.is_always_there	method	pub		Whether the question always has its value.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField.is_text	method	pub		Whether its value is a text the request lends.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField.name	method	pub	3	The name of the field.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField.value_of	method	pub		The field's value, from what the operation has for it; none for a field every operation fills, without a value.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookValue	enum	pub		What a route has for a field of a question, as the text of a Rust expression.
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_caller	method	private	3	
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_params	method	private	3	
-sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_principal	method	private	4	
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_principal	method	private	3	
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_proof	method	private	2	Adds the proof a rule reads from the body; no route reads one from another place.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.add_resolved_scopes	method	private	3	
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.authenticate_request	method	pub(super)		

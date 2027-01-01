@@ -69,6 +69,8 @@ struct RepliedMember<'run> {
     /// The member beside it that holds the id its right is asked of.
     subject: Option<&'run str>,
     asked_callers: AskedCallers,
+    /// Whether the guest is turned away by taking the principal the question needs.
+    takes_the_principal: bool,
 }
 
 /// A right as the contract asks it, for the operation or for a member of its body.
@@ -278,6 +280,7 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
                 .filter(|source| source.r#in == ValueSourceIn::HolderField)
                 .and_then(|source| source.name.as_deref()),
             asked_callers: asked_callers(self.ir, self.operation, field_right),
+            takes_the_principal: false,
         })
     }
 
@@ -305,12 +308,28 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             own.push((SUBJECT_FIELD, value));
         }
 
+        let answer = match asked.answer {
+            HookAnswer::LetsMemberOut(member)
+                if member.asked_callers == AskedCallers::WithPrincipal
+                    && self
+                        .question_field(hook, PRINCIPAL_FIELD)
+                        .is_some_and(HookRequestField::is_always_there) =>
+            {
+                own.push((
+                    PRINCIPAL_FIELD,
+                    HookValue::Borrowed(PRINCIPAL_FIELD.to_owned()),
+                ));
+
+                HookAnswer::LetsMemberOut(RepliedMember {
+                    takes_the_principal: true,
+                    ..member
+                })
+            }
+            answer => answer,
+        };
         let step = self.requirement(hook, asked.params, own, reads, &asked.at, refusals)?;
 
-        Some(AccessStep {
-            answer: asked.answer,
-            ..step
-        })
+        Some(AccessStep { answer, ..step })
     }
 
     fn rule(
@@ -769,10 +788,19 @@ impl AccessStep<'_> {
             match member.asked_callers {
                 AskedCallers::All => {}
                 AskedCallers::WithPrincipal => {
-                    asked.block(
-                        &format!("if {PRINCIPAL_FIELD}.is_none()"),
-                        write_hidden_member,
-                    );
+                    if member.takes_the_principal {
+                        asked.line(&format!(
+                            "let Some({PRINCIPAL_FIELD}) = {PRINCIPAL_FIELD}.as_ref() else {{"
+                        ));
+                        asked.indented(write_hidden_member);
+                        asked.line("};");
+                    } else {
+                        asked.block(
+                            &format!("if {PRINCIPAL_FIELD}.is_none()"),
+                            write_hidden_member,
+                        );
+                    }
+
                     asked.blank_line();
                 }
                 AskedCallers::Nobody => {

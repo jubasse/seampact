@@ -27,6 +27,7 @@ sym	crates/code-model/src/access_facts/presence.rs	scope_ids	function	pub		The s
 sym	crates/code-model/src/access_facts/presence.rs	scope_presences	function	pub		Each scope of `resolved`, a list per operation, in the order first met.
 file	crates/code-model/src/access_facts/right_asks.rs	How the operations ask a right, and what each ask tells a hook of its subject.
 sym	crates/code-model/src/access_facts/right_asks.rs	RightAsk	struct	pub		One ask of a right by an operation.
+sym	crates/code-model/src/access_facts/right_asks.rs	asked_caller_presence	function	pub		Whether the hook of a right asked at `asks` always has a caller.
 sym	crates/code-model/src/access_facts/right_asks.rs	field_right_ask	function	private	2	
 sym	crates/code-model/src/access_facts/right_asks.rs	has_subject	function	private	2	Whether each request that brings `ask` has the id of its subject.
 sym	crates/code-model/src/access_facts/right_asks.rs	is_required_param	function	private	3	

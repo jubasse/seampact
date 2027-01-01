@@ -227,7 +227,7 @@ func TestTheRightOfAMemberOfAReplyIsAskedWithItsCallerAndPlace(t *testing.T) {
 		t.Errorf("the hook is asked for %s, %+v in the channel %q", request.Operation, request.Purpose, request.Channel.ID)
 	}
 
-	if request.Principal == nil || request.Principal.UserID != userID {
+	if request.Principal.UserID != userID {
 		t.Error("the hook is not told who calls")
 	}
 }

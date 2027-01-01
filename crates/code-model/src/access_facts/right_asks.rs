@@ -1,14 +1,16 @@
 //! How the operations ask a right, and what each ask tells a hook of its subject.
 
 use seampact_ir::{
-    ContractIr, FieldRight, Operation, Param, Requirement, ScopeId, TypeUse, ValueSource,
-    ValueSourceIn,
+    ContractIr, Direction, FieldRight, Operation, Param, Requirement, ScopeId, TypeUse,
+    ValueSource, ValueSourceIn,
 };
 use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::IrLocation;
 
 use super::held_members::{has_holder_member, has_member};
+use super::output_rights::{AskedCallers, asked_callers};
 use super::presence::{AccessPresence, principal_facts};
+use crate::contract_facts::access_identity;
 use crate::type_mapping::is_nullable;
 
 /// One ask of a right by an operation.
@@ -60,6 +62,26 @@ pub fn right_asks<'run>(ir: &'run ContractIr, right_id: &str) -> Vec<RightAsk<'r
     }
 
     asks
+}
+
+/// Whether the hook of a right asked at `asks` always has a caller. A place where nobody is asked says nothing of it,
+/// and a member of a reply asked only of a caller with a principal always has one.
+#[must_use]
+pub fn asked_caller_presence(ir: &ContractIr, asks: &[RightAsk<'_>]) -> AccessPresence {
+    AccessPresence::always_if(asks.iter().all(|ask| {
+        let has_caller_on_every_request =
+            access_identity(ask.operation).is_some_and(|access| !access.optional);
+
+        match ask.field_right {
+            Some(field_right) if field_right.direction == Direction::Output => {
+                match asked_callers(ir, ask.operation, field_right) {
+                    AskedCallers::WithPrincipal | AskedCallers::Nobody => true,
+                    AskedCallers::All => has_caller_on_every_request,
+                }
+            }
+            _ => has_caller_on_every_request,
+        }
+    }))
 }
 
 /// Refuses each id of the scope `scope_id` that is not in the path.

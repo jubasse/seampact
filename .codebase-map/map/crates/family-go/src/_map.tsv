@@ -288,7 +288,7 @@ sym	crates/family-go/src/hooks_module.rs	HOOKS_INTERFACE	constant	pub(crate)		Th
 sym	crates/family-go/src/hooks_module.rs	Hook	struct	private		A method of the interface.
 sym	crates/family-go/src/hooks_module.rs	Hook.write_method	method	private	2	
 sym	crates/family-go/src/hooks_module.rs	HooksModule	struct	private	3	
-sym	crates/family-go/src/hooks_module.rs	HooksModule.caller	method	private	16	The caller of `operations`, which ask the declaration `id` of the `kind` given; none when they are all public.
+sym	crates/family-go/src/hooks_module.rs	HooksModule.caller	method	private	21	The caller of `operations`, which ask the declaration `id` of the `kind` given; none when they are all public.
 sym	crates/family-go/src/hooks_module.rs	HooksModule.credentials	method	private	2	
 sym	crates/family-go/src/hooks_module.rs	HooksModule.decision	method	private	3	
 sym	crates/family-go/src/hooks_module.rs	HooksModule.error_types	method	private	5	The types of the errors of `codes`.
@@ -297,7 +297,7 @@ sym	crates/family-go/src/hooks_module.rs	HooksModule.hooks	method	private	8
 sym	crates/family-go/src/hooks_module.rs	HooksModule.identities	method	private	2	
 sym	crates/family-go/src/hooks_module.rs	HooksModule.operation_scopes	method	private	3	
 sym	crates/family-go/src/hooks_module.rs	HooksModule.params	method	private	4	
-sym	crates/family-go/src/hooks_module.rs	HooksModule.principal	method	private	4	
+sym	crates/family-go/src/hooks_module.rs	HooksModule.principal	method	private	6	
 sym	crates/family-go/src/hooks_module.rs	HooksModule.proof	method	private	4	The proof a rule reads from the body; no server reads one from another place.
 sym	crates/family-go/src/hooks_module.rs	HooksModule.raw_body	method	private	2	
 sym	crates/family-go/src/hooks_module.rs	HooksModule.requirements	method	private	2	
@@ -311,8 +311,9 @@ sym	crates/family-go/src/hooks_module.rs	RESOLVED_SCOPE	constant	private
 sym	crates/family-go/src/hooks_module.rs	asked_fields	function	pub(crate)		The fields of what each hook is asked with, by the name of its request, for the code that asks it.
 sym	crates/family-go/src/hooks_module.rs	hooks_module	function	pub		The file `hooks.go` of `package`: the interface `Hooks`, then what each of its methods is asked.
 sym	crates/family-go/src/hooks_module.rs	identity_denial_codes	function	pub(crate)	2	The codes the hook of the identity `id` denies with: those its operations declare, or else the api's own when each of them makes a guest ...
-sym	crates/family-go/src/hooks_module.rs	member	function	private	23	A member whose comment is its name, then `comment`.
+sym	crates/family-go/src/hooks_module.rs	member	function	private	24	A member whose comment is its name, then `comment`.
 sym	crates/family-go/src/hooks_module.rs	operation_member	function	private	5	
+sym	crates/family-go/src/hooks_module.rs	principal_member	function	private		The member that gives a hook its caller.
 sym	crates/family-go/src/hooks_module.rs	with_text	function	private	3	
 file	crates/family-go/src/lib.rs	The Go server library the echo and gin targets share: the names of an api's package, its types, and the layout of the source it writes.
 sym	crates/family-go/src/lib.rs	aligned_rows	module	private		

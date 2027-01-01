@@ -3,10 +3,10 @@
 
 use indexmap::IndexMap;
 use seampact_code_model::{
-    AccessPresence, RequirementMember, RequirementName, api_unauthenticated_codes, identity_of,
-    is_nullable, principal_facts, refuse_other_scopes, refuse_scope_sources,
-    refuse_several_principals, requirement_declarations, right_asks, scope_ids, scope_presences,
-    subject_presence, unauthenticated_codes,
+    AccessPresence, RequirementMember, RequirementName, api_unauthenticated_codes,
+    asked_caller_presence, identity_of, is_nullable, principal_facts, refuse_other_scopes,
+    refuse_scope_sources, refuse_several_principals, requirement_declarations, right_asks,
+    scope_ids, scope_presences, subject_presence, unauthenticated_codes,
 };
 use seampact_ir::{
     ContractIr, Docs, Identity, Operation, ProofPlacement, Requirement, Right, RightSubject, Rule,
@@ -197,6 +197,23 @@ struct HooksModule<'module, 'run> {
 struct Caller {
     type_name: String,
     presence: AccessPresence,
+}
+
+/// The member that gives a hook its caller.
+fn principal_member(caller: Caller) -> AskedMember {
+    let (pointer, comment) = match caller.presence {
+        AccessPresence::Always => ("", "is the caller."),
+        AccessPresence::Sometimes => ("*", "is the caller, nil for a guest."),
+    };
+    let principal = member(
+        PRINCIPAL_FIELD,
+        "principal",
+        format!("{pointer}{SCHEMAS_PACKAGE}.{}", caller.type_name),
+        MemberDisplay::Redacted,
+        comment,
+    );
+
+    principal.given(caller.presence)
 }
 
 // A hook `GoNames` lacks was refused there.
@@ -404,7 +421,14 @@ impl<'run> HooksModule<'_, 'run> {
         let has_params = AccessPresence::always_if(asks.iter().all(|ask| ask.has_params));
         let mut members = vec![operation_member()];
 
-        members.extend(self.principal("right", id, &asked.operations, &at));
+        let caller = self.caller("right", id, &asked.operations, &at);
+
+        members.extend(caller.map(|caller| {
+            principal_member(Caller {
+                presence: asked_caller_presence(self.ir, &asks),
+                ..caller
+            })
+        }));
         members.extend(self.params(asked, has_params));
 
         match &right.subject {
@@ -572,21 +596,7 @@ impl<'run> HooksModule<'_, 'run> {
         operations: &[&Operation],
         at: &IrLocation,
     ) -> Option<AskedMember> {
-        let caller = self.caller(kind, id, operations, at)?;
-        let (pointer, comment) = match caller.presence {
-            AccessPresence::Always => ("", "is the caller."),
-            AccessPresence::Sometimes => ("*", "is the caller, nil for a guest."),
-        };
-
-        let principal = member(
-            PRINCIPAL_FIELD,
-            "principal",
-            format!("{pointer}{SCHEMAS_PACKAGE}.{}", caller.type_name),
-            MemberDisplay::Redacted,
-            comment,
-        );
-
-        Some(principal.given(caller.presence))
+        self.caller(kind, id, operations, at).map(principal_member)
     }
 
     /// The caller of `operations`, which ask the declaration `id` of the `kind` given; none when they are all public.

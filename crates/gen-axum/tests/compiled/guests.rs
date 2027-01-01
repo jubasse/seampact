@@ -132,7 +132,7 @@ impl TasksOptionalAuthHooks for Hooks {
         &self,
         request: DecideRightSecret<'_>,
     ) -> Decision<RightSecretDenial> {
-        self.hear(format!("secret for {}", asker(request.principal)));
+        self.hear(format!("secret for {}", asker(Some(request.principal))));
 
         Decision::Allow
     }

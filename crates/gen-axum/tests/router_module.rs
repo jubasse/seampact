@@ -1584,3 +1584,17 @@ fn the_members_of_the_api_the_router_writes_nothing_of_are_refused_by_name() -> 
 
     Ok(())
 }
+
+#[test]
+fn a_right_no_guest_is_asked_for_always_has_a_caller() -> TestResult {
+    let hooks = generated_file(&welcome_ir()?, "hooks.rs")?;
+    let question = hooks
+        .split("pub struct DecideRightSecret<")
+        .nth(1)
+        .and_then(|rest| rest.split('}').next())
+        .ok_or("the hooks have no question for the right `secret`")?;
+
+    assert!(question.contains("pub principal: &'request "), "{question}");
+
+    Ok(())
+}

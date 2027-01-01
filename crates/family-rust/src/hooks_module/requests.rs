@@ -1,8 +1,8 @@
 //! What each hook is asked: a struct that borrows from the request.
 
 use seampact_code_model::{
-    AccessPresence, RequirementName, is_nullable, refuse_other_scopes, refuse_scope_sources,
-    refuse_several_principals, right_asks, scope_ids, subject_presence,
+    AccessPresence, RequirementName, asked_caller_presence, is_nullable, refuse_other_scopes,
+    refuse_scope_sources, refuse_several_principals, right_asks, scope_ids, subject_presence,
 };
 use seampact_ir::{
     Identity, Operation, ProofPlacement, Requirement, Right, RightSubject, Rule, RuleProof, Scheme,
@@ -12,6 +12,7 @@ use seampact_plan::server_forms::Delivery;
 use seampact_target::IrLocation;
 
 use super::HooksModule;
+use crate::access_types::PrincipalType;
 use crate::access_types::{ScopeUse, optional_unless_always};
 use crate::rust_names::HookMethodNames;
 use crate::rust_types::TEXT;
@@ -54,6 +55,12 @@ impl HookRequestField {
     #[must_use]
     pub fn name(&self) -> &str {
         &self.name
+    }
+
+    /// Whether the question always has its value.
+    #[must_use]
+    pub fn is_always_there(&self) -> bool {
+        self.presence == AccessPresence::Always
     }
 
     /// Whether its value is a text the request lends.
@@ -291,7 +298,13 @@ impl<'run> HooksModule<'run> {
         let asks = right_asks(self.ir, id);
         let mut request = self.request(format!("Does the caller have the right `{id}`?"));
 
-        self.add_principal(&mut request, "right", id, &asked.operations, &at);
+        let caller = self.access.principal(&asked.operations, self.refusals);
+        let asked_caller = caller.map(|caller| PrincipalType {
+            presence: asked_caller_presence(self.ir, &asks),
+            ..caller
+        });
+
+        self.add_caller(&mut request, "right", id, asked_caller, &at);
 
         let has_params = AccessPresence::always_if(asks.iter().all(|ask| ask.has_params));
 
@@ -376,7 +389,20 @@ impl<'run> HooksModule<'run> {
         operations: &[&Operation],
         at: &IrLocation,
     ) {
-        let Some(principal) = self.access.principal(operations, self.refusals) else {
+        let principal = self.access.principal(operations, self.refusals);
+
+        self.add_caller(request, kind, id, principal, at);
+    }
+
+    fn add_caller(
+        &mut self,
+        request: &mut HookRequest,
+        kind: &str,
+        id: &str,
+        principal: Option<PrincipalType>,
+        at: &IrLocation,
+    ) {
+        let Some(principal) = principal else {
             return;
         };
 

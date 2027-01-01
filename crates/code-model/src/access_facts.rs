@@ -18,5 +18,6 @@ pub use presence::{
     scope_presences,
 };
 pub use right_asks::{
-    RightAsk, refuse_other_scopes, refuse_scope_sources, right_asks, subject_presence,
+    RightAsk, asked_caller_presence, refuse_other_scopes, refuse_scope_sources, right_asks,
+    subject_presence,
 };
