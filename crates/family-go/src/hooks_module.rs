@@ -200,7 +200,7 @@ struct Caller {
 }
 
 /// The member that gives a hook its caller.
-fn principal_member(caller: Caller) -> AskedMember {
+fn principal_member(caller: &Caller) -> AskedMember {
     let (pointer, comment) = match caller.presence {
         AccessPresence::Always => ("", "is the caller."),
         AccessPresence::Sometimes => ("*", "is the caller, nil for a guest."),
@@ -424,7 +424,7 @@ impl<'run> HooksModule<'_, 'run> {
         let caller = self.caller("right", id, &asked.operations, &at);
 
         members.extend(caller.map(|caller| {
-            principal_member(Caller {
+            principal_member(&Caller {
                 presence: asked_caller_presence(self.ir, &asks),
                 ..caller
             })
@@ -596,7 +596,8 @@ impl<'run> HooksModule<'_, 'run> {
         operations: &[&Operation],
         at: &IrLocation,
     ) -> Option<AskedMember> {
-        self.caller(kind, id, operations, at).map(principal_member)
+        self.caller(kind, id, operations, at)
+            .map(|caller| principal_member(&caller))
     }
 
     /// The caller of `operations`, which ask the declaration `id` of the `kind` given; none when they are all public.

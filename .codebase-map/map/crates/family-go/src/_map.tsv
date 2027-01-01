@@ -288,7 +288,7 @@ sym	crates/family-go/src/hooks_module.rs	HOOKS_INTERFACE	constant	pub(crate)		Th
 sym	crates/family-go/src/hooks_module.rs	Hook	struct	private		A method of the interface.
 sym	crates/family-go/src/hooks_module.rs	Hook.write_method	method	private	2	
 sym	crates/family-go/src/hooks_module.rs	HooksModule	struct	private	3	
-sym	crates/family-go/src/hooks_module.rs	HooksModule.caller	method	private	21	The caller of `operations`, which ask the declaration `id` of the `kind` given; none when they are all public.
+sym	crates/family-go/src/hooks_module.rs	HooksModule.caller	method	private	22	The caller of `operations`, which ask the declaration `id` of the `kind` given; none when they are all public.
 sym	crates/family-go/src/hooks_module.rs	HooksModule.credentials	method	private	2	
 sym	crates/family-go/src/hooks_module.rs	HooksModule.decision	method	private	3	
 sym	crates/family-go/src/hooks_module.rs	HooksModule.error_types	method	private	5	The types of the errors of `codes`.
