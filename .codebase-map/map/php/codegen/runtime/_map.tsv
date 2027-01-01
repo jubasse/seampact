@@ -189,6 +189,7 @@ sym	php/codegen/runtime/FieldRights.php	FieldRights.STRIP	constant	private
 sym	php/codegen/runtime/FieldRights.php	FieldRights.WILDCARD	constant	private		
 sym	php/codegen/runtime/FieldRights.php	FieldRights.__construct	method	private		
 sym	php/codegen/runtime/FieldRights.php	FieldRights.allowed	method	private	2	
+sym	php/codegen/runtime/FieldRights.php	FieldRights.asksOnOutput	method	public		Whether the operation can leave a member out of its reply by right.
 sym	php/codegen/runtime/FieldRights.php	FieldRights.bodyObjects	method	private	2	The objects an input pointer starts at: the body, or each object of a list body.
 sym	php/codegen/runtime/FieldRights.php	FieldRights.call	method	private	3	
 sym	php/codegen/runtime/FieldRights.php	FieldRights.holderId	method	private	2	The subject id the holder names; null for a member that is missing or is no id.

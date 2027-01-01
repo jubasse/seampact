@@ -80,6 +80,18 @@ final class FieldRights
         return is_array($body) ? array_merge(...array_map(self::bodyObjects(...), array_values($body))) : [];
     }
 
+    /** Whether the operation can leave a member out of its reply by right. */
+    public static function asksOnOutput(BoundaryState $state): bool
+    {
+        foreach (Ir::maps($state->contract->operation($state->operationId), 'fieldRights') as $fieldRight) {
+            if (Ir::string($fieldRight, 'direction') === self::OUTPUT) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /** @param array<array-key, mixed> $response */
     public static function output(BoundaryState $state, array $response, mixed $body): mixed
     {
