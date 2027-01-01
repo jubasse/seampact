@@ -2444,6 +2444,302 @@ func serveImportTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpo
 	return x.Reply(reply)
 }
 
+// access tells who calls reviseTask, then asks its scopes, rights and rules in the order of the contract.
+func (value *ReviseTaskInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	credentials, err := x.RequiredCredentials(identityReviseTask)
+	if err != nil {
+		return err
+	}
+
+	principal, err := hooks.AuthenticateUser(c, AuthenticateUserRequest{
+		Operation:   OperationIDReviseTask,
+		Credentials: credentials,
+	})
+	principal, err = seampact.Answered(principal, err, "api.unauthenticated")
+	if err != nil {
+		return err
+	}
+
+	err = identityReviseTask.CheckPrincipal(principal, func(at seampact.Cursor) { vetUserPrincipal(at) })
+	if err != nil {
+		return err
+	}
+
+	value.Principal = *principal
+
+	issues := new(seampact.Issues)
+	var pathChannelID string
+
+	if member, isPresent := x.Path(issues).Required("channelId"); isPresent {
+		pathChannelID = member.Text(ruleUUID)
+	}
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	resolvedChannel, err := hooks.ResolveChannel(c, ResolveChannelRequest{
+		Operation: OperationIDReviseTask,
+		ID:        pathChannelID,
+		Principal: new(value.Principal),
+	})
+	resolvedChannel, err = seampact.Answered(resolvedChannel, err, "api.not_found")
+	if err != nil {
+		return err
+	}
+
+	value.Scopes.Channel = *resolvedChannel
+
+	var pathTaskID string
+
+	if member, isPresent := x.Path(issues).Required("taskId"); isPresent {
+		pathTaskID = member.Text(ruleUUID)
+	}
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	decision, err := hooks.DecideRightTasksUpdate(c, DecideRightTasksUpdateRequest{
+		Operation: OperationIDReviseTask,
+		Principal: value.Principal,
+		SubjectID: pathTaskID,
+		Channel:   value.Scopes.Channel,
+	})
+	if err = seampact.Decide(decision, err, "api.forbidden", "api.not_found"); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+// check reads the input of reviseTask for its handler, or refuses the request with all its issues. It follows access.
+func (value *ReviseTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	version, err := x.SentVersion()
+	if err != nil {
+		return err
+	}
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	value.Headers.IfMatch = version
+
+	if sendsMember(x, "effort") {
+		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
+			Operation: OperationIDReviseTask,
+			Principal: value.Principal,
+			SubjectID: new(value.Path.TaskID),
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldInput},
+		})
+		if err = seampact.DecideField("/effort", decision, err, "api.forbidden"); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+// claim takes the client's key of reviseTask, or is true with the reply of the first request with this key. It follows check.
+func (value *ReviseTaskInput) claim(x *seampact.Exchange, store seampact.IdempotencyStore) (seampact.StoredResponse, bool, error) {
+	return x.Claim(store, seampact.Caller{Identity: "user", Principal: value.Principal})
+}
+
+// applyRules asks the app's own rules of the input of reviseTask, each with a copy of its part. It is the last step.
+func (value *ReviseTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.ReviseTask.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
+	}
+
+	if rule := rules.ReviseTask.Headers; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InHeader, rule, value.Headers); err != nil {
+			return err
+		}
+	}
+
+	if rule := rules.ReviseTask.Body; rule != nil {
+		body := value.Body
+		body = cloneUpdateTask(body)
+
+		if err := x.ApplyRule(issues, seampact.InBody, rule, body); err != nil {
+			return err
+		}
+	}
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
+// serveReviseTask answers reviseTask: the steps in the order of the contract, then the handler and its reply.
+func serveReviseTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	var input ReviseTaskInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if replay, isReplay, err := input.claim(x, store); isReplay || err != nil {
+		return replay, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.ReviseTask(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"reviseTask\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.reviseTaskResult(x)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
+}
+
+// access tells who calls readTask, then asks its scopes, rights and rules in the order of the contract.
+func (value *ReadTaskInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	credentials, err := x.RequiredCredentials(identityReadTask)
+	if err != nil {
+		return err
+	}
+
+	principal, err := hooks.AuthenticateUser(c, AuthenticateUserRequest{
+		Operation:   OperationIDReadTask,
+		Credentials: credentials,
+	})
+	principal, err = seampact.Answered(principal, err, "api.unauthenticated")
+	if err != nil {
+		return err
+	}
+
+	err = identityReadTask.CheckPrincipal(principal, func(at seampact.Cursor) { vetUserPrincipal(at) })
+	if err != nil {
+		return err
+	}
+
+	value.Principal = *principal
+
+	issues := new(seampact.Issues)
+	var pathChannelID string
+
+	if member, isPresent := x.Path(issues).Required("channelId"); isPresent {
+		pathChannelID = member.Text(ruleUUID)
+	}
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	resolvedChannel, err := hooks.ResolveChannel(c, ResolveChannelRequest{
+		Operation: OperationIDReadTask,
+		ID:        pathChannelID,
+		Principal: new(value.Principal),
+	})
+	resolvedChannel, err = seampact.Answered(resolvedChannel, err, "api.not_found")
+	if err != nil {
+		return err
+	}
+
+	value.Scopes.Channel = *resolvedChannel
+
+	return nil
+}
+
+// check reads the input of readTask for its handler, or refuses the request with all its issues. It follows access.
+func (value *ReadTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of readTask, each with a copy of its part. It is the last step.
+func (value *ReadTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.ReadTask.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
+	}
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
+// serveReadTask answers readTask: the steps in the order of the contract, then the handler and its reply.
+func serveReadTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
+	var input ReadTaskInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.ReadTask(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"readTask\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.readTaskResult(x)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
+}
+
 // sendsMember tells whether the body has the member name, a null included, or one of its items does when it is a list.
 func sendsMember(x *seampact.Exchange, name string) bool {
 	// The body is checked already: these issues are of the values that are no object or no list.

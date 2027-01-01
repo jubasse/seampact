@@ -9,7 +9,7 @@ use crate::go_literal::string_literal;
 use crate::go_writer::GoWriter;
 use crate::hooks_module::HOOKS_INTERFACE;
 use crate::operation_names::{INPUT_RULES_TYPE, OperationNames};
-use crate::operations_module::result_method;
+use crate::operations_module::{links_to_successor, result_method};
 use crate::steps_module::cache_headers::write_cache_headers;
 
 const INPUT: &str = "input";
@@ -102,8 +102,15 @@ fn write_handler_call(operation: &Operation, names: &OperationNames, body: &mut 
         ));
     });
     body.blank_line();
+
+    let exchange = if links_to_successor(operation) {
+        "x"
+    } else {
+        ""
+    };
+
     body.line(&format!(
-        "reply, err := result.{}()",
+        "reply, err := result.{}({exchange})",
         result_method(&names.result)
     ));
     write_return_on_error(body);

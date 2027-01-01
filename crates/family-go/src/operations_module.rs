@@ -1,8 +1,10 @@
 //! The file of what the handler of each operation receives and answers: its input, a struct per part of the request, and
 //! its successes behind a sealed interface.
 
+mod derived_headers;
 mod results;
 
+pub(crate) use self::derived_headers::{derived_headers, links_to_successor};
 pub(crate) use self::results::result_method;
 
 use seampact_code_model::{access_identity, principal_schema};
@@ -11,7 +13,7 @@ use seampact_plan::server_forms::{
     Delivery, Refusals, handler_headers, is_signed, param_location, refuse_restricted_sort_keys,
     refuse_stripped_fields,
 };
-use seampact_target::IrLocation;
+use seampact_target::{IrLocation, TargetFailure};
 
 use crate::check_functions::CheckFunctions;
 use crate::clone_functions::CloneFunctions;
@@ -35,21 +37,28 @@ pub struct ServerPackage<'run> {
     pub schemas_path: &'run str,
 }
 
-/// The file `operations.go` of `package`, in the order of the contract's operations.
+/// The file `operations.go` of `package`, in the order of the contract's operations, whose routes are served under
+/// `mount`.
 ///
 /// The functions its methods call come from `clones` and `checks`, which the caller writes in a file of the package. A
 /// form this library does not write is refused through `refusals`.
-#[must_use]
+///
+/// # Errors
+///
+/// [`TargetFailure::Internal`] for the date of a deprecation that has no year, month and day.
 pub fn operations_module<'run>(
     ir: &'run ContractIr,
     names: &'run GoNames,
     package: ServerPackage<'run>,
+    mount: &str,
     clones: &mut CloneFunctions<'run>,
     checks: &mut CheckFunctions<'run>,
     refusals: &mut Refusals,
-) -> String {
+) -> Result<String, TargetFailure> {
     let mut module = OperationsModule {
         ir,
+        names,
+        mount,
         types: GoTypes::beside_schemas(ir, names, package.schemas_path),
         schemas_path: package.schemas_path,
         sensitive: SensitiveSchemas::of(ir),
@@ -71,7 +80,7 @@ pub fn operations_module<'run>(
         // A name `GoNames` lacks was refused there.
         if let Some(operation_names) = names.operations.get(operation.id.as_str()) {
             module.input(operation, operation_names, &at);
-            module.results(operation, operation_names, &at);
+            module.results(operation, operation_names, &at)?;
         }
     }
 
@@ -81,11 +90,18 @@ pub fn operations_module<'run>(
         ir.api.id.as_str()
     );
 
-    go_file(package.name, &[comment], &module.imports, module.writer)
+    Ok(go_file(
+        package.name,
+        &[comment],
+        &module.imports,
+        module.writer,
+    ))
 }
 
 struct OperationsModule<'module, 'run> {
     ir: &'run ContractIr,
+    names: &'run GoNames,
+    mount: &'module str,
     types: GoTypes<'run>,
     schemas_path: &'run str,
     sensitive: SensitiveSchemas<'run>,

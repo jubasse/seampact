@@ -118,6 +118,18 @@ type ImportTasksInputRules struct {
 	Body    func(ctx context.Context, body []schemas.CreateTask) ([]seampact.Violation, error)
 }
 
+// ReviseTaskInputRules are the app's own rules of reviseTask, none for a part left nil.
+type ReviseTaskInputRules struct {
+	Path    func(ctx context.Context, path ReviseTaskPath) ([]seampact.Violation, error)
+	Headers func(ctx context.Context, headers ReviseTaskHeaders) ([]seampact.Violation, error)
+	Body    func(ctx context.Context, body schemas.UpdateTask) ([]seampact.Violation, error)
+}
+
+// ReadTaskInputRules are the app's own rules of readTask, none for a part left nil.
+type ReadTaskInputRules struct {
+	Path func(ctx context.Context, path ReadTaskPath) ([]seampact.Violation, error)
+}
+
 // InputRules are the app's own rules of the api tasks, by operation.
 type InputRules struct {
 	ArchiveTask       ArchiveTaskInputRules
@@ -138,4 +150,6 @@ type InputRules struct {
 	UpdateTask        UpdateTaskInputRules
 	DiscardDraft      DiscardDraftInputRules
 	ImportTasks       ImportTasksInputRules
+	ReviseTask        ReviseTaskInputRules
+	ReadTask          ReadTaskInputRules
 }

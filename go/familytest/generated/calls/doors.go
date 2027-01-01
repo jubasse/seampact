@@ -26,7 +26,7 @@ func newProblems(generator string, handlers Handlers, hooks Hooks, store seampac
 	}
 
 	if seampact.IsNil(store) {
-		problems = append(problems, errors.New("api \"tasks\": Options.IdempotencyStore is nil, which a retry of archiveTask, assignTask, createTask, deleteDraft, purgeTask, updatePreferences, updateTask, discardDraft, importTasks needs: set it to the app's seampact.IdempotencyStore"))
+		problems = append(problems, errors.New("api \"tasks\": Options.IdempotencyStore is nil, which a retry of archiveTask, assignTask, createTask, deleteDraft, purgeTask, updatePreferences, updateTask, discardDraft, importTasks, reviseTask needs: set it to the app's seampact.IdempotencyStore"))
 	}
 
 	return problems
@@ -1092,4 +1092,101 @@ func ServeImportTasks(c *http.Request, x *seampact.Exchange, handlers Handlers, 
 // ReplyImportTasksResult is the reply of a ImportTasksResult.
 func ReplyImportTasksResult(result ImportTasksResult) (seampact.Reply, error) {
 	return result.importTasksResult()
+}
+
+// ReadReviseTaskInput reads the ReviseTaskInput of a request.
+func ReadReviseTaskInput(x *seampact.Exchange, issues *seampact.Issues) ReviseTaskInput {
+	var input ReviseTaskInput
+
+	input.read(x, issues)
+
+	return input
+}
+
+// AccessReviseTaskInput is the ReviseTaskInput of a request once the hooks let its caller through.
+func AccessReviseTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ReviseTaskInput, error) {
+	var input ReviseTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckReviseTaskInput is the ReviseTaskInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckReviseTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (ReviseTaskInput, *seampact.StoredResponse, error) {
+	input, err := AccessReviseTaskInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	replay, isReplay, err := input.claim(x, store)
+	if err != nil {
+		return input, nil, err
+	}
+
+	if isReplay {
+		return input, &replay, nil
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeReviseTask is the reply of ReviseTask to a request.
+func ServeReviseTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveReviseTask(c, x, handlers, hooks, store, rules)
+}
+
+// ReadReadTaskInput reads the ReadTaskInput of a request.
+func ReadReadTaskInput(x *seampact.Exchange, issues *seampact.Issues) ReadTaskInput {
+	var input ReadTaskInput
+
+	input.read(x, issues)
+
+	return input
+}
+
+// AccessReadTaskInput is the ReadTaskInput of a request once the hooks let its caller through.
+func AccessReadTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ReadTaskInput, error) {
+	var input ReadTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckReadTaskInput is the ReadTaskInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckReadTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (ReadTaskInput, *seampact.StoredResponse, error) {
+	input, err := AccessReadTaskInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeReadTask is the reply of ReadTask to a request.
+func ServeReadTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveReadTask(c, x, handlers, hooks, rules)
 }

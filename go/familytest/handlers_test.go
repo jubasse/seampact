@@ -100,6 +100,14 @@ func (tasksHandlers) PurgeTask(context.Context, calls.PurgeTaskInput) (calls.Pur
 	return nil, errNotServed
 }
 
+func (tasksHandlers) ReadTask(context.Context, calls.ReadTaskInput) (calls.ReadTaskResult, error) {
+	return nil, errNotServed
+}
+
+func (tasksHandlers) ReviseTask(context.Context, calls.ReviseTaskInput) (calls.ReviseTaskResult, error) {
+	return nil, errNotServed
+}
+
 func (tasksHandlers) SearchTasks(context.Context, calls.SearchTasksInput) (calls.SearchTasksResult, error) {
 	return nil, errNotServed
 }

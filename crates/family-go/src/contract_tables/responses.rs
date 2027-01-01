@@ -2,7 +2,7 @@
 
 use seampact_ir::{CallerKind, Operation, Response, ResponseShape};
 use seampact_plan::bodies::{AbsentRendering, success_envelope};
-use seampact_plan::headers::{ResponseHeaderEntry, response_header_entries};
+use seampact_plan::headers::ResponseHeaderEntry;
 use seampact_plan::is_answered_by_boundary;
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -10,6 +10,7 @@ use super::ContractTables;
 use super::templates::template_literal;
 use crate::go_literal::string_literal;
 use crate::go_value::keyed_value;
+use crate::operations_module::derived_headers;
 
 impl ContractTables<'_, '_> {
     /// The value of each success of `operation`; a 304 is left out, since the runtime derives it.
@@ -114,17 +115,7 @@ impl ContractTables<'_, '_> {
         response: &Response,
         at: &IrLocation,
     ) -> Result<Vec<String>, TargetFailure> {
-        let mut unrendered = Vec::new();
-        let headers = response_header_entries(
-            self.ir,
-            operation,
-            response,
-            at,
-            self.mount,
-            &mut unrendered,
-        )?;
-
-        self.refusals.add_at_free_places(unrendered);
+        let headers = derived_headers(self.ir, operation, response, at, self.mount, self.refusals)?;
 
         Ok(headers
             .iter()

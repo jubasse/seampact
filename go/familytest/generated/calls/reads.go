@@ -541,6 +541,64 @@ func (value *ImportTasksInput) read(x *seampact.Exchange, issues *seampact.Issue
 	}
 }
 
+// read checks a request of reviseTask and converts it, all its issues at once.
+func (value *ReviseTaskInput) read(x *seampact.Exchange, issues *seampact.Issues) {
+	path := x.Path(issues)
+
+	if member, isPresent := path.Required("channelId"); isPresent {
+		value.Path.ChannelID = member.Text(ruleUUID)
+	}
+
+	if member, isPresent := path.Required("taskId"); isPresent {
+		value.Path.TaskID = member.Text(ruleUUID)
+	}
+
+	x.Query(issues).RefuseUnknown()
+
+	headers := x.Headers(issues)
+
+	if member, isPresent := headers.Optional("authorization"); isPresent {
+		_ = member.Text()
+	}
+
+	if member, isPresent := headers.Optional("x-csrf-token"); isPresent {
+		_ = member.Text()
+	}
+
+	if member, isPresent := headers.Required("idempotency-key"); isPresent {
+		value.Headers.IdempotencyKey = member.Text()
+	}
+
+	if member, isPresent := headers.Required("if-match"); isPresent {
+		value.Headers.IfMatch = member.Text()
+	}
+
+	if sent, isPresent := x.RequiredBody(issues); isPresent {
+		value.Body = readUpdateTask(sent)
+	}
+}
+
+// read checks a request of readTask and converts it, all its issues at once.
+func (value *ReadTaskInput) read(x *seampact.Exchange, issues *seampact.Issues) {
+	path := x.Path(issues)
+
+	if member, isPresent := path.Required("channelId"); isPresent {
+		value.Path.ChannelID = member.Text(ruleUUID)
+	}
+
+	if member, isPresent := path.Required("taskId"); isPresent {
+		value.Path.TaskID = member.Text(ruleUUID)
+	}
+
+	x.Query(issues).RefuseUnknown()
+
+	headers := x.Headers(issues)
+
+	if member, isPresent := headers.Optional("authorization"); isPresent {
+		_ = member.Text()
+	}
+}
+
 var ruleUUID = seampact.UUID()
 
 var ruleMinLength1 = seampact.MinLength(1)

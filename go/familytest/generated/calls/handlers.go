@@ -81,6 +81,16 @@ type TasksEndpoints interface {
 
 	// ImportTasks is the handler of importTasks.
 	ImportTasks(ctx context.Context, in ImportTasksInput) (ImportTasksResult, error)
+
+	// ReviseTask is the handler of reviseTask.
+	//
+	// Deprecated.
+	ReviseTask(ctx context.Context, in ReviseTaskInput) (ReviseTaskResult, error)
+
+	// ReadTask is the handler of readTask.
+	//
+	// Deprecated.
+	ReadTask(ctx context.Context, in ReadTaskInput) (ReadTaskResult, error)
 }
 
 // Handlers holds the handler of every operation of the api tasks.

@@ -6,9 +6,10 @@ use seampact_plan::server_forms::{
     FORMAT_DATE_TIME, refuse_header_type, refuse_missing_body, refuse_server_header,
     refuse_unwritten_media, refuse_unwritten_shape,
 };
-use seampact_target::IrLocation;
+use seampact_target::{IrLocation, TargetFailure};
 
 use super::OperationsModule;
+use super::derived_headers::links_to_successor;
 use crate::doc_comment::declaration_comment;
 use crate::go_literal::string_literal;
 use crate::go_types::RUNTIME_PACKAGE;
@@ -21,7 +22,7 @@ use crate::value_walk::{Place, VALUE};
 const HTTP_PACKAGE: &str = "net/http";
 const TEXT_CONVERSION_PACKAGE: &str = "strconv";
 /// The receiver of each method of a response.
-const RESPONSE: &str = "r";
+pub(super) const RESPONSE: &str = "r";
 const RETURN_TYPES: &str = "(seampact.Reply, error)";
 
 /// What a reply holds of the contract's type `item`.
@@ -44,9 +45,14 @@ impl<'run> OperationsModule<'_, 'run> {
         operation: &'run Operation,
         names: &'run OperationNames,
         at: &IrLocation,
-    ) {
+    ) -> Result<(), TargetFailure> {
         let result = &names.result;
-        let method = format!("{}()", result_method(result));
+        let parameter = if links_to_successor(operation) {
+            "x *seampact.Exchange"
+        } else {
+            ""
+        };
+        let method = format!("{}({parameter})", result_method(result));
 
         self.imports.module(RUNTIME_PACKAGE);
         self.writer.blank_line();
@@ -64,9 +70,11 @@ impl<'run> OperationsModule<'_, 'run> {
             if let Some(response_names) = names.responses.get(&response.status) {
                 let response_at = at.below_index("responses", index);
 
-                self.response(operation, response, response_names, &method, &response_at);
+                self.response(operation, response, response_names, &method, &response_at)?;
             }
         }
+
+        Ok(())
     }
 
     fn response(
@@ -76,7 +84,7 @@ impl<'run> OperationsModule<'_, 'run> {
         names: &ResponseNames,
         method: &str,
         at: &IrLocation,
-    ) {
+    ) -> Result<(), TargetFailure> {
         let body = self.reply_body(response, at);
         let mut members = Vec::with_capacity(names.headers.len() + 1);
 
@@ -109,6 +117,8 @@ impl<'run> OperationsModule<'_, 'run> {
             }
         }
 
+        self.write_derived_headers(operation, response, at, &mut written_headers)?;
+
         let type_name = &names.type_name;
         let status = response.status;
         let sentence = format!("{type_name} is the {status} of {}.", operation.id);
@@ -135,6 +145,8 @@ impl<'run> OperationsModule<'_, 'run> {
         if !checks.is_empty() {
             self.check_method(type_name, &checks);
         }
+
+        Ok(())
     }
 
     /// What `response` holds; none for an empty one, and for a form that is refused.
@@ -286,7 +298,7 @@ impl<'run> OperationsModule<'_, 'run> {
         } else {
             "nil".to_owned()
         };
-        let receiver = if has_body || !headers.is_empty() {
+        let receiver = if has_body || headers.contains(&format!("{RESPONSE}.")) {
             format!("{RESPONSE} {type_name}")
         } else {
             type_name.to_owned()

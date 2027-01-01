@@ -30,6 +30,8 @@ const PACKAGE: ServerPackage<'static> = ServerPackage {
 };
 
 /// A framework whose context is the request itself.
+const MOUNT: &str = "/api";
+
 const FRAMEWORK: GoFramework<'static> = GoFramework {
     context_type: "*http.Request",
     context_package: GoPackage::Standard("net/http"),
@@ -55,8 +57,15 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
     let names = go_names(ir, &mut refusals)?;
     let mut clones = CloneFunctions::new(ir, &names, PACKAGE.schemas_path);
     let mut checks = CheckFunctions::new(ir, &names, PACKAGE.schemas_path);
-    let operations =
-        operations_module(ir, &names, PACKAGE, &mut clones, &mut checks, &mut refusals);
+    let operations = operations_module(
+        ir,
+        &names,
+        PACKAGE,
+        MOUNT,
+        &mut clones,
+        &mut checks,
+        &mut refusals,
+    )?;
     let mut files = Printed {
         doors: String::new(),
         reads: String::new(),
@@ -71,7 +80,7 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
             ir,
             &names,
             PACKAGE,
-            "/api",
+            MOUNT,
             &FrameworkRouteCheck::DEFAULT,
             &mut refusals,
         )?,
@@ -179,7 +188,19 @@ fn doors(
         });
     }
 
-    for operation in names.operations.values() {
+    let successors: Vec<&str> = ir
+        .operations
+        .iter()
+        .filter(|operation| {
+            operation
+                .deprecated
+                .as_ref()
+                .is_some_and(|it| it.successor.is_some())
+        })
+        .map(|operation| operation.id.as_str())
+        .collect();
+
+    for (id, operation) in &names.operations {
         input_doors(operation, steps, &mut writer);
         serve_door(operation, steps, &mut writer);
 
@@ -187,12 +208,15 @@ fn doors(
         let (first, others) = result.split_at_checked(1).unwrap_or((result, ""));
         let method = format!("{}{others}", first.to_lowercase());
 
-        writer.blank_line();
-        writer.line(&format!("// Reply{result} is the reply of a {result}."));
-        writer.block(
-            &format!("func Reply{result}(result {result}) (seampact.Reply, error)"),
-            |body| body.line(&format!("return result.{method}()")),
-        );
+        // A link to a successor needs the exchange of a request, which the door of `serve` has.
+        if !successors.contains(&id.as_str()) {
+            writer.blank_line();
+            writer.line(&format!("// Reply{result} is the reply of a {result}."));
+            writer.block(
+                &format!("func Reply{result}(result {result}) (seampact.Reply, error)"),
+                |body| body.line(&format!("return result.{method}()")),
+            );
+        }
 
         for part in [&operation.path, &operation.query, &operation.headers] {
             let Some(part) = part else { continue };
@@ -570,6 +594,54 @@ fn cache_for_each_caller(document: &mut Value) -> TestResult {
     Ok(())
 }
 
+/// Adds `reviseTask` and `readTask`, copies of `updateTask` and `getTask` whose version is in the headers `If-Match` and
+/// `ETag`. Both are deprecated as `legacyNote` is, each for the operation it copies; the read is cached with an `ETag`.
+fn add_versioned_copies(document: &mut Value) -> TestResult {
+    let mut legacy_note = Value::Null;
+    let mut concurrency = Value::Null;
+
+    reference_ir_with("tasksResponses", |responses| {
+        legacy_note = operation_mut(responses, "legacyNote")?.clone();
+        concurrency = operation_mut(responses, "updateNote")?["concurrency"].clone();
+
+        Ok(())
+    })?;
+
+    *json_at_mut(&mut concurrency, "/field")? = json!("version");
+
+    for (id, copied, last_segment) in [
+        ("reviseTask", "updateTask", "revise"),
+        ("readTask", "getTask", "read"),
+    ] {
+        let mut copy = operation_mut(document, copied)?.clone();
+        let mut deprecated = json_at_mut(&mut legacy_note, "/deprecated")?.clone();
+
+        *json_at_mut(&mut deprecated, "/successor/api")? = json!("tasks");
+        *json_at_mut(&mut deprecated, "/successor/id")? = json!(copied);
+        *json_at_mut(&mut copy, "/id")? = json!(id);
+        *json_at_mut(&mut copy, "/name/segments")? = json!([last_segment, "task"]);
+        *json_at_mut(&mut copy, "/path")? = json!(format!(
+            "/v1/channels/{{channelId}}/tasks/{{taskId}}/{last_segment}"
+        ));
+        copy = with_members(copy, &json!({ "deprecated": deprecated }));
+        json_items_at_mut(&mut copy, "/responses/0/headers")?
+            .extend(json_items_at_mut(&mut legacy_note, "/responses/0/headers")?.clone());
+        json_items_at_mut(document, "/operations")?.push(copy);
+    }
+
+    add_header_version(document, "reviseTask")?;
+    operation_mut(document, "reviseTask")?["concurrency"] = concurrency;
+
+    let cache = operation_mut(document, "getPreferences")?["cache"].clone();
+
+    operation_mut(document, "readTask")?["cache"] = with_members(
+        cache,
+        &json!({ "perCallerKind": [], "vary": [], "etag": true }),
+    );
+
+    Ok(())
+}
+
 /// Writes the items of the reference under `data`, and deprecates its cached operation, whose 304 then leaves out the
 /// deprecation header.
 fn envelope_the_items_and_deprecate_the_cached_operation(document: &mut Value) -> TestResult {
@@ -713,6 +785,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
         clamp_the_limit(document, "listTasks")?;
         accept_null(document, "CreateTask", "effort")?;
         import_tasks(document)?;
+        add_versioned_copies(document)?;
         add_proof(document, "updateTask")?;
         add_proof_beside_a_union(document)?;
         add_empty_variant_to_a_principal(document)?;
@@ -752,7 +825,7 @@ fn an_allowed_route_of_every_method_has_no_method_and_the_others_are_in_upper_ca
         origin: RouteCheckOrigin::Written,
     };
 
-    let contracts = contract_tables(&ir, &names, PACKAGE, "/api", &check, &mut refusals)?;
+    let contracts = contract_tables(&ir, &names, PACKAGE, MOUNT, &check, &mut refusals)?;
 
     assert!(contracts.contains("{Path: \"/docs/**\"},"), "{contracts}");
     assert!(
@@ -951,6 +1024,25 @@ fn the_forms_no_app_needs_yet_are_refused_by_name() -> TestResult {
             "response.shape.unsupported: A 'page' response is not generated by the echo target \
              yet: it waits for an app that needs it.",
         ]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_version_the_answered_item_does_not_hold_is_refused() -> TestResult {
+    let messages = refused(|document| {
+        add_versioned_copies(document)?;
+        *json_at_mut(operation_mut(document, "readTask")?, "/responses/0/body")? =
+            reference("Channel");
+
+        Ok(())
+    })?;
+
+    assert_eq!(messages.len(), 1, "{messages:?}");
+    assert!(
+        messages[0].contains("has no property 'version' to write its ETag from"),
+        "{messages:?}"
     );
 
     Ok(())
