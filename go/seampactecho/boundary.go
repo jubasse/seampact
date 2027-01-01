@@ -4,7 +4,6 @@ package seampactecho
 import (
 	"context"
 	"errors"
-	"fmt"
 	"net/http"
 	"sync/atomic"
 
@@ -12,65 +11,20 @@ import (
 	"github.com/labstack/echo/v5"
 )
 
-const routeNamePrefix = "seampact."
-
 var errAlreadyWritten = errors.New("a hook or a middleware already wrote the response: the contract's reply was dropped")
 
 // Boundary is one api on echo. For generated code.
 type Boundary struct {
-	api      *seampact.API
-	routes   []Route
-	settings Settings
-	checked  atomic.Bool
+	api          *seampact.API
+	routes       []Route
+	settings     Settings
+	isRegistered bool
+	checked      atomic.Bool
 }
 
 // New builds the boundary.
 func New(api *seampact.API, routes []Route, settings Settings) *Boundary {
 	return &Boundary{api: api, routes: routes, settings: settings}
-}
-
-// Register adds one echo route per operation, and HEAD beside each GET.
-func (b *Boundary) Register(router Router) error {
-	var problems []error
-
-	for _, route := range b.routes {
-		problems = append(problems, b.addOperation(router, route)...)
-	}
-
-	return errors.Join(problems...)
-}
-
-func (b *Boundary) addOperation(router Router, route Route) []error {
-	var problems []error
-
-	operation := route.Operation
-	handler := b.handler(route)
-	middleware := b.middlewareOf(operation.ID)
-
-	for _, path := range echoPaths(operation.Request.Template) {
-		for _, method := range methodsOf(operation) {
-			_, err := router.AddRoute(echo.Route{
-				Method:      method,
-				Path:        path,
-				Name:        routeNamePrefix + b.api.ID + "." + operation.ID,
-				Handler:     handler,
-				Middlewares: middleware,
-			})
-			if err != nil {
-				problems = append(problems, fmt.Errorf("api %q: operation %q: %w", b.api.ID, operation.ID, err))
-			}
-		}
-	}
-
-	return problems
-}
-
-func (b *Boundary) middlewareOf(operation string) []echo.MiddlewareFunc {
-	if b.settings.Middleware == nil {
-		return nil
-	}
-
-	return b.settings.Middleware(operation)
 }
 
 func (b *Boundary) handler(route Route) echo.HandlerFunc {
@@ -133,14 +87,4 @@ func (b *Boundary) requestOf(c *echo.Context) seampact.Request {
 	}
 
 	return request
-}
-
-// statusOf reads the status of an echo error, 0 when it has none.
-func statusOf(err error) int {
-	var coder echo.HTTPStatusCoder // not an error type, so errors.AsType refuses it
-	if !errors.As(err, &coder) {
-		return 0
-	}
-
-	return coder.StatusCode()
 }

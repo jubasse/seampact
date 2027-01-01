@@ -81,7 +81,7 @@ func unchecked(settings seampactecho.Settings, routes ...seampactecho.Route) *se
 	return seampactecho.New(api, routes, settings)
 }
 
-// serve registers the boundary on the engine, as after its Check, behind the middleware of the app.
+// serve registers and checks the boundary on the engine, behind the middleware of the app.
 func serve(
 	t *testing.T, boundary *seampactecho.Boundary, engine *echo.Echo, middleware ...echo.MiddlewareFunc,
 ) *httptest.Server {
@@ -93,7 +93,9 @@ func serve(
 		t.Fatal(err)
 	}
 
-	seampactecho.MarkChecked(boundary)
+	if err := boundary.Check(engine); err != nil {
+		t.Fatal(err)
+	}
 
 	return listen(t, engine)
 }

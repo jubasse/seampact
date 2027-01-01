@@ -9,7 +9,7 @@ import (
 	"github.com/labstack/echo/v5"
 )
 
-// Router is what Register needs of *echo.Echo. For generated code.
+// Router is what Register needs of *echo.Echo, and RegisterGroup of *echo.Group. For generated code.
 type Router interface {
 	AddRoute(route echo.Route) (echo.RouteInfo, error)
 }
@@ -49,6 +49,15 @@ func echoPaths(template string) []string {
 	}
 
 	return []string{received, echoSyntax.Replace(decoded)}
+}
+
+func receivedPath(template string) string { return echoPaths(template)[0] }
+
+// decodedPath is the received one again for a path that needs one route.
+func decodedPath(template string) string {
+	paths := echoPaths(template)
+
+	return paths[len(paths)-1]
 }
 
 // isWrittenByGo tells whether Go encodes a decoded path as the template does, which leaves URL.RawPath empty.

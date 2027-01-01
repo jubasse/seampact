@@ -2,16 +2,51 @@ dir	go/seampactecho		seampactecho runs the api that seampact generate writes f..
 file	go/seampactecho/README.md	seampactecho runs the api that seampact generate writes for use: echo on an echo v5 engine.
 file	go/seampactecho/boundary.go	Package seampactecho runs a generated api on echo v5.
 sym	go/seampactecho/boundary.go	Boundary	struct	export	2	Boundary is one api on echo.
-sym	go/seampactecho/boundary.go	Boundary.Register	method	export	2	Register adds one echo route per operation, and HEAD beside each GET.
-sym	go/seampactecho/boundary.go	Boundary.addOperation	method	private	2	
-sym	go/seampactecho/boundary.go	Boundary.handler	method	private	3	
-sym	go/seampactecho/boundary.go	Boundary.middlewareOf	method	private	2	
+sym	go/seampactecho/boundary.go	Boundary.handler	method	private		
 sym	go/seampactecho/boundary.go	Boundary.requestOf	method	private	2	
 sym	go/seampactecho/boundary.go	Boundary.serve	method	private	2	
 sym	go/seampactecho/boundary.go	New	function	export	3	New builds the boundary.
 sym	go/seampactecho/boundary.go	errAlreadyWritten	variable	private		
-sym	go/seampactecho/boundary.go	routeNamePrefix	constant	private		
-sym	go/seampactecho/boundary.go	statusOf	function	private	3	statusOf reads the status of an echo error, 0 when it has none.
+file	go/seampactecho/check.go	
+sym	go/seampactecho/check.go	Boundary.Check	method	export	3	Check refuses, in one error, a contract route this engine lacks or the app replaced, and an app route the contract's config does not allow.
+sym	go/seampactecho/check.go	methodOf	function	private	2	
+sym	go/seampactecho/check.go	mountedRoutes	struct	private	3	mountedRoutes are the routes of an engine, as the Check of one api reads them.
+sym	go/seampactecho/check.go	mountedRoutes.canAnswerUnderABasePath	method	private	3	canAnswerUnderABasePath tells whether echo can choose a route there.
+sym	go/seampactecho/check.go	mountedRoutes.checkNotFoundRoutes	method	private	3	checkNotFoundRoutes lets the 404 route of another seampact api stand on a shared base path: both answer alike.
+sym	go/seampactecho/check.go	mountedRoutes.compare	method	private	4	compare looks for the routes a registration adds under one name.
+sym	go/seampactecho/check.go	mountedRoutes.findReplaced	method	private	3	findReplaced compares each route of the contract with the engine's.
+sym	go/seampactecho/check.go	mountedRoutes.isPassedBy	method	private	3	isPassedBy tells whether a path has routes, none of them for this method.
+sym	go/seampactecho/check.go	mountedRoutes.ofTheApp	method	private	3	ofTheApp gives the routes that are no api's, a 404 route being none.
+sym	go/seampactecho/check.go	namesOf	function	private	2	
+sym	go/seampactecho/check.go	pathsOf	function	private	2	
+file	go/seampactecho/error_handler.go	
+sym	go/seampactecho/error_handler.go	Boundary.ErrorHandler	method	export	2	ErrorHandler gives the api's format to the 404 and the 405 of the router, and to a 401, a 403 or a 429 of the app's middleware.
+sym	go/seampactecho/error_handler.go	Boundary.replyTo	method	private	2	
+sym	go/seampactecho/error_handler.go	headerRetryAfter	constant	private		
+sym	go/seampactecho/error_handler.go	isUnserved	function	private	3	isUnserved tells the router's own 404 or 405, which has no path, and the 404 route of a seampact api.
+sym	go/seampactecho/error_handler.go	statusOf	function	private	3	statusOf reads the status of an echo error, 0 when it has none.
+file	go/seampactecho/framework_path.go	
+sym	go/seampactecho/framework_path.go	catchAll	constant	private		
+sym	go/seampactecho/framework_path.go	escapedColon	constant	private		
+sym	go/seampactecho/framework_path.go	frameworkPath	function	private	2	frameworkPath writes an echo path as the core reads the routes of an app: {name} is a parameter, {*rest} the rest.
+sym	go/seampactecho/framework_path.go	literalBraces	variable	private		
+sym	go/seampactecho/framework_path.go	parameterName	function	private	3	parameterName ends at the next segment, or at the verb of /:name\:verb.
+sym	go/seampactecho/framework_path.go	placeOf	function	private	2	placeOf is the same for two paths that echo keeps in one place, as /:id and /:other.
+sym	go/seampactecho/framework_path.go	rewritePath	function	private	3	
+sym	go/seampactecho/framework_path.go	withSlash	function	private	3	withSlash is what echo does to a path written without its first slash.
+file	go/seampactecho/mounting.go	
+sym	go/seampactecho/mounting.go	Boundary.Register	method	export	2	Register adds one echo route per operation, HEAD beside each GET, and the 404 of each base path.
+sym	go/seampactecho/mounting.go	Boundary.RegisterGroup	method	export	3	RegisterGroup does the same on a group, whose whole prefix the app states since echo does not expose it.
+sym	go/seampactecho/mounting.go	Boundary.addOperation	method	private	2	
+sym	go/seampactecho/mounting.go	Boundary.middlewareOf	method	private	2	
+sym	go/seampactecho/mounting.go	mounting	struct	private	8	mounting adds routes, written with their final path, through a group that has a prefix.
+sym	go/seampactecho/mounting.go	mounting.add	method	private	3	
+sym	go/seampactecho/mounting.go	mounting.err	method	private	7	
+sym	go/seampactecho/mounting.go	refusePrefix	function	private	2	
+file	go/seampactecho/not_found.go	
+sym	go/seampactecho/not_found.go	answerUnserved	function	private	2	answerUnserved gives back what a 404 route hides of echo's router: its 405 and its answer to OPTIONS.
+sym	go/seampactecho/not_found.go	checkedApis	variable	private	2	checkedApis are the apis of each engine, which their 404 routes and their error wrappers read.
+sym	go/seampactecho/not_found.go	notFoundPaths	function	private	2	notFoundPaths are the echo routes of the api's 404: each base path, and what is below it.
 file	go/seampactecho/recorder.go	
 sym	go/seampactecho/recorder.go	isCommitted	function	private		
 sym	go/seampactecho/recorder.go	recorder	struct	private	2	recorder sits in the context while hooks run.
@@ -25,14 +60,21 @@ file	go/seampactecho/reply.go
 sym	go/seampactecho/reply.go	writeReply	function	private		
 file	go/seampactecho/route.go	
 sym	go/seampactecho/route.go	Route	struct	export	3	Route binds an operation to its steps.
-sym	go/seampactecho/route.go	Router	interface	export	2	Router is what Register needs of *echo.Echo.
+sym	go/seampactecho/route.go	Router	interface	export	2	Router is what Register needs of *echo.Echo, and RegisterGroup of *echo.Group.
 sym	go/seampactecho/route.go	Router.AddRoute	method	export		
 sym	go/seampactecho/route.go	Steps	type	export	2	Steps are the generated steps of one operation, after the transport step.
+sym	go/seampactecho/route.go	decodedPath	function	private	2	decodedPath is the received one again for a path that needs one route.
 sym	go/seampactecho/route.go	echoPaths	function	private	2	echoPaths are the echo routes of a contract path, whose texts are percent-encoded.
 sym	go/seampactecho/route.go	echoSyntax	variable	private		
 sym	go/seampactecho/route.go	isWrittenByGo	function	private	3	isWrittenByGo tells whether Go encodes a decoded path as the template does, which leaves URL.RawPath empty.
 sym	go/seampactecho/route.go	methodsOf	function	private		
 sym	go/seampactecho/route.go	placeholderMarks	variable	private		
+sym	go/seampactecho/route.go	receivedPath	function	private		
+file	go/seampactecho/route_name.go	
+sym	go/seampactecho/route_name.go	isOfSeampact	function	private		
+sym	go/seampactecho/route_name.go	notFoundName	function	private	2	notFoundName may be the name of an operation too: the method of the route tells them apart.
+sym	go/seampactecho/route_name.go	operationName	function	private		
+sym	go/seampactecho/route_name.go	routeNamePrefix	constant	private		
 file	go/seampactecho/settings.go	
 sym	go/seampactecho/settings.go	Settings	struct	export	2	Settings are the options of the adapter; the generated Options carry them.
 sym	go/seampactecho/settings.go	UnexpectedError	type	export	2	UnexpectedError receives an error the contract does not know.
