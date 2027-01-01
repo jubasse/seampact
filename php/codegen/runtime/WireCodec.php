@@ -8,8 +8,9 @@ use Seampact\Hooks\Field;
 
 /**
  * Turns the decoded wire tree into the generated PHP values and back, by the IR's type uses and the classes the
- * generator wrote for each schema and enum: objects as their readonly classes, enums as backed enums, `date-time` as
- * `DateTimeImmutable` with the offset it was sent with, a member both optional and nullable as `Field`.
+ * generator wrote for each schema and enum: objects as their readonly classes, maps as arrays under their keys, enums
+ * as backed enums, `date-time` as `DateTimeImmutable` with the offset it was sent with, a member both optional and
+ * nullable as `Field`.
  */
 final class WireCodec
 {
@@ -36,7 +37,7 @@ final class WireCodec
         return match (Ir::string($type, 'kind')) {
             'scalar' => self::decodeScalar($type, $value),
             'enum' => self::enumClass($contract, Ir::string($type, 'enum') ?? '')::from(is_int($value) ? $value : (is_string($value) ? $value : '')),
-            'ref' => self::decodeObject($contract, Ir::string($type, 'schema') ?? '', $value),
+            'ref' => self::decodeRef($contract, Ir::string($type, 'schema') ?? '', $value),
             'array' => array_map(static fn (mixed $item): mixed => self::decode($contract, Ir::map($type, 'items'), $item), is_array($value) ? array_values($value) : []),
             // An opaque value is handed over as the JSON decode wrote it, objects as `stdClass`.
             self::OPAQUE => $value,
@@ -169,6 +170,19 @@ final class WireCodec
             Ir::string($type, 'type') === 'number' && is_int($value) => (float) $value,
             default => $value,
         };
+    }
+
+    private static function decodeRef(ApiContract $contract, string $schemaId, mixed $value): mixed
+    {
+        $schema = $contract->declaration('schemas', $schemaId);
+        if (Ir::string($schema, 'kind') !== self::MAP) {
+            return self::decodeObject($contract, $schemaId, $value);
+        }
+
+        $values = Ir::map($schema, 'values');
+
+        // `array_map` over one array keeps its keys.
+        return array_map(static fn (mixed $item): mixed => self::decode($contract, $values, $item), $value instanceof \stdClass ? get_object_vars($value) : []);
     }
 
     private static function decodeObject(ApiContract $contract, string $schemaId, mixed $value): object
