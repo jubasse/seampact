@@ -30,6 +30,7 @@ sym	go/seampactecho/route.go	Router.AddRoute	method	export
 sym	go/seampactecho/route.go	Steps	type	export	2	Steps are the generated steps of one operation, after the transport step.
 sym	go/seampactecho/route.go	echoPaths	function	private	2	echoPaths are the echo routes of a contract path, whose texts are percent-encoded.
 sym	go/seampactecho/route.go	echoSyntax	variable	private		
+sym	go/seampactecho/route.go	isWrittenByGo	function	private	3	isWrittenByGo tells whether Go encodes a decoded path as the template does, which leaves URL.RawPath empty.
 sym	go/seampactecho/route.go	methodsOf	function	private		
 sym	go/seampactecho/route.go	placeholderMarks	variable	private		
 file	go/seampactecho/settings.go	

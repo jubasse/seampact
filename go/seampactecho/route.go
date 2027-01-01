@@ -42,18 +42,18 @@ var (
 func echoPaths(template string) []string {
 	received := echoSyntax.Replace(template)
 
-	texts := placeholderMarks.Replace(template)
-
-	decodedTexts, err := url.PathUnescape(texts)
-	if err != nil || decodedTexts == texts || (&url.URL{Path: decodedTexts}).EscapedPath() != texts {
-		return []string{received}
-	}
-
-	// It cannot fail: the same escapes were just read.
+	// A text with a % that starts no escape has no decoded form: it is matched as received only.
 	decoded, err := url.PathUnescape(template)
-	if err != nil {
+	if err != nil || decoded == template || !isWrittenByGo(decoded, template) {
 		return []string{received}
 	}
 
 	return []string{received, echoSyntax.Replace(decoded)}
+}
+
+// isWrittenByGo tells whether Go encodes a decoded path as the template does, which leaves URL.RawPath empty.
+func isWrittenByGo(decoded, template string) bool {
+	written := &url.URL{Path: placeholderMarks.Replace(decoded)}
+
+	return written.EscapedPath() == placeholderMarks.Replace(template)
 }
