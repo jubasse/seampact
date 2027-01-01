@@ -404,7 +404,7 @@ sym	go/seampact/page_reply.go	PageContract.linkRelations	method	private	2
 sym	go/seampact/page_reply.go	PageContract.numberedSlots	method	private	3	numberedSlots are the numbers and the URLs of a page or offset position, counted from the request.
 sym	go/seampact/page_reply.go	PageContract.reply	method	private	4	
 sym	go/seampact/page_reply.go	PageContract.sentLimit	method	private	3	sentLimit is the limit as the request wrote it.
-sym	go/seampact/page_reply.go	PageContract.servedLimit	method	private	3	servedLimit is the limit of the request, or else the default one.
+sym	go/seampact/page_reply.go	PageContract.servedLimit	method	private	3	servedLimit is the limit of the request, clamped as the one the handler receives, or else the default one.
 sym	go/seampact/page_reply.go	PageContract.tokenURLs	method	private	4	tokenURLs are the URLs of a cursor or since position, which carry the tokens the handler returned.
 sym	go/seampact/page_reply.go	PageFacts	struct	export	2	PageFacts is what a handler returns beside the items: the members its paging style asks for, the others nil.
 sym	go/seampact/page_reply.go	PageFacts.hasRecordsFrom	method	private	3	hasRecordsFrom is what the handler says of records after the page, or else what its total gives.
@@ -427,7 +427,7 @@ sym	go/seampact/page_reply.go	isASCIILetterOrDigit	function	private	2
 sym	go/seampact/page_reply.go	keptByURIComponent	variable	private	2	keptByURIComponent puts back the characters encodeURIComponent keeps and url.QueryEscape does not.
 sym	go/seampact/page_reply.go	keptPairs	function	private	3	
 sym	go/seampact/page_reply.go	linkSafe	function	private	3	linkSafe encodes what a URL query cannot hold, as a raw ">" or quote would break the Link target built from the pair.
-sym	go/seampact/page_reply.go	numberOf	function	private	9	
+sym	go/seampact/page_reply.go	numberOf	function	private	10	
 sym	go/seampact/page_reply.go	numberOfUnsigned	function	private	2	
 sym	go/seampact/page_reply.go	numberOfValue	function	private	3	
 sym	go/seampact/page_reply.go	pageCount	function	private	3	pageCount is the number of pages of the whole list, unknown without a total or a positive limit.

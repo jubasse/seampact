@@ -83,6 +83,8 @@ type PageContract struct {
 	LimitParam string
 	// DefaultLimit is the limit of a request that names none, zero for none.
 	DefaultLimit int64
+	// ClampedLimit is the limit a larger one is served as, zero for a list that has no such ceiling.
+	ClampedLimit int64
 	// Body reads the slots of the page: items, path, status, what the handler returned, and what follows from the request.
 	Body Template
 	// AbsentNull writes null for a member of the body without a value, which is left out otherwise.
@@ -223,10 +225,15 @@ func (c PageContract) sentLimit(query jsonValue) (jsonValue, bool) {
 	return findMember(query.members, c.LimitParam)
 }
 
-// servedLimit is the limit of the request, or else the default one.
+// servedLimit is the limit of the request, clamped as the one the handler receives, or else the default one.
 func (c PageContract) servedLimit(query jsonValue) pageNumber {
 	if sent, isSent := c.sentLimit(query); isSent {
-		return numberOfValue(sent)
+		limit := numberOfValue(sent)
+		if c.ClampedLimit > 0 && limit.isKnown && limit.value > c.ClampedLimit {
+			return numberOf(c.ClampedLimit)
+		}
+
+		return limit
 	}
 
 	if c.DefaultLimit == 0 {

@@ -513,6 +513,21 @@ func TestPageReply_APositionOrALimitTooLargeToReadLeavesOutWhatFollowsFromIt(t *
 	}
 }
 
+func TestPageReply_ALargerLimitIsServedAsTheClampedOne(t *testing.T) {
+	page := offsetPage()
+	page.ClampedLimit = 5
+
+	body, _ := askedPage{
+		rawQuery: "offset=10&limit=999", query: `{"offset":10,"limit":999}`, itemCount: 5, facts: totalOf(20),
+	}.rendered(t, page)
+
+	for name, want := range map[string]string{"limit": "5", "totalPages": "4", "next": `"?limit=999&offset=15"`} {
+		if got := written(body, name); got != want {
+			t.Errorf("%s is %s, want %s", name, got, want)
+		}
+	}
+}
+
 func TestPageReply_AMetaMemberWithoutAValueFollowsTheFormat(t *testing.T) {
 	body := pageObject("items")
 	body.Merge = "meta"
