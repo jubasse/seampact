@@ -1,7 +1,7 @@
 dir	docs/maintainers		
 sub	docs/maintainers/rust-design	
 file	docs/maintainers/release.md	For maintainers.
-doc	docs/maintainers/release.md	#	Release		compiler ir
+doc	docs/maintainers/release.md	#	Release		compiler
 file	docs/maintainers/rust-rewrite.md	For maintainers and contributors.
 doc	docs/maintainers/rust-rewrite.md	#	The 2.0.0 Rust rewrite		generate oracle plan xtask
 doc	docs/maintainers/rust-rewrite.md	##	Why		
