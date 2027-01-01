@@ -11,9 +11,7 @@ sym	crates/family-rust/src/contract_module/pages.rs	ContractModule.page	method	p
 sym	crates/family-rust/src/contract_module/pages.rs	ContractModule.page_additions	method	private	2	What the paging style declares beside the position and the body.
 sym	crates/family-rust/src/contract_module/pages.rs	PAGE_IMPORT	constant	pub(super)		The runtime names of a page table, imported only by an api that has one.
 sym	crates/family-rust/src/contract_module/pages.rs	RUNTIME_PAGE_BASE	constant	private		The number of the first page a `PageContract` starts from.
-sym	crates/family-rust/src/contract_module/pages.rs	STYLE_HEADER_FIX	constant	private		The fix of a header of a paging style that no reply can carry.
 sym	crates/family-rust/src/contract_module/pages.rs	position_name	function	private	2	The runtime's name of `position`; none for one the plan already refused.
-sym	crates/family-rust/src/contract_module/pages.rs	refuse_unsendable_header	function	private	2	Refuses a header every request of the list would fail on: a name that is none, or a fixed value with a control character.
 sym	crates/family-rust/src/contract_module/pages.rs	url_role_name	function	private	2	
 file	crates/family-rust/src/contract_module/requests.rs	The request of an operation: its path, how each of its parameters decodes, and its body.
 sym	crates/family-rust/src/contract_module/requests.rs	BOOLEAN_DECODING	constant	private		

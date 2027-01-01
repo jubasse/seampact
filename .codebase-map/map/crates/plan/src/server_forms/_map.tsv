@@ -129,7 +129,7 @@ sym	crates/plan/src/server_forms/refusals.rs	Refusals.waiting_with_fix	method	pu
 sym	crates/plan/src/server_forms/refusals.rs	fix_with_code_row	macro	private		A fix text followed by the troubleshooting row of the generate refusals.
 file	crates/plan/src/server_forms/reply_refusals.rs	The parts of a success the server's reply leaves no place for: a shape or a media type it does not write, a body that is missing, and a h...
 sym	crates/plan/src/server_forms/reply_refusals.rs	CONTENT_TYPE_HEADER	constant	private		
-sym	crates/plan/src/server_forms/reply_refusals.rs	FRAMING_HEADERS	constant	private		The headers that frame a message, which the HTTP server writes.
+sym	crates/plan/src/server_forms/reply_refusals.rs	FRAMING_HEADERS	constant	pub(crate)		The headers that frame a message, which the HTTP server writes.
 sym	crates/plan/src/server_forms/reply_refusals.rs	JSON_SUFFIX	constant	private		The end of a media type whose body is JSON (RFC 6839).
 sym	crates/plan/src/server_forms/reply_refusals.rs	has_json_body	function	private	2	Whether the server writes the body of `response` as JSON; a shape that is refused has no body to write.
 sym	crates/plan/src/server_forms/reply_refusals.rs	refuse_header_type	function	pub		Refuses `header`, which is at `at`, for a type the server does not write as text.

@@ -47,6 +47,7 @@ pub use refusals::{
     ABSOLUTE_URLS_FIX, ARTEFACT_SWITCH_FIX, ERROR_NO_STORE_FIX, EXTENSION_KEYS_FIX, OPERATION_FIX,
     Refusals,
 };
+pub(crate) use reply_refusals::FRAMING_HEADERS;
 pub use reply_refusals::{
     refuse_header_type, refuse_missing_body, refuse_server_header, refuse_unwritten_media,
     refuse_unwritten_shape,

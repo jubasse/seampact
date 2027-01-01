@@ -11,11 +11,13 @@ use crate::bodies::{AbsentRendering, NamedRuntimeTemplate, RuntimeTemplate};
 
 mod page_body;
 mod paging_entry;
+mod sendable_header;
 mod template_slots;
 
 pub(crate) use page_body::ITEMS_SLOT;
 pub use page_body::{page_body_location, page_body_template};
 pub use paging_entry::{paging_entry, position_role_of};
+pub use sendable_header::refuse_unsendable_headers;
 pub use template_slots::{slot_path, template_slots};
 
 /// The paging entry of a paged list whose style the boundary renders.

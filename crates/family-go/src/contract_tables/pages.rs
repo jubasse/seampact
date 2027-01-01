@@ -3,7 +3,9 @@
 use seampact_ir::{Operation, PagingPosition, PagingStyle, UrlRole};
 use seampact_plan::JSON_MEDIA_TYPE;
 use seampact_plan::bodies::AbsentRendering;
-use seampact_plan::paging::{page_body_location, page_body_template, paging_entry};
+use seampact_plan::paging::{
+    page_body_location, page_body_template, paging_entry, refuse_unsendable_headers,
+};
 use seampact_target::IrLocation;
 
 use super::ContractTables;
@@ -29,6 +31,9 @@ impl ContractTables<'_, '_> {
         let entry = entry?;
         let style_id = operation.paging.as_ref()?.style.as_ref()?;
         let style = self.ir.pagings.get(style_id.as_str())?;
+
+        refuse_unsendable_headers(&entry, style_id.as_str(), self.refusals);
+
         let media = response.media.as_deref().unwrap_or(JSON_MEDIA_TYPE);
         let position = match &entry.position {
             PagingPosition::Page => "seampact.PagePositionNumber",

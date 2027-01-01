@@ -1,12 +1,9 @@
 //! The table of a page: where the request carries its position, and what the paging style writes.
 
 use seampact_ir::{Operation, PagingPosition, UrlRole};
-use seampact_json::JsonValue;
-use seampact_naming::is_http_token;
 use seampact_plan::JSON_MEDIA_TYPE;
-use seampact_plan::bodies::{AbsentRendering, NamedRuntimeTemplate, RuntimeTemplate};
-use seampact_plan::paging::{PagingEntry, paging_entry};
-use seampact_plan::server_forms::Refusals;
+use seampact_plan::bodies::AbsentRendering;
+use seampact_plan::paging::{PagingEntry, paging_entry, refuse_unsendable_headers};
 use seampact_target::IrLocation;
 
 use super::templates::{runtime_template_expression, template_member, text_value};
@@ -20,8 +17,6 @@ pub(super) const PAGE_IMPORT: &str =
 
 /// The number of the first page a `PageContract` starts from.
 const RUNTIME_PAGE_BASE: i64 = 1;
-/// The fix of a header of a paging style that no reply can carry.
-const STYLE_HEADER_FIX: &str = "Ask the user first: correct the header in the paging style, or remove the operations that use the style from `operations`.";
 
 impl ContractModule<'_> {
     /// Writes the table of the page of `operation`, none when it answers no page.
@@ -67,6 +62,8 @@ impl ContractModule<'_> {
                 Expression::text(absent),
             ],
         );
+        refuse_unsendable_headers(&entry, style.as_str(), self.refusals);
+
         let additions = self.page_additions(&entry, &response_at);
 
         self.table(&Table {
@@ -124,9 +121,6 @@ impl ContractModule<'_> {
                 .enumerate()
                 .map(|(index, header)| {
                     let header_at = response_at.below_index("headers", index);
-
-                    refuse_unsendable_header(header, &header_at, self.refusals);
-
                     let value_at = header_at.below(&["value"]);
                     let value =
                         runtime_template_expression(&header.value, &value_at, self.refusals);
@@ -160,44 +154,6 @@ impl ContractModule<'_> {
         }
 
         additions
-    }
-}
-
-/// Refuses a header every request of the list would fail on: a name that is none, or a fixed value with a control
-/// character.
-fn refuse_unsendable_header(
-    header: &NamedRuntimeTemplate,
-    at: &IrLocation,
-    refusals: &mut Refusals,
-) {
-    let name = &header.name;
-
-    if !is_http_token(name) {
-        refusals.add(
-            "paging.header.name.unsupported",
-            format!("'{name}' is not an HTTP header name."),
-            STYLE_HEADER_FIX,
-            &at.below(&["name"]),
-        );
-    }
-
-    let RuntimeTemplate::Literal {
-        value: JsonValue::String(value),
-    } = &header.value
-    else {
-        return;
-    };
-
-    if value
-        .chars()
-        .any(|character| character.is_ascii_control() && character != '\t')
-    {
-        refusals.add(
-            "paging.header.value.unsupported",
-            format!("The value of the header '{name}' holds a control character."),
-            STYLE_HEADER_FIX,
-            &at.below(&["value"]),
-        );
     }
 }
 

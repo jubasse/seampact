@@ -849,6 +849,29 @@ fn a_page_the_runtime_does_not_write_is_refused_by_name() -> TestResult {
 }
 
 #[test]
+fn a_style_header_no_page_can_be_sent_with_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasksPaging", |document| {
+        *json_at_mut(document, "/pagings/cappedPages/response/headers")? = json!([
+            { "name": "X-É", "value": { "kind": "slot", "slot": "total", "path": [] } },
+            { "name": "cache-control", "value": { "kind": "literal", "value": "public" } },
+        ]);
+
+        Ok(())
+    })?;
+    let (_, refusals) = printed(&ir)?;
+
+    assert_eq!(
+        refused_places(&refusals),
+        [
+            "/pagings/cappedPages/response/headers/0/name paging.header.name.unsupported",
+            "/pagings/cappedPages/response/headers/1/name paging.header.name.unsupported",
+        ]
+    );
+
+    Ok(())
+}
+
+#[test]
 fn a_version_the_answered_item_does_not_hold_is_refused() -> TestResult {
     let messages = refused(|document| {
         add_versioned_copies(document)?;
