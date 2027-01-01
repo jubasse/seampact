@@ -20,7 +20,7 @@ func TestEveryIssueOfARequestIsInOneAnswer(t *testing.T) {
 		operation: "createTask", path: tasksPath, query: "page=2", headers: bearer(), body: `{"title":"","effort":"2"}`,
 	}
 
-	reply := servedAccess(t, sent, calls.CheckCreateTaskInput, hooks)
+	reply := servedAccess(t, sent, noRules(calls.CheckCreateTaskInput), hooks)
 
 	assertStopped(t, reply, http.StatusBadRequest, "api.schema_invalid")
 	assertIssues(t, reply.response, "/page", "/idempotency-key", "/title", "/effort")
@@ -58,7 +58,7 @@ func TestAWriteSendsTheVersionItReadBeforeItsOtherIssues(t *testing.T) {
 			}
 
 			sent := accessRequest{operation: "deleteDraft", path: draftPath, headers: headers}
-			reply := servedAccess(t, sent, calls.CheckDeleteDraftInput, &scriptedHooks{})
+			reply := servedAccess(t, sent, noRules(calls.CheckDeleteDraftInput), &scriptedHooks{})
 
 			if each.status != 0 {
 				assertStopped(t, reply, each.status, each.code)
@@ -81,20 +81,20 @@ func TestAListIsAskedWithTheLimitItServes(t *testing.T) {
 		t.Run("listTasks "+query, func(t *testing.T) {
 			sent := accessRequest{operation: "listTasks", path: tasksPath, query: query, headers: bearer()}
 
-			assertLimit(t, assertLetIn(t, servedAccess(t, sent, calls.CheckListTasksInput, &scriptedHooks{})).Query.Limit, want)
+			assertLimit(t, assertLetIn(t, servedAccess(t, sent, noRules(calls.CheckListTasksInput), &scriptedHooks{})).Query.Limit, want)
 		})
 	}
 
 	t.Run("listChannels", func(t *testing.T) {
 		sent := accessRequest{operation: "listChannels", path: "/api/v1/channels"}
 
-		assertLimit(t, assertLetIn(t, servedAccess(t, sent, calls.CheckListChannelsInput, &scriptedHooks{})).Query.Limit, 100)
+		assertLimit(t, assertLetIn(t, servedAccess(t, sent, noRules(calls.CheckListChannelsInput), &scriptedHooks{})).Query.Limit, 100)
 	})
 
 	t.Run("listChannels above", func(t *testing.T) {
 		sent := accessRequest{operation: "listChannels", path: "/api/v1/channels", query: "limit=101"}
 
-		reply := servedAccess(t, sent, calls.CheckListChannelsInput, &scriptedHooks{})
+		reply := servedAccess(t, sent, noRules(calls.CheckListChannelsInput), &scriptedHooks{})
 
 		assertStopped(t, reply, http.StatusBadRequest, "api.schema_invalid")
 	})
@@ -149,7 +149,7 @@ func TestTheRightOfARestrictedMemberIsAskedWhenItIsSent(t *testing.T) {
 	for name, each := range requests {
 		t.Run(name, func(t *testing.T) {
 			hooks := &scriptedHooks{decideEffort: each.decide}
-			reply := servedAccess(t, writeRequest("createTask", tasksPath, each.body), calls.CheckCreateTaskInput, hooks)
+			reply := servedAccess(t, writeRequest("createTask", tasksPath, each.body), noRules(calls.CheckCreateTaskInput), hooks)
 
 			assertAsked(t, hooks, each.asked...)
 
@@ -176,7 +176,7 @@ func TestTheRightOfARestrictedMemberIsAskedWithTheCheckedInput(t *testing.T) {
 	t.Run("its parameters", func(t *testing.T) {
 		hooks := &scriptedHooks{}
 
-		assertLetIn(t, servedAccess(t, writeRequest("createTask", tasksPath, `{"title":"Hard","effort":3}`), calls.CheckCreateTaskInput, hooks))
+		assertLetIn(t, servedAccess(t, writeRequest("createTask", tasksPath, `{"title":"Hard","effort":3}`), noRules(calls.CheckCreateTaskInput), hooks))
 
 		asked, _ := hooks.asked[len(hooks.asked)-1].(calls.DecideRightRolesRequest)
 
@@ -193,7 +193,7 @@ func TestTheRightOfARestrictedMemberIsAskedWithTheCheckedInput(t *testing.T) {
 		hooks := &scriptedHooks{}
 		sent := writeRequest("updateTask", tasksPath+"/"+taskID, `{"expectedVersion":1,"effort":3,"reauthToken":"token-2"}`)
 
-		assertLetIn(t, servedAccess(t, sent, calls.CheckUpdateTaskInput, hooks))
+		assertLetIn(t, servedAccess(t, sent, noRules(calls.CheckUpdateTaskInput), hooks))
 
 		asked := askedWith[calls.DecideRightTasksSeeEffortRequest](t, hooks)
 
@@ -218,7 +218,7 @@ func TestTheRightOfARestrictedMemberIsAskedOnceForAListOfBodies(t *testing.T) {
 	for name, each := range bodies {
 		t.Run(name, func(t *testing.T) {
 			hooks := &scriptedHooks{decideEffort: denies[seampact.Decision](calls.APIForbiddenError{})}
-			reply := servedAccess(t, writeRequest("importTasks", tasksPath+"/import", each.body), calls.CheckImportTasksInput, hooks)
+			reply := servedAccess(t, writeRequest("importTasks", tasksPath+"/import", each.body), noRules(calls.CheckImportTasksInput), hooks)
 
 			if !each.isSent {
 				assertLetIn(t, reply)

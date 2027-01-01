@@ -57,12 +57,6 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
     let mut checks = CheckFunctions::new(ir, &names, PACKAGE.schemas_path);
     let operations =
         operations_module(ir, &names, PACKAGE, &mut clones, &mut checks, &mut refusals);
-    let mut imports = GoImports::default();
-    let mut writer = GoWriter::new();
-
-    clones.write_functions(&mut imports, &mut writer);
-    checks.write_functions(&mut imports, &mut writer);
-
     let mut files = Printed {
         doors: String::new(),
         reads: String::new(),
@@ -71,7 +65,7 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
         hooks: hooks_module(ir, &names, PACKAGE, FRAMEWORK, &mut refusals),
         rules: rules_module(ir, &names, PACKAGE, &mut refusals),
         errors: errors_module(ir, &names, PACKAGE, &mut refusals),
-        functions: go_file(PACKAGE.name, &[], &imports, writer),
+        functions: String::new(),
         schemas: schemas_module(ir, &names, &mut refusals),
         contracts: contract_tables(
             ir,
@@ -83,9 +77,15 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
         )?,
         operations,
     };
-    let (reads, steps, principals) = printed_reads(ir, &names, &mut refusals)?;
+    let (reads, steps, principals) = printed_reads(ir, &names, &mut clones, &mut refusals)?;
+    let mut imports = GoImports::default();
+    let mut writer = GoWriter::new();
+
+    clones.write_functions(&mut imports, &mut writer);
+    checks.write_functions(&mut imports, &mut writer);
 
     files.doors = doors(ir, &names, &files.operations, &principals);
+    files.functions = go_file(PACKAGE.name, &[], &imports, writer);
     files.reads = reads;
     files.steps = steps;
 
@@ -93,9 +93,10 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
 }
 
 /// The files of the functions that read a request and of the steps that call them, and the names of those that check a principal.
-fn printed_reads(
-    ir: &ContractIr,
-    names: &GoNames,
+fn printed_reads<'run>(
+    ir: &'run ContractIr,
+    names: &'run GoNames,
+    clones: &mut CloneFunctions<'run>,
     refusals: &mut Refusals,
 ) -> TestResult<(String, String, Vec<String>)> {
     let mut reads = ReadFunctions::try_new(ir, names, PACKAGE.schemas_path, refusals)?;
@@ -113,7 +114,7 @@ fn printed_reads(
 
     let mut imports = GoImports::default();
     let mut writer = GoWriter::new();
-    let steps = steps_module(ir, names, PACKAGE, FRAMEWORK, &mut reads, refusals)?;
+    let steps = steps_module(ir, names, PACKAGE, FRAMEWORK, &mut reads, clones, refusals)?;
 
     if refusals.is_empty() {
         reads.write_input_methods(&mut imports, refusals, &mut writer)?;
@@ -244,13 +245,13 @@ fn input_doors(input: &str, writer: &mut GoWriter) {
     ));
     writer.block(
         &format!(
-            "func Check{input}(c *http.Request, x *seampact.Exchange, hooks Hooks) ({input}, error)"
+            "func Check{input}(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) ({input}, error)"
         ),
         |body| {
             body.line(&format!("input, err := Access{input}(c, x, hooks)"));
             body.block("if err != nil", |stopped| stopped.line("return input, err"));
             body.blank_line();
-            body.line("err = input.check(c, x, hooks)");
+            body.line("err = input.check(c, x, hooks, rules)");
             body.blank_line();
             body.line("return input, err");
         },

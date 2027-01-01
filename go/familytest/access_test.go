@@ -221,6 +221,21 @@ func servedAccess[Input any](
 	return reply
 }
 
+// ruledSteps are the steps of a request up to the app's own rules.
+type ruledSteps[Input any] func(
+	c *http.Request, x *seampact.Exchange, hooks calls.Hooks, rules calls.InputRules,
+) (Input, error)
+
+func withRules[Input any](check ruledSteps[Input], rules calls.InputRules) accessSteps[Input] {
+	return func(c *http.Request, x *seampact.Exchange, hooks calls.Hooks) (Input, error) {
+		return check(c, x, hooks, rules)
+	}
+}
+
+func noRules[Input any](check ruledSteps[Input]) accessSteps[Input] {
+	return withRules(check, calls.InputRules{})
+}
+
 func bearer() map[string]string { return map[string]string{"Authorization": "Bearer token-1"} }
 
 func assertAsked(t *testing.T, hooks *scriptedHooks, want ...string) {

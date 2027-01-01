@@ -258,7 +258,7 @@ impl<'run> OperationsModule<'_, 'run> {
         self.structure(type_name, &[comment], members);
 
         // The app's rules read a copy, and a relay has none.
-        if operation.relays.is_none() {
+        if operation.relays.is_none() && self.clones.has_part_clone(names, part.declared) {
             write_part_copy(&mut self.writer, type_name, &copies.finish());
         }
 
@@ -356,12 +356,8 @@ impl<'run> OperationsModule<'_, 'run> {
     }
 }
 
-/// Writes the method that copies a part of an input with the statements `copies`; none when an assignment copies it.
+/// Writes the method that copies a part of an input with the statements `copies`.
 fn write_part_copy(writer: &mut GoWriter, type_name: &str, copies: &str) {
-    if copies.is_empty() {
-        return;
-    }
-
     writer.blank_line();
     writer.line(&format!(
         "// clone copies {VALUE} in depth: no change of the copy reaches it."

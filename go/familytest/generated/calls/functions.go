@@ -5,9 +5,61 @@ package calls
 import (
 	"errors"
 	"fmt"
+	"slices"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
 )
+
+// cloneGetTasksBatchInput copies value in depth: no change of the copy reaches it.
+func cloneGetTasksBatchInput(value schemas.GetTasksBatchInput) schemas.GetTasksBatchInput {
+	value.IDs = slices.Clone(value.IDs)
+
+	return value
+}
+
+// clonePaymentEvent copies value in depth: no change of the copy reaches it.
+func clonePaymentEvent(value schemas.PaymentEvent) schemas.PaymentEvent {
+	value.Data = value.Data.Clone()
+
+	return value
+}
+
+// cloneTaskQuery copies value in depth: no change of the copy reaches it.
+func cloneTaskQuery(value schemas.TaskQuery) schemas.TaskQuery {
+	value.States = slices.Clone(value.States)
+
+	return value
+}
+
+// cloneUpdatePreferences copies value in depth: no change of the copy reaches it.
+func cloneUpdatePreferences(value schemas.UpdatePreferences) schemas.UpdatePreferences {
+	if value.Locale != nil {
+		value.Locale = new(*value.Locale)
+	}
+
+	if value.Digest != nil {
+		value.Digest = new(*value.Digest)
+	}
+
+	return value
+}
+
+// cloneUpdateTask copies value in depth: no change of the copy reaches it.
+func cloneUpdateTask(value schemas.UpdateTask) schemas.UpdateTask {
+	if value.Title != nil {
+		value.Title = new(*value.Title)
+	}
+
+	if value.State != nil {
+		value.State = new(*value.State)
+	}
+
+	if value.Effort != nil {
+		value.Effort = new(*value.Effort)
+	}
+
+	return value
+}
 
 // checkTask refuses what the contract does not allow in value.
 func checkTask(value schemas.Task) error {

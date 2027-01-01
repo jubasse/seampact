@@ -1,12 +1,13 @@
 //! The functions that copy a value of the package `schemas` in depth, so that a rule of the app cannot change the input
 //! its handler receives.
 
-use seampact_ir::{ContractIr, KnownSchemaRef, ObjectSchema, Schema, TypeUse, UnionSchema};
+use seampact_ir::{ContractIr, KnownSchemaRef, ObjectSchema, Param, Schema, TypeUse, UnionSchema};
 
 use crate::go_file::GoImports;
 use crate::go_names::GoNames;
 use crate::go_types::{GoTypes, RUNTIME_PACKAGE, Shape};
 use crate::go_writer::GoWriter;
+use crate::operation_names::MemberNames;
 use crate::reached_schemas::ReachedSchemas;
 use crate::schemas_module::WRAPPED_FIELD;
 use crate::value_walk::{Place, VALUE, ValueWalk, WalkedType, apart};
@@ -60,6 +61,18 @@ impl<'run> CloneFunctions<'run> {
         apart(writer, |statements| {
             self.copy_held(place, shape, type_use, imports, statements);
         });
+    }
+
+    /// Whether the struct `names` of the parameters `declared` has a method `clone`: an assignment does not copy it whole.
+    pub(crate) fn has_part_clone(&self, names: &MemberNames, declared: &[Param]) -> bool {
+        declared
+            .iter()
+            .filter(|param| names.fields.contains_key(&param.name))
+            .any(|param| {
+                let shape = self.walk.types.param_shape(param);
+
+                shares_under(shape, &self.walk.reached, &param.r#type)
+            })
     }
 
     /// Writes the functions the statements so far call, and those these functions call.

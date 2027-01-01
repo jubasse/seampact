@@ -48,3 +48,8 @@ sym	crates/family-go/src/steps_module/params_literal.rs	AccessSteps.params_liter
 sym	crates/family-go/src/steps_module/params_literal.rs	AccessSteps.unwritten	method	private	9	
 sym	crates/family-go/src/steps_module/params_literal.rs	AccessSteps.value_literal	method	private	2	
 sym	crates/family-go/src/steps_module/params_literal.rs	PARAMS_CODE	constant	private		A value the contract gives and this library does not write.
+file	crates/family-go/src/steps_module/rule_steps.rs	The last step of the method `check`: the app's own rule of each part of the input, asked with a copy of it, then every issue in one refusal.
+sym	crates/family-go/src/steps_module/rule_steps.rs	BODY_COPY	constant	private		The variable of the copy of a body that an assignment does not copy.
+sym	crates/family-go/src/steps_module/rule_steps.rs	RULES	constant	pub(super)		The argument of `check` that holds the app's rules.
+sym	crates/family-go/src/steps_module/rule_steps.rs	write_rule_call	function	private	3	
+sym	crates/family-go/src/steps_module/rule_steps.rs	write_rule_steps	function	pub(super)		Writes the call of each rule of `operation`, then the refusal of what they found; none for a relay or an operation without an input.

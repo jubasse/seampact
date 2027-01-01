@@ -39,9 +39,16 @@ func TestABoundValueIsThatOfTheCaller(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			sent := writeRequest("assignTask", tasksPath+"/"+taskID+"/assign", `{"userId":"`+each.sent+`"}`)
 
-			assertBound(t, servedAccess(t, sent, calls.CheckAssignTaskInput, &scriptedHooks{}), each.isTheirs)
+			assertBound(t, servedAccess(t, sent, noRules(calls.CheckAssignTaskInput), &scriptedHooks{}), each.isTheirs)
 		})
 	}
+}
+
+func searchRequest(query, body string) accessRequest {
+	sent := writeRequest("searchTasks", tasksPath+"/search", body)
+	sent.query = "count=1&token=token-3" + query
+
+	return sent
 }
 
 func TestABoundValueAbsentOrNullOnOneSideNeverMatches(t *testing.T) {
@@ -73,10 +80,9 @@ func TestABoundValueAbsentOrNullOnOneSideNeverMatches(t *testing.T) {
 			hooks := &scriptedHooks{authenticateUser: func() (*schemas.UserPrincipal, error) {
 				return &schemas.UserPrincipal{UserID: userID, DeputyID: each.deputy}, nil
 			}}
-			sent := writeRequest("searchTasks", tasksPath+"/search", each.body)
-			sent.query = "count=1&token=token-3" + each.query
+			sent := searchRequest(each.query, each.body)
 
-			assertBound(t, servedAccess(t, sent, calls.CheckSearchTasksInput, hooks), each.isTheirs)
+			assertBound(t, servedAccess(t, sent, noRules(calls.CheckSearchTasksInput), hooks), each.isTheirs)
 		})
 	}
 }
@@ -97,7 +103,7 @@ func TestAGuestMatchesNoBoundValue(t *testing.T) {
 			}}
 			sent := accessRequest{operation: "getChannel", path: "/api/v1/channels/" + channelID, headers: each.headers}
 
-			assertBound(t, servedAccess(t, sent, calls.CheckGetChannelInput, hooks), each.isTheirs)
+			assertBound(t, servedAccess(t, sent, noRules(calls.CheckGetChannelInput), hooks), each.isTheirs)
 		})
 	}
 }
