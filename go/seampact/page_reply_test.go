@@ -597,6 +597,17 @@ func TestPageReply_TheItemsAreWrittenAsTheRightsLeftThem(t *testing.T) {
 	assertReply(t, reply, 200, http.Header{"Content-Type": {pageMedia}}, `{"items":[{"cost":1,"id":"a"},{"id":"b"}]}`)
 }
 
+func TestExchange_ReplyPage_AnEmptyNextSinceIsUnexpected(t *testing.T) {
+	exchange := &Exchange{operation: &Operation{ID: "listChanges"}}
+	since := ""
+
+	_, err := exchange.ReplyPage(sincePage(), nil, []pageItem{{N: 7}}, PageFacts{NextSince: &since})
+
+	if err == nil || err.Error() != `the handler of "listChanges" returned a page whose "nextSince" is empty` {
+		t.Fatalf("the error is %v", err)
+	}
+}
+
 func TestExchange_ReplyPage(t *testing.T) {
 	const rawQuery = "size=3&page=2"
 

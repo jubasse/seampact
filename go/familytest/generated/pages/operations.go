@@ -243,7 +243,7 @@ type ListEventsResult interface {
 type ListEventsPage struct {
 	Items     []schemas.Note
 	Complete  bool
-	NextSince *string
+	NextSince string
 }
 
 // ListEventsResponse200 is the 200 of listEvents.
@@ -256,7 +256,7 @@ func (r ListEventsResponse200) listEventsResult() (seampact.Reply, error) {
 }
 
 func (r ListEventsResponse200) listEventsResultFacts() *seampact.PageFacts {
-	return &seampact.PageFacts{Complete: &r.Body.Complete, NextSince: r.Body.NextSince}
+	return &seampact.PageFacts{Complete: &r.Body.Complete, NextSince: &r.Body.NextSince}
 }
 
 // ListEventsResponse202 is the 202 of listEvents.

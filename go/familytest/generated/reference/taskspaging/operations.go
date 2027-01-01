@@ -160,7 +160,7 @@ type ListChangesResult interface {
 type ListChangesPage struct {
 	Items     []schemas.Note
 	Complete  bool
-	NextSince *string
+	NextSince string
 }
 
 // ListChangesResponse200 is the 200 of listChanges.
@@ -173,7 +173,7 @@ func (r ListChangesResponse200) listChangesResult() (seampact.Reply, error) {
 }
 
 func (r ListChangesResponse200) listChangesResultFacts() *seampact.PageFacts {
-	return &seampact.PageFacts{Complete: &r.Body.Complete, NextSince: r.Body.NextSince}
+	return &seampact.PageFacts{Complete: &r.Body.Complete, NextSince: &r.Body.NextSince}
 }
 
 // ListEventsQuery holds the query parameters of listEvents.
@@ -237,7 +237,7 @@ type ListEventsResult interface {
 type ListEventsPage struct {
 	Items     []schemas.Note
 	Complete  bool
-	NextSince *string
+	NextSince string
 }
 
 // ListEventsResponse200 is the 200 of listEvents.
@@ -250,7 +250,7 @@ func (r ListEventsResponse200) listEventsResult() (seampact.Reply, error) {
 }
 
 func (r ListEventsResponse200) listEventsResultFacts() *seampact.PageFacts {
-	return &seampact.PageFacts{Complete: &r.Body.Complete, NextSince: r.Body.NextSince}
+	return &seampact.PageFacts{Complete: &r.Body.Complete, NextSince: &r.Body.NextSince}
 }
 
 // ListNotesQuery holds the query parameters of listNotes.

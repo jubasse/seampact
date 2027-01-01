@@ -99,7 +99,21 @@ type PageContract struct {
 // what the handler answered. A number the request or the arithmetic cannot hold leaves out what follows from it, the
 // next page first. Its error is an unexpected one. For generated code.
 func (x *Exchange) ReplyPage(page PageContract, header http.Header, items any, facts PageFacts) (StoredResponse, error) {
+	if err := facts.checkTokens(); err != nil {
+		return StoredResponse{}, fmt.Errorf("the handler of %q returned a page whose %w", x.operation.ID, err)
+	}
+
 	return page.reply(header, x.request, x.decoded.query, items, facts)
+}
+
+// checkTokens refuses a token a page cannot carry.
+func (f PageFacts) checkTokens() error {
+	// A generated page holds nextSince as a plain string: an empty one is a token the handler did not set.
+	if f.NextSince != nil && *f.NextSince == "" {
+		return errors.New(`"nextSince" is empty`)
+	}
+
+	return nil
 }
 
 func (c PageContract) reply(answered http.Header, request Request, query jsonValue, items any, facts PageFacts) (StoredResponse, error) {

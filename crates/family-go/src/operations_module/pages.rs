@@ -71,15 +71,16 @@ impl PageFact {
         let read = format!("{body}.{}", self.field());
 
         match self {
-            Self::NextCursor | Self::PreviousCursor | Self::NextSince => read,
-            Self::Total | Self::More | Self::Complete => format!("&{read}"),
+            Self::NextCursor | Self::PreviousCursor => read,
+            Self::NextSince | Self::Total | Self::More | Self::Complete => format!("&{read}"),
         }
     }
 
-    /// An absent cursor or instant ends the list, so these are pointers; a count or a flag is always there.
+    /// An absent cursor ends the list, so these are pointers; a token of changes, a count or a flag is always there.
     const fn type_text(self) -> &'static str {
         match self {
-            Self::NextCursor | Self::PreviousCursor | Self::NextSince => "*string",
+            Self::NextCursor | Self::PreviousCursor => "*string",
+            Self::NextSince => "string",
             Self::Total => "uint64",
             Self::More | Self::Complete => "bool",
         }

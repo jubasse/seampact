@@ -18,7 +18,7 @@ sym	crates/family-go/src/operations_module/pages.rs	PageFact	enum	pub(super)		Wh
 sym	crates/family-go/src/operations_module/pages.rs	PageFact.field	method	private	3	The field of the page struct, and of the runtime's `PageFacts`.
 sym	crates/family-go/src/operations_module/pages.rs	PageFact.log_key	method	private		The key of the fact in a log.
 sym	crates/family-go/src/operations_module/pages.rs	PageFact.of	method	private	3	
-sym	crates/family-go/src/operations_module/pages.rs	PageFact.type_text	method	private		An absent cursor or instant ends the list, so these are pointers; a count or a flag is always there.
+sym	crates/family-go/src/operations_module/pages.rs	PageFact.type_text	method	private		An absent cursor ends the list, so these are pointers; a token of changes, a count or a flag is always there.
 sym	crates/family-go/src/operations_module/pages.rs	PageFact.value	method	private	2	The value the runtime takes from the page held by `body`.
 file	crates/family-go/src/operations_module/results.rs	The successes of an operation: a sealed interface, and the struct of each status that turns itself into a reply.
 sym	crates/family-go/src/operations_module/results.rs	HTTP_PACKAGE	constant	private		

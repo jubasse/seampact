@@ -357,7 +357,7 @@ type answeredPaging struct {
 	text      string
 	more      bool
 	complete  bool
-	nextSince *string
+	nextSince string
 }
 
 func (a answeredPaging) items() []pagingschemas.Note {
@@ -434,8 +434,6 @@ func pagingNote(text string) string {
 }
 
 func TestTheSharedCasesOfThePagingApiAreAnswered(t *testing.T) {
-	next := "changes-2"
-
 	stripe := func(text string, more bool) string {
 		return `{"object":"list","data":` + pagingNote(text) + `,"has_more":` + strconv.FormatBool(more) +
 			`,"url":"` + feedPath + `"}`
@@ -471,23 +469,23 @@ func TestTheSharedCasesOfThePagingApiAreAnswered(t *testing.T) {
 		},
 		"the first changes, more to come": {
 			"listChanges", "",
-			answeredPaging{text: "limit 10", nextSince: &next},
+			answeredPaging{text: "limit 10", nextSince: "changes-2"},
 			changes("limit 10", false),
 		},
 		"more changes after a token": {
 			"listChanges", "since=changes-1",
-			answeredPaging{text: "limit 10", nextSince: &next},
+			answeredPaging{text: "limit 10", nextSince: "changes-2"},
 			changes("limit 10", false),
 		},
 		"every change included": {
 			"listChanges", "since=changes-2",
-			answeredPaging{complete: true, nextSince: &next},
+			answeredPaging{complete: true, nextSince: "changes-2"},
 			changes("", true),
 		},
 		"the changes since an instant": {
 			"listEvents", "since=2026-10-18T09:00:00Z",
-			answeredPaging{text: "since then", complete: true},
-			`{"items":` + pagingNote("since then") + `,"complete":true,"limit":10}`,
+			answeredPaging{text: "since then", complete: true, nextSince: "changes-2"},
+			changes("since then", true),
 		},
 		"a first numbered page, with a limit above the maximum": {
 			"listCapped", "limit=500",
@@ -511,6 +509,18 @@ func TestTheSharedCasesOfThePagingApiAreAnswered(t *testing.T) {
 			reply, unexpected := servedPaging(t, each.operation, each.query, each.handlers)
 
 			assertPage(t, reply, unexpected, wantedPage{body: each.body})
+		})
+	}
+}
+
+// A changes feed cannot be answered without the token of the next ones, as on Node.
+func TestAChangesPageWithoutItsNextTokenIsUnexpected(t *testing.T) {
+	for _, operation := range []string{"listChanges", "listEvents"} {
+		t.Run(operation, func(t *testing.T) {
+			reply, unexpected := servedPaging(t, operation, "", answeredPaging{complete: true})
+
+			assertReplyCode(t, reply, http.StatusInternalServerError, "api.internal")
+			assertReports(t, unexpected, 1)
 		})
 	}
 }
