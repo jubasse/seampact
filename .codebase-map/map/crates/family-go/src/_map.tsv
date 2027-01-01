@@ -453,11 +453,12 @@ sym	crates/family-go/src/schemas_module.rs	schemas_module	function	pub		The file
 sym	crates/family-go/src/schemas_module.rs	write_wrapper	function	private	2	Writes the wrapper of a variant: the schema is also used where nothing tells its tag, so the wrapper alone writes it.
 file	crates/family-go/src/steps_module.rs	The file of the steps around the handler of each operation, in the check order of the contract: who calls, what the hooks answer, the inp...
 sym	crates/family-go/src/steps_module.rs	access_steps	module	private		
+sym	crates/family-go/src/steps_module.rs	claim_steps	module	private		
 sym	crates/family-go/src/steps_module.rs	input_steps	module	private		
 sym	crates/family-go/src/steps_module.rs	nameless	function	private	2	The error of the declaration `id` of the `kind` given, which got no Go name although nothing was refused.
 sym	crates/family-go/src/steps_module.rs	params_literal	module	private		
 sym	crates/family-go/src/steps_module.rs	rule_steps	module	private		
-sym	crates/family-go/src/steps_module.rs	steps_module	function	pub	4	The file `steps.go` of `package`: the method `access` of each operation's input, which tells who calls, then asks the scopes, rights and ...
+sym	crates/family-go/src/steps_module.rs	steps_module	function	pub	5	The file `steps.go` of `package`: the method `access` of each operation's input, which tells who calls, then asks the scopes, rights and ...
 file	crates/family-go/src/struct_member.rs	A struct of the package of an api, with the methods that hide what is secret in it.
 sym	crates/family-go/src/struct_member.rs	StructMember	struct	pub(crate)		A field of a struct of the package, as the struct prints it.
 sym	crates/family-go/src/struct_member.rs	StructMember.holding	method	pub(crate)		A member that holds a value of `type_use`, as the Go type `type_text`.

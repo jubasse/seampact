@@ -72,6 +72,11 @@ func (value *ArchiveTaskInput) check(c *http.Request, x *seampact.Exchange, hook
 	return nil
 }
 
+// claim takes the client's key of archiveTask, or is true with the reply of the first request with this key. It follows check.
+func (value *ArchiveTaskInput) claim(x *seampact.Exchange, store seampact.IdempotencyStore) (seampact.StoredResponse, bool, error) {
+	return x.Claim(store, seampact.Caller{Identity: "user", Principal: value.Principal})
+}
+
 // applyRules asks the app's own rules of the input of archiveTask, each with a copy of its part. It is the last step.
 func (value *ArchiveTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
 	issues := new(seampact.Issues)
@@ -174,6 +179,11 @@ func (value *AssignTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 	}
 
 	return nil
+}
+
+// claim takes the client's key of assignTask, or is true with the reply of the first request with this key. It follows check.
+func (value *AssignTaskInput) claim(x *seampact.Exchange, store seampact.IdempotencyStore) (seampact.StoredResponse, bool, error) {
+	return x.Claim(store, seampact.Caller{Identity: "user", Principal: value.Principal})
 }
 
 // applyRules asks the app's own rules of the input of assignTask, each with a copy of its part. It is the last step.
@@ -304,6 +314,11 @@ func (value *CreateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 	return nil
 }
 
+// claim takes the client's key of createTask, or is true with the reply of the first request with this key. It follows check.
+func (value *CreateTaskInput) claim(x *seampact.Exchange, store seampact.IdempotencyStore) (seampact.StoredResponse, bool, error) {
+	return x.Claim(store, seampact.Caller{Identity: "user", Principal: value.Principal})
+}
+
 // applyRules asks the app's own rules of the input of createTask, each with a copy of its part. It is the last step.
 func (value *CreateTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
 	issues := new(seampact.Issues)
@@ -335,26 +350,28 @@ func (value *CreateTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 
 // access tells who calls deleteDraft, then asks its scopes, rights and rules in the order of the contract.
 func (value *DeleteDraftInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
-	credentials, err := x.RequiredCredentials(identityDeleteDraft)
+	credentials, isKnown, err := x.Credentials(identityDeleteDraft)
 	if err != nil {
 		return err
 	}
 
-	principal, err := hooks.AuthenticateUser(c, AuthenticateUserRequest{
-		Operation:   OperationIDDeleteDraft,
-		Credentials: credentials,
-	})
-	principal, err = seampact.Answered(principal, err, "api.unauthenticated")
-	if err != nil {
-		return err
-	}
+	if isKnown {
+		principal, err := hooks.AuthenticateUser(c, AuthenticateUserRequest{
+			Operation:   OperationIDDeleteDraft,
+			Credentials: credentials,
+		})
+		principal, err = seampact.Answered(principal, err, "api.unauthenticated")
+		if err != nil {
+			return err
+		}
 
-	err = identityDeleteDraft.CheckPrincipal(principal, func(at seampact.Cursor) { vetUserPrincipal(at) })
-	if err != nil {
-		return err
-	}
+		err = identityDeleteDraft.CheckPrincipal(principal, func(at seampact.Cursor) { vetUserPrincipal(at) })
+		if err != nil {
+			return err
+		}
 
-	value.Principal = *principal
+		value.Principal = principal
+	}
 
 	return nil
 }
@@ -376,6 +393,15 @@ func (value *DeleteDraftInput) check(c *http.Request, x *seampact.Exchange, hook
 	value.Headers.IfMatch = version
 
 	return nil
+}
+
+// claim takes the client's key of deleteDraft, or is true with the reply of the first request with this key. It follows check.
+func (value *DeleteDraftInput) claim(x *seampact.Exchange, store seampact.IdempotencyStore) (seampact.StoredResponse, bool, error) {
+	if value.Principal == nil {
+		return x.Claim(store, seampact.Caller{})
+	}
+
+	return x.Claim(store, seampact.Caller{Identity: "user", Principal: value.Principal})
 }
 
 // applyRules asks the app's own rules of the input of deleteDraft, each with a copy of its part. It is the last step.
@@ -1071,6 +1097,11 @@ func (value *PurgeTaskInput) check(c *http.Request, x *seampact.Exchange, hooks 
 	return nil
 }
 
+// claim takes the client's key of purgeTask, or is true with the reply of the first request with this key. It follows check.
+func (value *PurgeTaskInput) claim(x *seampact.Exchange, store seampact.IdempotencyStore) (seampact.StoredResponse, bool, error) {
+	return x.Claim(store, seampact.Caller{Identity: "user", Principal: value.Principal})
+}
+
 // applyRules asks the app's own rules of the input of purgeTask, each with a copy of its part. It is the last step.
 func (value *PurgeTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
 	issues := new(seampact.Issues)
@@ -1259,6 +1290,11 @@ func (value *UpdatePreferencesInput) check(c *http.Request, x *seampact.Exchange
 	return nil
 }
 
+// claim takes the client's key of updatePreferences, or is true with the reply of the first request with this key. It follows check.
+func (value *UpdatePreferencesInput) claim(x *seampact.Exchange, store seampact.IdempotencyStore) (seampact.StoredResponse, bool, error) {
+	return x.Claim(store, seampact.Caller{Identity: "user", Principal: value.Principal})
+}
+
 // applyRules asks the app's own rules of the input of updatePreferences, each with a copy of its part. It is the last step.
 func (value *UpdatePreferencesInput) applyRules(x *seampact.Exchange, rules InputRules) error {
 	issues := new(seampact.Issues)
@@ -1379,6 +1415,11 @@ func (value *UpdateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 	return nil
 }
 
+// claim takes the client's key of updateTask, or is true with the reply of the first request with this key. It follows check.
+func (value *UpdateTaskInput) claim(x *seampact.Exchange, store seampact.IdempotencyStore) (seampact.StoredResponse, bool, error) {
+	return x.Claim(store, seampact.Caller{Identity: "user", Principal: value.Principal})
+}
+
 // applyRules asks the app's own rules of the input of updateTask, each with a copy of its part. It is the last step.
 func (value *UpdateTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
 	issues := new(seampact.Issues)
@@ -1400,6 +1441,51 @@ func (value *UpdateTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 		body = cloneUpdateTask(body)
 
 		if err := x.ApplyRule(issues, seampact.InBody, rule, body); err != nil {
+			return err
+		}
+	}
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
+// access tells who calls discardDraft, then asks its scopes, rights and rules in the order of the contract.
+func (value *DiscardDraftInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	return nil
+}
+
+// check reads the input of discardDraft for its handler, or refuses the request with all its issues. It follows access.
+func (value *DiscardDraftInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
+// claim takes the client's key of discardDraft, or is true with the reply of the first request with this key. It follows check.
+func (value *DiscardDraftInput) claim(x *seampact.Exchange, store seampact.IdempotencyStore) (seampact.StoredResponse, bool, error) {
+	return x.Claim(store, seampact.Caller{})
+}
+
+// applyRules asks the app's own rules of the input of discardDraft, each with a copy of its part. It is the last step.
+func (value *DiscardDraftInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.DiscardDraft.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
+	}
+
+	if rule := rules.DiscardDraft.Headers; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InHeader, rule, value.Headers.clone()); err != nil {
 			return err
 		}
 	}
@@ -1508,6 +1594,11 @@ func (value *ImportTasksInput) check(c *http.Request, x *seampact.Exchange, hook
 	}
 
 	return nil
+}
+
+// claim takes the client's key of importTasks, or is true with the reply of the first request with this key. It follows check.
+func (value *ImportTasksInput) claim(x *seampact.Exchange, store seampact.IdempotencyStore) (seampact.StoredResponse, bool, error) {
+	return x.Claim(store, seampact.Caller{Identity: "user", Principal: value.Principal})
 }
 
 // applyRules asks the app's own rules of the input of importTasks, each with a copy of its part. It is the last step.

@@ -880,6 +880,78 @@ var operationGetChannel = &seampact.Operation{
 	},
 }
 
+var operationDiscardDraft = &seampact.Operation{
+	ID:     "discardDraft",
+	Method: "DELETE",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/drafts/{draftId}",
+		Path: []seampact.Parameter{
+			{Name: "draftId"},
+		},
+		Headers: []seampact.Parameter{
+			{Name: "idempotency-key"},
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPINotFoundError,
+		contractAPIIdempotencyInProgressError,
+		contractAPIIdempotencyKeyReusedError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalIdempotencyInProgress, Error: contractAPIIdempotencyInProgressError},
+		{Role: seampact.RefusalIdempotencyKeyReused, Error: contractAPIIdempotencyKeyReusedError},
+	},
+	Idempotency: &seampact.IdempotencyContract{
+		Path:         "/v1/drafts/{draftId}",
+		KeyHeader:    "idempotency-key",
+		ReplayHeader: "Idempotency-Replayed",
+		Lifetime:     86400000 * time.Millisecond,
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+			Envelope: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("data"),
+						Value: seampact.TemplateSlot{Slot: "payload"},
+					},
+				},
+			},
+		},
+	},
+}
+
 var operationCreateTask = &seampact.Operation{
 	ID:     "createTask",
 	Method: "POST",
@@ -1861,6 +1933,7 @@ var api = &seampact.API{
 		operationDeleteDraft,
 		operationGetDraft,
 		operationGetChannel,
+		operationDiscardDraft,
 		operationCreateTask,
 		operationListTasks,
 		operationGetTasksBatch,

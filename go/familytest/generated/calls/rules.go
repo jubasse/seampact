@@ -105,6 +105,12 @@ type UpdateTaskInputRules struct {
 	Body    func(ctx context.Context, body schemas.UpdateTask) ([]seampact.Violation, error)
 }
 
+// DiscardDraftInputRules are the app's own rules of discardDraft, none for a part left nil.
+type DiscardDraftInputRules struct {
+	Path    func(ctx context.Context, path DiscardDraftPath) ([]seampact.Violation, error)
+	Headers func(ctx context.Context, headers DiscardDraftHeaders) ([]seampact.Violation, error)
+}
+
 // ImportTasksInputRules are the app's own rules of importTasks, none for a part left nil.
 type ImportTasksInputRules struct {
 	Path    func(ctx context.Context, path ImportTasksPath) ([]seampact.Violation, error)
@@ -130,5 +136,6 @@ type InputRules struct {
 	SearchTasks       SearchTasksInputRules
 	UpdatePreferences UpdatePreferencesInputRules
 	UpdateTask        UpdateTaskInputRules
+	DiscardDraft      DiscardDraftInputRules
 	ImportTasks       ImportTasksInputRules
 }

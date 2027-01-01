@@ -1,7 +1,8 @@
 //! What `New` refuses whatever the framework, as a declaration of the file that declares `New`.
 
-use seampact_ir::{ContractIr, Idempotency};
+use seampact_ir::ContractIr;
 
+use crate::contract_tables::claimed_idempotency;
 use crate::go_file::GoImports;
 use crate::go_literal::string_literal;
 use crate::go_names::GoNames;
@@ -23,7 +24,7 @@ pub fn write_new_checks(
     let idempotent: Vec<&str> = ir
         .operations
         .iter()
-        .filter(|operation| matches!(operation.idempotency, Some(Idempotency::Derived(_))))
+        .filter(|operation| claimed_idempotency(operation).is_some())
         .map(|operation| operation.id.as_str())
         .collect();
 

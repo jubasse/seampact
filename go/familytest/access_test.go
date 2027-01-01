@@ -166,7 +166,7 @@ type accessRequest struct {
 // accessReply is the answer of Serve, with the access steps alone around the handler.
 type accessReply[Input any] struct {
 	response seampact.StoredResponse
-	// input is nil for a request the steps stopped.
+	// input is nil for a request the steps stopped or answered with a stored reply.
 	input *Input
 	// unexpected are the errors reported to the app.
 	unexpected []error
@@ -176,6 +176,20 @@ type accessSteps[Input any] func(c *http.Request, x *seampact.Exchange, hooks ca
 
 func servedAccess[Input any](
 	t *testing.T, sent accessRequest, access accessSteps[Input], hooks calls.Hooks,
+) accessReply[Input] {
+	t.Helper()
+
+	return servedSteps(t, sent, func(c *http.Request, x *seampact.Exchange) (Input, *seampact.StoredResponse, error) {
+		input, err := access(c, x, hooks)
+
+		return input, nil, err
+	})
+}
+
+// servedSteps is the answer of Serve, with steps around the handler. They give a stored reply to a retry.
+func servedSteps[Input any](
+	t *testing.T, sent accessRequest,
+	steps func(c *http.Request, x *seampact.Exchange) (Input, *seampact.StoredResponse, error),
 ) accessReply[Input] {
 	t.Helper()
 
@@ -206,9 +220,13 @@ func servedAccess[Input any](
 	framework := (&http.Request{Method: operation.Method}).WithContext(t.Context())
 	outcome := seampact.Serve(func() context.Context { return framework.Context() }, calls.API(), operation, request,
 		func(x *seampact.Exchange) (seampact.StoredResponse, error) {
-			input, err := access(framework, x, hooks)
+			input, replay, err := steps(framework, x)
 			if err != nil {
 				return seampact.StoredResponse{}, err
+			}
+
+			if replay != nil {
+				return *replay, nil
 			}
 
 			reply.input = &input
@@ -223,12 +241,15 @@ func servedAccess[Input any](
 
 // ruledSteps are the steps of a request up to the app's own rules.
 type ruledSteps[Input any] func(
-	c *http.Request, x *seampact.Exchange, hooks calls.Hooks, rules calls.InputRules,
-) (Input, error)
+	c *http.Request, x *seampact.Exchange, hooks calls.Hooks, store seampact.IdempotencyStore, rules calls.InputRules,
+) (Input, *seampact.StoredResponse, error)
 
+// withRules gives each request a store of its own: none is a retry, so none has a stored reply.
 func withRules[Input any](check ruledSteps[Input], rules calls.InputRules) accessSteps[Input] {
 	return func(c *http.Request, x *seampact.Exchange, hooks calls.Hooks) (Input, error) {
-		return check(c, x, hooks, rules)
+		input, _, err := check(c, x, hooks, &claimStore{}, rules)
+
+		return input, err
 	}
 }
 

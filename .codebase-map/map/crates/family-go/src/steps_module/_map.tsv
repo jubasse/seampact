@@ -35,6 +35,9 @@ sym	crates/family-go/src/steps_module/access_steps.rs	restricted_members	module	
 sym	crates/family-go/src/steps_module/access_steps.rs	str	variable	private	6	
 sym	crates/family-go/src/steps_module/access_steps.rs	write_principal_check	function	private	4	Writes the check of a principal by the function `check`, before anything uses it.
 sym	crates/family-go/src/steps_module/access_steps.rs	write_return_on_error	function	private	4	
+file	crates/family-go/src/steps_module/claim_steps.rs	The method `claim`: the client's key of an operation whose retries are safe, taken for its caller.
+sym	crates/family-go/src/steps_module/claim_steps.rs	write_claim	function	private	2	
+sym	crates/family-go/src/steps_module/claim_steps.rs	write_claim_method	function	pub(super)		Writes the method that claims the key of `operation`; none when its retries run again.
 file	crates/family-go/src/steps_module/input_steps.rs	The steps of the method `check`: every issue of the request in one refusal, then the version and the limit the handler gets in place of t...
 sym	crates/family-go/src/steps_module/input_steps.rs	InputSteps	struct	pub(super)		What the steps of one operation are written from.
 sym	crates/family-go/src/steps_module/input_steps.rs	InputSteps.limit	method	private	4	Writes the limit a list serves: the default of the contract for a request without one, and its largest one for a request above it, unless...

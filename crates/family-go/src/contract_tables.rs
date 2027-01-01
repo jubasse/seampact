@@ -18,6 +18,7 @@ use seampact_plan::server_forms::Refusals;
 use seampact_target::{FrameworkRouteCheck, IrLocation, TargetFailure};
 
 use self::api::ApiCodes;
+pub(crate) use self::idempotency::claimed_idempotency;
 use crate::go_file::{GoImports, go_file};
 use crate::go_literal::string_literal;
 use crate::go_names::GoNames;

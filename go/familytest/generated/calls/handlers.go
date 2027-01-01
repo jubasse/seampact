@@ -26,6 +26,9 @@ type DraftsEndpoints interface {
 
 	// GetDraft is the handler of getDraft.
 	GetDraft(ctx context.Context, in GetDraftInput) (GetDraftResult, error)
+
+	// DiscardDraft is the handler of discardDraft.
+	DiscardDraft(ctx context.Context, in DiscardDraftInput) (DiscardDraftResult, error)
 }
 
 // HooksEndpoints is a part of Handlers, which an app may implement in a struct of its own.

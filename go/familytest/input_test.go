@@ -14,6 +14,8 @@ import (
 // effortPointer is the member of a task only some callers may send.
 const effortPointer = "/effort"
 
+const draftPath = "/api/v1/me/drafts/" + taskID
+
 func TestEveryIssueOfARequestIsInOneAnswer(t *testing.T) {
 	hooks := &scriptedHooks{}
 	sent := accessRequest{
@@ -27,8 +29,6 @@ func TestEveryIssueOfARequestIsInOneAnswer(t *testing.T) {
 }
 
 func TestAWriteSendsTheVersionItReadBeforeItsOtherIssues(t *testing.T) {
-	const draftPath = "/api/v1/me/drafts/" + taskID
-
 	versions := map[string]struct {
 		header string
 		// key is the idempotency key, whose absence is an issue.

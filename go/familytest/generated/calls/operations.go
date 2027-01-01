@@ -37,6 +37,7 @@ const (
 	OperationIDSearchTasks       OperationID = "searchTasks"
 	OperationIDUpdatePreferences OperationID = "updatePreferences"
 	OperationIDUpdateTask        OperationID = "updateTask"
+	OperationIDDiscardDraft      OperationID = "discardDraft"
 	OperationIDImportTasks       OperationID = "importTasks"
 )
 
@@ -373,7 +374,7 @@ type DeleteDraftHeaders struct {
 type DeleteDraftInput struct {
 	Path      DeleteDraftPath
 	Headers   DeleteDraftHeaders
-	Principal schemas.UserPrincipal
+	Principal *schemas.UserPrincipal
 }
 
 // String is the text of the value, without what is sensitive in it.
@@ -1450,6 +1451,45 @@ func (r UpdateTaskResponse200) check() error {
 	}
 
 	return nil
+}
+
+// DiscardDraftPath holds the path parameters of discardDraft.
+type DiscardDraftPath struct {
+	DraftID string `json:"draftId"`
+}
+
+// DiscardDraftHeaders holds the headers of discardDraft.
+type DiscardDraftHeaders struct {
+	IdempotencyKey *string `json:"idempotency-key,omitzero"`
+}
+
+// clone copies value in depth: no change of the copy reaches it.
+func (value DiscardDraftHeaders) clone() DiscardDraftHeaders {
+	if value.IdempotencyKey != nil {
+		value.IdempotencyKey = new(*value.IdempotencyKey)
+	}
+
+	return value
+}
+
+// DiscardDraftInput is what the handler of discardDraft receives.
+type DiscardDraftInput struct {
+	Path    DiscardDraftPath
+	Headers DiscardDraftHeaders
+}
+
+// DiscardDraftResult is a success of discardDraft: one of the responses below.
+type DiscardDraftResult interface {
+	discardDraftResult() (seampact.Reply, error)
+}
+
+// DiscardDraftResponse200 is the 200 of discardDraft.
+type DiscardDraftResponse200 struct {
+	Body schemas.Draft
+}
+
+func (r DiscardDraftResponse200) discardDraftResult() (seampact.Reply, error) {
+	return seampact.Reply{Status: 200, Body: r.Body}, nil
 }
 
 // ImportTasksPath holds the path parameters of importTasks.

@@ -15,7 +15,9 @@ sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.error
 sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.refuse_format_headers	method	private	2	
 sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.required_params	method	private	2	The parameters the code never goes without, as string literals.
 file	crates/family-go/src/contract_tables/idempotency.rs	How an operation remembers the key of a write, so a retry does not run it again.
-sym	crates/family-go/src/contract_tables/idempotency.rs	ContractTables.idempotency	method	pub(super)	2	The idempotency contract of `operation`; none when its retries run again.
+sym	crates/family-go/src/contract_tables/idempotency.rs	ContractTables.idempotency	method	pub(super)	4	The idempotency contract of `operation`; none when its retries run again.
+sym	crates/family-go/src/contract_tables/idempotency.rs	ContractTables.refuse_idempotency	method	private	2	Refuses the idempotency of an operation that [`claimed_idempotency`] leaves out, unless it has none.
+sym	crates/family-go/src/contract_tables/idempotency.rs	claimed_idempotency	function	pub(crate)		What makes the retries of `operation` safe where Go generates it: kept by the boundary, which claims the client's key.
 file	crates/family-go/src/contract_tables/identities.rs	The value of the identity an operation reads: the credentials it accepts and the CSRF header it asks of a cookie.
 sym	crates/family-go/src/contract_tables/identities.rs	ContractTables.credential_source	method	private	2	
 sym	crates/family-go/src/contract_tables/identities.rs	ContractTables.credential_sources	method	private	2	A source per scheme; a signed identity has none, since its signature covers the body.

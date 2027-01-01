@@ -44,6 +44,10 @@ func (channelsHandlers) ListChannels(context.Context, calls.ListChannelsInput) (
 	return nil, errNotServed
 }
 
+func (draftsHandlers) DiscardDraft(context.Context, calls.DiscardDraftInput) (calls.DiscardDraftResult, error) {
+	return nil, errNotServed
+}
+
 func (draftsHandlers) DeleteDraft(context.Context, calls.DeleteDraftInput) (calls.DeleteDraftResult, error) {
 	return nil, errNotServed
 }

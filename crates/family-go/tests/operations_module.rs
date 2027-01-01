@@ -84,7 +84,7 @@ fn printed(ir: &ContractIr) -> TestResult<(Printed, Vec<Refusal>)> {
     clones.write_functions(&mut imports, &mut writer);
     checks.write_functions(&mut imports, &mut writer);
 
-    files.doors = doors(ir, &names, &files.operations, &principals);
+    files.doors = doors(ir, &names, &files.operations, &steps, &principals);
     files.functions = go_file(PACKAGE.name, &[], &imports, writer);
     files.reads = reads;
     files.steps = steps;
@@ -127,7 +127,13 @@ fn printed_reads<'run>(
 }
 
 /// The exported functions through which the tests of `go/familytest` reach the unexported methods.
-fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[String]) -> String {
+fn doors(
+    ir: &ContractIr,
+    names: &GoNames,
+    operations: &str,
+    steps: &str,
+    principals: &[String],
+) -> String {
     let mut imports = GoImports::default();
     let mut writer = GoWriter::new();
 
@@ -174,7 +180,7 @@ fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[Strin
     }
 
     for operation in names.operations.values() {
-        input_doors(operation, &mut writer);
+        input_doors(operation, steps, &mut writer);
 
         let result = &operation.result;
         let (first, others) = result.split_at_checked(1).unwrap_or((result, ""));
@@ -206,7 +212,7 @@ fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[Strin
 }
 
 /// The functions that run the steps of one operation, each up to the one it is named after.
-fn input_doors(operation: &OperationNames, writer: &mut GoWriter) {
+fn input_doors(operation: &OperationNames, steps: &str, writer: &mut GoWriter) {
     let input = &operation.input;
 
     writer.blank_line();
@@ -241,26 +247,40 @@ fn input_doors(operation: &OperationNames, writer: &mut GoWriter) {
 
     writer.blank_line();
     writer.line(&format!(
-        "// Check{input} is the {input} of a request its access steps let in, once its checks and its rules pass."
+        "// Check{input} is the {input} of a request its access steps let in, once its checks and its rules pass. A retry has the stored\n// reply of its first request instead."
     ));
     writer.block(
         &format!(
-            "func Check{input}(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) ({input}, error)"
+            "func Check{input}(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) ({input}, *seampact.StoredResponse, error)"
         ),
         |body| {
-            body.line(&format!("input, err := Access{input}(c, x, hooks)"));
-            body.block("if err != nil", |stopped| stopped.line("return input, err"));
-            body.blank_line();
-            body.line("err = input.check(c, x, hooks)");
-
-            if operation.input_rules.is_some() {
-                body.block("if err != nil", |stopped| stopped.line("return input, err"));
+            let stop_on_error = |body: &mut GoWriter| {
+                body.block("if err != nil", |stopped| {
+                    stopped.line("return input, nil, err");
+                });
                 body.blank_line();
-                body.line("err = input.applyRules(x, rules)");
+            };
+
+            body.line(&format!("input, err := Access{input}(c, x, hooks)"));
+            stop_on_error(body);
+            body.line("err = input.check(c, x, hooks)");
+            stop_on_error(body);
+
+            if steps.contains(&format!("(value *{input}) claim(")) {
+                body.line("replay, isReplay, err := input.claim(x, store)");
+                stop_on_error(body);
+                body.block("if isReplay", |answered| {
+                    answered.line("return input, &replay, nil");
+                });
+                body.blank_line();
             }
 
-            body.blank_line();
-            body.line("return input, err");
+            if operation.input_rules.is_some() {
+                body.line("err = input.applyRules(x, rules)");
+                stop_on_error(body);
+            }
+
+            body.line("return input, nil, nil");
         },
     );
 }
@@ -448,6 +468,37 @@ fn import_tasks(document: &mut Value) -> TestResult {
     Ok(())
 }
 
+/// Adds `discardDraft`, a copy of `deleteDraft` for anyone, who may send no idempotency key.
+fn discard_a_draft_as_anyone(document: &mut Value) -> TestResult {
+    let mut discard = operation_mut(document, "deleteDraft")?.clone();
+
+    *json_at_mut(&mut discard, "/id")? = json!("discardDraft");
+    *json_at_mut(&mut discard, "/name/segments")? = json!(["discard", "draft"]);
+    *json_at_mut(&mut discard, "/path")? = json!("/v1/drafts/{draftId}");
+    *json_at_mut(&mut discard, "/access")? = json!({
+        "kind": "public",
+        "reason": "The link to the draft is the secret.",
+        "origin": { "layer": "api", "pointer": "/access" },
+    });
+    *json_at_mut(&mut discard, "/csrf")? = Value::Null;
+    *json_at_mut(&mut discard, "/idempotency/required")? = json!(false);
+
+    let headers = json_items_at_mut(&mut discard, "/params/header")?;
+
+    headers.retain(|header| header["name"] == "Idempotency-Key");
+
+    for header in headers {
+        header["required"] = json!(false);
+    }
+
+    json_items_at_mut(&mut discard, "/errors")?.retain(|error| {
+        error["code"] != "api.unauthenticated" && error["code"] != "api.csrf_invalid"
+    });
+    json_items_at_mut(document, "/operations")?.push(discard);
+
+    Ok(())
+}
+
 /// Leaves the reference's cached operation with its `ETag` alone, the one cache header the runtime writes.
 fn keep_the_etag_alone(document: &mut Value) -> TestResult {
     let cache = json_at_mut(operation_mut(document, "getPreferences")?, "/cache")?;
@@ -597,6 +648,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
         let draft = operation_mut(document, "getDraft")?;
 
         *json_at_mut(draft, "/responses/0/body")? = reference("Key");
+        discard_a_draft_as_anyone(document)?;
         add_header_version(document, "deleteDraft")?;
         clamp_the_limit(document, "listTasks")?;
         accept_null(document, "CreateTask", "effort")?;
@@ -607,6 +659,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
 
         open_to_guests(document, "getChannel", "anonymous")?;
         open_to_guests(document, "listChannels", "reject")?;
+        open_to_guests(document, "deleteDraft", "reject")?;
         // A refused credential answers nothing there, so a compiled contract declares no code for it.
         json_items_at_mut(operation_mut(document, "getChannel")?, "/errors")?
             .retain(|error| error["code"] != "api.unauthenticated");

@@ -488,6 +488,23 @@ func (value *UpdateTaskInput) read(x *seampact.Exchange, issues *seampact.Issues
 	}
 }
 
+// read checks a request of discardDraft and converts it, all its issues at once.
+func (value *DiscardDraftInput) read(x *seampact.Exchange, issues *seampact.Issues) {
+	path := x.Path(issues)
+
+	if member, isPresent := path.Required("draftId"); isPresent {
+		value.Path.DraftID = member.Text(ruleUUID)
+	}
+
+	x.Query(issues).RefuseUnknown()
+
+	headers := x.Headers(issues)
+
+	if member, isPresent := headers.Optional("idempotency-key"); isPresent {
+		value.Headers.IdempotencyKey = new(member.Text())
+	}
+}
+
 // read checks a request of importTasks and converts it, all its issues at once.
 func (value *ImportTasksInput) read(x *seampact.Exchange, issues *seampact.Issues) {
 	path := x.Path(issues)
