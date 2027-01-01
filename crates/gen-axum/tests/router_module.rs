@@ -950,6 +950,139 @@ fn a_right_whose_subject_the_router_cannot_read_is_refused() -> TestResult {
     Ok(())
 }
 
+/// Where the reply of `updateTask` holds the union `Entry`.
+#[derive(Clone, Copy)]
+enum UnionPlace {
+    Body,
+    ItemOfAList,
+}
+
+/// What the other variant of `Entry` makes of `effort`, which `Task` restricts.
+#[derive(Clone, Copy, Debug)]
+enum OtherEffort {
+    Unrestricted,
+    Restricted,
+    Absent,
+}
+
+/// `Task` under the name `OtherTask`, with `effort` as `other_effort` says.
+fn other_task(task: &Value, other_effort: OtherEffort) -> TestResult<Value> {
+    let mut other = task.clone();
+
+    *json_at_mut(&mut other, "/id")? = json!("OtherTask");
+    *json_at_mut(&mut other, "/name/segments")? = json!(["otherTask"]);
+
+    let properties = json_at_mut(&mut other, "/properties")?
+        .as_array_mut()
+        .ok_or("no properties")?;
+    let place = properties
+        .iter()
+        .position(|property| property.get("name").is_some_and(|name| name == "effort"))
+        .ok_or("no effort")?;
+
+    match other_effort {
+        OtherEffort::Unrestricted => {
+            properties
+                .get_mut(place)
+                .and_then(Value::as_object_mut)
+                .ok_or("no effort")?
+                .remove("restrictedTo");
+        }
+        OtherEffort::Restricted => {}
+        OtherEffort::Absent => {
+            properties.remove(place);
+        }
+    }
+
+    Ok(other)
+}
+
+/// `updateTask` answering the union `Entry` of `Task` and `OtherTask`, itself or in the items of the list of `Board`.
+fn update_task_union_ir(place: UnionPlace, other_effort: OtherEffort) -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        let origin = json!({ "layer": "api", "pointer": "" });
+        let other = other_task(json_at_mut(document, "/schemas/Task")?, other_effort)?;
+        let entry = json!({ "id": "Entry", "kind": "union", "directions": ["output"], "docs": {},
+            "examples": [], "extensions": {}, "name": { "role": "schema", "segments": ["entry"] },
+            "origin": origin, "tag": { "in": "body", "property": "kind" },
+            "variants": [{ "schema": "Task", "tag": "task" }, { "schema": "OtherTask", "tag": "other" }] });
+        let entries = json!({ "name": "entries", "deprecated": false, "docs": {}, "extensions": {},
+            "nullable": false, "optional": false, "sensitive": false, "origin": origin,
+            "type": { "kind": "array", "items": { "kind": "ref", "schema": "Entry" }, "refinements": {} } });
+        let board = json!({ "id": "Board", "kind": "object", "directions": ["output"], "docs": {},
+            "examples": [], "extensions": {}, "name": { "role": "schema", "segments": ["board"] },
+            "origin": origin, "properties": [entries] });
+        let schemas = json_at_mut(document, "/schemas")?
+            .as_object_mut()
+            .ok_or("no schemas")?;
+
+        schemas.insert("OtherTask".to_owned(), other);
+        schemas.insert("Entry".to_owned(), entry);
+        schemas.insert("Board".to_owned(), board);
+
+        let operations = operations_of(document)?;
+        let mut update_task = operation_named(operations, "updateTask")?;
+        let (body, pointer) = match place {
+            UnionPlace::Body => ("Entry", "/effort"),
+            UnionPlace::ItemOfAList => ("Board", "/entries/*/effort"),
+        };
+
+        *json_at_mut(&mut update_task, "/responses/0/body/schema")? = json!(body);
+        *json_at_mut(&mut update_task, "/fieldRights/0/schema")? = json!(body);
+        *json_at_mut(&mut update_task, "/fieldRights/0/pointer")? = json!(pointer);
+        *operations = vec![update_task];
+
+        Ok(())
+    })
+}
+
+#[test]
+fn a_member_of_a_reply_that_another_variant_leaves_open_is_refused_by_name() -> TestResult {
+    for (place, pointer) in [
+        (UnionPlace::Body, "/effort"),
+        (UnionPlace::ItemOfAList, "/entries/*/effort"),
+    ] {
+        let ir = update_task_union_ir(place, OtherEffort::Unrestricted)?;
+        let refusals: Vec<(String, String, String)> = router_refusals(&ir)?
+            .into_iter()
+            .filter(|refusal| refusal.operation.is_some())
+            .map(|refusal| {
+                (
+                    refusal.code.as_str().to_owned(),
+                    refusal.member.unwrap_or_default(),
+                    refusal.message,
+                )
+            })
+            .collect();
+
+        assert_eq!(
+            refusals,
+            [(
+                "fieldRight.union.unsupported".to_owned(),
+                "/operations/0/fieldRights/0/pointer".to_owned(),
+                format!(
+                    "The route 'updateTask' asks a right for the member '{pointer}', which the variant 'OtherTask' of a union sends without that restriction: restrict it with the same right in both variants, or rename one of the two members."
+                )
+            )]
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_member_of_a_reply_that_no_variant_leaves_open_is_accepted() -> TestResult {
+    for place in [UnionPlace::Body, UnionPlace::ItemOfAList] {
+        for other_effort in [OtherEffort::Restricted, OtherEffort::Absent] {
+            let ir = update_task_union_ir(place, other_effort)?;
+
+            assert_eq!(refused_on(&ir, "updateTask")?, [], "{other_effort:?}");
+        }
+    }
+
+    Ok(())
+}
+
 /// The codes and members refused on `createTask`, whose bucket counts `source`, after `change` of the contract.
 fn refused_with_key(
     source: &Value,

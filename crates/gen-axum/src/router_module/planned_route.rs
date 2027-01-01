@@ -10,6 +10,7 @@ use seampact_ir::{
     Access, ContractIr, Direction, HttpMethod, Idempotency, Identity, IdentityId, Operation,
     RefusedCredential, ValueSourceIn,
 };
+use seampact_json::pointer_segments;
 use seampact_plan::server_forms::{
     Delivery, FormArrival, FormRelease, OPERATION_FIX, PendingForm, Refusals, is_signed,
     refuse_after_one_zero_members, refuse_waiting_members,
@@ -17,6 +18,7 @@ use seampact_plan::server_forms::{
 use seampact_target::IrLocation;
 
 use super::access_steps::{AccessPlan, AccessStep};
+use super::open_variant::open_variant;
 
 /// The members the router has no step for yet that the other native targets refuse too.
 const WAITING_MEMBERS: [FormRelease; 4] = [
@@ -202,13 +204,18 @@ fn refuse_waiting_forms(
 
     let has_no_waiting_member = refuse_waiting_members(&WAITING_MEMBERS, operation, at, refusals);
     let has_no_later_member = refuse_after_one_zero_members(operation, at, refusals);
-    let has_no_unread_member = refuse_unread_members(operation, at, refusals);
+    let has_no_unread_member = refuse_unread_members(ir, operation, at, refusals);
 
     is_served && has_no_waiting_member && has_no_later_member && has_no_unread_member
 }
 
 /// Refuses each restricted member the router cannot look for or has no step for, and answers whether there is none.
-fn refuse_unread_members(operation: &Operation, at: &IrLocation, refusals: &mut Refusals) -> bool {
+fn refuse_unread_members(
+    ir: &ContractIr,
+    operation: &Operation,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> bool {
     let mut is_served = true;
 
     for (index, field_right) in operation.field_rights.iter().enumerate() {
@@ -237,7 +244,25 @@ fn refuse_unread_members(operation: &Operation, at: &IrLocation, refusals: &mut 
             Direction::Unknown(unknown) => {
                 refusals.unknown_value(&at.below(&["direction"]), unknown.as_str());
             }
-            Direction::Input | Direction::Output => continue,
+            Direction::Output => {
+                let Some(variant) = pointer_segments(&field_right.pointer).and_then(|segments| {
+                    open_variant(ir, field_right.schema.as_str(), &segments, None)
+                }) else {
+                    continue;
+                };
+
+                refusals.add(
+                    "fieldRight.union.unsupported",
+                    format!(
+                        "The route '{}' asks a right for the member '{}', which the variant '{variant}' of a union sends without that restriction: restrict it with the same right in both variants, or rename one of the two members.",
+                        operation.id.as_str(),
+                        field_right.pointer
+                    ),
+                    OPERATION_FIX,
+                    &at.below(&["pointer"]),
+                );
+            }
+            Direction::Input => continue,
         }
 
         is_served = false;

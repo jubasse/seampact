@@ -413,6 +413,7 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate` | a right on the member of a reply its `ETag` is written from (`fieldRight.entityTag.unsupported`): the header would tell the value to a caller who may not see it | version the operation by another member, or remove it from `operations` |
 | `generate` | a member an operation never sends (`fieldRight.always.unsupported`), until a contract needs it | leave the member out of the operation's schema, or remove the operation from `operations` |
 | `generate` | a right on a member of a reply asked of an id that is no text (`fieldRight.subject.type.unsupported`), until a contract needs it | make the id a string, or remove the operation from `operations` |
+| `generate` | a right on a member of a reply that another variant of a union sends without the restriction (`fieldRight.union.unsupported`): the router finds the member by its pointer, so it would hide that one too | restrict it with the same right in both variants, rename one of the two members, or remove the operation from `operations` |
 | `generate` | a right on a member of each item of a list or a map of the request (`fieldRight.pointer.items.unsupported`), until axum-3 | ask it of the list itself, or remove the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |
 | the generated route, on the request | a nest or a scope around the contract routes | set the entry's `mount` |

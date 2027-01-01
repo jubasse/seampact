@@ -2,6 +2,7 @@
 
 mod access_steps;
 mod asked_bucket;
+mod open_variant;
 mod planned_route;
 mod route_steps;
 
