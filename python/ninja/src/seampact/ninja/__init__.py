@@ -1,1 +1,1 @@
-"""The Django Ninja target of seampact: the `seampact-ninja` generator and the runtime of the code it generates."""
+"""The Django Ninja target of seampact: the runtime of the server code the `seampact` binary writes."""

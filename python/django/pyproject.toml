@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "seampact-django"
 version = "1.1.0"
-description = "The Django layer shared by the seampact DRF and Ninja targets: URLconf and settings emitters and the runtime of generated code."
+description = "The Django layer shared by the seampact DRF and Ninja targets: the `seampact.django` app and the runtime of generated code."
 keywords = ["django", "server", "python", "seampact", "api-contract", "openapi", "codegen"]
 readme = "README.md"
 license = "MIT"

@@ -1,6 +1,6 @@
 {
   "name": "seampact/api-platform",
-  "description": "Seampact target for API Platform 5: generates the resources, operations and processors of an API contract on top of the Symfony target.",
+  "description": "Seampact target for API Platform 5: the runtime of the generated server code, on top of the Symfony target.",
   "type": "library",
   "license": "MIT",
   "keywords": [

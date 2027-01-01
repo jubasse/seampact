@@ -1,7 +1,7 @@
-dir	python/django/src/seampact/django		The Django layer the DRF and Ninja targets share: the emi...
+dir	python/django/src/seampact/django		The Django layer the DRF and Ninja targets share: the `se...
 sub	python/django/src/seampact/django/management	The management commands of the seampact Django layer.
 sub	python/django/src/seampact/django/runtime	The Django runtime of generated code: the boundary middle...
-file	python/django/src/seampact/django/__init__.py	The Django layer the DRF and Ninja targets share: the emitters of each api's URLconf, settings and boundary
+file	python/django/src/seampact/django/__init__.py	The Django layer the DRF and Ninja targets share: the `seampact.django` app an app lists in `INSTALLED_APPS`, and
 file	python/django/src/seampact/django/apps.py	The `seampact.django` app, which an app lists in `INSTALLED_APPS` beside the generated boundaries (ADR 0027
 sym	python/django/src/seampact/django/apps.py	APP_LABEL	variable	public		
 sym	python/django/src/seampact/django/apps.py	SeampactDjangoConfig	class	public		

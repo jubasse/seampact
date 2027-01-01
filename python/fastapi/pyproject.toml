@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "seampact-fastapi"
 version = "1.1.0"
-description = "Seampact target for FastAPI: its generator and the placement runtime of the server code it generates."
+description = "Seampact target for FastAPI: the placement runtime of the generated server code."
 keywords = ["fastapi", "pydantic", "server", "python", "seampact", "api-contract", "openapi", "codegen"]
 readme = "README.md"
 license = "MIT"

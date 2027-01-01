@@ -1,5 +1,5 @@
-"""The target option `views`, which the generator reads and the runtime runs; kept apart from the runtime so the
-generator imports neither Django settings nor Ninja."""
+"""The target option `views` the runtime runs; kept apart from `seampact.ninja.runtime` so reading it imports
+neither Django settings nor Ninja."""
 
 from enum import StrEnum
 
