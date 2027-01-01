@@ -11,7 +11,9 @@ use seampact_gen_axum::{AXUM, router_module};
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
 use seampact_plan::server_forms::Refusals;
-use seampact_target::{ArtefactSet, GenerateRequest, Generated, Generator, Refusal, TargetId};
+use seampact_target::{
+    ArtefactSet, GenerateRequest, Generated, Generator, Refusal, Refused, TargetFailure, TargetId,
+};
 use seampact_target_testing::{
     TestResult, add_object, add_paging_positions, assert_succeeds, cargo, cargo_doc, check_format,
     copy_rust_lock_file, json_at_mut, operation_mut, property, reference, reference_ir,
@@ -903,6 +905,51 @@ fn a_contract_that_writes_absolute_urls_is_refused_at_the_api_level() -> TestRes
             "urls.absolute.unsupported".to_owned(),
             "/api/wire/urls".to_owned()
         )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_style_header_no_reply_can_carry_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasksPaging", |document| {
+        add_paging_positions(document)?;
+
+        *json_at_mut(document, "/pagings/cappedPages/response/headers")? = json!([
+            { "name": "X I:", "value": { "kind": "slot", "slot": "total", "path": [] } },
+            { "name": "X-Note", "value": { "kind": "literal", "value": "a\r\nb" } },
+            { "name": "X-Tabbed", "value": { "kind": "literal", "value": "a\tb" } },
+        ]);
+
+        Ok(())
+    })?;
+    let refused: Vec<(String, String)> =
+        match Generator::generate(&AXUM, &GenerateRequest::new(&ir).with_mount(Some(MOUNT))) {
+            Err(TargetFailure::Refused(Refused(found))) => found
+                .into_iter()
+                .filter(|refusal| refusal.code.as_str().starts_with("paging.header."))
+                .map(|refusal| {
+                    (
+                        refusal.code.as_str().to_owned(),
+                        refusal.member.unwrap_or_default(),
+                    )
+                })
+                .collect(),
+            other => return Err(format!("not refused: {other:?}").into()),
+        };
+
+    assert_eq!(
+        refused,
+        [
+            (
+                "paging.header.name.unsupported".to_owned(),
+                "/pagings/cappedPages/response/headers/0/name".to_owned()
+            ),
+            (
+                "paging.header.value.unsupported".to_owned(),
+                "/pagings/cappedPages/response/headers/1/value".to_owned()
+            ),
+        ]
     );
 
     Ok(())

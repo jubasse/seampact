@@ -1,6 +1,9 @@
 dir	crates/naming/src		The cross-language naming of ADR 0007.
 file	crates/naming/src/error.rs	The failure of a malformed name, never guessed around.
 sym	crates/naming/src/error.rs	NamingError	enum	pub		A name, a role, a language or an option the naming module refuses.
+file	crates/naming/src/http_token.rs	The HTTP token of RFC 9110 and RFC 6265, as the authoring `headerName` is.
+sym	crates/naming/src/http_token.rs	is_http_token	function	pub		Whether `text` is a token, which a header or cookie name has to be.
+sym	crates/naming/src/http_token.rs	is_http_token_character	function	private	2	ASCII letters, digits and ``!#$%&'*+-.^_`|~``.
 file	crates/naming/src/identifier.rs	The identifier of a name in a language (ADR 0007 sections 4 and 5), and the canonical id of ADR 0004 section 9.
 sym	crates/naming/src/identifier.rs	CanonicalIdOptions	struct	pub		The options of [`canonical_id`].
 sym	crates/naming/src/identifier.rs	DEFAULT_ESCAPE_TEXT	constant	private		
@@ -23,6 +26,7 @@ sym	crates/naming/src/identifier.rs	operation_id	function	pub		The string of an 
 sym	crates/naming/src/identifier.rs	style_of	function	pub		The style of `role` in `language` (ADR 0007 section 4 table), or `None` when the language has no identifier for it: TypeScript enums are ...
 file	crates/naming/src/lib.rs	The cross-language naming of ADR 0007.
 sym	crates/naming/src/lib.rs	error	module	private		
+sym	crates/naming/src/lib.rs	http_token	module	private		
 sym	crates/naming/src/lib.rs	identifier	module	private	2	
 sym	crates/naming/src/lib.rs	reserved	module	private		
 sym	crates/naming/src/lib.rs	roles	module	private		

@@ -6,12 +6,14 @@
 //! never a guess.
 
 mod error;
+mod http_token;
 mod identifier;
 mod reserved;
 mod roles;
 mod split;
 
 pub use error::NamingError;
+pub use http_token::is_http_token;
 pub use identifier::{
     CanonicalIdOptions, Escape, EscapePosition, IdentifierOptions, OperationIdCase, Style,
     canonical_id, identifier, operation_id, style_of,

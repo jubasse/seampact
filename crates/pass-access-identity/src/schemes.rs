@@ -14,6 +14,7 @@ use seampact_ir::{
     ValueSchemeKey,
 };
 use seampact_json::{JsonObject, JsonValue, stringify_json};
+use seampact_naming::is_http_token;
 use seampact_pipeline::{parse_duration, pointer_below};
 
 use crate::read::{
@@ -58,16 +59,6 @@ pub(crate) fn signature_encoding(text: &str) -> Option<SignatureEncoding> {
         "base64" => Some(SignatureEncoding::Base64),
         _ => None,
     }
-}
-
-// An HTTP token (RFC 9110, RFC 6265), as the authoring `headerName` is: ASCII letters, digits and
-// ``!#$%&'*+-.^_`|~``.
-fn is_http_token_character(character: char) -> bool {
-    character.is_ascii_alphanumeric() || "!#$%&'*+-.^_`|~".contains(character)
-}
-
-fn is_http_token(text: &str) -> bool {
-    !text.is_empty() && text.chars().all(is_http_token_character)
 }
 
 // A query name keeps to the unreserved characters (RFC 3986), so no name needs escaping or can
