@@ -44,6 +44,16 @@ final class FormStepsTest extends TestCase
         self::assertSame([], self::issues(['body.items.name' => ['Required' => []]]));
     }
 
+    public function testAWildcardStandsForTheEmptyKeyOfAMap(): void
+    {
+        $issues = self::issues(['body.items..name' => ['Required' => []], 'body.items.0.tags.' => ['Max' => []]]);
+
+        self::assertSame([
+            ['in' => 'body', 'pointer' => '/items//name', 'rule' => 'required'],
+            ['in' => 'body', 'pointer' => '/items/0/tags/', 'rule' => 'maxLength'],
+        ], $issues);
+    }
+
     public function testALaravelRuleThatHasNoContractNameIsLeftOut(): void
     {
         self::assertSame([], self::issues(['body.title' => ['Alpha' => []]]));

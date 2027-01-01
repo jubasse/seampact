@@ -131,7 +131,7 @@ final class FormSteps
     private static function nativeRule(array $nativeRuleNames, string $attribute, string $laravelRule): ?string
     {
         foreach ($nativeRuleNames as $pattern => $rules) {
-            $regex = '/^' . str_replace('\*', '[^.]+', preg_quote($pattern, '/')) . '$/D';
+            $regex = '/^' . str_replace('\*', '[^.]*', preg_quote($pattern, '/')) . '$/D';
             if (preg_match($regex, $attribute) === 1 && isset($rules[$laravelRule])) {
                 return $rules[$laravelRule];
             }
