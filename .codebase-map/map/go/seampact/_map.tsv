@@ -326,6 +326,7 @@ file	go/seampact/json_encoding.go
 sym	go/seampact/json_encoding.go	appendJSON	function	private	3	appendJSON writes a value with its members and its numbers as they are.
 sym	go/seampact/json_encoding.go	encodeJSON	function	private	3	encodeJSON sorts the names of a map, so that equal replies have equal bytes, and one strong ETag.
 sym	go/seampact/json_encoding.go	jsonValueOf	function	private	2	jsonValueOf is a Go value as the JSON a reply writes.
+sym	go/seampact/json_encoding.go	unsignedZero	variable	private	2	unsignedZero writes a negative zero as JSON.stringify does, without its sign.
 file	go/seampact/json_number.go	
 sym	go/seampact/json_number.go	isDigit	function	private	3	
 sym	go/seampact/json_number.go	jsonValue.Float64	method	export	2	Float64 is the double nearest to a number; it is false for another value.

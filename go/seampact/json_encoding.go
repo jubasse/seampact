@@ -1,9 +1,20 @@
 package seampact
 
 import (
+	"encoding/json/jsontext"
 	"encoding/json/v2"
+	"errors"
 	"fmt"
 )
+
+// unsignedZero writes a negative zero as JSON.stringify does, without its sign.
+var unsignedZero = json.WithMarshalers(json.MarshalToFunc(func(encoder *jsontext.Encoder, number float64) error {
+	if number != 0 {
+		return errors.ErrUnsupported
+	}
+
+	return encoder.WriteToken(jsontext.Int(0))
+}))
 
 // jsonValueOf is a Go value as the JSON a reply writes.
 func jsonValueOf(value any) (jsonValue, error) {
@@ -27,7 +38,7 @@ func encodeJSON(value any) ([]byte, error) {
 		return appendJSON(nil, restricted.value), nil
 	}
 
-	encoded, err := json.Marshal(value, json.Deterministic(true))
+	encoded, err := json.Marshal(value, json.Deterministic(true), unsignedZero)
 	if err != nil {
 		return nil, fmt.Errorf("write a %T as JSON: %w", value, err)
 	}
