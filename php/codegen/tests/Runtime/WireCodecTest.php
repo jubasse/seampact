@@ -10,7 +10,7 @@ use Seampact\Codegen\Runtime\ApiContract;
 use Seampact\Codegen\Runtime\BoundaryFailure;
 use Seampact\Codegen\Runtime\WireCodec;
 
-/** The reply side of an opaque value: a handler's `null` is written only where the contract makes it nullable. */
+/** The reply side of the codec: date-times, maps, and opaque values, whose `null` needs a nullable contract. */
 final class WireCodecTest extends TestCase
 {
     private const OPAQUE = ['kind' => 'opaque', 'reason' => 'any webhook payload'];
