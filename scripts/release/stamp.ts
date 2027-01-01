@@ -15,8 +15,5 @@ await runReleaseCommand("stamp", () => {
 
   for (const edit of edits) writeVersionEdit(root, edit);
 
-  console.log(
-    `stamp: ${edits.length} file(s) written at ${version}; now run \`cargo update --workspace\` at the root and in ` +
-      "rust/, which writes it into the two Cargo.lock",
-  );
+  console.log(`stamp: ${edits.length} file(s) written at ${version}`);
 });

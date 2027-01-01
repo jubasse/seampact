@@ -170,9 +170,38 @@ const Version = "2.0.0"
 const generatedForOtherVersion = "2.0.0"
 `;
 
+// A registry package at the version of the workspace, which the stamp leaves alone.
+const CARGO_LOCK = `version = 4
+
+[[package]]
+name = "indexmap"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ab"
+
+[[package]]
+name = "seampact-ir"
+version = "2.0.0"
+dependencies = [
+ "indexmap",
+]
+
+[[package]]
+name = "xtask"
+version = "2.0.0"
+`;
+const CARGO_RUNTIME_LOCK = `version = 4
+
+[[package]]
+name = "seampact-runtime"
+version = "2.0.0"
+`;
+
 const RUST_AND_GO_SOURCES: Record<string, string> = {
   "Cargo.toml": CARGO_WORKSPACE,
+  "Cargo.lock": CARGO_LOCK,
   "rust/Cargo.toml": CARGO_RUNTIME_WORKSPACE,
+  "rust/Cargo.lock": CARGO_RUNTIME_LOCK,
   "go/seampact/version.go": GO_VERSION,
 };
 
@@ -432,6 +461,22 @@ describe("the release stamp", () => {
     );
   });
 
+  it("writes the locked version of the crates of both workspaces, and of no package with a source", () => {
+    const root = developmentTree();
+
+    stamp(root, RELEASE);
+
+    expect(readTreeFile(root, "Cargo.lock")).toBe(
+      CARGO_LOCK.replace(
+        'name = "seampact-ir"\nversion = "2.0.0"',
+        `name = "seampact-ir"\nversion = "${RELEASE}"`,
+      ).replace('name = "xtask"\nversion = "2.0.0"', `name = "xtask"\nversion = "${RELEASE}"`),
+    );
+    expect(readTreeFile(root, "rust/Cargo.lock")).toBe(
+      CARGO_RUNTIME_LOCK.replace('version = "2.0.0"', `version = "${RELEASE}"`),
+    );
+  });
+
   it("writes the Version of the Go module, and that constant only", () => {
     const root = developmentTree();
 
@@ -469,6 +514,20 @@ describe("the release stamp", () => {
         CARGO_RUNTIME_WORKSPACE.replace(/^seampact-runtime.*\n/m, ""),
         "rust/Cargo.toml has no seampact crate in [workspace.dependencies]",
       ],
+      [
+        "Cargo.lock",
+        CARGO_LOCK.replace(
+          'name = "xtask"\nversion = "2.0.0"',
+          'name = "xtask"\nversion = "0.3.0"',
+        ),
+        'Cargo.lock: xtask is locked at "0.3.0", which is neither the workspace\'s "2.0.0" nor',
+      ],
+      [
+        "rust/Cargo.lock",
+        CARGO_RUNTIME_LOCK.replace('name = "seampact-runtime"\n', 'name = "seampact-runtime"\n\n'),
+        "rust/Cargo.lock: the stamp cannot read every [[package]] entry",
+      ],
+      ["rust/Cargo.lock", "version = 4\n", "rust/Cargo.lock has no package of the workspace"],
       [
         "go/seampact/version.go",
         GO_VERSION.replace("const Version =", "var Version ="),
@@ -639,6 +698,10 @@ describe("the version check", () => {
       `rust/Cargo.toml: seampact-runtime is required at "2.0.0", not "${RELEASE}"`,
     );
     expect(pending).toContain(`go/seampact/version.go: Version is "2.0.0", not "${RELEASE}"`);
+    expect(pending).toContain(`Cargo.lock: xtask is locked at "2.0.0", not "${RELEASE}"`);
+    expect(pending).toContain(
+      `rust/Cargo.lock: seampact-runtime is locked at "2.0.0", not "${RELEASE}"`,
+    );
     expect(pending).toContain(
       `scripts/consumers/targets/spring-boot/maven/pom.xml: seampact.version is "0.0.0", not "${RELEASE}"`,
     );

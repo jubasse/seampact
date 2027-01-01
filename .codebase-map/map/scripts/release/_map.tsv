@@ -10,20 +10,24 @@ sym	scripts/release/binary-names.mjs	MANIFEST_FILE_NAME	constant	export
 file	scripts/release/bounded-text.ts	Text from outside the run (a remote's stderr, an index's file names) cut to a length an error message can carry.
 sym	scripts/release/bounded-text.ts	ELLIPSIS	constant	private		Text from outside the run (a remote's stderr, an index's file names) cut to a length an error message can carry.
 sym	scripts/release/bounded-text.ts	boundedText	function	export		The text, or its first `maxLength` characters followed by the count of the ones cut.
-file	scripts/release/cargo-versions.ts	The Cargo side of the stamp: in each of the two workspaces, the version every crate inherits and the version each seampact crate is requi...
+file	scripts/release/cargo-versions.ts	The Cargo side of the stamp: in each of the two workspaces, the version every crate inherits, the version each seampact crate is required...
 sym	scripts/release/cargo-versions.ts	CARGO_WORKSPACES	constant	export		The manifest of the compiler's workspace, and of the crates apps run.
 sym	scripts/release/cargo-versions.ts	CRATE_LINE	constant	private		The crate of a `seampact-*` line, or of a table of its own, which the stamp refuses.
 sym	scripts/release/cargo-versions.ts	CRATE_PATH	constant	private		
 sym	scripts/release/cargo-versions.ts	CRATE_TABLE	constant	private		
 sym	scripts/release/cargo-versions.ts	CRATE_VERSION	constant	private		
 sym	scripts/release/cargo-versions.ts	DEPENDENCIES_TABLE	constant	private		
+sym	scripts/release/cargo-versions.ts	LOCK_ENTRY	constant	private		An entry without a `source` is a crate of the workspace; Cargo writes `source` right after the version.
+sym	scripts/release/cargo-versions.ts	LOCK_ENTRY_HEADER	constant	private		
+sym	scripts/release/cargo-versions.ts	ManifestEdit	interface	private		
 sym	scripts/release/cargo-versions.ts	PACKAGE_TABLE	constant	private		
 sym	scripts/release/cargo-versions.ts	PACKAGE_VERSION	constant	private		
 sym	scripts/release/cargo-versions.ts	cargoVersionEdits	function	export		
+sym	scripts/release/cargo-versions.ts	lockEdit	function	private	2	
+sym	scripts/release/cargo-versions.ts	manifestEdit	function	private	2	
 sym	scripts/release/cargo-versions.ts	refuseCrateTable	function	private	2	
 sym	scripts/release/cargo-versions.ts	stampedLine	function	private	3	The line at the version; `onChange` takes the version it held when that is another one.
 sym	scripts/release/cargo-versions.ts	unreadableCrate	function	private	3	
-sym	scripts/release/cargo-versions.ts	workspaceEdit	function	private	2	
 file	scripts/release/changeset-access.ts	The changesets side of the stamp: `access` turns "public" in `.changeset/config.json`, the form the package rules expect of a stamped rel...
 sym	scripts/release/changeset-access.ts	ACCESS_MEMBER	constant	private		
 sym	scripts/release/changeset-access.ts	CHANGESET_CONFIG	constant	export		

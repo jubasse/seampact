@@ -1,6 +1,6 @@
-// The Cargo side of the stamp: in each of the two workspaces, the version every crate inherits and the version each
-// seampact crate is required at. Line edits, not a TOML rewrite, so the manifests keep their comments. The lock files
-// are left to `cargo update --workspace`, which touches the workspace's own crates only.
+// The Cargo side of the stamp: in each of the two workspaces, the version every crate inherits, the version each
+// seampact crate is required at, and the version the lock holds each crate of the workspace at, so `cargo --locked`
+// still accepts it. Line edits, not a TOML rewrite, so the files keep their comments.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { ReleaseError } from "./release-version.ts";
@@ -20,11 +20,26 @@ const CRATE_TABLE = /^workspace\.dependencies\."?(seampact-[A-Za-z0-9_-]+)/;
 const CRATE_PATH = /[{,]\s*path\s*=\s*"/;
 const CRATE_VERSION = /([{,]\s*version\s*=\s*"=?)(\d[^"]*)(")/;
 
-export function cargoVersionEdits(root: string, version: string): VersionEdit[] {
-  return CARGO_WORKSPACES.map((file) => workspaceEdit(root, file, version));
+const LOCK_ENTRY_HEADER = /^\[\[package\]\]$/gm;
+// An entry without a `source` is a crate of the workspace; Cargo writes `source` right after the version.
+const LOCK_ENTRY = /^(\[\[package\]\]\nname = "([^"]*)"\nversion = ")([^"]*)("\n)(source = )?/gm;
+
+interface ManifestEdit {
+  readonly edit: VersionEdit;
+  /** The version the crates inherited before the edit. */
+  readonly inheritedVersion: string;
 }
 
-function workspaceEdit(root: string, file: string, version: string): VersionEdit {
+export function cargoVersionEdits(root: string, version: string): VersionEdit[] {
+  return CARGO_WORKSPACES.flatMap((file) => {
+    const { edit, inheritedVersion } = manifestEdit(root, file, version);
+    const lockFile = file.replace("Cargo.toml", "Cargo.lock");
+
+    return [edit, lockEdit(root, lockFile, inheritedVersion, version)];
+  });
+}
+
+function manifestEdit(root: string, file: string, version: string): ManifestEdit {
   if (!existsSync(join(root, file)))
     throw new ReleaseError(
       `${file} does not exist: the stamp writes the version of its crates there`,
@@ -33,7 +48,7 @@ function workspaceEdit(root: string, file: string, version: string): VersionEdit
   const before = readRepositoryFile(root, file);
   const changes: string[] = [];
   let table = "";
-  let packageVersionFound = false;
+  let inheritedVersion: string | undefined;
   let crateFound = false;
 
   const lines = before.split("\n").map((line) => {
@@ -46,8 +61,10 @@ function workspaceEdit(root: string, file: string, version: string): VersionEdit
       return line;
     }
 
-    if (table === PACKAGE_TABLE && PACKAGE_VERSION.test(line)) {
-      packageVersionFound = true;
+    const packageVersion = table === PACKAGE_TABLE ? PACKAGE_VERSION.exec(line)?.[2] : undefined;
+
+    if (packageVersion !== undefined) {
+      inheritedVersion = packageVersion;
 
       return stampedLine(line, PACKAGE_VERSION, version, (written) =>
         changes.push(`version is "${written}", not "${version}"`),
@@ -67,7 +84,7 @@ function workspaceEdit(root: string, file: string, version: string): VersionEdit
     );
   });
 
-  if (!packageVersionFound)
+  if (inheritedVersion === undefined)
     throw new ReleaseError(
       `${file} has no \`version\` line in [${PACKAGE_TABLE}]: give its crates their version there`,
     );
@@ -77,7 +94,59 @@ function workspaceEdit(root: string, file: string, version: string): VersionEdit
       `${file} has no seampact crate in [${DEPENDENCIES_TABLE}]: the stamp writes the version of each one there`,
     );
 
-  return { file, before, after: lines.join("\n"), changes };
+  return { edit: { file, before, after: lines.join("\n"), changes }, inheritedVersion };
+}
+
+function lockEdit(
+  root: string,
+  file: string,
+  inheritedVersion: string,
+  version: string,
+): VersionEdit {
+  if (!existsSync(join(root, file)))
+    throw new ReleaseError(
+      `${file} does not exist: run \`cargo generate-lockfile\` beside its Cargo.toml`,
+    );
+
+  const before = readRepositoryFile(root, file);
+
+  if (before.match(LOCK_ENTRY_HEADER)?.length !== before.match(LOCK_ENTRY)?.length)
+    throw new ReleaseError(
+      `${file}: the stamp cannot read every [[package]] entry: let Cargo write the file`,
+    );
+
+  const changes: string[] = [];
+  let workspaceCrates = 0;
+
+  const after = before.replace(
+    LOCK_ENTRY,
+    (entry, opening: string, crate: string, written: string, closing: string, source?: string) => {
+      if (source !== undefined) return entry;
+
+      workspaceCrates += 1;
+
+      if (written === version) return entry;
+
+      if (written !== inheritedVersion)
+        throw new ReleaseError(
+          `${file}: ${crate} is locked at "${written}", which is neither the workspace's "${inheritedVersion}" nor ` +
+            `the release's "${version}": a crate of the workspace inherits its version ` +
+            "(`version.workspace = true`); else run `cargo update --workspace` beside the file and stamp again",
+        );
+
+      changes.push(`${crate} is locked at "${written}", not "${version}"`);
+
+      return `${opening}${version}${closing}`;
+    },
+  );
+
+  if (workspaceCrates === 0)
+    throw new ReleaseError(
+      `${file} has no package of the workspace (no [[package]] without a \`source\`): run ` +
+        "`cargo update --workspace` beside it",
+    );
+
+  return { file, before, after, changes };
 }
 
 /** The line at the version; `onChange` takes the version it held when that is another one. */
