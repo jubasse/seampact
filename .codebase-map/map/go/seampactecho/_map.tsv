@@ -1,0 +1,39 @@
+dir	go/seampactecho		seampactecho runs the api that seampact generate writes f...
+file	go/seampactecho/README.md	seampactecho runs the api that seampact generate writes for use: echo on an echo v5 engine.
+file	go/seampactecho/boundary.go	Package seampactecho runs a generated api on echo v5.
+sym	go/seampactecho/boundary.go	Boundary	struct	export	2	Boundary is one api on echo.
+sym	go/seampactecho/boundary.go	Boundary.Register	method	export	2	Register adds one echo route per operation, and HEAD beside each GET.
+sym	go/seampactecho/boundary.go	Boundary.addOperation	method	private	2	
+sym	go/seampactecho/boundary.go	Boundary.handler	method	private	3	
+sym	go/seampactecho/boundary.go	Boundary.middlewareOf	method	private	2	
+sym	go/seampactecho/boundary.go	Boundary.requestOf	method	private	2	
+sym	go/seampactecho/boundary.go	Boundary.serve	method	private	2	
+sym	go/seampactecho/boundary.go	New	function	export	3	New builds the boundary.
+sym	go/seampactecho/boundary.go	errAlreadyWritten	variable	private		
+sym	go/seampactecho/boundary.go	routeNamePrefix	constant	private		
+sym	go/seampactecho/boundary.go	statusOf	function	private	3	statusOf reads the status of an echo error, 0 when it has none.
+file	go/seampactecho/recorder.go	
+sym	go/seampactecho/recorder.go	isCommitted	function	private		
+sym	go/seampactecho/recorder.go	recorder	struct	private	2	recorder sits in the context while hooks run.
+sym	go/seampactecho/recorder.go	recorder.Flush	method	export	3	Flush is for code that asserts http.Flusher.
+sym	go/seampactecho/recorder.go	recorder.FlushError	method	export	2	FlushError and Hijack are here because http.ResponseController would otherwise unwrap past the recorder.
+sym	go/seampactecho/recorder.go	recorder.Hijack	method	export	2	
+sym	go/seampactecho/recorder.go	recorder.Unwrap	method	export	2	Unwrap lets echo.UnwrapResponse and http.ResponseController reach the real writer.
+sym	go/seampactecho/recorder.go	recorder.Write	method	export		
+sym	go/seampactecho/recorder.go	recorder.WriteHeader	method	export		
+file	go/seampactecho/reply.go	
+sym	go/seampactecho/reply.go	writeReply	function	private		
+file	go/seampactecho/route.go	
+sym	go/seampactecho/route.go	Route	struct	export	3	Route binds an operation to its steps.
+sym	go/seampactecho/route.go	Router	interface	export	2	Router is what Register needs of *echo.Echo.
+sym	go/seampactecho/route.go	Router.AddRoute	method	export		
+sym	go/seampactecho/route.go	Steps	type	export	2	Steps are the generated steps of one operation, after the transport step.
+sym	go/seampactecho/route.go	echoPaths	function	private	2	echoPaths are the echo routes of a contract path, whose texts are percent-encoded.
+sym	go/seampactecho/route.go	echoSyntax	variable	private		
+sym	go/seampactecho/route.go	methodsOf	function	private		
+sym	go/seampactecho/route.go	placeholderMarks	variable	private		
+file	go/seampactecho/settings.go	
+sym	go/seampactecho/settings.go	Settings	struct	export	2	Settings are the options of the adapter; the generated Options carry them.
+sym	go/seampactecho/settings.go	UnexpectedError	type	export	2	UnexpectedError receives an error the contract does not know.
+file	go/seampactecho/version.go	
+sym	go/seampactecho/version.go	Version	constant	export	2	Version is the version of this module, which the release stamps with the generators' own.
