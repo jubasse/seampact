@@ -150,16 +150,4 @@ func TestACachedReadIsTaggedWithItsVersion(t *testing.T) {
 
 	assertReports(t, unexpected, 0)
 	assertDerivedHeaders(t, read, deprecatedHeaders(`"7"`))
-
-	held := reading()
-	held.headers["If-None-Match"] = `"7"`
-
-	known, unexpected := app.reply(t, held, calls.ServeReadTask)
-
-	assertReports(t, unexpected, 0)
-	assertDerivedHeaders(t, known, map[string]string{"ETag": `"7"`})
-
-	if known.Status != http.StatusNotModified || len(known.Body) != 0 {
-		t.Errorf("the answer is %d %s, want 304 without a body", known.Status, known.Body)
-	}
 }

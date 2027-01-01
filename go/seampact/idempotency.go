@@ -10,8 +10,8 @@ import (
 	"time"
 )
 
-// storeCallTimeout is the deadline each call of an idempotency store is given, since no disconnect ends it. A store that
-// ignores its context is waited for.
+// storeCallTimeout is the deadline each call of an idempotency store is given, since no disconnect ends it, and each
+// question asked of a reply. A store or a hook that ignores its context is waited for.
 const storeCallTimeout = 5 * time.Second
 
 const (

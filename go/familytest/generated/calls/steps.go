@@ -3,6 +3,7 @@
 package calls
 
 import (
+	"context"
 	"errors"
 	"net/http"
 	"slices"
@@ -108,12 +109,16 @@ func (value *ArchiveTaskInput) applyRules(x *seampact.Exchange, rules InputRules
 }
 
 // restrict removes from the reply of archiveTask each member its caller has no right to. It follows the handler.
-func (value *ArchiveTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *ArchiveTaskInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("Task", "/effort") {
 		subjectID, isFound := body.Subject(holder, "taskId")
@@ -122,6 +127,8 @@ func (value *ArchiveTaskInput) restrict(c *http.Request, hooks Hooks, reply seam
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDArchiveTask,
@@ -181,7 +188,7 @@ func serveArchiveTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpo
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := asked.restrict(c, hooks, reply); err != nil {
+	if err := asked.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -298,12 +305,16 @@ func (value *AssignTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 }
 
 // restrict removes from the reply of assignTask each member its caller has no right to. It follows the handler.
-func (value *AssignTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *AssignTaskInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("Task", "/effort") {
 		subjectID, isFound := body.Subject(holder, "version")
@@ -312,6 +323,8 @@ func (value *AssignTaskInput) restrict(c *http.Request, hooks Hooks, reply seamp
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDAssignTask,
@@ -371,7 +384,7 @@ func serveAssignTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := asked.restrict(c, hooks, reply); err != nil {
+	if err := asked.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -528,12 +541,16 @@ func (value *CreateTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 }
 
 // restrict removes from the reply of createTask each member its caller has no right to. It follows the handler.
-func (value *CreateTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *CreateTaskInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("Task", "/effort") {
 		subjectID, isFound := body.Subject(holder, "taskId")
@@ -542,6 +559,8 @@ func (value *CreateTaskInput) restrict(c *http.Request, hooks Hooks, reply seamp
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDCreateTask,
@@ -601,7 +620,7 @@ func serveCreateTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := asked.restrict(c, hooks, reply); err != nil {
+	if err := asked.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -1158,12 +1177,16 @@ func (value *GetTaskInput) applyRules(x *seampact.Exchange, rules InputRules) er
 }
 
 // restrict removes from the reply of getTask each member its caller has no right to. It follows the handler.
-func (value *GetTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *GetTaskInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("Task", "/effort") {
 		subjectID, isFound := body.Subject(holder, "taskId")
@@ -1172,6 +1195,8 @@ func (value *GetTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDGetTask,
@@ -1227,7 +1252,7 @@ func serveGetTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := asked.restrict(c, hooks, reply); err != nil {
+	if err := asked.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -1326,12 +1351,16 @@ func (value *GetTasksBatchInput) applyRules(x *seampact.Exchange, rules InputRul
 }
 
 // restrict removes from the reply of getTasksBatch each member its caller has no right to. It follows the handler.
-func (value *GetTasksBatchInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *GetTasksBatchInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("Task", "/effort") {
 		if value.Principal == nil {
@@ -1346,6 +1375,8 @@ func (value *GetTasksBatchInput) restrict(c *http.Request, hooks Hooks, reply se
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDGetTasksBatch,
@@ -1366,6 +1397,8 @@ func (value *GetTasksBatchInput) restrict(c *http.Request, hooks Hooks, reply se
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeState(c, DecideRightTasksSeeStateRequest{
 			Operation: OperationIDGetTasksBatch,
@@ -1424,7 +1457,7 @@ func serveGetTasksBatch(c *http.Request, x *seampact.Exchange, handlers TasksEnd
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := asked.restrict(c, hooks, reply); err != nil {
+	if err := asked.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -1690,12 +1723,16 @@ func (value *ListTasksInput) applyRules(x *seampact.Exchange, rules InputRules) 
 }
 
 // restrict removes from the reply of listTasks each member its caller has no right to. It follows the handler.
-func (value *ListTasksInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *ListTasksInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("Task", "/effort") {
 		subjectID, isFound := body.Subject(holder, "taskId")
@@ -1704,6 +1741,8 @@ func (value *ListTasksInput) restrict(c *http.Request, hooks Hooks, reply seampa
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDListTasks,
@@ -1759,7 +1798,7 @@ func serveListTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpoin
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := asked.restrict(c, hooks, reply); err != nil {
+	if err := asked.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -2130,12 +2169,16 @@ func (value *SearchTasksInput) applyRules(x *seampact.Exchange, rules InputRules
 }
 
 // restrict removes from the reply of searchTasks each member its caller has no right to. It follows the handler.
-func (value *SearchTasksInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *SearchTasksInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("TaskSearchResult", "/items/*/effort") {
 		subjectID, isFound := body.Subject(holder, "taskId")
@@ -2144,6 +2187,8 @@ func (value *SearchTasksInput) restrict(c *http.Request, hooks Hooks, reply seam
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDSearchTasks,
@@ -2199,7 +2244,7 @@ func serveSearchTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpo
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := asked.restrict(c, hooks, reply); err != nil {
+	if err := asked.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -2460,12 +2505,16 @@ func (value *UpdateTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 }
 
 // restrict removes from the reply of updateTask each member its caller has no right to. It follows the handler.
-func (value *UpdateTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *UpdateTaskInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("Task", "/effort") {
 		subjectID, isFound := body.Subject(holder, "taskId")
@@ -2474,6 +2523,8 @@ func (value *UpdateTaskInput) restrict(c *http.Request, hooks Hooks, reply seamp
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDUpdateTask,
@@ -2533,7 +2584,7 @@ func serveUpdateTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := asked.restrict(c, hooks, reply); err != nil {
+	if err := asked.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -2780,12 +2831,16 @@ func (value *ImportTasksInput) applyRules(x *seampact.Exchange, rules InputRules
 }
 
 // restrict removes from the reply of importTasks each member its caller has no right to. It follows the handler.
-func (value *ImportTasksInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *ImportTasksInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("Task", "/effort") {
 		subjectID, isFound := body.Subject(holder, "taskId")
@@ -2794,6 +2849,8 @@ func (value *ImportTasksInput) restrict(c *http.Request, hooks Hooks, reply seam
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDImportTasks,
@@ -2853,7 +2910,7 @@ func serveImportTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpo
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := asked.restrict(c, hooks, reply); err != nil {
+	if err := asked.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -2999,12 +3056,16 @@ func (value *ReviseTaskInput) applyRules(x *seampact.Exchange, rules InputRules)
 }
 
 // restrict removes from the reply of reviseTask each member its caller has no right to. It follows the handler.
-func (value *ReviseTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *ReviseTaskInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("Task", "/effort") {
 		subjectID, isFound := body.Subject(holder, "taskId")
@@ -3013,6 +3074,8 @@ func (value *ReviseTaskInput) restrict(c *http.Request, hooks Hooks, reply seamp
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDReviseTask,
@@ -3072,7 +3135,7 @@ func serveReviseTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoi
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := asked.restrict(c, hooks, reply); err != nil {
+	if err := asked.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -3158,12 +3221,16 @@ func (value *ReadTaskInput) applyRules(x *seampact.Exchange, rules InputRules) e
 }
 
 // restrict removes from the reply of readTask each member its caller has no right to. It follows the handler.
-func (value *ReadTaskInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *ReadTaskInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("Task", "/effort") {
 		subjectID, isFound := body.Subject(holder, "taskId")
@@ -3172,6 +3239,8 @@ func (value *ReadTaskInput) restrict(c *http.Request, hooks Hooks, reply seampac
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeEffort(c, DecideRightTasksSeeEffortRequest{
 			Operation: OperationIDReadTask,
@@ -3227,7 +3296,7 @@ func serveReadTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoint
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := asked.restrict(c, hooks, reply); err != nil {
+	if err := asked.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 
@@ -3300,12 +3369,16 @@ func (value *PreviewTasksInput) applyRules(x *seampact.Exchange, rules InputRule
 }
 
 // restrict removes from the reply of previewTasks each member its caller has no right to. It follows the handler.
-func (value *PreviewTasksInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+func (value *PreviewTasksInput) restrict(c *http.Request, x *seampact.Exchange, hooks Hooks, reply seampact.Reply) error {
 	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
 	if !isRestricted {
 		// The body of this status has no such member.
 		return nil
 	}
+
+	// The client may be gone, but the handler has succeeded: its reply is still decided.
+	rights := x.ReplyRights(func(ctx context.Context) { *c = *c.WithContext(ctx) })
+	defer rights.End()
 
 	for _, holder := range body.Holders("Task", "/effort") {
 		body.Hide(holder)
@@ -3318,6 +3391,8 @@ func (value *PreviewTasksInput) restrict(c *http.Request, hooks Hooks, reply sea
 
 			continue
 		}
+
+		rights.Next()
 
 		decision, err := hooks.DecideRightTasksSeeState(c, DecideRightTasksSeeStateRequest{
 			Operation: OperationIDPreviewTasks,
@@ -3368,7 +3443,7 @@ func servePreviewTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndp
 		return seampact.StoredResponse{}, err
 	}
 
-	if err := input.restrict(c, hooks, reply); err != nil {
+	if err := input.restrict(c, x, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 

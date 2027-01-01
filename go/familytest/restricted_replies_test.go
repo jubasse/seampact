@@ -99,6 +99,10 @@ func (h repliedTasks) GetTask(context.Context, calls.GetTaskInput) (calls.GetTas
 	return calls.GetTaskResponse200{Body: h.tasks[0]}, nil
 }
 
+func (h repliedTasks) ReadTask(context.Context, calls.ReadTaskInput) (calls.ReadTaskResult, error) {
+	return calls.ReadTaskResponse200{Body: h.tasks[0]}, nil
+}
+
 func (h repliedTasks) AssignTask(context.Context, calls.AssignTaskInput) (calls.AssignTaskResult, error) {
 	return calls.AssignTaskResponse200{Body: h.tasks[0]}, nil
 }
@@ -324,6 +328,39 @@ func TestTheTagOfAReplyIsThatOfWhatItsCallerSees(t *testing.T) {
 
 	if reply := read(deniesTask(taskID), projectedTag); reply.Status != http.StatusNotModified {
 		t.Errorf("the tag of what the caller saw answers %d, want 304", reply.Status)
+	}
+}
+
+// TestTheTagOfAVersionNeverHidesWhatItsCallerMaySee: callers with other rights hold the same tag for other bodies.
+func TestTheTagOfAVersionNeverHidesWhatItsCallerMaySee(t *testing.T) {
+	const versionTag = `"1"`
+
+	allowed, denied := &effortHooks{}, deniesTask(taskID)
+
+	for _, test := range []struct {
+		name, ifNoneMatch, effort string
+		hooks                     *effortHooks
+	}{
+		{name: "a caller with the right", ifNoneMatch: versionTag, effort: largeEffortText, hooks: allowed},
+		{name: "a caller without it", ifNoneMatch: versionTag, hooks: denied},
+		{name: "a weak tag", ifNoneMatch: "W/" + versionTag, effort: largeEffortText, hooks: allowed},
+		{name: "any tag", ifNoneMatch: "*", effort: largeEffortText, hooks: allowed},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			sent := reading()
+			sent.headers["If-None-Match"] = test.ifNoneMatch
+
+			app := served{handlers: repliedTasks{tasks: []schemas.Task{taskWithEffort(taskID)}}, hooks: test.hooks, store: &claimStore{}}
+
+			reply, unexpected := app.reply(t, sent, calls.ServeReadTask)
+
+			assertReports(t, unexpected, 0)
+			assertDerivedHeaders(t, reply, deprecatedHeaders(versionTag))
+
+			if want := `{"data":` + taskJSON(taskID, test.effort) + `}`; reply.Status != http.StatusOK || string(reply.Body) != want {
+				t.Errorf("the answer is %d %s, want 200 %s", reply.Status, reply.Body, want)
+			}
+		})
 	}
 }
 

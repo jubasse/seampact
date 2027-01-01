@@ -37,6 +37,7 @@ use crate::hooks_module::{AskedField, CREDENTIALS_FIELD, RAW_BODY_FIELD, identit
 use crate::operation_names::OperationNames;
 use crate::steps_module::access_steps::replied_members::HOLDER;
 use crate::steps_module::nameless;
+use crate::steps_module::restrict_method::REPLY_RIGHTS;
 use crate::value_walk::VALUE;
 
 const PRINCIPAL_VARIABLE: &str = "principal";
@@ -493,6 +494,11 @@ impl<'run> AccessSteps<'run, '_> {
                 format!("{RESTRICTED_BODY}.Settle({HOLDER}, seampact.Decide(decision, err{codes}))")
             }
         };
+
+        if matches!(guarded, Guarded::Replied(_)) {
+            self.body.blank_line();
+            self.body.line(&format!("{REPLY_RIGHTS}.Next()"));
+        }
 
         self.assign("decision", &format!("hooks.{}(c, {question})", hook.method));
         self.body

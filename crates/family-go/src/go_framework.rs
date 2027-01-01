@@ -9,6 +9,9 @@ pub struct GoFramework<'run> {
     pub context_type: &'run str,
     /// The package of that type.
     pub context_package: GoPackage<'run>,
+    /// The statement that gives the request of the context `c` the `context.Context` named `ctx`, such as
+    /// `c.SetRequest(c.Request().WithContext(ctx))`.
+    pub set_context: &'run str,
 }
 
 /// The import path of a package.

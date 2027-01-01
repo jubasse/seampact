@@ -20,6 +20,9 @@ type ResponseContract struct {
 	AbsentNull bool
 	// ETag gives the reply a strong ETag, unless the handler's result has its own, and answers If-None-Match.
 	ETag bool
+	// Restricted is true for a body with a member that asks a right. Two callers may then hold one tag of a handler or of
+	// a version for two bodies, so only the tag of the bytes answers If-None-Match.
+	Restricted bool
 	// SuccessHeaders names the headers a 304 does not carry, as those of a deprecation.
 	SuccessHeaders []string
 }
@@ -72,9 +75,14 @@ func (c ResponseContract) body(payload any, rawPath string) ([]byte, error) {
 	return appendJSON(nil, renderBody(c.Envelope, templateScope{slots: slots, absentNull: c.AbsentNull})), nil
 }
 
-// isKnownToClient adds the ETag, and makes the header the one of a 304 when the request already holds that tag.
+// isKnownToClient adds the ETag, and makes the header the one of a 304 when the request already holds that tag and the
+// tag tells the bodies of two callers apart.
 func (c ResponseContract) isKnownToClient(header http.Header, body []byte, sent http.Header) bool {
 	tag := header.Get("ETag")
+	if tag != "" && c.Restricted {
+		return false
+	}
+
 	if tag == "" {
 		tag = strongETag(body)
 		header.Set("ETag", tag)

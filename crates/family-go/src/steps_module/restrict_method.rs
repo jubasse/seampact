@@ -4,6 +4,7 @@ use seampact_code_model::{access_identity, output_rights, principal_schema};
 use seampact_ir::{ContractIr, Operation};
 
 use crate::clone_functions::CloneFunctions;
+use crate::go_file::GoImports;
 use crate::go_framework::GoFramework;
 use crate::go_writer::GoWriter;
 use crate::hooks_module::HOOKS_INTERFACE;
@@ -14,18 +15,23 @@ use crate::value_walk::VALUE;
 /// The variable of the input the rights of the reply are asked with.
 const ASKED: &str = "asked";
 
+/// The variable that readies the context of each question asked of the reply.
+pub(super) const REPLY_RIGHTS: &str = "rights";
+
 /// Writes the method `restrict` of the input of `operation` from the `questions` of its rights; nothing without any.
 pub(super) fn write_restrict_method(
     operation: &Operation,
     names: &OperationNames,
     framework: GoFramework<'_>,
     questions: &str,
+    imports: &mut GoImports,
     writer: &mut GoWriter,
 ) {
     if output_rights(operation).next().is_none() {
         return;
     }
 
+    imports.standard("context");
     writer.blank_line();
     writer.line(&format!(
         "// restrict removes from the reply of {} each member its caller has no right to. It follows the handler.",
@@ -33,7 +39,7 @@ pub(super) fn write_restrict_method(
     ));
     writer.block(
         &format!(
-            "func ({VALUE} *{}) restrict(c {}, hooks {HOOKS_INTERFACE}, reply seampact.Reply) error",
+            "func ({VALUE} *{}) restrict(c {}, x *seampact.Exchange, hooks {HOOKS_INTERFACE}, reply seampact.Reply) error",
             names.input, framework.context_type
         ),
         |method| {
@@ -44,6 +50,13 @@ pub(super) fn write_restrict_method(
                 other.line("// The body of this status has no such member.");
                 other.line("return nil");
             });
+            method.blank_line();
+            method.line("// The client may be gone, but the handler has succeeded: its reply is still decided.");
+            method.line(&format!(
+                "{REPLY_RIGHTS} := x.ReplyRights(func(ctx context.Context) {{ {} }})",
+                framework.set_context
+            ));
+            method.line(&format!("defer {REPLY_RIGHTS}.End()"));
             method.blank_line();
             method.line(questions.trim_matches('\n'));
             method.blank_line();

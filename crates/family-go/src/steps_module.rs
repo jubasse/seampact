@@ -132,6 +132,7 @@ pub fn steps_module<'run>(
             operation_names,
             framework,
             &questions,
+            steps.imports,
             &mut writer,
         );
 

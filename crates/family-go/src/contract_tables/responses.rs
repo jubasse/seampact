@@ -1,5 +1,6 @@
 //! The values of the successes of an operation.
 
+use seampact_code_model::rights_of_response;
 use seampact_ir::{CallerKind, Operation, Response, ResponseShape};
 use seampact_plan::bodies::{AbsentRendering, success_envelope};
 use seampact_plan::headers::ResponseHeaderEntry;
@@ -52,6 +53,10 @@ impl ContractTables<'_, '_> {
         // A reply without a body has no tag.
         if is_tagged && media.is_some() {
             entries.push(("ETag".to_owned(), "true".to_owned()));
+
+            if rights_of_response(operation, response).next().is_some() {
+                entries.push(("Restricted".to_owned(), "true".to_owned()));
+            }
         }
 
         let success_headers = self.success_headers(operation, response, at)?;

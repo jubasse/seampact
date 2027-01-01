@@ -23,6 +23,7 @@ pub const MOUNT: &str = "/api";
 pub const FRAMEWORK: GoFramework<'static> = GoFramework {
     context_type: "*http.Request",
     context_package: GoPackage::Standard("net/http"),
+    set_context: "*c = *c.WithContext(ctx)",
 };
 
 /// The files of a generated package.

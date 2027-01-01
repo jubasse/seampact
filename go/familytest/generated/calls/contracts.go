@@ -1587,7 +1587,8 @@ var operationGetTask = &seampact.Operation{
 					},
 				},
 			},
-			ETag: true,
+			ETag:       true,
+			Restricted: true,
 		},
 	},
 }
@@ -2188,6 +2189,7 @@ var operationReadTask = &seampact.Operation{
 				},
 			},
 			ETag:           true,
+			Restricted:     true,
 			SuccessHeaders: []string{"Deprecation", "Sunset", "Link"},
 		},
 	},

@@ -272,7 +272,7 @@ sym	go/seampact/idempotency.go	noStoreDirective	constant	private
 sym	go/seampact/idempotency.go	runningClaim	struct	private	2	runningClaim is a key this request owns, or may own while the store records it.
 sym	go/seampact/idempotency.go	runningClaim.call	method	private	7	call runs one call of the store to its end, whatever becomes of the client.
 sym	go/seampact/idempotency.go	saysNoStore	function	private	2	
-sym	go/seampact/idempotency.go	storeCallTimeout	constant	private	2	storeCallTimeout is the deadline each call of an idempotency store is given, since no disconnect ends it.
+sym	go/seampact/idempotency.go	storeCallTimeout	constant	private	2	storeCallTimeout is the deadline each call of an idempotency store is given, since no disconnect ends it, and each question asked of a re...
 file	go/seampact/idempotency_store.go	
 sym	go/seampact/idempotency_store.go	ClaimID	struct	export	4	ClaimID names one claim: the digest of the caller's key and a random token of the request that owns it.
 sym	go/seampact/idempotency_store.go	IdempotencyBegin	struct	export	3	IdempotencyBegin is the store's answer to a claim.
@@ -452,6 +452,11 @@ sym	go/seampact/reply.go	Reply	struct	export	2	Reply is what a generated result 
 sym	go/seampact/reply.go	StoredResponse	struct	export	2	StoredResponse is an encoded reply, as an idempotency store keeps it.
 sym	go/seampact/reply.go	StoredResponse.Format	method	export	2	Format writes the status only, whatever the verb.
 sym	go/seampact/reply.go	StoredResponse.LogValue	method	export	2	LogValue shows the status only.
+file	go/seampact/reply_rights.go	
+sym	go/seampact/reply_rights.go	Exchange.ReplyRights	method	export	4	ReplyRights starts the questions asked of a reply; set replaces the context of the framework's request.
+sym	go/seampact/reply_rights.go	ReplyRights	struct	export	2	ReplyRights gives the hooks asked of a reply a context the client cannot end.
+sym	go/seampact/reply_rights.go	ReplyRights.End	method	export	2	End gives the framework's request the context of the handler back, for the middleware around the operation.
+sym	go/seampact/reply_rights.go	ReplyRights.Next	method	export	2	Next comes before each question, which has the deadline of a call to an idempotency store for itself.
 file	go/seampact/request.go	
 sym	go/seampact/request.go	ReceivedPath	function	export	4	ReceivedPath is the path of a request as its client sent it, still percent-encoded.
 sym	go/seampact/request.go	Request	struct	export	2	Request is what an adapter gives the core of a request: no framework type and no writer.
@@ -469,8 +474,8 @@ sym	go/seampact/request.go	payloadTooLargeError	struct	private	3	payloadTooLarge
 sym	go/seampact/request.go	payloadTooLargeError.Error	method	export		
 file	go/seampact/response_contract.go	
 sym	go/seampact/response_contract.go	ResponseContract	struct	export	2	ResponseContract is a success the contract declares.
-sym	go/seampact/response_contract.go	ResponseContract.body	method	private	7	
-sym	go/seampact/response_contract.go	ResponseContract.isKnownToClient	method	private	3	isKnownToClient adds the ETag, and makes the header the one of a 304 when the request already holds that tag.
+sym	go/seampact/response_contract.go	ResponseContract.body	method	private	8	
+sym	go/seampact/response_contract.go	ResponseContract.isKnownToClient	method	private	3	isKnownToClient adds the ETag, and makes the header the one of a 304 when the request already holds that tag and the tag tells the bodies...
 sym	go/seampact/response_contract.go	ResponseContract.reply	method	private	4	reply encodes a handler's result.
 sym	go/seampact/response_contract.go	holdsTag	function	private	3	holdsTag reads an If-None-Match, whose comparison is weak.
 sym	go/seampact/response_contract.go	isControl	function	private	2	

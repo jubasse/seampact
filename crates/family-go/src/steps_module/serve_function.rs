@@ -85,7 +85,7 @@ pub(super) fn write_serve_function(
             write_handler_call(operation, names, body);
 
             if let Some(asked) = asked {
-                write_step(body, &format!("{}.restrict(c, hooks, reply)", asked.name));
+                write_step(body, &format!("{}.restrict(c, x, hooks, reply)", asked.name));
             }
 
             write_cache_headers(operation, INPUT, imports, body);

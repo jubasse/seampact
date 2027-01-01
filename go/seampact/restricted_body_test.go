@@ -353,6 +353,9 @@ func TestRestrictedBody_InAReply(t *testing.T) {
 	projected := strongETag([]byte(`{"id":"a"}`))
 	tagged := ResponseContract{Status: 200, Media: "application/json", ETag: true}
 
+	restricted := tagged
+	restricted.Restricted = true
+
 	envelopedAndTagged := enveloped
 	envelopedAndTagged.ETag = true
 
@@ -361,14 +364,16 @@ func TestRestrictedBody_InAReply(t *testing.T) {
 	for _, test := range []struct {
 		name        string
 		contract    ResponseContract
+		own         string
 		ifNoneMatch string
 		status      int
 		tag, body   string
 	}{
-		{"the tag is the one of what is left", tagged, "", 200, projected, `{"id":"a"}`},
-		{"the tag of the whole body is not known", tagged, strongETag(task), 200, projected, `{"id":"a"}`},
-		{"the tag of what is left is known", tagged, projected, 304, projected, ""},
-		{"an envelope", envelopedAndTagged, "", 200, strongETag([]byte(inEnvelope)), inEnvelope},
+		{"the tag is the one of what is left", restricted, "", "", 200, projected, `{"id":"a"}`},
+		{"the tag of the whole body is not known", restricted, "", strongETag(task), 200, projected, `{"id":"a"}`},
+		{"the tag of what is left is known", restricted, "", projected, 304, projected, ""},
+		{"the tag of a version never answers", restricted, `"1"`, `"1"`, 200, `"1"`, `{"id":"a"}`},
+		{"an envelope", envelopedAndTagged, "", "", 200, strongETag([]byte(inEnvelope)), inEnvelope},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			body := restrictedTask(t, task)
@@ -376,7 +381,12 @@ func TestRestrictedBody_InAReply(t *testing.T) {
 
 			request := Request{ReceivedPath: "/v1/tasks/%37", Header: http.Header{"If-None-Match": {test.ifNoneMatch}}}
 
-			reply, err := test.contract.reply(Reply{Body: body}, request)
+			result := Reply{Body: body}
+			if test.own != "" {
+				result.Header = http.Header{"ETag": {test.own}}
+			}
+
+			reply, err := test.contract.reply(result, request)
 			if err != nil {
 				t.Fatal(err)
 			}
