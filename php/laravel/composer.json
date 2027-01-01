@@ -22,10 +22,8 @@
     "ext-json": "*",
     "php": ">=8.3.36 <8.4 || >=8.4.27 <8.5 || >=8.5.12",
     "laravel/framework": "^13.0",
-    "nette/php-generator": "~4.2.0",
     "seampact/codegen": "self.version",
-    "seampact/hooks": "self.version",
-    "seampact/ir": "self.version"
+    "seampact/hooks": "self.version"
   },
   "require-dev": {
     "phpstan/phpstan": "2.2.16",
@@ -46,13 +44,6 @@
     {
       "type": "path",
       "url": "../codegen",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
-      "url": "../ir",
       "options": {
         "symlink": false
       }
@@ -80,9 +71,6 @@
     }
   },
   "extra": {
-    "seampact": {
-      "generator": "Seampact\\Laravel\\LaravelGenerator"
-    },
     "laravel": {
       "providers": ["Seampact\\Laravel\\SeampactCommandsProvider"]
     }

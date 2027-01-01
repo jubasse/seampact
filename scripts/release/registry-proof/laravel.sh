@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The Laravel consumer of the registry proof: the consumer of scripts/consumers/targets/laravel with seampact/hooks,
-# seampact/laravel and seampact/signed-webhooks (and through them seampact/codegen and seampact/ir) at the release
+# seampact/laravel and seampact/signed-webhooks (and through them seampact/codegen and seampact/hooks) at the release
 # version, from the rehearsal's bare mirrors or, without <bare-mirrors-dir>, from Packagist; then generated from the
 # bundle and cached as a deployed app is. The suite serves <work>/app.
 #   scripts/release/registry-proof/laravel.sh <bundled> <version> <work> [<bare-mirrors-dir>]

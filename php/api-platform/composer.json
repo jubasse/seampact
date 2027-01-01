@@ -21,11 +21,9 @@
   "require": {
     "api-platform/symfony": "^5.0",
     "ext-json": "*",
-    "nette/php-generator": "~4.2.0",
     "php": ">=8.3.36 <8.4 || >=8.4.27 <8.5 || >=8.5.12",
     "seampact/codegen": "self.version",
     "seampact/hooks": "self.version",
-    "seampact/ir": "self.version",
     "seampact/symfony": "self.version",
     "symfony/console": "^7.4 || ^8.0",
     "symfony/framework-bundle": "^7.4 || ^8.0",
@@ -44,13 +42,6 @@
     {
       "type": "path",
       "url": "../codegen",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
-      "url": "../ir",
       "options": {
         "symlink": false
       }
@@ -79,13 +70,7 @@
   "autoload-dev": {
     "psr-4": {
       "Seampact\\ApiPlatform\\Tests\\": "tests/",
-      "Seampact\\Codegen\\Tests\\Support\\": "../codegen/tests/Support/",
-      "Seampact\\Golden\\": "tests/golden/"
-    }
-  },
-  "extra": {
-    "seampact": {
-      "generator": "Seampact\\ApiPlatform\\ApiPlatformGenerator"
+      "Seampact\\Codegen\\Tests\\Support\\": "../codegen/tests/Support/"
     }
   },
   "config": {

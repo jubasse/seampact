@@ -41,7 +41,6 @@ const JAVA_GENERATOR_VERSION: GeneratedVersionForm = {
 };
 
 const PYTEST_UPDATE = "from python/: SEAMPACT_UPDATE_GOLDEN=1 uv run pytest";
-const PHPUNIT_UPDATE = "SEAMPACT_UPDATE_GOLDEN=1 vendor/bin/phpunit tests/GoldenTest.php";
 
 export const GOLDEN_TREES: readonly GoldenTree[] = [
   {
@@ -77,7 +76,7 @@ export const GOLDEN_TREES: readonly GoldenTree[] = [
   {
     directory: "php/laravel/tests/fixtures/generated",
     form: PHP_GENERATED_BY,
-    regenerate: `from php/laravel/: ${PHPUNIT_UPDATE}`,
+    regenerate: "by hand: frozen test data",
   },
   {
     directory: "php/laravel/tests/fixtures/behaviour/generated",
@@ -87,17 +86,12 @@ export const GOLDEN_TREES: readonly GoldenTree[] = [
   {
     directory: "php/symfony/tests/fixtures/generated",
     form: PHP_GENERATED_BY,
-    regenerate: `from php/symfony/: ${PHPUNIT_UPDATE}`,
+    regenerate: "by hand: frozen test data",
   },
   {
     directory: "php/symfony/tests/fixtures/behaviour/generated",
     form: PHP_GENERATED_BY,
     regenerate: "with the seampact binary, from the contract and the config beside it",
-  },
-  {
-    directory: "php/api-platform/tests/golden",
-    form: PHP_GENERATED_BY,
-    regenerate: `from php/api-platform/: ${PHPUNIT_UPDATE}`,
   },
   {
     directory: "jvm/seampact-spring-runtime/src/generatedCode/generated/java",

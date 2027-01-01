@@ -12,7 +12,7 @@ declare(strict_types=1);
 const BINARY_VARIABLE = 'SEAMPACT_BIN';
 const REQUIRED_ALIAS = 'dev-develop';
 const RUNTIME_PACKAGE = 'codegen';
-const RUNTIME_PACKAGE_PARTS = ['composer.json', 'src', 'runtime'];
+const RUNTIME_PACKAGE_PARTS = ['composer.json', 'runtime'];
 const RUNTIME_VERSION_FILE = 'runtime/RuntimeVersion.php';
 
 function stop(string $problem): never

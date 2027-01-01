@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { expect, test } from "vitest";
 import {
   CLIENT_TARGETS,
@@ -300,15 +298,6 @@ test("a PHP target's floor is <major>.<minor> of a tested major", () => {
 
   expect(() => phpTargetOf(row("6.4"))).toThrow("not <major>.<minor> of a tested major (7)");
   expect(() => phpTargetOf(row("7"))).toThrow("acme/target floor is '7'");
-});
-
-// The PHP runner reads its own copy, since a split `seampact/ir` install has no spec package beside it.
-test("php/ir ships an exact copy of the matrix", () => {
-  const repositoryRoot = join(import.meta.dirname, "../../../../..");
-  const matrixOf = (directory: string) =>
-    readFileSync(join(repositoryRoot, directory, "compatibility/matrix.json"), "utf8");
-
-  expect(matrixOf("php/ir/resources")).toBe(matrixOf("packages/core/spec"));
 });
 
 test("the fastapi Python target is checked by FastAPI minor and Starlette major", () => {

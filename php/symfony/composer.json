@@ -13,10 +13,8 @@
   "require": {
     "php": ">=8.3.36 <8.4 || >=8.4.27 <8.5 || >=8.5.12",
     "ext-json": "*",
-    "nette/php-generator": "~4.2.0",
     "seampact/codegen": "self.version",
     "seampact/hooks": "self.version",
-    "seampact/ir": "self.version",
     "symfony/console": "^7.4 || ^8.0",
     "symfony/framework-bundle": "^7.4 || ^8.0",
     "symfony/validator": "^7.4 || ^8.0"
@@ -51,13 +49,6 @@
     },
     {
       "type": "path",
-      "url": "../ir",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
       "url": "../hooks",
       "options": {
         "symlink": false
@@ -76,11 +67,6 @@
       "Seampact\\Codegen\\Tests\\Support\\": "../codegen/tests/Support/",
       "Seampact\\Behaviour\\": "tests/fixtures/behaviour/generated/",
       "Seampact\\Golden\\": "tests/fixtures/generated/"
-    }
-  },
-  "extra": {
-    "seampact": {
-      "generator": "Seampact\\Symfony\\SymfonyGenerator"
     }
   },
   "config": {

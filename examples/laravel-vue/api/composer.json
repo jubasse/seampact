@@ -24,11 +24,6 @@
     },
     {
       "type": "path",
-      "url": "../../../php/ir",
-      "options": { "symlink": false, "versions": { "seampact/ir": "dev-develop" } }
-    },
-    {
-      "type": "path",
       "url": "../../../php/hooks",
       "options": { "symlink": false, "versions": { "seampact/hooks": "dev-develop" } }
     }
