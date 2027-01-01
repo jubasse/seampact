@@ -225,7 +225,10 @@ fn cache_by_body(operations: &mut [Value], preferences: &Value) -> TestResult {
     for operation in operations.iter_mut().filter(|read| read["method"] == "get") {
         add_tagged_cache(operation, preferences)?;
 
-        if operation["access"]["kind"] == "optional" {
+        if operation
+            .pointer("/access/kind")
+            .is_some_and(|kind| kind == "optional")
+        {
             *json_at_mut(operation, "/cache/anonymous")? = json!("public");
             json_items_at_mut(operation, "/cache/perCallerKind")?
                 .push(json!({ "caller": "anonymous", "cacheControl": "public, max-age=60" }));
