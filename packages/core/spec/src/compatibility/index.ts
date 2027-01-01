@@ -198,7 +198,7 @@ export const PHP_TARGETS: readonly PhpTargetCompatibility[] = matrix.phpTargets;
 // or its `<major>.<minor>` (FastAPI and Starlette are 0.x, where a minor breaks), so `tested` holds units and
 // `allowUntested` names one (`fastapi@0.162`). `floor` is the lowest `<major>.<minor>` the target works on. A framework
 // checked by major may list its `testedMinors`: a minor outside them, within a tested major, is untested and only
-// warned of. The data is `compatibility/python-targets.json`, which `seampact-ir` ships a copy of.
+// warned of. The data is `compatibility/python-targets.json`.
 export type PythonVersionUnit = "major" | "minor";
 
 export interface PythonFrameworkSupport {

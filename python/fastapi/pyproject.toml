@@ -37,9 +37,6 @@ Issues = "https://github.com/jubasse/seampact/issues"
 # The `seampact` command and the binary that generates the code; a production install of an app leaves it out.
 generate = ["seampact-compiler==1.1.0"]
 
-[project.entry-points."seampact.generators"]
-fastapi = "seampact.fastapi.generator:FastApiGenerator"
-
 # PEP 420: `seampact` is a namespace shared by every seampact distribution, so it has no `__init__.py`.
 [tool.hatch.build.targets.wheel]
 packages = ["src/seampact"]

@@ -16,7 +16,6 @@ const PYPI_ENVIRONMENTS = [
   "pypi-seampact-drf",
   "pypi-seampact-fastapi",
   "pypi-seampact-hooks",
-  "pypi-seampact-ir",
   "pypi-seampact-ninja",
   "pypi-seampact-signed-webhooks",
 ];

@@ -42,7 +42,7 @@ require-build-hashes = true
 preview-features = ["build-dependency-hashes"]
 
 [tool.uv.workspace]
-members = ["codegen", "compiler", "django", "drf", "fastapi", "hooks", "ir", "ninja", "signed-webhooks"]
+members = ["codegen", "compiler", "django", "drf", "fastapi", "hooks", "ninja", "signed-webhooks"]
 
 [dependency-groups]
 # The vulnerability audit of the lock file, installed only by its CI job.
@@ -62,7 +62,6 @@ dev = [
     # The Ninja target and its golden output; its floor row installs 1.5.3 over the lock.
     "django-ninja==1.7.3",
     "pytest==9.2.0",
-    "types-jsonschema==4.26.0.20261006",
     "rich==15.0.0",
     "ruff==0.17.3",
     "httpx2==2.16.0",
@@ -80,7 +79,7 @@ serve = [
 
 [tool.ruff]
 target-version = "py312"
-src = ["codegen/src", "compiler", "compiler/src", "django/src", "drf/src", "fastapi/src", "hooks/src", "ir/src", "ninja/src", "signed-webhooks/src"]
+src = ["codegen/src", "compiler", "compiler/src", "django/src", "drf/src", "fastapi/src", "hooks/src", "ninja/src", "signed-webhooks/src"]
 line-length = 120
 # The namespace package `seampact` has no `__init__.py` (PEP 420): without this, ruff would take `seampact/fastapi`
 # or `seampact/django` for a top-level framework package and sort the framework's imports as first party.
@@ -91,7 +90,6 @@ namespace-packages = [
     "drf/src/seampact",
     "fastapi/src/seampact",
     "hooks/src/seampact",
-    "ir/src/seampact",
     "ninja/src/seampact",
     "signed-webhooks/src/seampact",
 ]
@@ -112,7 +110,6 @@ mypy_path = [
     "drf/src",
     "fastapi/src",
     "hooks/src",
-    "ir/src",
     "ninja/src",
     "signed-webhooks/src",
 ]
@@ -132,8 +129,6 @@ files = [
     "fastapi/fastapi_tests",
     "hooks/src",
     "hooks/tests",
-    "ir/src",
-    "ir/tests",
     "ninja/src",
     "ninja/ninja_tests",
     "signed-webhooks/src",
@@ -168,7 +163,6 @@ testpaths = [
     "drf/drf_tests",
     "fastapi/fastapi_tests",
     "hooks/tests",
-    "ir/tests",
     "ninja/ninja_tests",
     "signed-webhooks/tests",
 ]
@@ -190,7 +184,6 @@ source = [
     "drf/src/seampact/drf",
     "fastapi/src/seampact/fastapi",
     "hooks/src/seampact/hooks",
-    "ir/src/seampact/ir",
     "ninja/src/seampact/ninja",
     "signed-webhooks/src/seampact/signed_webhooks",
 ]

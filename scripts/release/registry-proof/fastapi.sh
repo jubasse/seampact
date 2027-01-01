@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The FastAPI consumer of the registry proof: a new virtual environment with the third-party requirements of the
-# workspace lock pinned by hash, then seampact-fastapi[generate], seampact-signed-webhooks and seampact-ir[compiler]
+# workspace lock pinned by hash, then seampact-fastapi[generate] and seampact-signed-webhooks
 # at the release version from <local-index> first (the rehearsal's simple index) and PyPI after it, or from PyPI
 # alone; then the consumer of scripts/consumers/targets/fastapi assembled and generated, its OpenAPI document written
 # by the compiler of the seampact-compiler wheel. The suite serves <work>/app from <work>/venv.
@@ -34,7 +34,7 @@ python3 -m venv "$work/venv"
 # uv takes a name from the first index that has it, so a seampact name on the local index never comes from PyPI;
 # `--no-build` makes a missing wheel fail rather than build from the sdist.
 uv pip install --no-cache --no-build --python "$work/venv/bin/python" ${local_index:+--index "$local_index"} --default-index "$pypi" \
-  "seampact-fastapi[generate]==$version" "seampact-signed-webhooks==$version" "seampact-ir[compiler]==$version"
+  "seampact-fastapi[generate]==$version" "seampact-signed-webhooks==$version"
 "$work/venv/bin/python" -m pip check
 uv pip list --python "$work/venv/bin/python" --format freeze | grep '^seampact' | tee "$work/installed.txt"
 if grep -v "==$version\$" "$work/installed.txt"; then
@@ -42,7 +42,7 @@ if grep -v "==$version\$" "$work/installed.txt"; then
   exit 1
 fi
 
-# No SEAMPACT_BIN: the binary is the one the pins of seampact-ir name, from the seampact-compiler wheel.
+# No SEAMPACT_BIN: the binary is the one of the seampact-compiler wheel.
 env -u SEAMPACT_BIN sh "$consumers/targets/fastapi/assemble.sh" "$work" "$bundled"
 (cd "$work/app" && "$work/venv/bin/seampact" generate)
 echo "fastapi: the consumer in $work/app installed seampact-* $version${local_index:+ from $local_index} and generated"

@@ -40,13 +40,11 @@ const JAVA_GENERATOR_VERSION: GeneratedVersionForm = {
   extension: ".java",
 };
 
-const PYTEST_UPDATE = "from python/: SEAMPACT_UPDATE_GOLDEN=1 uv run pytest";
-
 export const GOLDEN_TREES: readonly GoldenTree[] = [
   {
     directory: "python/drf/drf_tests/generated",
     form: PYTHON_GENERATED_BY,
-    regenerate: `${PYTEST_UPDATE} drf/drf_tests/test_drf_generator.py`,
+    regenerate: "by hand: frozen test data",
   },
   {
     directory: "python/drf/drf_tests/behaviour/generated",
@@ -56,7 +54,7 @@ export const GOLDEN_TREES: readonly GoldenTree[] = [
   {
     directory: "python/fastapi/fastapi_tests/generated",
     form: PYTHON_GENERATED_BY,
-    regenerate: `${PYTEST_UPDATE} fastapi/fastapi_tests/test_golden.py`,
+    regenerate: "by hand: frozen test data",
   },
   {
     directory: "python/fastapi/fastapi_tests/behaviour/generated",
@@ -66,7 +64,7 @@ export const GOLDEN_TREES: readonly GoldenTree[] = [
   {
     directory: "python/ninja/ninja_tests/generated",
     form: PYTHON_GENERATED_BY,
-    regenerate: `${PYTEST_UPDATE} ninja/ninja_tests/test_golden.py`,
+    regenerate: "by hand: frozen test data",
   },
   {
     directory: "python/ninja/ninja_tests/behaviour/generated",
