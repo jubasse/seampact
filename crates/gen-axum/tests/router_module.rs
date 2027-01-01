@@ -885,6 +885,30 @@ fn a_refusal_says_a_later_release_generates_the_form_and_names_none() -> TestRes
 }
 
 #[test]
+fn a_contract_that_writes_absolute_urls_is_refused_at_the_api_level() -> TestResult {
+    let refused: Vec<(String, String)> = router_refusals(&reference_ir("tasksAbsoluteUrls")?)?
+        .into_iter()
+        .filter(|refusal| refusal.operation.is_none())
+        .map(|refusal| {
+            (
+                refusal.code.as_str().to_owned(),
+                refusal.member.unwrap_or_default(),
+            )
+        })
+        .collect();
+
+    assert_eq!(
+        refused,
+        [(
+            "urls.absolute.unsupported".to_owned(),
+            "/api/wire/urls".to_owned()
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
 fn a_rule_proof_outside_the_body_is_refused_by_name() -> TestResult {
     let ir = reference_ir_with("tasks", |document| {
         *json_at_mut(document, "/rules/recentAuth/proof/in")? = json!("header");
@@ -1346,6 +1370,37 @@ fn a_segment_axum_reads_as_syntax_and_an_unknown_method_are_refused() -> TestRes
 
     assert_eq!(refused.len(), 1, "{refused:?}");
     assert!(refused[0].1.ends_with("method"), "{refused:?}");
+
+    Ok(())
+}
+
+#[test]
+fn the_members_of_the_api_the_router_writes_nothing_of_are_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        document["api"]["wire"]["urls"] = json!("absolute");
+        document["extensionKeys"] = json!({
+            "rank": {
+                "id": "rank",
+                "prefix": "acme",
+                "key": "rank",
+                "schema": { "kind": "scalar", "type": "integer", "refinements": {} },
+                "places": [],
+                "origin": { "layer": "api", "pointer": "/x" },
+            },
+        });
+
+        Ok(())
+    })?;
+    let codes: Vec<String> = router_refusals(&ir)?
+        .into_iter()
+        .filter(|refusal| refusal.operation.is_none())
+        .map(|refusal| refusal.code.as_str().to_owned())
+        .collect();
+
+    assert_eq!(
+        codes,
+        ["urls.absolute.unsupported", "extensionKeys.unsupported"]
+    );
 
     Ok(())
 }

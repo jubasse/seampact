@@ -3,6 +3,7 @@
 //! operation. A plan type here names no language.
 
 mod access_kind;
+mod api_member_refusals;
 mod handler_forms;
 mod hook_artefact_refusals;
 mod integer_step;
@@ -22,6 +23,7 @@ mod route_placeholder;
 mod template_slots;
 
 pub use access_kind::{AccessKind, access_kind_of, is_signed, reads_cookie};
+pub use api_member_refusals::refuse_api_members;
 pub use handler_forms::handler_form_warnings;
 pub use hook_artefact_refusals::{
     refuse_boot_check_off, refuse_hooks_off, refuse_hooks_warn, refuse_native_access,
@@ -32,7 +34,9 @@ pub use kept_forms::{
     ResponseHeaderEntry, ResponseHeaderValue, SchemaReading, StatusHeaders, handler_headers,
     plan_kept_forms, plan_kept_forms_with_reading,
 };
-pub use operation_member_refusals::{refuse_after_one_zero_members, refuse_waiting_members};
+pub use operation_member_refusals::{
+    refuse_after_one_zero_members, refuse_filtered_list, refuse_waiting_members,
+};
 pub use param_location::param_location;
 pub use pending_form::{Delivery, FormArrival, FormRelease, PendingForm, refuse_pending_form};
 pub use redacted_members::{REDACTED, is_sensitive};

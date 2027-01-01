@@ -14,7 +14,8 @@ use seampact_json::pointer_segments;
 use seampact_plan::paging::paging_entry;
 use seampact_plan::server_forms::{
     Delivery, FormArrival, FormRelease, OPERATION_FIX, PendingForm, Refusals, is_signed,
-    refuse_after_one_zero_members, refuse_waiting_members,
+    refuse_after_one_zero_members, refuse_api_members, refuse_filtered_list,
+    refuse_waiting_members,
 };
 use seampact_target::IrLocation;
 
@@ -22,7 +23,11 @@ use super::access_steps::{AccessPlan, AccessStep};
 use super::open_variant::open_variant;
 
 /// The members the router has no step for yet that the other native targets refuse too.
-const WAITING_MEMBERS: [FormRelease; 3] = [
+const WAITING_MEMBERS: [FormRelease; 4] = [
+    FormRelease {
+        form: PendingForm::AbsoluteUrls,
+        arrival: FormArrival::Later(Delivery::LaterRelease),
+    },
     FormRelease {
         form: PendingForm::Cache,
         arrival: FormArrival::Later(Delivery::LaterRelease),
@@ -116,6 +121,11 @@ pub(super) enum Proof {
     Credentials,
     /// The bytes of the body, which a signature vouches for.
     RawBody,
+}
+
+/// Refuses the members of the api the router writes nothing of.
+pub(super) fn refuse_waiting_api_members(ir: &ContractIr, refusals: &mut Refusals) {
+    refuse_api_members(ir, &WAITING_MEMBERS, refusals);
 }
 
 /// The route of `operation`, none when a form or a name of it is refused.
@@ -226,21 +236,16 @@ fn refuse_waiting_forms(
         is_served = false;
     }
 
-    if operation.filtered_by.is_some() {
-        refusals.waiting(
-            "filteredBy",
-            "A list filtered by a right",
-            &at.below(&["filteredBy"]),
-            Delivery::Consumer,
-        );
-        is_served = false;
-    }
-
+    let has_no_filter = refuse_filtered_list(operation, at, refusals);
     let has_no_waiting_member = refuse_waiting_members(&WAITING_MEMBERS, operation, at, refusals);
     let has_no_later_member = refuse_after_one_zero_members(operation, at, refusals);
     let has_no_unread_member = refuse_unread_members(ir, operation, at, refusals);
 
-    is_served && has_no_waiting_member && has_no_later_member && has_no_unread_member
+    is_served
+        && has_no_filter
+        && has_no_waiting_member
+        && has_no_later_member
+        && has_no_unread_member
 }
 
 /// Refuses each restricted member the router cannot look for or has no step for, and answers whether there is none.

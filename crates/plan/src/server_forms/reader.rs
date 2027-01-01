@@ -15,7 +15,7 @@ use indexmap::{IndexMap, IndexSet};
 use seampact_diagnostics::InternalError;
 use seampact_ir::{
     ContractIr, Direction, EnumId, ErrorCode, FormatId, HttpMethod, IdentityId, Operation,
-    OperationId, Param, ResponseShape, SchemaId, UnknownQuery, UrlForm, ValueSourceIn,
+    OperationId, Param, ResponseShape, SchemaId, UnknownQuery, ValueSourceIn,
 };
 use seampact_target::{IrLocation, TargetFailure, TargetId};
 
@@ -23,10 +23,9 @@ use crate::Collected;
 use crate::server_forms::handler_forms::refuse_response_headers;
 use crate::server_forms::response_header_entries::ResponseHeaderEntries;
 use crate::server_forms::{
-    ABSOLUTE_URLS_FIX, Delivery, EXTENSION_KEYS_FIX, FormRelease, KeptForms, KeptFormsRequest,
-    KeptOperation, OPERATION_FIX, PendingForm, Refusals, ResponseHeaderEntry, SchemaReading,
-    StatusHeaders, arrival_of, handler_headers, refuse_after_one_zero_members,
-    refuse_waiting_members,
+    Delivery, FormRelease, KeptForms, KeptFormsRequest, KeptOperation, OPERATION_FIX, PendingForm,
+    Refusals, ResponseHeaderEntry, SchemaReading, StatusHeaders, arrival_of, handler_headers,
+    refuse_after_one_zero_members, refuse_api_members, refuse_waiting_members,
 };
 
 /// Which parameters of an operation a read covers.
@@ -106,25 +105,7 @@ impl<'run> KeptFormsReader<'run> {
     pub(super) fn read(mut self) -> Result<Collected<KeptForms>, TargetFailure> {
         let ir = self.ir;
 
-        if ir.api.wire.urls == UrlForm::Absolute {
-            self.pending_with_fix(
-                PendingForm::AbsoluteUrls,
-                "urls.absolute",
-                "Absolute URLs (`api.wire.urls: absolute`)",
-                &IrLocation::root().below(&["api", "wire", "urls"]),
-                ABSOLUTE_URLS_FIX,
-            );
-        }
-
-        if !ir.extension_keys.is_empty() {
-            self.refusals.waiting_with_fix(
-                "extensionKeys",
-                "Typed extension values",
-                &IrLocation::root().below(&["extensionKeys"]),
-                Delivery::AfterOneZero,
-                EXTENSION_KEYS_FIX,
-            );
-        }
+        refuse_api_members(ir, self.releases, &mut self.refusals);
 
         for (index, operation) in ir.operations.iter().enumerate() {
             self.operations.push(KeptOperation {

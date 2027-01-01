@@ -67,6 +67,7 @@ sym	crates/gen-axum/src/router_module/planned_route.rs	planned_caller	function	p
 sym	crates/gen-axum/src/router_module/planned_route.rs	planned_guests	function	private		Who is a guest of an operation that lets a request leave its identity out.
 sym	crates/gen-axum/src/router_module/planned_route.rs	planned_route	function	pub(super)		The route of `operation`, none when a form or a name of it is refused.
 sym	crates/gen-axum/src/router_module/planned_route.rs	refuse_unread_members	function	private	2	Refuses each restricted member the router cannot look for or has no step for, and answers whether there is none.
+sym	crates/gen-axum/src/router_module/planned_route.rs	refuse_waiting_api_members	function	pub(super)		Refuses the members of the api the router writes nothing of.
 sym	crates/gen-axum/src/router_module/planned_route.rs	refuse_waiting_forms	function	private	2	Refuses the forms of `operation` the router has no step for, and answers whether it has none.
 sym	crates/gen-axum/src/router_module/planned_route.rs	routing_method	function	private	2	The name axum gives the method of `operation`.
 sym	crates/gen-axum/src/router_module/planned_route.rs	scope_value_names	function	pub(super)	2	The names of the app's value of each scope of `operation`, the outermost first.

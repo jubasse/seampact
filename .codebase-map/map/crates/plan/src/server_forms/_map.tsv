@@ -7,6 +7,8 @@ sym	crates/plan/src/server_forms/access_kind.rs	AccessKind.as_str	method	pub		Th
 sym	crates/plan/src/server_forms/access_kind.rs	access_kind_of	function	pub		The access kind of `operation`'s route: `signed` when its identity is verified by a signature, so a webhook never shares the layers of a ...
 sym	crates/plan/src/server_forms/access_kind.rs	is_signed	function	pub	2	Whether the identity `operation`'s access names is verified by a signature.
 sym	crates/plan/src/server_forms/access_kind.rs	reads_cookie	function	pub		Whether one of the operation's credential schemes is a cookie, the only credential a cross-site form can forge.
+file	crates/plan/src/server_forms/api_member_refusals.rs	The members of the api a native target refuses by name, which no operation filter clears.
+sym	crates/plan/src/server_forms/api_member_refusals.rs	refuse_api_members	function	pub		Refuses absolute URLs when `releases` lists them, and typed extension values.
 file	crates/plan/src/server_forms/handler_forms.rs	The forms the generated boundary validates but does not enforce, which the handler owes (`HandlerForms.php`): each is named with a warnin...
 sym	crates/plan/src/server_forms/handler_forms.rs	IDENTITY_HEADERS_FIX	constant	private		
 sym	crates/plan/src/server_forms/handler_forms.rs	IDENTITY_HEADERS_FORM	constant	private		The form of the warning of an identity that declares request headers.
@@ -66,6 +68,7 @@ sym	crates/plan/src/server_forms/member_route.rs	find_member_route	function	pub(
 sym	crates/plan/src/server_forms/member_route.rs	member_route_below	function	private	2	
 file	crates/plan/src/server_forms/operation_member_refusals.rs	The members of one operation a native target refuses by name: those a release of the target still lists, and those no reference contract ...
 sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_after_one_zero_members	function	pub		Refuses each member of `operation` no boundary runtime of the reference contract runs, and answers whether it refused none.
+sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_filtered_list	function	pub		Refuses a list of `operation` filtered by a right, and answers whether it has none.
 sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_waiting_members	function	pub		Refuses each member of `operation` whose form `releases` lists, and answers whether it refused none.
 file	crates/plan/src/server_forms/param_location.rs	The place of a parameter a plan has taken out of the list that declares it.
 sym	crates/plan/src/server_forms/param_location.rs	param_location	function	pub		The place of `param`, one of the parameters `declared` at `at`.
@@ -82,7 +85,7 @@ sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader	struct	pub(super)		Th
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.into_collected	method	private	2	The ids come out sorted in byte order, as the 1.x `ksort` leaves them.
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.new	method	pub(super)		
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.pending	method	private		
-sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.pending_with_fix	method	private	3	
+sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.pending_with_fix	method	private	2	
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read	method	pub(super)	3	Walks every operation of the IR and returns what the entry keeps with the refusals found.
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_after_one_zero_members	method	private	2	Forms no boundary runtime of the reference contract runs, refused by name as on the Node and Spring targets.
 sym	crates/plan/src/server_forms/reader.rs	KeptFormsReader.read_operation	method	private	2	

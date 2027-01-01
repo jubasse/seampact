@@ -127,3 +127,23 @@ pub fn refuse_after_one_zero_members(
 
     has_none
 }
+
+/// Refuses a list of `operation` filtered by a right, and answers whether it has none.
+pub fn refuse_filtered_list(
+    operation: &Operation,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> bool {
+    if operation.filtered_by.is_none() {
+        return true;
+    }
+
+    refusals.waiting(
+        "filteredBy",
+        "A list filtered by a right",
+        &at.below(&["filteredBy"]),
+        Delivery::Consumer,
+    );
+
+    false
+}
