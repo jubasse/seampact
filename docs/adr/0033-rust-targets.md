@@ -136,7 +136,7 @@ pub(super) fn update_task(request: &DecodedRequest) -> Result<UpdateTaskInput, I
 
 ```rust
 pub trait TasksEndpoints: Send + Sync + 'static {
-    type ChannelScope: Send + Sync + 'static;
+    type ChannelScope: Clone + Send + Sync + 'static;
 
     fn update_task(
         &self,
@@ -150,7 +150,7 @@ pub trait TasksEndpoints: Send + Sync + 'static {
 
 ```rust
 pub trait TasksHooks: Send + Sync + 'static {
-    type ChannelScope: Send + Sync + 'static;
+    type ChannelScope: Clone + Send + Sync + 'static;
 
     fn authenticate_user(
         &self,
@@ -208,7 +208,7 @@ On actix-web the traits drop `Send`, `Sync` and `+ Send`, while the boxed errors
 - A type that holds a sensitive value gets a written `Debug` that prints `[redacted]`, the list being ADR 0023's [Redaction](0023-laravel-target/09-redaction.md). Serializing it still shows the value.
 - Every operation returns its generated `UpdateTaskResult`, an enum with one variant per success status, even with a single one. Each variant holds a struct with the body and the declared response headers; those the boundary writes itself, such as `Idempotency-Replayed`, are not among them. It writes the `ETag` of an item versioned by `If-Match` from the item's version, a version no entity tag can hold being the 500, and the `Deprecation`, `Sunset` and successor `Link` of a deprecated operation; an error carries none of them, and a replayed reply those of the first. `From<Task>` is generated when the only success is a body without headers, so a handler writes `Ok(task.into())`. An undeclared status or code cannot be written. The error enums implement `Error` by hand, so the app needs no `thiserror`.
 - The app implements `From<AppError> for UpdateTaskErrors` to use `?`. `Internal` answers the api's 500 and calls the `on_unexpected_error` hook. `actix_web::Error` is not `Send`, so an actix-web app maps it first.
-- The principal is the generated struct of the contract (`UserPrincipal`): the boundary validates it and reads its members for scopes and the idempotency key (ADR 0012). `validate.rs` holds the readers of what it reaches; a principal that breaks its schema is the api's 500, reported with the pointers of the issues and never a value, and one that keeps it is serialized once. The value of a resolved scope is an associated type, so the app's own. Record loaders wait, as on the other servers and for the reason ADR 0032 gives: a later release adds them through an entry key that names the resource types.
+- The principal is the generated struct of the contract (`UserPrincipal`): the boundary validates it and reads its members for scopes and the idempotency key (ADR 0012). `validate.rs` holds the readers of what it reaches; a principal that breaks its schema is the api's 500, reported with the pointers of the issues and never a value, and one that keeps it is serialized once. The value of a resolved scope is an associated type, so the app's own, bound by `Clone + Send + Sync + 'static` whatever the contract, as axum asks of its state: a right on a member of a reply is asked after the handler took its copy. An app puts a heavy value in an `Arc`, and the router copies a value only on an operation with such a right. Record loaders wait, as on the other servers and for the reason ADR 0032 gives: a later release adds them through an entry key that names the resource types. Until then the output hook of a restricted member receives the id of the object that holds it, not the object itself.
 
 `TasksHooks` has one method per identity, right (`decide_right_<name>`), rule (`decide_rule_<name>`) and scope the api uses, so a right and a rule of one name do not clash. The three hook results (authenticate, decide, resolve scope) also have an `Internal` variant for an unexpected failure, never read as allow. `on_unexpected_error` is its only method with a default body. It logs through `tracing`, by way of the runtime, and so do the boundary's own messages.
 
@@ -269,6 +269,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | idempotency claim | runtime guard, adapter awaits | "Idempotency" |
 | 8b. app input rules | adapter awaits the rule | "App input rules" |
 | 9. handler | adapter awaits, a panic caught | A panic is the api's 500 on both, with `catch_unwind`. No effect under `panic = "abort"` |
+| 10. restricted fields of the reply | adapter awaits the hook, runtime removes | None. The right is asked for each object of the handler's body that has the member. A denial, or an object without the id the right is asked of, makes the member absent, never `null`, and tells the caller nothing; a hook that fails is the 500 and releases the idempotency claim. The store keeps the reply without the member. The rights of one object are asked in their order, each of what the last one left, so a member whose id another right hid is absent and not asked. A replay sends the stored reply, and asks none of these rights again. The members of such a reply may be in another order than the declared one |
 | 10. reply | runtime renders | Typed results leave no undeclared status. A layer or middleware of the app can still change the reply after the boundary; no check sees it |
 
 - In step 1, the raw path is an input the adapter gives to the runtime, never read back from the framework's routed URI, which may have been normalised.
@@ -403,11 +404,16 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate` | a sort key restricted by a right (`paging.sortKey.right.unsupported`) | leave the key out of `sortable`, or remove the operation from `operations` |
 | `generate` | a right, rule or scope asked by callers of two principal schemas (`right.principals.unsupported`, `rule.principals.unsupported`, `scope.principals.unsupported`): a hook takes one caller type | give the identities one principal schema, or remove the operation from `operations` |
 | `generate` | a right on a scope asked of another value than the resolved scope, or whose subject comes from the host, the subdomain, the client address or a resolver (`right.subject.source.unsupported`): the request of the hook holds the resolved scope, never an id. The same code refuses a right an operation requires whose subject is not a path parameter, the id of a scope or a member the principal always has: the query, the headers and the body are read after the hooks, and a guest has no principal | ask it of the resolved scope or of a path parameter, or remove the operation from `operations` |
+| `generate` | a bucket key that is not a path parameter, the id of a scope of the operation, or a scalar or enum member of the principal (`bucket.key.unsupported`) | count one of those, or remove the operation from `operations` |
 | `generate` | a denial whose delay header differs between the operations that ask one right or rule (`denial.retryHeader.unsupported`) | declare one header |
 | `generate` | two items of one module, struct or trait equal after casing and the trailing `_` (`name.collision`) | rename one |
 | `generate` | an operation with principal bindings (step 8 of the check order) or principal requirements (step 3), an upstream call, a feature other than `relationships`, or a `degradable` read (`principalRequires`, `bindings`, `upstream`, `features`, `degradable`, then `.unsupported`), as every server target does until a contract needs them | remove them, or the operation from `operations` |
 | `generate` | `filteredBy` (`filteredBy.unsupported`), or a deadline budget, `budgetMs` or `deadlineHeader` (`deadline.unsupported`), until an app needs it | remove it, or the operation from `operations` |
 | `generate` | `cache`, its `ETag` and the `no-store` of a sensitive response included (`cache.unsupported`), until axum-3 | remove it, or the operation from `operations` |
+| `generate` | a right on the member of a reply its `ETag` is written from (`fieldRight.entityTag.unsupported`): the header would tell the value to a caller who may not see it | version the operation by another member, or remove it from `operations` |
+| `generate` | a member an operation never sends (`fieldRight.always.unsupported`), until a contract needs it | leave the member out of the operation's schema, or remove the operation from `operations` |
+| `generate` | a right on a member of a reply asked of an id that is no text (`fieldRight.subject.type.unsupported`), until a contract needs it | make the id a string, or remove the operation from `operations` |
+| `generate` | a right on a member of a reply that another variant of a union sends without the restriction (`fieldRight.union.unsupported`): the router finds the member by its pointer, so it would hide that one too | restrict it with the same right in both variants, rename one of the two members, or remove the operation from `operations` |
 | `generate` | a right on a member of each item of a list or a map of the request (`fieldRight.pointer.items.unsupported`), until axum-3 | ask it of the list itself, or remove the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |
 | the generated route, on the request | a nest or a scope around the contract routes | set the entry's `mount` |

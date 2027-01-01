@@ -13,8 +13,8 @@ use seampact_json::JsonValue;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{ArtefactSet, GenerateRequest, Generated, Generator, Refusal, TargetId};
 use seampact_target_testing::{
-    TestResult, assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file, json_at_mut,
-    reference_ir, reference_ir_with,
+    TestResult, add_object, assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file,
+    json_at_mut, operation_mut, property, reference, reference_ir, reference_ir_with, text,
 };
 use serde_json::{Value, json};
 
@@ -25,13 +25,15 @@ const GUARDED_TEST: &str = include_str!("compiled/guarded.rs");
 /// Where the service serves its api, before the paths of the contract.
 const MOUNT: &str = "/tasks-service";
 const SERVED_OPERATIONS: [&str; 4] = ["health", "getDraft", "getPreferences", "payments"];
-/// Those inside a scope; all but the first ask a right or a rule, and the last two another right for a member.
-const GUARDED_OPERATIONS: [&str; 5] = [
+/// Those inside a scope; all but the first ask a right or a rule, or the right of a member of a body.
+const GUARDED_OPERATIONS: [&str; 7] = [
     "getChannel",
     "assignTask",
     "purgeTask",
     "createTask",
     "updateTask",
+    "getTasksBatch",
+    "searchTasks",
 ];
 /// Past the length at which each call that names an operation breaks.
 const LONGEST_OPERATION_NAME: usize = 60;
@@ -105,26 +107,6 @@ fn served_ir() -> TestResult<ContractIr> {
     })
 }
 
-/// Takes from `operation` the forms the router refuses, so that its requirements are served.
-fn without_waiting_forms(operation: &mut Value) -> TestResult {
-    for (list, is_served) in [
-        (
-            "/fieldRights",
-            (|right| right["direction"] == "input") as fn(&Value) -> bool,
-        ),
-        ("/requires", |requirement| {
-            requirement.get("bucket").is_none()
-        }),
-    ] {
-        json_at_mut(operation, list)?
-            .as_array_mut()
-            .ok_or("no list")?
-            .retain(is_served);
-    }
-
-    Ok(())
-}
-
 /// Adds `wipe`, which asks the rule of `purgeTask` then the right of `assignTask`, and `amend`, which
 /// asks the right of `updateTask` of the caller's own id, then that of `createTask` on `/title` after its own on
 /// `/effort`.
@@ -171,7 +153,7 @@ fn add_requirement_copies(operations: &mut Vec<Value>) -> TestResult {
     Ok(())
 }
 
-/// Adds two copies of `createTask` outside its scope, which ask nothing: `announce`, a public one, and one with a long
+/// Adds two copies of `createTask` outside its scope, which ask only the right of `/effort` of the reply: `announce`, a public one, and one with a long
 /// name whose caller may be a guest.
 fn add_guest_copies(operations: &mut Vec<Value>) -> TestResult {
     let create_task = operation_named(operations, "createTask")?;
@@ -196,12 +178,112 @@ fn add_guest_copies(operations: &mut Vec<Value>) -> TestResult {
 
         *json_at_mut(&mut copy, "/access")? = access;
 
-        for list in ["/params/path", "/scopes", "/requires", "/fieldRights"] {
+        for list in ["/params/path", "/scopes", "/requires"] {
             *json_at_mut(&mut copy, list)? = json!([]);
         }
 
+        json_at_mut(&mut copy, "/fieldRights")?
+            .as_array_mut()
+            .ok_or("no list")?
+            .retain(|right| right["direction"] == "output");
+
         operations.push(copy);
     }
+
+    Ok(())
+}
+
+/// Adds `tally`, a copy of `assignTask` without its idempotency, whose bucket counts the task, the channel, a member the
+/// caller may not have and the caller; `recount`, a copy of `tally` whose bucket counts a number of the path and the
+/// task; and asks the bucket of `createTask` of the guests of `/v1/suggestions`.
+fn add_counted_copies(document: &mut Value) -> TestResult {
+    let tally_bucket = json!({
+        "id": "tally",
+        "key": [
+            { "in": "path", "name": "taskId" },
+            { "in": "scope", "name": "channel" },
+            { "in": "principal", "name": "team" },
+            { "in": "principal", "name": "userId" }
+        ],
+        "origin": { "layer": "shared", "pointer": "/buckets/tally" }
+    });
+
+    let pages_bucket = json!({
+        "id": "pages",
+        "key": [{ "in": "path", "name": "page" }, { "in": "path", "name": "taskId" }],
+        "origin": { "layer": "shared", "pointer": "/buckets/pages" }
+    });
+    let buckets = json_at_mut(document, "/buckets")?
+        .as_object_mut()
+        .ok_or("no buckets")?;
+
+    buckets.insert("tally".to_owned(), tally_bucket);
+    buckets.insert("pages".to_owned(), pages_bucket);
+
+    let members = json_at_mut(document, "/schemas/UserPrincipal/properties")?
+        .as_array_mut()
+        .ok_or("no properties")?;
+    let mut team = members.first().ok_or("no property")?.clone();
+
+    *json_at_mut(&mut team, "/name")? = json!("team");
+    *json_at_mut(&mut team, "/optional")? = json!(true);
+    *json_at_mut(&mut team, "/type")? =
+        json!({ "kind": "scalar", "type": "string", "refinements": {} });
+    members.push(team);
+
+    let operations = operations_of(document)?;
+    let mut create_task = operation_named(operations, "createTask")?;
+    let throttle = json_at_mut(&mut create_task, "/requires/0")?.clone();
+    let rate_limited = json_at_mut(&mut create_task, "/errors")?
+        .as_array()
+        .and_then(|errors| {
+            errors
+                .iter()
+                .find(|error| error["code"] == "api.rate_limited")
+        })
+        .ok_or("no api.rate_limited")?
+        .clone();
+    let mut tally = renamed(
+        &operation_named(operations, "assignTask")?,
+        "tally",
+        "post",
+        "/v1/channels/{channelId}/tasks/{taskId}/tally",
+    )?;
+
+    *json_at_mut(&mut tally, "/requires")? = json!([throttle]);
+    *json_at_mut(&mut tally, "/requires/0/bucket")? = json!("tally");
+    json_at_mut(&mut tally, "/errors")?
+        .as_array_mut()
+        .ok_or("no errors")?
+        .push(rate_limited);
+    let mut recount = renamed(
+        &tally,
+        "recount",
+        "post",
+        "/v1/channels/{channelId}/tasks/{taskId}/pages/{page}/tally",
+    )?;
+    let path = json_at_mut(&mut recount, "/params/path")?
+        .as_array_mut()
+        .ok_or("no path")?;
+    let mut page = path.first().ok_or("no parameter")?.clone();
+
+    *json_at_mut(&mut page, "/name")? = json!("page");
+    *json_at_mut(&mut page, "/type")? =
+        json!({ "kind": "scalar", "type": "integer", "refinements": {} });
+    path.push(page);
+    *json_at_mut(&mut recount, "/requires/0/bucket")? = json!("pages");
+    operations.extend([tally, recount]);
+
+    for id in ["tally", "recount"] {
+        exempt_from_idempotency(operations, id)?;
+    }
+
+    let suggest = operations
+        .iter_mut()
+        .find(|operation| operation["path"] == "/v1/suggestions")
+        .ok_or("no suggestions")?;
+
+    *json_at_mut(suggest, "/requires")? = json!([throttle]);
 
     Ok(())
 }
@@ -300,19 +382,109 @@ fn add_versioned_copy(document: &mut Value) -> TestResult {
     Ok(())
 }
 
-/// Exempts `purgeTask` from idempotency, so that its route claims no key.
-fn exempt_purge_from_idempotency(operations: &mut [Value]) -> TestResult {
-    let purge = operations
-        .iter_mut()
-        .find(|operation| has_id(operation, "purgeTask"))
-        .and_then(Value::as_object_mut)
-        .ok_or("no operation purgeTask")?;
+/// Makes `field_right` ask `roles` of the channel for editors, a right that takes parameters.
+fn ask_editors_of(field_right: &mut Value) -> TestResult {
+    *json_at_mut(field_right, "/right")? = json!("roles");
+    *json_at_mut(field_right, "/subject")? =
+        json!({ "source": { "in": "scope", "name": "channel" } });
+    field_right["params"] = json!({ "allowed": ["editor"] });
 
-    purge.insert(
+    Ok(())
+}
+
+/// Keeps `searchTasks` to the rights of its reply, and adds four copies of `getTasksBatch`: `review`, which answers a
+/// list; `reveal`, which asks the right of `/taskId` before that of `/effort`; `gather`, which answers a list of boards
+/// whose estimates may have no id, and asks another right; and `grade`, which asks a right with parameters.
+fn add_reply_copies(document: &mut Value) -> TestResult {
+    let mut see_estimate = json_at_mut(document, "/rights/tasks.seeEffort")?.clone();
+
+    *json_at_mut(&mut see_estimate, "/id")? = json!("tasks.seeEstimate");
+    json_at_mut(document, "/rights")?
+        .as_object_mut()
+        .ok_or("the rights are no object")?
+        .insert("tasks.seeEstimate".to_owned(), see_estimate);
+
+    let effort = json!({ "kind": "scalar", "type": "integer", "refinements": {} });
+    let optional = json!({ "optional": true });
+
+    add_object(
+        document,
+        "Estimate",
+        &["estimate"],
+        &[
+            property("taskId", &text(), &optional),
+            property("effort", &effort, &optional),
+        ],
+    )?;
+    add_object(
+        document,
+        "TaskBoard",
+        &["task", "board"],
+        &[property(
+            "estimates",
+            &json!({ "kind": "array", "items": reference("Estimate") }),
+            &json!({}),
+        )],
+    )?;
+
+    let search = operation_mut(document, "searchTasks")?;
+
+    *json_at_mut(search, "/requires")? = json!([]);
+    search
+        .as_object_mut()
+        .ok_or("no operation")?
+        .remove("budgetMs");
+
+    let operations = operations_of(document)?;
+    let batch = operation_named(operations, "getTasksBatch")?;
+
+    for id in ["review", "reveal", "gather", "grade"] {
+        let path = format!("/v1/channels/{{channelId}}/tasks/{id}");
+        let mut copy = renamed(&batch, id, "post", &path)?;
+
+        *json_at_mut(&mut copy, "/responses/0/shape")? = json!("list");
+
+        let rights = json_at_mut(&mut copy, "/fieldRights")?;
+
+        if id == "reveal" {
+            let mut id_right = json_at_mut(rights, "/0")?.clone();
+
+            *json_at_mut(&mut id_right, "/pointer")? = json!("/taskId");
+            rights.as_array_mut().ok_or("no list")?.insert(0, id_right);
+        }
+
+        if id == "grade" {
+            ask_editors_of(json_at_mut(rights, "/0")?)?;
+        }
+
+        if id == "gather" {
+            let right = json_at_mut(rights, "/0")?;
+
+            *json_at_mut(right, "/schema")? = json!("TaskBoard");
+            *json_at_mut(right, "/pointer")? = json!("/estimates/*/effort");
+            *json_at_mut(right, "/right")? = json!("tasks.seeEstimate");
+            *json_at_mut(&mut copy, "/responses/0/body")? = reference("TaskBoard");
+        }
+
+        operations.push(copy);
+    }
+
+    Ok(())
+}
+
+/// Exempts the operation `id` from idempotency, so that its route claims no key.
+fn exempt_from_idempotency(operations: &mut [Value], id: &str) -> TestResult {
+    let exempted = operations
+        .iter_mut()
+        .find(|operation| has_id(operation, id))
+        .and_then(Value::as_object_mut)
+        .ok_or_else(|| format!("no operation {id}"))?;
+
+    exempted.insert(
         "idempotency".to_owned(),
         json!({
             "kind": "exempt",
-            "reason": "Purging twice is harmless.",
+            "reason": "Sending it twice is harmless.",
             "origin": { "layer": "api", "pointer": "" }
         }),
     );
@@ -321,7 +493,7 @@ fn exempt_purge_from_idempotency(operations: &mut [Value]) -> TestResult {
 }
 
 /// The operations inside a scope with the copies of `add_requirement_copies`, `add_guest_copies`,
-/// `add_list_copy` and `add_versioned_copy`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
+/// `add_list_copy`, `add_versioned_copy`, `add_reply_copies` and `add_counted_copies`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
 fn guarded_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let mut workspace = json_at_mut(document, "/scopes/channel")?.clone();
@@ -340,14 +512,10 @@ fn guarded_ir() -> TestResult<ContractIr> {
                 .any(|guarded| has_id(operation, guarded))
         });
 
-        for operation in operations.iter_mut() {
-            without_waiting_forms(operation)?;
-        }
-
         add_requirement_copies(operations)?;
         add_guest_copies(operations)?;
         add_list_copy(operations)?;
-        exempt_purge_from_idempotency(operations)?;
+        exempt_from_idempotency(operations, "purgeTask")?;
 
         let mut nested = renamed(
             &operation_named(operations, "getChannel")?,
@@ -375,7 +543,9 @@ fn guarded_ir() -> TestResult<ContractIr> {
 
         operations.push(nested);
 
-        add_versioned_copy(document)
+        add_versioned_copy(document)?;
+        add_reply_copies(document)?;
+        add_counted_copies(document)
     })
 }
 
@@ -518,8 +688,8 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
     let ir = reference_ir("tasks")?;
 
     for (operation, expected) in [
-        ("updateTask", &["fieldRights"][..]),
-        ("createTask", &["fieldRights", "access.requires.bucket"]),
+        ("updateTask", &[][..]),
+        ("createTask", &[]),
         ("listChannels", &["paging"]),
         ("getDraft", &[]),
     ] {
@@ -567,7 +737,6 @@ fn a_rule_proof_outside_the_body_is_refused_by_name() -> TestResult {
         let operations = operations_of(document)?;
         let mut purge = operation_named(operations, "purgeTask")?;
 
-        without_waiting_forms(&mut purge)?;
         // The compiler puts a header proof among the headers, so the operation has no body.
         purge.as_object_mut().ok_or("no operation")?.remove("input");
         *operations = vec![purge];
@@ -593,12 +762,17 @@ fn signed_hooks(tolerance_ms: u64) -> TestResult<String> {
 
         Ok(())
     })?;
-    generate(&ir, MOUNT, None)?
+    generated_file(&ir, "hooks.rs")
+}
+
+/// The contents of the file `name` the target generates for `ir`.
+fn generated_file(ir: &ContractIr, name: &str) -> TestResult<String> {
+    generate(ir, MOUNT, None)?
         .files
         .into_iter()
-        .find(|file| file.path.as_str() == "hooks.rs")
+        .find(|file| file.path.as_str() == name)
         .map(|file| file.contents)
-        .ok_or_else(|| "no hooks.rs".into())
+        .ok_or_else(|| format!("no {name}").into())
 }
 
 #[test]
@@ -615,18 +789,31 @@ fn the_hook_of_a_signed_identity_says_which_signature_the_app_checks() -> TestRe
     Ok(())
 }
 
-/// The `tasks` contract whose only operation is `updateTask`, without the forms the router refuses, after `change`.
+/// The `tasks` contract whose only operation is `updateTask`, after `change`. Its first field right is on `/effort` of the
+/// reply, its second on that of the request.
 fn update_task_ir(change: impl FnOnce(&mut Value) -> TestResult) -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let operations = operations_of(document)?;
         let mut update_task = operation_named(operations, "updateTask")?;
 
-        without_waiting_forms(&mut update_task)?;
         change(&mut update_task)?;
         *operations = vec![update_task];
 
         Ok(())
     })
+}
+
+#[test]
+fn the_parameters_of_a_right_on_a_member_of_a_reply_are_in_the_contract() -> TestResult {
+    let ir = update_task_ir(|operation| ask_editors_of(json_at_mut(operation, "/fieldRights/0")?))?;
+    let contract = generated_file(&ir, "contract.rs")?;
+
+    assert!(
+        contract.contains("UPDATE_TASK_FIELD_RIGHTS_0_PARAMS"),
+        "{contract}"
+    );
+
+    Ok(())
 }
 
 #[test]
@@ -680,22 +867,45 @@ fn a_member_the_router_has_no_step_for_is_refused_by_name() -> TestResult {
 
 #[test]
 fn a_restricted_member_the_router_cannot_look_for_is_refused() -> TestResult {
-    for (member, value, code) in [
-        ("pointer", "/steps/*/effort", "fieldRight.pointer.items"),
-        ("direction", "output", "fieldRights"),
+    for (place, member, value, form) in [
+        (1, "pointer", "/steps/*/effort", "fieldRight.pointer.items"),
+        (0, "always", "absent", "fieldRight.always"),
     ] {
         let ir = update_task_ir(|operation| {
-            *json_at_mut(operation, &format!("/fieldRights/0/{member}"))? = json!(value);
+            json_at_mut(operation, &format!("/fieldRights/{place}"))?[member] = json!(value);
 
             Ok(())
         })?;
-        let codes: Vec<String> = refused_on(&ir, "updateTask")?
-            .into_iter()
-            .map(|(code, _)| code)
-            .collect();
 
-        assert_eq!(codes, [format!("{code}.unsupported")], "{member} {value}");
+        assert_eq!(
+            refused_on(&ir, "updateTask")?,
+            [(
+                format!("{form}.unsupported"),
+                format!("/operations/0/fieldRights/{place}/{member}")
+            )]
+        );
     }
+
+    Ok(())
+}
+
+#[test]
+fn a_right_on_a_member_of_a_reply_asked_of_an_id_that_is_no_text_is_refused() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/rights/tasks.seeEffort/subject/idSchema")? =
+            json!({ "kind": "scalar", "type": "integer", "refinements": {} });
+        operations_of(document)?.retain(|operation| has_id(operation, "updateTask"));
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        refused_on(&ir, "updateTask")?,
+        [(
+            "fieldRight.subject.type.unsupported".to_owned(),
+            "/operations/0/fieldRights/0/subject".to_owned()
+        )]
+    );
 
     Ok(())
 }
@@ -736,6 +946,200 @@ fn a_right_whose_subject_the_router_cannot_read_is_refused() -> TestResult {
     })?;
 
     assert_eq!(refused_on(&of_a_guest, "updateTask")?, refused);
+
+    Ok(())
+}
+
+/// Where the reply of `updateTask` holds the union `Entry`.
+#[derive(Clone, Copy)]
+enum UnionPlace {
+    Body,
+    ItemOfAList,
+}
+
+/// What the other variant of `Entry` makes of `effort`, which `Task` restricts.
+#[derive(Clone, Copy, Debug)]
+enum OtherEffort {
+    Unrestricted,
+    Restricted,
+    Absent,
+}
+
+/// `Task` under the name `OtherTask`, with `effort` as `other_effort` says.
+fn other_task(task: &Value, other_effort: OtherEffort) -> TestResult<Value> {
+    let mut other = task.clone();
+
+    *json_at_mut(&mut other, "/id")? = json!("OtherTask");
+    *json_at_mut(&mut other, "/name/segments")? = json!(["otherTask"]);
+
+    let properties = json_at_mut(&mut other, "/properties")?
+        .as_array_mut()
+        .ok_or("no properties")?;
+    let place = properties
+        .iter()
+        .position(|property| property.get("name").is_some_and(|name| name == "effort"))
+        .ok_or("no effort")?;
+
+    match other_effort {
+        OtherEffort::Unrestricted => {
+            properties
+                .get_mut(place)
+                .and_then(Value::as_object_mut)
+                .ok_or("no effort")?
+                .remove("restrictedTo");
+        }
+        OtherEffort::Restricted => {}
+        OtherEffort::Absent => {
+            properties.remove(place);
+        }
+    }
+
+    Ok(other)
+}
+
+/// `updateTask` answering the union `Entry` of `Task` and `OtherTask`, itself or in the items of the list of `Board`.
+fn update_task_union_ir(place: UnionPlace, other_effort: OtherEffort) -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        let origin = json!({ "layer": "api", "pointer": "" });
+        let other = other_task(json_at_mut(document, "/schemas/Task")?, other_effort)?;
+        let entry = json!({ "id": "Entry", "kind": "union", "directions": ["output"], "docs": {},
+            "examples": [], "extensions": {}, "name": { "role": "schema", "segments": ["entry"] },
+            "origin": origin, "tag": { "in": "body", "property": "kind" },
+            "variants": [{ "schema": "Task", "tag": "task" }, { "schema": "OtherTask", "tag": "other" }] });
+        let entries = json!({ "name": "entries", "deprecated": false, "docs": {}, "extensions": {},
+            "nullable": false, "optional": false, "sensitive": false, "origin": origin,
+            "type": { "kind": "array", "items": { "kind": "ref", "schema": "Entry" }, "refinements": {} } });
+        let board = json!({ "id": "Board", "kind": "object", "directions": ["output"], "docs": {},
+            "examples": [], "extensions": {}, "name": { "role": "schema", "segments": ["board"] },
+            "origin": origin, "properties": [entries] });
+        let schemas = json_at_mut(document, "/schemas")?
+            .as_object_mut()
+            .ok_or("no schemas")?;
+
+        schemas.insert("OtherTask".to_owned(), other);
+        schemas.insert("Entry".to_owned(), entry);
+        schemas.insert("Board".to_owned(), board);
+
+        let operations = operations_of(document)?;
+        let mut update_task = operation_named(operations, "updateTask")?;
+        let (body, pointer) = match place {
+            UnionPlace::Body => ("Entry", "/effort"),
+            UnionPlace::ItemOfAList => ("Board", "/entries/*/effort"),
+        };
+
+        *json_at_mut(&mut update_task, "/responses/0/body/schema")? = json!(body);
+        *json_at_mut(&mut update_task, "/fieldRights/0/schema")? = json!(body);
+        *json_at_mut(&mut update_task, "/fieldRights/0/pointer")? = json!(pointer);
+        *operations = vec![update_task];
+
+        Ok(())
+    })
+}
+
+#[test]
+fn a_member_of_a_reply_that_another_variant_leaves_open_is_refused_by_name() -> TestResult {
+    for (place, pointer) in [
+        (UnionPlace::Body, "/effort"),
+        (UnionPlace::ItemOfAList, "/entries/*/effort"),
+    ] {
+        let ir = update_task_union_ir(place, OtherEffort::Unrestricted)?;
+        let refusals: Vec<(String, String, String)> = router_refusals(&ir)?
+            .into_iter()
+            .filter(|refusal| refusal.operation.is_some())
+            .map(|refusal| {
+                (
+                    refusal.code.as_str().to_owned(),
+                    refusal.member.unwrap_or_default(),
+                    refusal.message,
+                )
+            })
+            .collect();
+
+        assert_eq!(
+            refusals,
+            [(
+                "fieldRight.union.unsupported".to_owned(),
+                "/operations/0/fieldRights/0/pointer".to_owned(),
+                format!(
+                    "The route 'updateTask' asks a right for the member '{pointer}', which the variant 'OtherTask' of a union sends without that restriction: restrict it with the same right in both variants, or rename one of the two members."
+                )
+            )]
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_member_of_a_reply_that_no_variant_leaves_open_is_accepted() -> TestResult {
+    for place in [UnionPlace::Body, UnionPlace::ItemOfAList] {
+        for other_effort in [OtherEffort::Restricted, OtherEffort::Absent] {
+            let ir = update_task_union_ir(place, other_effort)?;
+
+            assert_eq!(refused_on(&ir, "updateTask")?, [], "{other_effort:?}");
+        }
+    }
+
+    Ok(())
+}
+
+/// The codes and members refused on `createTask`, whose bucket counts `source`, after `change` of the contract.
+fn refused_with_key(
+    source: &Value,
+    change: impl FnOnce(&mut Value) -> TestResult,
+) -> TestResult<Vec<(String, String)>> {
+    let ir = reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/buckets/write/key/0")? = source.clone();
+        change(document)?;
+
+        operations_of(document)?.retain(|operation| has_id(operation, "createTask"));
+
+        Ok(())
+    })?;
+
+    refused_on(&ir, "createTask")
+}
+
+#[test]
+fn a_bucket_key_the_router_cannot_read_is_refused() -> TestResult {
+    let refused = [(
+        "bucket.key.unsupported".to_owned(),
+        "/operations/0/requires/0/bucket".to_owned(),
+    )];
+
+    for (place, name) in [
+        ("query", "title"),
+        ("header", "X-Task"),
+        ("body", "title"),
+        ("holderField", "title"),
+        ("address", "peer"),
+        ("elsewhere", "title"),
+        ("principal", "nickname"),
+        ("scope", "workspace"),
+        ("path", "taskId"),
+    ] {
+        let source = json!({ "in": place, "name": name });
+
+        assert_eq!(
+            refused_with_key(&source, |_| Ok(()))?,
+            refused,
+            "from {place}"
+        );
+    }
+
+    let of_the_caller = json!({ "in": "principal", "name": "userId" });
+
+    assert_eq!(refused_with_key(&of_the_caller, |_| Ok(()))?, []);
+
+    let a_list = refused_with_key(&of_the_caller, |document| {
+        let member = json_at_mut(document, "/schemas/UserPrincipal/properties/0/type")?;
+
+        *member = json!({ "kind": "array", "items": member.clone() });
+
+        Ok(())
+    })?;
+
+    assert_eq!(a_list, refused);
 
     Ok(())
 }

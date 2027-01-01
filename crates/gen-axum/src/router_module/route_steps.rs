@@ -48,6 +48,14 @@ let outcome = match answer {
 
 guard.settle_outcome(operation, outcome).await";
 
+/// A hook of a restricted member that fails is an outcome of the operation: its claim is given up, and the store keeps
+/// only what the caller may see.
+const SETTLED_RESTRICTED_ANSWER: &str = "\
+}
+.await;
+
+guard.settle_outcome(operation, outcome).await";
+
 /// Writes the function of `route`.
 ///
 /// Every call of the app goes through its trait: a method call on an operation named `into` or `clone` would reach the
@@ -102,6 +110,7 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     if matches!(route.caller, Caller::Authenticated { .. })
         || !route.access_steps.is_empty()
         || !route.member_steps.is_empty()
+        || !route.reply_steps.is_empty()
     {
         steps.line("let hook_request = HookRequest::new(&parts);");
     }
@@ -122,7 +131,7 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
             write_authentication(steps, route, bounds, hook, proof);
             steps.line("let principal = answer.into_result()?;");
 
-            if route.is_idempotent {
+            if route.keeps_principal() {
                 write_kept_principal(steps, *guests, principal);
             } else {
                 write_principal_check(steps, "&principal", principal);
@@ -130,7 +139,7 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         } else {
             write_optional_authentication(steps, route, bounds, hook, *guests);
 
-            if route.is_idempotent {
+            if route.keeps_principal() {
                 write_kept_principal(steps, *guests, principal);
             } else {
                 steps.block("if let Some(principal) = &principal", |caller| {
@@ -184,12 +193,25 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         &["&server.api", "context", "input"].map(str::to_owned),
     );
 
-    if route.is_idempotent {
+    if !route.is_idempotent {
+        write_reply(steps, route, bounds);
+
+        return;
+    }
+
+    if route.reply_steps.is_empty() {
         write_text(steps, SETTLED_ANSWER);
 
         return;
     }
 
+    steps.line("let outcome = async {");
+    steps.indented(|outcome| write_reply(outcome, route, bounds));
+    write_text(steps, SETTLED_RESTRICTED_ANSWER);
+}
+
+/// Writes the reply of the handler's answer, without the members the caller has no right to see.
+fn write_reply(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds) {
     steps.call_after(
         "let result =",
         "answer.map_err(",
@@ -199,8 +221,21 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         )],
         ")?;",
     );
-    steps.blank_line();
-    steps.line("result.into_reply(parts.uri.path())");
+
+    if route.reply_steps.is_empty() {
+        steps.blank_line();
+        steps.line("result.into_reply(parts.uri.path())");
+
+        return;
+    }
+
+    steps.line("let mut reply_body = result.restricted_body()?;");
+
+    for step in &route.reply_steps {
+        step.write(steps, route, bounds);
+    }
+
+    steps.line("result.into_reply(parts.uri.path(), &reply_body)");
 }
 
 /// Writes the claim of the request on its idempotency key, or the reply of the first request with that key.
@@ -258,9 +293,10 @@ fn write_context(steps: &mut RustWriter, route: &PlannedRoute<'_>) {
         Caller::Anyone => None,
         Caller::Authenticated { .. } => Some("principal"),
     };
-    let fields: Vec<&str> = caller
+    let fields: Vec<String> = caller
         .into_iter()
         .chain(route.scope_values.iter().copied())
+        .map(|field| context_field(route, field))
         .collect();
 
     if fields.is_empty() {
@@ -303,6 +339,20 @@ fn write_context(steps: &mut RustWriter, route: &PlannedRoute<'_>) {
         value.line(&opening);
         write_fields(value);
     });
+}
+
+/// The field `name` of the context, from the variable of that name: a copy when a question on the reply reads it too.
+fn context_field(route: &PlannedRoute<'_>, name: &str) -> String {
+    let is_read_later = route
+        .reply_steps
+        .iter()
+        .any(|step| step.reads_variable(name));
+
+    if is_read_later {
+        format!("{name}: {name}.clone()")
+    } else {
+        name.to_owned()
+    }
 }
 
 /// Writes the authentication of a caller who is a guest without credentials.
@@ -388,7 +438,7 @@ pub(super) fn write_question(
     );
 }
 
-/// Writes the same check where the idempotency key needs the JSON of the principal.
+/// Writes the same check where a later step needs the JSON of the principal.
 fn write_kept_principal(steps: &mut RustWriter, guests: Guests, type_name: &str) {
     steps.binding(
         "read_principal",

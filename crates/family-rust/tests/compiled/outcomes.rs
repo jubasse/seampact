@@ -87,6 +87,24 @@ fn task_json(number: i64) -> String {
     )
 }
 
+/// The members of `task_json` in the order of their names, as a reply with a restricted member writes them.
+fn sorted_task_json(number: i64) -> String {
+    format!(
+        "{{\"createdAt\":\"2026-01-01T00:00:00Z\",\"state\":\"open\",\
+         \"taskId\":\"0190b2a4-7c1e-7000-8000-00000000000{number}\",\"title\":\"a\",\"version\":{number}}}"
+    )
+}
+
+/// The reply of an operation with a restricted member, all of whose members the caller may see.
+macro_rules! whole_reply {
+    ($result:expr) => {{
+        let result = $result;
+        let body = result.restricted_body()?;
+
+        result.into_reply(PATH, &body)
+    }};
+}
+
 fn created_at(location: &str) -> CreateTaskResult {
     CreateTaskResult::Status201(CreateTaskResponse201 {
         body: task(1),
@@ -99,10 +117,10 @@ fn created_at(location: &str) -> CreateTaskResult {
 /// Node refuses a contract whose handler answers a header; the body and the status are its own.
 #[test]
 fn a_success_carries_its_body_and_the_headers_its_handler_gives() -> TestResult {
-    let reply = created_at("/v1/tasks/1").into_reply(PATH)?;
+    let reply = whole_reply!(created_at("/v1/tasks/1"))?;
     let headers = [JSON, ("location", "/v1/tasks/1"), ("x-rank", "-3")];
 
-    assert_reply(reply, 201, &headers, &task_json(1))
+    assert_reply(reply, 201, &headers, &sorted_task_json(1))
 }
 
 #[test]
@@ -114,22 +132,52 @@ fn a_success_without_a_body_has_no_content_type() -> TestResult {
 
 #[test]
 fn a_lone_body_becomes_its_result() -> TestResult {
-    let listed = ListTasksResult::from(vec![task(2), task(1)]).into_reply(PATH)?;
-    let updated = UpdateTaskResult::from(task(1)).into_reply(PATH)?;
-    let list = format!("[{},{}]", task_json(2), task_json(1));
+    let listed = whole_reply!(ListTasksResult::from(vec![task(2), task(1)]))?;
+    let updated = whole_reply!(UpdateTaskResult::from(task(1)))?;
+    let list = format!("[{},{}]", sorted_task_json(2), sorted_task_json(1));
 
     assert_reply(listed, 200, &[JSON], &list)?;
-    assert_reply(updated, 200, &[JSON], &task_json(1))
+    assert_reply(updated, 200, &[JSON], &sorted_task_json(1))
 }
 
 /// Node keeps the order of the handler: `b`, then `a`.
 #[test]
 fn a_table_is_written_in_the_order_of_its_keys() -> TestResult {
     let table = BTreeMap::from([("b".to_owned(), task(2)), ("a".to_owned(), task(1))]);
-    let reply = GetTasksBatchResult::from(table).into_reply(PATH)?;
-    let body = format!("{{\"a\":{},\"b\":{}}}", task_json(1), task_json(2));
+    let reply = whole_reply!(GetTasksBatchResult::from(table))?;
+    let body = format!(
+        "{{\"a\":{},\"b\":{}}}",
+        sorted_task_json(1),
+        sorted_task_json(2)
+    );
 
     assert_reply(reply, 200, &[JSON], &body)
+}
+
+#[test]
+fn a_hidden_member_is_absent_from_the_reply_of_each_item_of_a_table() -> TestResult {
+    let estimated = |number| schemas::Task {
+        effort: Some(3),
+        ..task(number)
+    };
+    let table = BTreeMap::from([("a".to_owned(), estimated(1)), ("b".to_owned(), task(2))]);
+    let result = GetTasksBatchResult::from(table);
+    let mut body = result.restricted_body()?;
+    let holders = body.holders("Task", "/effort");
+
+    assert_eq!(holders.len(), 1);
+
+    for holder in &holders {
+        body.hide(holder);
+    }
+
+    let expected = format!(
+        "{{\"a\":{},\"b\":{}}}",
+        sorted_task_json(1),
+        sorted_task_json(2)
+    );
+
+    assert_reply(result.into_reply(PATH, &body)?, 200, &[JSON], &expected)
 }
 
 fn internal(reply: FailureReply) -> Result<String, Box<dyn Error>> {
@@ -144,7 +192,7 @@ fn internal(reply: FailureReply) -> Result<String, Box<dyn Error>> {
 /// Node finds the line break only when it writes the reply.
 #[test]
 fn a_header_with_a_line_break_is_the_api_s_500() -> TestResult {
-    let Err(failure) = created_at("/v1/tasks/1\r\nset-cookie: a=b").into_reply(PATH) else {
+    let Err(failure) = whole_reply!(created_at("/v1/tasks/1\r\nset-cookie: a=b")) else {
         return Err("the header is sent".into());
     };
     let cause = internal(OPERATION.failure_reply(failure))?;

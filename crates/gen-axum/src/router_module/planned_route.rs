@@ -3,13 +3,14 @@
 use indexmap::IndexMap;
 use seampact_code_model::principal_schema;
 use seampact_family_rust::{
-    HookMethodNames, HookRequest, OperationOutcomeNames, RustNames, ScopeValueNames,
+    EACH_VALUE, HookMethodNames, HookRequest, OperationOutcomeNames, RustNames, ScopeValueNames,
     takes_input_rules,
 };
 use seampact_ir::{
     Access, ContractIr, Direction, HttpMethod, Idempotency, Identity, IdentityId, Operation,
-    RefusedCredential, Requirement, ValueSourceIn,
+    RefusedCredential, ValueSourceIn,
 };
+use seampact_json::pointer_segments;
 use seampact_plan::server_forms::{
     Delivery, FormArrival, FormRelease, OPERATION_FIX, PendingForm, Refusals, is_signed,
     refuse_after_one_zero_members, refuse_waiting_members,
@@ -17,6 +18,7 @@ use seampact_plan::server_forms::{
 use seampact_target::IrLocation;
 
 use super::access_steps::{AccessPlan, AccessStep};
+use super::open_variant::open_variant;
 
 /// The members the router has no step for yet that the other native targets refuse too.
 const WAITING_MEMBERS: [FormRelease; 4] = [
@@ -37,8 +39,6 @@ const WAITING_MEMBERS: [FormRelease; 4] = [
         arrival: FormArrival::Later(Delivery::Consumer),
     },
 ];
-/// The segment of a field pointer that stands for each item of a list or a map.
-const EACH_ITEM: &str = "*";
 
 /// One operation, by the names its route calls.
 pub(super) struct PlannedRoute<'run> {
@@ -58,6 +58,8 @@ pub(super) struct PlannedRoute<'run> {
     pub(super) access_steps: Vec<AccessStep<'run>>,
     /// The hooks asked for the restricted members a valid body sends, in their order.
     pub(super) member_steps: Vec<AccessStep<'run>>,
+    /// The hooks asked for the restricted members the handler's body has, in their order.
+    pub(super) reply_steps: Vec<AccessStep<'run>>,
     /// The variables of the app's values of its scopes, which the handler is given.
     pub(super) scope_values: Vec<&'run str>,
     /// Whether the version the request changes comes in a header, read before the input is validated.
@@ -65,6 +67,17 @@ pub(super) struct PlannedRoute<'run> {
     /// Whether a retry with the same idempotency key gets the reply of the first request.
     pub(super) is_idempotent: bool,
     pub(super) takes_input_rules: bool,
+}
+
+impl PlannedRoute<'_> {
+    /// Whether a later step reads the JSON of the principal: the idempotency key, or that of a bucket.
+    pub(super) fn keeps_principal(&self) -> bool {
+        self.is_idempotent
+            || self
+                .access_steps
+                .iter()
+                .any(AccessStep::counts_the_principal)
+    }
 }
 
 /// Who may call an operation.
@@ -134,7 +147,8 @@ pub(super) fn planned_route<'run>(
         outcomes: names.operation_outcomes.get(id)?,
         caller,
         access_steps,
-        member_steps: access.field_rights(refusals)?,
+        member_steps: access.field_rights(&Direction::Input, refusals)?,
+        reply_steps: access.field_rights(&Direction::Output, refusals)?,
         scope_values: scope_value_names(names, operation)
             .map(|value| value.field.as_str())
             .collect(),
@@ -165,51 +179,17 @@ fn refuse_waiting_forms(
     at: &IrLocation,
     refusals: &mut Refusals,
 ) -> bool {
-    let forms = [
-        (
-            matches!(operation.access, Access::Optional(_)) && is_signed(ir, operation),
-            "access.optional.signed",
-            "A signature a request may leave out",
-            "access",
-            Delivery::LaterRelease,
-        ),
-        (
-            operation
-                .field_rights
-                .iter()
-                .any(|field_right| field_right.direction == Direction::Output),
-            "fieldRights",
-            "A member of a response that asks a right",
-            "fieldRights",
-            Delivery::LaterRelease,
-        ),
-    ];
     let mut is_served = true;
 
-    for (is_present, form, description, member, release) in forms {
-        if is_present {
-            refusals.waiting_with_fix(
-                form,
-                description,
-                &at.below(&[member]),
-                release,
-                OPERATION_FIX,
-            );
-            is_served = false;
-        }
-    }
-
-    for (index, requirement) in operation.requires.iter().enumerate() {
-        if matches!(requirement, Requirement::Rule(rule) if rule.bucket.is_some()) {
-            refusals.waiting_with_fix(
-                "access.requires.bucket",
-                "A rule that counts the requests of a bucket",
-                &at.below_index("requires", index).below(&["bucket"]),
-                Delivery::LaterRelease,
-                OPERATION_FIX,
-            );
-            is_served = false;
-        }
+    if matches!(operation.access, Access::Optional(_)) && is_signed(ir, operation) {
+        refusals.waiting_with_fix(
+            "access.optional.signed",
+            "A signature a request may leave out",
+            &at.below(&["access"]),
+            Delivery::LaterRelease,
+            OPERATION_FIX,
+        );
+        is_served = false;
     }
 
     if operation.filtered_by.is_some() {
@@ -224,20 +204,35 @@ fn refuse_waiting_forms(
 
     let has_no_waiting_member = refuse_waiting_members(&WAITING_MEMBERS, operation, at, refusals);
     let has_no_later_member = refuse_after_one_zero_members(operation, at, refusals);
-    let has_no_unread_member = refuse_unread_members(operation, at, refusals);
+    let has_no_unread_member = refuse_unread_members(ir, operation, at, refusals);
 
     is_served && has_no_waiting_member && has_no_later_member && has_no_unread_member
 }
 
-/// Refuses each restricted member of the request the router cannot look for, and answers whether there is none.
-fn refuse_unread_members(operation: &Operation, at: &IrLocation, refusals: &mut Refusals) -> bool {
+/// Refuses each restricted member the router cannot look for or has no step for, and answers whether there is none.
+fn refuse_unread_members(
+    ir: &ContractIr,
+    operation: &Operation,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> bool {
     let mut is_served = true;
 
     for (index, field_right) in operation.field_rights.iter().enumerate() {
         let at = at.below_index("fieldRights", index);
 
+        if field_right.always.is_some() {
+            refusals.waiting(
+                "fieldRight.always",
+                "A member an operation never sends",
+                &at.below(&["always"]),
+                Delivery::Consumer,
+            );
+            is_served = false;
+        }
+
         match &field_right.direction {
-            Direction::Input if field_right.pointer.split('/').any(|key| key == EACH_ITEM) => {
+            Direction::Input if field_right.pointer.split('/').any(|key| key == EACH_VALUE) => {
                 refusals.waiting_with_fix(
                     "fieldRight.pointer.items",
                     "A right on a member of each item of a list or a map of the request",
@@ -249,7 +244,25 @@ fn refuse_unread_members(operation: &Operation, at: &IrLocation, refusals: &mut 
             Direction::Unknown(unknown) => {
                 refusals.unknown_value(&at.below(&["direction"]), unknown.as_str());
             }
-            Direction::Input | Direction::Output => continue,
+            Direction::Output => {
+                let Some(variant) = pointer_segments(&field_right.pointer).and_then(|segments| {
+                    open_variant(ir, field_right.schema.as_str(), &segments, None)
+                }) else {
+                    continue;
+                };
+
+                refusals.add(
+                    "fieldRight.union.unsupported",
+                    format!(
+                        "The route '{}' asks a right for the member '{}', which the variant '{variant}' of a union sends without that restriction: restrict it with the same right in both variants, or rename one of the two members.",
+                        operation.id.as_str(),
+                        field_right.pointer
+                    ),
+                    OPERATION_FIX,
+                    &at.below(&["pointer"]),
+                );
+            }
+            Direction::Input => continue,
         }
 
         is_served = false;

@@ -1,20 +1,23 @@
 //! The hooks a route asks between the authentication and the input: its scopes, the outermost first, then its rights and
-//! rules in their declared order; and those it asks once the input is valid, for the restricted members of the body.
+//! rules in their declared order; those it asks once the input is valid, for the restricted members of the body; and those
+//! it asks once the handler answered, for the restricted members of the reply.
 
 use indexmap::IndexMap;
 use seampact_code_model::{is_nullable, principal_schema};
 use seampact_family_rust::{
-    HookMethodNames, HookRequest, HookValue, RustNames, RustWriter, field_right_params_table,
-    requirement_params_table, string_literal,
+    HookMethodNames, HookRequest, HookRequestField, HookValue, RustNames, RustWriter,
+    field_right_params_table, requirement_params_table, string_literal,
 };
 use seampact_ir::{
-    Access, ContractIr, Direction, Operation, OperationScope, Requirement, RightId,
-    RuleRequirement, Schema, ValueSource, ValueSourceIn,
+    Access, BucketId, ContractIr, Direction, FieldRight, Operation, OperationScope, Property,
+    Requirement, RightId, RuleRequirement, Schema, TypeUse, ValueSource, ValueSourceIn,
 };
+use seampact_plan::refusal_code::BUCKET_UNDECLARED;
 use seampact_plan::server_forms::{Delivery, Refusals};
 use seampact_target::IrLocation;
 
 use super::Bounds;
+use super::asked_bucket::{AskedBucket, BUCKET_FIELD, CountedValue};
 use super::planned_route::{Caller, Guests, PlannedRoute};
 use super::route_steps::write_question;
 
@@ -36,6 +39,8 @@ pub(super) struct AccessStep<'run> {
     params: Option<String>,
     /// The variables read from the request for the question, each with the function that reads it.
     reads: Vec<(String, String)>,
+    /// The bucket a throttle rule counts the request in.
+    bucket: Option<AskedBucket<'run>>,
     /// The fields of the question, but for those every question has.
     fields: Vec<(String, String)>,
     answer: HookAnswer<'run>,
@@ -49,6 +54,18 @@ enum HookAnswer<'run> {
     LetsThrough,
     /// It lets through a request that sends the member at this pointer, and is asked for no other.
     LetsMemberThrough(&'run str),
+    /// It lets this member of the reply out, and is asked for each object that has it.
+    LetsMemberOut(RepliedMember<'run>),
+}
+
+/// A restricted member of the reply.
+#[derive(Clone, Copy)]
+struct RepliedMember<'run> {
+    schema: &'run str,
+    /// Where it is in a value of `schema`.
+    pointer: &'run str,
+    /// The member beside it that holds the id its right is asked of.
+    subject: Option<&'run str>,
 }
 
 /// A right as the contract asks it, for the operation or for a member of its body.
@@ -151,6 +168,7 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             hook,
             params: None,
             reads,
+            bucket: None,
             fields,
             answer: HookAnswer::Kept(answer),
         })
@@ -193,16 +211,20 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             .collect()
     }
 
-    /// The steps that ask the right of each restricted member of the body, once the input is valid; none when one is
-    /// refused.
-    pub(super) fn field_rights(&self, refusals: &mut Refusals) -> Option<Vec<AccessStep<'run>>> {
+    /// The steps that ask the right of each restricted member of the request or of the reply, by `direction`; none when
+    /// one is refused.
+    pub(super) fn field_rights(
+        &self,
+        direction: &Direction,
+        refusals: &mut Refusals,
+    ) -> Option<Vec<AccessStep<'run>>> {
         let prefix = self.names.table_prefix(self.operation.id.as_str())?;
 
         self.operation
             .field_rights
             .iter()
             .enumerate()
-            .filter(|(_, field_right)| field_right.direction == Direction::Input)
+            .filter(|(_, field_right)| field_right.direction == *direction)
             .map(|(index, field_right)| {
                 let asked = AskedRight {
                     id: &field_right.right,
@@ -212,7 +234,7 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
                         .is_some()
                         .then(|| field_right_params_table(&prefix, index)),
                     purpose: PURPOSE_FIELD,
-                    answer: HookAnswer::LetsMemberThrough(&field_right.pointer),
+                    answer: field_right_answer(field_right),
                     at: self.at.below_index("fieldRights", index),
                 };
 
@@ -229,7 +251,18 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
         if let Some(source) = asked.subject
             && self.is_asked_with(hook, SUBJECT_FIELD)
         {
-            let value = self.subject(source, &asked.at, &mut reads, refusals)?;
+            let is_beside_the_member = matches!(
+                asked.answer,
+                HookAnswer::LetsMemberOut(RepliedMember {
+                    subject: Some(_),
+                    ..
+                })
+            );
+            let value = if is_beside_the_member {
+                self.replied_subject(hook, &asked.at, refusals)?
+            } else {
+                self.subject(source, &asked.at, &mut reads, refusals)?
+            };
 
             own.push((SUBJECT_FIELD, value));
         }
@@ -244,7 +277,7 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
 
     fn rule(
         &self,
-        rule: &RuleRequirement,
+        rule: &'run RuleRequirement,
         params: Option<String>,
         at: &IrLocation,
         refusals: &mut Refusals,
@@ -279,7 +312,132 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             ));
         }
 
-        self.requirement(hook, params, own, reads, at, refusals)
+        let bucket = match &rule.bucket {
+            Some(id) => {
+                let variable = BUCKET_FIELD.to_owned();
+
+                own.push((BUCKET_FIELD, HookValue::Owned(variable)));
+                Some(self.bucket(id, &at.below(&["bucket"]), refusals)?)
+            }
+            None => None,
+        };
+        let step = self.requirement(hook, params, own, reads, at, refusals)?;
+
+        Some(AccessStep { bucket, ..step })
+    }
+
+    /// The bucket `id`, which a rule names at `at`; none when it is not declared or a value of its key is refused.
+    fn bucket(
+        &self,
+        id: &BucketId,
+        at: &IrLocation,
+        refusals: &mut Refusals,
+    ) -> Option<AskedBucket<'run>> {
+        let Some(declared) = self.ir.buckets.get(id.as_str()) else {
+            refusals.inconsistent(
+                BUCKET_UNDECLARED,
+                &format!("The bucket '{id}' is not declared"),
+                at,
+            );
+
+            return None;
+        };
+        let mut counted = Vec::with_capacity(declared.key.len());
+
+        for source in &declared.key {
+            let Some(value) = self.counted_value(source) else {
+                refusals.waiting(
+                    "bucket.key",
+                    &format!(
+                        "The bucket '{}', whose key counts '{}' of '{}',",
+                        declared.id,
+                        source.name.as_deref().unwrap_or_default(),
+                        source.r#in
+                    ),
+                    at,
+                    Delivery::Consumer,
+                );
+
+                return None;
+            };
+
+            counted.push(value);
+        }
+
+        Some(AskedBucket {
+            api: &self.ir.api.id,
+            declared,
+            counted,
+        })
+    }
+
+    /// Where a value of a bucket's key comes from; none for a source the route does not have, or for a value whose JSON
+    /// could differ from the one the other servers count.
+    fn counted_value(&self, source: &'run ValueSource) -> Option<CountedValue<'run>> {
+        let name = source.name.as_deref()?;
+
+        match &source.r#in {
+            ValueSourceIn::Path => Some(CountedValue::Path {
+                name,
+                reader: self.path_reader(name)?,
+            }),
+            ValueSourceIn::Scope => {
+                let scope = self
+                    .operation
+                    .scopes
+                    .iter()
+                    .find(|scope| scope.scope.as_str() == name)?;
+
+                Some(CountedValue::ScopeId {
+                    parameter: scope.source.name.as_deref()?,
+                })
+            }
+            ValueSourceIn::Principal => self.counted_member(name),
+            ValueSourceIn::Query
+            | ValueSourceIn::Header
+            | ValueSourceIn::Body
+            | ValueSourceIn::HolderField
+            | ValueSourceIn::Host
+            | ValueSourceIn::Subdomain
+            | ValueSourceIn::Address
+            | ValueSourceIn::Resolver
+            | ValueSourceIn::Unknown(_) => None,
+        }
+    }
+
+    /// The member `name` of the principal, as a bucket counts it; none for a public operation, and for a value whose
+    /// members have an order.
+    fn counted_member(&self, name: &'run str) -> Option<CountedValue<'run>> {
+        let is_countable = matches!(
+            self.declared_member(name)?.r#type,
+            TypeUse::Scalar(_) | TypeUse::Enum(_)
+        );
+
+        match &self.operation.access {
+            Access::Identity(_) => is_countable.then_some(CountedValue::Principal { member: name }),
+            Access::Optional(_) => {
+                is_countable.then_some(CountedValue::PrincipalOrGuest { member: name })
+            }
+            Access::Public(_) | Access::Unknown(_) => None,
+        }
+    }
+
+    /// The member `name` of the schema of the principal.
+    fn declared_member(&self, name: &str) -> Option<&'run Property> {
+        let identity = match &self.operation.access {
+            Access::Identity(access) => &access.identity,
+            Access::Optional(access) => &access.identity,
+            Access::Public(_) | Access::Unknown(_) => return None,
+        };
+        let id = principal_schema(self.ir, identity)?.as_str();
+        let Some(Schema::Object(principal)) = self.ir.schemas.get(id) else {
+            return None;
+        };
+
+        principal
+            .properties
+            .iter()
+            .find(|property| property.name == name)
     }
 
     fn requirement(
@@ -301,6 +459,7 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             hook,
             params,
             reads,
+            bucket: None,
             fields,
             answer: HookAnswer::LetsThrough,
         })
@@ -357,6 +516,31 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
         value.map(HookValue::Owned)
     }
 
+    /// The id a right is asked of when it is beside the restricted member of a reply, for the requirement at `at`; none
+    /// for a hook that takes no text, since only a text is read there.
+    fn replied_subject(
+        &self,
+        hook: &HookMethodNames,
+        at: &IrLocation,
+        refusals: &mut Refusals,
+    ) -> Option<HookValue> {
+        if self
+            .question_field(hook, SUBJECT_FIELD)
+            .is_some_and(HookRequestField::is_text)
+        {
+            return Some(HookValue::Borrowed(SUBJECT_FIELD.to_owned()));
+        }
+
+        refusals.waiting(
+            "fieldRight.subject.type",
+            "A right on a member of a reply, asked of an id that is no text,",
+            &at.below(&["subject"]),
+            Delivery::Consumer,
+        );
+
+        None
+    }
+
     /// The member `name` of the principal; none when the caller may have no value for it.
     fn principal_member(&self, name: &str) -> Option<String> {
         // The principal of an optional access may be absent.
@@ -364,15 +548,9 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             return None;
         };
         let id = principal_schema(self.ir, &access.identity)?.as_str();
-        let Some(Schema::Object(principal)) = self.ir.schemas.get(id) else {
-            return None;
-        };
-        let is_always_there = principal.properties.iter().any(|property| {
-            property.name == name
-                && !property.optional
-                && property.default.is_none()
-                && !is_nullable(&property.r#type)
-        });
+        let member = self.declared_member(name)?;
+        let is_always_there =
+            !member.optional && member.default.is_none() && !is_nullable(&member.r#type);
         let field = self.names.fields.get(id)?.get(name)?;
 
         is_always_there.then(|| format!("{PRINCIPAL_FIELD}.{field}"))
@@ -380,9 +558,20 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
 
     /// Whether the question to `hook` has the field `name`.
     fn is_asked_with(&self, hook: &HookMethodNames, name: &str) -> bool {
+        self.question_field(hook, name).is_some()
+    }
+
+    /// The field `name` of the question to `hook`.
+    fn question_field(
+        &self,
+        hook: &HookMethodNames,
+        name: &str,
+    ) -> Option<&'plan HookRequestField> {
         self.questions
-            .get(&hook.request)
-            .is_some_and(|question| question.fields().iter().any(|field| field.name() == name))
+            .get(&hook.request)?
+            .fields()
+            .iter()
+            .find(|field| field.name() == name)
     }
 
     /// The type of the operation's whole input.
@@ -453,7 +642,40 @@ fn scope_id_local(field: &str) -> String {
     format!("{field}_id")
 }
 
+/// What a route does with the answer of the right of `field_right`.
+fn field_right_answer(field_right: &FieldRight) -> HookAnswer<'_> {
+    if field_right.direction != Direction::Output {
+        return HookAnswer::LetsMemberThrough(&field_right.pointer);
+    }
+
+    let source = field_right.subject.as_ref().map(|subject| &subject.source);
+
+    HookAnswer::LetsMemberOut(RepliedMember {
+        schema: field_right.schema.as_str(),
+        pointer: &field_right.pointer,
+        subject: source
+            .filter(|source| source.r#in == ValueSourceIn::HolderField)
+            .and_then(|source| source.name.as_deref()),
+    })
+}
+
 impl AccessStep<'_> {
+    /// Whether the question reads the variable `name` of the route.
+    pub(super) fn reads_variable(&self, name: &str) -> bool {
+        self.fields.iter().any(|(_, value)| {
+            value
+                .split(|character: char| !character.is_alphanumeric() && character != '_')
+                .any(|word| word == name)
+        })
+    }
+
+    /// Whether the hook is asked with a bucket keyed on the caller.
+    pub(super) fn counts_the_principal(&self) -> bool {
+        self.bucket
+            .as_ref()
+            .is_some_and(AskedBucket::counts_the_principal)
+    }
+
     pub(super) fn write(&self, steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds) {
         match self.answer {
             HookAnswer::Kept(answer) => {
@@ -468,7 +690,7 @@ impl AccessStep<'_> {
                 let pointer = string_literal(pointer);
 
                 steps.block(&format!("if request.sends_member({pointer})"), |sent| {
-                    write_member_purpose(sent, &pointer);
+                    write_member_purpose(sent, &pointer, "Input");
                     self.write_question(sent, route, bounds);
                     sent.call(
                         "operation.check_restricted_field(",
@@ -477,9 +699,56 @@ impl AccessStep<'_> {
                     );
                 });
             }
+            HookAnswer::LetsMemberOut(member) => {
+                self.write_replied_member(steps, route, bounds, member);
+            }
         }
 
         steps.blank_line();
+    }
+
+    /// Writes the question of the right on `member` for each object of `reply_body` that has it. One without the id its
+    /// right is asked of loses the member.
+    fn write_replied_member(
+        &self,
+        steps: &mut RustWriter,
+        route: &PlannedRoute<'_>,
+        bounds: &Bounds,
+        member: RepliedMember<'_>,
+    ) {
+        let pointer = string_literal(member.pointer);
+
+        steps.call_after(
+            "let holders =",
+            "reply_body.holders(",
+            &[string_literal(member.schema), pointer.clone()],
+            ");",
+        );
+        steps.blank_line();
+        steps.block("for holder in holders", |asked| {
+            if let Some(subject) = member.subject {
+                asked.call_after(
+                    &format!("let {SUBJECT_FIELD} ="),
+                    "reply_body.subject(",
+                    &["&holder".to_owned(), string_literal(subject)],
+                    ");",
+                );
+                asked.blank_line();
+                asked.line(&format!(
+                    "let Some({SUBJECT_FIELD}) = {SUBJECT_FIELD} else {{"
+                ));
+                asked.indented(|unasked| {
+                    unasked.line("reply_body.hide(&holder);");
+                    unasked.blank_line();
+                    unasked.line("continue;");
+                });
+                asked.line("};");
+            }
+
+            write_member_purpose(asked, &pointer, "Output");
+            self.write_question(asked, route, bounds);
+            asked.line("reply_body.settle(&holder, answer)?;");
+        });
     }
 
     /// Writes the call of the hook, with what it is asked read before it.
@@ -497,16 +766,20 @@ impl AccessStep<'_> {
             );
         }
 
+        if let Some(bucket) = &self.bucket {
+            bucket.write(steps);
+        }
+
         write_question(steps, route, bounds, self.hook, &self.fields);
     }
 }
 
-/// Writes the variable that tells a hook it is asked for the member of the request at `pointer`, a literal.
-fn write_member_purpose(steps: &mut RustWriter, pointer: &str) {
+/// Writes the variable that tells a hook it is asked for the member at `pointer`, a literal, of the body `direction` names.
+fn write_member_purpose(steps: &mut RustWriter, pointer: &str, direction: &str) {
     steps.line(&format!("let {PURPOSE_FIELD} = Purpose::Field {{"));
     steps.indented(|fields| {
         fields.struct_field("pointer", pointer);
-        fields.line("direction: FieldDirection::Input,");
+        fields.line(&format!("direction: FieldDirection::{direction},"));
     });
     steps.line("};");
 }

@@ -1,6 +1,6 @@
 //! The parameters an operation gives with each right and rule it asks, for itself or for a member of its body.
 
-use seampact_ir::{Direction, Operation, Requirement, SchemaId};
+use seampact_ir::{Operation, Requirement, SchemaId};
 use seampact_json::{JsonValue, stringify_json};
 use seampact_target::IrLocation;
 
@@ -14,8 +14,8 @@ pub fn requirement_params_table(prefix: &str, index: usize) -> String {
     format!("{prefix}_REQUIRES_{index}_PARAMS")
 }
 
-/// The table of the parameters of the field right `index` of the operation whose tables start with `prefix`. Only those
-/// of a member of the request have one.
+/// The table of the parameters of the field right `index` of the operation whose tables start with `prefix`, on a member
+/// of the request or of a reply.
 #[must_use]
 pub fn field_right_params_table(prefix: &str, index: usize) -> String {
     format!("{prefix}_FIELD_RIGHTS_{index}_PARAMS")
@@ -54,7 +54,8 @@ impl ContractModule<'_> {
         }
     }
 
-    /// Writes the parameters of the right of each restricted member of the request of `operation` that gives some.
+    /// Writes the parameters of the right of each restricted member of the request and the replies of `operation` that
+    /// gives some.
     pub(super) fn field_right_params(
         &mut self,
         operation: &Operation,
@@ -62,10 +63,6 @@ impl ContractModule<'_> {
         at: &IrLocation,
     ) {
         for (index, field_right) in operation.field_rights.iter().enumerate() {
-            if field_right.direction != Direction::Input {
-                continue;
-            }
-
             let right = self.ir.rights.get(field_right.right.as_str());
 
             self.params_table(

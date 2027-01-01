@@ -5,12 +5,13 @@ sym	crates/family-rust/src/operations_module/context.rs	write_fields	function	pr
 file	crates/family-rust/src/operations_module/derived_headers.rs	The headers the boundary writes on a success by itself: the entity tag of a versioned item, and those of a deprecated operation.
 sym	crates/family-rust/src/operations_module/derived_headers.rs	DerivedHeader	struct	pub(super)		A header the boundary writes on a success.
 sym	crates/family-rust/src/operations_module/derived_headers.rs	DerivedHeader.append	method	pub(super)		Writes the statements that add the header to `headers`.
-sym	crates/family-rust/src/operations_module/derived_headers.rs	DerivedHeader.is_entity_tag	method	private		
+sym	crates/family-rust/src/operations_module/derived_headers.rs	DerivedHeader.is_entity_tag	method	pub(super)		
 sym	crates/family-rust/src/operations_module/derived_headers.rs	DerivedHeader.reads_path	method	pub(super)		
 sym	crates/family-rust/src/operations_module/derived_headers.rs	DerivedValue	enum	private	2	
 sym	crates/family-rust/src/operations_module/derived_headers.rs	OperationsModule.derived_header	method	private	2	
 sym	crates/family-rust/src/operations_module/derived_headers.rs	OperationsModule.derived_headers	method	pub(super)		The headers the boundary writes on `response`, in the order Node sends them: the entity tag first.
 sym	crates/family-rust/src/operations_module/derived_headers.rs	OperationsModule.item_field	method	private	2	The Rust field of the member `property` of the item `response` answers.
+sym	crates/family-rust/src/operations_module/derived_headers.rs	OperationsModule.refuse_restricted_tag	method	private	2	Refuses an entity tag written from the member `property` of a reply when the caller may have no right to it.
 file	crates/family-rust/src/operations_module/errors.rs	The errors of an api and of its operations: a constant per code, then an enum per operation, which its handler answers with.
 sym	crates/family-rust/src/operations_module/errors.rs	DISPLAY_SIGNATURE	constant	private		
 sym	crates/family-rust/src/operations_module/errors.rs	DeclaredError	struct	pub(crate)		An error the handler of an operation, or a hook, answers with.
@@ -36,10 +37,17 @@ sym	crates/family-rust/src/operations_module/errors.rs	delay_unit	function	pub(c
 sym	crates/family-rust/src/operations_module/errors.rs	error_conversion	function	pub(crate)	2	Writes the conversion of the enum `type_name` to a failure.
 sym	crates/family-rust/src/operations_module/errors.rs	error_variants	function	pub(crate)	3	Writes a variant per error.
 file	crates/family-rust/src/operations_module/replies.rs	What the boundary makes of an operation's success: the reply of its status, its body and its headers.
+sym	crates/family-rust/src/operations_module/replies.rs	BodySource	enum	private		The JSON a reply is written from.
+sym	crates/family-rust/src/operations_module/replies.rs	FIELD_RIGHT_RESPONSE_MISSING	constant	private		An output right names a schema that is the body of no response.
 sym	crates/family-rust/src/operations_module/replies.rs	NO_HEADERS	constant	private		
-sym	crates/family-rust/src/operations_module/replies.rs	OperationsModule.reply_conversion	method	pub(super)		Writes the method that turns the enum `result` into a reply.
+sym	crates/family-rust/src/operations_module/replies.rs	OperationsModule.refuse_unheld_rights	method	pub(super)		Refuses each output right of `operation` that no response holds: nothing would ask it.
+sym	crates/family-rust/src/operations_module/replies.rs	OperationsModule.reply_conversion	method	pub(super)		Writes the methods that turn the enum `result` of `operation` into a reply.
 sym	crates/family-rust/src/operations_module/replies.rs	append_header	function	private	2	
+sym	crates/family-rust/src/operations_module/replies.rs	output_rights	function	pub(super)		The rights `operation` asks on the members of its replies.
 sym	crates/family-rust/src/operations_module/replies.rs	reply_arm	function	private	2	
+sym	crates/family-rust/src/operations_module/replies.rs	restricted_body	function	private	2	Writes the method that gives the hooks the JSON of the body, tagged with the schema their pointers start at.
+sym	crates/family-rust/src/operations_module/replies.rs	restricted_body_arm	function	private	2	
+sym	crates/family-rust/src/operations_module/replies.rs	root_schema	function	pub(super)		The schema the field pointers of `response` start at: that of its body, or of each item of a list.
 file	crates/family-rust/src/operations_module/results.rs	The successes of an operation: an enum with a variant per status, and the struct each variant holds.
 sym	crates/family-rust/src/operations_module/results.rs	AnsweredHeader	struct	pub(super)	2	A header the handler answers.
 sym	crates/family-rust/src/operations_module/results.rs	OperationsModule.body_conversion	method	private	2	Lets a handler write `Ok(task.into())` when its only success is a body without headers.

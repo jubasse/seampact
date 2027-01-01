@@ -59,6 +59,7 @@ const REQUESTS_PER_WINDOW: u64 = 60;
 type TestResult = Result<(), Box<dyn Error>>;
 
 /// The app's own value of a scope.
+#[derive(Clone)]
 struct Channel {
     owner: String,
 }

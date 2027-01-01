@@ -1,9 +1,10 @@
 //! Compiled by `router_module.rs` beside the generated modules: an app whose hooks resolve scopes and decide
 //! rights and rules, and whose store keeps the replies of its idempotent operations.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::error::Error;
 use std::sync::{Arc, Mutex};
+use std::time::Duration;
 
 use axum::Router;
 use axum::body::{Body, to_bytes};
@@ -12,7 +13,7 @@ use seampact_axum::Options;
 use seampact_runtime::{
     Authentication, BoxError, ClaimId, Decision, FieldDirection, IdempotencyBegin,
     IdempotencyClaim, IdempotencyStore, Purpose, RequestPart, ScopeResolution, StoredReply,
-    UnexpectedError, Violation,
+    ThrottleBucket, UnexpectedError, Violation,
 };
 use serde_json::{Value, json};
 use served_api::guarded::handlers::*;
@@ -21,7 +22,8 @@ use served_api::guarded::operations::*;
 use served_api::guarded::router::router;
 use served_api::guarded::rules::{InputRuleResult, TasksInputRules};
 use served_api::guarded::schemas::{
-    ApiForbiddenParams, Channel, Role, Task, TaskState, UserPrincipal,
+    ApiForbiddenParams, ApiRateLimitedParams, Channel, Estimate, Role, Task, TaskBoard,
+    TaskSearchResult, TaskState, UserPrincipal,
 };
 use tokio::sync::Notify;
 use tower::ServiceExt;
@@ -39,9 +41,9 @@ const EDITED_CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-0000000000cc"
 const TASK: &str = "/tasks/20000000-0000-4000-8000-000000000002";
 /// Another user's.
 const FOREIGN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000aa";
-/// The caller may change it, and not its effort.
+/// The caller may change it, and neither change nor see its effort.
 const PLANNED_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000cc";
-/// The hook cannot tell who may change its effort.
+/// The hook cannot tell who may change or see its effort.
 const EFFORTLESS_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000bb";
 const HIDDEN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000ff";
 const WORKSPACE: &str = "/v1/workspaces/30000000-0000-4000-8000-000000000001";
@@ -50,6 +52,16 @@ const READ_ONLY: &str = "the read-only channel";
 const ROLELESS: &str = "the roleless channel";
 const EDITED: &str = "the edited channel";
 const ADA: &str = "00000000-0000-4000-8000-000000000001";
+/// A caller who has a team.
+const GRACE: &str = "00000000-0000-4000-8000-000000000003";
+/// A caller whose bucket is full.
+const THROTTLED: &str = "00000000-0000-4000-8000-000000000029";
+/// A caller whose bucket the app cannot read.
+const UNCOUNTED: &str = "00000000-0000-4000-8000-000000000050";
+
+/// The title of a change whose task has an effort.
+const WEIGHED: &str = "Weighed";
+const EFFORT: i64 = 4321;
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -58,6 +70,8 @@ type TestResult = Result<(), Box<dyn Error>>;
 struct Shared {
     /// What the hooks that follow the authentication were asked, and the failures the last one heard.
     asked: Mutex<Vec<String>>,
+    /// The buckets the throttle rule was asked with.
+    buckets: Mutex<Vec<ThrottleBucket>>,
     /// The titles the handlers were given.
     handled: Mutex<Vec<String>>,
     /// Told when a handler waits.
@@ -133,11 +147,13 @@ impl IdempotencyStore for MemoryStore {
     }
 }
 
-/// The app's value of a channel, which borrows nothing and is no `Clone`.
+/// The app's value of a channel, which borrows nothing.
+#[derive(Clone)]
 struct Membership {
     channel_name: String,
 }
 
+#[derive(Clone)]
 struct Workspace {
     name: String,
 }
@@ -194,6 +210,21 @@ fn task(task_id: String, title: String) -> Task {
     }
 }
 
+/// The same task, with its effort.
+fn weighed(task: Task) -> Task {
+    Task {
+        effort: Some(EFFORT),
+        ..task
+    }
+}
+
+/// A task for each of `ids`, all with an effort.
+fn weighed_tasks(ids: Vec<String>) -> Vec<Task> {
+    ids.into_iter()
+        .map(|id| weighed(task(id, "listed".to_owned())))
+        .collect()
+}
+
 impl TasksEndpoints for App {
     type ChannelScope = Membership;
 
@@ -206,6 +237,24 @@ impl TasksEndpoints for App {
         let channel = context.channel_scope.channel_name;
 
         Ok(task(input.path.task_id, format!("for {assignee} in {channel}")).into())
+    }
+
+    async fn tally(
+        &self,
+        _: TallyContext<Membership>,
+        input: TallyInput,
+    ) -> Result<TallyResult, TallyErrors> {
+        Ok(weighed(task(input.path.task_id, "counted".to_owned())).into())
+    }
+
+    async fn recount(
+        &self,
+        _: RecountContext<Membership>,
+        input: RecountInput,
+    ) -> Result<RecountResult, RecountErrors> {
+        let title = format!("counted on page {}", input.path.page);
+
+        Ok(task(input.path.task_id, title).into())
     }
 
     async fn create_task(
@@ -278,7 +327,14 @@ impl TasksEndpoints for App {
         _: UpdateTaskContext<Membership>,
         input: UpdateTaskInput,
     ) -> Result<UpdateTaskResult, UpdateTaskErrors> {
-        Ok(task(input.path.task_id, "updated".to_owned()).into())
+        let updated = task(input.path.task_id, "updated".to_owned());
+
+        add(&self.shared.handled, "updated".to_owned());
+
+        Ok(match input.body.title.as_deref() {
+            Some(WEIGHED) => weighed(updated).into(),
+            _ => updated.into(),
+        })
     }
 
     async fn revise(
@@ -315,6 +371,77 @@ impl TasksEndpoints for App {
     ) -> Result<AmendResult, AmendErrors> {
         Ok(task(input.path.task_id, "amended".to_owned()).into())
     }
+
+    async fn get_tasks_batch(
+        &self,
+        _: GetTasksBatchContext<Membership>,
+        input: GetTasksBatchInput,
+    ) -> Result<GetTasksBatchResult, GetTasksBatchErrors> {
+        let tasks: BTreeMap<String, Task> = weighed_tasks(input.body.ids)
+            .into_iter()
+            .map(|task| (task.task_id.clone(), task))
+            .collect();
+
+        Ok(tasks.into())
+    }
+
+    async fn search_tasks(
+        &self,
+        _: SearchTasksContext<Membership>,
+        input: SearchTasksInput,
+    ) -> Result<SearchTasksResult, SearchTasksErrors> {
+        let text = input.body.text.unwrap_or_default();
+        let items = weighed_tasks(text.split_whitespace().map(str::to_owned).collect());
+
+        Ok(TaskSearchResult { items, total: None }.into())
+    }
+
+    async fn review(
+        &self,
+        _: ReviewContext<Membership>,
+        input: ReviewInput,
+    ) -> Result<ReviewResult, ReviewErrors> {
+        Ok(weighed_tasks(input.body.ids).into())
+    }
+
+    async fn reveal(
+        &self,
+        _: RevealContext<Membership>,
+        input: RevealInput,
+    ) -> Result<RevealResult, RevealErrors> {
+        Ok(weighed_tasks(input.body.ids).into())
+    }
+
+    async fn grade(
+        &self,
+        _: GradeContext<Membership>,
+        input: GradeInput,
+    ) -> Result<GradeResult, GradeErrors> {
+        Ok(weighed_tasks(input.body.ids).into())
+    }
+
+    /// A board for each id, with the estimate of that task, then one of no task.
+    async fn gather(
+        &self,
+        _: GatherContext<Membership>,
+        input: GatherInput,
+    ) -> Result<GatherResult, GatherErrors> {
+        let boards: Vec<TaskBoard> = input
+            .body
+            .ids
+            .into_iter()
+            .map(|id| TaskBoard {
+                estimates: [Some(id), None]
+                    .map(|task_id| Estimate {
+                        task_id,
+                        effort: Some(EFFORT),
+                    })
+                    .into(),
+            })
+            .collect();
+
+        Ok(boards.into())
+    }
 }
 
 /// Takes the token as the user's id, and tells what it was asked.
@@ -335,6 +462,10 @@ fn asked_member(purpose: Purpose) -> String {
             pointer,
             direction: FieldDirection::Input,
         } => format!(" to send {pointer}"),
+        Purpose::Field {
+            pointer,
+            direction: FieldDirection::Output,
+        } => format!(" to see {pointer}"),
         _ => String::new(),
     }
 }
@@ -364,6 +495,7 @@ impl TasksHooks for Hooks {
         match token {
             Some(user_id) => Authentication::Authenticated(UserPrincipal {
                 user_id: user_id.to_owned(),
+                team: (user_id == GRACE).then(|| "red".to_owned()),
             }),
             None => Authentication::Denied(UserDenial::ApiUnauthenticated),
         }
@@ -449,6 +581,24 @@ impl TasksHooks for Hooks {
         }
     }
 
+    async fn decide_rule_throttle(
+        &self,
+        request: DecideRuleThrottle<'_, Membership>,
+    ) -> Decision<RuleThrottleDenial> {
+        self.hear(format!("throttle {}", request.bucket.id));
+        add(&self.shared.buckets, request.bucket.clone());
+
+        match request.principal.map(|principal| principal.user_id.as_str()) {
+            Some(THROTTLED) => {
+                Decision::Deny(RuleThrottleDenial::ApiRateLimited(ApiRateLimitedParams {
+                    retry_after_ms: 1500,
+                }))
+            }
+            Some(UNCOUNTED) => Decision::Internal("the counters are gone".into()),
+            _ => Decision::Allow,
+        }
+    }
+
     async fn decide_right_tasks_see_effort(
         &self,
         request: DecideRightTasksSeeEffort<'_, Membership>,
@@ -463,6 +613,23 @@ impl TasksHooks for Hooks {
             )),
             "bb" => Decision::Internal("the efforts are gone".into()),
             _ => Decision::Allow,
+        }
+    }
+
+    async fn decide_right_tasks_see_estimate(
+        &self,
+        request: DecideRightTasksSeeEstimate<'_, Membership>,
+    ) -> Decision<RightTasksSeeEstimateDenial> {
+        let task = request.subject_id.map_or("of no task", ending);
+
+        self.hear(format!("estimate {task}{}", asked_member(request.purpose)));
+
+        if task == "cc" {
+            Decision::Deny(RightTasksSeeEstimateDenial::ApiForbidden(
+                ApiForbiddenParams { pointer: None },
+            ))
+        } else {
+            Decision::Allow
         }
     }
 
@@ -731,6 +898,7 @@ async fn the_outermost_scope_is_resolved_first_and_lent_to_the_next() -> TestRes
 
 const CHANNEL_ASKED: &str = "false channel 01 for 01 in None";
 const ROLES_ASKED: &str = "roles [Owner, Editor]";
+const THROTTLE_ASKED: &str = "throttle write";
 const NEW_EFFORT_ASKED: &str = "roles [Owner] to send /effort";
 const TITLE_ASKED: &str = "roles [Owner] to send /title";
 
@@ -992,11 +1160,11 @@ async fn the_right_of_a_restricted_member_is_asked_when_it_is_sent() -> TestResu
     let not_sent = answer("POST", &format!("{EDITED_CHANNEL}/tasks"), without_effort).await?;
 
     assert_eq!(owner.status, 201, "{}", owner.body);
-    assert_eq!(owner.asked[1..], [ROLES_ASKED, NEW_EFFORT_ASKED]);
+    assert_eq!(owner.asked[1..], [THROTTLE_ASKED, ROLES_ASKED, NEW_EFFORT_ASKED]);
     assert_member_refused(&editor, "/effort");
-    assert_eq!(editor.asked[1..], [ROLES_ASKED, NEW_EFFORT_ASKED]);
+    assert_eq!(editor.asked[1..], [THROTTLE_ASKED, ROLES_ASKED, NEW_EFFORT_ASKED]);
     assert_eq!(not_sent.status, 201, "{}", not_sent.body);
-    assert_eq!(not_sent.asked[1..], [ROLES_ASKED]);
+    assert_eq!(not_sent.asked[1..], [THROTTLE_ASKED, ROLES_ASKED]);
 
     Ok(())
 }
@@ -1018,10 +1186,10 @@ async fn the_right_of_a_restricted_member_is_asked_once_when_an_item_of_a_list_b
     let not_sent = answer("POST", &path, without_effort).await?;
 
     assert_eq!(owner.status, 201, "{}", owner.body);
-    assert_eq!(owner.asked[1..], [ROLES_ASKED, NEW_EFFORT_ASKED]);
+    assert_eq!(owner.asked[1..], [THROTTLE_ASKED, ROLES_ASKED, NEW_EFFORT_ASKED]);
     assert_member_refused(&editor, "/effort");
     assert_eq!(not_sent.status, 201, "{}", not_sent.body);
-    assert_eq!(not_sent.asked[1..], [ROLES_ASKED]);
+    assert_eq!(not_sent.asked[1..], [THROTTLE_ASKED, ROLES_ASKED]);
 
     Ok(())
 }
@@ -1040,7 +1208,7 @@ async fn a_restricted_member_is_refused_between_the_400_of_the_body_and_the_rule
     let issue = json!({ "pointer": "/title", "rule": "required" });
 
     assert_refused(&wrong_body, 400, "api.schema_invalid", Some(issue));
-    assert_eq!(wrong_body.asked[1..], [ROLES_ASKED]);
+    assert_eq!(wrong_body.asked[1..], [THROTTLE_ASKED, ROLES_ASKED]);
     assert_member_refused(&frozen, "/effort");
     assert_eq!(only_frozen.status, 400, "{}", only_frozen.body);
 
@@ -1075,6 +1243,420 @@ async fn a_hook_of_a_restricted_member_that_fails_is_the_500() -> TestResult {
 
     assert_refused(&answer, 500, "api.internal", None);
     assert!(!answer.body.to_string().contains("effort"));
+
+    Ok(())
+}
+
+/// The answer of `served` to `ADA`, who changes `task` to one of that title.
+async fn change_title(
+    served: &Served,
+    task: &str,
+    title: &str,
+) -> Result<Answer, Box<dyn Error>> {
+    let bearer = bearer(ADA);
+    let headers = [("authorization", bearer.as_str()), KEY];
+    let body = Some(json!({ "title": title, "expectedVersion": 1 }));
+
+    served
+        .send("PATCH", &format!("{CHANNEL}{task}"), &headers, body)
+        .await
+}
+
+/// The JSON of the task at `path` the handlers answer, without its effort.
+fn task_without_effort(path: &str, title: &str) -> Value {
+    json!({
+        "taskId": path.replace("/tasks/", ""),
+        "title": title,
+        "state": "open",
+        "version": 2,
+        "createdAt": "2026-01-01T00:00:00Z"
+    })
+}
+
+#[tokio::test]
+async fn a_member_of_a_reply_goes_out_when_its_right_allows_it() -> TestResult {
+    let served = Served::start()?;
+    let updated = change_title(&served, TASK, WEIGHED).await?;
+    let (counted, _) = tally(ADA, TASK).await?;
+
+    for (answer, title) in [(updated, "updated"), (counted, "counted")] {
+        let mut expected = task_without_effort(TASK, title);
+
+        expected["effort"] = json!(EFFORT);
+
+        assert_eq!(answer.status, 200, "{}", answer.body);
+        assert_eq!(answer.body, expected);
+        assert_eq!(answer.asked[2..], ["effort 02 to see /effort"]);
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_member_of_a_reply_is_absent_when_its_right_is_denied() -> TestResult {
+    let served = Served::start()?;
+    let updated = change_title(&served, PLANNED_TASK, WEIGHED).await?;
+    let (counted, _) = tally(ADA, PLANNED_TASK).await?;
+
+    for (answer, title) in [(&updated, "updated"), (&counted, "counted")] {
+        assert_eq!(answer.status, 200, "{}", answer.body);
+        assert_eq!(answer.body, task_without_effort(PLANNED_TASK, title));
+        assert_eq!(answer.asked[2..], ["effort cc to see /effort"]);
+    }
+
+    let replay = change_title(&served, PLANNED_TASK, WEIGHED).await?;
+
+    assert_eq!(replay.header(REPLAYED), Some("true"));
+    assert_eq!(replay.text, updated.text);
+    assert_eq!(served.handled(), ["updated"]);
+
+    // The stored reply goes out as it is: what comes before the key is asked again, the right of its member is not.
+    assert_eq!(replay.asked[3..], updated.asked[..2]);
+
+    Ok(())
+}
+
+/// The ids of `tasks`, paths of a task.
+fn ids_of(tasks: &[&str]) -> Vec<String> {
+    tasks
+        .iter()
+        .map(|task| task.replace("/tasks/", ""))
+        .collect()
+}
+
+/// The answer of the operation `name` of the tasks of `CHANNEL` to `ADA`, who sends the ids of `tasks`.
+async fn listed(name: &str, tasks: &[&str]) -> Result<Answer, Box<dyn Error>> {
+    let body = Some(json!({ "ids": ids_of(tasks) }));
+
+    answer("POST", &format!("{CHANNEL}/tasks/{name}"), body).await
+}
+
+/// The JSON of the task at `path` in a list, with its effort only when the caller may see it.
+fn listed_task(path: &str) -> Value {
+    let mut task = task_without_effort(path, "listed");
+
+    if path != PLANNED_TASK {
+        task["effort"] = json!(EFFORT);
+    }
+
+    task
+}
+
+#[tokio::test]
+async fn the_right_of_a_member_is_asked_of_the_id_of_each_item_of_a_reply() -> TestResult {
+    let tasks = [TASK, PLANNED_TASK, FOREIGN_TASK];
+    let [first, planned, foreign] = tasks.map(listed_task);
+    let text = ids_of(&tasks).join(" ");
+    let list = listed("review", &tasks).await?;
+    let nested = answer(
+        "POST",
+        &format!("{CHANNEL}/tasks/search"),
+        Some(json!({ "text": text })),
+    )
+    .await?;
+
+    for (answer, expected, pointer) in [
+        (list, json!([first, planned, foreign]), "/effort"),
+        (
+            nested,
+            json!({ "items": [first, planned, foreign] }),
+            "/items/*/effort",
+        ),
+    ] {
+        assert_eq!(answer.status, 200, "{}", answer.body);
+        assert_eq!(answer.body, expected);
+        assert_eq!(
+            answer.asked[1..],
+            ["02", "cc", "aa"].map(|task| format!("effort {task} to see {pointer}"))
+        );
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn the_right_of_a_member_is_asked_of_the_id_of_each_value_of_a_table() -> TestResult {
+    let table = listed("batch", &[TASK, PLANNED_TASK]).await?;
+    let expected: BTreeMap<String, Value> = [TASK, PLANNED_TASK]
+        .map(|task| (task.replace("/tasks/", ""), listed_task(task)))
+        .into();
+
+    assert_eq!(table.status, 200, "{}", table.body);
+    assert_eq!(table.body, json!(expected));
+    assert_eq!(
+        table.asked[1..],
+        ["effort 02 to see /effort", "effort cc to see /effort"]
+    );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn the_right_of_a_member_of_a_reply_is_asked_with_its_parameters() -> TestResult {
+    let body = || Some(json!({ "ids": ids_of(&[TASK]) }));
+    let allowed = answer("POST", &format!("{EDITED_CHANNEL}/tasks/grade"), body()).await?;
+    let denied = answer("POST", &format!("{READ_ONLY_CHANNEL}/tasks/grade"), body()).await?;
+
+    for (answer, task) in [
+        (allowed, listed_task(TASK)),
+        (denied, task_without_effort(TASK, "listed")),
+    ] {
+        assert_eq!(answer.status, 200, "{}", answer.body);
+        assert_eq!(answer.body, json!([task]));
+        assert_eq!(answer.asked[1..], ["roles [Editor] to see /effort"]);
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn one_item_whose_hook_fails_is_the_500_of_the_whole_list() -> TestResult {
+    let answer = listed("review", &[TASK, EFFORTLESS_TASK, PLANNED_TASK]).await?;
+
+    assert_refused(&answer, 500, "api.internal", None);
+
+    for kept_in in ["effort", &EFFORT.to_string(), "listed"] {
+        assert!(!answer.text.contains(kept_in), "{}", answer.text);
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_member_beside_no_id_is_absent_and_its_right_is_not_asked() -> TestResult {
+    let answer = listed("gather", &[TASK, PLANNED_TASK]).await?;
+    let [first, planned] = [TASK, PLANNED_TASK].map(|task| task.replace("/tasks/", ""));
+
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    assert_eq!(
+        answer.body,
+        json!([
+            { "estimates": [{ "taskId": first, "effort": EFFORT }, {}] },
+            { "estimates": [{ "taskId": planned }, {}] }
+        ])
+    );
+    assert_eq!(
+        answer.asked[1..],
+        ["02", "cc"].map(|task| format!("estimate {task} to see /estimates/*/effort"))
+    );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_member_whose_id_another_right_hides_is_absent_and_its_right_is_not_asked() -> TestResult
+{
+    let answer = listed("reveal", &[TASK, PLANNED_TASK]).await?;
+    let mut hidden = task_without_effort(PLANNED_TASK, "listed");
+
+    hidden.as_object_mut().ok_or("no object")?.remove("taskId");
+
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    assert_eq!(answer.body, json!([listed_task(TASK), hidden]));
+    assert_eq!(
+        answer.asked[1..],
+        [
+            "effort 02 to see /taskId",
+            "effort cc to see /taskId",
+            "effort 02 to see /effort"
+        ]
+    );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn the_right_of_a_member_the_reply_has_not_is_not_asked() -> TestResult {
+    let served = Served::start()?;
+    let answer = change_title(&served, EFFORTLESS_TASK, "Renamed").await?;
+
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    assert_eq!(answer.body, task_without_effort(EFFORTLESS_TASK, "updated"));
+    assert_eq!(answer.asked.len(), 2, "{:?}", answer.asked);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_hook_of_a_member_of_a_reply_that_fails_is_the_500_and_releases_the_key() -> TestResult {
+    let served = Served::start()?;
+    let updated = change_title(&served, EFFORTLESS_TASK, WEIGHED).await?;
+    let (counted, _) = tally(ADA, EFFORTLESS_TASK).await?;
+
+    for (answer, title) in [(&updated, "updated"), (&counted, "counted")] {
+        assert_refused(answer, 500, "api.internal", None);
+
+        for kept_in in ["effort", &EFFORT.to_string(), title] {
+            assert!(!answer.text.contains(kept_in), "{}", answer.text);
+        }
+
+        assert_eq!(
+            answer.asked[2..],
+            ["effort bb to see /effort", "failed: the efforts are gone"]
+        );
+    }
+
+    let retry = change_title(&served, EFFORTLESS_TASK, "Renamed").await?;
+
+    assert_eq!(retry.status, 200, "{}", retry.body);
+    assert_eq!(retry.header(REPLAYED), None);
+    assert_eq!(
+        served.store_calls(),
+        ["begin", "abandon", "begin", "complete"]
+    );
+
+    Ok(())
+}
+
+/// The keys the Node server's `authorizeRequest` gave its decide hook for the same api, buckets, sources and values:
+/// `write` for `ADA` and for a guest, `tally` for `ADA` and for `GRACE`, on `CHANNEL` and `TASK`, and `pages` for the
+/// page 7 of `TASK`, which it counts as a number.
+const NODE_WRITE_KEY_OF_ADA: &str =
+    "aed64bbf90872b4ff10a3b72fc989a8b403ff5b07dd90a2371446c1b0d5ea4f4";
+const NODE_WRITE_KEY_OF_A_GUEST: &str =
+    "de08692c567cc9158ec86676a1dec95606132002ac00cb6310980fff74840dd5";
+const NODE_TALLY_KEY_OF_ADA: &str =
+    "c772c45a4416d7fa806a8b1a6476f5403c3187aa075ced4d178c44abd553e403";
+const NODE_TALLY_KEY_OF_GRACE: &str =
+    "cb2d9efd3265b13ccd96c0c4fe6b4e8243a596145aa5569dc2e69598a875be9b";
+const NODE_PAGES_KEY: &str = "8613f6237ff18dd993d6aefbaf5efc2d2fc093c665bab97893279e6c2f36a41a";
+
+fn bucket(id: &'static str, key: &str, limits: Option<(u64, u64)>) -> ThrottleBucket {
+    ThrottleBucket {
+        id,
+        key: key.to_owned(),
+        limit: limits.map(|(limit, _)| limit),
+        window: limits.map(|(_, window_ms)| Duration::from_millis(window_ms)),
+    }
+}
+
+/// The answer to `user_id`, who tallies `task` of `CHANNEL`, and the bucket the hook got.
+async fn tally(
+    user_id: &str,
+    task: &str,
+) -> Result<(Answer, Vec<ThrottleBucket>), Box<dyn Error>> {
+    let served = Served::start()?;
+    let bearer = bearer(user_id);
+    let headers = [("authorization", bearer.as_str()), KEY];
+    let body = Some(json!({ "userId": ADA }));
+    let answer = served
+        .send("POST", &format!("{CHANNEL}{task}/tally"), &headers, body)
+        .await?;
+
+    Ok((answer, copy_of(&served.shared.buckets)))
+}
+
+#[tokio::test]
+async fn a_throttle_is_asked_with_the_bucket_of_the_caller() -> TestResult {
+    let served = Served::start()?;
+    let answer = served.create("Counted").await?;
+
+    assert_eq!(answer.status, 201, "{}", answer.body);
+    assert_eq!(
+        answer.asked,
+        [CHANNEL_ASKED, THROTTLE_ASKED, ROLES_ASKED]
+    );
+    assert_eq!(
+        copy_of(&served.shared.buckets),
+        [bucket("write", NODE_WRITE_KEY_OF_ADA, Some((60, 60_000)))]
+    );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_full_bucket_is_the_429_with_its_delay_and_the_next_requirement_is_not_asked()
+-> TestResult {
+    let served = Served::start()?;
+    let bearer = bearer(THROTTLED);
+    let headers = [("authorization", bearer.as_str()), KEY];
+    let body = Some(json!({ "title": "Too many" }));
+    let answer = served
+        .send("POST", &format!("{CHANNEL}/tasks"), &headers, body)
+        .await?;
+
+    assert_refused(&answer, 429, "api.rate_limited", None);
+    assert_eq!(answer.header("retry-after"), Some("2"));
+    assert_eq!(answer.asked[1..], [THROTTLE_ASKED]);
+    assert_eq!(served.handled(), [""; 0]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_throttle_hook_that_fails_is_the_500() -> TestResult {
+    let (answer, _) = tally(UNCOUNTED, TASK).await?;
+
+    assert_refused(&answer, 500, "api.internal", None);
+    assert!(!answer.text.contains("counters"), "{}", answer.text);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_bucket_counts_the_path_the_scope_and_the_members_of_the_caller() -> TestResult {
+    let encoded = TASK.replacen("/2", "/%32", 1);
+    let (answer, of_ada) = tally(ADA, &encoded).await?;
+    let (_, of_grace) = tally(GRACE, TASK).await?;
+
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    assert_eq!(of_ada, [bucket("tally", NODE_TALLY_KEY_OF_ADA, None)]);
+    assert_eq!(of_grace, [bucket("tally", NODE_TALLY_KEY_OF_GRACE, None)]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_bucket_counts_a_number_of_the_path_as_a_number() -> TestResult {
+    let (answer, buckets) = tally(ADA, &format!("{TASK}/pages/7")).await?;
+
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    assert_eq!(answer.body["title"], "counted on page 7");
+    assert_eq!(buckets, [bucket("pages", NODE_PAGES_KEY, None)]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_wrong_path_value_is_refused_before_its_bucket_is_asked() -> TestResult {
+    for (path, pointer) in [
+        ("/tasks/none".to_owned(), "/taskId"),
+        (format!("{TASK}/pages/seven"), "/page"),
+    ] {
+        let (answer, buckets) = tally(ADA, &path).await?;
+
+        assert_eq!(answer.status, 400, "{}", answer.body);
+        assert_eq!(answer.body["issues"][0]["pointer"], pointer);
+        assert_eq!(buckets, [], "{path}");
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_guest_counts_as_null() -> TestResult {
+    let served = Served::start()?;
+    let bearer = bearer(ADA);
+    let body = || Some(json!({ "title": "More tea" }));
+    let as_ada = [("authorization", bearer.as_str()), KEY];
+
+    for headers in [&[KEY][..], &as_ada] {
+        let answer = served
+            .send("POST", "/v1/suggestions", headers, body())
+            .await?;
+
+        assert_eq!(answer.status, 201, "{}", answer.body);
+    }
+
+    let limits = Some((60, 60_000));
+
+    assert_eq!(
+        copy_of(&served.shared.buckets),
+        [
+            bucket("write", NODE_WRITE_KEY_OF_A_GUEST, limits),
+            bucket("write", NODE_WRITE_KEY_OF_ADA, limits)
+        ]
+    );
 
     Ok(())
 }

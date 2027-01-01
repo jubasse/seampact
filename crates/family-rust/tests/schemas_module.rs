@@ -1156,6 +1156,63 @@ fn refused_hooks(
         .collect())
 }
 
+#[test]
+fn the_id_a_right_is_asked_of_is_looked_for_beside_the_restricted_member() -> TestResult {
+    let subject_of = |pointer: &str, is_id_optional: bool| -> TestResult<String> {
+        let ir = reference_ir_with("tasks", |document| {
+            let list = json!({ "kind": "array", "items": reference("Task") });
+
+            add_object(
+                document,
+                "TaskBoard",
+                &["task", "board"],
+                &[
+                    property("main", &reference("Task"), &json!({ "nullable": true })),
+                    property("a/b", &list, &json!({})),
+                ],
+            )?;
+            push(
+                document,
+                "/schemas/TaskSearchResult/properties",
+                property("board", &reference("TaskBoard"), &json!({})),
+            )?;
+
+            *json_at_mut(document, "/schemas/Task/properties/0/optional")? = json!(is_id_optional);
+            *json_at_mut(
+                operation_mut(document, "searchTasks")?,
+                "/fieldRights/0/pointer",
+            )? = json!(pointer);
+
+            Ok(())
+        })?;
+        let (module, _) = printed_hooks(&ir)?;
+        let (_, request) = module
+            .split_once("pub struct DecideRightTasksSeeEffort<")
+            .ok_or("no question")?;
+        let (_, subject) = request.split_once("pub subject_id: ").ok_or("no subject")?;
+
+        Ok(subject.lines().next().unwrap_or_default().to_owned())
+    };
+
+    for (pointer, is_id_optional, expected) in [
+        ("/items/*/effort", false, "&'request str,"),
+        ("/board/main/effort", false, "&'request str,"),
+        ("/board/a~1b/*/effort", false, "&'request str,"),
+        ("/items/*/effort", true, "Option<&'request str>,"),
+        // No task holds the member at these places, so nothing promises an id there.
+        ("/total", false, "Option<&'request str>,"),
+        ("/items/effort", false, "Option<&'request str>,"),
+    ] {
+        assert_eq!(
+            subject_of(pointer, is_id_optional)?,
+            expected,
+            "{pointer}, optional id: {is_id_optional}"
+        );
+    }
+
+    Ok(())
+}
+
 fn refusal(code: &str, member: &str) -> Vec<(String, String)> {
     vec![(code.to_owned(), member.to_owned())]
 }
@@ -1382,6 +1439,59 @@ fn two_resources_with_one_handler_trait_are_refused() -> TestResult {
         .collect();
 
     assert_eq!(codes, ["name.collision"]);
+
+    Ok(())
+}
+
+#[test]
+fn a_right_on_a_reply_the_boundary_cannot_hold_to_is_refused() -> TestResult {
+    let output_right = |schema: &str, pointer: &str| {
+        json!([{
+            "schema": schema,
+            "pointer": pointer,
+            "right": "tasks.seeEffort",
+            "subject": { "source": { "in": "holderField", "name": "taskId" } },
+            "direction": "output",
+            "derivedFrom": {
+                "derivation": "access.fieldRights",
+                "from": [{ "layer": "api", "pointer": "/access" }]
+            }
+        }])
+    };
+
+    for (api, operation_id, right, code) in [
+        (
+            "tasks",
+            "updateTask",
+            output_right("UpdateTask", "/effort"),
+            "fieldRight.response.missing",
+        ),
+        (
+            "tasksResponses",
+            "updateNote",
+            output_right("Note", "/revision"),
+            "fieldRight.entityTag.unsupported",
+        ),
+    ] {
+        let ir = reference_ir_with(api, |document| {
+            *json_at_mut(operation_mut(document, operation_id)?, "/fieldRights")? = right;
+
+            Ok(())
+        })?;
+        let (_, refusals) = printed_operations(&ir)?;
+        let codes: Vec<&str> = refusals
+            .iter()
+            .filter(|refusal| {
+                refusal
+                    .operation
+                    .as_ref()
+                    .is_some_and(|operation| operation.as_str() == operation_id)
+            })
+            .map(|refusal| refusal.code.as_str())
+            .collect();
+
+        assert_eq!(codes, [code], "{operation_id}");
+    }
 
     Ok(())
 }

@@ -1,6 +1,8 @@
 //! The `router` module: the axum router of an api, with the steps around each of its handlers.
 
 mod access_steps;
+mod asked_bucket;
+mod open_variant;
 mod planned_route;
 mod route_steps;
 
@@ -33,7 +35,10 @@ use ::seampact_axum::{
     BootError, HookRequest, Options, catch_panic, method_router, read_request, request_headers,
     respond, store_spawner,
 };
-use ::seampact_runtime::{Claimed, Failure, FieldDirection, IdempotencyStore, Purpose, UrlForm};
+use ::seampact_runtime::{
+    Claimed, Failure, FieldDirection, IdempotencyStore, Purpose, ThrottleBucket, UrlForm,
+    throttle_key,
+};
 
 use super::{contract, handlers, hooks, operations, rules, schemas, validate};
 ";
@@ -261,6 +266,7 @@ impl Bounds {
 
 fn write_imports(writer: &mut RustWriter, unknown_paths: UnknownPaths) {
     writer.line("use ::std::sync::Arc;");
+    writer.line("use ::std::time::Duration;");
     writer.blank_line();
     writer.line("use ::axum::Router;");
     writer.line("use ::axum::extract::{Request, State};");

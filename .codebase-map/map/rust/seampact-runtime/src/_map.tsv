@@ -338,6 +338,7 @@ sym	rust/seampact-runtime/src/lib.rs	request	module	private
 sym	rust/seampact-runtime/src/lib.rs	request_body	module	private		
 sym	rust/seampact-runtime/src/lib.rs	response_contract	module	private		
 sym	rust/seampact-runtime/src/lib.rs	response_headers	module	private		
+sym	rust/seampact-runtime/src/lib.rs	restricted_body	module	private		
 sym	rust/seampact-runtime/src/lib.rs	restricted_field	module	private		
 sym	rust/seampact-runtime/src/lib.rs	strict_json	module	private		
 sym	rust/seampact-runtime/src/lib.rs	task_spawner	module	private		
@@ -474,6 +475,26 @@ sym	rust/seampact-runtime/src/response_headers.rs	is_tag_byte	function	private	2
 sym	rust/seampact-runtime/src/response_headers.rs	parameter_name	function	private	2	
 sym	rust/seampact-runtime/src/response_headers.rs	successor_link	function	pub		The value of the `Link` header of an operation to its successor: `<target>; rel="<relation>"`.
 sym	rust/seampact-runtime/src/response_headers.rs	tag_text	function	private	2	
+file	rust/seampact-runtime/src/restricted_body.rs	The JSON of a reply some of whose members only some callers may see.
+sym	rust/seampact-runtime/src/restricted_body.rs	BodyRoot	enum	private	2	Where the schema the rights name starts in a body.
+sym	rust/seampact-runtime/src/restricted_body.rs	EACH_VALUE	constant	private		The segment of a field pointer that stands for each item of a list or each value of a map.
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedBody	struct	pub		The JSON of the handler's body, from which the boundary removes each member the caller has no right to.
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedBody.fmt	method	public	3	
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedBody.hide	method	pub	2	Removes the member of `holder`, whose right cannot be asked.
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedBody.holders	method	pub		The objects that have the member at the field pointer `pointer` of `schema`, `null` included, in their order.
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedBody.new	method	pub		The JSON of `payload`, a value of `schema` or a list of them.
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedBody.of	method	private	17	
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedBody.serialize	method	public		
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedBody.settle	method	pub		Keeps the member of `holder` when the app's hook allows it, and removes it when the hook denies it.
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedBody.subject	method	pub		The text member `name` of `holder`, the id its right is asked of; none when it has no such text.
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedBody.table	method	pub		The JSON of `payload`, values of `schema` by their key.
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedBody.unrestricted	method	pub		The JSON of `payload`, the body of a status no right of the operation restricts.
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedHolder	struct	pub		An object of a [`RestrictedBody`] that has a restricted member, so that the right has to be decided.
+sym	rust/seampact-runtime/src/restricted_body.rs	RestrictedHolder.fmt	method	public	5	
+sym	rust/seampact-runtime/src/restricted_body.rs	add_holders	function	private	2	Adds the objects of `value`, which is at the pointer `at`, that have the member `segments` lead to.
+sym	rust/seampact-runtime/src/restricted_body.rs	add_root_holders	function	private	3	Adds the holders of each value of the schema in `value`, a list of them or one.
+sym	rust/seampact-runtime/src/restricted_body.rs	escaped	function	private	4	
+sym	rust/seampact-runtime/src/restricted_body.rs	unescaped	function	private	2	
 file	rust/seampact-runtime/src/restricted_field.rs	Step 7 of the check order: a member of the body only some callers may send.
 sym	rust/seampact-runtime/src/restricted_field.rs	DecodedRequest.sends_member	method	pub		Whether the body has the member at that JSON Pointer, `null` included, so that its right has to be decided.
 sym	rust/seampact-runtime/src/restricted_field.rs	OperationContract.check_restricted_field	method	pub		Refuses a request that sends the member at `pointer` when the app's hook denies its right.

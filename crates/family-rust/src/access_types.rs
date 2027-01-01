@@ -8,6 +8,7 @@ use seampact_target::IrLocation;
 
 use crate::rust_names::{RustNames, ScopeValueNames};
 use crate::rust_types::{RustTypes, TEXT};
+use crate::rust_writer::RustWriter;
 
 /// Whether a value is there on each operation that reads it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -47,6 +48,31 @@ pub(crate) struct PrincipalType {
 pub(crate) struct ScopeUse<'run> {
     pub(crate) names: &'run ScopeValueNames,
     pub(crate) presence: Presence,
+}
+
+/// Writes the associated type `type_name` of a trait of the app: its value of the scope `id`.
+///
+/// Its bound is the same for every contract, so that a right added to one never breaks the app.
+pub(crate) fn write_scope_type(body: &mut RustWriter, id: &str, type_name: &str) {
+    body.line(&format!("/// The app's value of the scope `{id}`."));
+    body.line("///");
+    body.line("/// The boundary may copy it: put a heavy value in an `Arc`.");
+
+    let on_one_line = format!("type {type_name}: Clone + Send + Sync + 'static");
+
+    // rustfmt does not count the semicolon.
+    if body.fits(&on_one_line) {
+        body.line(&format!("{on_one_line};"));
+
+        return;
+    }
+
+    body.line(&format!("type {type_name}: Clone"));
+    body.indented(|bounds| {
+        for bound in ["+ Send", "+ Sync", "+ 'static;"] {
+            bounds.line(bound);
+        }
+    });
 }
 
 #[derive(Clone, Copy)]
