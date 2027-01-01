@@ -217,7 +217,7 @@ func (r CreateTaskResponse201) createTaskResult() (seampact.Reply, error) {
 ```
 
 - The principal and the scopes are fields, not context values: the compiler checks them. The principal is a pointer on an optional-auth route (the interface itself when it has `variants`), nil for an anonymous caller.
-- The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). Its unexported method returns the reply, with the error of a value the contract does not allow, which is a 500, so a pointer works; a nil pointer is a nil result. A nil result without an error is a 500.
+- The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). Its unexported method returns the reply, with the error of a value the contract does not allow, which is a 500, so a pointer works; a nil pointer is a nil result. A nil result without an error is a 500. The method takes the `*seampact.Exchange` of the request when the operation is deprecated with a successor: the `Link` to it holds the path parameters received.
 - Record loaders ([ADR 0012](0012-access-hooks/01-one-neutral-typed-hook-per.md)) wait, as on the other servers: a handler loads its own record. `generate` cannot see what an app registers at run time, so a later release adds them through an entry key that names the resource types; an app without that key sees no change in its generated code.
 - `ctx` is the context of the framework's request, never the gin context. It is read again before each rule, the handler and the claim, whose context the later store calls keep: a value that app middleware or a hook puts there, with `c.SetRequest(...)` on echo or `c.Request = ...` on gin, reaches them.
 
