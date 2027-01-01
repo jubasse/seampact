@@ -223,7 +223,7 @@ sym	php/laravel/runtime/InputTree.php	InputTree.child	method	private	4
 sym	php/laravel/runtime/InputTree.php	InputTree.escape	method	public		
 sym	php/laravel/runtime/InputTree.php	InputTree.issues	method	public	3	
 sym	php/laravel/runtime/InputTree.php	InputTree.lookup	method	public		What the input holds at a rule key's attribute, such as `body.tags.3`.
-sym	php/laravel/runtime/InputTree.php	InputTree.of	method	public	2	
+sym	php/laravel/runtime/InputTree.php	InputTree.of	method	public	3	
 sym	php/laravel/runtime/InputTree.php	InputTree.parts	method	public		
 sym	php/laravel/runtime/InputTree.php	InputTree.placeOf	method	public	2	The issue part and JSON pointer of a validator attribute; a header's pointer is its lower-case name, since header names are case-insensit...
 sym	php/laravel/runtime/InputTree.php	InputTree.record	method	public	2	
@@ -258,7 +258,7 @@ file	php/laravel/runtime/PaginatorPages.php
 sym	php/laravel/runtime/PaginatorPages.php	PaginatorPages	class	public		The page facts of Laravel's paginators, which a handler answers under the `laravelPages` and `laravelCursor` styles of `@seampact/pack-la...
 sym	php/laravel/runtime/PaginatorPages.php	PaginatorPages.factsOf	method	public		
 file	php/laravel/runtime/Position.php	
-sym	php/laravel/runtime/Position.php	Position	enum	public		Where a rule's attribute sits: a member of an object, or an item of a list (`*` in the rule key).
+sym	php/laravel/runtime/Position.php	Position	enum	public		Where a rule's attribute sits: a member of an object or a value of a map, or an item of a list.
 file	php/laravel/runtime/RedactingDumper.php	
 sym	php/laravel/runtime/RedactingDumper.php	RedactingDumper	class	public		Hides sensitive values from `dump()` and `dd()`: Laravel's dumper copies VarDumper's casters once, when its foundation provider registers...
 sym	php/laravel/runtime/RedactingDumper.php	RedactingDumper.LARAVEL_DUMPERS	constant	private		

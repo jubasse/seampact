@@ -1,6 +1,8 @@
 //! The map schemas, which only some targets write: the others refuse them by name.
 
-use seampact_ir::{MapSchema, SchemaId};
+use std::collections::HashSet;
+
+use seampact_ir::{ContractIr, MapSchema, Schema, SchemaId, TypeUse};
 use seampact_target::{IrLocation, TargetId};
 
 use crate::server_forms::Delivery;
@@ -31,6 +33,18 @@ impl KeptFormsReader<'_> {
             return;
         }
 
+        // Its type would be written for ever. Left out of the kept maps, no writer expands it.
+        if holds_itself(self.ir, schema_id) {
+            self.refusals.waiting(
+                "schema.recursive",
+                &format!("The map '{schema_id}', which holds itself"),
+                at,
+                Delivery::AfterOneZero,
+            );
+
+            return;
+        }
+
         if !self.maps.insert(schema_id.clone()) {
             return;
         }
@@ -46,6 +60,38 @@ impl KeptFormsReader<'_> {
 
         self.read_type(&map.values, &at.below(&["values"]));
     }
+}
+
+// Whether a value of the map is that map again, through lists and maps only: an object is a class
+// of its own, which ends the type.
+fn holds_itself(ir: &ContractIr, map_id: &SchemaId) -> bool {
+    let mut pending = vec![map_id.as_str()];
+    let mut walked = HashSet::new();
+
+    while let Some(walked_id) = pending.pop() {
+        let Some(Schema::Map(map)) = ir.schemas.get(walked_id) else {
+            continue;
+        };
+        let mut value = &map.values;
+
+        while let TypeUse::Array(array) = value {
+            value = &array.items;
+        }
+
+        if let TypeUse::Ref(reference) = value {
+            let held = reference.schema.as_str();
+
+            if held == map_id.as_str() {
+                return true;
+            }
+
+            if walked.insert(held) {
+                pending.push(held);
+            }
+        }
+    }
+
+    false
 }
 
 fn generates_maps(target: TargetId) -> bool {

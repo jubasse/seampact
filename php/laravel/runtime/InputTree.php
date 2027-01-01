@@ -10,15 +10,16 @@ use Seampact\Codegen\Runtime\ContractBypassedException;
 /**
  * The input of one contract request as the boundary decoded it: the path, query and header values by wire name, and
  * the body with its objects preserved, so `{}` and `[]` stay apart. The generated rules read their values here and
- * record the contract issues they find. Laravel's validator reads `.` and `*` in a data key as path syntax, so a wire
- * name is escaped in the validation data and the rule keys (`~` as `~0`, `.` as `~1`, `*` as `~2`).
+ * record the contract issues they find. Laravel's validator reads `.` and `*` in a data key as path syntax, and `\.` in
+ * a rule key as a dot of the name, so a wire name is escaped in the validation data and the rule keys (`~` as `~0`, `.` as
+ * `~1`, `*` as `~2`, `\` as `~3`).
  */
 final class InputTree
 {
     private const PARTS = ['path', 'query', 'headers', 'body'];
     private const SEPARATOR = '.';
-    private const ESCAPES = ['~' => '~0', '.' => '~1', '*' => '~2'];
-    private const UNESCAPES = ['~1' => '.', '~2' => '*', '~0' => '~'];
+    private const ESCAPES = ['~' => '~0', '.' => '~1', '*' => '~2', '\\' => '~3'];
+    private const UNESCAPES = ['~1' => '.', '~2' => '*', '~3' => '\\', '~0' => '~'];
     private const HEADERS_PART = 'headers';
     private const HEADER_ISSUE_PART = 'header';
 
