@@ -354,6 +354,7 @@ sym	crates/family-go/src/lib.rs	redaction	module	private
 sym	crates/family-go/src/lib.rs	refusal_code	module	pub		The literal refusal codes of the Go server library.
 sym	crates/family-go/src/lib.rs	rules_module	module	private		
 sym	crates/family-go/src/lib.rs	schemas_module	module	private		
+sym	crates/family-go/src/lib.rs	server_package	module	private		
 sym	crates/family-go/src/lib.rs	steps_module	module	private		
 sym	crates/family-go/src/lib.rs	struct_member	module	private		
 sym	crates/family-go/src/lib.rs	value_walk	module	private		
@@ -493,6 +494,9 @@ sym	crates/family-go/src/schemas_module.rs	refuse_unwritable_name	function	pub(c
 sym	crates/family-go/src/schemas_module.rs	schema_sentence	function	private	3	
 sym	crates/family-go/src/schemas_module.rs	schemas_module	function	pub		The file of the package `schemas` of `ir`: its enums, then its schemas, each kind in the order of its ids.
 sym	crates/family-go/src/schemas_module.rs	write_wrapper	function	private	2	Writes the wrapper of a variant: the schema is also used where nothing tells its tag, so the wrapper alone writes it.
+file	crates/family-go/src/server_package.rs	The files of a server package every Go target writes the same: all but the one its framework shapes.
+sym	crates/family-go/src/server_package.rs	ServerSettings	struct	pub		What a target and its entry say of the server the family writes.
+sym	crates/family-go/src/server_package.rs	server_package	function	pub		The files of the server package of `ir`, by their path in the package, but for the one the target writes itself.
 file	crates/family-go/src/steps_module.rs	The file of the steps around the handler of each operation, in the check order of the contract: who calls, what the hooks answer, the inp...
 sym	crates/family-go/src/steps_module.rs	access_steps	module	private		
 sym	crates/family-go/src/steps_module.rs	cache_headers	module	private		

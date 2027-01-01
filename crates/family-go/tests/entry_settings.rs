@@ -1,10 +1,17 @@
 //! What a Go server entry may ask: the refusals of its options and artefact switches.
 
-use seampact_family_go::{GoEntry, read_entry_settings, refusal_code};
+use seampact_family_go::{
+    GoEntry, GoFramework, GoPackage, ServerPackage, ServerSettings, go_names, read_entry_settings,
+    refusal_code, server_package,
+};
 use seampact_json::{JsonObject, JsonValue};
+use seampact_naming::IdentifierOptions;
 use seampact_plan::server_forms::Refusals;
-use seampact_target::{ArtefactSet, HookBootCheck, TargetId};
-use seampact_target_testing::TestResult;
+use seampact_target::{
+    ArtefactSet, FrameworkRouteCheck, FrameworkRouteScope, HookBootCheck, RouteCheckOrigin,
+    TargetId,
+};
+use seampact_target_testing::{TestResult, reference_ir};
 use serde_json::{Value, json};
 
 const TARGET: TargetId = TargetId::new("echo");
@@ -177,6 +184,42 @@ fn native_access_is_refused() -> TestResult {
     assert_eq!(
         places(&refused),
         ["artefacts.accessHooks.unsupported at /artefacts/accessHooks"]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn framework_routes_are_accepted() -> TestResult {
+    let ir = reference_ir("tasksDevices")?;
+    let mut refusals = Refusals::new(TARGET);
+    let names = go_names(&ir, &IdentifierOptions::default(), &mut refusals)?;
+    let strict = FrameworkRouteCheck::On {
+        allowed: Vec::new(),
+        scope: FrameworkRouteScope::Strict,
+        origin: RouteCheckOrigin::Written,
+    };
+    let package = ServerPackage {
+        name: "tasksdevices",
+        schemas_path: "example.com/app/tasksdevices/schemas",
+    };
+    let settings = ServerSettings {
+        mount: "/api",
+        framework: GoFramework {
+            context_type: "*http.Request",
+            context_package: GoPackage::Standard("net/http"),
+            set_context: "*c = *c.WithContext(ctx)",
+        },
+        framework_routes: &strict,
+    };
+    let files = server_package(&ir, &names, package, settings, &mut refusals)?;
+
+    assert_eq!(refusals.into_refusals(), []);
+    assert!(
+        files
+            .get("contracts.go")
+            .is_some_and(|contracts| contracts.contains("seampact.FrameworkRoutesStrict")),
+        "the contract keeps the check the entry asks"
     );
 
     Ok(())

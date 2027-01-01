@@ -75,7 +75,10 @@ sym	crates/family-go/src/steps_module/rule_steps.rs	write_rule_call	function	pri
 sym	crates/family-go/src/steps_module/rule_steps.rs	write_rule_calls	function	private	2	
 sym	crates/family-go/src/steps_module/rule_steps.rs	write_rules_method	function	pub(super)		Writes the method that asks each rule of `operation`, then refuses what they found; none for a relay or an operation without an input.
 file	crates/family-go/src/steps_module/serve_function.rs	The function that serves one operation: its steps in the check order, then the app's handler and its reply.
+sym	crates/family-go/src/steps_module/serve_function.rs	ExtraParameter	struct	private		A parameter of a serve function beyond those every operation has.
 sym	crates/family-go/src/steps_module/serve_function.rs	INPUT	constant	pub(super)		
+sym	crates/family-go/src/steps_module/serve_function.rs	extra_parameters	function	private		The parameters an operation's serve function takes after `c`, `x`, `handlers` and `hooks`: the store of an operation that claims an idemp...
+sym	crates/family-go/src/steps_module/serve_function.rs	serve_call	function	pub		The call of the function that serves `operation`, over variables named as its parameters are: `serve<Method>(c, x, handlers, hooks[, stor...
 sym	crates/family-go/src/steps_module/serve_function.rs	write_handler_call	function	private	2	
 sym	crates/family-go/src/steps_module/serve_function.rs	write_page_reply	function	private	2	Writes the reply of a success that is a page, which the runtime renders from its table.
 sym	crates/family-go/src/steps_module/serve_function.rs	write_return_on_error	function	private	3	
