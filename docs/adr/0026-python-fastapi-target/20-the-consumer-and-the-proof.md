@@ -1,6 +1,6 @@
 ### The consumer and the proof
 
-The sample app lives in `scripts/consumers/targets/fastapi/`. It holds the developer's handlers and hook doubles, which answer from the suite script, and three control routes: `/__seampact/script`, `hook-calls` and `log-lines`, the last fed by a `logging.Handler`. uvicorn may run several workers, so the script, the hook calls and the log lines live in one file. It installs `seampact-hooks`, `seampact-codegen`, `seampact-ir`, `seampact-fastapi` and `seampact-signed-webhooks` (its stripe hook verifies signatures) from wheels that `uv build` writes (ADR 0011 "Unpublished installs for test consumers"), and the reference contract's bundle.
+The sample app lives in `scripts/consumers/targets/fastapi/`. It holds the developer's handlers and hook doubles, which answer from the suite script, and three control routes: `/__seampact/script`, `hook-calls` and `log-lines`, the last fed by a `logging.Handler`. uvicorn may run several workers, so the script, the hook calls and the log lines live in one file. It installs `seampact-hooks`, `seampact-codegen`, `seampact-compiler`, `seampact-fastapi` and `seampact-signed-webhooks` (its stripe hook verifies signatures) from wheels that `uv build` writes (ADR 0011 "Unpublished installs for test consumers"), and the reference contract's bundle.
 
 The workflow `p7-fastapi.yml` has, beside `changes` and the `packages` tests:
 

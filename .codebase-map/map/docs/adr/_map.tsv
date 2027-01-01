@@ -70,16 +70,16 @@ doc	docs/adr/0006-compiler-pass-pipeline.md	###	7. The `bare` format
 doc	docs/adr/0006-compiler-pass-pipeline.md	##	Consequences		
 doc	docs/adr/0006-compiler-pass-pipeline.md	##	Traceability		
 file	docs/adr/0007-cross-language-naming.md	Status: accepted
-doc	docs/adr/0007-cross-language-naming.md	#	ADR 0007: Cross-language naming		finalize format ir json spec validate
+doc	docs/adr/0007-cross-language-naming.md	#	ADR 0007: Cross-language naming		finalize format json naming spec validate
 doc	docs/adr/0007-cross-language-naming.md	##	Context		
 doc	docs/adr/0007-cross-language-naming.md	##	Options		
-doc	docs/adr/0007-cross-language-naming.md	##	Decision		finalize format ir json spec validate
+doc	docs/adr/0007-cross-language-naming.md	##	Decision		finalize format json naming spec validate
 doc	docs/adr/0007-cross-language-naming.md	###	1. Names in the IR		
 doc	docs/adr/0007-cross-language-naming.md	###	2. Splitting a written name into segments		
 doc	docs/adr/0007-cross-language-naming.md	###	3. Derived names		
 doc	docs/adr/0007-cross-language-naming.md	###	4. Identifiers per language		
 doc	docs/adr/0007-cross-language-naming.md	###	5. Reserved words and shadowed names		finalize format json spec validate
-doc	docs/adr/0007-cross-language-naming.md	###	6. Shared test vectors		ir spec
+doc	docs/adr/0007-cross-language-naming.md	###	6. Shared test vectors		naming spec
 doc	docs/adr/0007-cross-language-naming.md	###	7. Generated modules		
 doc	docs/adr/0007-cross-language-naming.md	##	Consequences		
 doc	docs/adr/0007-cross-language-naming.md	##	Traceability		

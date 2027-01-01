@@ -85,6 +85,6 @@ Codes that start with `config.` come from `seampact.config.yaml`. Each line name
 | `framework.version.unresolved` | The target's framework is not installed, or its version cannot be read. Spring: depend on a released Spring Boot 4. Laravel: run `composer install` in the project above the entry's output directory. Python: install the framework (and its companion, Django or Starlette) in the app's environment. |
 | `config.matrix.version-unreadable` | An installed package or project file the message names cannot be read. Reinstall the package, or repair `composer.json` and run `composer install`. |
 | `config.own-validators.library-missing` | Install the validator library the message names. |
-| `config.matrix.row-missing` (FastAPI, DRF, Ninja) | Your `seampact-ir` has no compatibility row for the target. Install the same release of `seampact-ir` and the target (`seampact-fastapi`, `seampact-drf` or `seampact-ninja`). |
+| `config.matrix.row-missing` (FastAPI, DRF, Ninja) | The binary of your `seampact-compiler` has no compatibility row for the target. Install the same release of `seampact-compiler` and the target (`seampact-fastapi`, `seampact-drf` or `seampact-ninja`). |
 
 See also [Link errors](link.md), [Monorepo and OpenAPI errors](config-root.md) and the [config reference](../configuration/reference.md).

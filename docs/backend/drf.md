@@ -21,9 +21,9 @@ pip install "seampact-drf[generate]"
 
 `uv pip install` and `uv add --dev` take the same requirement. In production, install plain `seampact-drf`. Add `seampact-signed-webhooks` if a route is signed by a sender.
 
-A `path` source and the OpenAPI documents need the compiler. Add the extra `seampact-ir[compiler]`, which installs the `seampact-compiler` wheel for your platform. A bundle-only app with `openapi: none` does not need it.
+The `generate` extra installs the `seampact-compiler` wheel for your platform. Its binary runs `seampact generate`, reads a `path` source and writes the OpenAPI documents.
 
-In `seampact.config.yaml`, add one entry per api. Replace the `git` url, the tag and `integrity` with your contract's: `integrity` is the hash `seampact bundle` printed when you published it (see [Share contracts](../features/sharing-contracts.md)). To try a contract in a local folder, use `path: ./contract` instead and install the compiler extra above.
+In `seampact.config.yaml`, add one entry per api. Replace the `git` url, the tag and `integrity` with your contract's: `integrity` is the hash `seampact bundle` printed when you published it (see [Share contracts](../features/sharing-contracts.md)). To try a contract in a local folder, use `path: ./contract` instead.
 
 ```yaml
 outDir: generated

@@ -1,4 +1,4 @@
-dir	php/codegen		The framework-neutral PHP emitters shared by the seampact...
+dir	php/codegen		The framework-neutral runtime that the generated code of ...
 sub	php/codegen/runtime	
-file	php/codegen/README.md	The framework-neutral PHP emitters shared by the seampact PHP targets: value types, enums, naming and refusals.
+file	php/codegen/README.md	The framework-neutral runtime that the generated code of the seampact PHP targets loads.
 doc	php/codegen/README.md	#	seampact/codegen		

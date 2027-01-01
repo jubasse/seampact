@@ -21,9 +21,9 @@ pip install "seampact-ninja[generate]"
 
 `uv pip install` and `uv add --dev` take the same requirement. In production, install plain `seampact-ninja`. Add `seampact-signed-webhooks` if a route is signed by a sender.
 
-A `path` source and the OpenAPI documents need the compiler. Add the extra `seampact-ir[compiler]`, which installs the `seampact-compiler` wheel for your platform. A bundle-only app with `openapi: none` does not need it.
+The `generate` extra installs the `seampact-compiler` wheel for your platform. Its binary runs `seampact generate`, reads a `path` source and writes the OpenAPI documents.
 
-In `seampact.config.yaml`, add one entry per api. Replace the `git` url, the tag and `integrity` with your contract's: `integrity` is the hash `seampact bundle` printed when you published it (see [Share contracts](../features/sharing-contracts.md)). To try a contract in a local folder, use `path: ./contract` instead and install the compiler extra above.
+In `seampact.config.yaml`, add one entry per api. Replace the `git` url, the tag and `integrity` with your contract's: `integrity` is the hash `seampact bundle` printed when you published it (see [Share contracts](../features/sharing-contracts.md)). To try a contract in a local folder, use `path: ./contract` instead.
 
 ```yaml
 outDir: generated
@@ -261,7 +261,7 @@ Ninja's `/docs` and `/openapi.json` show your own routes only. To add the contra
 
 Each route then appears in Ninja's document as the contract describes it, at its path under `mount`. `generate` writes `native_docs.json` beside the code, and `bind_shop()` adds it to the document Ninja builds.
 
-- `nativeDocs` needs the compiler: install `seampact-ir[compiler]`.
+- `nativeDocs` needs the compiler, which the `generate` extra installs.
 - A contract schema whose name your document already holds with another value stops the app at boot, naming it.
 - Run `seampact generate` again when the contract changes. A stale `native_docs.json` stops the app at boot.
 - `frameworkDocs: off` is refused (`config.frameworkDocs.unsupported`): build your api with `NinjaAPI(docs_url=None, openapi_url=None)` instead.

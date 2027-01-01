@@ -1,6 +1,6 @@
 {
   "name": "seampact/laravel",
-  "description": "Seampact target for Laravel 13: generates the FormRequests, types, controller interfaces, routes and boundary of an API contract.",
+  "description": "Seampact target for Laravel 13: the runtime of the generated server code and the `seampact:generate` command.",
   "type": "library",
   "license": "MIT",
   "keywords": [

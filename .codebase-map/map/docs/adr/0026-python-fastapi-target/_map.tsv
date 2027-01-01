@@ -38,6 +38,6 @@ doc	docs/adr/0026-python-fastapi-target/18-what-the-generated-code-depends.md	##
 file	docs/adr/0026-python-fastapi-target/19-refused-by-name-or-waiting.md	generate refuses by name, with its code and fix, every input the target does not serve ([A47](../../decisions.md#a47)).
 doc	docs/adr/0026-python-fastapi-target/19-refused-by-name-or-waiting.md	###	Refused by name or waiting		generate
 file	docs/adr/0026-python-fastapi-target/20-the-consumer-and-the-proof.md	The sample app lives in scripts/consumers/targets/fastapi/.
-doc	docs/adr/0026-python-fastapi-target/20-the-consumer-and-the-proof.md	###	The consumer and the proof		ir
+doc	docs/adr/0026-python-fastapi-target/20-the-consumer-and-the-proof.md	###	The consumer and the proof		compiler
 file	docs/adr/0026-python-fastapi-target/21-delivery.md	
 doc	docs/adr/0026-python-fastapi-target/21-delivery.md	###	Delivery		

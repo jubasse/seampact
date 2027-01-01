@@ -36,17 +36,17 @@ doc	docs/getting-started/call-it-from-react.md	##	2. Reach the backend
 doc	docs/getting-started/call-it-from-react.md	##	3. Use the hooks		
 doc	docs/getting-started/call-it-from-react.md	##	Without hooks		
 file	docs/getting-started/install-other-ecosystems.md	Every package is on its ecosystem's registry, at the same version.
-doc	docs/getting-started/install-other-ecosystems.md	#	Install in other ecosystems		bundle diff generate ir lint
+doc	docs/getting-started/install-other-ecosystems.md	#	Install in other ecosystems		bundle diff generate lint
 doc	docs/getting-started/install-other-ecosystems.md	##	npm		
 doc	docs/getting-started/install-other-ecosystems.md	##	Maven Central (Gradle and Maven)		
 doc	docs/getting-started/install-other-ecosystems.md	##	Composer (Packagist)		
-doc	docs/getting-started/install-other-ecosystems.md	##	PyPI		generate ir
+doc	docs/getting-started/install-other-ecosystems.md	##	PyPI		generate
 doc	docs/getting-started/install-other-ecosystems.md	##	The compiler binary		bundle diff lint
 doc	docs/getting-started/install-other-ecosystems.md	##	From a checkout		
 file	docs/getting-started/your-first-api.md	You write a contract in YAML.
-doc	docs/getting-started/your-first-api.md	#	Your first API		hooks ir server-runtime
+doc	docs/getting-started/your-first-api.md	#	Your first API		hooks server-runtime
 doc	docs/getting-started/your-first-api.md	##	1. Install		
 doc	docs/getting-started/your-first-api.md	##	2. Write the contract		
 doc	docs/getting-started/your-first-api.md	##	3. Generate the code		
-doc	docs/getting-started/your-first-api.md	##	4. Write your first handler		hooks ir server-runtime
+doc	docs/getting-started/your-first-api.md	##	4. Write your first handler		hooks server-runtime
 doc	docs/getting-started/your-first-api.md	##	5. Run it		

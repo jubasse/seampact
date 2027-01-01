@@ -1,6 +1,6 @@
 # seampact/api-platform
 
-Seampact target for API Platform 5: generates the resources, operations and processors of an API contract on top of the Symfony target.
+Seampact target for API Platform 5: the runtime of the generated server code, on top of the Symfony target.
 
 ```sh
 composer require seampact/api-platform api-platform/symfony
@@ -8,6 +8,6 @@ composer require seampact/api-platform api-platform/symfony
 
 Guide: https://jubasse.github.io/seampact/backend/api-platform/
 
-The API Platform 5 target: resources, operations and processors of a contract on top of the Symfony target.
+Runtime only: the `seampact` binary writes the resources, operations and processors of a contract.
 
 Part of [seampact](https://github.com/jubasse/seampact). Documentation: https://jubasse.github.io/seampact/backend/api-platform/

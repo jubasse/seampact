@@ -1,6 +1,6 @@
 {
   "name": "seampact/codegen",
-  "description": "The framework-neutral PHP emitters shared by the seampact PHP targets: value types, enums, naming and refusals.",
+  "description": "The framework-neutral runtime that the generated code of the seampact PHP targets loads.",
   "type": "library",
   "license": "MIT",
   "keywords": ["generator", "php", "seampact", "api-contract", "openapi", "codegen"],

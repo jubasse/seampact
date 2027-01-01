@@ -1147,7 +1147,7 @@ fn case_mapping_of_non_ascii_letters_matches_ecmascript() {
 
 #[test]
 fn python_reserved_names_follow_the_one_x_generator() {
-    // `python/ir/src/seampact/ir/naming/python_reserved.py`: a keyword, a soft keyword and a
+    // The rule of the 1.x Python generator: a keyword, a soft keyword and a
     // builtin escape with a trailing `_`, by role; compared case-sensitively.
     let escaped = |segments: &[&str], role: Role| {
         id_of(&name(segments, role, None), Language::Python).expect("an identifier")

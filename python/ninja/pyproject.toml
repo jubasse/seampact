@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "seampact-ninja"
 version = "1.1.0"
-description = "Seampact target for Django Ninja: its generator and the placement runtime of the server code it generates."
+description = "Seampact target for Django Ninja: the placement runtime of the generated server code."
 keywords = ["django", "django-ninja", "pydantic", "server", "python", "seampact", "api-contract", "openapi", "codegen"]
 readme = "README.md"
 license = "MIT"

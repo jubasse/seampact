@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "seampact-drf"
 version = "1.1.0"
-description = "Seampact target for Django REST Framework: its generator and the runtime of the server code it generates."
+description = "Seampact target for Django REST Framework: the runtime of the generated server code."
 keywords = ["django", "django-rest-framework", "drf", "server", "python", "seampact", "api-contract", "openapi", "codegen"]
 readme = "README.md"
 license = "MIT"

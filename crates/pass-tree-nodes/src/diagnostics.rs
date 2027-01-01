@@ -174,9 +174,6 @@ impl TreeNodesRule {
 }
 
 /// Every rule id the half reports, read by the oracle's rule id registry.
-///
-/// The relationship rules are left out: the rule coverage file the registry is held against lists the
-/// rules of the TypeScript compiler, which has no relationships.
 pub const RULE_IDS: &[RuleId] = &[
     TreeNodesRule::CollectionSingular.rule_id(),
     TreeNodesRule::CollectionId.rule_id(),
@@ -232,6 +229,7 @@ pub const RULE_IDS: &[RuleId] = &[
     TreeNodesRule::FormatMerge.rule_id(),
     TreeNodesRule::FormatEach.rule_id(),
     TreeNodesRule::FormatMember.rule_id(),
+    TreeNodesRule::FormatRelationships.rule_id(),
     TreeNodesRule::TemplateSlot.rule_id(),
     TreeNodesRule::TemplateSyntax.rule_id(),
     TreeNodesRule::TemplateMerge.rule_id(),
@@ -251,6 +249,8 @@ pub const RULE_IDS: &[RuleId] = &[
     TreeNodesRule::RelayName.rule_id(),
     TreeNodesRule::RelayUnknown.rule_id(),
     TreeNodesRule::RelayDeclaration.rule_id(),
+    TreeNodesRule::RelationshipTarget.rule_id(),
+    TreeNodesRule::RelationshipField.rule_id(),
 ];
 
 /// What `treeNodesError` and `treeNodesWarning` build a diagnostic from.

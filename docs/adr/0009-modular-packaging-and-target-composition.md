@@ -142,7 +142,7 @@ A target maps the contract onto its framework's idiomatic mechanisms (A30): Nest
 - No 1.0 target needs an adapter or an authorization library to compile, boot or pass the HTTP suite (SM-8 = 0).
 - A server consumer installs one more package than its target and runtime helpers: the `hooks` package. It is small, has no dependency and carries no behaviour, and an app without an adapter may vendor its types instead (A40).
 - A bug in generated boundary behaviour is fixed by upgrading the target and regenerating, not by a runtime package update. This is the price of generated code that runs without seampact behaviour code.
-- Every Composer package needs its own read-only mirror (A19 names the three targets): `seampact/ir`, `seampact/hooks`, `seampact/laravel-spatie` and the signed-webhook helper of ADR 0013 need one too.
+- Every Composer package needs its own read-only mirror (A19 names the three targets): `seampact/compiler`, `seampact/hooks`, `seampact/laravel-spatie` and the signed-webhook helper of ADR 0013 need one too.
 
 ## Traceability
 

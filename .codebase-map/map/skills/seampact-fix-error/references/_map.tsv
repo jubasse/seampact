@@ -22,9 +22,9 @@ doc	skills/seampact-fix-error/references/bundle.md	##	Publishing it (`seampact b
 file	skills/seampact-fix-error/references/check.md	Page: https://jubasse.github.io/seampact/troubleshooting/check/
 doc	skills/seampact-fix-error/references/check.md	#	Check errors		generate
 file	skills/seampact-fix-error/references/cli.md	Page: https://jubasse.github.io/seampact/troubleshooting/cli/
-doc	skills/seampact-fix-error/references/cli.md	#	CLI errors		bundle compiler format generate ir lint
+doc	skills/seampact-fix-error/references/cli.md	#	CLI errors		bundle compiler format generate lint
 doc	skills/seampact-fix-error/references/cli.md	##	Commands		lint
-doc	skills/seampact-fix-error/references/cli.md	##	Compiler binary		compiler format generate ir
+doc	skills/seampact-fix-error/references/cli.md	##	Compiler binary		compiler format generate
 doc	skills/seampact-fix-error/references/cli.md	##	IR		
 doc	skills/seampact-fix-error/references/cli.md	##	Bundle command		bundle
 doc	skills/seampact-fix-error/references/cli.md	##	Next		generate
@@ -33,20 +33,20 @@ doc	skills/seampact-fix-error/references/config-root.md	#	Monorepo and OpenAPI e
 doc	skills/seampact-fix-error/references/config-root.md	##	Monorepo		
 doc	skills/seampact-fix-error/references/config-root.md	##	OpenAPI documents		openapi
 file	skills/seampact-fix-error/references/config.md	Page: https://jubasse.github.io/seampact/troubleshooting/config/
-doc	skills/seampact-fix-error/references/config.md	#	Config errors		ir
+doc	skills/seampact-fix-error/references/config.md	#	Config errors		compiler
 doc	skills/seampact-fix-error/references/config.md	##	The file		
 doc	skills/seampact-fix-error/references/config.md	##	Sources		
 doc	skills/seampact-fix-error/references/config.md	##	Targets and apis		
 doc	skills/seampact-fix-error/references/config.md	##	Output and artefacts		
-doc	skills/seampact-fix-error/references/config.md	##	Framework versions		ir
+doc	skills/seampact-fix-error/references/config.md	##	Framework versions		compiler
 file	skills/seampact-fix-error/references/generate.md	Page: https://jubasse.github.io/seampact/troubleshooting/generate/
-doc	skills/seampact-fix-error/references/generate.md	#	Generate errors		generate hooks ir openapi server-runtime
+doc	skills/seampact-fix-error/references/generate.md	#	Generate errors		compiler generate hooks openapi server-runtime
 doc	skills/seampact-fix-error/references/generate.md	##	Clients		
 doc	skills/seampact-fix-error/references/generate.md	##	Node servers		
 doc	skills/seampact-fix-error/references/generate.md	##	Every Node target		
 doc	skills/seampact-fix-error/references/generate.md	##	Spring Boot		
 doc	skills/seampact-fix-error/references/generate.md	##	PHP		
-doc	skills/seampact-fix-error/references/generate.md	##	Python		hooks ir
+doc	skills/seampact-fix-error/references/generate.md	##	Python		compiler hooks
 doc	skills/seampact-fix-error/references/generate.md	##	Spring Boot, PHP and Python		
 doc	skills/seampact-fix-error/references/generate.md	##	Every server		server-runtime
 doc	skills/seampact-fix-error/references/generate.md	##	OpenAPI documents		generate openapi

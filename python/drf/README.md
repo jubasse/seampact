@@ -1,6 +1,6 @@
 # seampact-drf
 
-Seampact target for Django REST Framework: its generator and the runtime of the server code it generates.
+Seampact target for Django REST Framework: the runtime of the generated server code.
 
 ```sh
 pip install "seampact-drf[generate]"
@@ -8,4 +8,4 @@ pip install "seampact-drf[generate]"
 
 Guide: https://jubasse.github.io/seampact/backend/drf/
 
-The seampact Django REST Framework target: the `seampact-drf` generator, found through the `seampact.generators` entry point, and the DRF runtime of the code it generates.
+Runtime only: the `seampact` binary writes the code, and the `generate` extra installs it.

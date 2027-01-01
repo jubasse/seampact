@@ -16,6 +16,7 @@ Install seampact from Packagist. `seampact/hooks` comes with it.
 
 ```sh
 composer require seampact/laravel
+composer require --dev seampact/compiler
 ```
 
 In `seampact.config.yaml`, add one entry per api:

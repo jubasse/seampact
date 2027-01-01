@@ -887,6 +887,7 @@
   "seampact/tree/format-refinement": [
     "rules/tree-format-refinement"
   ],
+  "seampact/tree/format-relationships": [],
   "seampact/tree/format-type": [
     "converted/tree.schemas/schemas/a-format-email-is-refused-format-type",
     "converted/tree.schemas/schemas/a-named-format-beside-a-type-is-refused",
@@ -1109,6 +1110,8 @@
     "converted/tree.schemas/schemas/a-type-string-minimum-1-is-refused-refinement",
     "rules/tree-refinement-type"
   ],
+  "seampact/tree/relationship-field": [],
+  "seampact/tree/relationship-target": [],
   "seampact/tree/relay-declaration": [
     "rules/tree-relay-declaration"
   ],

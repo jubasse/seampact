@@ -1,6 +1,6 @@
 # seampact/codegen
 
-The framework-neutral PHP emitters shared by the seampact PHP targets: value types, enums, naming and refusals.
+The framework-neutral runtime that the generated code of the seampact PHP targets loads.
 
 ```sh
 composer require seampact/codegen
@@ -8,6 +8,6 @@ composer require seampact/codegen
 
 Guide: https://jubasse.github.io/seampact/concepts/packages/
 
-The framework-neutral PHP emitters the PHP targets share: value types, enums, naming, refusals and the golden tree.
+Runtime only: the code is written by the `seampact` binary.
 
 Part of [seampact](https://github.com/jubasse/seampact). Documentation: https://jubasse.github.io/seampact/

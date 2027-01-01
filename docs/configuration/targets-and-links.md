@@ -111,7 +111,7 @@ The Python targets take `rules`, `responses`, `frameworkEtag`, `catchAll`, and `
 
 Versions: FastAPI 0.162 or later is named by minor (`allowUntested: [fastapi@0.163]`). Django, DRF and Ninja are named by major (`allowUntested: [django@7]`, `allowUntested: [django-ninja@2]`). The guides list what is tested: [FastAPI](../backend/fastapi.md#versions), [Django REST Framework](../backend/drf.md#versions), [Django Ninja](../backend/ninja.md#versions).
 
-A `path` source and the OpenAPI documents need the compiler: install `seampact-ir[compiler]` or the binary, see [install the compiler](../getting-started/install-other-ecosystems.md#the-compiler-binary) and [PyPI](../getting-started/install-other-ecosystems.md#pypi).
+A `path` source and the OpenAPI documents need the compiler: the `generate` extra installs it (see [PyPI](../getting-started/install-other-ecosystems.md#pypi)), or take [the binary](../getting-started/install-other-ecosystems.md#the-compiler-binary).
 
 ## Next
 

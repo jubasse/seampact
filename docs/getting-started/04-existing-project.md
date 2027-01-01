@@ -228,7 +228,7 @@ The Spring context fails to start, and the build log lists every problem.
 <details>
 <summary>PHP: Laravel</summary>
 
-Follow [Set up](../backend/laravel.md#set-up) of the Laravel guide to install it, then add to `seampact.config.yaml`: `composer require seampact/laravel` and one entry with `use: laravel` and `api: shop`.
+Follow [Set up](../backend/laravel.md#set-up) of the Laravel guide to install it, then add to `seampact.config.yaml`: `composer require seampact/laravel`, `composer require --dev seampact/compiler` and one entry with `use: laravel` and `api: shop`.
 
 Generate, then commit the files. See [Write a handler](../backend/laravel.md#write-a-handler). List the generated provider and call `Route::seampact('shop')` once ([Wire it in](../backend/laravel.md#wire-it-in)).
 
@@ -239,7 +239,7 @@ The app refuses to boot, and the message lists every problem.
 <details>
 <summary>PHP: Symfony</summary>
 
-Follow [Set up](../backend/symfony.md#set-up) of the Symfony guide to install it, then add to `seampact.config.yaml`: `composer require seampact/symfony` and one entry with `use: symfony` and `api: shop`.
+Follow [Set up](../backend/symfony.md#set-up) of the Symfony guide to install it, then add to `seampact.config.yaml`: `composer require seampact/symfony`, `composer require --dev seampact/compiler` and one entry with `use: symfony` and `api: shop`.
 
 Generate, then commit the files. See [Write a handler](../backend/symfony.md#write-a-handler). List the api's bundle and import its routes ([Wire it in](../backend/symfony.md#wire-it-in)).
 
@@ -250,7 +250,7 @@ The app refuses to boot, and the message lists every problem.
 <details>
 <summary>PHP: API Platform</summary>
 
-Follow [Set up](../backend/api-platform.md#set-up) of the API Platform guide to install it (`composer require seampact/api-platform api-platform/symfony`), then add to `seampact.config.yaml` one entry with `use: api-platform` and `api: shop`.
+Follow [Set up](../backend/api-platform.md#set-up) of the API Platform guide to install it (`composer require seampact/api-platform api-platform/symfony` and `composer require --dev seampact/compiler`), then add to `seampact.config.yaml` one entry with `use: api-platform` and `api: shop`.
 
 Generate, then commit the files. See [Write a handler](../backend/api-platform.md#write-a-handler). List the api's bundle and let API Platform read the generated resources ([Wire it in](../backend/api-platform.md#wire-it-in)).
 

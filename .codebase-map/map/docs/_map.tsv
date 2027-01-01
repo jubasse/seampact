@@ -41,9 +41,9 @@ doc	docs/roadmap.md	##	2.0.0: the core in Rust		compiler diff lint openapi
 doc	docs/roadmap.md	##	After 2.0.0		
 doc	docs/roadmap.md	##	Later		
 file	docs/supported-versions.md	Use this page to check that your framework version works, and to know what happens when its maintainers drop it.
-doc	docs/supported-versions.md	#	Supported versions		generate ir
-doc	docs/supported-versions.md	##	Supported stacks		ir
-doc	docs/supported-versions.md	###	Servers		ir
+doc	docs/supported-versions.md	#	Supported versions		compiler generate
+doc	docs/supported-versions.md	##	Supported stacks		compiler generate
+doc	docs/supported-versions.md	###	Servers		compiler generate
 doc	docs/supported-versions.md	###	Clients		
 doc	docs/supported-versions.md	##	The rule		generate
 doc	docs/supported-versions.md	##	Dependencies of the framework		

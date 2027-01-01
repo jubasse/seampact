@@ -8,6 +8,7 @@ Page: https://jubasse.github.io/seampact/backend/api-platform/
 
 ```sh
 composer require seampact/api-platform api-platform/symfony
+composer require --dev seampact/compiler
 ```
 
 In `seampact.config.yaml`, use the target for each api:
