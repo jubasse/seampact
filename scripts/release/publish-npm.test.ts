@@ -1,11 +1,14 @@
-import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFile, execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
+import { promisify } from "node:util";
 import { afterEach, describe, expect, it } from "vitest";
+import { publishedPackageNames } from "./npm-versions.ts";
 import { type PublishOutcome, publishInOrder, publishPlan } from "./publish-npm.ts";
 import { RateLimitWait, retryAfterMilliseconds } from "./rate-limit-wait.ts";
+import { repositoryRoot } from "./release-cli.ts";
 import { manifestTarballs, type Tarball, tarballManifest } from "./tarball-manifest.ts";
 
 const VERSION = "1.2.3";
@@ -272,6 +275,155 @@ describe("the tarballs a publish takes", () => {
       "nameless.tgz: its package/package.json has no string name and version",
     );
   });
+});
+
+const run = promisify(execFile);
+
+// The packument of each package of the release named in [latestByName], holding that `latest` and no version of the run.
+const packumentsWithLatest = (latestByName: Readonly<Record<string, string>>) =>
+  new Map<string, unknown>(
+    Object.entries(latestByName).map(([name, latest]) => [
+      `/${name.replace("/", "%2f")}`,
+      { "dist-tags": { latest }, versions: {} },
+    ]),
+  );
+
+// Runs the command on a whole release at the version, with an `npm` that writes its arguments and publishes nothing,
+// and returns what the command gave and the arguments of each call, without the tarball.
+async function capturedRun(
+  version: string,
+  options: readonly string[],
+  packuments: ReadonlyMap<string, unknown> = new Map(),
+) {
+  const directory = temporaryDirectory("release-publish-");
+  const tools = temporaryDirectory("release-npm-");
+  const calls = join(tools, "calls.txt");
+  const manifestFile = join(tools, "manifest.json");
+  const files = publishedPackageNames(repositoryRoot(undefined)).map((name) =>
+    writeTarball(directory, name, version),
+  );
+
+  writeFileSync(manifestFile, JSON.stringify(tarballManifest(directory, files)));
+  writeFileSync(join(tools, "npm"), `#!/bin/sh\nprintf '%s\\n' "$*" >> '${calls}'\n`, {
+    mode: 0o755,
+  });
+
+  const url = await registry(packuments);
+
+  const outcome = await run(
+    process.execPath,
+    [
+      join(import.meta.dirname, "publish-npm.ts"),
+      directory,
+      ...["--manifest", manifestFile, "--version", version, "--registry", url, ...options],
+    ],
+    { env: { ...process.env, PATH: `${tools}${delimiter}${process.env.PATH ?? ""}` } },
+  ).then(
+    () => ({ failure: undefined }),
+    (error: { stderr: string }) => ({ failure: error.stderr }),
+  );
+
+  const publishes = existsSync(calls)
+    ? readFileSync(calls, "utf8")
+        .trimEnd()
+        .split("\n")
+        .map((call) =>
+          call
+            .replace(`${directory}/`, "")
+            .replace(/ \S+\.tgz /, " <tarball> ")
+            .replace(url, "<registry>"),
+        )
+    : [];
+
+  return { ...outcome, publishes, packageCount: files.length };
+}
+
+async function capturedPublishes(
+  version: string,
+  options: readonly string[],
+  packuments?: ReadonlyMap<string, unknown>,
+): Promise<string[]> {
+  const { failure, publishes, packageCount } = await capturedRun(version, options, packuments);
+
+  expect(failure).toBeUndefined();
+  expect(publishes).toHaveLength(packageCount);
+
+  return publishes;
+}
+
+describe("the command a publish runs", () => {
+  const PUBLISH = "publish <tarball> --access public --registry <registry>";
+
+  it("puts a release candidate under the tag `next`, for every package", async () => {
+    const publishes = await capturedPublishes("0.1.0-rc.1", []);
+
+    expect(new Set(publishes)).toEqual(new Set([`${PUBLISH} --tag next`]));
+  });
+
+  it("puts a release under the tag `latest`, for every package, with the provenance asked for", async () => {
+    const publishes = await capturedPublishes("0.1.0", ["--provenance"]);
+
+    expect(new Set(publishes)).toEqual(new Set([`${PUBLISH} --tag latest --provenance`]));
+  });
+
+  it("puts a release under `latest` when no package's `latest` is higher, a candidate of it included", async () => {
+    const publishes = await capturedPublishes(
+      "0.10.0",
+      [],
+      packumentsWithLatest({ "@seampact/cli": "0.9.1", "@seampact/spec": "0.10.0-rc.1" }),
+    );
+
+    expect(new Set(publishes)).toEqual(new Set([`${PUBLISH} --tag latest`]));
+  });
+
+  it("stops before publishing anything when a package's `latest` is higher, naming it and the option", async () => {
+    const { failure, publishes } = await capturedRun(
+      "0.1.5",
+      [],
+      packumentsWithLatest({ "@seampact/cli": "0.1.4", "@seampact/spec": "2.0.0-alpha.1" }),
+    );
+
+    expect(publishes).toEqual([]);
+    expect(failure).toContain("@seampact/spec is at 2.0.0-alpha.1");
+    expect(failure).not.toContain("@seampact/cli is at");
+    expect(failure).toContain("--tag <name>");
+  });
+
+  it("stops before publishing anything on a `latest` it cannot compare", async () => {
+    const { failure, publishes } = await capturedRun(
+      "0.1.0",
+      [],
+      packumentsWithLatest({ "@seampact/spec": "newest" }),
+    );
+
+    expect(publishes).toEqual([]);
+    expect(failure).toContain('"newest"');
+    expect(failure).toContain("--tag <name>");
+  });
+
+  it.each([
+    ["0.1.0", "latest"],
+    ["0.1.5", "release-0.1"],
+    ["0.1.0-rc.1", "vnext"],
+  ])("puts %s under the tag given, `%s`, for every package", async (version, tag) => {
+    const publishes = await capturedPublishes(
+      version,
+      ["--tag", tag],
+      packumentsWithLatest({ "@seampact/spec": "1.1.0" }),
+    );
+
+    expect(new Set(publishes)).toEqual(new Set([`${PUBLISH} --tag ${tag}`]));
+  });
+
+  it.each(["0.1", "v0.1", "v1", "1.x", "x", "X.2", "*", "^1", ">=1", ""])(
+    "refuses the tag `%s`, which npm reads as a version range or not at all",
+    async (tag) => {
+      const { failure, publishes } = await capturedRun("0.1.0", [`--tag=${tag}`]);
+
+      expect(publishes).toEqual([]);
+      expect(failure).toContain(`--tag "${tag}" is not a tag name`);
+    },
+  );
 });
 
 // A wait of 10 then 20 milliseconds and so on, [total] in all, that records each pause instead of sleeping.

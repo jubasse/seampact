@@ -28,9 +28,18 @@ export function writeVersionEdit(root: string, edit: VersionEdit): void {
   writeFileSync(path, usesCrlf ? edit.after.replaceAll("\n", CRLF) : edit.after);
 }
 
+/** Throws when the stamp would read [field] from a second line, which it would leave at the old version. */
+export function refuseRepeatedLine(file: string, text: string, line: RegExp, field: string): void {
+  if ([...text.matchAll(new RegExp(line.source, `${line.flags}g`))].length > 1)
+    throw new ReleaseError(
+      `${file} spells ${field} twice or more, on lines the stamp reads (${line.source}): keep one`,
+    );
+}
+
 /**
  * The edit of the one version a file spells in a known line: `line` captures the text before the version, the
- * version and the text after it. A missing file or line throws, naming what the stamp looks for.
+ * version and the text after it. A missing file or line, or a line written twice, throws, naming what the stamp
+ * looks for.
  */
 export function lineVersionEdit(
   root: string,
@@ -65,6 +74,8 @@ export function fieldsVersionEdit(
   const changes: string[] = [];
 
   for (const { line, field } of fields) {
+    refuseRepeatedLine(file, before, line, field);
+
     const current = line.exec(after);
 
     if (current === null)

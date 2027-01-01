@@ -3,7 +3,12 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { ReleaseError } from "./release-version.ts";
-import { lineVersionEdit, readRepositoryFile, type VersionEdit } from "./version-edit.ts";
+import {
+  lineVersionEdit,
+  readRepositoryFile,
+  refuseRepeatedLine,
+  type VersionEdit,
+} from "./version-edit.ts";
 
 export const GRADLE_PROPERTIES = "jvm/gradle.properties";
 const CONSUMER_MAVEN_BUILD = "scripts/consumers/targets/spring-boot/maven/pom.xml";
@@ -31,6 +36,9 @@ function gradlePropertiesEdits(root: string, version: string): VersionEdit[] {
     );
 
   const before = readRepositoryFile(root, GRADLE_PROPERTIES);
+
+  refuseRepeatedLine(GRADLE_PROPERTIES, before, VERSION_LINE, "`version`");
+
   const current = VERSION_LINE.exec(before);
 
   if (current === null) {

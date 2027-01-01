@@ -1,10 +1,12 @@
-// Every version edit of a release, across npm, changesets, the packs, the runtime constants, the JVM, Python, the
-// generator version of the committed goldens and the install snippets of the docs.
-// Composer needs none: sibling constraints are `self.version`, and the mirror tag gives the version. The stamp writes these edits; the version
-// check fails on any.
+// Every version edit of a release, across npm, changesets, Cargo (manifests and locks), Go, the packs, the runtime
+// constants, the JVM, Python, the generator version of the committed goldens and the install snippets of the docs.
+// Composer needs none: sibling constraints are `self.version`, and the mirror tag gives the version. The stamp writes
+// these edits; the version check fails on any.
+import { cargoVersionEdits } from "./cargo-versions.ts";
 import { changesetAccessEdit } from "./changeset-access.ts";
 import { docsVersionEdits } from "./docs-versions.ts";
 import { generatedVersionEdits } from "./generated-versions.ts";
+import { goVersionEdit } from "./go-versions.ts";
 import { jvmVersionEdits } from "./jvm-versions.ts";
 import { npmVersionEdits } from "./npm-versions.ts";
 import { packVersionEdits } from "./pack-versions.ts";
@@ -16,11 +18,17 @@ export function releaseVersionEdits(root: string, version: string): VersionEdit[
   return [
     ...npmVersionEdits(root, version),
     changesetAccessEdit(root),
+    ...cargoVersionEdits(root, version),
+    goVersionEdit(root, version),
     ...versionFileEdits(root, version),
   ];
 }
 
-/** The version fields outside the npm manifests and the changesets config, which the package rules read themselves. */
+/**
+ * The version fields the package rules hold to the version of the npm packages. The rules read the npm manifests and
+ * the changesets config themselves; the crates and the Go module are at a version of their own until the first stamp
+ * that writes them.
+ */
 export function versionFileEdits(root: string, version: string): VersionEdit[] {
   return [
     ...packVersionEdits(root, version),

@@ -13,7 +13,8 @@ if [ $# -lt 3 ] || [ $# -gt 4 ]; then
 fi
 
 bundled="$1"
-version="$2"
+# A release candidate as PEP 440 spells it, 0.1.0rc1 for 0.1.0-rc.1: the spelling uv lists.
+version="${2/-rc./rc}"
 work="$3"
 local_index="${4:-}"
 here="$(cd "$(dirname "$0")" && pwd)"

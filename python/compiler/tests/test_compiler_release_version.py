@@ -25,6 +25,15 @@ def test_a_call_at_the_stamped_version_carries_it(tmp_path: Path) -> None:
     assert release_version(_checkout(tmp_path, "1.2.0"), "1.2.0") == "1.2.0"
 
 
+def test_a_call_at_a_release_candidate_finds_the_compiler_in_its_pep_440_spelling(tmp_path: Path) -> None:
+    assert release_version(_checkout(tmp_path, "0.1.0rc1"), "0.1.0-rc.1") == "0.1.0-rc.1"
+
+
+def test_a_call_at_another_release_candidate_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(ReleaseVersionError, match=re.escape("is at 0.1.0rc1")):
+        release_version(_checkout(tmp_path, "0.1.0rc1"), "0.1.0-rc.2")
+
+
 def test_a_call_on_an_unstamped_compiler_is_refused(tmp_path: Path) -> None:
     with pytest.raises(ReleaseVersionError, match=re.escape("is at 0.0.0")):
         release_version(_checkout(tmp_path, "0.0.0"), "1.2.0")

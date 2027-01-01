@@ -1,9 +1,11 @@
 // The Python side of the stamp: the `project.version` of every `python/*/pyproject.toml`, each requirement on
 // another seampact distribution pinned `==<version>`, and the members' versions in `python/uv.lock`, so
-// `uv sync --locked` still accepts the lock. Line edits, not a TOML rewrite, so the files keep their comments.
+// `uv sync --locked` still accepts the lock. All three hold the PEP 440 spelling, the one uv writes back into the
+// lock. Line edits, not a TOML rewrite, so the files keep their comments.
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { ReleaseError } from "./release-version.ts";
+import { pythonVersion, ReleaseError } from "./release-version.ts";
+import { openedTomlTable } from "./toml-table.ts";
 import { readRepositoryFile, type VersionEdit } from "./version-edit.ts";
 
 const PYTHON_DIRECTORY = "python";
@@ -11,7 +13,6 @@ const PYPROJECT = "pyproject.toml";
 
 export const UV_LOCK = "python/uv.lock";
 
-const TABLE_HEADER = /^\s*\[\[?([^\]]+)\]\]?\s*(?:#.*)?$/;
 const PROJECT_TABLE = "project";
 const OPTIONAL_DEPENDENCIES_TABLE = "project.optional-dependencies";
 const NAME_LINE = /^name\s*=\s*"([^"]*)"/;
@@ -34,7 +35,8 @@ export interface Project {
   readonly name: string;
 }
 
-export function pythonVersionEdits(root: string, version: string): VersionEdit[] {
+export function pythonVersionEdits(root: string, releaseVersion: string): VersionEdit[] {
+  const version = pythonVersion(releaseVersion);
   const projects = pythonProjects(root);
   const memberNames = new Set(projects.map((project) => normalizedName(project.name)));
 
@@ -67,7 +69,7 @@ function projectName(file: string, text: string): string {
   let table = "";
 
   for (const line of text.split("\n")) {
-    table = TABLE_HEADER.exec(line)?.[1]?.trim() ?? table;
+    table = openedTomlTable(line) ?? table;
 
     const name = table === PROJECT_TABLE ? NAME_LINE.exec(line)?.[1] : undefined;
 
@@ -93,10 +95,10 @@ function projectEdit(
   let versionFound = false;
 
   const lines = project.text.split("\n").map((line) => {
-    const header = TABLE_HEADER.exec(line);
+    const openedTable = openedTomlTable(line);
 
-    if (header) {
-      table = header[1]?.trim() ?? "";
+    if (openedTable !== undefined) {
+      table = openedTable;
       inDependencies = false;
 
       return line;

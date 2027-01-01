@@ -1,5 +1,5 @@
-"""The version check of a release build: `seampact-compiler` is at the release version. Prints the version the wheels
-carry.
+"""The version check of a release build: `seampact-compiler` is at the release version. Prints the release version, or
+outside a call the version the compiler's project carries.
 
     python3 release_version.py <repository root> [--release <the release version of a call>]
 """
@@ -31,13 +31,18 @@ def release_version(repository: Path, release: str | None) -> str:
             "names an output that exists."
         )
 
-    if release != compiler_version:
+    if _python_spelling(release) != compiler_version:
         raise ReleaseVersionError(
             f"The release is {release}, but {COMPILER_PROJECT} is at {compiler_version}: call this workflow on the "
             "commit that stamps the release version."
         )
 
     return release
+
+
+def _python_spelling(release: str) -> str:
+    """`0.1.0rc1` for `0.1.0-rc.1`: the stamp writes a release candidate as PEP 440 spells it in a `pyproject.toml`."""
+    return release.replace("-rc.", "rc")
 
 
 def _compiler_version(pyproject: Path) -> str:

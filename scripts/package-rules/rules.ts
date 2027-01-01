@@ -13,7 +13,12 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, posix } from "node:path";
 import { PUBLISHED_PACKAGES } from "../release/npm-versions.ts";
-import { DEVELOPMENT_VERSION, isReleaseVersion, ReleaseError } from "../release/release-version.ts";
+import {
+  DEVELOPMENT_VERSION,
+  isReleaseVersion,
+  RELEASE_VERSION_FORM,
+  ReleaseError,
+} from "../release/release-version.ts";
 import type { VersionEdit } from "../release/version-edit.ts";
 import { pendingVersionChanges, versionFileEdits } from "../release/version-plan.ts";
 import { packageDirectories } from "../workspace/index.ts";
@@ -331,7 +336,7 @@ function treeMode(
     out.push({
       file: p.file,
       rule: "namespaces",
-      message: `a published package is at ${DEVELOPMENT_VERSION} or at a release version MAJOR.MINOR.PATCH, not ${JSON.stringify(p.json.version)}`,
+      message: `a published package is at ${DEVELOPMENT_VERSION} or at a release version ${RELEASE_VERSION_FORM}, not ${JSON.stringify(p.json.version)}`,
     });
   }
 
