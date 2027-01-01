@@ -477,6 +477,29 @@ describe("the release stamp", () => {
     );
   });
 
+  it("refuses a version line written twice, by file", () => {
+    const duplicates: readonly [file: string, text: string][] = [
+      ["go/seampact/version.go", `${GO_VERSION}const Version = "1.0.0"\n`],
+      ["jvm/gradle.properties", "version=1.0.0\nversion=1.0.0\n"],
+      ["Cargo.toml", CARGO_WORKSPACE.replace("rust-version", 'version = "2.0.0"\nrust-version')],
+      [
+        "Cargo.toml",
+        CARGO_WORKSPACE.replace(
+          "similar =",
+          'seampact-ir = { path = "crates/ir", version = "=2.0.0" }\nsimilar =',
+        ),
+      ],
+    ];
+
+    for (const [file, text] of duplicates) {
+      const root = developmentTree();
+
+      writeTreeFile(root, file, text);
+
+      expect(() => releaseVersionEdits(root, RELEASE), file).toThrow(new RegExp(`^${file}.*twice`));
+    }
+  });
+
   it("writes the Version of the Go module, and that constant only", () => {
     const root = developmentTree();
 

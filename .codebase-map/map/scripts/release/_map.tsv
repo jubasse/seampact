@@ -28,6 +28,7 @@ sym	scripts/release/cargo-versions.ts	manifestEdit	function	private	2
 sym	scripts/release/cargo-versions.ts	refuseCrateTable	function	private	2	
 sym	scripts/release/cargo-versions.ts	stampedLine	function	private	3	The line at the version; `onChange` takes the version it held when that is another one.
 sym	scripts/release/cargo-versions.ts	unreadableCrate	function	private	3	
+sym	scripts/release/cargo-versions.ts	writtenTwice	function	private	3	
 file	scripts/release/changeset-access.ts	The changesets side of the stamp: `access` turns "public" in `.changeset/config.json`, the form the package rules expect of a stamped rel...
 sym	scripts/release/changeset-access.ts	ACCESS_MEMBER	constant	private		
 sym	scripts/release/changeset-access.ts	CHANGESET_CONFIG	constant	export		
@@ -246,8 +247,9 @@ sym	scripts/release/version-edit.ts	VersionField	interface	export		One version a
 sym	scripts/release/version-edit.ts	fieldsVersionEdit	function	export	2	The edit of several versions one file spells, each in its own known line.
 sym	scripts/release/version-edit.ts	lineVersionEdit	function	export		The edit of the one version a file spells in a known line: `line` captures the text before the version, the version and the text after it.
 sym	scripts/release/version-edit.ts	readRepositoryFile	function	export		The file's text with LF line endings, so the stamp's patterns read a Windows checkout as on Linux.
+sym	scripts/release/version-edit.ts	refuseRepeatedLine	function	export		Throws when the stamp would read [field] from a second line, which it would leave at the old version.
 sym	scripts/release/version-edit.ts	writeVersionEdit	function	export		Writes the edit's text in the line endings the file has on disk.
-file	scripts/release/version-plan.ts	Every version edit of a release, across npm, changesets, Cargo, Go, the packs, the runtime constants, the JVM, Python, the generator vers...
+file	scripts/release/version-plan.ts	Every version edit of a release, across npm, changesets, Cargo (manifests and locks), Go, the packs, the runtime constants, the JVM, Pyth...
 sym	scripts/release/version-plan.ts	pendingVersionChanges	function	export		One line per change, `<file>: <change>`, for the files not at the version yet.
 sym	scripts/release/version-plan.ts	releaseVersionEdits	function	export		
 sym	scripts/release/version-plan.ts	versionFileEdits	function	export	2	The version fields the package rules hold to the version of the npm packages.

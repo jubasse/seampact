@@ -1,7 +1,7 @@
-// Every version edit of a release, across npm, changesets, Cargo, Go, the packs, the runtime constants, the JVM,
-// Python, the generator version of the committed goldens and the install snippets of the docs.
-// Composer needs none: sibling constraints are `self.version`, and the mirror tag gives the version. The stamp writes these edits; the version
-// check fails on any.
+// Every version edit of a release, across npm, changesets, Cargo (manifests and locks), Go, the packs, the runtime
+// constants, the JVM, Python, the generator version of the committed goldens and the install snippets of the docs.
+// Composer needs none: sibling constraints are `self.version`, and the mirror tag gives the version. The stamp writes
+// these edits; the version check fails on any.
 import { cargoVersionEdits } from "./cargo-versions.ts";
 import { changesetAccessEdit } from "./changeset-access.ts";
 import { docsVersionEdits } from "./docs-versions.ts";

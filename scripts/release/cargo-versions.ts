@@ -49,7 +49,7 @@ function manifestEdit(root: string, file: string, version: string): ManifestEdit
   const changes: string[] = [];
   let table = "";
   let inheritedVersion: string | undefined;
-  let crateFound = false;
+  const requiredCrates = new Set<string>();
 
   const lines = before.split("\n").map((line) => {
     const opened = openedTomlTable(line);
@@ -64,6 +64,8 @@ function manifestEdit(root: string, file: string, version: string): ManifestEdit
     const packageVersion = table === PACKAGE_TABLE ? PACKAGE_VERSION.exec(line)?.[2] : undefined;
 
     if (packageVersion !== undefined) {
+      if (inheritedVersion !== undefined) throw writtenTwice(file, `version in [${PACKAGE_TABLE}]`);
+
       inheritedVersion = packageVersion;
 
       return stampedLine(line, PACKAGE_VERSION, version, (written) =>
@@ -77,7 +79,9 @@ function manifestEdit(root: string, file: string, version: string): ManifestEdit
 
     if (!(CRATE_PATH.test(line) && CRATE_VERSION.test(line))) throw unreadableCrate(file, crate);
 
-    crateFound = true;
+    if (requiredCrates.has(crate)) throw writtenTwice(file, crate);
+
+    requiredCrates.add(crate);
 
     return stampedLine(line, CRATE_VERSION, version, (written) =>
       changes.push(`${crate} is required at "${written}", not "${version}"`),
@@ -89,7 +93,7 @@ function manifestEdit(root: string, file: string, version: string): ManifestEdit
       `${file} has no \`version\` line in [${PACKAGE_TABLE}]: give its crates their version there`,
     );
 
-  if (!crateFound)
+  if (requiredCrates.size === 0)
     throw new ReleaseError(
       `${file} has no seampact crate in [${DEPENDENCIES_TABLE}]: the stamp writes the version of each one there`,
     );
@@ -147,6 +151,10 @@ function lockEdit(
     );
 
   return { file, before, after, changes };
+}
+
+function writtenTwice(file: string, line: string): ReleaseError {
+  return new ReleaseError(`${file} spells ${line} twice or more: keep one`);
 }
 
 /** The line at the version; `onChange` takes the version it held when that is another one. */
