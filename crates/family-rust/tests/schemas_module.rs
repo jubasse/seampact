@@ -19,7 +19,7 @@ use seampact_plan::server_forms::Refusals;
 use seampact_target::{Refusal, TargetId};
 use seampact_target_testing::agreement::TableRow;
 use seampact_target_testing::{
-    TestResult, add_declaration, add_enum, add_object, add_schema, agreement,
+    TestResult, add_declaration, add_enum, add_object, add_paging_positions, add_schema, agreement,
     answer_every_written_form, assert_succeeds, cargo, cargo_doc, check_format,
     contract_with_every_form_and_length, copy_rust_lock_file, json_at_mut, operation_mut, property,
     push, reference, reference_ir, reference_ir_with, reject_stripped_fields, text, with_members,
@@ -196,55 +196,6 @@ fn refused_by_both_modules(ir: &ContractIr) -> TestResult<Vec<(String, String)>>
             )
         })
         .collect())
-}
-
-/// A slot template of a paging style.
-fn slot(name: &str) -> Value {
-    json!({ "kind": "slot", "slot": name, "path": [] })
-}
-
-/// The paging contract, with a style of each position and every part a style writes beside its body.
-fn paged_ir() -> TestResult<ContractIr> {
-    reference_ir_with("tasksPaging", |document| {
-        let request = json!([
-            { "in": "query", "name": "since", "role": "offset" },
-            { "in": "query", "name": "limit", "role": "limit" },
-        ]);
-        let offset = with_members(
-            json_at_mut(document, "/pagings/cappedPages")?.clone(),
-            &json!({ "id": "skipped", "position": "offset", "request": request }),
-        );
-
-        let pagings = json_at_mut(document, "/pagings")?;
-
-        *pagings = with_members(pagings.clone(), &json!({ "skipped": offset }));
-        *json_at_mut(operation_mut(document, "listEvents")?, "/paging/style")? = json!("skipped");
-
-        let capped = json_at_mut(document, "/pagings/cappedPages")?;
-        let links = ["self", "first", "previous", "next", "last"]
-            .map(|role| json!({ "rel": role, "role": role }));
-
-        *json_at_mut(capped, "/handlerResult")? = json!(["total", "more"]);
-        *json_at_mut(capped, "/response/headers")? =
-            json!([{ "name": "X-Total", "value": slot("total") }]);
-        *json_at_mut(capped, "/response/links")? = json!(links);
-
-        let changes = json_at_mut(document, "/pagings/changes")?;
-
-        *json_at_mut(changes, "/absent")? = json!("null");
-        *json_at_mut(changes, "/response/meta")? =
-            json!([{ "name": "shown", "value": slot("limit") }]);
-        push(
-            changes,
-            "/response/body/members",
-            json!({ "name": { "kind": "text", "text": "meta" }, "value": slot("meta") }),
-        )?;
-
-        *json_at_mut(document, "/pagings/stripeList/handlerResult")? =
-            json!(["nextCursor", "previousCursor", "more"]);
-
-        Ok(())
-    })
 }
 
 /// The reference contract, whose list of tasks keeps a member of each item behind a right.
@@ -464,7 +415,11 @@ fn the_schemas_compile_and_keep_the_contract_s_json() -> TestResult {
     let root = crate_with(&every_form, &agreed, &with_guest, &table_rows)?;
 
     write_tables(&root, &every_form_ir, &with_guest_ir)?;
-    write_pages(&root, "paged", &printed_page_modules(&paged_ir()?)?)?;
+    write_pages(
+        &root,
+        "paged",
+        &printed_page_modules(&reference_ir_with("tasksPaging", add_paging_positions)?)?,
+    )?;
     write_pages(
         &root,
         "restricted",
@@ -1679,7 +1634,8 @@ fn item_until<'text>(written: &'text str, start: &str, end: &str) -> TestResult<
 
 #[test]
 fn a_page_is_a_struct_of_its_items_and_of_what_its_handler_knows() -> TestResult {
-    let (operations, _) = printed_operations(&paged_ir()?)?;
+    let (operations, _) =
+        printed_operations(&reference_ir_with("tasksPaging", add_paging_positions)?)?;
 
     for (start, expected) in [
         (
@@ -1710,7 +1666,8 @@ fn a_page_is_a_struct_of_its_items_and_of_what_its_handler_knows() -> TestResult
 
 #[test]
 fn the_reply_of_a_page_is_rendered_from_its_table() -> TestResult {
-    let (operations, _) = printed_operations(&paged_ir()?)?;
+    let (operations, _) =
+        printed_operations(&reference_ir_with("tasksPaging", add_paging_positions)?)?;
     let reply = item_until(&operations, "impl ListNotesResult {", "\n}\n")?;
 
     assert!(
@@ -1758,7 +1715,7 @@ fn the_items_of_a_page_are_restricted_as_those_of_a_list() -> TestResult {
 
 #[test]
 fn each_position_of_a_page_has_its_table() -> TestResult {
-    let (contract, _) = printed_contract(&paged_ir()?)?;
+    let (contract, _) = printed_contract(&reference_ir_with("tasksPaging", add_paging_positions)?)?;
 
     for (name, position) in [
         ("LIST_CAPPED_PAGE", "PagePosition::Page,\n        \"page\","),
@@ -1798,7 +1755,7 @@ fn each_position_of_a_page_has_its_table() -> TestResult {
 
 #[test]
 fn a_page_table_holds_the_headers_links_and_meta_of_its_style() -> TestResult {
-    let (contract, _) = printed_contract(&paged_ir()?)?;
+    let (contract, _) = printed_contract(&reference_ir_with("tasksPaging", add_paging_positions)?)?;
     let capped = page_table(&contract, "LIST_CAPPED_PAGE")?;
     let changes = page_table(&contract, "LIST_CHANGES_PAGE")?;
 

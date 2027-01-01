@@ -1,7 +1,7 @@
 //! Compiled by `router_module.rs` beside the generated modules: an app whose hooks resolve scopes and decide
 //! rights and rules, and whose store keeps the replies of its idempotent operations.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::BTreeMap;
 use std::error::Error;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -11,8 +11,7 @@ use axum::body::{Body, to_bytes};
 use axum::http::{HeaderMap, Request};
 use seampact_axum::Options;
 use seampact_runtime::{
-    Authentication, BoxError, ClaimId, Decision, FieldDirection, IdempotencyBegin,
-    IdempotencyClaim, IdempotencyStore, Purpose, RequestPart, ScopeResolution, StoredReply,
+    Authentication, Decision, FieldDirection, Purpose, RequestPart, ScopeResolution,
     ThrottleBucket, UnexpectedError, Violation,
 };
 use serde_json::{Value, json};
@@ -27,6 +26,10 @@ use served_api::guarded::schemas::{
 };
 use tokio::sync::Notify;
 use tower::ServiceExt;
+
+mod store;
+
+use store::{MemoryStore, add, copy_of};
 
 const CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-000000000001";
 const HIDDEN_CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-0000000000ff";
@@ -82,69 +85,6 @@ struct Shared {
 
 struct App {
     shared: Arc<Shared>,
-}
-
-/// Adds `item` to a list the test reads later.
-fn add<Item>(list: &Mutex<Vec<Item>>, item: Item) {
-    if let Ok(mut items) = list.lock() {
-        items.push(item);
-    }
-}
-
-fn copy_of<Item: Clone>(list: &Mutex<Vec<Item>>) -> Vec<Item> {
-    list.lock().map(|items| items.clone()).unwrap_or_default()
-}
-
-/// A store in memory, which tells the calls it got.
-#[derive(Default)]
-struct MemoryStore {
-    records: Mutex<HashMap<String, (IdempotencyClaim, Option<StoredReply>)>>,
-    calls: Mutex<Vec<&'static str>>,
-    claims: Mutex<Vec<IdempotencyClaim>>,
-}
-
-impl IdempotencyStore for MemoryStore {
-    async fn begin(&self, claim: &IdempotencyClaim) -> Result<IdempotencyBegin, BoxError> {
-        add(&self.calls, "begin");
-        add(&self.claims, claim.clone());
-
-        let mut records = self.records.lock().map_err(|error| error.to_string())?;
-
-        Ok(match records.get(&claim.id.key) {
-            None => {
-                records.insert(claim.id.key.clone(), (claim.clone(), None));
-
-                IdempotencyBegin::Started
-            }
-            Some((first, _)) if first.fingerprint != claim.fingerprint => {
-                IdempotencyBegin::Mismatch
-            }
-            Some((_, None)) => IdempotencyBegin::Running,
-            Some((_, Some(reply))) => IdempotencyBegin::Replay(reply.clone()),
-        })
-    }
-
-    async fn complete(&self, claim: &ClaimId, reply: StoredReply) -> Result<(), BoxError> {
-        add(&self.calls, "complete");
-
-        let mut records = self.records.lock().map_err(|error| error.to_string())?;
-
-        if let Some((_, stored)) = records.get_mut(&claim.key) {
-            *stored = Some(reply);
-        }
-
-        Ok(())
-    }
-
-    async fn abandon(&self, claim: &ClaimId) -> Result<(), BoxError> {
-        add(&self.calls, "abandon");
-
-        let mut records = self.records.lock().map_err(|error| error.to_string())?;
-
-        records.retain(|_, (kept, _)| kept.id != *claim);
-
-        Ok(())
-    }
 }
 
 /// The app's value of a channel, which borrows nothing.

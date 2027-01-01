@@ -13,9 +13,9 @@ use seampact_target::{Generated, Link, Refusal, TargetFailure};
 use serde_json::{Value, json};
 
 pub use every_form::{
-    add_declaration, add_enum, add_object, add_schema, answer_every_written_form,
-    contract_with_every_form, contract_with_every_form_and_length, operation_mut, property, push,
-    reference, reject_stripped_fields, text, with_members,
+    add_declaration, add_enum, add_object, add_paging_positions, add_schema,
+    answer_every_written_form, contract_with_every_form, contract_with_every_form_and_length,
+    operation_mut, property, push, reference, reject_stripped_fields, text, with_members,
 };
 
 /// The result of a test or a test helper: any failure ends the test with its message.
