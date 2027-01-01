@@ -1,6 +1,7 @@
 """The generated package at run time: it imports and routes each contract path, its serializers validate, its route
 names reverse, a path parameter named like a view argument reaches the view, and the handler reads the time left."""
 
+import dataclasses
 import importlib
 import logging
 import uuid
@@ -13,6 +14,7 @@ from django.test import RequestFactory
 from django.urls import URLPattern, get_resolver, reverse
 from rest_framework.exceptions import ValidationError
 
+from seampact.codegen.runtime.page_facts import PAGE_FACT_ATTRIBUTES
 from seampact.drf.runtime import TypedValueField
 
 _GENERATED: Final = "drf_tests.generated"
@@ -29,6 +31,15 @@ def test_the_golden_package_imports_and_routes_each_contract_path() -> None:
     assert len(patterns) == len(urls.urlpatterns)
     assert match.url_name == "seampact.tasks.searchTasks"
     assert resolver.resolve("/v1/channels/7/tasks/8").kwargs == {"path_channel_id": "7", "path_task_id": "8"}
+
+
+def test_the_attributes_of_a_generated_page_are_the_ones_the_runtime_reads_page_facts_from() -> None:
+    operations = importlib.import_module(f"{_REFERENCE}.tasks.operations")
+
+    for page in (operations.ListChannelsPage, operations.ListTasksPage):
+        facts = {field.name for field in dataclasses.fields(page)} - {"items"}
+
+        assert facts == {PAGE_FACT_ATTRIBUTES["nextCursor"]}
 
 
 def test_members_named_like_serializer_attributes_validate_and_type_check() -> None:
