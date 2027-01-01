@@ -1190,3 +1190,52 @@ func CheckReadTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, stor
 func ServeReadTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
 	return serveReadTask(c, x, handlers, hooks, rules)
 }
+
+// ReadPreviewTasksInput reads the PreviewTasksInput of a request.
+func ReadPreviewTasksInput(x *seampact.Exchange, issues *seampact.Issues) PreviewTasksInput {
+	var input PreviewTasksInput
+
+	input.read(x, issues)
+
+	return input
+}
+
+// AccessPreviewTasksInput is the PreviewTasksInput of a request once the hooks let its caller through.
+func AccessPreviewTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (PreviewTasksInput, error) {
+	var input PreviewTasksInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckPreviewTasksInput is the PreviewTasksInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckPreviewTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (PreviewTasksInput, *seampact.StoredResponse, error) {
+	input, err := AccessPreviewTasksInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServePreviewTasks is the reply of PreviewTasks to a request.
+func ServePreviewTasks(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return servePreviewTasks(c, x, handlers, hooks, rules)
+}
+
+// ReplyPreviewTasksResult is the reply of a PreviewTasksResult.
+func ReplyPreviewTasksResult(result PreviewTasksResult) (seampact.Reply, error) {
+	return result.previewTasksResult()
+}

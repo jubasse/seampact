@@ -9,7 +9,10 @@ mod right_asks;
 
 pub use held_members::EACH_VALUE;
 pub use open_variant::refuse_open_variant;
-pub use output_rights::{output_rights, refuse_unheld_rights, rights_of_response, root_schema};
+pub use output_rights::{
+    AskedCallers, asked_callers, output_rights, refuse_unheld_rights, rights_of_response,
+    root_schema,
+};
 pub use presence::{
     AccessPresence, PrincipalFacts, principal_facts, refuse_several_principals, scope_ids,
     scope_presences,

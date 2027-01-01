@@ -92,6 +92,10 @@ func (tasksHandlers) GetTasksBatch(context.Context, calls.GetTasksBatchInput) (c
 	return nil, errNotServed
 }
 
+func (tasksHandlers) PreviewTasks(context.Context, calls.PreviewTasksInput) (calls.PreviewTasksResult, error) {
+	return nil, errNotServed
+}
+
 func (tasksHandlers) ListTasks(context.Context, calls.ListTasksInput) (calls.ListTasksResult, error) {
 	return nil, errNotServed
 }

@@ -1456,6 +1456,76 @@ var operationImportTasks = &seampact.Operation{
 	},
 }
 
+var operationPreviewTasks = &seampact.Operation{
+	ID:     "previewTasks",
+	Method: "POST",
+	Request: seampact.RequestContract{
+		Template: "/api/v1/channels/{channelId}/tasks/preview",
+		Path: []seampact.Parameter{
+			{Name: "channelId"},
+		},
+		Body: &seampact.BodyContract{
+			Media:      "application/json",
+			LimitBytes: 2097152,
+		},
+	},
+	ErrorFormat: errorFormat,
+	Errors: []*seampact.ErrorContract{
+		contractAPISchemaInvalidError,
+		contractAPINotFoundError,
+		contractAPIPayloadTooLargeError,
+		contractAPIUnsupportedMediaTypeError,
+		contractAPIInternalError,
+	},
+	Refusals: []seampact.RefusalContract{
+		{
+			Role:  seampact.RefusalSchemaInvalid,
+			Error: contractAPISchemaInvalidError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name: seampact.TemplateText("issues"),
+						Value: seampact.TemplateEach{
+							Of: "issues",
+							Item: seampact.TemplateObject{
+								Members: []seampact.TemplateMember{
+									{
+										Name:  seampact.TemplateText("pointer"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"pointer"}},
+									},
+									{
+										Name:  seampact.TemplateText("rule"),
+										Value: seampact.TemplateSlot{Slot: "item", Members: []string{"rule"}},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			Role:  seampact.RefusalPayloadTooLarge,
+			Error: contractAPIPayloadTooLargeError,
+			Params: seampact.TemplateObject{
+				Members: []seampact.TemplateMember{
+					{
+						Name:  seampact.TemplateText("limitBytes"),
+						Value: seampact.TemplateSlot{Slot: "limitBytes"},
+					},
+				},
+			},
+		},
+		{Role: seampact.RefusalUnsupportedMediaType, Error: contractAPIUnsupportedMediaTypeError},
+	},
+	Responses: []seampact.ResponseContract{
+		{
+			Status: 200,
+			Media:  "application/json",
+		},
+	},
+}
+
 var operationGetTask = &seampact.Operation{
 	ID:     "getTask",
 	Method: "GET",
@@ -2144,6 +2214,7 @@ var api = &seampact.API{
 		operationGetTasksBatch,
 		operationSearchTasks,
 		operationImportTasks,
+		operationPreviewTasks,
 		operationGetTask,
 		operationUpdateTask,
 		operationArchiveTask,

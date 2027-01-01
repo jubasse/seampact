@@ -43,6 +43,12 @@ func (appHooks) DecideRightTasksRead(*http.Request, calls.DecideRightTasksReadRe
 	return seampact.Allow, nil
 }
 
+func (appHooks) DecideRightTasksSeeState(
+	*http.Request, calls.DecideRightTasksSeeStateRequest,
+) (seampact.Decision, error) {
+	return seampact.Allow, nil
+}
+
 // DecideRightTasksSeeEffort is always asked of a task.
 func (appHooks) DecideRightTasksSeeEffort(
 	_ *http.Request, req calls.DecideRightTasksSeeEffortRequest,

@@ -17,7 +17,7 @@ use seampact_target::{
 use seampact_target_testing::{
     TestResult, add_object, add_paging_positions, assert_succeeds, cargo, cargo_doc, check_format,
     copy_rust_lock_file, json_at_mut, json_items_at_mut, operation_mut, property, reference,
-    reference_ir, reference_ir_with, reject_stripped_fields, text,
+    reference_ir, reference_ir_with, reject_stripped_fields, text, with_members,
 };
 use serde_json::{Value, json};
 
@@ -688,6 +688,97 @@ fn guarded_ir() -> TestResult<ContractIr> {
     })
 }
 
+/// Adds `value` under `key` to the object at `pointer`.
+fn insert(document: &mut Value, pointer: &str, key: &str, value: Value) -> TestResult {
+    json_at_mut(document, pointer)?
+        .as_object_mut()
+        .ok_or_else(|| format!("{pointer} is no object"))?
+        .insert(key.to_owned(), value);
+
+    Ok(())
+}
+
+/// The api whose callers may be guests, with two operations that answer a tip: `tip`, for anyone, and `strictTip`, whose
+/// guests bring no credential. Each asks a right for the secret of the tip, and one that guests may have for its hint.
+fn welcome_ir() -> TestResult<ContractIr> {
+    let mut right = Value::Null;
+    let mut field_right = Value::Null;
+    let mut forbidden = Value::Null;
+    let mut forbidden_params = Value::Null;
+
+    reference_ir_with("tasks", |tasks| {
+        right = json_at_mut(tasks, "/rights/tasks.seeEffort")?.clone();
+        forbidden = json_at_mut(tasks, "/errors/api.forbidden")?.clone();
+        forbidden_params = json_at_mut(tasks, "/schemas/ApiForbiddenParams")?.clone();
+        field_right = json_at_mut(operation_mut(tasks, "updateTask")?, "/fieldRights/0")?.clone();
+
+        Ok(())
+    })?;
+
+    reference_ir_with("tasksOptionalAuth", |document| {
+        let optional = json!({ "optional": true });
+
+        add_object(
+            document,
+            "Tip",
+            &["tip"],
+            &[
+                property("tipId", &text(), &json!({})),
+                property("secret", &text(), &optional),
+                property("hint", &text(), &optional),
+            ],
+        )?;
+        insert(document, "/errors", "api.forbidden", forbidden)?;
+        insert(document, "/schemas", "ApiForbiddenParams", forbidden_params)?;
+
+        let mut field_rights = Vec::new();
+
+        for (id, pointer, guest) in [
+            ("secret", "/secret", None),
+            ("hint", "/hint", Some("A hint is for everyone.")),
+        ] {
+            let mut declared = with_members(right.clone(), &json!({ "id": id }));
+
+            if let Some(reason) = guest {
+                declared = with_members(declared, &json!({ "guest": reason }));
+            }
+
+            insert(document, "/rights", id, declared)?;
+            field_rights.push(with_members(
+                field_right.clone(),
+                &json!({
+                    "right": id, "pointer": pointer, "schema": "Tip",
+                    "subject": { "source": { "in": "holderField", "name": "tipId" } },
+                }),
+            ));
+        }
+
+        let operations = operations_of(document)?;
+        let mut strict_tip = renamed(
+            &operation_named(operations, "strictGreeting")?,
+            "strictTip",
+            "get",
+            "/welcome/v1/strict-tip",
+        )?;
+
+        *json_at_mut(&mut strict_tip, "/name/segments")? = json!(["strict", "tip"]);
+        *json_at_mut(&mut strict_tip, "/responses/0/body")? = reference("Tip");
+        *json_at_mut(&mut strict_tip, "/fieldRights")? = json!(field_rights);
+
+        let mut tip = renamed(&strict_tip, "tip", "get", "/welcome/v1/tip")?;
+
+        *json_at_mut(&mut tip, "/params/header")? = json!([]);
+        *json_at_mut(&mut tip, "/access")? = json!({
+            "kind": "public", "reason": "Anyone may ask.", "origin": { "layer": "api", "pointer": "" }
+        });
+        json_items_at_mut(&mut tip, "/errors")?
+            .retain(|error| error["code"] != "api.unauthenticated");
+        operations.extend([strict_tip, tip]);
+
+        Ok(())
+    })
+}
+
 /// What the target generates for `ir`, served under `mount`.
 fn generate(ir: &ContractIr, mount: &str, options: Option<&JsonValue>) -> TestResult<Generated> {
     let defaults = ArtefactSet::new(["bootCheck".to_owned(), "accessHooks".to_owned()]);
@@ -728,12 +819,7 @@ fn served_crate() -> TestResult<PathBuf> {
     );
 
     write_api(&root.join("src/tasks"), &served_ir()?, MOUNT, None)?;
-    write_api(
-        &root.join("src/welcome"),
-        &reference_ir("tasksOptionalAuth")?,
-        "",
-        None,
-    )?;
+    write_api(&root.join("src/welcome"), &welcome_ir()?, "", None)?;
     let left_to_app = JsonValue::try_from(json!({ "catchAll": false }))?;
 
     write_api(

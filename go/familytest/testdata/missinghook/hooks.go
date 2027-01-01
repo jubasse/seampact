@@ -37,6 +37,10 @@ func (hooks) DecideRightTasksSeeEffort(*http.Request, calls.DecideRightTasksSeeE
 	return seampact.Allow, nil
 }
 
+func (hooks) DecideRightTasksSeeState(*http.Request, calls.DecideRightTasksSeeStateRequest) (seampact.Decision, error) {
+	return seampact.Allow, nil
+}
+
 func (hooks) DecideRightTasksUpdate(*http.Request, calls.DecideRightTasksUpdateRequest) (seampact.Decision, error) {
 	return seampact.Allow, nil
 }

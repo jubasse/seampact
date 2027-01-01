@@ -1318,6 +1318,12 @@ func (value *GetTasksBatchInput) restrict(c *http.Request, hooks Hooks, reply se
 	}
 
 	for _, holder := range body.Holders("Task", "/effort") {
+		if value.Principal == nil {
+			body.Hide(holder)
+
+			continue
+		}
+
 		subjectID, isFound := body.Subject(holder, "taskId")
 		if !isFound {
 			body.Hide(holder)
@@ -1331,6 +1337,26 @@ func (value *GetTasksBatchInput) restrict(c *http.Request, hooks Hooks, reply se
 			SubjectID: subjectID,
 			Channel:   value.Scopes.Channel,
 			Purpose:   seampact.Purpose{Pointer: "/effort", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	for _, holder := range body.Holders("Task", "/state") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeState(c, DecideRightTasksSeeStateRequest{
+			Operation: OperationIDGetTasksBatch,
+			Principal: value.Principal,
+			SubjectID: subjectID,
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/state", Direction: seampact.FieldOutput},
 		})
 		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
 			return err
@@ -3170,6 +3196,147 @@ func serveReadTask(c *http.Request, x *seampact.Exchange, handlers TasksEndpoint
 	}
 
 	if err := asked.restrict(c, hooks, reply); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	return x.Reply(reply)
+}
+
+// access tells who calls previewTasks, then asks its scopes, rights and rules in the order of the contract.
+func (value *PreviewTasksInput) access(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	var pathChannelID string
+
+	if member, isPresent := x.Path(issues).Required("channelId"); isPresent {
+		pathChannelID = member.Text(ruleUUID)
+	}
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	resolvedChannel, err := hooks.ResolveChannel(c, ResolveChannelRequest{
+		Operation: OperationIDPreviewTasks,
+		ID:        pathChannelID,
+	})
+	resolvedChannel, err = seampact.Answered(resolvedChannel, err, "api.not_found")
+	if err != nil {
+		return err
+	}
+
+	value.Scopes.Channel = *resolvedChannel
+
+	return nil
+}
+
+// check reads the input of previewTasks for its handler, or refuses the request with all its issues. It follows access.
+func (value *PreviewTasksInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
+	issues := new(seampact.Issues)
+	value.read(x, issues)
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of previewTasks, each with a copy of its part. It is the last step.
+func (value *PreviewTasksInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.PreviewTasks.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
+	}
+
+	if rule := rules.PreviewTasks.Body; rule != nil {
+		body := value.Body
+		body = cloneGetTasksBatchInput(body)
+
+		if err := x.ApplyRule(issues, seampact.InBody, rule, body); err != nil {
+			return err
+		}
+	}
+
+	if issues.Any() {
+		return x.Invalid(issues)
+	}
+
+	return nil
+}
+
+// restrict removes from the reply of previewTasks each member its caller has no right to. It follows the handler.
+func (value *PreviewTasksInput) restrict(c *http.Request, hooks Hooks, reply seampact.Reply) error {
+	body, isRestricted := reply.Body.(*seampact.RestrictedBody)
+	if !isRestricted {
+		// The body of this status has no such member.
+		return nil
+	}
+
+	for _, holder := range body.Holders("Task", "/effort") {
+		body.Hide(holder)
+	}
+
+	for _, holder := range body.Holders("Task", "/state") {
+		subjectID, isFound := body.Subject(holder, "taskId")
+		if !isFound {
+			body.Hide(holder)
+
+			continue
+		}
+
+		decision, err := hooks.DecideRightTasksSeeState(c, DecideRightTasksSeeStateRequest{
+			Operation: OperationIDPreviewTasks,
+			SubjectID: subjectID,
+			Channel:   value.Scopes.Channel,
+			Purpose:   seampact.Purpose{Pointer: "/state", Direction: seampact.FieldOutput},
+		})
+		if err = body.Settle(holder, seampact.Decide(decision, err, "api.forbidden")); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+// servePreviewTasks answers previewTasks: the steps in the order of the contract, then the handler and its reply.
+func servePreviewTasks(c *http.Request, x *seampact.Exchange, handlers TasksEndpoints, hooks Hooks, rules InputRules) (seampact.StoredResponse, error) {
+	var input PreviewTasksInput
+
+	if err := input.access(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.check(c, x, hooks); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.applyRules(x, rules); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	// The client may be gone, or the deadline of the app over, since the request came in.
+	if err := x.Context().Err(); err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	result, err := handlers.PreviewTasks(x.Context(), input)
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if seampact.IsNil(result) {
+		return seampact.StoredResponse{}, errors.New("the handler of operation \"previewTasks\" returned a nil result and no error; return one of them")
+	}
+
+	reply, err := result.previewTasksResult()
+	if err != nil {
+		return seampact.StoredResponse{}, err
+	}
+
+	if err := input.restrict(c, hooks, reply); err != nil {
 		return seampact.StoredResponse{}, err
 	}
 

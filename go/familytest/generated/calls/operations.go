@@ -41,6 +41,7 @@ const (
 	OperationIDImportTasks       OperationID = "importTasks"
 	OperationIDReviseTask        OperationID = "reviseTask"
 	OperationIDReadTask          OperationID = "readTask"
+	OperationIDPreviewTasks      OperationID = "previewTasks"
 )
 
 // ArchiveTaskPath holds the path parameters of archiveTask.
@@ -1939,6 +1940,107 @@ func (r ReadTaskResponse200) readTaskResult(x *seampact.Exchange) (seampact.Repl
 func (r ReadTaskResponse200) check() error {
 	if err := checkTask(r.Body); err != nil {
 		return fmt.Errorf("the body of the 200 of readTask at #%w", err)
+	}
+
+	return nil
+}
+
+// PreviewTasksPath holds the path parameters of previewTasks.
+type PreviewTasksPath struct {
+	ChannelID string `json:"channelId"`
+}
+
+// PreviewTasksScopes holds the resolved scopes of previewTasks.
+type PreviewTasksScopes struct {
+	Channel seampact.ResolvedScope
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (PreviewTasksScopes) String() string {
+	return "PreviewTasksScopes{Channel:[redacted]}"
+}
+
+// GoString is the text of String.
+func (v PreviewTasksScopes) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v PreviewTasksScopes) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (PreviewTasksScopes) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.String("channel", "[redacted]"),
+	)
+}
+
+// PreviewTasksInput is what the handler of previewTasks receives.
+type PreviewTasksInput struct {
+	Path   PreviewTasksPath
+	Body   schemas.GetTasksBatchInput
+	Scopes PreviewTasksScopes
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (v PreviewTasksInput) String() string {
+	return fmt.Sprintf(
+		"PreviewTasksInput{Path:%+v Body:%+v Scopes:[redacted]}",
+		v.Path,
+		v.Body,
+	)
+}
+
+// GoString is the text of String.
+func (v PreviewTasksInput) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v PreviewTasksInput) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (v PreviewTasksInput) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.Any("path", v.Path),
+		slog.Any("body", v.Body),
+		slog.String("scopes", "[redacted]"),
+	)
+}
+
+// PreviewTasksResult is a success of previewTasks: one of the responses below.
+type PreviewTasksResult interface {
+	previewTasksResult() (seampact.Reply, error)
+}
+
+// PreviewTasksResponse200 is the 200 of previewTasks.
+type PreviewTasksResponse200 struct {
+	Body map[string]schemas.Task
+}
+
+func (r PreviewTasksResponse200) previewTasksResult() (seampact.Reply, error) {
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedTable("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
+}
+
+// check refuses what the contract does not allow in the body.
+func (r PreviewTasksResponse200) check() error {
+	for _, value := range r.Body {
+		if err := checkTask(value); err != nil {
+			return fmt.Errorf("a member of the body of the 200 of previewTasks at #%w", err)
+		}
 	}
 
 	return nil

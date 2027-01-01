@@ -25,10 +25,10 @@ mod tree;
 mod type_mapping;
 
 pub use access_facts::{
-    AccessPresence, EACH_VALUE, PrincipalFacts, RightAsk, output_rights, principal_facts,
-    refuse_open_variant, refuse_other_scopes, refuse_scope_sources, refuse_several_principals,
-    refuse_unheld_rights, right_asks, rights_of_response, root_schema, scope_ids, scope_presences,
-    subject_presence,
+    AccessPresence, AskedCallers, EACH_VALUE, PrincipalFacts, RightAsk, asked_callers,
+    output_rights, principal_facts, refuse_open_variant, refuse_other_scopes, refuse_scope_sources,
+    refuse_several_principals, refuse_unheld_rights, right_asks, rights_of_response, root_schema,
+    scope_ids, scope_presences, subject_presence,
 };
 pub use api_declarations::declaration_parts::{
     class_declaration, class_members, doc_lines, interface_declaration, method, parameter,

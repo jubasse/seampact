@@ -130,6 +130,12 @@ type ReadTaskInputRules struct {
 	Path func(ctx context.Context, path ReadTaskPath) ([]seampact.Violation, error)
 }
 
+// PreviewTasksInputRules are the app's own rules of previewTasks, none for a part left nil.
+type PreviewTasksInputRules struct {
+	Path func(ctx context.Context, path PreviewTasksPath) ([]seampact.Violation, error)
+	Body func(ctx context.Context, body schemas.GetTasksBatchInput) ([]seampact.Violation, error)
+}
+
 // InputRules are the app's own rules of the api tasks, by operation.
 type InputRules struct {
 	ArchiveTask       ArchiveTaskInputRules
@@ -152,4 +158,5 @@ type InputRules struct {
 	ImportTasks       ImportTasksInputRules
 	ReviseTask        ReviseTaskInputRules
 	ReadTask          ReadTaskInputRules
+	PreviewTasks      PreviewTasksInputRules
 }

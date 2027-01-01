@@ -10,7 +10,9 @@ sym	crates/code-model/src/access_facts/open_variant.rs	open_variant	function	pri
 sym	crates/code-model/src/access_facts/open_variant.rs	open_variant_below	function	private	3	The same below a value of `type_use`, in which `*` stands for each item of a list.
 sym	crates/code-model/src/access_facts/open_variant.rs	refuse_open_variant	function	pub		Refuses the right of a reply's member that another variant of a union sends without that restriction, for the field right at `at`; true w...
 file	crates/code-model/src/access_facts/output_rights.rs	The rights an operation asks on the members of its replies, and the response that holds each.
+sym	crates/code-model/src/access_facts/output_rights.rs	AskedCallers	enum	pub		The callers the right on a member of a reply is asked for.
 sym	crates/code-model/src/access_facts/output_rights.rs	FIELD_RIGHT_RESPONSE_MISSING	constant	private		An output right names a schema that is the body of no response.
+sym	crates/code-model/src/access_facts/output_rights.rs	asked_callers	function	pub		The callers of `operation` its output right `field_right` is asked for: a guest only when the right is open to guests.
 sym	crates/code-model/src/access_facts/output_rights.rs	output_rights	function	pub		The rights `operation` asks on the members of its replies, each with its place among the field rights.
 sym	crates/code-model/src/access_facts/output_rights.rs	refuse_unheld_rights	function	pub		Refuses each output right of the `operation` at `at` that no response holds: nothing would ask it.
 sym	crates/code-model/src/access_facts/output_rights.rs	rights_of_response	function	pub		The rights `operation` asks on the members of the body of `response`.

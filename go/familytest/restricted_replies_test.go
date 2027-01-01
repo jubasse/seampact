@@ -29,6 +29,21 @@ type effortHooks struct {
 
 	refusals map[string]error
 	efforts  []calls.DecideRightTasksSeeEffortRequest
+
+	stateRefusal error
+	states       []calls.DecideRightTasksSeeStateRequest
+}
+
+func (h *effortHooks) DecideRightTasksSeeState(
+	_ *http.Request, req calls.DecideRightTasksSeeStateRequest,
+) (seampact.Decision, error) {
+	h.states = append(h.states, req)
+
+	if h.stateRefusal != nil {
+		return seampact.Undecided, h.stateRefusal
+	}
+
+	return seampact.Allow, nil
 }
 
 func (h *effortHooks) DecideRightTasksSeeEffort(
@@ -95,12 +110,21 @@ func (h repliedTasks) GetTasksBatch(
 		h.change(in)
 	}
 
+	return calls.GetTasksBatchResponse200{Body: h.table()}, nil
+}
+
+func (h repliedTasks) PreviewTasks(context.Context, calls.PreviewTasksInput) (calls.PreviewTasksResult, error) {
+	return calls.PreviewTasksResponse200{Body: h.table()}, nil
+}
+
+// table is the tasks by their id.
+func (h repliedTasks) table() map[string]schemas.Task {
 	table := map[string]schemas.Task{}
 	for _, task := range h.tasks {
 		table[task.TaskID] = task
 	}
 
-	return calls.GetTasksBatchResponse200{Body: table}, nil
+	return table
 }
 
 func taskWithEffort(id string) schemas.Task {
@@ -344,19 +368,61 @@ func TestTheHandlerCannotChangeWhoIsAsked(t *testing.T) {
 	}
 }
 
-func TestAGuestIsAskedForAsOne(t *testing.T) {
-	hooks := deniesTask(taskID)
-	app := served{handlers: repliedTasks{tasks: []schemas.Task{taskWithEffort(taskID)}}, hooks: hooks, store: &claimStore{}}
-	sent := writeRequest("getTasksBatch", tasksPath+"/batch", `{"ids":["`+taskID+`"]}`)
+// TestAGuestSeesOnlyWhatARightGivesGuests: no right lets a guest see the effort, and one may let them see the state.
+func TestAGuestSeesOnlyWhatARightGivesGuests(t *testing.T) {
+	const state = `"state":"open",`
 
-	delete(sent.headers, "Authorization")
+	whole, withoutEffort := taskJSON(taskID, largeEffortText), taskJSON(taskID, "")
+	withoutBoth := strings.Replace(withoutEffort, state, "", 1)
+	denied := calls.APIForbiddenError{}
 
-	reply, unexpected := app.reply(t, sent, calls.ServeGetTasksBatch)
+	serves := map[string]servedOperation{
+		"preview": calls.ServePreviewTasks,
+		"batch":   calls.ServeGetTasksBatch,
+	}
+	operations := map[string]string{"preview": "previewTasks", "batch": "getTasksBatch"}
 
-	assertReports(t, unexpected, 0)
-	hooks.assertAsked(t, taskID)
+	cases := map[string]struct {
+		path    string
+		isKnown bool
+		refusal error
+		want    string
+	}{
+		"anyone":                     {path: "preview", want: withoutEffort},
+		"anyone, denied the state":   {path: "preview", refusal: denied, want: withoutBoth},
+		"a guest":                    {path: "batch", want: withoutEffort},
+		"a guest, denied the state":  {path: "batch", refusal: denied, want: withoutBoth},
+		"a caller":                   {path: "batch", isKnown: true, want: whole},
+		"a caller, denied the state": {path: "batch", isKnown: true, refusal: denied, want: strings.Replace(whole, state, "", 1)},
+	}
 
-	if hooks.efforts[0].Principal != nil || bytes.Contains(reply.Body, []byte("effort")) || reply.Status != http.StatusOK {
-		t.Errorf("a guest gets %d %s", reply.Status, reply.Body)
+	for name, test := range cases {
+		t.Run(name, func(t *testing.T) {
+			hooks := &effortHooks{stateRefusal: test.refusal}
+			app := served{handlers: repliedTasks{tasks: []schemas.Task{taskWithEffort(taskID)}}, hooks: hooks, store: &claimStore{}}
+			sent := writeRequest(operations[test.path], tasksPath+"/"+test.path, `{"ids":["`+taskID+`"]}`)
+
+			var wantEfforts []string
+
+			if test.isKnown {
+				wantEfforts = []string{taskID}
+			} else {
+				delete(sent.headers, "Authorization")
+			}
+
+			reply, unexpected := app.reply(t, sent, serves[test.path])
+
+			assertReports(t, unexpected, 0)
+			hooks.assertAsked(t, wantEfforts...)
+
+			if len(hooks.states) != 1 || (hooks.states[0].Principal != nil) != test.isKnown {
+				t.Errorf("the right of the state is asked with %v", hooks.states)
+			}
+
+			want := `{"` + taskID + `":` + test.want + `}`
+			if reply.Status != http.StatusOK || string(reply.Body) != want {
+				t.Errorf("the answer is %d %s, want %s", reply.Status, reply.Body, want)
+			}
+		})
 	}
 }

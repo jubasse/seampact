@@ -91,6 +91,9 @@ type TasksEndpoints interface {
 	//
 	// Deprecated.
 	ReadTask(ctx context.Context, in ReadTaskInput) (ReadTaskResult, error)
+
+	// PreviewTasks is the handler of previewTasks.
+	PreviewTasks(ctx context.Context, in PreviewTasksInput) (PreviewTasksResult, error)
 }
 
 // Handlers holds the handler of every operation of the api tasks.

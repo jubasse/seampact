@@ -26,6 +26,9 @@ type Hooks interface {
 	// DecideRightRoles decides whether the caller has the right roles. It denies with APIForbiddenError.
 	DecideRightRoles(c *http.Request, req DecideRightRolesRequest) (seampact.Decision, error)
 
+	// DecideRightTasksSeeState decides whether the caller has the right tasks.seeState. It denies with APIForbiddenError.
+	DecideRightTasksSeeState(c *http.Request, req DecideRightTasksSeeStateRequest) (seampact.Decision, error)
+
 	// DecideRightTasksRead decides whether the caller has the right tasks.read. It denies with APIForbiddenError.
 	DecideRightTasksRead(c *http.Request, req DecideRightTasksReadRequest) (seampact.Decision, error)
 
@@ -200,6 +203,51 @@ func (v DecideRightRolesRequest) LogValue() slog.Value {
 		slog.Any("operation", v.Operation),
 		slog.String("principal", "[redacted]"),
 		slog.Any("params", v.Params),
+		slog.String("channel", "[redacted]"),
+		slog.Any("purpose", v.Purpose),
+	)
+}
+
+// DecideRightTasksSeeStateRequest is what DecideRightTasksSeeState is asked with.
+type DecideRightTasksSeeStateRequest struct {
+	// Operation is the operation called.
+	Operation OperationID
+	// Principal is the caller, nil for a guest.
+	Principal *schemas.UserPrincipal
+	// SubjectID is the id of the resource the right is asked on.
+	SubjectID string
+	// Channel is the resolved scope channel.
+	Channel seampact.ResolvedScope
+	// Purpose tells whether the operation asks, its zero value, or one of its fields.
+	Purpose seampact.Purpose
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (v DecideRightTasksSeeStateRequest) String() string {
+	return fmt.Sprintf(
+		"DecideRightTasksSeeStateRequest{Operation:%+v Principal:[redacted] SubjectID:%+v Channel:[redacted] Purpose:%+v}",
+		v.Operation,
+		v.SubjectID,
+		v.Purpose,
+	)
+}
+
+// GoString is the text of String.
+func (v DecideRightTasksSeeStateRequest) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v DecideRightTasksSeeStateRequest) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (v DecideRightTasksSeeStateRequest) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.Any("operation", v.Operation),
+		slog.String("principal", "[redacted]"),
+		slog.Any("subjectId", v.SubjectID),
 		slog.String("channel", "[redacted]"),
 		slog.Any("purpose", v.Purpose),
 	)

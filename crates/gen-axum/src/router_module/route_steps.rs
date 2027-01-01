@@ -3,6 +3,7 @@
 use seampact_family_rust::{HookMethodNames, RustWriter, STRUCT_VALUE_WIDTH, string_literal};
 
 use super::Bounds;
+use super::access_steps::AccessStep;
 use super::planned_route::{Caller, Guests, PlannedRoute, Proof, ServedLimit};
 
 const CHECKED_PRINCIPAL: &str =
@@ -110,7 +111,7 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     if matches!(route.caller, Caller::Authenticated { .. })
         || !route.access_steps.is_empty()
         || !route.member_steps.is_empty()
-        || !route.reply_steps.is_empty()
+        || route.reply_steps.iter().any(AccessStep::asks_its_hook)
     {
         steps.line("let hook_request = HookRequest::new(&parts);");
     }

@@ -1,11 +1,46 @@
 //! The rights an operation asks on the members of its replies, and the response that holds each.
 
-use seampact_ir::{Direction, FieldRight, Operation, Response, SchemaId, TypeUse};
+use seampact_ir::{
+    Access, ContractIr, Direction, FieldRight, Operation, Response, SchemaId, TypeUse,
+};
+use seampact_plan::is_guest_field_right;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::IrLocation;
 
 /// An output right names a schema that is the body of no response.
 const FIELD_RIGHT_RESPONSE_MISSING: &str = "fieldRight.response.missing";
+
+/// The callers the right on a member of a reply is asked for. Another one loses the member, and no
+/// hook is asked.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AskedCallers {
+    /// Every caller of the operation.
+    All,
+    /// Those with a principal, on an operation that guests may call.
+    WithPrincipal,
+    /// None: the operation knows no caller.
+    Nobody,
+}
+
+/// The callers of `operation` its output right `field_right` is asked for: a guest only when the
+/// right is open to guests.
+#[must_use]
+pub fn asked_callers(
+    ir: &ContractIr,
+    operation: &Operation,
+    field_right: &FieldRight,
+) -> AskedCallers {
+    if is_guest_field_right(ir, field_right) {
+        return AskedCallers::All;
+    }
+
+    match &operation.access {
+        Access::Identity(_) => AskedCallers::All,
+        Access::Optional(_) => AskedCallers::WithPrincipal,
+        // An access of an unknown kind is refused elsewhere.
+        Access::Public(_) | Access::Unknown(_) => AskedCallers::Nobody,
+    }
+}
 
 /// The rights `operation` asks on the members of its replies, each with its place among the field
 /// rights.

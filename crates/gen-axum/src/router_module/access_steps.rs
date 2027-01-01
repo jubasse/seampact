@@ -3,7 +3,7 @@
 //! it asks once the handler answered, for the restricted members of the reply.
 
 use indexmap::IndexMap;
-use seampact_code_model::{is_nullable, principal_schema};
+use seampact_code_model::{AskedCallers, asked_callers, is_nullable, principal_schema};
 use seampact_family_rust::{
     HookMethodNames, HookRequest, HookRequestField, HookValue, RustNames, RustWriter,
     field_right_params_table, requirement_params_table, string_literal,
@@ -30,6 +30,8 @@ const PROOF_FIELD: &str = "proof";
 const PURPOSE_FIELD: &str = "purpose";
 /// The purpose of a right the operation itself asks.
 const ROUTE_PURPOSE: &str = "Purpose::Route";
+/// The statement that removes the member of an object from the reply.
+const HIDDEN_MEMBER: &str = "reply_body.hide(&holder);";
 const QUESTION_FIELD_MISSING: &str = "hook.question.missing";
 
 /// One hook, asked with what the steps before it gave.
@@ -66,6 +68,7 @@ struct RepliedMember<'run> {
     pointer: &'run str,
     /// The member beside it that holds the id its right is asked of.
     subject: Option<&'run str>,
+    asked_callers: AskedCallers,
 }
 
 /// A right as the contract asks it, for the operation or for a member of its body.
@@ -226,6 +229,23 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
             .enumerate()
             .filter(|(_, field_right)| field_right.direction == *direction)
             .map(|(index, field_right)| {
+                let answer = self.field_right_answer(field_right);
+
+                if let HookAnswer::LetsMemberOut(RepliedMember {
+                    asked_callers: AskedCallers::Nobody,
+                    ..
+                }) = answer
+                {
+                    return Some(AccessStep {
+                        hook: self.names.hooks.rights.get(field_right.right.as_str())?,
+                        params: None,
+                        reads: Vec::new(),
+                        bucket: None,
+                        fields: Vec::new(),
+                        answer,
+                    });
+                }
+
                 let asked = AskedRight {
                     id: &field_right.right,
                     subject: field_right.subject.as_ref().map(|subject| &subject.source),
@@ -234,13 +254,31 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
                         .is_some()
                         .then(|| field_right_params_table(&prefix, index)),
                     purpose: PURPOSE_FIELD,
-                    answer: field_right_answer(field_right),
+                    answer,
                     at: self.at.below_index("fieldRights", index),
                 };
 
                 self.right(asked, refusals)
             })
             .collect()
+    }
+
+    /// What the route does with the answer of the right of `field_right`.
+    fn field_right_answer(&self, field_right: &'run FieldRight) -> HookAnswer<'run> {
+        if field_right.direction != Direction::Output {
+            return HookAnswer::LetsMemberThrough(&field_right.pointer);
+        }
+
+        let source = field_right.subject.as_ref().map(|subject| &subject.source);
+
+        HookAnswer::LetsMemberOut(RepliedMember {
+            schema: field_right.schema.as_str(),
+            pointer: &field_right.pointer,
+            subject: source
+                .filter(|source| source.r#in == ValueSourceIn::HolderField)
+                .and_then(|source| source.name.as_deref()),
+            asked_callers: asked_callers(self.ir, self.operation, field_right),
+        })
     }
 
     fn right(&self, asked: AskedRight<'run>, refusals: &mut Refusals) -> Option<AccessStep<'run>> {
@@ -642,26 +680,28 @@ fn scope_id_local(field: &str) -> String {
     format!("{field}_id")
 }
 
-/// What a route does with the answer of the right of `field_right`.
-fn field_right_answer(field_right: &FieldRight) -> HookAnswer<'_> {
-    if field_right.direction != Direction::Output {
-        return HookAnswer::LetsMemberThrough(&field_right.pointer);
+impl AccessStep<'_> {
+    /// Whether the step asks its hook for any caller.
+    pub(super) fn asks_its_hook(&self) -> bool {
+        self.replied_callers() != Some(AskedCallers::Nobody)
     }
 
-    let source = field_right.subject.as_ref().map(|subject| &subject.source);
+    /// The callers the right on a member of the reply is asked for; none for another step.
+    fn replied_callers(&self) -> Option<AskedCallers> {
+        match &self.answer {
+            HookAnswer::LetsMemberOut(member) => Some(member.asked_callers),
+            _ => None,
+        }
+    }
 
-    HookAnswer::LetsMemberOut(RepliedMember {
-        schema: field_right.schema.as_str(),
-        pointer: &field_right.pointer,
-        subject: source
-            .filter(|source| source.r#in == ValueSourceIn::HolderField)
-            .and_then(|source| source.name.as_deref()),
-    })
-}
-
-impl AccessStep<'_> {
-    /// Whether the question reads the variable `name` of the route.
+    /// Whether the step reads the variable `name` of the route.
     pub(super) fn reads_variable(&self, name: &str) -> bool {
+        let looks_for_a_guest = self.replied_callers() == Some(AskedCallers::WithPrincipal);
+
+        if looks_for_a_guest && name == PRINCIPAL_FIELD {
+            return true;
+        }
+
         self.fields.iter().any(|(_, value)| {
             value
                 .split(|character: char| !character.is_alphanumeric() && character != '_')
@@ -708,7 +748,7 @@ impl AccessStep<'_> {
     }
 
     /// Writes the question of the right on `member` for each object of `reply_body` that has it. One without the id its
-    /// right is asked of loses the member.
+    /// right is asked of loses the member, as does each object for a caller the right is not asked for.
     fn write_replied_member(
         &self,
         steps: &mut RustWriter,
@@ -726,6 +766,22 @@ impl AccessStep<'_> {
         );
         steps.blank_line();
         steps.block("for holder in holders", |asked| {
+            match member.asked_callers {
+                AskedCallers::All => {}
+                AskedCallers::WithPrincipal => {
+                    asked.block(
+                        &format!("if {PRINCIPAL_FIELD}.is_none()"),
+                        write_hidden_member,
+                    );
+                    asked.blank_line();
+                }
+                AskedCallers::Nobody => {
+                    asked.line(HIDDEN_MEMBER);
+
+                    return;
+                }
+            }
+
             if let Some(subject) = member.subject {
                 asked.call_after(
                     &format!("let {SUBJECT_FIELD} ="),
@@ -737,11 +793,7 @@ impl AccessStep<'_> {
                 asked.line(&format!(
                     "let Some({SUBJECT_FIELD}) = {SUBJECT_FIELD} else {{"
                 ));
-                asked.indented(|unasked| {
-                    unasked.line("reply_body.hide(&holder);");
-                    unasked.blank_line();
-                    unasked.line("continue;");
-                });
+                asked.indented(write_hidden_member);
                 asked.line("};");
             }
 
@@ -772,6 +824,13 @@ impl AccessStep<'_> {
 
         write_question(steps, route, bounds, self.hook, &self.fields);
     }
+}
+
+/// Writes the end of the turn of an object that loses its member, and nothing is asked.
+fn write_hidden_member(hidden: &mut RustWriter) {
+    hidden.line(HIDDEN_MEMBER);
+    hidden.blank_line();
+    hidden.line("continue;");
 }
 
 /// Writes the variable that tells a hook it is asked for the member at `pointer`, a literal, of the body `direction` names.

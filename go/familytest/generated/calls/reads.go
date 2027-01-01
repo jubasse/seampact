@@ -599,6 +599,21 @@ func (value *ReadTaskInput) read(x *seampact.Exchange, issues *seampact.Issues) 
 	}
 }
 
+// read checks a request of previewTasks and converts it, all its issues at once.
+func (value *PreviewTasksInput) read(x *seampact.Exchange, issues *seampact.Issues) {
+	path := x.Path(issues)
+
+	if member, isPresent := path.Required("channelId"); isPresent {
+		value.Path.ChannelID = member.Text(ruleUUID)
+	}
+
+	x.Query(issues).RefuseUnknown()
+
+	if sent, isPresent := x.RequiredBody(issues); isPresent {
+		value.Body = readGetTasksBatchInput(sent)
+	}
+}
+
 var ruleUUID = seampact.UUID()
 
 var ruleMinLength1 = seampact.MinLength(1)

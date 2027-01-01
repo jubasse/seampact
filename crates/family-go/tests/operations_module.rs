@@ -755,6 +755,46 @@ fn ask_the_right_of_a_member_by_what_is_no_text(document: &mut Value) -> TestRes
     Ok(())
 }
 
+/// Has `getTasksBatch` ask, for the state of each task, a right that guests may have, and adds `previewTasks`, its copy for
+/// anyone.
+fn show_the_state_of_tasks_to_guests(document: &mut Value) -> TestResult {
+    let see_state = with_members(
+        json_at_mut(document, "/rights/tasks.seeEffort")?.clone(),
+        &json!({ "id": "tasks.seeState", "guest": "The state of a shared task is no secret." }),
+    );
+
+    json_at_mut(document, "/rights")?
+        .as_object_mut()
+        .ok_or("the rights are no object")?
+        .insert("tasks.seeState".to_owned(), see_state);
+
+    let batch = operation_mut(document, "getTasksBatch")?;
+    let state_right = with_members(
+        json_at_mut(batch, "/fieldRights/0")?.clone(),
+        &json!({ "pointer": "/state", "right": "tasks.seeState" }),
+    );
+
+    json_items_at_mut(batch, "/fieldRights")?.push(state_right);
+
+    let mut preview = batch.clone();
+
+    *json_at_mut(&mut preview, "/id")? = json!("previewTasks");
+    *json_at_mut(&mut preview, "/name/segments")? = json!(["preview", "tasks"]);
+    *json_at_mut(&mut preview, "/path")? = json!("/v1/channels/{channelId}/tasks/preview");
+    *json_at_mut(&mut preview, "/callerKinds")? = json!(["anonymous"]);
+    *json_at_mut(&mut preview, "/params/header")? = json!([]);
+    *json_at_mut(&mut preview, "/access")? = json!({
+        "kind": "public",
+        "reason": "Anyone may look.",
+        "origin": { "layer": "api", "pointer": "/access" },
+    });
+    json_items_at_mut(&mut preview, "/errors")?
+        .retain(|error| error["code"] != "api.unauthenticated");
+    json_items_at_mut(document, "/operations")?.push(preview);
+
+    Ok(())
+}
+
 /// The reference contract, with each presence of a parameter, a secret in each part of a call, an anonymous caller, and
 /// a list and a table of values that Go does not check by itself.
 fn contract_with_every_call() -> TestResult<ContractIr> {
@@ -799,6 +839,7 @@ fn contract_with_every_call() -> TestResult<ContractIr> {
         accept_null(document, "CreateTask", "effort")?;
         import_tasks(document)?;
         add_versioned_copies(document)?;
+        show_the_state_of_tasks_to_guests(document)?;
         add_proof(document, "updateTask")?;
         add_proof_beside_a_union(document)?;
         add_empty_variant_to_a_principal(document)?;
