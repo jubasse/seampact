@@ -694,6 +694,25 @@ fn an_outcome_that_fails_in_its_task_releases_the_key() {
 }
 
 #[test]
+fn a_failure_of_an_outcome_no_request_waits_for_is_logged() {
+    let app = App::default();
+    let guard = app
+        .start(&request(Some("k1"), "Plan").unwrap())
+        .expect("a guard");
+    let outcome = async { Err(Failure::unexpected("the rights are gone")) };
+    let log = Log::default();
+
+    log.capture(|| {
+        assert!(finished(guard.settle_in_task(&CREATE_TASK, outcome)).is_none());
+
+        app.run_tasks();
+    });
+
+    assert_eq!(app.store.calls(), [Call::Begin, Call::Abandon]);
+    assert_logged(&log, "the rights are gone");
+}
+
+#[test]
 fn an_executor_that_drops_an_outcome_gives_the_api_s_500_and_keeps_the_claim() {
     let app = App::default();
     let guard = app
