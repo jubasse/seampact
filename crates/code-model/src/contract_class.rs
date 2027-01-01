@@ -7,6 +7,7 @@ use indexmap::IndexMap;
 use seampact_diagnostics::InternalError;
 use seampact_ir::{ContractIr, IdentityId, Operation, OperationId, Param, Schema};
 use seampact_json::{JsonNumber, JsonValue};
+use seampact_plan::mark_guest_field_rights;
 use seampact_plan::server_forms::{KeptForms, ResponseHeaderValue, StatusHeaders, handler_headers};
 use seampact_target::{
     FrameworkRouteAllowance, FrameworkRouteScope, GENERATOR_VERSION, TargetFailure,
@@ -195,8 +196,13 @@ fn ir_view(input: &ContractClassInput<'_>) -> Result<Expression, TargetFailure> 
         .operations
         .iter()
         .filter(|kept| input.layout.operation(kept.operation_id.as_str()).is_some())
-        .filter_map(|kept| operations.get(kept.index))
-        .map(json_expression)
+        .filter_map(|kept| {
+            let mut view = operations.get(kept.index)?.clone();
+
+            mark_guest_field_rights(input.ir, input.ir.operations.get(kept.index)?, &mut view);
+
+            Some(json_expression(&view))
+        })
         .collect();
 
     entries.push(ArrayEntry::keyed(

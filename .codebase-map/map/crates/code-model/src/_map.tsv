@@ -131,7 +131,7 @@ sym	crates/code-model/src/contract_class.rs	identity_types	function	private	2
 sym	crates/code-model/src/contract_class.rs	ir_view	function	private	2	The IR members the runtime reads, and the kept operations that have names.
 sym	crates/code-model/src/contract_class.rs	json_expression	function	private	3	A JSON value as PHP's `json_decode` into arrays reads it: an object and a list are arrays, and a key that is a canonical decimal integer ...
 sym	crates/code-model/src/contract_class.rs	list	function	private	6	
-sym	crates/code-model/src/contract_class.rs	map	function	private	18	
+sym	crates/code-model/src/contract_class.rs	map	function	private	17	
 sym	crates/code-model/src/contract_class.rs	number_expression	function	private	2	An integer PHP reads as an `int`, any other number as a `float`.
 sym	crates/code-model/src/contract_class.rs	operation_id_text	function	private	2	
 sym	crates/code-model/src/contract_class.rs	operation_types	function	private	2	

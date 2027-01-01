@@ -12,7 +12,10 @@ use seampact_ir::ContractIr;
 use seampact_naming::Role;
 use seampact_plan::server_forms::{KeptForms, KeptFormsRequest, Refusals, plan_kept_forms};
 use seampact_target::{FrameworkRouteScope, GENERATOR_VERSION, TargetId};
-use seampact_target_testing::{TestResult, reference_ir};
+use seampact_target_testing::{
+    TestResult, json_at_mut, operation_index, reference_ir, reference_ir_with,
+};
+use serde_json::json;
 
 const NAMESPACE: &str = "App\\Generated\\Api";
 const LARAVEL_NAMESPACE: &str = "App\\Generated\\Api\\Laravel";
@@ -32,7 +35,10 @@ struct Api {
 }
 
 fn api(case: &str, contract: &str) -> TestResult<Api> {
-    let ir = reference_ir(contract)?;
+    api_of(case, reference_ir(contract)?)
+}
+
+fn api_of(case: &str, ir: ContractIr) -> TestResult<Api> {
     let kept = plan_kept_forms(
         &ir,
         &KeptFormsRequest {
@@ -103,9 +109,8 @@ fn boundary_names(api: &Api, api_type: &str) -> TestResult<BoundaryNames> {
     })
 }
 
-fn assert_contract_class(case: &str, contract: &str, api_type: &str) -> TestResult {
-    let api = api(case, contract)?;
-    let names = boundary_names(&api, api_type)?;
+fn printed_contract_class(api: &Api, api_type: &str) -> TestResult<String> {
+    let names = boundary_names(api, api_type)?;
     let (file, declaration) = contract_class_declaration(&ContractClassInput {
         ir: &api.ir,
         kept: &api.kept,
@@ -115,10 +120,17 @@ fn assert_contract_class(case: &str, contract: &str, api_type: &str) -> TestResu
         framework_route_scope: FrameworkRouteScope::Contract,
         mount: "",
     })?;
-    let printed = print_source_file(&file.source_file(declaration), &PHP_LARAVEL);
+    Ok(print_source_file(
+        &file.source_file(declaration),
+        &PHP_LARAVEL,
+    ))
+}
+
+fn assert_contract_class(case: &str, contract: &str, api_type: &str) -> TestResult {
+    let api = api(case, contract)?;
 
     assert_eq!(
-        printed,
+        printed_contract_class(&api, api_type)?,
         oracle(case, &format!("Laravel/{api_type}Contract.php"))?,
         "{case}"
     );
@@ -134,6 +146,48 @@ fn the_contract_class_prints_as_the_one_x_file() -> TestResult {
 #[test]
 fn the_contract_class_lists_the_response_headers_of_an_operation() -> TestResult {
     assert_contract_class("tasks-responses", "tasksResponses", "TasksResponses")
+}
+
+/// The contract class of `tasks` with `getTask`'s first field right in `direction`, its right open to guests when
+/// `guest` holds a reason.
+fn contract_class_with_field_right(guest: Option<&str>, direction: &str) -> TestResult<String> {
+    let ir = reference_ir_with("tasks", |document| {
+        if let Some(reason) = guest {
+            json_at_mut(document, "/rights/tasks.seeEffort")?
+                .as_object_mut()
+                .ok_or("no right")?
+                .insert("guest".to_owned(), json!(reason));
+        }
+
+        let index = operation_index(document, "getTask")?;
+
+        *json_at_mut(
+            document,
+            &format!("/operations/{index}/fieldRights/0/direction"),
+        )? = json!(direction);
+
+        Ok(())
+    })?;
+
+    printed_contract_class(&api_of("tasks", ir)?, "Tasks")
+}
+
+#[test]
+fn only_an_output_field_right_open_to_guests_is_marked_guest() -> TestResult {
+    const MARK: &str = "'guest' => true";
+    let reason = Some("Anyone may read the effort.");
+    let output = contract_class_with_field_right(reason, "output")?
+        .matches(MARK)
+        .count();
+    // The other operations keep their output rights: only the one turned to input loses its mark.
+    let with_one_input = contract_class_with_field_right(reason, "input")?
+        .matches(MARK)
+        .count();
+
+    assert_eq!(output, with_one_input + 1);
+    assert!(!contract_class_with_field_right(None, "output")?.contains("'guest'"));
+
+    Ok(())
 }
 
 #[test]

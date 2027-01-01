@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Seampact\Codegen\Tests\Runtime;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
@@ -20,7 +21,10 @@ use Seampact\Hooks\Purpose;
 use Seampact\Hooks\RequestView;
 use Seampact\Hooks\RequirementRequest;
 
-/** Restricted output members: each use site of a right is decided with its own params and pointer. */
+/**
+ * Restricted output members: each use site of a right is decided with its own params and pointer, and a doubt on the
+ * caller or on the subject hides the member without asking.
+ */
 final class OutputFieldRightsTest extends TestCase
 {
     public function testTwoMembersOfOneRightWithOtherParamsAreDecidedApart(): void
@@ -33,9 +37,146 @@ final class OutputFieldRightsTest extends TestCase
         self::assertEquals((object) ['taskId' => 't1', 'title' => 'Write'], self::visibleTask('listTasks', self::titleDecider()));
     }
 
+    /** @return array<string, array{string}> */
+    public static function restrictedRights(): array
+    {
+        return ['a resource' => ['onOwner'], 'no subject' => ['withoutSubject']];
+    }
+
+    #[DataProvider('restrictedRights')]
+    public function testACallerWithoutAPrincipalNeverGetsItAndTheRightIsNotAsked(string $operationId): void
+    {
+        $askedIds = new \ArrayObject();
+
+        $visible = self::visibleEffort($operationId, self::task(), null, self::recordingDecider($askedIds));
+
+        self::assertEquals((object) ['id' => 'a', 'ownerId' => 'me'], $visible);
+        self::assertSame([], $askedIds->getArrayCopy());
+    }
+
+    public function testAGuestEnabledRightIsAskedForACallerWithoutAPrincipal(): void
+    {
+        $askedIds = new \ArrayObject();
+        $decider = self::recordingDecider($askedIds, static fn (mixed $id): bool => $id === 'me');
+
+        self::assertEquals((object) self::task(), self::visibleEffort('forGuests', self::task(), null, $decider));
+        self::assertEquals((object) ['id' => 'a', 'ownerId' => 'other'], self::visibleEffort('forGuests', ['ownerId' => 'other'] + self::task(), null, $decider));
+        self::assertSame(['me', 'other'], $askedIds->getArrayCopy());
+    }
+
+    /** @return array<string, array{array<string, mixed>}> the members of a holder that name no subject */
+    public static function holdersWithoutSubjectId(): array
+    {
+        return [
+            'absent' => [[]],
+            'null' => [['ownerId' => null]],
+            'a boolean' => [['ownerId' => true]],
+            'an array' => [['ownerId' => ['me']]],
+            'an object' => [['ownerId' => (object) ['value' => 'me']]],
+        ];
+    }
+
+    /** @param array<string, mixed> $owner */
+    #[DataProvider('holdersWithoutSubjectId')]
+    public function testAHolderWithoutASubjectIdLosesItAndTheRightIsNotAsked(array $owner): void
+    {
+        $askedIds = new \ArrayObject();
+        $decider = self::recordingDecider($askedIds);
+        $holder = ['id' => 'a', 'effort' => 3] + $owner;
+        $visible = (object) (['id' => 'a'] + $owner);
+
+        self::assertEquals($visible, self::visibleEffort('forGuests', $holder, new \stdClass(), $decider));
+        self::assertEquals($visible, self::visibleEffort('forGuests', $holder, null, $decider));
+        self::assertSame([], $askedIds->getArrayCopy());
+    }
+
+    public function testASubjectIdThatAFirstRightHidesTakesTheFieldsItDecidesWithIt(): void
+    {
+        $askedIds = new \ArrayObject();
+        $decider = self::recordingDecider($askedIds, static fn (mixed $id): bool => $id !== 'other');
+
+        $visible = self::visibleEffort('ownerThenEffort', ['ownerId' => 'other'] + self::task(), new \stdClass(), $decider);
+
+        self::assertEquals((object) ['id' => 'a'], $visible);
+        self::assertSame(['other'], $askedIds->getArrayCopy());
+    }
+
+    public function testARightWithoutSubjectIsAskedForAKnownCaller(): void
+    {
+        $askedIds = new \ArrayObject();
+
+        $visible = self::visibleEffort('withoutSubject', self::task(), new \stdClass(), self::recordingDecider($askedIds));
+
+        self::assertEquals((object) self::task(), $visible);
+        self::assertSame([null], $askedIds->getArrayCopy());
+    }
+
+    public function testARightOnAScopeIsAskedForAKnownCallerWhateverTheHolderHas(): void
+    {
+        $askedIds = new \ArrayObject();
+        $holder = ['id' => 'a', 'effort' => 3];
+
+        $visible = self::visibleEffort('onScope', $holder, new \stdClass(), self::recordingDecider($askedIds));
+
+        self::assertEquals((object) $holder, $visible);
+        self::assertCount(1, $askedIds);
+    }
+
+    /** @return array{id: string, ownerId: string, effort: int} */
+    private static function task(): array
+    {
+        return ['id' => 'a', 'ownerId' => 'me', 'effort' => 3];
+    }
+
+    /** @param array<string, mixed> $holder */
+    private static function visibleEffort(string $operationId, array $holder, ?object $principal, Decider $decider): mixed
+    {
+        $state = new BoundaryState(ApiContract::of(OutputDoubtContract::class), $operationId, [], new RequestView('GET', '/v1/tasks/a', []), self::lookup($decider));
+        $state->principal = $principal;
+
+        return FieldRights::output($state, ['body' => ['schema' => 'Task'], 'shape' => 'object'], (object) $holder);
+    }
+
+    /**
+     * A decider of `tasks.readEffort` that notes the subject id of each question, null without subject.
+     *
+     * @param \ArrayObject<int, mixed> $askedIds
+     * @param ?\Closure(mixed): bool $allows every question when null
+     */
+    private static function recordingDecider(\ArrayObject $askedIds, ?\Closure $allows = null): Decider
+    {
+        return new class ($askedIds, $allows) implements Decider {
+            /**
+             * @param \ArrayObject<int, mixed> $askedIds
+             * @param ?\Closure(mixed): bool $allows
+             */
+            public function __construct(private readonly \ArrayObject $askedIds, private readonly ?\Closure $allows)
+            {
+            }
+
+            public function names(): array
+            {
+                return ['tasks.readEffort'];
+            }
+
+            public function decide(RequirementRequest $request): Decision
+            {
+                $id = $request->subject()?->id;
+                $this->askedIds->append($id);
+
+                if ($this->allows === null || ($this->allows)($id)) {
+                    return new Decision\Allowed();
+                }
+
+                return new Decision\Denied(new Denial('api.forbidden'));
+            }
+        };
+    }
+
     private static function visibleTask(string $operationId, Decider $decider): mixed
     {
         $state = new BoundaryState(ApiContract::of(TypedParamsContract::class), $operationId, [], new RequestView('GET', '/v1/tasks/1', []), self::lookup($decider));
+        $state->principal = new \stdClass();
         $task = (object) ['taskId' => 't1', 'effort' => 3, 'title' => 'Write'];
 
         return FieldRights::output($state, ['body' => ['schema' => 'Task'], 'shape' => 'object'], $task);

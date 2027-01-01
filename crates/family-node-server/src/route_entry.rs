@@ -5,6 +5,7 @@ use seampact_ir::{
 };
 use seampact_plan::bodies::success_envelope;
 use seampact_plan::headers::response_header_entries;
+use seampact_plan::is_guest_field_right;
 use seampact_plan::paging::{page_body_template, paging_entry};
 use seampact_target::{
     IrLocation, NotGeneratedForm, Refusal, TargetFailure, ValidatorsDescriptor,
@@ -243,8 +244,6 @@ fn field_right_entry(
         });
     let right = ir.rights.get(right_id);
     let errors = right.map_or(&[][..], |right| right.errors.as_slice());
-    let guest_enabled = field_right.direction == Direction::Output
-        && right.is_some_and(|right| right.guest.is_some());
 
     SourceValue::object([
         (
@@ -258,7 +257,7 @@ fn field_right_entry(
         ("subject", subject),
         (
             "guest",
-            if guest_enabled {
+            if is_guest_field_right(ir, field_right) {
                 SourceValue::Boolean(true)
             } else {
                 SourceValue::Undefined
