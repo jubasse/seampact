@@ -19,7 +19,7 @@ sym	crates/family-rust/src/contract_module/requests.rs	NUMBER_DECODING	constant	
 sym	crates/family-rust/src/contract_module/requests.rs	PATH_FORMS	constant	private		A segment that mixes a parameter and text has no form in the runtime.
 sym	crates/family-rust/src/contract_module/requests.rs	PATH_SYNTAX	constant	private		What a path cannot hold as text: a parameter's braces, or what ends a path.
 sym	crates/family-rust/src/contract_module/requests.rs	TEXT_DECODING	constant	private		
-sym	crates/family-rust/src/contract_module/requests.rs	is_one_text	function	pub		Whether a value of `type_use` is one text, sent as it is.
+sym	crates/family-rust/src/contract_module/requests.rs	is_one_text	function	pub(super)		Whether a value of `type_use` is one text, sent as it is.
 sym	crates/family-rust/src/contract_module/requests.rs	one	function	private	8	
 sym	crates/family-rust/src/contract_module/requests.rs	rule	function	private	5	
 sym	crates/family-rust/src/contract_module/requests.rs	scalar_decoding	function	private	5	A type that is not a scalar stays text, which the validation reads.

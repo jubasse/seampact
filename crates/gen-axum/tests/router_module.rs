@@ -197,7 +197,8 @@ fn add_guest_copies(operations: &mut Vec<Value>) -> TestResult {
 }
 
 /// Adds `tally`, a copy of `assignTask` without its idempotency, whose bucket counts the task, the channel, a member the
-/// caller may not have and the caller; and asks the bucket of `createTask` of the guests of `/v1/suggestions`.
+/// caller may not have and the caller; `recount`, a copy of `tally` whose bucket counts a number of the path and the
+/// task; and asks the bucket of `createTask` of the guests of `/v1/suggestions`.
 fn add_counted_copies(document: &mut Value) -> TestResult {
     let tally_bucket = json!({
         "id": "tally",
@@ -210,10 +211,17 @@ fn add_counted_copies(document: &mut Value) -> TestResult {
         "origin": { "layer": "shared", "pointer": "/buckets/tally" }
     });
 
-    json_at_mut(document, "/buckets")?
+    let pages_bucket = json!({
+        "id": "pages",
+        "key": [{ "in": "path", "name": "page" }, { "in": "path", "name": "taskId" }],
+        "origin": { "layer": "shared", "pointer": "/buckets/pages" }
+    });
+    let buckets = json_at_mut(document, "/buckets")?
         .as_object_mut()
-        .ok_or("no buckets")?
-        .insert("tally".to_owned(), tally_bucket);
+        .ok_or("no buckets")?;
+
+    buckets.insert("tally".to_owned(), tally_bucket);
+    buckets.insert("pages".to_owned(), pages_bucket);
 
     let members = json_at_mut(document, "/schemas/UserPrincipal/properties")?
         .as_array_mut()
@@ -251,8 +259,27 @@ fn add_counted_copies(document: &mut Value) -> TestResult {
         .as_array_mut()
         .ok_or("no errors")?
         .push(rate_limited);
-    operations.push(tally);
-    exempt_from_idempotency(operations, "tally")?;
+    let mut recount = renamed(
+        &tally,
+        "recount",
+        "post",
+        "/v1/channels/{channelId}/tasks/{taskId}/pages/{page}/tally",
+    )?;
+    let path = json_at_mut(&mut recount, "/params/path")?
+        .as_array_mut()
+        .ok_or("no path")?;
+    let mut page = path.first().ok_or("no parameter")?.clone();
+
+    *json_at_mut(&mut page, "/name")? = json!("page");
+    *json_at_mut(&mut page, "/type")? =
+        json!({ "kind": "scalar", "type": "integer", "refinements": {} });
+    path.push(page);
+    *json_at_mut(&mut recount, "/requires/0/bucket")? = json!("pages");
+    operations.extend([tally, recount]);
+
+    for id in ["tally", "recount"] {
+        exempt_from_idempotency(operations, id)?;
+    }
 
     let suggest = operations
         .iter_mut()
@@ -860,19 +887,6 @@ fn a_bucket_key_the_router_cannot_read_is_refused() -> TestResult {
     })?;
 
     assert_eq!(a_list, refused);
-
-    let number = refused_with_key(&json!({ "in": "path", "name": "channelId" }), |document| {
-        for operation in operations_of(document)? {
-            if has_id(operation, "createTask") {
-                *json_at_mut(operation, "/params/path/0/type")? =
-                    json!({ "kind": "scalar", "type": "integer", "refinements": {} });
-            }
-        }
-
-        Ok(())
-    })?;
-
-    assert!(number.contains(&refused[0]), "{number:?}");
 
     Ok(())
 }

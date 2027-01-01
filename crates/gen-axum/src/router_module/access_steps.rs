@@ -5,7 +5,7 @@ use indexmap::IndexMap;
 use seampact_code_model::{is_nullable, principal_schema};
 use seampact_family_rust::{
     HookMethodNames, HookRequest, HookValue, RustNames, RustWriter, field_right_params_table,
-    is_one_text, requirement_params_table, string_literal,
+    requirement_params_table, string_literal,
 };
 use seampact_ir::{
     Access, BucketId, ContractIr, Direction, Operation, OperationScope, Property, Requirement,
@@ -349,19 +349,10 @@ impl<'run, 'plan> AccessPlan<'run, 'plan> {
         let name = source.name.as_deref()?;
 
         match &source.r#in {
-            ValueSourceIn::Path => {
-                let parameter = self
-                    .operation
-                    .params
-                    .path
-                    .iter()
-                    .find(|parameter| parameter.name == name)?;
-
-                is_one_text(&parameter.r#type).then_some(CountedValue::Path {
-                    name,
-                    reader: self.path_reader(name)?,
-                })
-            }
+            ValueSourceIn::Path => Some(CountedValue::Path {
+                name,
+                reader: self.path_reader(name)?,
+            }),
             ValueSourceIn::Scope => {
                 let scope = self
                     .operation

@@ -225,6 +225,16 @@ impl TasksEndpoints for App {
         Ok(task(input.path.task_id, "counted".to_owned()).into())
     }
 
+    async fn recount(
+        &self,
+        _: RecountContext<Membership>,
+        input: RecountInput,
+    ) -> Result<RecountResult, RecountErrors> {
+        let title = format!("counted on page {}", input.path.page);
+
+        Ok(task(input.path.task_id, title).into())
+    }
+
     async fn create_task(
         &self,
         _: CreateTaskContext<Membership>,
@@ -1117,7 +1127,8 @@ async fn a_hook_of_a_restricted_member_that_fails_is_the_500() -> TestResult {
 }
 
 /// The keys the Node server's `authorizeRequest` gave its decide hook for the same api, buckets, sources and values:
-/// `write` for `ADA` and for a guest, `tally` for `ADA` and for `GRACE`, on `CHANNEL` and `TASK`.
+/// `write` for `ADA` and for a guest, `tally` for `ADA` and for `GRACE`, on `CHANNEL` and `TASK`, and `pages` for the
+/// page 7 of `TASK`, which it counts as a number.
 const NODE_WRITE_KEY_OF_ADA: &str =
     "aed64bbf90872b4ff10a3b72fc989a8b403ff5b07dd90a2371446c1b0d5ea4f4";
 const NODE_WRITE_KEY_OF_A_GUEST: &str =
@@ -1126,6 +1137,7 @@ const NODE_TALLY_KEY_OF_ADA: &str =
     "c772c45a4416d7fa806a8b1a6476f5403c3187aa075ced4d178c44abd553e403";
 const NODE_TALLY_KEY_OF_GRACE: &str =
     "cb2d9efd3265b13ccd96c0c4fe6b4e8243a596145aa5569dc2e69598a875be9b";
+const NODE_PAGES_KEY: &str = "8613f6237ff18dd993d6aefbaf5efc2d2fc093c665bab97893279e6c2f36a41a";
 
 fn bucket(id: &'static str, key: &str, limits: Option<(u64, u64)>) -> ThrottleBucket {
     ThrottleBucket {
@@ -1213,12 +1225,28 @@ async fn a_bucket_counts_the_path_the_scope_and_the_members_of_the_caller() -> T
 }
 
 #[tokio::test]
-async fn a_wrong_path_value_is_refused_before_its_bucket_is_asked() -> TestResult {
-    let (answer, buckets) = tally(ADA, "/tasks/none").await?;
+async fn a_bucket_counts_a_number_of_the_path_as_a_number() -> TestResult {
+    let (answer, buckets) = tally(ADA, &format!("{TASK}/pages/7")).await?;
 
-    assert_eq!(answer.status, 400, "{}", answer.body);
-    assert_eq!(answer.body["issues"][0]["pointer"], "/taskId");
-    assert_eq!(buckets, []);
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    assert_eq!(answer.body["title"], "counted on page 7");
+    assert_eq!(buckets, [bucket("pages", NODE_PAGES_KEY, None)]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_wrong_path_value_is_refused_before_its_bucket_is_asked() -> TestResult {
+    for (path, pointer) in [
+        ("/tasks/none".to_owned(), "/taskId"),
+        (format!("{TASK}/pages/seven"), "/page"),
+    ] {
+        let (answer, buckets) = tally(ADA, &path).await?;
+
+        assert_eq!(answer.status, 400, "{}", answer.body);
+        assert_eq!(answer.body["issues"][0]["pointer"], pointer);
+        assert_eq!(buckets, [], "{path}");
+    }
 
     Ok(())
 }

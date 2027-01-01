@@ -21,9 +21,7 @@ mod rust_writer;
 mod schemas_module;
 mod validate_module;
 
-pub use contract_module::{
-    contract_module, field_right_params_table, is_one_text, requirement_params_table,
-};
+pub use contract_module::{contract_module, field_right_params_table, requirement_params_table};
 pub use entry_settings::{RustEntry, UnknownPaths, read_entry_settings};
 pub use handlers_module::handlers_module;
 pub use hooks_module::{HookRequest, HookRequestField, HookValue, hook_requests, hooks_module};

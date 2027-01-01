@@ -21,7 +21,6 @@ use crate::rust_names::RustNames;
 use crate::rust_writer::RustWriter;
 use templates::{template_expression, text_value};
 
-pub use requests::is_one_text;
 pub use requirement_params::{field_right_params_table, requirement_params_table};
 
 /// No table has one of these names, which are not in capitals.
