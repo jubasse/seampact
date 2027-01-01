@@ -61,7 +61,7 @@ func (value *ArchiveTaskInput) access(c *http.Request, x *seampact.Exchange, hoo
 }
 
 // check reads the input of archiveTask for its handler, or refuses the request with all its issues. It follows access.
-func (value *ArchiveTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *ArchiveTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -69,16 +69,29 @@ func (value *ArchiveTaskInput) check(c *http.Request, x *seampact.Exchange, hook
 		return x.Invalid(issues)
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.ArchiveTask.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of archiveTask, each with a copy of its part. It is the last step.
+func (value *ArchiveTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.ArchiveTask.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InHeader, rules.ArchiveTask.Headers, value.Headers); err != nil {
-		return err
+	if rule := rules.ArchiveTask.Headers; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InHeader, rule, value.Headers); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InBody, rules.ArchiveTask.Body, value.Body); err != nil {
-		return err
+	if rule := rules.ArchiveTask.Body; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InBody, rule, value.Body); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -148,7 +161,7 @@ func (value *AssignTaskInput) access(c *http.Request, x *seampact.Exchange, hook
 }
 
 // check reads the input of assignTask for its handler, or refuses the request with all its issues. It follows access.
-func (value *AssignTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *AssignTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -160,16 +173,29 @@ func (value *AssignTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 		return APIForbiddenError{}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.AssignTask.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of assignTask, each with a copy of its part. It is the last step.
+func (value *AssignTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.AssignTask.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InHeader, rules.AssignTask.Headers, value.Headers); err != nil {
-		return err
+	if rule := rules.AssignTask.Headers; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InHeader, rule, value.Headers); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InBody, rules.AssignTask.Body, value.Body); err != nil {
-		return err
+	if rule := rules.AssignTask.Body; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InBody, rule, value.Body); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -254,7 +280,7 @@ func (value *CreateTaskInput) access(c *http.Request, x *seampact.Exchange, hook
 }
 
 // check reads the input of createTask for its handler, or refuses the request with all its issues. It follows access.
-func (value *CreateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *CreateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -275,16 +301,29 @@ func (value *CreateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.CreateTask.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of createTask, each with a copy of its part. It is the last step.
+func (value *CreateTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.CreateTask.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InHeader, rules.CreateTask.Headers, value.Headers); err != nil {
-		return err
+	if rule := rules.CreateTask.Headers; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InHeader, rule, value.Headers); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InBody, rules.CreateTask.Body, value.Body); err != nil {
-		return err
+	if rule := rules.CreateTask.Body; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InBody, rule, value.Body); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -321,7 +360,7 @@ func (value *DeleteDraftInput) access(c *http.Request, x *seampact.Exchange, hoo
 }
 
 // check reads the input of deleteDraft for its handler, or refuses the request with all its issues. It follows access.
-func (value *DeleteDraftInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *DeleteDraftInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -336,12 +375,23 @@ func (value *DeleteDraftInput) check(c *http.Request, x *seampact.Exchange, hook
 
 	value.Headers.IfMatch = version
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.DeleteDraft.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of deleteDraft, each with a copy of its part. It is the last step.
+func (value *DeleteDraftInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.DeleteDraft.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InHeader, rules.DeleteDraft.Headers, value.Headers); err != nil {
-		return err
+	if rule := rules.DeleteDraft.Headers; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InHeader, rule, value.Headers); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -405,7 +455,7 @@ func (value *GetChannelInput) access(c *http.Request, x *seampact.Exchange, hook
 }
 
 // check reads the input of getChannel for its handler, or refuses the request with all its issues. It follows access.
-func (value *GetChannelInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *GetChannelInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -417,8 +467,17 @@ func (value *GetChannelInput) check(c *http.Request, x *seampact.Exchange, hooks
 		return APIForbiddenError{}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.GetChannel.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of getChannel, each with a copy of its part. It is the last step.
+func (value *GetChannelInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.GetChannel.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -455,7 +514,7 @@ func (value *GetDraftInput) access(c *http.Request, x *seampact.Exchange, hooks 
 }
 
 // check reads the input of getDraft for its handler, or refuses the request with all its issues. It follows access.
-func (value *GetDraftInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *GetDraftInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -463,8 +522,17 @@ func (value *GetDraftInput) check(c *http.Request, x *seampact.Exchange, hooks H
 		return x.Invalid(issues)
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.GetDraft.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of getDraft, each with a copy of its part. It is the last step.
+func (value *GetDraftInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.GetDraft.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -501,7 +569,7 @@ func (value *GetPreferencesInput) access(c *http.Request, x *seampact.Exchange, 
 }
 
 // check reads the input of getPreferences for its handler, or refuses the request with all its issues. It follows access.
-func (value *GetPreferencesInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *GetPreferencesInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -509,8 +577,17 @@ func (value *GetPreferencesInput) check(c *http.Request, x *seampact.Exchange, h
 		return x.Invalid(issues)
 	}
 
-	if err := x.ApplyRule(issues, seampact.InHeader, rules.GetPreferences.Headers, value.Headers.clone()); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of getPreferences, each with a copy of its part. It is the last step.
+func (value *GetPreferencesInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.GetPreferences.Headers; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InHeader, rule, value.Headers.clone()); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -570,7 +647,7 @@ func (value *GetTaskInput) access(c *http.Request, x *seampact.Exchange, hooks H
 }
 
 // check reads the input of getTask for its handler, or refuses the request with all its issues. It follows access.
-func (value *GetTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *GetTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -578,8 +655,17 @@ func (value *GetTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Ho
 		return x.Invalid(issues)
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.GetTask.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of getTask, each with a copy of its part. It is the last step.
+func (value *GetTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.GetTask.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -639,7 +725,7 @@ func (value *GetTasksBatchInput) access(c *http.Request, x *seampact.Exchange, h
 }
 
 // check reads the input of getTasksBatch for its handler, or refuses the request with all its issues. It follows access.
-func (value *GetTasksBatchInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *GetTasksBatchInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -647,15 +733,26 @@ func (value *GetTasksBatchInput) check(c *http.Request, x *seampact.Exchange, ho
 		return x.Invalid(issues)
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.GetTasksBatch.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of getTasksBatch, each with a copy of its part. It is the last step.
+func (value *GetTasksBatchInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.GetTasksBatch.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
-	body := value.Body
-	body = cloneGetTasksBatchInput(body)
+	if rule := rules.GetTasksBatch.Body; rule != nil {
+		body := value.Body
+		body = cloneGetTasksBatchInput(body)
 
-	if err := x.ApplyRule(issues, seampact.InBody, rules.GetTasksBatch.Body, body); err != nil {
-		return err
+		if err := x.ApplyRule(issues, seampact.InBody, rule, body); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -671,7 +768,7 @@ func (value *HealthInput) access(c *http.Request, x *seampact.Exchange, hooks Ho
 }
 
 // check reads the input of health for its handler, or refuses the request with all its issues. It follows access.
-func (value *HealthInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *HealthInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -711,7 +808,7 @@ func (value *ListChannelsInput) access(c *http.Request, x *seampact.Exchange, ho
 }
 
 // check reads the input of listChannels for its handler, or refuses the request with all its issues. It follows access.
-func (value *ListChannelsInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *ListChannelsInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -723,8 +820,17 @@ func (value *ListChannelsInput) check(c *http.Request, x *seampact.Exchange, hoo
 		value.Query.Limit = new(int64(100))
 	}
 
-	if err := x.ApplyRule(issues, seampact.InQuery, rules.ListChannels.Query, value.Query.clone()); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of listChannels, each with a copy of its part. It is the last step.
+func (value *ListChannelsInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.ListChannels.Query; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InQuery, rule, value.Query.clone()); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -784,7 +890,7 @@ func (value *ListTasksInput) access(c *http.Request, x *seampact.Exchange, hooks
 }
 
 // check reads the input of listTasks for its handler, or refuses the request with all its issues. It follows access.
-func (value *ListTasksInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *ListTasksInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -800,12 +906,23 @@ func (value *ListTasksInput) check(c *http.Request, x *seampact.Exchange, hooks 
 		value.Query.Limit = new(int64(50))
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.ListTasks.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of listTasks, each with a copy of its part. It is the last step.
+func (value *ListTasksInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.ListTasks.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InQuery, rules.ListTasks.Query, value.Query.clone()); err != nil {
-		return err
+	if rule := rules.ListTasks.Query; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InQuery, rule, value.Query.clone()); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -837,7 +954,7 @@ func (value *PaymentsInput) access(c *http.Request, x *seampact.Exchange, hooks 
 }
 
 // check reads the input of payments for its handler, or refuses the request with all its issues. It follows access.
-func (value *PaymentsInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *PaymentsInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -845,11 +962,20 @@ func (value *PaymentsInput) check(c *http.Request, x *seampact.Exchange, hooks H
 		return x.Invalid(issues)
 	}
 
-	body := value.Body
-	body = clonePaymentEvent(body)
+	return nil
+}
 
-	if err := x.ApplyRule(issues, seampact.InBody, rules.Payments.Body, body); err != nil {
-		return err
+// applyRules asks the app's own rules of the input of payments, each with a copy of its part. It is the last step.
+func (value *PaymentsInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.Payments.Body; rule != nil {
+		body := value.Body
+		body = clonePaymentEvent(body)
+
+		if err := x.ApplyRule(issues, seampact.InBody, rule, body); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -934,7 +1060,7 @@ func (value *PurgeTaskInput) access(c *http.Request, x *seampact.Exchange, hooks
 }
 
 // check reads the input of purgeTask for its handler, or refuses the request with all its issues. It follows access.
-func (value *PurgeTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *PurgeTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -942,16 +1068,29 @@ func (value *PurgeTaskInput) check(c *http.Request, x *seampact.Exchange, hooks 
 		return x.Invalid(issues)
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.PurgeTask.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of purgeTask, each with a copy of its part. It is the last step.
+func (value *PurgeTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.PurgeTask.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InHeader, rules.PurgeTask.Headers, value.Headers); err != nil {
-		return err
+	if rule := rules.PurgeTask.Headers; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InHeader, rule, value.Headers); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InBody, rules.PurgeTask.Body, value.Body); err != nil {
-		return err
+	if rule := rules.PurgeTask.Body; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InBody, rule, value.Body); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -1020,7 +1159,7 @@ func (value *SearchTasksInput) access(c *http.Request, x *seampact.Exchange, hoo
 }
 
 // check reads the input of searchTasks for its handler, or refuses the request with all its issues. It follows access.
-func (value *SearchTasksInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *SearchTasksInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -1036,19 +1175,32 @@ func (value *SearchTasksInput) check(c *http.Request, x *seampact.Exchange, hook
 		return APIForbiddenError{}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.SearchTasks.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of searchTasks, each with a copy of its part. It is the last step.
+func (value *SearchTasksInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.SearchTasks.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InQuery, rules.SearchTasks.Query, value.Query.clone()); err != nil {
-		return err
+	if rule := rules.SearchTasks.Query; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InQuery, rule, value.Query.clone()); err != nil {
+			return err
+		}
 	}
 
-	body := value.Body
-	body = cloneTaskQuery(body)
+	if rule := rules.SearchTasks.Body; rule != nil {
+		body := value.Body
+		body = cloneTaskQuery(body)
 
-	if err := x.ApplyRule(issues, seampact.InBody, rules.SearchTasks.Body, body); err != nil {
-		return err
+		if err := x.ApplyRule(issues, seampact.InBody, rule, body); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -1085,7 +1237,7 @@ func (value *UpdatePreferencesInput) access(c *http.Request, x *seampact.Exchang
 }
 
 // check reads the input of updatePreferences for its handler, or refuses the request with all its issues. It follows access.
-func (value *UpdatePreferencesInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *UpdatePreferencesInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -1104,15 +1256,26 @@ func (value *UpdatePreferencesInput) check(c *http.Request, x *seampact.Exchange
 		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InHeader, rules.UpdatePreferences.Headers, value.Headers); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of updatePreferences, each with a copy of its part. It is the last step.
+func (value *UpdatePreferencesInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.UpdatePreferences.Headers; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InHeader, rule, value.Headers); err != nil {
+			return err
+		}
 	}
 
-	body := value.Body
-	body = cloneUpdatePreferences(body)
+	if rule := rules.UpdatePreferences.Body; rule != nil {
+		body := value.Body
+		body = cloneUpdatePreferences(body)
 
-	if err := x.ApplyRule(issues, seampact.InBody, rules.UpdatePreferences.Body, body); err != nil {
-		return err
+		if err := x.ApplyRule(issues, seampact.InBody, rule, body); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -1192,7 +1355,7 @@ func (value *UpdateTaskInput) access(c *http.Request, x *seampact.Exchange, hook
 }
 
 // check reads the input of updateTask for its handler, or refuses the request with all its issues. It follows access.
-func (value *UpdateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *UpdateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -1213,19 +1376,32 @@ func (value *UpdateTaskInput) check(c *http.Request, x *seampact.Exchange, hooks
 		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.UpdateTask.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of updateTask, each with a copy of its part. It is the last step.
+func (value *UpdateTaskInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.UpdateTask.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InHeader, rules.UpdateTask.Headers, value.Headers); err != nil {
-		return err
+	if rule := rules.UpdateTask.Headers; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InHeader, rule, value.Headers); err != nil {
+			return err
+		}
 	}
 
-	body := value.Body
-	body = cloneUpdateTask(body)
+	if rule := rules.UpdateTask.Body; rule != nil {
+		body := value.Body
+		body = cloneUpdateTask(body)
 
-	if err := x.ApplyRule(issues, seampact.InBody, rules.UpdateTask.Body, body); err != nil {
-		return err
+		if err := x.ApplyRule(issues, seampact.InBody, rule, body); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {
@@ -1310,7 +1486,7 @@ func (value *ImportTasksInput) access(c *http.Request, x *seampact.Exchange, hoo
 }
 
 // check reads the input of importTasks for its handler, or refuses the request with all its issues. It follows access.
-func (value *ImportTasksInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks, rules InputRules) error {
+func (value *ImportTasksInput) check(c *http.Request, x *seampact.Exchange, hooks Hooks) error {
 	issues := new(seampact.Issues)
 	value.read(x, issues)
 
@@ -1331,19 +1507,32 @@ func (value *ImportTasksInput) check(c *http.Request, x *seampact.Exchange, hook
 		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InPath, rules.ImportTasks.Path, value.Path); err != nil {
-		return err
+	return nil
+}
+
+// applyRules asks the app's own rules of the input of importTasks, each with a copy of its part. It is the last step.
+func (value *ImportTasksInput) applyRules(x *seampact.Exchange, rules InputRules) error {
+	issues := new(seampact.Issues)
+
+	if rule := rules.ImportTasks.Path; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InPath, rule, value.Path); err != nil {
+			return err
+		}
 	}
 
-	if err := x.ApplyRule(issues, seampact.InHeader, rules.ImportTasks.Headers, value.Headers); err != nil {
-		return err
+	if rule := rules.ImportTasks.Headers; rule != nil {
+		if err := x.ApplyRule(issues, seampact.InHeader, rule, value.Headers); err != nil {
+			return err
+		}
 	}
 
-	body := value.Body
-	body = slices.Clone(body)
+	if rule := rules.ImportTasks.Body; rule != nil {
+		body := value.Body
+		body = slices.Clone(body)
 
-	if err := x.ApplyRule(issues, seampact.InBody, rules.ImportTasks.Body, body); err != nil {
-		return err
+		if err := x.ApplyRule(issues, seampact.InBody, rule, body); err != nil {
+			return err
+		}
 	}
 
 	if issues.Any() {

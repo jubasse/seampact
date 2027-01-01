@@ -7,9 +7,9 @@ use indexmap::IndexSet;
 use seampact_code_model::{access_identity, principal_schema};
 use seampact_family_go::{
     CheckFunctions, CloneFunctions, GoFramework, GoImports, GoNames, GoPackage, GoWriter,
-    RUNTIME_PACKAGE, ReadFunctions, ServerPackage, contract_tables, errors_module, go_file,
-    go_names, handlers_module, hooks_module, operations_module, rules_module, schemas_module,
-    steps_module, write_new_checks,
+    OperationNames, RUNTIME_PACKAGE, ReadFunctions, ServerPackage, contract_tables, errors_module,
+    go_file, go_names, handlers_module, hooks_module, operations_module, rules_module,
+    schemas_module, steps_module, write_new_checks,
 };
 use seampact_ir::{ContractIr, SchemaId};
 use seampact_plan::server_forms::Refusals;
@@ -174,9 +174,7 @@ fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[Strin
     }
 
     for operation in names.operations.values() {
-        let input = &operation.input;
-
-        input_doors(input, &mut writer);
+        input_doors(operation, &mut writer);
 
         let result = &operation.result;
         let (first, others) = result.split_at_checked(1).unwrap_or((result, ""));
@@ -208,7 +206,9 @@ fn doors(ir: &ContractIr, names: &GoNames, operations: &str, principals: &[Strin
 }
 
 /// The functions that run the steps of one operation, each up to the one it is named after.
-fn input_doors(input: &str, writer: &mut GoWriter) {
+fn input_doors(operation: &OperationNames, writer: &mut GoWriter) {
+    let input = &operation.input;
+
     writer.blank_line();
     writer.line(&format!("// Read{input} reads the {input} of a request."));
     writer.block(
@@ -241,7 +241,7 @@ fn input_doors(input: &str, writer: &mut GoWriter) {
 
     writer.blank_line();
     writer.line(&format!(
-        "// Check{input} is the {input} of a request its access steps let in, once it is checked."
+        "// Check{input} is the {input} of a request its access steps let in, once its checks and its rules pass."
     ));
     writer.block(
         &format!(
@@ -251,7 +251,14 @@ fn input_doors(input: &str, writer: &mut GoWriter) {
             body.line(&format!("input, err := Access{input}(c, x, hooks)"));
             body.block("if err != nil", |stopped| stopped.line("return input, err"));
             body.blank_line();
-            body.line("err = input.check(c, x, hooks, rules)");
+            body.line("err = input.check(c, x, hooks)");
+
+            if operation.input_rules.is_some() {
+                body.block("if err != nil", |stopped| stopped.line("return input, err"));
+                body.blank_line();
+                body.line("err = input.applyRules(x, rules)");
+            }
+
             body.blank_line();
             body.line("return input, err");
         },
