@@ -100,7 +100,6 @@
     "jvm/seampact-hooks": "Its tests run in the hooks-native lane, which measures no coverage yet.",
     "jvm/seampact-maven-plugin": "Its tests run in the jvm-plugins lane, which measures no coverage yet.",
     "packages/runtime/hooks": "Types only: the package exports interfaces and type aliases, with no executable line to measure.",
-    "php/compiler": "Its first CI run measures it; the floor is then that value minus 1 point.",
-    "php/ir": "Its tests run in the native-ir lane, which measures no coverage yet."
+    "php/compiler": "Its first CI run measures it; the floor is then that value minus 1 point."
   }
 }

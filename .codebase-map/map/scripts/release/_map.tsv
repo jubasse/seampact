@@ -28,7 +28,6 @@ sym	scripts/release/generated-versions.ts	GOLDEN_TREES	constant	export
 sym	scripts/release/generated-versions.ts	GeneratedVersionForm	interface	private		
 sym	scripts/release/generated-versions.ts	GoldenTree	interface	private		
 sym	scripts/release/generated-versions.ts	JAVA_GENERATOR_VERSION	constant	private		
-sym	scripts/release/generated-versions.ts	PHPUNIT_UPDATE	constant	private		
 sym	scripts/release/generated-versions.ts	PHP_GENERATED_BY	constant	private		
 sym	scripts/release/generated-versions.ts	PYTEST_UPDATE	constant	private		
 sym	scripts/release/generated-versions.ts	PYTHON_GENERATED_BY	constant	private		

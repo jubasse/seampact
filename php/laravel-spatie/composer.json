@@ -17,7 +17,6 @@
     "illuminate/database": "^13.0",
     "seampact/codegen": "self.version",
     "seampact/hooks": "self.version",
-    "seampact/ir": "self.version",
     "spatie/laravel-permission": "^8.0"
   },
   "require-dev": {
@@ -29,13 +28,6 @@
     {
       "type": "path",
       "url": "../codegen",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
-      "url": "../ir",
       "options": {
         "symlink": false
       }

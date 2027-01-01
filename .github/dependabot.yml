@@ -81,7 +81,6 @@ updates:
       - "/php/codegen"
       - "/php/compiler"
       - "/php/hooks"
-      - "/php/ir"
       - "/php/laravel"
       - "/php/signed-webhooks"
       - "/php/symfony"

@@ -12,9 +12,9 @@
   },
   "require": {
     "php": ">=8.3.36 <8.4 || >=8.4.27 <8.5 || >=8.5.12",
-    "nette/php-generator": "~4.2.0",
+    "ext-zlib": "*",
     "seampact/hooks": "self.version",
-    "seampact/ir": "self.version"
+    "symfony/polyfill-mbstring": "^1.31"
   },
   "require-dev": {
     "phpstan/phpstan": "2.2.16",
@@ -26,13 +26,6 @@
   "repositories": [
     {
       "type": "path",
-      "url": "../ir",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
       "url": "../hooks",
       "options": {
         "symlink": false
@@ -41,7 +34,6 @@
   ],
   "autoload": {
     "psr-4": {
-      "Seampact\\Codegen\\": "src/",
       "Seampact\\Codegen\\Runtime\\": "runtime/"
     }
   },

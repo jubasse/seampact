@@ -52,11 +52,13 @@ function commit(root: string, message: string, date: string): void {
   git(root, ["commit", "--quiet", "-m", message], env);
 }
 
-// A monorepo with seampact/ir (holding the empty pins unless told otherwise) and seampact/hooks, each changed in
+// A monorepo with seampact/compiler (holding the empty pins unless told otherwise) and seampact/hooks, each changed in
 // its own commit.
 function monorepo(
-  irName = "seampact/ir",
-  irFiles: Readonly<Record<string, string>> = { "php/ir/resources/binaries.json": EMPTY_PINS },
+  compilerName = "seampact/compiler",
+  compilerFiles: Readonly<Record<string, string>> = {
+    "php/compiler/resources/binaries.json": EMPTY_PINS,
+  },
   rootFiles: Readonly<Record<string, string>> = { LICENSE: ROOT_LICENSE },
 ): string {
   const root = temporaryDirectory("php-mirrors-repo-");
@@ -65,8 +67,8 @@ function monorepo(
   writeFiles(root, {
     "README.md": "monorepo\n",
     ...rootFiles,
-    "php/ir/composer.json": JSON.stringify({ name: irName }),
-    ...irFiles,
+    "php/compiler/composer.json": JSON.stringify({ name: compilerName }),
+    ...compilerFiles,
     "php/hooks/composer.json": JSON.stringify({ name: "seampact/hooks" }),
   });
   commit(root, "Add the PHP packages.", "2026-11-01T10:00:00Z");
@@ -124,7 +126,7 @@ describe("the PHP split", () => {
     const first = split(root);
     const lines = first.splits.trim().split("\n");
 
-    expect(lines.map((line) => line.split(" ")[0])).toEqual(["hooks", "ir"]);
+    expect(lines.map((line) => line.split(" ")[0])).toEqual(["compiler", "hooks"]);
     expect(readFileSync(join(first.out, "trees/hooks/composer.json"), "utf8")).toContain(
       "seampact/hooks",
     );
@@ -144,14 +146,14 @@ describe("the PHP split", () => {
 });
 
 describe("the mirror commits", () => {
-  it("tags one commit on each split adding the root LICENSE, and for seampact/ir writing the release pins", () => {
+  it("tags one commit on each split adding the root LICENSE, and for seampact/compiler writing the release pins", () => {
     const root = monorepo();
     const { manifest } = releaseCommits(root);
-    const [hooks, ir] = manifest;
+    const [compiler, hooks] = manifest;
 
     expect(manifest.map((entry) => [entry.package, entry.mirror])).toEqual([
+      ["seampact/compiler", "seampact-compiler"],
       ["seampact/hooks", "seampact-hooks"],
-      ["seampact/ir", "seampact-ir"],
     ]);
 
     for (const entry of manifest) {
@@ -160,17 +162,17 @@ describe("the mirror commits", () => {
     }
 
     expect(git(root, ["show", `${hooks?.release}:composer.json`])).toContain("seampact/hooks");
-    expect(git(root, ["rev-parse", `${ir?.release}^`])).toBe(ir?.split);
-    expect(git(root, ["show", `${ir?.release}:resources/binaries.json`])).toBe(RELEASE_PINS.trim());
-    expect(git(root, ["show", `${ir?.split}:resources/binaries.json`])).toBe(EMPTY_PINS.trim());
+    expect(git(root, ["rev-parse", `${compiler?.release}^`])).toBe(compiler?.split);
+    expect(git(root, ["show", `${compiler?.release}:resources/binaries.json`])).toBe(
+      RELEASE_PINS.trim(),
+    );
+    expect(git(root, ["show", `${compiler?.split}:resources/binaries.json`])).toBe(
+      EMPTY_PINS.trim(),
+    );
   });
 
-  it("writes the release pins into seampact/compiler too, whose launcher starts no binary without them", () => {
-    const root = monorepo("seampact/ir", {
-      "php/ir/resources/binaries.json": EMPTY_PINS,
-      "php/compiler/composer.json": JSON.stringify({ name: "seampact/compiler" }),
-      "php/compiler/resources/binaries.json": EMPTY_PINS,
-    });
+  it("writes the release pins into seampact/compiler, whose launcher starts no binary without them", () => {
+    const root = monorepo();
     const compiler = releaseCommits(root).manifest.find(
       (entry) => entry.package === "seampact/compiler",
     );
@@ -190,11 +192,11 @@ describe("the mirror commits", () => {
   });
 
   it("names the cause of a failed release commit: no pins in the split, or a pins file it cannot read", () => {
-    expect(() => releaseCommits(monorepo("seampact/ir", {}))).toThrow(
-      "the split of seampact/ir has no resources/binaries.json",
+    expect(() => releaseCommits(monorepo("seampact/compiler", {}))).toThrow(
+      "the split of seampact/compiler has no resources/binaries.json",
     );
     expect(() => releaseCommits(monorepo(), null)).toThrow(
-      /the release commit of seampact\/ir failed: ENOENT[^\n]*binaries\.json/,
+      /the release commit of seampact\/compiler failed: ENOENT[^\n]*binaries\.json/,
     );
   });
 
@@ -228,33 +230,33 @@ describe("the mirror commits", () => {
     const root = monorepo();
     const { manifest } = releaseCommits(root);
     const names = phpPackageNames(root);
-    const [hooks, ir] = manifest;
+    const [compiler, hooks] = manifest;
     const parsed = (entries: readonly unknown[]) =>
       parsedMirrorManifest(JSON.stringify(entries), "mirrors.json", names);
 
-    expect(names).toEqual(["hooks", "ir"]);
+    expect(names).toEqual(["compiler", "hooks"]);
     expect(parsed(manifest)).toEqual(manifest);
-    expect(() => parsed([hooks, { ...ir, mirror: "attacker-repo" }])).toThrow(
-      /entry 1 names the mirror "attacker-repo", not one of seampact-hooks, seampact-ir/,
+    expect(() => parsed([hooks, { ...compiler, mirror: "attacker-repo" }])).toThrow(
+      /entry 1 names the mirror "attacker-repo", not one of seampact-compiler, seampact-hooks/,
     );
-    expect(() => parsed([hooks, { ...ir, package: "acme/ir" }])).toThrow(
-      /entry 1 puts "acme\/ir" on seampact-ir, which holds seampact\/ir/,
+    expect(() => parsed([hooks, { ...compiler, package: "acme/compiler" }])).toThrow(
+      /entry 1 puts "acme\/compiler" on seampact-compiler, which holds seampact\/compiler/,
     );
-    expect(() => parsed([hooks, { ...ir, split: "main" }])).toThrow(
+    expect(() => parsed([hooks, { ...compiler, split: "main" }])).toThrow(
       /entry 1 has the split "main", not a 40-hex id/,
     );
-    expect(() => parsed([hooks])).toThrow(/seampact-ir is listed 0 times, not once/);
+    expect(() => parsed([hooks])).toThrow(/seampact-compiler is listed 0 times, not once/);
   });
 
   it("refuses a package whose composer.json names another package than its mirror's", () => {
-    expect(() => releaseCommits(monorepo("acme/ir"))).toThrow(
-      'php/ir/composer.json names "acme/ir", not seampact/ir: the mirror seampact-ir holds seampact/ir',
+    expect(() => releaseCommits(monorepo("acme/compiler"))).toThrow(
+      'php/compiler/composer.json names "acme/compiler", not seampact/compiler: the mirror seampact-compiler holds seampact/compiler',
     );
   });
 });
 
 describe("the mirror push", () => {
-  const mirrors = ["seampact-hooks", "seampact-ir"];
+  const mirrors = ["seampact-compiler", "seampact-hooks"];
 
   it("pushes main and the tag to every mirror, then skips each one already at the release tree", () => {
     const root = monorepo();
@@ -286,7 +288,7 @@ describe("the mirror push", () => {
 
     const rerun = releaseCommits(root);
 
-    expect(rerun.manifest[1]?.release).not.toBe(manifest[1]?.release);
+    expect(rerun.manifest[0]?.release).not.toBe(manifest[0]?.release);
     expect(
       pushMirrors({ ...rerun, version: VERSION, remoteBase: base }).alreadyTagged,
     ).toHaveLength(2);
@@ -296,8 +298,8 @@ describe("the mirror push", () => {
     const root = monorepo();
     const { manifest, bundles } = releaseCommits(root);
     const base = bareMirrors(mirrors);
-    const irSplit = manifest[1]?.split ?? "";
-    const unrelated = git(root, ["commit-tree", `${irSplit}^{tree}`, "-m", "Edited by hand."], {
+    const hooksSplit = manifest[1]?.split ?? "";
+    const unrelated = git(root, ["commit-tree", `${hooksSplit}^{tree}`, "-m", "Edited by hand."], {
       ...process.env,
       ...IDENTITY,
     });
@@ -305,7 +307,7 @@ describe("the mirror push", () => {
     git(root, ["branch", "hand-edited", unrelated]);
     git(base, [
       "--git-dir",
-      "seampact-ir.git",
+      "seampact-hooks.git",
       "fetch",
       "--quiet",
       root,
@@ -313,11 +315,13 @@ describe("the mirror push", () => {
     ]);
 
     expect(() => pushMirrors({ bundles, manifest, version: VERSION, remoteBase: base })).toThrow(
-      /git could not push seampact\/ir to [^\n]*seampact-ir\.git/,
+      /git could not push seampact\/hooks to [^\n]*seampact-hooks\.git/,
     );
-    expect(remoteRef(base, "seampact-ir", "refs/heads/main")).toBe(unrelated);
-    expect(() => remoteRef(base, "seampact-ir", `refs/tags/v${VERSION}`)).toThrow();
-    expect(remoteRef(base, "seampact-hooks", `refs/tags/v${VERSION}`)).toBe(manifest[0]?.release);
+    expect(remoteRef(base, "seampact-hooks", "refs/heads/main")).toBe(unrelated);
+    expect(() => remoteRef(base, "seampact-hooks", `refs/tags/v${VERSION}`)).toThrow();
+    expect(remoteRef(base, "seampact-compiler", `refs/tags/v${VERSION}`)).toBe(
+      manifest[0]?.release,
+    );
   });
 
   it("fails by name, before pushing anything, on a tag at another tree", () => {
@@ -335,7 +339,7 @@ describe("the mirror push", () => {
 
     expect(() => pushMirrors({ ...other, version: VERSION, remoteBase: base })).toThrow(
       new RegExp(
-        `seampact-ir has v1\\.2\\.3 at the tree [0-9a-f]{40}, not this release's ${other.manifest[1]?.tree}: a published tag never moves`,
+        `seampact-compiler has v1\\.2\\.3 at the tree [0-9a-f]{40}, not this release's ${other.manifest[0]?.tree}: a published tag never moves`,
       ),
     );
     expect(git(base, ["--git-dir", "seampact-hooks.git", "tag", "--list"])).toBe("");
@@ -349,10 +353,10 @@ describe("the mirror push", () => {
     expect(() =>
       pushMirrors({ bundles, manifest: tampered, version: VERSION, remoteBase: "/nowhere" }),
     ).toThrow(
-      /the mirror commits are not the ones split-php wrote, so nothing was pushed:\n {2}seampact-hooks's release commit has the tree [0-9a-f]{40}, not 0{40}/,
+      /the mirror commits are not the ones split-php wrote, so nothing was pushed:\n {2}seampact-compiler's release commit has the tree [0-9a-f]{40}, not 0{40}/,
     );
-    expect(mirrorRemote("https://github.com/jubasse/", "seampact-ir")).toBe(
-      "https://github.com/jubasse/seampact-ir.git",
+    expect(mirrorRemote("https://github.com/jubasse/", "seampact-compiler")).toBe(
+      "https://github.com/jubasse/seampact-compiler.git",
     );
   });
 });

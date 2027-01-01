@@ -1,6 +1,6 @@
 // The commits the release pushes to the PHP mirrors, from the splits of scripts/php-split.sh: each mirror's `main`
 // is its split, and its tag `v<version>` is one release commit on the split that adds the repository's LICENSE (no
-// php/<name> holds a copy) and, for seampact/compiler and seampact/ir, writes the release's `resources/binaries.json`. The commit sits on
+// php/<name> holds a copy) and, for seampact/compiler, writes the release's `resources/binaries.json`. The commit sits on
 // the tag only, so the next split still extends `main`. It takes the source commit's date and a fixed author, so a
 // rerun on the same commit makes the same one. Each mirror's commits go into `<out>/<mirror>.bundle`,
 // and the manifest lists the split, release commit and tree of each: the publish job pushes exactly these.
@@ -23,7 +23,7 @@ import { parsedArguments, ROOT_OPTION, repositoryRoot, runReleaseCommand } from 
 import { ReleaseError, releaseVersion } from "../release-version.ts";
 
 const VENDOR = "seampact";
-const PINNED_PACKAGES: readonly string[] = ["compiler", "ir"];
+const PINNED_PACKAGES: readonly string[] = ["compiler"];
 const PINS_PATH = "resources/binaries.json";
 
 export const LICENSE_PATH = "LICENSE";

@@ -9,7 +9,6 @@
   <testsuites>
     <testsuite name="api-platform">
       <directory>tests</directory>
-      <exclude>tests/golden</exclude>
     </testsuite>
   </testsuites>
   <!-- The code CI measures with pcov and checks against scripts/coverage-floors/floors.json. -->

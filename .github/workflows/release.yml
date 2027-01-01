@@ -861,7 +861,7 @@ jobs:
           SEAMPACT_PROOF_REPORTS: ${{ runner.temp }}/reports/fastapi
         run: pnpm vitest run --config scripts/release/registry-proof/vitest.config.ts
 
-  # The PHP mirror commits: each package's split, seampact/ir's with one commit writing its pins from SHA256SUMS,
+  # The PHP mirror commits: each package's split, seampact/compiler's with one commit writing its pins from SHA256SUMS,
   # and one bundle per mirror. The manifest of their commits and trees is a job output the publish job pushes exactly.
   # Only git runs here.
   split-php:
@@ -992,7 +992,7 @@ jobs:
           done
           # The installed pins are the ones SHA256SUMS gives, hashes included, not only the version.
           node packages/tools/binary/scripts/pins.mjs "$VERSION" "$RUNNER_TEMP/assets/SHA256SUMS" "$RUNNER_TEMP/binaries.json" > /dev/null
-          cmp "$RUNNER_TEMP/binaries.json" "$RUNNER_TEMP/projects/seampact/ir/vendor/seampact/ir/resources/binaries.json"
+          cmp "$RUNNER_TEMP/binaries.json" "$RUNNER_TEMP/projects/seampact/compiler/vendor/seampact/compiler/resources/binaries.json"
       - name: The Laravel consumer installs from the local mirrors and generates
         env:
           VERSION: ${{ needs.prepare.outputs.version }}

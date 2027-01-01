@@ -99,7 +99,6 @@ const GOLDEN_SOURCES: Record<string, string> = {
   "php/laravel/tests/fixtures/behaviour/generated/Mounted/Laravel/TasksContract.php": PHP_CONTRACT,
   "php/symfony/tests/fixtures/generated/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
   "php/symfony/tests/fixtures/behaviour/generated/Mounted/Symfony/TasksContract.php": PHP_CONTRACT,
-  "php/api-platform/tests/golden/Tasks/Symfony/TasksContract.php": PHP_CONTRACT,
   "jvm/seampact-spring-runtime/src/generatedCode/generated/java/com/example/tasks/TasksSeampactBinding.java":
     JAVA_BINDING,
   "jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java/com/example/optins/TasksSeampactBinding.java":
