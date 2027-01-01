@@ -803,6 +803,39 @@ fn no_next_link_leads_past_the_largest_safe_integer() -> Result<(), Failure> {
 }
 
 #[test]
+fn no_last_link_leads_past_the_largest_safe_integer() -> Result<(), Failure> {
+    let cases = [
+        (&PAGES, "size=1&page=1", 9_007_199_254_740_991_u64, true),
+        (&PAGES, "size=1&page=1", 9_007_199_254_740_992, false),
+        (&OFFSET, "limit=2&offset=0", 9_007_199_254_740_992, true),
+        (&OFFSET, "limit=2&offset=0", 9_007_199_254_740_993, false),
+    ];
+
+    for (contract, raw_query, records, has_last) in cases {
+        let (body, link) = Asked {
+            raw_query,
+            query: json!({ "size": 1, "page": 1, "limit": 2, "offset": 0 }),
+            item_count: 1,
+            facts: total(records),
+        }
+        .rendered(contract)?;
+
+        assert_eq!(
+            body.get("last").is_some(),
+            has_last,
+            "{raw_query} {records}"
+        );
+        assert_eq!(
+            link.contains("rel=\"last\""),
+            has_last,
+            "{raw_query} {records}"
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
 fn a_position_or_a_limit_too_large_to_read_leaves_out_what_follows_from_it() -> Result<(), Failure>
 {
     let (body, _) = Asked {
