@@ -258,6 +258,61 @@ fn an_operation_without_a_body_never_reads_one() {
 }
 
 #[test]
+fn the_served_limit_is_the_default_when_none_was_sent_and_the_clamp_above_it() {
+    const LIST_TASKS: RequestContract =
+        RequestContract::new(PathTemplate::new(&[PathSegment::Literal("tasks")])).with_query(&[
+            ParameterRule::new("limit", WireDecoding::One(ScalarDecoding::Number)),
+        ]);
+
+    let cases: [(&str, Option<i64>, Option<i64>, Value); 11] = [
+        ("", Some(30), Some(100), json!({ "limit": 30 })),
+        ("limit=99", Some(30), Some(100), json!({ "limit": 99 })),
+        ("limit=100", Some(30), Some(100), json!({ "limit": 100 })),
+        ("limit=101", Some(30), Some(100), json!({ "limit": 100 })),
+        ("limit=1e3", Some(30), Some(100), json!({ "limit": 100 })),
+        ("", None, Some(100), json!({})),
+        ("limit=101", Some(30), None, json!({ "limit": 101 })),
+        (
+            "limit=many",
+            Some(30),
+            Some(100),
+            json!({ "limit": "many" }),
+        ),
+        (
+            "limit=100.5",
+            Some(30),
+            Some(100),
+            json!({ "limit": 100.5 }),
+        ),
+        (
+            "limit=500&limit=2",
+            Some(30),
+            Some(100),
+            json!({ "limit": [500, 2] }),
+        ),
+        (
+            "other=1",
+            Some(30),
+            Some(100),
+            json!({ "limit": 30, "other": "1" }),
+        ),
+    ];
+
+    for (raw_query, default_limit, clamped_limit, expected) in cases {
+        let head = LIST_TASKS.open("/tasks", raw_query, &Headers::default());
+        let mut request = head.unwrap().decode_body(b"").unwrap();
+
+        request.serve_limit("limit", default_limit, clamped_limit);
+
+        assert_eq!(
+            Value::Object(request.query().clone()),
+            expected,
+            "query {raw_query:?}"
+        );
+    }
+}
+
+#[test]
 fn debug_shows_no_value() {
     let headers = Headers::from_iter([("content-type", "application/json"), ("x-tags", "secret")]);
     let head = SIGNED_TASK

@@ -189,6 +189,30 @@ impl DecodedRequest {
         &self.headers
     }
 
+    /// Writes in the decoded query the limit the handler of a list is served: the default when none
+    /// was sent, the clamped limit for a larger one. Any other sent value is kept.
+    ///
+    /// Call it on a request that passed validation: what it replaces is not judged again.
+    pub fn serve_limit(
+        &mut self,
+        limit_param: &str,
+        default_limit: Option<i64>,
+        clamped_limit: Option<i64>,
+    ) {
+        let served = match self.query.get(limit_param) {
+            None => default_limit,
+            Some(sent) => clamped_limit.filter(|clamped| {
+                sent.as_i64()
+                    .is_some_and(|sent_limit| sent_limit > *clamped)
+            }),
+        };
+
+        if let Some(served) = served {
+            self.query
+                .insert(limit_param.to_owned(), Value::from(served));
+        }
+    }
+
     /// Whether the contract declares that header as one text, sent or not.
     pub(crate) fn declares_text_header(&self, name: &str) -> bool {
         self.header_rules.iter().any(|rule| {
