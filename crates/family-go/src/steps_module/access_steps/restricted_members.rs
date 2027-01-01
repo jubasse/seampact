@@ -88,7 +88,7 @@ impl AccessSteps<'_, '_> {
 
             self.body
                 .block(&format!("if sendsMember(x, {path})"), |sent| {
-                    sent.line(question.trim_matches('\n'))
+                    sent.line(question.trim_matches('\n'));
                 });
             self.body.blank_line();
         }

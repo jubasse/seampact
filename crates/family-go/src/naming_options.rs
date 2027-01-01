@@ -36,7 +36,7 @@ fn suffixes_of(written: &JsonValue, refusals: &mut Refusals) -> Option<Suffixes>
     };
     let mut suffixes = Suffixes::new();
 
-    for (role, word) in words.iter() {
+    for (role, word) in words {
         let suffix_role = role.parse::<Role>().ok().and_then(Role::suffix_role);
         let word = word
             .as_text()

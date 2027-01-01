@@ -5,7 +5,7 @@ use std::collections::HashSet;
 use indexmap::IndexMap;
 use seampact_code_model::{endpoints_owner, split_wire_name};
 use seampact_ir::{ContractIr, Operation, Param, Response};
-use seampact_naming::{IdentifierOptions, Role};
+use seampact_naming::{IdentifierOptions, Name, Role};
 use seampact_plan::is_answered_by_boundary;
 use seampact_plan::server_forms::{Refusals, handler_headers, param_location};
 use seampact_target::{IrLocation, TargetFailure};
@@ -314,16 +314,12 @@ impl OperationTypes<'_> {
         }
 
         let id = self.operation.id.as_str();
-        let written = status_identifier(
-            self.options,
-            kind,
-            id,
+        let name = Name {
             segments,
             role,
             status,
-            &at,
-            self.refusals,
-        )?;
+        };
+        let written = status_identifier(self.options, kind, id, &name, &at, self.refusals)?;
 
         if let Some(type_name) = &written {
             self.server.take(kind, type_name, at, self.refusals);

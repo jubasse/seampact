@@ -4,7 +4,7 @@ use std::collections::HashMap;
 
 use seampact_diagnostics::InternalError;
 use seampact_ir::Name as IrName;
-use seampact_naming::{IdentifierOptions, Language, Name, NamingError, Role, identifier};
+use seampact_naming::{IdentifierOptions, Language, Name, Role, identifier};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -78,7 +78,13 @@ pub(crate) fn planned_identifier(
         return None;
     };
 
-    match go_identifier(options, name.segments.clone(), role, name.status) {
+    let planned = Name {
+        segments: name.segments.clone(),
+        role,
+        status: name.status,
+    };
+
+    match identifier(&planned, Language::Go, options) {
         Ok(written) => written,
         Err(error) => {
             refusals.inconsistent(
@@ -102,7 +108,13 @@ pub(crate) fn wire_identifier(
     at: &IrLocation,
     refusals: &mut Refusals,
 ) -> Result<Option<String>, TargetFailure> {
-    status_identifier(options, kind, wire_name, segments, role, None, at, refusals)
+    let name = Name {
+        segments,
+        role,
+        status: None,
+    };
+
+    status_identifier(options, kind, wire_name, &name, at, refusals)
 }
 
 /// [`wire_identifier`], for a name that ends with the `status` of a response.
@@ -110,13 +122,11 @@ pub(crate) fn status_identifier(
     options: &IdentifierOptions,
     kind: &str,
     wire_name: &str,
-    segments: Vec<String>,
-    role: Role,
-    status: Option<i64>,
+    name: &Name,
     at: &IrLocation,
     refusals: &mut Refusals,
 ) -> Result<Option<String>, TargetFailure> {
-    if segments.is_empty() {
+    if name.segments.is_empty() {
         refusals.inconsistent(
             NO_SEGMENT_CODE,
             &format!("The {kind} '{wire_name}' has no name segment"),
@@ -126,23 +136,8 @@ pub(crate) fn status_identifier(
         return Ok(None);
     }
 
-    let written = go_identifier(options, segments, role, status)
+    let written = identifier(name, Language::Go, options)
         .map_err(|error| InternalError::new(error.to_string()))?;
 
     Ok(written)
-}
-
-fn go_identifier(
-    options: &IdentifierOptions,
-    segments: Vec<String>,
-    role: Role,
-    status: Option<i64>,
-) -> Result<Option<String>, NamingError> {
-    let name = Name {
-        segments,
-        role,
-        status,
-    };
-
-    identifier(&name, Language::Go, options)
 }

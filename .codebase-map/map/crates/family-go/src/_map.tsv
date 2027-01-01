@@ -354,7 +354,6 @@ sym	crates/family-go/src/name_scope.rs	NO_SEGMENT_CODE	constant	private		The ref
 sym	crates/family-go/src/name_scope.rs	NameScope	struct	pub(crate)		The names of a package or a struct, each with what took it.
 sym	crates/family-go/src/name_scope.rs	NameScope.take	method	pub(crate)		Takes `written` for the item of `kind` at `at`.
 sym	crates/family-go/src/name_scope.rs	Owner	struct	private	2	
-sym	crates/family-go/src/name_scope.rs	go_identifier	function	private	3	
 sym	crates/family-go/src/name_scope.rs	place_text	function	private	3	The place `at`, with its operation, since each operation has its own `/name`.
 sym	crates/family-go/src/name_scope.rs	planned_identifier	function	pub(crate)		The Go identifier of a name the contract plans; none when it is refused.
 sym	crates/family-go/src/name_scope.rs	status_identifier	function	pub(crate)	2	[`wire_identifier`], for a name that ends with the `status` of a response.
