@@ -64,21 +64,70 @@ func (r *reports) all() string {
 	return strings.Join(r.errors, "\n")
 }
 
-// unchecked is a boundary of an api under /v1 whose Check has not run.
-func unchecked(settings seampactecho.Settings, routes ...seampactecho.Route) *seampactecho.Boundary {
+// apiOf is an api under one base path, whose 404 has the code <id>.not_found.
+func apiOf(id, base string, routes ...seampactecho.Route) *seampact.API {
 	api := &seampact.API{
-		ID:            "tasks",
-		BasePaths:     []string{"/v1"},
+		ID:            id,
+		BasePaths:     []string{base},
 		ErrorFormat:   errorFormat,
 		InternalError: &seampact.ErrorContract{Code: "api.internal", Status: 500, Nature: "failed"},
-		NotFound:      &seampact.ErrorContract{Code: "api.not_found", Status: 404, Nature: "refused"},
+		NotFound:      &seampact.ErrorContract{Code: id + ".not_found", Status: 404, Nature: "refused"},
 	}
 
 	for _, route := range routes {
 		api.Operations = append(api.Operations, route.Operation)
 	}
 
-	return seampactecho.New(api, routes, settings)
+	return api
+}
+
+// boundaryOf is a boundary whose operations answer their own id.
+func boundaryOf(id, base string, operations ...*seampact.Operation) *seampactecho.Boundary {
+	routes := routesOf(operations...)
+
+	return seampactecho.New(apiOf(id, base, routes...), routes, seampactecho.Settings{})
+}
+
+func routesOf(operations ...*seampact.Operation) []seampactecho.Route {
+	var routes []seampactecho.Route
+
+	for _, each := range operations {
+		routes = append(routes, seampactecho.Route{Operation: each, Steps: answering(each.ID)})
+	}
+
+	return routes
+}
+
+// unchecked is a boundary of an api under /v1 whose Check has not run.
+func unchecked(settings seampactecho.Settings, routes ...seampactecho.Route) *seampactecho.Boundary {
+	return seampactecho.New(apiOf("api", "/v1", routes...), routes, settings)
+}
+
+func mustRegister(t *testing.T, router seampactecho.Router, boundaries ...*seampactecho.Boundary) {
+	t.Helper()
+
+	for _, each := range boundaries {
+		if err := each.Register(router); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func mustCheck(t *testing.T, engine *echo.Echo, boundaries ...*seampactecho.Boundary) {
+	t.Helper()
+
+	for _, each := range boundaries {
+		if err := each.Check(engine); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+// wrap gives the error handler of the engine the wrapper of each api.
+func wrap(engine *echo.Echo, boundaries ...*seampactecho.Boundary) {
+	for _, each := range boundaries {
+		engine.HTTPErrorHandler = each.ErrorHandler(engine.HTTPErrorHandler)
+	}
 }
 
 // serve registers and checks the boundary on the engine, behind the middleware of the app.
@@ -89,13 +138,8 @@ func serve(
 
 	engine.Use(middleware...)
 
-	if err := boundary.Register(engine); err != nil {
-		t.Fatal(err)
-	}
-
-	if err := boundary.Check(engine); err != nil {
-		t.Fatal(err)
-	}
+	mustRegister(t, engine, boundary)
+	mustCheck(t, engine, boundary)
 
 	return listen(t, engine)
 }

@@ -464,7 +464,7 @@ func TestBoundary_GivesTheEchoContextToTheFunctionForUnexpectedErrors(t *testing
 
 	mustSend(t, server, http.MethodGet, "/v1/tasks", nil)
 
-	if path.Load() != "/v1/tasks" || failed.Load() != "tasks.read" {
+	if path.Load() != "/v1/tasks" || failed.Load() != "api.read" {
 		t.Errorf("%v %v", path.Load(), failed.Load())
 	}
 }
