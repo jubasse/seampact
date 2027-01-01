@@ -1,13 +1,15 @@
 """The cache headers of a success the boundary writes (ADR 0012 step 10): `Cache-Control` by caller kind, `Vary`, and
 the strong ETag over the body bytes, with its 304 when `If-None-Match` names it. The ETag is the SHA-256 base64url of
 the body as every target writes it, so a client's tag stays valid across them; an item versioned by `If-Match` keeps
-the version's tag instead."""
+the version's tag instead. That tag names the item, not what one caller may read of it: beside an output field right
+it gives no 304."""
 
 import base64
 import hashlib
 from typing import Final
 
 from seampact.codegen.runtime.contract import ApiContract
+from seampact.codegen.runtime.field_rights import asks_on_output
 from seampact.codegen.runtime.ir_view import ir_map, ir_maps, ir_string, ir_strings, ir_true
 from seampact.codegen.runtime.replies import CACHE_CONTROL, CONTENT_TYPE, NO_STORE, Reply
 
@@ -51,7 +53,9 @@ def with_cache_headers(
         added.append((VARY, ", ".join(vary)))
 
     # On a route versioned by `If-Match`, `cache.etag` uses the version's tag the reply already carries.
-    etag = (reply.header(ETAG) or strong_etag(reply.body)) if ir_true(cache, "etag") else None
+    version_tag = reply.header(ETAG)
+    etag = (version_tag or strong_etag(reply.body)) if ir_true(cache, "etag") else None
+    tag_proves_body = version_tag is None or not asks_on_output(contract, operation_id)
 
     if etag is not None:
         added.append((ETAG, etag))
@@ -59,7 +63,7 @@ def with_cache_headers(
     written = {name for name, _ in added}
     kept = [(name, value) for name, value in reply.headers if name not in written]
 
-    if etag is None or not _if_none_match_holds(if_none_match, etag):
+    if etag is None or not tag_proves_body or not _if_none_match_holds(if_none_match, etag):
         return Reply(reply.status, (*kept, *added), reply.body)
 
     without_content_type = [(name, value) for name, value in kept if name != CONTENT_TYPE]

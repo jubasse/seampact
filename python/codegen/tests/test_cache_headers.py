@@ -3,6 +3,8 @@
 import copy
 import dataclasses
 
+import pytest
+
 from seampact.codegen.runtime.cache_headers import strong_etag, with_cache_headers
 from seampact.codegen.runtime.contract import ApiContract
 from seampact.codegen.runtime.digests import canonical
@@ -12,6 +14,7 @@ from seampact.codegen.runtime.replies import Reply
 _GET_PREFERENCES = "getPreferences"
 _BODY = b'{"locale":"fr"}'
 _JSON = ("content-type", "application/json")
+_VERSION_TAG = '"v7"'
 
 
 def _cached(contract: ApiContract, if_none_match: str | None) -> Reply:
@@ -67,3 +70,43 @@ def test_a_header_the_operation_does_not_write_is_kept(tasks_contract: ApiContra
 
     assert reply.header("etag") == '"v7"'
     assert reply.header("vary") == "Authorization, Cookie"
+
+
+def _preferences_with_a_right(contract: ApiContract, direction: str) -> ApiContract:
+    ir_view: dict[str, IrJson] = copy.deepcopy(dict(contract.ir_view))
+    operations = ir_view["operations"]
+    assert isinstance(operations, list)
+    preferences = next(op for op in operations if isinstance(op, dict) and op["id"] == _GET_PREFERENCES)
+    assert isinstance(preferences, dict)
+    preferences["fieldRights"] = [
+        {"direction": direction, "schema": "Preferences", "pointer": "/locale", "right": "preferences.readLocale"}
+    ]
+
+    return dataclasses.replace(contract, ir_view=ir_view)
+
+
+def _versioned(contract: ApiContract, if_none_match: str) -> Reply:
+    reply = Reply(200, (_JSON, ("etag", _VERSION_TAG)), _BODY)
+
+    return with_cache_headers(contract, _GET_PREFERENCES, reply, "alice", if_none_match)
+
+
+@pytest.mark.parametrize("if_none_match", [_VERSION_TAG, "*"])
+def test_a_version_tag_gives_no_304_where_a_reply_member_asks_a_right(
+    tasks_contract: ApiContract, if_none_match: str
+) -> None:
+    reply = _versioned(_preferences_with_a_right(tasks_contract, "output"), if_none_match)
+
+    assert reply.status == 200
+    assert reply.body == _BODY
+    assert reply.header("etag") == _VERSION_TAG
+
+
+def test_a_version_tag_keeps_its_304_where_no_reply_member_asks_a_right(tasks_contract: ApiContract) -> None:
+    assert _versioned(_preferences_with_a_right(tasks_contract, "input"), _VERSION_TAG).status == 304
+
+
+def test_the_digest_of_the_bytes_sent_keeps_its_304_beside_an_output_right(tasks_contract: ApiContract) -> None:
+    contract = _preferences_with_a_right(tasks_contract, "output")
+
+    assert _cached(contract, strong_etag(_BODY)).status == 304
