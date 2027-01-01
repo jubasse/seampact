@@ -1,7 +1,7 @@
 {
   "exit": 0,
   "stdout": "entry 'api', api 'tasksAbsoluteUrls': 35 written, 0 unchanged, 0 removed (<root>/src/main/java/api).\n",
-  "stderr": "warning: config.matrix.installed-not-given: entry 'api': The run was given no installed versions, so org.springframework.boot:spring-boot and io.github.jubasse:seampact-spring-runtime are not checked, and the Spring Security beans are generated unless 'springSecurity' is false. Fix: Pass `--installed <group:artifact>=<version>` for each of these the compile classpath of the generated code holds: org.springframework.boot:spring-boot, io.github.jubasse:seampact-spring-runtime, org.springframework.security:spring-security-web, org.springframework.security:spring-security-config.\n",
+  "stderr": "warning: config.matrix.installed-not-given: entry 'api': The run was given no installed versions, so org.springframework.boot:spring-boot and io.github.jubasse.seampact:seampact-spring-runtime are not checked, and the Spring Security beans are generated unless 'springSecurity' is false. Fix: Pass `--installed <group:artifact>=<version>` for each of these the compile classpath of the generated code holds: org.springframework.boot:spring-boot, io.github.jubasse.seampact:seampact-spring-runtime, org.springframework.security:spring-security-web, org.springframework.security:spring-security-config.\n",
   "written": {},
   "removed": []
 }
