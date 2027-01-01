@@ -241,10 +241,10 @@ fn field_right_entry(
                 ),
             ])
         });
-    let errors = ir
-        .rights
-        .get(right_id)
-        .map_or(&[][..], |right| right.errors.as_slice());
+    let right = ir.rights.get(right_id);
+    let errors = right.map_or(&[][..], |right| right.errors.as_slice());
+    let guest_enabled = field_right.direction == Direction::Output
+        && right.is_some_and(|right| right.guest.is_some());
 
     SourceValue::object([
         (
@@ -256,6 +256,14 @@ fn field_right_entry(
         ("schema", SourceValue::text(field_right.schema.as_str())),
         ("params", json_value(field_right.params.as_ref())),
         ("subject", subject),
+        (
+            "guest",
+            if guest_enabled {
+                SourceValue::Boolean(true)
+            } else {
+                SourceValue::Undefined
+            },
+        ),
         (
             "inputPolicy",
             SourceValue::optional_text(field_right.input_policy.as_ref().map(InputPolicy::as_str)),

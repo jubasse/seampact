@@ -427,6 +427,7 @@ sym	packages/runtime/server-runtime/src/handler-reply.ts	appendCacheHeaders	func
 sym	packages/runtime/server-runtime/src/handler-reply.ts	declaredHandlerError	function	private	2	
 sym	packages/runtime/server-runtime/src/handler-reply.ts	handlerReply	function	export		The reply of a handler's result, or the contract error it names; `input` is the validated request it answers.
 sym	packages/runtime/server-runtime/src/handler-reply.ts	ifNoneMatchHolds	function	private	2	
+sym	packages/runtime/server-runtime/src/handler-reply.ts	isHiddenWithoutDecision	function	private	2	A doubt hides the field without asking its decider: the right is not open to guests and there is no principal, or the holder does not nam...
 sym	packages/runtime/server-runtime/src/handler-reply.ts	project	function	private	4	Keeps the declared members of each object, and drops a restricted output field the caller has no right to.
 sym	packages/runtime/server-runtime/src/handler-reply.ts	projectObject	function	private	2	
 sym	packages/runtime/server-runtime/src/handler-reply.ts	projectPayload	function	private	3	The body shape is the item's: a list or page projects each item, a table each value under its id.

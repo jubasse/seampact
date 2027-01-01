@@ -5,4 +5,5 @@ sym	crates/family-node-server/src/route_entry/tests.rs	edit_operation	function	p
 sym	crates/family-node-server/src/route_entry/tests.rs	edited	function	private		
 sym	crates/family-node-server/src/route_entry/tests.rs	location_of	function	private		
 sym	crates/family-node-server/src/route_entry/tests.rs	operation	function	private	2	
+sym	crates/family-node-server/src/route_entry/tests.rs	task_field_right_entries	function	private		The field right entries of `getTask`, its right guest-enabled when `guest` holds a reason.
 sym	crates/family-node-server/src/route_entry/tests.rs	with_version	function	private		

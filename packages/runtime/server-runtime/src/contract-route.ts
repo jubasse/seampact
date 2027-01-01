@@ -162,6 +162,8 @@ export interface FieldRightEntry {
   readonly schema: string;
   readonly params?: unknown;
   readonly subject?: SubjectEntry;
+  /** On output: a caller without a principal is asked about too; absent: the field is hidden from that caller. */
+  readonly guest?: true;
   /** On input: refuse a field sent without its right with 403, or strip it (A21). */
   readonly inputPolicy?: "reject" | "strip";
   readonly errors: readonly string[];
