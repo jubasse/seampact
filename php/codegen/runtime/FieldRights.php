@@ -122,8 +122,9 @@ final class FieldRights
         foreach ($segments as $segment) {
             $next = [];
             foreach ($current as $node) {
-                if ($segment === self::WILDCARD && is_array($node)) {
-                    array_push($next, ...array_values($node));
+                // `*` stands for each item of a list or each value of a map, which the codec writes as an `stdClass`.
+                if ($segment === self::WILDCARD && (is_array($node) || $node instanceof \stdClass)) {
+                    array_push($next, ...array_values((array) $node));
                 } elseif ($node instanceof \stdClass && property_exists($node, $segment)) {
                     $next[] = $node->{$segment};
                 }

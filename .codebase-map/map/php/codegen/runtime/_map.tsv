@@ -672,6 +672,7 @@ sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME	constant	private
 sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME_MICROSECONDS	constant	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME_OFFSET	constant	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.DATE_TIME_SECONDS	constant	private		
+sym	php/codegen/runtime/WireCodec.php	WireCodec.MAP	constant	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.OPAQUE	constant	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.RESOURCE_RECORD_METHOD	constant	private		
 sym	php/codegen/runtime/WireCodec.php	WireCodec.SECONDS_PER_MINUTE	constant	private		
@@ -681,9 +682,11 @@ sym	php/codegen/runtime/WireCodec.php	WireCodec.dateTimeText	method	public		RFC 
 sym	php/codegen/runtime/WireCodec.php	WireCodec.decode	method	public		A value the step 6 rules accepted, as its generated PHP type.
 sym	php/codegen/runtime/WireCodec.php	WireCodec.decodeObject	method	private	2	
 sym	php/codegen/runtime/WireCodec.php	WireCodec.decodeScalar	method	private	2	
-sym	php/codegen/runtime/WireCodec.php	WireCodec.encode	method	public		A generated PHP value as the wire writes it: objects as `stdClass`, lists as arrays.
+sym	php/codegen/runtime/WireCodec.php	WireCodec.encode	method	public		A generated PHP value as the wire writes it: objects and maps as `stdClass`, lists as arrays.
 sym	php/codegen/runtime/WireCodec.php	WireCodec.encodeBody	method	public		A response body as the wire writes it: a table's values keyed as the handler keyed them.
+sym	php/codegen/runtime/WireCodec.php	WireCodec.encodeKeyed	method	private	3	The values of a table or a map, under their keys, as an `stdClass`: an empty one is written `{}`, and keys such as "0" stay object keys.
 sym	php/codegen/runtime/WireCodec.php	WireCodec.encodeObject	method	private	2	
+sym	php/codegen/runtime/WireCodec.php	WireCodec.encodeRef	method	private	2	
 sym	php/codegen/runtime/WireCodec.php	WireCodec.enumClass	method	private	2	
 sym	php/codegen/runtime/WireCodec.php	WireCodec.resourceRecord	method	private	2	The record an app resource holds, by wire name, when the handler answers one in place of the generated class: a generated resource base c...
 sym	php/codegen/runtime/WireCodec.php	WireCodec.schemaClass	method	private	3	

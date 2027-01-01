@@ -15,6 +15,7 @@ use Seampact\Codegen\Runtime\Denial;
 use Seampact\Codegen\Runtime\FieldRights;
 use Seampact\Codegen\Runtime\HookLookup;
 use Seampact\Codegen\Runtime\UnexpectedErrorListener;
+use Seampact\Codegen\Runtime\WireCodec;
 use Seampact\Hooks\AuthenticateHook;
 use Seampact\Hooks\Decision;
 use Seampact\Hooks\Purpose;
@@ -134,6 +135,50 @@ final class OutputFieldRightsTest extends TestCase
         self::assertSame([null, null, null], $askedIds->getArrayCopy());
     }
 
+    public function testEachValueOfAMapAndOfAMapOfListsIsAskedWithItsOwnId(): void
+    {
+        $askedIds = new \ArrayObject();
+        $decider = self::recordingDecider($askedIds, static fn (mixed $id): bool => in_array($id, ['seen', 'listed'], true), 'parts.see');
+
+        $visible = self::visibleBoard(new \stdClass(), $decider);
+
+        self::assertSame(
+            '{"byName":{"first":{"partId":"seen","x/y":1},"second":{"partId":"hidden"}},"lists":{"l":[{"partId":"listed","x/y":3},{"partId":"unlisted"}]}}',
+            $visible,
+        );
+        self::assertSame(['seen', 'hidden', 'listed', 'unlisted'], $askedIds->getArrayCopy());
+    }
+
+    public function testAGuestGetsNoRestrictedMemberBelowAMap(): void
+    {
+        $askedIds = new \ArrayObject();
+
+        $visible = self::visibleBoard(null, self::recordingDecider($askedIds, null, 'parts.see'));
+
+        self::assertSame(
+            '{"byName":{"first":{"partId":"seen"},"second":{"partId":"hidden"}},"lists":{"l":[{"partId":"listed"},{"partId":"unlisted"}]}}',
+            $visible,
+        );
+        self::assertCount(0, $askedIds);
+    }
+
+    // The reply as the boundary writes it: encoded by the schemas, then stripped of what the caller may not see.
+    private static function visibleBoard(?object $principal, Decider $decider): string
+    {
+        $contract = ApiContract::of(MapsContract::class);
+        $state = new BoundaryState($contract, 'board', [], new RequestView('GET', '/v1/board', []), self::lookup($decider));
+        $state->principal = $principal;
+
+        $board = new MapsBoard(
+            byName: ['first' => new MapsPart('seen', 1), 'second' => new MapsPart('hidden', 2)],
+            lists: ['l' => [new MapsPart('listed', 3), new MapsPart('unlisted', 4)]],
+        );
+        $response = ['body' => ['kind' => 'ref', 'schema' => 'Board'], 'shape' => 'object'];
+        $written = FieldRights::output($state, ['body' => ['schema' => 'Board'], 'shape' => 'object'], WireCodec::encodeBody($contract, $response, $board));
+
+        return json_encode($written, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+    }
+
     /** @return array{id: string, ownerId: string, effort: int} */
     private static function task(): array
     {
@@ -150,25 +195,25 @@ final class OutputFieldRightsTest extends TestCase
     }
 
     /**
-     * A decider of `tasks.readEffort` that notes the subject id of each question, null without subject.
+     * A decider of one right that notes the subject id of each question, null without subject.
      *
      * @param \ArrayObject<int, mixed> $askedIds
      * @param ?\Closure(mixed): bool $allows every question when null
      */
-    private static function recordingDecider(\ArrayObject $askedIds, ?\Closure $allows = null): Decider
+    private static function recordingDecider(\ArrayObject $askedIds, ?\Closure $allows = null, string $right = 'tasks.readEffort'): Decider
     {
-        return new class ($askedIds, $allows) implements Decider {
+        return new class ($askedIds, $allows, $right) implements Decider {
             /**
              * @param \ArrayObject<int, mixed> $askedIds
              * @param ?\Closure(mixed): bool $allows
              */
-            public function __construct(private readonly \ArrayObject $askedIds, private readonly ?\Closure $allows)
+            public function __construct(private readonly \ArrayObject $askedIds, private readonly ?\Closure $allows, private readonly string $right)
             {
             }
 
             public function names(): array
             {
-                return ['tasks.readEffort'];
+                return [$this->right];
             }
 
             public function decide(RequirementRequest $request): Decision
