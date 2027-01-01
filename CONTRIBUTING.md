@@ -32,7 +32,7 @@ vendor/bin/phpunit
 vendor/bin/phpstan analyse --no-progress
 ```
 
-The JVM gate of one module is `./gradlew :<module>:check`, run from `jvm/` (for example `:seampact-ir:check`).
+The JVM gate of one module is `./gradlew :<module>:check`, run from `jvm/` (for example `:seampact-hooks:check`).
 
 The front consumer tests download Playwright's Chromium headless shell on their first run, into `~/.cache/ms-playwright`.
 

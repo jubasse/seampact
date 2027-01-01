@@ -94,12 +94,12 @@ export const GOLDEN_TREES: readonly GoldenTree[] = [
   {
     directory: "jvm/seampact-spring-runtime/src/generatedCode/generated/java",
     form: JAVA_GENERATOR_VERSION,
-    regenerate: "from jvm/: ./gradlew :seampact-spring-boot:test -PupdateGolden",
+    regenerate: "by hand: frozen test data",
   },
   {
     directory: "jvm/seampact-spring-runtime/src/generatedCode/generated-opt-ins/java",
     form: JAVA_GENERATOR_VERSION,
-    regenerate: "from jvm/: ./gradlew :seampact-spring-boot:test -PupdateGolden",
+    regenerate: "by hand: frozen test data",
   },
 ];
 

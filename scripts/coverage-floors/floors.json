@@ -1,9 +1,5 @@
 {
   "packages": {
-    "jvm/seampact-ir": {
-      "lines": 66,
-      "branches": 65
-    },
     "jvm/seampact-runner": {
       "lines": 27,
       "branches": 25
@@ -11,10 +7,6 @@
     "jvm/seampact-signed-webhooks": {
       "lines": 95,
       "branches": 86
-    },
-    "jvm/seampact-spring-boot": {
-      "lines": 91,
-      "branches": 72
     },
     "jvm/seampact-spring-runtime": {
       "lines": 73,

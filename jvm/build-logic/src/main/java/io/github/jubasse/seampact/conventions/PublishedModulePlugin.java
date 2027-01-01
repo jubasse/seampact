@@ -55,7 +55,6 @@ public final class PublishedModulePlugin implements Plugin<Project> {
     private static final String SPRING_BOOT_GUIDE = "backend/spring-boot/";
     private static final String PACKAGE_MAP_PAGE = "concepts/packages/";
     private static final Map<String, String> DOCS_PAGE_BY_MODULE = Map.of(
-        "seampact-spring-boot", SPRING_BOOT_GUIDE,
         "seampact-spring-runtime", SPRING_BOOT_GUIDE,
         "seampact-runner", SPRING_BOOT_GUIDE,
         "seampact-gradle-plugin", SPRING_BOOT_GUIDE,
