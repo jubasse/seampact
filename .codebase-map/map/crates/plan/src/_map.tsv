@@ -43,13 +43,14 @@ sym	crates/plan/src/collected.rs	refusal_gate	function	pub		The plan when nothin
 file	crates/plan/src/guest_field_rights.rs	The `guest` mark of a route table's field rights: a server runtime hides every restricted output field without it from a caller that has ...
 sym	crates/plan/src/guest_field_rights.rs	is_guest_field_right	function	pub		Whether `field_right` is an output one of a right that is open to guests.
 sym	crates/plan/src/guest_field_rights.rs	mark_guest_field_rights	function	pub		Sets `guest` on the guest field rights of `view`, the IR's JSON of `operation`, for a route table that is a copy of it.
-file	crates/plan/src/headers.rs	The headers a server plans from the IR: an operation's identity headers, the header params an idempotency fingerprint digests and the res...
+file	crates/plan/src/headers.rs	The headers a server plans from the IR: an operation's identity headers, the header params an idempotency fingerprint digests, the respon...
 sym	crates/plan/src/headers.rs	deprecation_semantic	module	pub(crate)		
 sym	crates/plan/src/headers.rs	fingerprint_headers	module	private		
 sym	crates/plan/src/headers.rs	header_dates	module	pub(crate)		
 sym	crates/plan/src/headers.rs	identity_headers	module	private		
 sym	crates/plan/src/headers.rs	response_headers	module	private		
 sym	crates/plan/src/headers.rs	same_origin	module	pub(crate)		
+sym	crates/plan/src/headers.rs	version_header	module	private		
 file	crates/plan/src/inconsistent_ir.rs	The IR-consistency faults several families refuse, each with one code and one message.
 sym	crates/plan/src/inconsistent_ir.rs	refuse_duplicate_headers	function	pub		The refusals of the headers whose names repeat an earlier one without regard to case, each at its `name` below `location`, the headers list.
 sym	crates/plan/src/inconsistent_ir.rs	refuse_page_without_paging_style	function	pub		The refusal of a page response whose operation names no paging style the IR declares, at the response.
@@ -81,8 +82,10 @@ sym	crates/plan/src/lib.rs	validators	module	pub
 file	crates/plan/src/mounted_base_paths.rs	The base paths a server serves an api under.
 sym	crates/plan/src/mounted_base_paths.rs	mounted_base_paths	function	pub		The api's mounted base paths, in surface order, each once; an api without a prefix or mount gives `""`.
 file	crates/plan/src/not_generated_forms.rs	The wire forms the fetch client and the Node servers both refuse by name, so one form gets one code and message.
+sym	crates/plan/src/not_generated_forms.rs	FORM_STYLE	constant	private		The only style of a query parameter a server reads.
 sym	crates/plan/src/not_generated_forms.rs	NOT_GENERATED_SHAPES	constant	private		A file download and a redirect bypass the format (ADR 0004 section 8); no generated code answers either yet.
 sym	crates/plan/src/not_generated_forms.rs	refuse_brackets_query_list	function	pub		The refusal of a query list sent as `name[]`, at the query param's wire.
+sym	crates/plan/src/not_generated_forms.rs	refuse_query_wire	function	pub		The refusal of a query `param` sent in a `wire` form no server reads, found at `wire_location`.
 sym	crates/plan/src/not_generated_forms.rs	refuse_response_shape	function	pub		The refusal of a response shape the target does not serve: by name when known, else as an unknown value.
 file	crates/plan/src/paging.rs	A list's paging style as the boundary runtime renders it (its `PagingEntry`, ADR 0002 section 14).
 sym	crates/plan/src/paging.rs	PageLink	struct	pub	2	A `Link` relation a paging style writes, from a URL role.
@@ -149,6 +152,7 @@ sym	crates/plan/src/refusal_code.rs	SCALAR_PATTERN_MISPLACED	constant	pub		A `pa
 sym	crates/plan/src/refusal_code.rs	SCHEMA_DIRECTION_MISSING	constant	pub		A schema reference in a direction the schema's `directions` do not list.
 sym	crates/plan/src/refusal_code.rs	SCHEMA_REF_UNRESOLVED	constant	pub		A reference to a schema the IR does not declare.
 sym	crates/plan/src/refusal_code.rs	SCHEMA_UNDECLARED	constant	pub		A schema a native server target meets in the IR but the IR does not declare.
+sym	crates/plan/src/refusal_code.rs	SCHEME_UNRESOLVED	constant	pub		A security scheme the IR does not declare, or one this release does not know.
 sym	crates/plan/src/refusal_code.rs	SUCCESS_ITEMS_COUNT	constant	pub		A page body that writes `$items` other than once.
 sym	crates/plan/src/refusal_code.rs	SUCCESS_PAYLOAD_COUNT	constant	pub		A success body that writes `$payload` other than once.
 sym	crates/plan/src/refusal_code.rs	WIRE_NAME_PROTO_UNSUPPORTED	constant	pub		A wire name `__proto__`, which a generated object literal cannot hold as a plain key.
@@ -180,6 +184,7 @@ sym	crates/plan/src/server_forms.rs	response_header_entries	module	private
 sym	crates/plan/src/server_forms.rs	restricted_sort_keys	module	private		
 sym	crates/plan/src/server_forms.rs	route_helpers	module	private		
 sym	crates/plan/src/server_forms.rs	route_placeholder	module	private		
+sym	crates/plan/src/server_forms.rs	stripped_fields	module	private		
 sym	crates/plan/src/server_forms.rs	template_slots	module	private		
 file	crates/plan/src/target_options.rs	The target options several targets take (ADR 0016 "Target options"), as typed values.
 sym	crates/plan/src/target_options.rs	COMPRESSION_OFF	constant	private		

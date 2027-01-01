@@ -79,7 +79,7 @@ internal/generated/server/tasks/
 
 Schemas have their own package because a schema and an operation type may share a name: the reference contract has a schema `GetTasksBatchInput` beside the operation's.
 
-The package name is the api's segments joined in lowercase (`tasks`, `tasksservice`); the option `package` renames it. A name that is a Go keyword, `main` or starts with a digit is refused (`package.name.unsupported`). An app with its own `tasks` package imports this one under an alias.
+The package name is the api's segments joined in lowercase (`tasks`, `tasksservice`); the option `package` renames it. A name that is a Go keyword, `main`, `_` or no Go identifier, as one that starts with a digit, is refused (`package.name.unsupported`). An app with its own `tasks` package imports this one under an alias.
 
 The `go` command skips directories whose name starts with `_` or `.` in `./...`, so `go vet ./...` and `go test ./...` would never see the default `__generated__` (ADR 0011). A Go entry whose output path holds such an element, or `testdata` or `vendor`, is refused (`out.package.unsupported`); `seampact init` writes `outDir: internal/generated`.
 
@@ -217,7 +217,7 @@ func (r CreateTaskResponse201) createTaskResult() (seampact.Reply, error) {
 ```
 
 - The principal and the scopes are fields, not context values: the compiler checks them. The principal is a pointer on an optional-auth route (the interface itself when it has `variants`), nil for an anonymous caller.
-- The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). Its unexported method returns the reply, with the error of a value the contract does not allow, which is a 500, so a pointer works; a nil pointer is a nil result. A nil result without an error is a 500.
+- The result is a sealed interface even with one success, so adding a status renames nothing (ADR 0007). Its unexported method returns the reply, with the error of a value the contract does not allow, which is a 500, so a pointer works; a nil pointer is a nil result. A nil result without an error is a 500. The method takes the `*seampact.Exchange` of the request when the operation is deprecated with a successor: the `Link` to it holds the path parameters received.
 - Record loaders ([ADR 0012](0012-access-hooks/01-one-neutral-typed-hook-per.md)) wait, as on the other servers: a handler loads its own record. `generate` cannot see what an app registers at run time, so a later release adds them through an entry key that names the resource types; an app without that key sees no change in its generated code.
 - `ctx` is the context of the framework's request, never the gin context. It is read again before each rule, the handler and the claim, whose context the later store calls keep: a value that app middleware or a hook puts there, with `c.SetRequest(...)` on echo or `c.Request = ...` on gin, reaches them.
 
@@ -273,7 +273,13 @@ type Hooks interface {
 ```
 
 - Hooks receive the framework's context, since app middleware leaves its session or token there.
-- The request of an identity, such as `AuthenticateUserRequest`, holds `Credentials`, read by scheme with the value of the CSRF header, and `RawBody`, the decompressed bytes a signature covers, for an operation that keeps them. An empty credential, a header, a bearer token or a cookie, counts as absent: an empty header never lifts the CSRF check of a cookie, and an empty cookie never asks for it.
+- Every request starts with `Operation`, the generated `OperationID` of the operation called.
+- The request of an identity, such as `AuthenticateUserRequest`, holds `Credentials`, read by scheme with the value of the CSRF header, or, for a signed identity, `RawBody`, the decompressed bytes the signature covers. An empty credential, a header, a bearer token or a cookie, counts as absent: an empty header never lifts the CSRF check of a cookie, and an empty cookie never asks for it.
+- The request of a scope holds its `ID`, as the contract types it, the `Principal` and the scopes resolved before it.
+- The request of a right holds the `Principal`, the `Params`, the `SubjectID` of a right on a resource, the resolved scopes and the `Purpose`: its zero value is the operation's requirement, any other the field the right guards.
+- The request of a rule holds the `Principal`, the `Params`, the `Proof`, the throttle `Bucket`, whose zero `Limit` or `Window` means that the contract gives none, and the resolved scopes.
+- A resolved scope is a field of its own name, as in `<Operation>Scopes`, so a scope may not take the name of another field, such as `principal`. A value that some of the operations that ask do not have is a pointer, or a nil list or interface. There is no `Principal` when only public operations ask.
+- A request prints and logs its credentials, raw body, principal, proof and scopes as `[redacted]`.
 - A right's method is `DecideRight<Name>` and a rule's `DecideRule<Name>`, so a right and a rule of one name do not clash.
 - A missing hook does not compile, and two deciders cannot claim one name. A generic decider is an app function the methods call, so ADR 0012's overrides need no mechanism here.
 - A denial is a declared error of the requirement. The zero `Decision` is `Undecided`, a nil principal or scope is no answer, and each without an error is a 500, as is any other error: nothing falls back to allow. A value and an error together, such as `Allow` with a denial, is a 500 too ([Failures inside hooks](0012-access-hooks/14-failures-inside-hooks.md)).
@@ -296,12 +302,16 @@ The steps are ADR 0012's. What each framework does to them:
 | Idempotency | replay or claim | none; every store call outlives the request's context ("Idempotency") |
 | 8b. App rules | `InputRules`, "App input rules" below | none |
 | 9. Handler | the interface method | `c.Request().Context()` on echo, `c.Request.Context()` on gin, read after the hooks; `*gin.Context` has a nil `Done` |
+| 9b. Rights of the reply | asks each restricted member of the reply, each question in a context the client cannot end, with the 5 seconds of a store call | sets that context on the framework's request, then gives the handler's back |
 | 10. Response | projection, encoding, headers, one write | app middleware or a hook, which holds the context, may already have written: the boundary then writes nothing and reports it ("Replies and errors") |
 
 The core answers these refusals, never the handler:
 
 - A write that reads its version from a header gets the `preconditionRequired` role (428) when the header is missing or empty, before any issue of its input is reported. `*` in `If-Match` counts as missing. An `If-Match` that is not one entity tag can match no version: that is the `preconditionFailed` role (412). A weak tag is accepted. The handler gets the version without its quotes, as does the request fingerprint, compares it with the stored one, and returns the contract's error for a stale one.
 - A restricted member of the body sent without its right gets the denial of `DecideRight<Name>`. When the operation's `forbidden` role has the same code, the core adds the parameters the contract writes for it, such as the member's pointer; they win over the denial's own.
+- A restricted member of the reply is asked for once the handler answered, for each object that has it, `null` included, with `Purpose.Direction` set to `FieldOutput` and the object's own id as `SubjectID`. A denial, or an object without the text its right is asked of, makes the member absent, never `null`, and is not an error for the client. A caller without a principal loses the member and the hook is not asked, unless the right is open to guests (`guest`). A hook that fails gives a 500: nothing of the reply goes out and the idempotency key is released. A replay asks nothing and an `ETag` is that of the bytes left. The value of the handler is never changed. The hook is asked with the caller as it was before the handler ran; `Value` of a resolved scope is the app's own and cannot be copied.
+- A hook asked before the handler runs in the context of the framework's request, which ends with the client. A hook asked of the reply does not: the handler has succeeded, and a question stopped by a disconnect would release the idempotency key, so a retry would write twice. What a hook leaves in the context reaches the next question, and the middleware around the operation finds the context of the handler again.
+- A success whose body holds a restricted member, at any depth, never answers 304 from a tag of its version, the one `If-Match` needs: two callers with other rights hold the same tag for two bodies. It is a 200 with the body, and the tag stays on it. A tag of the bytes keeps its 304, since they are the bytes after the rights.
 
 ### Idempotency
 
@@ -416,16 +426,16 @@ Four modules in this repository, under `go/` as `php/` and `python/` are. A publ
 
 | Module path | Tag | Imports |
 |---|---|---|
-| `github.com/jubasse/seampact/go/seampact/v2` | `go/seampact/vX.Y.Z` | the standard library only |
-| `github.com/jubasse/seampact/go/seampactecho/v2` | `go/seampactecho/vX.Y.Z` | the core, echo v5 |
-| `github.com/jubasse/seampact/go/seampactgin/v2` | `go/seampactgin/vX.Y.Z` | the core, gin, and `x/net` v0.64.0, `x/crypto` v0.60.0, `x/text` v0.44.0 and `quic-go` v0.59.1 at least, since `govulncheck` finds reachable advisories in gin v1.12.0's own minimums |
-| `github.com/jubasse/seampact/go/seampactvalidator/v2` | `go/seampactvalidator/vX.Y.Z` | the core, validator v10 |
+| `github.com/jubasse/seampact/go/seampact` | `go/seampact/vX.Y.Z` | the standard library only |
+| `github.com/jubasse/seampact/go/seampactecho` | `go/seampactecho/vX.Y.Z` | the core, echo v5 |
+| `github.com/jubasse/seampact/go/seampactgin` | `go/seampactgin/vX.Y.Z` | the core, gin, and `x/net` v0.64.0, `x/crypto` v0.60.0, `x/text` v0.44.0 and `quic-go` v0.59.1 at least, since `govulncheck` finds reachable advisories in gin v1.12.0's own minimums |
+| `github.com/jubasse/seampact/go/seampactvalidator` | `go/seampactvalidator/vX.Y.Z` | the core, validator v10 |
 
 - One module per framework, so no app downloads the other framework. The core is not named `runtime`, which would shadow the standard package.
 - An adapter serves one major of its framework, since its public types are that major's. The next major gets a module and a target id of its own, such as `seampactecho6` and `echo6`, beside the first; `seampactecho` stays on echo v5 for good. The same holds for `seampactvalidator` and validator v10.
 - The core takes its own request and reply types, and the context as a function, never a framework's type or `http.ResponseWriter`, so an adapter for another router needs no change to it, and one whose framework writes the reply itself hands back the core's reply value.
 - Generated code imports the core and its adapter. `seampactvalidator` is an optional helper it never imports.
-- All four carry the seampact version, in lockstep (ADR 0025 "Version guards"). A major 3 moves every path to `/v3`.
+- All four carry the seampact version, in lockstep (ADR 0025 "Version guards"). The paths have no suffix in majors 0 and 1; from major 2, Go wants each to end with its major, such as `/v2`.
 - The generate-time check of ADR 0025 reads the version from the `go.mod` that covers the output directory, or the `Version` constant of a `replace` or `go.work` directory. The fix of `runtime.missing` is the `go get` line.
 - Go has no launcher: the app downloads the binary, as ADR 0031 "Launchers" says.
 
@@ -463,13 +473,19 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | gin | a segment mixing a parameter and text (`{id}:cancel`), on which gin panics | `path.segment.mixed.unsupported` | `/{id}/cancel` |
 | echo | a mixed segment other than `{param}:text`, the one shape probed | `path.segment.mixed.unsupported` | a segment of its own |
 | both | a literal `*`, which neither router can escape | `path.segment.literal.unsupported` | rename the segment |
-| both | a package name that is a Go keyword, `main` or starts with a digit | `package.name.unsupported` | the option `package` |
+| both | a package name that is a Go keyword, `main`, `_` or no Go identifier (a leading digit, a `-`) | `package.name.unsupported` | the option `package` |
 | both | an output path `./...` skips | `out.package.unsupported` | `outDir: internal/generated` |
 | both | two identifiers equal in one package, struct or interface ("Names and format") | `name.collision` | rename one |
 | both | a member or a union tag whose wire name holds a comma, a quote, a backtick or a backslash, or is `-`: `encoding/json/v2` cannot read it in a tag | `member.name.unsupported` | rename the member |
+| both | a query parameter whose wire style is not `form`, such as an object under `conventions.query.objects: deepObject` | `query.wire.unsupported` | declare its members as parameters of their own |
 | both | an object that leads back to itself through required members alone: no JSON satisfies it | `schema.recursion.endless` | make one optional, nullable or a list |
 | both | a pattern past a limit of `regexp`, which would panic at the app's start: more than 1000 repetitions, those within each other multiplied (`(?:a{32}){32}`), more than 250 groups within each other, or a program of more than 128 MiB | `scalar.pattern.unsupported` | repeat less |
 | both | an identity whose principal has `variants`, until a later release writes the interface | `principal.variants.unsupported` | leave the operations that use it out of `operations` |
+| both | a member an operation never sends, until a contract needs it | `fieldRight.always.unsupported` | leave the member out of the operation's schema |
+| both | a right on a member of a reply asked of an id that is no text, until a contract needs it | `fieldRight.subject.type.unsupported` | make the id a string |
+| both | an `ETag` written from a member that asks a right, until a contract needs it | `fieldRight.entityTag.unsupported` | write the version in a member every caller sees |
+| both | a right on a member of a reply that another variant of a union sends without the restriction: the boundary finds the member by its pointer, so it would hide that one too | `fieldRight.union.unsupported` | restrict it with the same right in both variants, rename one of the two members, or remove the operation from `operations` |
+| both | a right on a member of each item of a list or a map of the request, until a later release | `fieldRight.pointer.items.unsupported` | ask it of the list itself, or remove the operation from `operations` |
 | both | `catchAll`: the wrappers take its place | `options.catchAll.unsupported` | install or leave out the wrapper |
 | both | `artefacts.bootCheck.hooks` other than `error`: the compiler already refuses a missing hook | `artefacts.bootCheck.hooks.unsupported` | remove the key |
 | both | `hooks: vendored` | `options.hooks.unsupported` | the published core |

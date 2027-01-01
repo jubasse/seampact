@@ -29,3 +29,21 @@ func TestJSONValueOf_RefusesWhatIsNotJSON(t *testing.T) {
 		}
 	}
 }
+
+// TestEncodeJSON_WritesAZeroWithoutItsSign, as JSON.stringify does: the same reply has the same tag on every server.
+func TestEncodeJSON_WritesAZeroWithoutItsSign(t *testing.T) {
+	zero := math.Copysign(0, -1)
+
+	encoded, err := encodeJSON(struct {
+		Plain  float64   `json:"plain"`
+		Held   *float64  `json:"held"`
+		Listed []float64 `json:"listed"`
+	}{zero, &zero, []float64{zero, -1.5, 1e21}})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if want := `{"plain":0,"held":0,"listed":[0,-1.5,1e+21]}`; string(encoded) != want {
+		t.Errorf("got %s, want %s", encoded, want)
+	}
+}

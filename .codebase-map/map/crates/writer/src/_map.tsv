@@ -27,6 +27,7 @@ sym	crates/writer/src/finish_files.rs	finish_files	function	pub		Adds the header
 sym	crates/writer/src/finish_files.rs	finishing_of	function	private		
 sym	crates/writer/src/finish_files.rs	format_failed	function	private	3	
 sym	crates/writer/src/finish_files.rs	generated_header	function	pub		The one line every generated file with comment syntax starts with, without the comment marker.
+sym	crates/writer/src/finish_files.rs	go_headed	function	private	2	The blank line keeps the header from being read as the comment of the package.
 sym	crates/writer/src/finish_files.rs	is_unsafe_header_field	function	private		A control character or a Unicode line break ends a comment line, and a PHP close tag ends PHP mode even inside one.
 sym	crates/writer/src/finish_files.rs	json_rewritten	function	private	2	
 sym	crates/writer/src/finish_files.rs	php_headed	function	private	2	The file with the header on the line after its `<?php` open tag, after a blank line under the Pint style; CRLF is read as LF.

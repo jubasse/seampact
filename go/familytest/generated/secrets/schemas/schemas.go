@@ -10,7 +10,7 @@ import (
 	"io"
 	"log/slog"
 
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // Level is the enum Level of the contract.

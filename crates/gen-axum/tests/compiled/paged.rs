@@ -190,11 +190,28 @@ mod listed {
             }
             .into())
         }
+
+        async fn explore(
+            &self,
+            _: ExploreContext,
+            _: ExploreInput,
+        ) -> Result<ExploreResult, ExploreErrors> {
+            Ok(ExplorePage {
+                items: tasks(),
+                next_cursor: None,
+            }
+            .into())
+        }
     }
 
-    /// Keeps the ids of the tasks the right was asked of.
+    /// Keeps the ids of the tasks a right was asked of.
     pub struct Hooks {
         pub asked: Arc<Mutex<Vec<String>>>,
+    }
+
+    /// Denies the member of one task.
+    fn is_denied(task_id: &str) -> bool {
+        task_id == KEPT_TASK
     }
 
     impl TasksHooks for Hooks {
@@ -223,10 +240,25 @@ mod listed {
         ) -> Decision<RightTasksSeeEffortDenial> {
             add(&self.asked, request.subject_id.to_owned());
 
-            if request.subject_id == KEPT_TASK {
+            if is_denied(request.subject_id) {
                 Decision::Deny(RightTasksSeeEffortDenial::ApiForbidden(
                     ApiForbiddenParams { pointer: None },
                 ))
+            } else {
+                Decision::Allow
+            }
+        }
+
+        async fn decide_right_tasks_see_open(
+            &self,
+            request: DecideRightTasksSeeOpen<'_>,
+        ) -> Decision<RightTasksSeeOpenDenial> {
+            add(&self.asked, request.subject_id.to_owned());
+
+            if is_denied(request.subject_id) {
+                Decision::Deny(RightTasksSeeOpenDenial::ApiForbidden(ApiForbiddenParams {
+                    pointer: None,
+                }))
             } else {
                 Decision::Allow
             }
@@ -322,6 +354,19 @@ fn restricted_tasks() -> Value {
     shown["x/y"] = json!(5);
 
     json!([shown, task(KEPT_TASK)])
+}
+
+/// The tasks of `listed`, the guarded member gone from each.
+fn hidden_tasks() -> Value {
+    let mut tasks = restricted_tasks();
+
+    for task in tasks.as_array_mut().into_iter().flatten() {
+        if let Some(members) = task.as_object_mut() {
+            members.remove("x/y");
+        }
+    }
+
+    tasks
 }
 
 fn notes() -> Value {
@@ -448,9 +493,21 @@ async fn a_repeated_request_replays_its_page() -> TestResult {
 }
 
 #[tokio::test]
-async fn a_guest_is_asked_the_right_of_each_item_of_a_page() -> TestResult {
+async fn a_guest_loses_the_guarded_member_of_each_item_of_a_page_without_a_question() -> TestResult {
     let listed = listed()?;
     let answer = send(listed.app, "GET", &format!("{TASKS}/browse"), &[]).await?;
+
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    assert_eq!(answer.body, hidden_tasks());
+    assert!(copy_of(&listed.asked).is_empty());
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_guest_is_asked_a_right_open_to_guests_for_each_item_of_a_page() -> TestResult {
+    let listed = listed()?;
+    let answer = send(listed.app, "GET", &format!("{TASKS}/explore"), &[]).await?;
 
     assert_eq!(answer.status, 200, "{}", answer.body);
     assert_eq!(answer.body, restricted_tasks());

@@ -16,7 +16,7 @@ use crate::go_names::GoNames;
 use crate::schemas_module::SCHEMAS_PACKAGE;
 
 /// The import path of the runtime every generated package calls.
-pub const RUNTIME_PACKAGE: &str = "github.com/jubasse/seampact/go/seampact/v2";
+pub const RUNTIME_PACKAGE: &str = "github.com/jubasse/seampact/go/seampact";
 pub(crate) const JSON_TEXT_PACKAGE: &str = "encoding/json/jsontext";
 const TIME_PACKAGE: &str = "time";
 const TEXT: &str = "string";
@@ -108,6 +108,23 @@ impl<'run> GoTypes<'run> {
         let plain = self.plain_type(type_use, at, imports, refusals);
 
         if self.item_shape(type_use) == Shape::Pointer {
+            return format!("*{plain}");
+        }
+
+        plain
+    }
+
+    /// The type of a value of `type_use` that may be missing: nil is its absence.
+    pub(crate) fn optional_type(
+        self,
+        type_use: &TypeUse,
+        at: &IrLocation,
+        imports: &mut GoImports,
+        refusals: &mut Refusals,
+    ) -> String {
+        let plain = self.plain_type(type_use, at, imports, refusals);
+
+        if self.nil_of(type_use) == Nil::Never {
             return format!("*{plain}");
         }
 

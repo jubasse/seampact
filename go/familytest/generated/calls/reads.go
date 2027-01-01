@@ -6,7 +6,7 @@ import (
 	"regexp"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // read checks a request of archiveTask and converts it, all its issues at once.
@@ -135,6 +135,10 @@ func (value *DeleteDraftInput) read(x *seampact.Exchange, issues *seampact.Issue
 
 	if member, isPresent := headers.Required("idempotency-key"); isPresent {
 		value.Headers.IdempotencyKey = member.Text()
+	}
+
+	if member, isPresent := headers.Required("if-match"); isPresent {
+		value.Headers.IfMatch = member.Text()
 	}
 }
 
@@ -281,7 +285,7 @@ func (value *ListTasksInput) read(x *seampact.Exchange, issues *seampact.Issues)
 	}
 
 	if member, isPresent := query.Optional("limit"); isPresent {
-		value.Query.Limit = new(member.Integer(ruleMinimum1, ruleMaximum50))
+		value.Query.Limit = new(member.Integer(ruleMinimum1))
 	}
 
 	if member, isPresent := query.Optional("sort"); isPresent {
@@ -484,6 +488,132 @@ func (value *UpdateTaskInput) read(x *seampact.Exchange, issues *seampact.Issues
 	}
 }
 
+// read checks a request of discardDraft and converts it, all its issues at once.
+func (value *DiscardDraftInput) read(x *seampact.Exchange, issues *seampact.Issues) {
+	path := x.Path(issues)
+
+	if member, isPresent := path.Required("draftId"); isPresent {
+		value.Path.DraftID = member.Text(ruleUUID)
+	}
+
+	x.Query(issues).RefuseUnknown()
+
+	headers := x.Headers(issues)
+
+	if member, isPresent := headers.Optional("idempotency-key"); isPresent {
+		value.Headers.IdempotencyKey = new(member.Text())
+	}
+}
+
+// read checks a request of importTasks and converts it, all its issues at once.
+func (value *ImportTasksInput) read(x *seampact.Exchange, issues *seampact.Issues) {
+	path := x.Path(issues)
+
+	if member, isPresent := path.Required("channelId"); isPresent {
+		value.Path.ChannelID = member.Text(ruleUUID)
+	}
+
+	x.Query(issues).RefuseUnknown()
+
+	headers := x.Headers(issues)
+
+	if member, isPresent := headers.Optional("authorization"); isPresent {
+		_ = member.Text()
+	}
+
+	if member, isPresent := headers.Optional("x-csrf-token"); isPresent {
+		_ = member.Text()
+	}
+
+	if member, isPresent := headers.Required("idempotency-key"); isPresent {
+		value.Headers.IdempotencyKey = member.Text()
+	}
+
+	if sent, isPresent := x.RequiredBody(issues); isPresent {
+		items := sent.Items()
+		values := make([]schemas.CreateTask, len(items))
+
+		for index, item := range items {
+			values[index] = readCreateTask(item)
+		}
+
+		value.Body = values
+	}
+}
+
+// read checks a request of reviseTask and converts it, all its issues at once.
+func (value *ReviseTaskInput) read(x *seampact.Exchange, issues *seampact.Issues) {
+	path := x.Path(issues)
+
+	if member, isPresent := path.Required("channelId"); isPresent {
+		value.Path.ChannelID = member.Text(ruleUUID)
+	}
+
+	if member, isPresent := path.Required("taskId"); isPresent {
+		value.Path.TaskID = member.Text(ruleUUID)
+	}
+
+	x.Query(issues).RefuseUnknown()
+
+	headers := x.Headers(issues)
+
+	if member, isPresent := headers.Optional("authorization"); isPresent {
+		_ = member.Text()
+	}
+
+	if member, isPresent := headers.Optional("x-csrf-token"); isPresent {
+		_ = member.Text()
+	}
+
+	if member, isPresent := headers.Required("idempotency-key"); isPresent {
+		value.Headers.IdempotencyKey = member.Text()
+	}
+
+	if member, isPresent := headers.Required("if-match"); isPresent {
+		value.Headers.IfMatch = member.Text()
+	}
+
+	if sent, isPresent := x.RequiredBody(issues); isPresent {
+		value.Body = readUpdateTask(sent)
+	}
+}
+
+// read checks a request of readTask and converts it, all its issues at once.
+func (value *ReadTaskInput) read(x *seampact.Exchange, issues *seampact.Issues) {
+	path := x.Path(issues)
+
+	if member, isPresent := path.Required("channelId"); isPresent {
+		value.Path.ChannelID = member.Text(ruleUUID)
+	}
+
+	if member, isPresent := path.Required("taskId"); isPresent {
+		value.Path.TaskID = member.Text(ruleUUID)
+	}
+
+	x.Query(issues).RefuseUnknown()
+
+	headers := x.Headers(issues)
+
+	if member, isPresent := headers.Optional("authorization"); isPresent {
+		_ = member.Text()
+	}
+}
+
+// read checks a request of previewTasks and converts it, all its issues at once.
+func (value *PreviewTasksInput) read(x *seampact.Exchange, issues *seampact.Issues) {
+	path := x.Path(issues)
+
+	if member, isPresent := path.Required("channelId"); isPresent {
+		value.Path.ChannelID = member.Text(ruleUUID)
+	}
+
+	x.Query(issues).RefuseUnknown()
+
+	if sent, isPresent := x.RequiredBody(issues); isPresent {
+		value.Body = readGetTasksBatchInput(sent)
+	}
+}
+
 var ruleUUID = seampact.UUID()
 
 var ruleMinLength1 = seampact.MinLength(1)
@@ -493,8 +623,6 @@ var ruleMaxLength512 = seampact.MaxLength(512)
 var ruleMinimum1 = seampact.Minimum[int64](1)
 
 var ruleMaximum100 = seampact.Maximum[int64](100)
-
-var ruleMaximum50 = seampact.Maximum[int64](50)
 
 var rulePattern1 = seampact.Pattern(regexp.MustCompile("^(?:createdAt|-createdAt)$"))
 
@@ -574,10 +702,18 @@ func readCreateTask(at seampact.Cursor) schemas.CreateTask {
 	}
 
 	if member, isPresent := object.Optional("effort"); isPresent {
-		value.Effort = new(member.Integer(ruleMinimum0))
+		value.Effort = seampact.Null[int64]()
+
+		if !member.IsNull() {
+			value.Effort = seampact.Some(member.Integer(ruleMinimum0))
+		}
 	}
 
-	object.RefuseUnknown("title", "effort")
+	if member, isPresent := object.Optional("planning"); isPresent {
+		value.Planning = new(readPlanning(member))
+	}
+
+	object.RefuseUnknown("title", "effort", "planning")
 
 	return value
 }
@@ -670,7 +806,11 @@ func readTaskQuery(at seampact.Cursor) schemas.TaskQuery {
 	}
 
 	if member, isPresent := object.Optional("text"); isPresent {
-		value.Text = new(member.Text(ruleMaxLength200))
+		value.Text = seampact.Null[string]()
+
+		if !member.IsNull() {
+			value.Text = seampact.Some(member.Text(ruleMaxLength200))
+		}
 	}
 
 	if member, isPresent := object.Optional("states"); isPresent {
@@ -767,6 +907,24 @@ func readArchiveTask(at seampact.Cursor, beside ...string) schemas.ArchiveTask {
 	return value
 }
 
+// readPlanning checks a Planning of a request and converts it.
+func readPlanning(at seampact.Cursor) schemas.Planning {
+	var value schemas.Planning
+
+	object, isObject := at.Object()
+	if !isObject {
+		return value
+	}
+
+	if member, isPresent := object.Optional("effort"); isPresent {
+		value.Effort = new(member.Integer())
+	}
+
+	object.RefuseUnknown("effort")
+
+	return value
+}
+
 // vetUserPrincipal checks a UserPrincipal a hook answered and converts it.
 func vetUserPrincipal(at seampact.Cursor) schemas.UserPrincipal {
 	var value schemas.UserPrincipal
@@ -778,6 +936,10 @@ func vetUserPrincipal(at seampact.Cursor) schemas.UserPrincipal {
 
 	if member, isPresent := object.Required("userId"); isPresent {
 		value.UserID = member.Text(ruleUUID)
+	}
+
+	if member, isPresent := object.Required("deputyId"); isPresent && !member.IsNull() {
+		value.DeputyID = new(member.Text())
 	}
 
 	return value

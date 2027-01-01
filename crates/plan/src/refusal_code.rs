@@ -105,6 +105,9 @@ pub const ERROR_ISSUE_MEMBER_UNFILLED: &str = "error.issue.member.unfilled";
 /// An identity the access of an operation names that the IR does not declare.
 pub const IDENTITY_UNDECLARED: &str = "identity.undeclared";
 
+/// A security scheme the IR does not declare, or one this release does not know.
+pub const SCHEME_UNRESOLVED: &str = "scheme.unresolved";
+
 /// A throttle bucket a rule requirement names that the IR does not declare.
 pub const BUCKET_UNDECLARED: &str = "bucket.undeclared";
 
@@ -188,6 +191,7 @@ pub const ALL: &[&str] = &[
     FORMAT_UNDECLARED,
     FORMAT_SELF_MEMBER_ROUTE,
     IDENTITY_UNDECLARED,
+    SCHEME_UNRESOLVED,
     BUCKET_UNDECLARED,
     SCHEMA_UNDECLARED,
     ENUM_UNDECLARED,

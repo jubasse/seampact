@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/jubasse/seampact/go/familytest/generated/presences/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // ReadBranch reads a Branch.

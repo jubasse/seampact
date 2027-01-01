@@ -2,7 +2,55 @@
 
 package calls
 
-import "github.com/jubasse/seampact/go/seampact/v2"
+import (
+	"errors"
+	"net/http"
+
+	"github.com/jubasse/seampact/go/seampact"
+)
+
+// newProblems are what New refuses whatever the framework, the version of the runtime first.
+func newProblems(generator string, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore) []error {
+	var problems []error
+
+	if err := seampact.CheckVersion("github.com/jubasse/seampact/go/seampact", seampact.Version, "tasks", generator); err != nil {
+		problems = append(problems, err)
+	}
+
+	if seampact.IsNil(handlers) {
+		problems = append(problems, errors.New("api \"tasks\": the handlers are nil: give New the value that implements Handlers"))
+	}
+
+	if seampact.IsNil(hooks) {
+		problems = append(problems, errors.New("api \"tasks\": the hooks are nil: give New the value that implements Hooks"))
+	}
+
+	if seampact.IsNil(store) {
+		problems = append(problems, errors.New("api \"tasks\": Options.IdempotencyStore is nil, which a retry of archiveTask, assignTask, createTask, deleteDraft, purgeTask, updatePreferences, updateTask, discardDraft, importTasks, reviseTask needs: set it to the app's seampact.IdempotencyStore"))
+	}
+
+	return problems
+}
+
+// NewProblems is one error of every problem New finds whatever the framework.
+func NewProblems(generator string, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore) error {
+	return errors.Join(newProblems(generator, handlers, hooks, store)...)
+}
+
+// Operations are the contract's operations.
+func Operations() []*seampact.Operation {
+	return api.Operations
+}
+
+// API is what the contract says of the api.
+func API() *seampact.API {
+	return api
+}
+
+// CreateTaskIdentity is the identity createTask reads.
+func CreateTaskIdentity() seampact.IdentityContract {
+	return identityCreateTask
+}
 
 // VetUserPrincipal checks a principal.
 func VetUserPrincipal(at seampact.Cursor) {
@@ -23,6 +71,50 @@ func ReadArchiveTaskInput(x *seampact.Exchange, issues *seampact.Issues) Archive
 	return input
 }
 
+// AccessArchiveTaskInput is the ArchiveTaskInput of a request once the hooks let its caller through.
+func AccessArchiveTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ArchiveTaskInput, error) {
+	var input ArchiveTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckArchiveTaskInput is the ArchiveTaskInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckArchiveTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (ArchiveTaskInput, *seampact.StoredResponse, error) {
+	input, err := AccessArchiveTaskInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	replay, isReplay, err := input.claim(x, store)
+	if err != nil {
+		return input, nil, err
+	}
+
+	if isReplay {
+		return input, &replay, nil
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeArchiveTask is the reply of ArchiveTask to a request.
+func ServeArchiveTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveArchiveTask(c, x, handlers, hooks, store, rules)
+}
+
 // ReplyArchiveTaskResult is the reply of a ArchiveTaskResult.
 func ReplyArchiveTaskResult(result ArchiveTaskResult) (seampact.Reply, error) {
 	return result.archiveTaskResult()
@@ -35,6 +127,50 @@ func ReadAssignTaskInput(x *seampact.Exchange, issues *seampact.Issues) AssignTa
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessAssignTaskInput is the AssignTaskInput of a request once the hooks let its caller through.
+func AccessAssignTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (AssignTaskInput, error) {
+	var input AssignTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckAssignTaskInput is the AssignTaskInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckAssignTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (AssignTaskInput, *seampact.StoredResponse, error) {
+	input, err := AccessAssignTaskInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	replay, isReplay, err := input.claim(x, store)
+	if err != nil {
+		return input, nil, err
+	}
+
+	if isReplay {
+		return input, &replay, nil
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeAssignTask is the reply of AssignTask to a request.
+func ServeAssignTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveAssignTask(c, x, handlers, hooks, store, rules)
 }
 
 // ReplyAssignTaskResult is the reply of a AssignTaskResult.
@@ -51,6 +187,50 @@ func ReadCreateTaskInput(x *seampact.Exchange, issues *seampact.Issues) CreateTa
 	return input
 }
 
+// AccessCreateTaskInput is the CreateTaskInput of a request once the hooks let its caller through.
+func AccessCreateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (CreateTaskInput, error) {
+	var input CreateTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckCreateTaskInput is the CreateTaskInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckCreateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (CreateTaskInput, *seampact.StoredResponse, error) {
+	input, err := AccessCreateTaskInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	replay, isReplay, err := input.claim(x, store)
+	if err != nil {
+		return input, nil, err
+	}
+
+	if isReplay {
+		return input, &replay, nil
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeCreateTask is the reply of CreateTask to a request.
+func ServeCreateTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveCreateTask(c, x, handlers, hooks, store, rules)
+}
+
 // ReplyCreateTaskResult is the reply of a CreateTaskResult.
 func ReplyCreateTaskResult(result CreateTaskResult) (seampact.Reply, error) {
 	return result.createTaskResult()
@@ -63,6 +243,50 @@ func ReadDeleteDraftInput(x *seampact.Exchange, issues *seampact.Issues) DeleteD
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessDeleteDraftInput is the DeleteDraftInput of a request once the hooks let its caller through.
+func AccessDeleteDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (DeleteDraftInput, error) {
+	var input DeleteDraftInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckDeleteDraftInput is the DeleteDraftInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckDeleteDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (DeleteDraftInput, *seampact.StoredResponse, error) {
+	input, err := AccessDeleteDraftInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	replay, isReplay, err := input.claim(x, store)
+	if err != nil {
+		return input, nil, err
+	}
+
+	if isReplay {
+		return input, &replay, nil
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeDeleteDraft is the reply of DeleteDraft to a request.
+func ServeDeleteDraft(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveDeleteDraft(c, x, handlers, hooks, store, rules)
 }
 
 // ReplyDeleteDraftResult is the reply of a DeleteDraftResult.
@@ -79,6 +303,41 @@ func ReadGetChannelInput(x *seampact.Exchange, issues *seampact.Issues) GetChann
 	return input
 }
 
+// AccessGetChannelInput is the GetChannelInput of a request once the hooks let its caller through.
+func AccessGetChannelInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetChannelInput, error) {
+	var input GetChannelInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckGetChannelInput is the GetChannelInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckGetChannelInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (GetChannelInput, *seampact.StoredResponse, error) {
+	input, err := AccessGetChannelInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeGetChannel is the reply of GetChannel to a request.
+func ServeGetChannel(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveGetChannel(c, x, handlers, hooks, rules)
+}
+
 // ReplyGetChannelResult is the reply of a GetChannelResult.
 func ReplyGetChannelResult(result GetChannelResult) (seampact.Reply, error) {
 	return result.getChannelResult()
@@ -93,6 +352,41 @@ func ReadGetDraftInput(x *seampact.Exchange, issues *seampact.Issues) GetDraftIn
 	return input
 }
 
+// AccessGetDraftInput is the GetDraftInput of a request once the hooks let its caller through.
+func AccessGetDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetDraftInput, error) {
+	var input GetDraftInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckGetDraftInput is the GetDraftInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckGetDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (GetDraftInput, *seampact.StoredResponse, error) {
+	input, err := AccessGetDraftInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeGetDraft is the reply of GetDraft to a request.
+func ServeGetDraft(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveGetDraft(c, x, handlers, hooks, rules)
+}
+
 // ReplyGetDraftResult is the reply of a GetDraftResult.
 func ReplyGetDraftResult(result GetDraftResult) (seampact.Reply, error) {
 	return result.getDraftResult()
@@ -105,6 +399,41 @@ func ReadGetPreferencesInput(x *seampact.Exchange, issues *seampact.Issues) GetP
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessGetPreferencesInput is the GetPreferencesInput of a request once the hooks let its caller through.
+func AccessGetPreferencesInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetPreferencesInput, error) {
+	var input GetPreferencesInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckGetPreferencesInput is the GetPreferencesInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckGetPreferencesInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (GetPreferencesInput, *seampact.StoredResponse, error) {
+	input, err := AccessGetPreferencesInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeGetPreferences is the reply of GetPreferences to a request.
+func ServeGetPreferences(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveGetPreferences(c, x, handlers, hooks, rules)
 }
 
 // ReplyGetPreferencesResult is the reply of a GetPreferencesResult.
@@ -126,6 +455,41 @@ func ReadGetTaskInput(x *seampact.Exchange, issues *seampact.Issues) GetTaskInpu
 	return input
 }
 
+// AccessGetTaskInput is the GetTaskInput of a request once the hooks let its caller through.
+func AccessGetTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetTaskInput, error) {
+	var input GetTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckGetTaskInput is the GetTaskInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckGetTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (GetTaskInput, *seampact.StoredResponse, error) {
+	input, err := AccessGetTaskInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeGetTask is the reply of GetTask to a request.
+func ServeGetTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveGetTask(c, x, handlers, hooks, rules)
+}
+
 // ReplyGetTaskResult is the reply of a GetTaskResult.
 func ReplyGetTaskResult(result GetTaskResult) (seampact.Reply, error) {
 	return result.getTaskResult()
@@ -138,6 +502,41 @@ func ReadGetTasksBatchInput(x *seampact.Exchange, issues *seampact.Issues) GetTa
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessGetTasksBatchInput is the GetTasksBatchInput of a request once the hooks let its caller through.
+func AccessGetTasksBatchInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (GetTasksBatchInput, error) {
+	var input GetTasksBatchInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckGetTasksBatchInput is the GetTasksBatchInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckGetTasksBatchInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (GetTasksBatchInput, *seampact.StoredResponse, error) {
+	input, err := AccessGetTasksBatchInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeGetTasksBatch is the reply of GetTasksBatch to a request.
+func ServeGetTasksBatch(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveGetTasksBatch(c, x, handlers, hooks, rules)
 }
 
 // ReplyGetTasksBatchResult is the reply of a GetTasksBatchResult.
@@ -154,6 +553,36 @@ func ReadHealthInput(x *seampact.Exchange, issues *seampact.Issues) HealthInput 
 	return input
 }
 
+// AccessHealthInput is the HealthInput of a request once the hooks let its caller through.
+func AccessHealthInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (HealthInput, error) {
+	var input HealthInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckHealthInput is the HealthInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckHealthInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (HealthInput, *seampact.StoredResponse, error) {
+	input, err := AccessHealthInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeHealth is the reply of Health to a request.
+func ServeHealth(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveHealth(c, x, handlers, hooks)
+}
+
 // ReplyHealthResult is the reply of a HealthResult.
 func ReplyHealthResult(result HealthResult) (seampact.Reply, error) {
 	return result.healthResult()
@@ -166,6 +595,41 @@ func ReadListChannelsInput(x *seampact.Exchange, issues *seampact.Issues) ListCh
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessListChannelsInput is the ListChannelsInput of a request once the hooks let its caller through.
+func AccessListChannelsInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ListChannelsInput, error) {
+	var input ListChannelsInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckListChannelsInput is the ListChannelsInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckListChannelsInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (ListChannelsInput, *seampact.StoredResponse, error) {
+	input, err := AccessListChannelsInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeListChannels is the reply of ListChannels to a request.
+func ServeListChannels(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveListChannels(c, x, handlers, hooks, rules)
 }
 
 // ReplyListChannelsResult is the reply of a ListChannelsResult.
@@ -187,6 +651,41 @@ func ReadListTasksInput(x *seampact.Exchange, issues *seampact.Issues) ListTasks
 	return input
 }
 
+// AccessListTasksInput is the ListTasksInput of a request once the hooks let its caller through.
+func AccessListTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ListTasksInput, error) {
+	var input ListTasksInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckListTasksInput is the ListTasksInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckListTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (ListTasksInput, *seampact.StoredResponse, error) {
+	input, err := AccessListTasksInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeListTasks is the reply of ListTasks to a request.
+func ServeListTasks(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveListTasks(c, x, handlers, hooks, rules)
+}
+
 // ReplyListTasksResult is the reply of a ListTasksResult.
 func ReplyListTasksResult(result ListTasksResult) (seampact.Reply, error) {
 	return result.listTasksResult()
@@ -206,6 +705,41 @@ func ReadPaymentsInput(x *seampact.Exchange, issues *seampact.Issues) PaymentsIn
 	return input
 }
 
+// AccessPaymentsInput is the PaymentsInput of a request once the hooks let its caller through.
+func AccessPaymentsInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (PaymentsInput, error) {
+	var input PaymentsInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckPaymentsInput is the PaymentsInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckPaymentsInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (PaymentsInput, *seampact.StoredResponse, error) {
+	input, err := AccessPaymentsInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServePayments is the reply of Payments to a request.
+func ServePayments(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return servePayments(c, x, handlers, hooks, rules)
+}
+
 // ReplyPaymentsResult is the reply of a PaymentsResult.
 func ReplyPaymentsResult(result PaymentsResult) (seampact.Reply, error) {
 	return result.paymentsResult()
@@ -220,6 +754,50 @@ func ReadPurgeTaskInput(x *seampact.Exchange, issues *seampact.Issues) PurgeTask
 	return input
 }
 
+// AccessPurgeTaskInput is the PurgeTaskInput of a request once the hooks let its caller through.
+func AccessPurgeTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (PurgeTaskInput, error) {
+	var input PurgeTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckPurgeTaskInput is the PurgeTaskInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckPurgeTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (PurgeTaskInput, *seampact.StoredResponse, error) {
+	input, err := AccessPurgeTaskInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	replay, isReplay, err := input.claim(x, store)
+	if err != nil {
+		return input, nil, err
+	}
+
+	if isReplay {
+		return input, &replay, nil
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServePurgeTask is the reply of PurgeTask to a request.
+func ServePurgeTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return servePurgeTask(c, x, handlers, hooks, store, rules)
+}
+
 // ReplyPurgeTaskResult is the reply of a PurgeTaskResult.
 func ReplyPurgeTaskResult(result PurgeTaskResult) (seampact.Reply, error) {
 	return result.purgeTaskResult()
@@ -232,6 +810,41 @@ func ReadSearchTasksInput(x *seampact.Exchange, issues *seampact.Issues) SearchT
 	input.read(x, issues)
 
 	return input
+}
+
+// AccessSearchTasksInput is the SearchTasksInput of a request once the hooks let its caller through.
+func AccessSearchTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (SearchTasksInput, error) {
+	var input SearchTasksInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckSearchTasksInput is the SearchTasksInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckSearchTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (SearchTasksInput, *seampact.StoredResponse, error) {
+	input, err := AccessSearchTasksInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeSearchTasks is the reply of SearchTasks to a request.
+func ServeSearchTasks(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveSearchTasks(c, x, handlers, hooks, rules)
 }
 
 // ReplySearchTasksResult is the reply of a SearchTasksResult.
@@ -253,6 +866,50 @@ func ReadUpdatePreferencesInput(x *seampact.Exchange, issues *seampact.Issues) U
 	return input
 }
 
+// AccessUpdatePreferencesInput is the UpdatePreferencesInput of a request once the hooks let its caller through.
+func AccessUpdatePreferencesInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (UpdatePreferencesInput, error) {
+	var input UpdatePreferencesInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckUpdatePreferencesInput is the UpdatePreferencesInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckUpdatePreferencesInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (UpdatePreferencesInput, *seampact.StoredResponse, error) {
+	input, err := AccessUpdatePreferencesInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	replay, isReplay, err := input.claim(x, store)
+	if err != nil {
+		return input, nil, err
+	}
+
+	if isReplay {
+		return input, &replay, nil
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeUpdatePreferences is the reply of UpdatePreferences to a request.
+func ServeUpdatePreferences(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveUpdatePreferences(c, x, handlers, hooks, store, rules)
+}
+
 // ReplyUpdatePreferencesResult is the reply of a UpdatePreferencesResult.
 func ReplyUpdatePreferencesResult(result UpdatePreferencesResult) (seampact.Reply, error) {
 	return result.updatePreferencesResult()
@@ -267,7 +924,318 @@ func ReadUpdateTaskInput(x *seampact.Exchange, issues *seampact.Issues) UpdateTa
 	return input
 }
 
+// AccessUpdateTaskInput is the UpdateTaskInput of a request once the hooks let its caller through.
+func AccessUpdateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (UpdateTaskInput, error) {
+	var input UpdateTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckUpdateTaskInput is the UpdateTaskInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckUpdateTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (UpdateTaskInput, *seampact.StoredResponse, error) {
+	input, err := AccessUpdateTaskInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	replay, isReplay, err := input.claim(x, store)
+	if err != nil {
+		return input, nil, err
+	}
+
+	if isReplay {
+		return input, &replay, nil
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeUpdateTask is the reply of UpdateTask to a request.
+func ServeUpdateTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveUpdateTask(c, x, handlers, hooks, store, rules)
+}
+
 // ReplyUpdateTaskResult is the reply of a UpdateTaskResult.
 func ReplyUpdateTaskResult(result UpdateTaskResult) (seampact.Reply, error) {
 	return result.updateTaskResult()
+}
+
+// ReadDiscardDraftInput reads the DiscardDraftInput of a request.
+func ReadDiscardDraftInput(x *seampact.Exchange, issues *seampact.Issues) DiscardDraftInput {
+	var input DiscardDraftInput
+
+	input.read(x, issues)
+
+	return input
+}
+
+// AccessDiscardDraftInput is the DiscardDraftInput of a request once the hooks let its caller through.
+func AccessDiscardDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (DiscardDraftInput, error) {
+	var input DiscardDraftInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckDiscardDraftInput is the DiscardDraftInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckDiscardDraftInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (DiscardDraftInput, *seampact.StoredResponse, error) {
+	input, err := AccessDiscardDraftInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	replay, isReplay, err := input.claim(x, store)
+	if err != nil {
+		return input, nil, err
+	}
+
+	if isReplay {
+		return input, &replay, nil
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeDiscardDraft is the reply of DiscardDraft to a request.
+func ServeDiscardDraft(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveDiscardDraft(c, x, handlers, hooks, store, rules)
+}
+
+// ReplyDiscardDraftResult is the reply of a DiscardDraftResult.
+func ReplyDiscardDraftResult(result DiscardDraftResult) (seampact.Reply, error) {
+	return result.discardDraftResult()
+}
+
+// CloneDiscardDraftHeaders copies a DiscardDraftHeaders.
+func CloneDiscardDraftHeaders(value DiscardDraftHeaders) DiscardDraftHeaders {
+	return value.clone()
+}
+
+// ReadImportTasksInput reads the ImportTasksInput of a request.
+func ReadImportTasksInput(x *seampact.Exchange, issues *seampact.Issues) ImportTasksInput {
+	var input ImportTasksInput
+
+	input.read(x, issues)
+
+	return input
+}
+
+// AccessImportTasksInput is the ImportTasksInput of a request once the hooks let its caller through.
+func AccessImportTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ImportTasksInput, error) {
+	var input ImportTasksInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckImportTasksInput is the ImportTasksInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckImportTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (ImportTasksInput, *seampact.StoredResponse, error) {
+	input, err := AccessImportTasksInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	replay, isReplay, err := input.claim(x, store)
+	if err != nil {
+		return input, nil, err
+	}
+
+	if isReplay {
+		return input, &replay, nil
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeImportTasks is the reply of ImportTasks to a request.
+func ServeImportTasks(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveImportTasks(c, x, handlers, hooks, store, rules)
+}
+
+// ReplyImportTasksResult is the reply of a ImportTasksResult.
+func ReplyImportTasksResult(result ImportTasksResult) (seampact.Reply, error) {
+	return result.importTasksResult()
+}
+
+// ReadReviseTaskInput reads the ReviseTaskInput of a request.
+func ReadReviseTaskInput(x *seampact.Exchange, issues *seampact.Issues) ReviseTaskInput {
+	var input ReviseTaskInput
+
+	input.read(x, issues)
+
+	return input
+}
+
+// AccessReviseTaskInput is the ReviseTaskInput of a request once the hooks let its caller through.
+func AccessReviseTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ReviseTaskInput, error) {
+	var input ReviseTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckReviseTaskInput is the ReviseTaskInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckReviseTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (ReviseTaskInput, *seampact.StoredResponse, error) {
+	input, err := AccessReviseTaskInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	replay, isReplay, err := input.claim(x, store)
+	if err != nil {
+		return input, nil, err
+	}
+
+	if isReplay {
+		return input, &replay, nil
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeReviseTask is the reply of ReviseTask to a request.
+func ServeReviseTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveReviseTask(c, x, handlers, hooks, store, rules)
+}
+
+// ReadReadTaskInput reads the ReadTaskInput of a request.
+func ReadReadTaskInput(x *seampact.Exchange, issues *seampact.Issues) ReadTaskInput {
+	var input ReadTaskInput
+
+	input.read(x, issues)
+
+	return input
+}
+
+// AccessReadTaskInput is the ReadTaskInput of a request once the hooks let its caller through.
+func AccessReadTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (ReadTaskInput, error) {
+	var input ReadTaskInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckReadTaskInput is the ReadTaskInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckReadTaskInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (ReadTaskInput, *seampact.StoredResponse, error) {
+	input, err := AccessReadTaskInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServeReadTask is the reply of ReadTask to a request.
+func ServeReadTask(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return serveReadTask(c, x, handlers, hooks, rules)
+}
+
+// ReadPreviewTasksInput reads the PreviewTasksInput of a request.
+func ReadPreviewTasksInput(x *seampact.Exchange, issues *seampact.Issues) PreviewTasksInput {
+	var input PreviewTasksInput
+
+	input.read(x, issues)
+
+	return input
+}
+
+// AccessPreviewTasksInput is the PreviewTasksInput of a request once the hooks let its caller through.
+func AccessPreviewTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks) (PreviewTasksInput, error) {
+	var input PreviewTasksInput
+
+	err := input.access(c, x, hooks)
+
+	return input, err
+}
+
+// CheckPreviewTasksInput is the PreviewTasksInput of a request its access steps let in, once its checks and its rules pass. A retry has the stored
+// reply of its first request instead.
+func CheckPreviewTasksInput(c *http.Request, x *seampact.Exchange, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (PreviewTasksInput, *seampact.StoredResponse, error) {
+	input, err := AccessPreviewTasksInput(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.check(c, x, hooks)
+	if err != nil {
+		return input, nil, err
+	}
+
+	err = input.applyRules(x, rules)
+	if err != nil {
+		return input, nil, err
+	}
+
+	return input, nil, nil
+}
+
+// ServePreviewTasks is the reply of PreviewTasks to a request.
+func ServePreviewTasks(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error) {
+	return servePreviewTasks(c, x, handlers, hooks, rules)
+}
+
+// ReplyPreviewTasksResult is the reply of a PreviewTasksResult.
+func ReplyPreviewTasksResult(result PreviewTasksResult) (seampact.Reply, error) {
+	return result.previewTasksResult()
 }

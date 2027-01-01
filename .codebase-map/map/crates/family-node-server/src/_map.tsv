@@ -202,7 +202,6 @@ sym	crates/family-node-server/src/node_server.rs	NodeServer.metadata	method	publ
 sym	crates/family-node-server/src/node_server.rs	NodeServer.parse_options	method	public		
 sym	crates/family-node-server/src/node_server.rs	refuse_own_options	function	private	2	`parsed` with the refusals of the framework's own keys after those of the shared options; the own keys are read only from options that ar...
 file	crates/family-node-server/src/operation_entries.rs	The route table entries of an operation's input, version header and idempotency.
-sym	crates/family-node-server/src/operation_entries.rs	IF_MATCH_HEADER	constant	private		
 sym	crates/family-node-server/src/operation_entries.rs	VersionHeader	enum	private		Where the operation's version is read from.
 sym	crates/family-node-server/src/operation_entries.rs	concurrency_fix	function	pub		What the generated handler does to compare the version, for the warning of a form the boundary leaves to the handler.
 sym	crates/family-node-server/src/operation_entries.rs	idempotency_entry	function	pub		The entry of the idempotency key of `operation`; a form the boundary does not enforce is pushed on `refusals`.
@@ -312,7 +311,6 @@ sym	crates/family-node-server/src/refusal_code.rs	OPTIONS_COMPRESSION_INVALID	co
 sym	crates/family-node-server/src/refusal_code.rs	RUNTIME_MISSING	constant	pub		The runtime package is not installed for the entry.
 sym	crates/family-node-server/src/refusal_code.rs	RUNTIME_VERSION_MISMATCH	constant	pub		The installed runtime is not one the generator writes for.
 sym	crates/family-node-server/src/refusal_code.rs	SCHEME_SIGNATURE_HEADER	constant	pub		A signature scheme names no header.
-sym	crates/family-node-server/src/refusal_code.rs	SCHEME_UNRESOLVED	constant	pub		An operation's scheme is not declared or not known.
 file	crates/family-node-server/src/requirement_entries.rs	The route table entry of a right or rule an operation asks.
 sym	crates/family-node-server/src/requirement_entries.rs	bucket_value	function	private	2	
 sym	crates/family-node-server/src/requirement_entries.rs	error_codes_value	function	private	3	

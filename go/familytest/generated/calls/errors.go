@@ -8,7 +8,7 @@ import (
 	"log/slog"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // APICsrfInvalidError is the error api.csrf_invalid of the contract.
@@ -104,6 +104,36 @@ func (APIPayloadTooLargeError) Error() string {
 // ContractError is what the boundary answers.
 func (e APIPayloadTooLargeError) ContractError() seampact.ErrorDetail {
 	return seampact.ErrorDetail{API: "tasks", Code: "api.payload_too_large", Params: e.Params}
+}
+
+// APIPreconditionFailedError is the error api.precondition_failed of the contract.
+type APIPreconditionFailedError struct {
+	Params schemas.APIForbiddenParams
+}
+
+// Error is the code of the error.
+func (APIPreconditionFailedError) Error() string {
+	return "api.precondition_failed"
+}
+
+// ContractError is what the boundary answers.
+func (e APIPreconditionFailedError) ContractError() seampact.ErrorDetail {
+	return seampact.ErrorDetail{API: "tasks", Code: "api.precondition_failed", Params: e.Params}
+}
+
+// APIPreconditionRequiredError is the error api.precondition_required of the contract.
+type APIPreconditionRequiredError struct {
+	Params schemas.APIForbiddenParams
+}
+
+// Error is the code of the error.
+func (APIPreconditionRequiredError) Error() string {
+	return "api.precondition_required"
+}
+
+// ContractError is what the boundary answers.
+func (e APIPreconditionRequiredError) ContractError() seampact.ErrorDetail {
+	return seampact.ErrorDetail{API: "tasks", Code: "api.precondition_required", Params: e.Params}
 }
 
 // APIRateLimitedError is the error api.rate_limited of the contract.
@@ -203,6 +233,21 @@ func (e KeySealedError) Format(state fmt.State, _ rune) {
 // LogValue is the text of Error, since the parameters hold a secret.
 func (e KeySealedError) LogValue() slog.Value {
 	return slog.StringValue(e.Error())
+}
+
+// SessionExpiredError is the error session.expired of the contract.
+type SessionExpiredError struct {
+	Params schemas.APIForbiddenParams
+}
+
+// Error is the code of the error.
+func (SessionExpiredError) Error() string {
+	return "session.expired"
+}
+
+// ContractError is what the boundary answers.
+func (e SessionExpiredError) ContractError() seampact.ErrorDetail {
+	return seampact.ErrorDetail{API: "tasks", Code: "session.expired", Params: e.Params}
 }
 
 // StateConflictError is the error state.conflict of the contract.

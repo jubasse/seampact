@@ -1,24 +1,33 @@
 //! The file of what the handler of each operation receives and answers: its input, a struct per part of the request, and
 //! its successes behind a sealed interface.
 
+mod derived_headers;
 mod results;
+mod unwritten_members;
+
+pub(crate) use self::derived_headers::{derived_headers, links_to_successor};
+pub(crate) use self::results::result_method;
+use self::unwritten_members::{refuse_unwritten_api_members, refuse_unwritten_members};
 
 use seampact_code_model::{access_identity, principal_schema};
-use seampact_ir::{Access, ContractIr, Operation, Param, TypeUse};
+use seampact_ir::{Access, ContractIr, Operation, Param};
 use seampact_plan::server_forms::{
     Delivery, Refusals, handler_headers, is_signed, param_location, refuse_restricted_sort_keys,
+    refuse_stripped_fields,
 };
-use seampact_target::IrLocation;
+use seampact_target::{IrLocation, TargetFailure};
 
 use crate::check_functions::CheckFunctions;
 use crate::clone_functions::CloneFunctions;
 use crate::go_file::{GoImports, go_file};
+use crate::go_literal::string_literal;
 use crate::go_names::GoNames;
 use crate::go_types::{GoTypes, RUNTIME_PACKAGE};
-use crate::go_writer::{GoField, GoWriter};
-use crate::operation_names::{MemberNames, OperationNames};
-use crate::redaction::{MemberDisplay, PrintedMember, SensitiveSchemas, write_redacted_methods};
+use crate::go_writer::{GoConstant, GoWriter};
+use crate::operation_names::{MemberNames, OPERATION_ID_TYPE, OperationNames};
+use crate::redaction::{MemberDisplay, SensitiveSchemas};
 use crate::schemas_module::{SCHEMAS_PACKAGE, json_tag, refuse_unwritable_name};
+use crate::struct_member::{StructMember, write_struct};
 use crate::value_walk::{Place, VALUE};
 
 /// The package an api's server is written to.
@@ -30,21 +39,28 @@ pub struct ServerPackage<'run> {
     pub schemas_path: &'run str,
 }
 
-/// The file `operations.go` of `package`, in the order of the contract's operations.
+/// The file `operations.go` of `package`, in the order of the contract's operations, whose routes are served under
+/// `mount`.
 ///
 /// The functions its methods call come from `clones` and `checks`, which the caller writes in a file of the package. A
 /// form this library does not write is refused through `refusals`.
-#[must_use]
+///
+/// # Errors
+///
+/// [`TargetFailure::Internal`] for the date of a deprecation that has no year, month and day.
 pub fn operations_module<'run>(
     ir: &'run ContractIr,
     names: &'run GoNames,
     package: ServerPackage<'run>,
+    mount: &str,
     clones: &mut CloneFunctions<'run>,
     checks: &mut CheckFunctions<'run>,
     refusals: &mut Refusals,
-) -> String {
+) -> Result<String, TargetFailure> {
     let mut module = OperationsModule {
         ir,
+        names,
+        mount,
         types: GoTypes::beside_schemas(ir, names, package.schemas_path),
         schemas_path: package.schemas_path,
         sensitive: SensitiveSchemas::of(ir),
@@ -55,15 +71,20 @@ pub fn operations_module<'run>(
         writer: GoWriter::new(),
     };
 
+    module.operation_ids(names);
+    refuse_unwritten_api_members(ir, module.refusals);
+
     for (index, operation) in ir.operations.iter().enumerate() {
         let at = IrLocation::operation_location(index, operation.id.clone());
 
+        refuse_unwritten_members(operation, &at, module.refusals);
+        refuse_stripped_fields(operation, &at, module.refusals);
         refuse_restricted_sort_keys(operation, &at, module.refusals);
 
         // A name `GoNames` lacks was refused there.
         if let Some(operation_names) = names.operations.get(operation.id.as_str()) {
             module.input(operation, operation_names, &at);
-            module.results(operation, operation_names, &at);
+            module.results(operation, operation_names, &at)?;
         }
     }
 
@@ -73,11 +94,18 @@ pub fn operations_module<'run>(
         ir.api.id.as_str()
     );
 
-    go_file(package.name, &[comment], &module.imports, module.writer)
+    Ok(go_file(
+        package.name,
+        &[comment],
+        &module.imports,
+        module.writer,
+    ))
 }
 
 struct OperationsModule<'module, 'run> {
     ir: &'run ContractIr,
+    names: &'run GoNames,
+    mount: &'module str,
     types: GoTypes<'run>,
     schemas_path: &'run str,
     sensitive: SensitiveSchemas<'run>,
@@ -99,32 +127,6 @@ struct InputPart<'run> {
     at: IrLocation,
     /// How a rule of the app names the parameters.
     wire_name: fn(&str) -> String,
-}
-
-/// A field of a struct of the package, as the struct prints it.
-struct StructMember {
-    field: GoField,
-    printed: PrintedMember,
-    leads_to_a_secret: bool,
-}
-
-impl StructMember {
-    fn new(name: &str, type_text: String, display: MemberDisplay) -> Self {
-        Self {
-            field: GoField {
-                comment: Vec::new(),
-                name: Some(name.to_owned()),
-                type_text,
-                tag: None,
-            },
-            printed: PrintedMember {
-                field: name.to_owned(),
-                log_key: name.to_lowercase(),
-                display,
-            },
-            leads_to_a_secret: display != MemberDisplay::Value,
-        }
-    }
 }
 
 impl<'run> OperationsModule<'_, 'run> {
@@ -196,6 +198,35 @@ impl<'run> OperationsModule<'_, 'run> {
         );
     }
 
+    /// Writes `OperationID` and the constant of each operation.
+    fn operation_ids(&mut self, names: &GoNames) {
+        let constants: Vec<GoConstant> = self
+            .ir
+            .operations
+            .iter()
+            .filter_map(|operation| {
+                let id = operation.id.as_str();
+                // A name `GoNames` lacks was refused there.
+                let operation_names = names.operations.get(id)?;
+
+                Some(GoConstant {
+                    comment: Vec::new(),
+                    name: operation_names.id_constant.clone(),
+                    type_text: OPERATION_ID_TYPE.to_owned(),
+                    value: string_literal(id),
+                })
+            })
+            .collect();
+
+        self.writer.line(&format!(
+            "// {OPERATION_ID_TYPE} is the contract's id of an operation."
+        ));
+        self.writer
+            .line(&format!("type {OPERATION_ID_TYPE} string"));
+        self.writer.blank_line();
+        self.writer.constants(&constants);
+    }
+
     /// Writes the struct of `part`; its value is the member of the input that holds it.
     fn part(
         &mut self,
@@ -249,7 +280,7 @@ impl<'run> OperationsModule<'_, 'run> {
         self.structure(type_name, &[comment], members);
 
         // The app's rules read a copy, and a relay has none.
-        if operation.relays.is_none() {
+        if operation.relays.is_none() && self.clones.has_part_clone(names, part.declared) {
             write_part_copy(&mut self.writer, type_name, &copies.finish());
         }
 
@@ -336,46 +367,19 @@ impl<'run> OperationsModule<'_, 'run> {
         self.structure(&names.type_name, &[comment], members);
     }
 
-    /// Writes the struct `type_name`, with the methods that hide what is secret in it.
     fn structure(&mut self, type_name: &str, comment: &[String], members: Vec<StructMember>) {
-        let is_redacted = members.iter().any(|member| member.leads_to_a_secret);
-        let (fields, printed): (Vec<GoField>, Vec<PrintedMember>) = members
-            .into_iter()
-            .map(|member| (member.field, member.printed))
-            .unzip();
-
-        self.writer.blank_line();
-        self.writer.lines(comment);
-        self.writer.structure(type_name, &fields);
-
-        if is_redacted {
-            write_redacted_methods(
-                &mut self.writer,
-                &mut self.imports,
-                type_name,
-                None,
-                &printed,
-            );
-        }
-    }
-
-    /// A member that holds a value of `type_use`, as the Go type `type_text`.
-    fn answered_member(&self, field: &str, type_text: String, type_use: &TypeUse) -> StructMember {
-        let display = self.sensitive.display_of_use(type_use, &type_text);
-
-        StructMember {
-            leads_to_a_secret: self.sensitive.is_reached_by(type_use),
-            ..StructMember::new(field, type_text, display)
-        }
+        write_struct(
+            &mut self.writer,
+            &mut self.imports,
+            type_name,
+            comment,
+            members,
+        );
     }
 }
 
-/// Writes the method that copies a part of an input with the statements `copies`; none when an assignment copies it.
+/// Writes the method that copies a part of an input with the statements `copies`.
 fn write_part_copy(writer: &mut GoWriter, type_name: &str, copies: &str) {
-    if copies.is_empty() {
-        return;
-    }
-
     writer.blank_line();
     writer.line(&format!(
         "// clone copies {VALUE} in depth: no change of the copy reaches it."

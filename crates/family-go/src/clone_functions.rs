@@ -1,12 +1,15 @@
 //! The functions that copy a value of the package `schemas` in depth, so that a rule of the app cannot change the input
 //! its handler receives.
 
-use seampact_ir::{ContractIr, KnownSchemaRef, ObjectSchema, Schema, TypeUse, UnionSchema};
+use seampact_ir::{
+    ContractIr, KnownSchemaRef, ObjectSchema, Param, Schema, SchemaId, TypeUse, UnionSchema,
+};
 
 use crate::go_file::GoImports;
 use crate::go_names::GoNames;
 use crate::go_types::{GoTypes, RUNTIME_PACKAGE, Shape};
 use crate::go_writer::GoWriter;
+use crate::operation_names::MemberNames;
 use crate::reached_schemas::ReachedSchemas;
 use crate::schemas_module::WRAPPED_FIELD;
 use crate::value_walk::{Place, VALUE, ValueWalk, WalkedType, apart};
@@ -60,6 +63,49 @@ impl<'run> CloneFunctions<'run> {
         apart(writer, |statements| {
             self.copy_held(place, shape, type_use, imports, statements);
         });
+    }
+
+    /// Writes the statement that replaces the value of `schema` at `place`, or what the pointer there leads to, with a
+    /// copy; none when an assignment already copies it.
+    pub(crate) fn copy_schema(
+        &mut self,
+        place: &str,
+        is_pointer: bool,
+        schema: &'run SchemaId,
+        writer: &mut GoWriter,
+    ) {
+        let held = if is_pointer {
+            format!("*{place}")
+        } else {
+            place.to_owned()
+        };
+        let copy = if self.walk.reached.contains(schema.as_str()) {
+            let clone = self.walk.function(WalkedType::Schema(schema.as_str()));
+
+            format!("{clone}({held})")
+        } else {
+            held
+        };
+
+        if is_pointer {
+            writer.block(&format!("if {place} != nil"), |body| {
+                body.line(&format!("{place} = new({copy})"));
+            });
+        } else if copy != place {
+            writer.line(&format!("{place} = {copy}"));
+        }
+    }
+
+    /// Whether the struct `names` of the parameters `declared` has a method `clone`: an assignment does not copy it whole.
+    pub(crate) fn has_part_clone(&self, names: &MemberNames, declared: &[Param]) -> bool {
+        declared
+            .iter()
+            .filter(|param| names.fields.contains_key(&param.name))
+            .any(|param| {
+                let shape = self.walk.types.param_shape(param);
+
+                shares_under(shape, &self.walk.reached, &param.r#type)
+            })
     }
 
     /// Writes the functions the statements so far call, and those these functions call.

@@ -1,26 +1,24 @@
 //! What the router needs of one operation, and the refusal of the forms it does not serve yet.
 
 use indexmap::IndexMap;
-use seampact_code_model::principal_schema;
+use seampact_code_model::{principal_schema, refuse_open_variant, refuse_restricted_items};
 use seampact_family_rust::{
-    EACH_VALUE, HookMethodNames, HookRequest, OperationOutcomeNames, RustNames, ScopeValueNames,
+    HookMethodNames, HookRequest, OperationOutcomeNames, RustNames, ScopeValueNames,
     takes_input_rules,
 };
 use seampact_ir::{
     Access, ContractIr, Direction, HttpMethod, Idempotency, Identity, IdentityId, Operation,
     RefusedCredential, ValueSourceIn,
 };
-use seampact_json::pointer_segments;
 use seampact_plan::paging::paging_entry;
 use seampact_plan::server_forms::{
     Delivery, FormArrival, FormRelease, OPERATION_FIX, PendingForm, Refusals, is_signed,
     refuse_after_one_zero_members, refuse_api_members, refuse_filtered_list,
-    refuse_waiting_members,
+    refuse_principal_bindings, refuse_waiting_members,
 };
 use seampact_target::IrLocation;
 
 use super::access_steps::{AccessPlan, AccessStep};
-use super::open_variant::open_variant;
 
 /// The members the router has no step for yet that the other native targets refuse too.
 const WAITING_MEMBERS: [FormRelease; 4] = [
@@ -239,12 +237,14 @@ fn refuse_waiting_forms(
     let has_no_filter = refuse_filtered_list(operation, at, refusals);
     let has_no_waiting_member = refuse_waiting_members(&WAITING_MEMBERS, operation, at, refusals);
     let has_no_later_member = refuse_after_one_zero_members(operation, at, refusals);
+    let has_no_binding = refuse_principal_bindings(operation, at, refusals);
     let has_no_unread_member = refuse_unread_members(ir, operation, at, refusals);
 
     is_served
         && has_no_filter
         && has_no_waiting_member
         && has_no_later_member
+        && has_no_binding
         && has_no_unread_member
 }
 
@@ -271,37 +271,19 @@ fn refuse_unread_members(
         }
 
         match &field_right.direction {
-            Direction::Input if field_right.pointer.split('/').any(|key| key == EACH_VALUE) => {
-                refusals.waiting_with_fix(
-                    "fieldRight.pointer.items",
-                    "A right on a member of each item of a list or a map of the request",
-                    &at.below(&["pointer"]),
-                    Delivery::LaterRelease,
-                    OPERATION_FIX,
-                );
+            Direction::Input => {
+                if !refuse_restricted_items(field_right, &at, refusals) {
+                    continue;
+                }
             }
             Direction::Unknown(unknown) => {
                 refusals.unknown_value(&at.below(&["direction"]), unknown.as_str());
             }
             Direction::Output => {
-                let Some(variant) = pointer_segments(&field_right.pointer).and_then(|segments| {
-                    open_variant(ir, field_right.schema.as_str(), &segments, None)
-                }) else {
+                if !refuse_open_variant(ir, operation, field_right, &at, refusals) {
                     continue;
-                };
-
-                refusals.add(
-                    "fieldRight.union.unsupported",
-                    format!(
-                        "The route '{}' asks a right for the member '{}', which the variant '{variant}' of a union sends without that restriction: restrict it with the same right in both variants, or rename one of the two members.",
-                        operation.id.as_str(),
-                        field_right.pointer
-                    ),
-                    OPERATION_FIX,
-                    &at.below(&["pointer"]),
-                );
+                }
             }
-            Direction::Input => continue,
         }
 
         is_served = false;

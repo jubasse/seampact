@@ -40,3 +40,5 @@ sym	crates/plan/src/headers/response_headers.rs	response_header_entries	function
 sym	crates/plan/src/headers/response_headers.rs	successor_link_entry	function	private	2	
 file	crates/plan/src/headers/same_origin.rs	The comparison of two IR origins, shared by the response header readers.
 sym	crates/plan/src/headers/same_origin.rs	is_same_origin	function	pub(crate)		Whether both origins exist and name the same layer and pointer.
+file	crates/plan/src/headers/version_header.rs	The header a version is read from.
+sym	crates/plan/src/headers/version_header.rs	IF_MATCH_HEADER	constant	pub		The header whose version stands between quotes, as an entity tag.

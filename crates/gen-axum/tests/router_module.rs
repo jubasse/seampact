@@ -16,8 +16,8 @@ use seampact_target::{
 };
 use seampact_target_testing::{
     TestResult, add_object, add_paging_positions, assert_succeeds, cargo, cargo_doc, check_format,
-    copy_rust_lock_file, json_at_mut, operation_mut, property, reference, reference_ir,
-    reference_ir_with, reject_stripped_fields, text,
+    copy_rust_lock_file, json_at_mut, json_items_at_mut, operation_mut, property, reference,
+    reference_ir, reference_ir_with, reject_stripped_fields, text, with_members,
 };
 use serde_json::{Value, json};
 
@@ -47,6 +47,8 @@ const GUARDED_OPERATIONS: [&str; 7] = [
     "searchTasks",
 ];
 /// Past the length at which each call that names an operation breaks.
+/// The right of `listed_ir` that guests may have.
+const OPEN_RIGHT: &str = "tasks.seeOpen";
 const LONGEST_OPERATION_NAME: usize = 60;
 
 /// A copy of `operation` under the name `id`.
@@ -123,8 +125,8 @@ fn positions_ir() -> TestResult<ContractIr> {
     })
 }
 
-/// Adds `find`, a copy of `listTasks` that writes under the idempotency of `createTask`, and `browse`, one that a guest
-/// may call.
+/// Adds `find`, a copy of `listTasks` that writes under the idempotency of `createTask`, and two that a guest may call:
+/// `browse`, and `explore`, which asks the right `tasks.seeOpen`.
 fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestResult {
     let list = operation_named(operations, "listTasks")?;
     let mut find = renamed(&list, "find", "post", "/v1/channels/{channelId}/tasks/find")?;
@@ -169,16 +171,35 @@ fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestRe
     });
     *json_at_mut(&mut browse, "/scopes")? = json!([]);
 
-    operations.extend([find, browse]);
+    let mut explore = renamed(
+        &browse,
+        "explore",
+        "get",
+        "/v1/channels/{channelId}/tasks/explore",
+    )?;
+
+    *json_at_mut(&mut explore, "/fieldRights/0/right")? = json!(OPEN_RIGHT);
+
+    operations.extend([find, browse, explore]);
 
     Ok(())
 }
 
 /// The list of tasks and the copies of `add_listed_copies`, whose items keep the member `x/y` behind the right of
-/// `effort`.
+/// `effort`, or behind a copy of it that guests may have.
 fn listed_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         reject_stripped_fields(document)?;
+
+        let right = json_at_mut(document, "/rights/tasks.seeEffort")?.clone();
+        let open_right = json!({ "id": OPEN_RIGHT, "guest": "Guests see most of it." });
+
+        insert(
+            document,
+            "/rights",
+            OPEN_RIGHT,
+            with_members(right, &open_right),
+        )?;
 
         let properties = json_at_mut(document, "/schemas/Task/properties")?
             .as_array_mut()
@@ -688,6 +709,97 @@ fn guarded_ir() -> TestResult<ContractIr> {
     })
 }
 
+/// Adds `value` under `key` to the object at `pointer`.
+fn insert(document: &mut Value, pointer: &str, key: &str, value: Value) -> TestResult {
+    json_at_mut(document, pointer)?
+        .as_object_mut()
+        .ok_or_else(|| format!("{pointer} is no object"))?
+        .insert(key.to_owned(), value);
+
+    Ok(())
+}
+
+/// The api whose callers may be guests, with two operations that answer a tip: `tip`, for anyone, and `strictTip`, whose
+/// guests bring no credential. Each asks a right for the secret of the tip, and one that guests may have for its hint.
+fn welcome_ir() -> TestResult<ContractIr> {
+    let mut right = Value::Null;
+    let mut field_right = Value::Null;
+    let mut forbidden = Value::Null;
+    let mut forbidden_params = Value::Null;
+
+    reference_ir_with("tasks", |tasks| {
+        right = json_at_mut(tasks, "/rights/tasks.seeEffort")?.clone();
+        forbidden = json_at_mut(tasks, "/errors/api.forbidden")?.clone();
+        forbidden_params = json_at_mut(tasks, "/schemas/ApiForbiddenParams")?.clone();
+        field_right = json_at_mut(operation_mut(tasks, "updateTask")?, "/fieldRights/0")?.clone();
+
+        Ok(())
+    })?;
+
+    reference_ir_with("tasksOptionalAuth", |document| {
+        let optional = json!({ "optional": true });
+
+        add_object(
+            document,
+            "Tip",
+            &["tip"],
+            &[
+                property("tipId", &text(), &json!({})),
+                property("secret", &text(), &optional),
+                property("hint", &text(), &optional),
+            ],
+        )?;
+        insert(document, "/errors", "api.forbidden", forbidden)?;
+        insert(document, "/schemas", "ApiForbiddenParams", forbidden_params)?;
+
+        let mut field_rights = Vec::new();
+
+        for (id, pointer, guest) in [
+            ("secret", "/secret", None),
+            ("hint", "/hint", Some("A hint is for everyone.")),
+        ] {
+            let mut declared = with_members(right.clone(), &json!({ "id": id }));
+
+            if let Some(reason) = guest {
+                declared = with_members(declared, &json!({ "guest": reason }));
+            }
+
+            insert(document, "/rights", id, declared)?;
+            field_rights.push(with_members(
+                field_right.clone(),
+                &json!({
+                    "right": id, "pointer": pointer, "schema": "Tip",
+                    "subject": { "source": { "in": "holderField", "name": "tipId" } },
+                }),
+            ));
+        }
+
+        let operations = operations_of(document)?;
+        let mut strict_tip = renamed(
+            &operation_named(operations, "strictGreeting")?,
+            "strictTip",
+            "get",
+            "/welcome/v1/strict-tip",
+        )?;
+
+        *json_at_mut(&mut strict_tip, "/name/segments")? = json!(["strict", "tip"]);
+        *json_at_mut(&mut strict_tip, "/responses/0/body")? = reference("Tip");
+        *json_at_mut(&mut strict_tip, "/fieldRights")? = json!(field_rights);
+
+        let mut tip = renamed(&strict_tip, "tip", "get", "/welcome/v1/tip")?;
+
+        *json_at_mut(&mut tip, "/params/header")? = json!([]);
+        *json_at_mut(&mut tip, "/access")? = json!({
+            "kind": "public", "reason": "Anyone may ask.", "origin": { "layer": "api", "pointer": "" }
+        });
+        json_items_at_mut(&mut tip, "/errors")?
+            .retain(|error| error["code"] != "api.unauthenticated");
+        operations.extend([strict_tip, tip]);
+
+        Ok(())
+    })
+}
+
 /// What the target generates for `ir`, served under `mount`.
 fn generate(ir: &ContractIr, mount: &str, options: Option<&JsonValue>) -> TestResult<Generated> {
     let defaults = ArtefactSet::new(["bootCheck".to_owned(), "accessHooks".to_owned()]);
@@ -728,12 +840,7 @@ fn served_crate() -> TestResult<PathBuf> {
     );
 
     write_api(&root.join("src/tasks"), &served_ir()?, MOUNT, None)?;
-    write_api(
-        &root.join("src/welcome"),
-        &reference_ir("tasksOptionalAuth")?,
-        "",
-        None,
-    )?;
+    write_api(&root.join("src/welcome"), &welcome_ir()?, "", None)?;
     let left_to_app = JsonValue::try_from(json!({ "catchAll": false }))?;
 
     write_api(
@@ -1196,7 +1303,7 @@ fn other_task(task: &Value, other_effort: OtherEffort) -> TestResult<Value> {
     let mut other = task.clone();
 
     *json_at_mut(&mut other, "/id")? = json!("OtherTask");
-    *json_at_mut(&mut other, "/name/segments")? = json!(["otherTask"]);
+    *json_at_mut(&mut other, "/name/segments")? = json!(["other", "task"]);
 
     let properties = json_at_mut(&mut other, "/properties")?
         .as_array_mut()
@@ -1223,8 +1330,13 @@ fn other_task(task: &Value, other_effort: OtherEffort) -> TestResult<Value> {
     Ok(other)
 }
 
-/// `updateTask` answering the union `Entry` of `Task` and `OtherTask`, itself or in the items of the list of `Board`.
-fn update_task_union_ir(place: UnionPlace, other_effort: OtherEffort) -> TestResult<ContractIr> {
+/// `updateTask` answering the union `Entry` of `Task` and `OtherTask`, itself or in the items of the list of `Board`,
+/// after `edit`.
+fn update_task_union_ir(
+    place: UnionPlace,
+    other_effort: OtherEffort,
+    edit: impl FnOnce(&mut Value) -> TestResult,
+) -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let origin = json!({ "layer": "api", "pointer": "" });
         let other = other_task(json_at_mut(document, "/schemas/Task")?, other_effort)?;
@@ -1258,7 +1370,7 @@ fn update_task_union_ir(place: UnionPlace, other_effort: OtherEffort) -> TestRes
         *json_at_mut(&mut update_task, "/fieldRights/0/pointer")? = json!(pointer);
         *operations = vec![update_task];
 
-        Ok(())
+        edit(document)
     })
 }
 
@@ -1268,7 +1380,7 @@ fn a_member_of_a_reply_that_another_variant_leaves_open_is_refused_by_name() -> 
         (UnionPlace::Body, "/effort"),
         (UnionPlace::ItemOfAList, "/entries/*/effort"),
     ] {
-        let ir = update_task_union_ir(place, OtherEffort::Unrestricted)?;
+        let ir = update_task_union_ir(place, OtherEffort::Unrestricted, |_| Ok(()))?;
         let refusals: Vec<(String, String, String)> = router_refusals(&ir)?
             .into_iter()
             .filter(|refusal| refusal.operation.is_some())
@@ -1300,9 +1412,51 @@ fn a_member_of_a_reply_that_another_variant_leaves_open_is_refused_by_name() -> 
 fn a_member_of_a_reply_that_no_variant_leaves_open_is_accepted() -> TestResult {
     for place in [UnionPlace::Body, UnionPlace::ItemOfAList] {
         for other_effort in [OtherEffort::Restricted, OtherEffort::Absent] {
-            let ir = update_task_union_ir(place, other_effort)?;
+            let ir = update_task_union_ir(place, other_effort, |_| Ok(()))?;
 
             assert_eq!(refused_on(&ir, "updateTask")?, [], "{other_effort:?}");
+        }
+    }
+
+    Ok(())
+}
+
+/// The ids `updateTask` may ask its right of when it answers a task or another one without `effort`, each with the type
+/// the hook is given: one the task always has, one it may lack, and one only the other has.
+const UNION_SUBJECTS: [(&str, &str); 3] = [
+    ("taskId", "&'request str"),
+    ("ownerId", "Option<&'request str>"),
+    ("noteId", "Option<&'request str>"),
+];
+
+#[test]
+fn the_subject_of_a_right_is_optional_only_when_a_holder_of_its_member_may_lack_it() -> TestResult {
+    for place in [UnionPlace::Body, UnionPlace::ItemOfAList] {
+        for (subject, type_text) in UNION_SUBJECTS {
+            let ir = update_task_union_ir(place, OtherEffort::Absent, |document| {
+                json_items_at_mut(document, "/schemas/Task/properties")?.push(property(
+                    "ownerId",
+                    &text(),
+                    &json!({ "optional": true }),
+                ));
+                *json_at_mut(document, "/schemas/OtherTask/properties")? =
+                    json!([property("noteId", &text(), &json!({}))]);
+                *json_at_mut(document, "/operations/0/fieldRights/0/subject/source/name")? =
+                    json!(subject);
+
+                Ok(())
+            })?;
+            let hooks = generated_file(&ir, "hooks.rs")?;
+            let question = hooks
+                .split("pub struct DecideRightTasksSeeEffort<")
+                .nth(1)
+                .and_then(|after| after.split("\n}").next())
+                .ok_or("no question of the right")?;
+
+            assert!(
+                question.contains(&format!("pub subject_id: {type_text},")),
+                "{subject}: {question}"
+            );
         }
     }
 
@@ -1422,10 +1576,24 @@ fn a_segment_axum_reads_as_syntax_and_an_unknown_method_are_refused() -> TestRes
 }
 
 #[test]
+fn a_right_no_guest_is_asked_for_always_has_a_caller() -> TestResult {
+    let hooks = generated_file(&welcome_ir()?, "hooks.rs")?;
+    let question = hooks
+        .split("pub struct DecideRightSecret<")
+        .nth(1)
+        .and_then(|rest| rest.split('}').next())
+        .ok_or("the hooks have no question for the right `secret`")?;
+
+    assert!(question.contains("pub principal: &'request "), "{question}");
+
+    Ok(())
+}
+
+#[test]
 fn the_members_of_the_api_the_router_writes_nothing_of_are_refused_by_name() -> TestResult {
     let ir = reference_ir_with("tasks", |document| {
-        document["api"]["wire"]["urls"] = json!("absolute");
-        document["extensionKeys"] = json!({
+        *json_at_mut(document, "/api/wire/urls")? = json!("absolute");
+        *json_at_mut(document, "/extensionKeys")? = json!({
             "rank": {
                 "id": "rank",
                 "prefix": "acme",
@@ -1447,6 +1615,31 @@ fn the_members_of_the_api_the_router_writes_nothing_of_are_refused_by_name() -> 
     assert_eq!(
         codes,
         ["urls.absolute.unsupported", "extensionKeys.unsupported"]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_principal_binding_is_refused_by_name() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        let draft = operation_mut(document, "getDraft")?;
+
+        *json_at_mut(draft, "/bindings")? = json!([{
+            "from": { "in": "path", "name": "id" },
+            "to": { "in": "principal", "name": "profileId" },
+            "origin": { "layer": "api", "pointer": "/bindings/0" },
+        }]);
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        refused_on(&ir, "getDraft")?,
+        [(
+            "bindings.unsupported".to_owned(),
+            "/operations/5/bindings".to_owned()
+        )]
     );
 
     Ok(())

@@ -1,4 +1,12 @@
 dir	crates/family-go/src/operations_module		
+file	crates/family-go/src/operations_module/derived_headers.rs	The headers a success sends beside those its handler answers: the entity tag of a versioned item, and those of a deprecated operation.
+sym	crates/family-go/src/operations_module/derived_headers.rs	EXCHANGE	constant	private		The exchange the method of a success reads the path of the request from.
+sym	crates/family-go/src/operations_module/derived_headers.rs	OperationsModule.item_field	method	private	2	The Go field of the member `property` of the item `response` answers.
+sym	crates/family-go/src/operations_module/derived_headers.rs	OperationsModule.write_derived_headers	method	pub(super)		Writes the statements that add the derived headers of `response` to `header`.
+sym	crates/family-go/src/operations_module/derived_headers.rs	derived_headers	function	pub(crate)		The headers the boundary writes on `response` by itself.
+sym	crates/family-go/src/operations_module/derived_headers.rs	links_to_successor	function	pub(crate)		Whether the successes of `operation` link to its successor, whose path takes the parameters of the request: their method then reads the e...
+sym	crates/family-go/src/operations_module/derived_headers.rs	write_added	function	private	2	
+sym	crates/family-go/src/operations_module/derived_headers.rs	write_computed	function	private	3	Writes the header whose value `variable` takes from `call`, which may fail.
 file	crates/family-go/src/operations_module/results.rs	The successes of an operation: a sealed interface, and the struct of each status that turns itself into a reply.
 sym	crates/family-go/src/operations_module/results.rs	HTTP_PACKAGE	constant	private		
 sym	crates/family-go/src/operations_module/results.rs	Holds	enum	private	2	
@@ -9,9 +17,17 @@ sym	crates/family-go/src/operations_module/results.rs	OperationsModule.reply_bod
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.reply_method	method	private	2	
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.response	method	private	5	
 sym	crates/family-go/src/operations_module/results.rs	OperationsModule.results	method	pub(super)		
-sym	crates/family-go/src/operations_module/results.rs	RESPONSE	constant	private		The receiver of each method of a response.
+sym	crates/family-go/src/operations_module/results.rs	RESPONSE	constant	pub(super)		The receiver of each method of a response.
+sym	crates/family-go/src/operations_module/results.rs	RESTRICTED_BODY	constant	private		The variable of the JSON the members a caller may not see are removed from.
 sym	crates/family-go/src/operations_module/results.rs	RETURN_TYPES	constant	private		
 sym	crates/family-go/src/operations_module/results.rs	ReplyBody	struct	private		What a reply holds of the contract's type `item`.
+sym	crates/family-go/src/operations_module/results.rs	SentBody	enum	private		What a method gives its reply as the body.
 sym	crates/family-go/src/operations_module/results.rs	TEXT_CONVERSION_PACKAGE	constant	private		
 sym	crates/family-go/src/operations_module/results.rs	header_text	function	private	2	The expression of the text of a header that `held` is the value of, and the package it needs; `place` is the field, which a method takes ...
-sym	crates/family-go/src/operations_module/results.rs	unexported	function	private	3	The unexported name of the method of `type_name`.
+sym	crates/family-go/src/operations_module/results.rs	result_method	function	pub(crate)	2	The unexported method that turns a success of the type `result` into a reply.
+sym	crates/family-go/src/operations_module/results.rs	sent_body	function	private	2	
+sym	crates/family-go/src/operations_module/results.rs	write_restricted_body	function	private	2	Writes the variable of the restricted body, once the contract allows the one of the handler.
+file	crates/family-go/src/operations_module/unwritten_members.rs	The members of the contract the family writes nothing of, refused by name.
+sym	crates/family-go/src/operations_module/unwritten_members.rs	WAITING_FORMS	constant	private		The forms the family has no step for yet, each arriving as on the axum target.
+sym	crates/family-go/src/operations_module/unwritten_members.rs	refuse_unwritten_api_members	function	pub(super)		Refuses the members of the api the family writes nothing of.
+sym	crates/family-go/src/operations_module/unwritten_members.rs	refuse_unwritten_members	function	pub(super)		Refuses the members of `operation` the family writes nothing of.

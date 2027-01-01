@@ -2,15 +2,15 @@
 //! asks, the rights, rules and scopes they name, and the throttle buckets.
 
 use seampact_ir::{
-    Access, BucketId, Extensions, Identity, IdentityId, Operation, Principal, ProofPlacement,
-    Requirement, RuleRequirement, Schema, SchemaId, Scheme, SchemeId, SchemeKey, SignatureVerify,
-    TypeUse, ValueSourceIn,
+    Access, BucketId, ContractIr, Extensions, Identity, IdentityId, Operation, Principal,
+    ProofPlacement, Requirement, RuleRequirement, Schema, SchemaId, Scheme, SchemeId, SchemeKey,
+    SignatureVerify, TypeUse, ValueSourceIn,
 };
 use seampact_target::IrLocation;
 
-use crate::refusal_code::{BUCKET_UNDECLARED, IDENTITY_UNDECLARED};
+use crate::refusal_code::{BUCKET_UNDECLARED, IDENTITY_UNDECLARED, SCHEME_UNRESOLVED};
 use crate::server_forms::reader::KeptFormsReader;
-use crate::server_forms::{Delivery, PendingForm, PrincipalReading};
+use crate::server_forms::{Delivery, PendingForm, PrincipalReading, Refusals};
 
 /// The sources a throttle bucket's key may read.
 const BUCKET_KEY_SOURCES: [ValueSourceIn; 3] = [
@@ -18,9 +18,6 @@ const BUCKET_KEY_SOURCES: [ValueSourceIn; 3] = [
     ValueSourceIn::Scope,
     ValueSourceIn::Principal,
 ];
-
-/// A signature scheme the IR does not declare; the code `family-node-server` lists too.
-const SCHEME_UNRESOLVED: &str = "scheme.unresolved";
 
 /// The declaration a requirement names, which holds the params schema and the extensions.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -41,6 +38,47 @@ impl RequirementKind {
         match self {
             Self::Right => "rights",
             Self::Rule => "rules",
+        }
+    }
+}
+
+/// Refuses what no boundary verifies of the scheme of a signed identity, asked at `at`: a boundary
+/// verifies by the scheme's template, with a key the contract writes.
+pub fn read_signature_scheme(
+    ir: &ContractIr,
+    scheme_id: &SchemeId,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) {
+    let Some(Scheme::Signature(scheme)) = ir.schemes.get(scheme_id.as_str()) else {
+        refusals.inconsistent(
+            SCHEME_UNRESOLVED,
+            &format!("The signature scheme '{scheme_id}' is not declared"),
+            at,
+        );
+
+        return;
+    };
+    let scheme_at = IrLocation::root().below(&["schemes", scheme_id.as_str()]);
+
+    match &scheme.signature {
+        SignatureVerify::Template(template) => {
+            if !matches!(template.key, SchemeKey::Value(_)) {
+                refusals.waiting(
+                    "signature.key.source",
+                    "A signature key read from the request",
+                    &scheme_at.below(&["signature", "key"]),
+                    Delivery::AfterOneZero,
+                );
+            }
+        }
+        SignatureVerify::Application(_) | SignatureVerify::Unknown(_) => {
+            refusals.waiting(
+                "signature.application",
+                "A signature verified by the application",
+                &scheme_at.below(&["signature"]),
+                Delivery::AfterOneZero,
+            );
         }
     }
 }
@@ -116,7 +154,12 @@ impl KeptFormsReader<'_> {
         let principal = match identity {
             Identity::Credential(credential) => &credential.principal,
             Identity::Signed(signed) => {
-                self.read_signature_scheme(&signed.signed, &identity_at.below(&["signed"]));
+                read_signature_scheme(
+                    ir,
+                    &signed.signed,
+                    &identity_at.below(&["signed"]),
+                    &mut self.refusals,
+                );
 
                 &signed.principal
             }
@@ -180,42 +223,6 @@ impl KeptFormsReader<'_> {
 
             if let TypeUse::Enum(enum_use) = &property.r#type {
                 self.read_enum(enum_use, &at.below(&["type"]));
-            }
-        }
-    }
-
-    // A signed identity's scheme: verified by its template, with a key id the contract writes.
-    fn read_signature_scheme(&mut self, scheme_id: &SchemeId, at: &IrLocation) {
-        let ir = self.ir;
-        let Some(Scheme::Signature(scheme)) = ir.schemes.get(scheme_id.as_str()) else {
-            self.refusals.inconsistent(
-                SCHEME_UNRESOLVED,
-                &format!("The signature scheme '{scheme_id}' is not declared"),
-                at,
-            );
-
-            return;
-        };
-        let scheme_at = IrLocation::root().below(&["schemes", scheme_id.as_str()]);
-
-        match &scheme.signature {
-            SignatureVerify::Template(template) => {
-                if !matches!(template.key, SchemeKey::Value(_)) {
-                    self.refusals.waiting(
-                        "signature.key.source",
-                        "A signature key read from the request",
-                        &scheme_at.below(&["signature", "key"]),
-                        Delivery::AfterOneZero,
-                    );
-                }
-            }
-            SignatureVerify::Application(_) | SignatureVerify::Unknown(_) => {
-                self.refusals.waiting(
-                    "signature.application",
-                    "A signature verified by the application",
-                    &scheme_at.below(&["signature"]),
-                    Delivery::AfterOneZero,
-                );
             }
         }
     }

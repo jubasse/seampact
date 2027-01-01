@@ -69,6 +69,7 @@ sym	crates/plan/src/server_forms/member_route.rs	member_route_below	function	pri
 file	crates/plan/src/server_forms/operation_member_refusals.rs	The members of one operation a native target refuses by name: those a release of the target still lists, and those no reference contract ...
 sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_after_one_zero_members	function	pub		Refuses each member of `operation` no boundary runtime of the reference contract runs, and answers whether it refused none.
 sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_filtered_list	function	pub		Refuses a list of `operation` filtered by a right, and answers whether it has none.
+sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_principal_bindings	function	pub		Refuses the principal bindings of `operation`, which only the Go targets write, and answers whether it has none.
 sym	crates/plan/src/server_forms/operation_member_refusals.rs	refuse_waiting_members	function	pub		Refuses each member of `operation` whose form `releases` lists, and answers whether it refused none.
 file	crates/plan/src/server_forms/param_location.rs	The place of a parameter a plan has taken out of the list that declares it.
 sym	crates/plan/src/server_forms/param_location.rs	param_location	function	pub		The place of `param`, one of the parameters `declared` at `at`.
@@ -164,6 +165,9 @@ sym	crates/plan/src/server_forms/route_placeholder.rs	SEGMENT_REQUIREMENT	consta
 sym	crates/plan/src/server_forms/route_placeholder.rs	placeholder_names_of	function	pub		The placeholders of the path segments `segments`, in path order, or `None` when a parameter yields no name (`member_identifier` answers `...
 sym	crates/plan/src/server_forms/route_placeholder.rs	placeholder_wire_name	function	pub		The wire name inside a path segment that is one whole placeholder, `{taskId}`: the pattern
 sym	crates/plan/src/server_forms/route_placeholder.rs	positional_name	function	private	2	The prefix is repeated until the name is no other placeholder's.
+file	crates/plan/src/server_forms/stripped_fields.rs	The input members the contract removes when their right is denied, which no server written in Go or Rust does yet.
+sym	crates/plan/src/server_forms/stripped_fields.rs	STRIPPED_FIELD_FORM	constant	private		The form of the refusal of an input member removed when its right is denied.
+sym	crates/plan/src/server_forms/stripped_fields.rs	refuse_stripped_fields	function	pub		Refuses by name each input member of the operation that a denied right removes, and a policy this version lacks.
 file	crates/plan/src/server_forms/template_slots.rs	What a template writes, read from its JSON form as `KeptForms.php` reads it: the slots it names, the member names down to one slot, and w...
 sym	crates/plan/src/server_forms/template_slots.rs	EACH_ITEM_SLOT	constant	private		The slot `each` binds to each item inside its `as`: the renderer fills it.
 sym	crates/plan/src/server_forms/template_slots.rs	EACH_KIND	constant	private		

@@ -20,6 +20,7 @@ mod response_header_entries;
 mod restricted_sort_keys;
 mod route_helpers;
 mod route_placeholder;
+mod stripped_fields;
 mod template_slots;
 
 pub use access_kind::{AccessKind, access_kind_of, is_signed, reads_cookie};
@@ -35,10 +36,12 @@ pub use kept_forms::{
     plan_kept_forms, plan_kept_forms_with_reading,
 };
 pub use operation_member_refusals::{
-    refuse_after_one_zero_members, refuse_filtered_list, refuse_waiting_members,
+    refuse_after_one_zero_members, refuse_filtered_list, refuse_principal_bindings,
+    refuse_waiting_members,
 };
 pub use param_location::param_location;
 pub use pending_form::{Delivery, FormArrival, FormRelease, PendingForm, refuse_pending_form};
+pub use reader::read_signature_scheme;
 pub use redacted_members::{REDACTED, is_sensitive};
 pub use refusals::{
     ABSOLUTE_URLS_FIX, ARTEFACT_SWITCH_FIX, ERROR_NO_STORE_FIX, EXTENSION_KEYS_FIX, OPERATION_FIX,
@@ -54,5 +57,6 @@ pub use route_helpers::{UrlPart, plan_url_parts, route_name};
 pub use route_placeholder::{
     PLACEHOLDER_MAX_LENGTH, SEGMENT_REQUIREMENT, placeholder_names_of, placeholder_wire_name,
 };
+pub use stripped_fields::refuse_stripped_fields;
 
 use pending_form::arrival_of;

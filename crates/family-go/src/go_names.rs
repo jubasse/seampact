@@ -4,12 +4,13 @@
 use indexmap::IndexMap;
 use seampact_code_model::{enum_case_segments, split_wire_name};
 use seampact_ir::{ContractIr, Enum, KnownSchemaRef, ObjectSchema, UnionSchema};
-use seampact_naming::Role;
+use seampact_naming::{IdentifierOptions, Role};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
 
+use crate::hook_names::{HookNames, hook_names};
 use crate::name_scope::{NameScope, planned_identifier, wire_identifier};
-use crate::operation_names::{OperationNames, error_types, operation_names};
+use crate::operation_names::{OperationNames, endpoints_interfaces, error_types, operation_names};
 
 const TYPE_KIND: &str = "type";
 const MEMBER_KIND: &str = "member";
@@ -33,19 +34,37 @@ pub struct GoNames {
     pub union_variants: IndexMap<String, IndexMap<String, String>>,
     /// The types of each operation, by operation id.
     pub operations: IndexMap<String, OperationNames>,
+    /// The operations of each interface of handlers, by the name of the interface.
+    pub endpoints: IndexMap<String, Vec<String>>,
     /// The type of each error, by code.
     pub error_types: IndexMap<String, String>,
+    /// The hooks the app answers.
+    pub hooks: HookNames,
 }
 
-/// The names of `ir`'s schemas, enums, operations and errors.
+impl GoNames {
+    /// The interface that holds the handler of the operation `id`.
+    pub(crate) fn endpoints_of(&self, id: &str) -> Option<&str> {
+        self.endpoints
+            .iter()
+            .find(|(_, held)| held.iter().any(|held_id| held_id == id))
+            .map(|(interface, _)| interface.as_str())
+    }
+}
+
+/// The names of `ir`'s schemas, enums, operations, errors and hooks.
 ///
 /// Two names of one package or of one struct that are equal once written in Go are refused as `name.collision`, naming
-/// both.
+/// both. `options` renames as [`crate::identifier_options`] read it.
 ///
 /// # Errors
 ///
 /// [`TargetFailure::Internal`] for a name the IR should not hold.
-pub fn go_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<GoNames, TargetFailure> {
+pub fn go_names(
+    ir: &ContractIr,
+    options: &IdentifierOptions,
+    refusals: &mut Refusals,
+) -> Result<GoNames, TargetFailure> {
     let mut names = GoNames::default();
     let mut package = NameScope::default();
 
@@ -62,20 +81,20 @@ pub fn go_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<GoNames, Tar
         };
 
         if let KnownSchemaRef::Object(object) = schema {
-            let fields = object_fields(object, &at, refusals)?;
+            let fields = object_fields(options, object, &at, refusals)?;
 
             names.fields.insert(schema_id.to_string(), fields);
         }
 
         let name_at = at.below(&["name"]);
-        let Some(type_name) = planned_identifier(name, &name_at, refusals) else {
+        let Some(type_name) = planned_identifier(options, name, &name_at, refusals) else {
             continue;
         };
 
         package.take(TYPE_KIND, &type_name, name_at, refusals);
 
         if let KnownSchemaRef::Union(union) = schema {
-            let variants = union_variants(union, &type_name, &at, &mut package, refusals)?;
+            let variants = union_variants(options, union, &type_name, &at, &mut package, refusals)?;
 
             names.union_variants.insert(schema_id.to_string(), variants);
         }
@@ -86,13 +105,21 @@ pub fn go_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<GoNames, Tar
     for (enum_id, enumeration) in &ir.enums {
         let at = IrLocation::enum_location(enum_id.as_str());
         let name_at = at.below(&["name"]);
-        let Some(type_name) = planned_identifier(&enumeration.name, &name_at, refusals) else {
+        let Some(type_name) = planned_identifier(options, &enumeration.name, &name_at, refusals)
+        else {
             continue;
         };
 
         package.take(TYPE_KIND, &type_name, name_at, refusals);
 
-        let constants = enum_constants(enumeration, &type_name, &at, &mut package, refusals)?;
+        let constants = enum_constants(
+            options,
+            enumeration,
+            &type_name,
+            &at,
+            &mut package,
+            refusals,
+        )?;
 
         names.enum_constants.insert(enum_id.to_string(), constants);
         names.enum_types.insert(enum_id.to_string(), type_name);
@@ -100,13 +127,16 @@ pub fn go_names(ir: &ContractIr, refusals: &mut Refusals) -> Result<GoNames, Tar
 
     let mut server = NameScope::default();
 
-    names.operations = operation_names(ir, &mut server, refusals)?;
-    names.error_types = error_types(ir, &mut server, refusals)?;
+    names.operations = operation_names(ir, options, &mut server, refusals)?;
+    names.endpoints = endpoints_interfaces(ir, options, &mut server, refusals)?;
+    names.error_types = error_types(ir, options, &mut server, refusals)?;
+    names.hooks = hook_names(ir, options, &mut server, refusals)?;
 
     Ok(names)
 }
 
 fn object_fields(
+    options: &IdentifierOptions,
     object: &ObjectSchema,
     at: &IrLocation,
     refusals: &mut Refusals,
@@ -121,6 +151,7 @@ fn object_fields(
         };
         let place = at.below_index("properties", index);
         let field = wire_identifier(
+            options,
             MEMBER_KIND,
             &property.name,
             segments,
@@ -139,6 +170,7 @@ fn object_fields(
 }
 
 fn enum_constants(
+    options: &IdentifierOptions,
     enumeration: &Enum,
     type_name: &str,
     at: &IrLocation,
@@ -151,6 +183,7 @@ fn enum_constants(
         let segments = enum_case_segments(enumeration, value, index)?;
         let place = at.below_index("values", index);
         let ending = wire_identifier(
+            options,
             ENUM_VALUE_KIND,
             value,
             segments,
@@ -171,6 +204,7 @@ fn enum_constants(
 }
 
 fn union_variants(
+    options: &IdentifierOptions,
     union: &UnionSchema,
     type_name: &str,
     at: &IrLocation,
@@ -183,6 +217,7 @@ fn union_variants(
         let segments = split_wire_name(&variant.tag)?;
         let place = at.below_index("variants", index);
         let middle = wire_identifier(
+            options,
             VARIANT_KIND,
             &variant.tag,
             segments,

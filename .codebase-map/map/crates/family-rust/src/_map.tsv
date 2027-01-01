@@ -9,12 +9,9 @@ sym	crates/family-rust/src/access_types.rs	AccessTypes	struct	pub(crate)
 sym	crates/family-rust/src/access_types.rs	AccessTypes.new	method	pub(crate)		
 sym	crates/family-rust/src/access_types.rs	AccessTypes.principal	method	pub(crate)		The caller of `operations`; none when they are all public.
 sym	crates/family-rust/src/access_types.rs	AccessTypes.scopes	method	pub(crate)	3	The scopes in `resolved`, a list per operation, in the order first met.
-sym	crates/family-rust/src/access_types.rs	Presence	enum	pub(crate)		Whether a value is there on each operation that reads it.
-sym	crates/family-rust/src/access_types.rs	Presence.always_if	method	pub(crate)		
-sym	crates/family-rust/src/access_types.rs	Presence.wrap	method	pub(crate)		`type_text`, an `Option` for a value that may be missing.
 sym	crates/family-rust/src/access_types.rs	PrincipalType	struct	pub(crate)		The caller of some operations.
 sym	crates/family-rust/src/access_types.rs	ScopeUse	struct	pub(crate)		A scope some operations resolve.
-sym	crates/family-rust/src/access_types.rs	scope_ids	function	pub(crate)		The scopes `operation` resolves, in its order.
+sym	crates/family-rust/src/access_types.rs	optional_unless_always	function	pub(crate)		`type_text`, an `Option` for a value that may be missing.
 sym	crates/family-rust/src/access_types.rs	write_scope_type	function	pub(crate)		Writes the associated type `type_name` of a trait of the app: its value of the scope `id`.
 file	crates/family-rust/src/contract_module.rs	The `contract` module: what the contract says of the api and of each operation, as the tables the runtime's steps read.
 sym	crates/family-rust/src/contract_module.rs	Addition	struct	private	2	A call `value.method(argument)`, which adds to a table's value.
@@ -121,10 +118,9 @@ sym	crates/family-rust/src/module_lints.rs	MODULE_LINTS	constant	pub		The first 
 file	crates/family-rust/src/operations_module.rs	The `operations` module: the input of each operation, a struct per part of the request its handler reads, what the boundary established a...
 sym	crates/family-rust/src/operations_module.rs	InputPart	struct	private		A part of a request beside its body: what the contract declares, and what the handler reads of it.
 sym	crates/family-rust/src/operations_module.rs	OperationsModule	struct	private	2	
-sym	crates/family-rust/src/operations_module.rs	OperationsModule.input	method	private	5	
+sym	crates/family-rust/src/operations_module.rs	OperationsModule.input	method	private	4	
 sym	crates/family-rust/src/operations_module.rs	OperationsModule.param_type	method	private	2	
 sym	crates/family-rust/src/operations_module.rs	OperationsModule.part	method	private	7	
-sym	crates/family-rust/src/operations_module.rs	OperationsModule.refuse_stripped_fields	method	private	2	
 sym	crates/family-rust/src/operations_module.rs	RUNTIME_IMPORT	constant	private		No type of an operation has one of these names, which end with none of their roles.
 sym	crates/family-rust/src/operations_module.rs	SCHEMAS_IMPORT	constant	private		
 sym	crates/family-rust/src/operations_module.rs	STRUCT_DERIVES	constant	private		

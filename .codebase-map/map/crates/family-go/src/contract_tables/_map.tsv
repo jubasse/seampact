@@ -1,0 +1,54 @@
+dir	crates/family-go/src/contract_tables		
+file	crates/family-go/src/contract_tables/api.rs	The value of the api: its paths, the app's routes outside the contract, and the codes of the answers no operation gives.
+sym	crates/family-go/src/contract_tables/api.rs	ApiCodes	struct	pub(super)		The values of the error codes the api answers by itself, the first one met in the order the operations are matched.
+sym	crates/family-go/src/contract_tables/api.rs	ApiCodes.record	method	pub(super)		
+sym	crates/family-go/src/contract_tables/api.rs	ContractTables.api_value	method	pub(super)		The `*seampact.API` over the values written for the operations, which are in matching order.
+sym	crates/family-go/src/contract_tables/api.rs	EVERY_METHOD	constant	private		The method an allow-list entry writes for every method.
+sym	crates/family-go/src/contract_tables/api.rs	FALLBACK_INTERNAL_CODE	constant	private		The code of an unexpected error when no operation binds the role, as the Node runtime has it.
+sym	crates/family-go/src/contract_tables/api.rs	framework_route	function	private	2	An entry without a method, which the runtime reads as every method, or with it in upper case.
+sym	crates/family-go/src/contract_tables/api.rs	framework_route_entries	function	private	2	The allow-list and the scope of the check; the reason of an entry has no place in the runtime.
+file	crates/family-go/src/contract_tables/error_contracts.rs	The values of the error codes of an operation and of its error format.
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.delay_header	method	private	2	
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.error_contract	method	pub(super)		The name of the value of the code of `error`, written for the operation `stem` when the operation repeats a delay in a header; none for a...
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.error_format	method	pub(super)		The name of the value of the error format of `operation`; none for a format the contract lacks.
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.error_value	method	private	2	
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.refuse_format_headers	method	private	2	
+sym	crates/family-go/src/contract_tables/error_contracts.rs	ContractTables.required_params	method	private	2	The parameters the code never goes without, as string literals.
+file	crates/family-go/src/contract_tables/idempotency.rs	How an operation remembers the key of a write, so a retry does not run it again.
+sym	crates/family-go/src/contract_tables/idempotency.rs	ContractTables.idempotency	method	pub(super)	4	The idempotency contract of `operation`; none when its retries run again.
+sym	crates/family-go/src/contract_tables/idempotency.rs	ContractTables.refuse_idempotency	method	private	2	Refuses the idempotency of an operation that [`claimed_idempotency`] leaves out, unless it has none.
+sym	crates/family-go/src/contract_tables/idempotency.rs	claimed_idempotency	function	pub(crate)		What makes the retries of `operation` safe where Go generates it: kept by the boundary, which claims the client's key.
+file	crates/family-go/src/contract_tables/identities.rs	The value of the identity an operation reads: the credentials it accepts and the CSRF header it asks of a cookie.
+sym	crates/family-go/src/contract_tables/identities.rs	ContractTables.credential_source	method	private	2	
+sym	crates/family-go/src/contract_tables/identities.rs	ContractTables.credential_sources	method	private	2	A source per scheme; a signed identity has none, since its signature covers the body.
+sym	crates/family-go/src/contract_tables/identities.rs	ContractTables.identity_contract	method	pub(super)		The `seampact.IdentityContract` of `operation`; none for one that reads no identity, or one refused.
+file	crates/family-go/src/contract_tables/refusals.rs	The codes of what the boundary refuses by itself, each with the role that raises it.
+sym	crates/family-go/src/contract_tables/refusals.rs	ContractTables.default_refusal	method	private	2	The refusal of a code no operation binds, whose parameters take the role's data of the same name.
+sym	crates/family-go/src/contract_tables/refusals.rs	ContractTables.refusal_contracts	method	pub(super)		The refusals the code of `error`, whose value is named `contract`, answers: one per role of its bindings, else the role its declaration g...
+sym	crates/family-go/src/contract_tables/refusals.rs	refusal_role	function	private	3	The runtime's constant of `role`; none for a role the handler or the hooks answer themselves.
+sym	crates/family-go/src/contract_tables/refusals.rs	refusal_value	function	private	3	
+sym	crates/family-go/src/contract_tables/refusals.rs	role_data	function	private	2	The names of what the runtime knows of a refusal of `role`, which the parameters of its code may read.
+file	crates/family-go/src/contract_tables/requests.rs	The request of an operation: its path template, its declared parameters and its body.
+sym	crates/family-go/src/contract_tables/requests.rs	ContractTables.parameter	method	private	3	
+sym	crates/family-go/src/contract_tables/requests.rs	ContractTables.request	method	pub(super)	4	The request of `operation`; `read_headers` are the headers its other contracts read, which it may not declare.
+sym	crates/family-go/src/contract_tables/requests.rs	ParameterPlace	enum	private		Where a request holds a parameter, which tells how it writes its name and a list.
+sym	crates/family-go/src/contract_tables/requests.rs	percent_encoded_template	function	pub(super)	2	`path` with its texts as a client sends them; a `{name}` placeholder is left as it is.
+sym	crates/family-go/src/contract_tables/requests.rs	push_percent_encoded	function	private	3	
+sym	crates/family-go/src/contract_tables/requests.rs	query_list_form	function	private	2	
+sym	crates/family-go/src/contract_tables/requests.rs	undeclared_headers	function	private	2	The parameters of the headers of `read_headers` that no parameter of `declared` names, each one text.
+file	crates/family-go/src/contract_tables/responses.rs	The values of the successes of an operation.
+sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.envelope_entries	method	private	2	The format's envelope of the body of `response`, empty when the payload is the body.
+sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.refuse_unknown_callers	method	private	2	The function that serves the operation writes the directive of each kind of caller it knows.
+sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.response_contract	method	private	2	
+sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.response_contracts	method	pub(super)		The value of each success of `operation`; a 304 is left out, since the runtime derives it.
+sym	crates/family-go/src/contract_tables/responses.rs	ContractTables.success_headers	method	private	4	The names of the headers a 304 leaves out, as string literals.
+file	crates/family-go/src/contract_tables/templates.rs	A template of the contract as the runtime's `Template` value.
+sym	crates/family-go/src/contract_tables/templates.rs	by_name_template	function	pub(super)		The object that writes each datum of `names` under its own name, for a code no template writes.
+sym	crates/family-go/src/contract_tables/templates.rs	fixed	function	private	3	The value of a fixed JSON.
+sym	crates/family-go/src/contract_tables/templates.rs	member_value	function	private	3	
+sym	crates/family-go/src/contract_tables/templates.rs	node	function	private	2	
+sym	crates/family-go/src/contract_tables/templates.rs	object_literal	function	private	3	
+sym	crates/family-go/src/contract_tables/templates.rs	object_value	function	private	2	
+sym	crates/family-go/src/contract_tables/templates.rs	template_literal	function	pub(super)		The Go value of `template`; a form the runtime cannot write is refused.
+file	crates/family-go/src/contract_tables/version_headers.rs	The header an operation reads the version of what it writes from.
+sym	crates/family-go/src/contract_tables/version_headers.rs	ContractTables.version_header	method	pub(super)		The version header of `operation`; none for a version read elsewhere, or for an operation without one.

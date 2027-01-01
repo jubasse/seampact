@@ -1,9 +1,11 @@
 //! The Go names of the types of an api's operations and errors, in the package its server is written to.
 
+use std::collections::HashSet;
+
 use indexmap::IndexMap;
-use seampact_code_model::split_wire_name;
+use seampact_code_model::{endpoints_owner, split_wire_name};
 use seampact_ir::{ContractIr, Operation, Param, Response};
-use seampact_naming::Role;
+use seampact_naming::{IdentifierOptions, Name, Role};
 use seampact_plan::is_answered_by_boundary;
 use seampact_plan::server_forms::{Refusals, handler_headers, param_location};
 use seampact_target::{IrLocation, TargetFailure};
@@ -11,15 +13,31 @@ use seampact_target::{IrLocation, TargetFailure};
 use crate::name_scope::{NameScope, status_identifier, wire_identifier};
 
 const PARAMETER_KIND: &str = "parameter";
-const SCOPE_KIND: &str = "scope";
+pub(crate) const SCOPE_KIND: &str = "scope";
 const HEADER_KIND: &str = "response header";
 const ERROR_KIND: &str = "error type";
+const HANDLER_KIND: &str = "handler";
+const ENDPOINTS_KIND: &str = "endpoints interface";
+const OPERATION_ID_KIND: &str = "operation id constant";
+const INPUT_RULES_KIND: &str = "input rules type";
+/// The type of an operation id, which starts the name of each of its constants.
+pub(crate) const OPERATION_ID_TYPE: &str = "OperationID";
+/// The type of the app's rules, which ends the name of the struct of each operation.
+pub(crate) const INPUT_RULES_TYPE: &str = "InputRules";
+/// The refusal code of an operation whose resource and surface have no word to name an interface from.
+const NO_OWNER_SEGMENT_CODE: &str = "endpoints.owner.no-segment";
 /// The field of a response that holds its body.
 pub(crate) const BODY_FIELD: &str = "Body";
 
 /// The types of one operation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OperationNames {
+    /// The method of its handler.
+    pub method: String,
+    /// The constant of its id.
+    pub id_constant: String,
+    /// The struct of the app's rules of its input; none for a relay and without an input.
+    pub input_rules: Option<String>,
     /// The whole input of its handler.
     pub input: String,
     /// The path parameters; none without any.
@@ -34,6 +52,13 @@ pub struct OperationNames {
     pub result: String,
     /// The successes its handler answers, by status.
     pub responses: IndexMap<i64, ResponseNames>,
+}
+
+impl OperationNames {
+    /// The words of the operation, as its types and its contract variables hold them.
+    pub(crate) fn stem(&self) -> &str {
+        self.input.strip_suffix("Input").unwrap_or(&self.input)
+    }
 }
 
 /// A struct and its fields.
@@ -58,6 +83,7 @@ pub struct ResponseNames {
 /// name is left out.
 pub(crate) fn operation_names(
     ir: &ContractIr,
+    options: &IdentifierOptions,
     server: &mut NameScope,
     refusals: &mut Refusals,
 ) -> Result<IndexMap<String, OperationNames>, TargetFailure> {
@@ -69,6 +95,7 @@ pub(crate) fn operation_names(
             at: IrLocation::operation_location(index, operation.id.clone()),
             server,
             refusals,
+            options,
         };
 
         if let Some(operation_names) = types.names()? {
@@ -76,12 +103,93 @@ pub(crate) fn operation_names(
         }
     }
 
+    take_method_names(ir, &names, server, refusals);
+
     Ok(names)
+}
+
+/// Takes the names built on a method. Two operations of one method are refused with their input types already.
+fn take_method_names(
+    ir: &ContractIr,
+    names: &IndexMap<String, OperationNames>,
+    server: &mut NameScope,
+    refusals: &mut Refusals,
+) {
+    let mut methods = HashSet::new();
+
+    for (index, operation) in ir.operations.iter().enumerate() {
+        let Some(operation_names) = names.get(operation.id.as_str()) else {
+            continue;
+        };
+
+        if !methods.insert(operation_names.method.as_str()) {
+            continue;
+        }
+
+        let at = IrLocation::operation_location(index, operation.id.clone()).below(&["name"]);
+
+        if let Some(rules) = &operation_names.input_rules {
+            server.take(INPUT_RULES_KIND, rules, at.clone(), refusals);
+        }
+
+        server.take(
+            OPERATION_ID_KIND,
+            &operation_names.id_constant,
+            at,
+            refusals,
+        );
+    }
+}
+
+/// The operations of each interface of handlers, by the name of the interface: one per resource, and one per surface for
+/// the operations without a resource. The names are taken from `server`.
+pub(crate) fn endpoints_interfaces(
+    ir: &ContractIr,
+    options: &IdentifierOptions,
+    server: &mut NameScope,
+    refusals: &mut Refusals,
+) -> Result<IndexMap<String, Vec<String>>, TargetFailure> {
+    let mut interfaces: IndexMap<String, Vec<String>> = IndexMap::new();
+
+    for (index, operation) in ir.operations.iter().enumerate() {
+        let at = IrLocation::operation_location(index, operation.id.clone());
+        let at = match &operation.resource {
+            Some(_) => at.below(&["resource", "type"]),
+            None => at.below(&["surface"]),
+        };
+        let id = operation.id.to_string();
+        let Some(segments) = endpoints_owner(ir, operation)? else {
+            refusals.inconsistent(
+                NO_OWNER_SEGMENT_CODE,
+                &format!(
+                    "The operation '{id}' has no resource or surface that yields a name segment for its endpoints \
+                     interface"
+                ),
+                &at,
+            );
+
+            continue;
+        };
+        let role = Role::Endpoints;
+        let written = wire_identifier(options, ENDPOINTS_KIND, &id, segments, role, &at, refusals)?;
+        let Some(interface) = written else {
+            continue;
+        };
+
+        if !interfaces.contains_key(&interface) {
+            server.take(ENDPOINTS_KIND, &interface, at, refusals);
+        }
+
+        interfaces.entry(interface).or_default().push(id);
+    }
+
+    Ok(interfaces)
 }
 
 /// The type of each error code of `ir`, taken from `server`.
 pub(crate) fn error_types(
     ir: &ContractIr,
+    options: &IdentifierOptions,
     server: &mut NameScope,
     refusals: &mut Refusals,
 ) -> Result<IndexMap<String, String>, TargetFailure> {
@@ -91,7 +199,15 @@ pub(crate) fn error_types(
         let code = code.as_str();
         let at = IrLocation::error_location(code);
         let segments = split_wire_name(code)?;
-        let written = wire_identifier(ERROR_KIND, code, segments, Role::Error, &at, refusals)?;
+        let written = wire_identifier(
+            options,
+            ERROR_KIND,
+            code,
+            segments,
+            Role::Error,
+            &at,
+            refusals,
+        )?;
 
         if let Some(type_name) = written {
             server.take(ERROR_KIND, &type_name, at, refusals);
@@ -103,6 +219,7 @@ pub(crate) fn error_types(
 }
 
 struct OperationTypes<'run> {
+    options: &'run IdentifierOptions,
     operation: &'run Operation,
     at: IrLocation,
     server: &'run mut NameScope,
@@ -132,8 +249,33 @@ impl OperationTypes<'_> {
         let (Some(input), Some(result)) = (input, result) else {
             return Ok(None);
         };
+        // The input type, refused above when the operation has no word, is this name and a suffix: two methods that are
+        // equal are refused with their input types.
+        let segments = operation.name.segments.clone();
+        let id = operation.id.as_str();
+        let role = Role::Operation;
+        let method = wire_identifier(
+            self.options,
+            HANDLER_KIND,
+            id,
+            segments,
+            role,
+            &self.at,
+            self.refusals,
+        )?;
+        let Some(method) = method else {
+            return Ok(None);
+        };
+
+        let has_input =
+            path.is_some() || query.is_some() || headers.is_some() || operation.input.is_some();
+        let input_rules = (has_input && operation.relays.is_none())
+            .then(|| format!("{method}{INPUT_RULES_TYPE}"));
 
         Ok(Some(OperationNames {
+            id_constant: format!("{OPERATION_ID_TYPE}{method}"),
+            input_rules,
+            method,
             input,
             path,
             query,
@@ -172,7 +314,12 @@ impl OperationTypes<'_> {
         }
 
         let id = self.operation.id.as_str();
-        let written = status_identifier(kind, id, segments, role, status, &at, self.refusals)?;
+        let name = Name {
+            segments,
+            role,
+            status,
+        };
+        let written = status_identifier(self.options, kind, id, &name, &at, self.refusals)?;
 
         if let Some(type_name) = &written {
             self.server.take(kind, type_name, at, self.refusals);
@@ -232,7 +379,7 @@ impl OperationTypes<'_> {
         let mut fields = FieldNames::default();
 
         for (member, at) in members {
-            fields.add(member_kind, member, at, self.refusals)?;
+            fields.add(self.options, member_kind, member, at, self.refusals)?;
         }
 
         let type_name = self.operation_type(kind, words, role)?;
@@ -284,7 +431,13 @@ impl OperationTypes<'_> {
             if header.derived_from.is_none() {
                 let place = at.below_index("headers", index);
 
-                fields.add(HEADER_KIND, &header.name, place, self.refusals)?;
+                fields.add(
+                    self.options,
+                    HEADER_KIND,
+                    &header.name,
+                    place,
+                    self.refusals,
+                )?;
             }
         }
 
@@ -302,13 +455,22 @@ struct FieldNames {
 impl FieldNames {
     fn add(
         &mut self,
+        options: &IdentifierOptions,
         kind: &'static str,
         wire_name: &str,
         at: IrLocation,
         refusals: &mut Refusals,
     ) -> Result<(), TargetFailure> {
         let segments = split_wire_name(wire_name)?;
-        let written = wire_identifier(kind, wire_name, segments, Role::Member, &at, refusals)?;
+        let written = wire_identifier(
+            options,
+            kind,
+            wire_name,
+            segments,
+            Role::Member,
+            &at,
+            refusals,
+        )?;
 
         if let Some(field) = written {
             self.scope.take(kind, &field, at, refusals);

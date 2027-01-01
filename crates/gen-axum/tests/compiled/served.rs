@@ -196,13 +196,16 @@ struct Answer {
 /// The app of the second router.
 mod visitors {
     use seampact_axum::Options;
-    use seampact_runtime::{Authentication, BootError};
+    use seampact_runtime::{Authentication, BootError, Decision};
     use served_api::welcome::handlers::WelcomeEndpoints;
-    use served_api::welcome::hooks::{AuthenticateUser, TasksOptionalAuthHooks, UserDenial};
+    use served_api::welcome::hooks::{
+        AuthenticateUser, DecideRightHint, DecideRightSecret, RightHintDenial, RightSecretDenial,
+        TasksOptionalAuthHooks, UserDenial,
+    };
     use served_api::welcome::operations::*;
     use served_api::welcome::router;
     use served_api::welcome::rules::TasksOptionalAuthInputRules;
-    use served_api::welcome::schemas::{Greeting, UserPrincipal};
+    use served_api::welcome::schemas::{Greeting, Tip, UserPrincipal};
 
     struct App;
 
@@ -222,6 +225,26 @@ mod visitors {
         ) -> Result<StrictGreetingResult, StrictGreetingErrors> {
             Ok(Greeting { signed_in: false }.into())
         }
+
+        async fn strict_tip(
+            &self,
+            _: StrictTipContext,
+            _: StrictTipInput,
+        ) -> Result<StrictTipResult, StrictTipErrors> {
+            Ok(empty_tip().into())
+        }
+
+        async fn tip(&self, _: TipContext, _: TipInput) -> Result<TipResult, TipErrors> {
+            Ok(empty_tip().into())
+        }
+    }
+
+    fn empty_tip() -> Tip {
+        Tip {
+            tip_id: String::new(),
+            secret: None,
+            hint: None,
+        }
     }
 
     struct Hooks;
@@ -232,6 +255,17 @@ mod visitors {
             _: AuthenticateUser<'_>,
         ) -> Authentication<UserPrincipal, UserDenial> {
             Authentication::Denied(UserDenial::ApiUnauthenticated)
+        }
+
+        async fn decide_right_secret(
+            &self,
+            _: DecideRightSecret<'_>,
+        ) -> Decision<RightSecretDenial> {
+            Decision::Allow
+        }
+
+        async fn decide_right_hint(&self, _: DecideRightHint<'_>) -> Decision<RightHintDenial> {
+            Decision::Allow
         }
     }
 

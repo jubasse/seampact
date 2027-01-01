@@ -1,0 +1,146 @@
+//! The function that serves one operation: its steps in the check order, then the app's handler and its reply.
+
+use seampact_ir::Operation;
+
+use crate::contract_tables::claimed_idempotency;
+use crate::go_file::GoImports;
+use crate::go_framework::GoFramework;
+use crate::go_literal::string_literal;
+use crate::go_writer::GoWriter;
+use crate::hooks_module::HOOKS_INTERFACE;
+use crate::operation_names::{INPUT_RULES_TYPE, OperationNames};
+use crate::operations_module::{links_to_successor, result_method};
+use crate::steps_module::cache_headers::write_cache_headers;
+use crate::steps_module::restrict_method::AskedInput;
+
+pub(super) const INPUT: &str = "input";
+
+/// Writes the function `seampact.Serve` runs for `operation`, whose handler `interface` holds.
+pub(super) fn write_serve_function(
+    operation: &Operation,
+    names: &OperationNames,
+    interface: &str,
+    framework: GoFramework<'_>,
+    asked: Option<&AskedInput>,
+    imports: &mut GoImports,
+    writer: &mut GoWriter,
+) {
+    let id = &operation.id;
+    let is_claimed = claimed_idempotency(operation).is_some();
+    let has_rules = names.input_rules.is_some();
+    let mut arguments = vec![
+        format!("c {}", framework.context_type),
+        "x *seampact.Exchange".to_owned(),
+        format!("handlers {interface}"),
+        format!("hooks {HOOKS_INTERFACE}"),
+    ];
+
+    if is_claimed {
+        arguments.push("store seampact.IdempotencyStore".to_owned());
+    }
+
+    if has_rules {
+        arguments.push(format!("rules {INPUT_RULES_TYPE}"));
+    }
+
+    imports.standard("errors");
+    writer.blank_line();
+    writer.line(&format!(
+        "// serve{} answers {id}: the steps in the order of the contract, then the handler and its reply.",
+        names.method
+    ));
+    writer.block(
+        &format!(
+            "func serve{}({}) (seampact.StoredResponse, error)",
+            names.method,
+            arguments.join(", ")
+        ),
+        |body| {
+            body.line(&format!("var {INPUT} {}", names.input));
+            body.blank_line();
+            write_step(body, &format!("{INPUT}.access(c, x, hooks)"));
+            write_step(body, &format!("{INPUT}.check(c, x, hooks)"));
+
+            if is_claimed {
+                body.block(
+                    &format!(
+                        "if replay, isReplay, err := {INPUT}.claim(x, store); isReplay || err != nil"
+                    ),
+                    |answered| answered.line("return replay, err"),
+                );
+                body.blank_line();
+            }
+
+            if has_rules {
+                write_step(body, &format!("{INPUT}.applyRules(x, rules)"));
+            }
+
+            if let Some(asked) = asked
+                && !asked.copies.is_empty()
+            {
+                body.line(asked.copies.trim_end());
+                body.blank_line();
+            }
+
+            write_handler_call(operation, names, body);
+
+            if let Some(asked) = asked {
+                write_step(body, &format!("{}.restrict(c, x, hooks, reply)", asked.name));
+            }
+
+            write_cache_headers(operation, INPUT, imports, body);
+            body.line("return x.Reply(reply)");
+        },
+    );
+}
+
+fn write_handler_call(operation: &Operation, names: &OperationNames, body: &mut GoWriter) {
+    let nil_result = format!(
+        "the handler of operation \"{}\" returned a nil result and no error; return one of them",
+        operation.id
+    );
+
+    body.line(
+        "// The client may be gone, or the deadline of the app over, since the request came in.",
+    );
+    write_step(body, "x.Context().Err()");
+    body.line(&format!(
+        "result, err := handlers.{}(x.Context(), {INPUT})",
+        names.method
+    ));
+    write_return_on_error(body);
+    body.block("if seampact.IsNil(result)", |missing| {
+        missing.line(&format!(
+            "return seampact.StoredResponse{{}}, errors.New({})",
+            string_literal(&nil_result)
+        ));
+    });
+    body.blank_line();
+
+    let exchange = if links_to_successor(operation) {
+        "x"
+    } else {
+        ""
+    };
+
+    body.line(&format!(
+        "reply, err := result.{}({exchange})",
+        result_method(&names.result)
+    ));
+    write_return_on_error(body);
+}
+
+/// Writes the call of a `step` that answers an error alone, and stops the request on it.
+fn write_step(body: &mut GoWriter, step: &str) {
+    body.block(&format!("if err := {step}; err != nil"), |stopped| {
+        stopped.line("return seampact.StoredResponse{}, err");
+    });
+    body.blank_line();
+}
+
+fn write_return_on_error(body: &mut GoWriter) {
+    body.block("if err != nil", |failed| {
+        failed.line("return seampact.StoredResponse{}, err");
+    });
+    body.blank_line();
+}

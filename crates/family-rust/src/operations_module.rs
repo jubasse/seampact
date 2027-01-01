@@ -9,11 +9,11 @@ mod replies;
 mod results;
 
 use seampact_code_model::is_nullable;
-use seampact_ir::{ContractIr, InputPolicy, Operation, Param};
+use seampact_ir::{ContractIr, Operation, Param};
 use seampact_plan::headers::identity_response_header_refusals;
 use seampact_plan::server_forms::{
-    Delivery, Refusals, handler_headers, is_sensitive, is_signed, param_location,
-    refuse_restricted_sort_keys,
+    Refusals, handler_headers, is_sensitive, is_signed, param_location,
+    refuse_restricted_sort_keys, refuse_stripped_fields,
 };
 use seampact_target::{IrLocation, TargetFailure};
 
@@ -76,7 +76,7 @@ pub fn operations_module(
     for (index, operation) in ir.operations.iter().enumerate() {
         let at = IrLocation::operation_location(index, operation.id.clone());
 
-        module.refuse_stripped_fields(operation, &at);
+        refuse_stripped_fields(operation, &at, module.refusals);
         refuse_restricted_sort_keys(operation, &at, module.refusals);
         module
             .refusals
@@ -117,25 +117,6 @@ struct OperationsModule<'run> {
 }
 
 impl OperationsModule<'_> {
-    fn refuse_stripped_fields(&mut self, operation: &Operation, at: &IrLocation) {
-        for (index, field_right) in operation.field_rights.iter().enumerate() {
-            let policy_at = at.below_index("fieldRights", index).below(&["inputPolicy"]);
-
-            match &field_right.input_policy {
-                Some(InputPolicy::Strip) => self.refusals.waiting(
-                    "fieldRight.inputPolicy.strip",
-                    "An input member removed when its right is denied",
-                    &policy_at,
-                    Delivery::Consumer,
-                ),
-                Some(InputPolicy::Unknown(unknown)) => {
-                    self.refusals.unknown_value(&policy_at, unknown.as_str());
-                }
-                Some(InputPolicy::Reject) | None => {}
-            }
-        }
-    }
-
     fn input(&mut self, operation: &Operation, names: &OperationInputNames, at: &IrLocation) {
         let params = &operation.params;
         let params_at = at.below(&["params"]);

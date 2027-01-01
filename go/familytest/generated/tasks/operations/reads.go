@@ -7,7 +7,7 @@ import (
 	"encoding/json/jsontext"
 
 	"github.com/jubasse/seampact/go/familytest/generated/tasks/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // ReadAPIEmptyBody reads a APIEmptyBody.

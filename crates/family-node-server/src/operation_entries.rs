@@ -1,7 +1,10 @@
 //! The route table entries of an operation's input, version header and idempotency.
 
 use seampact_ir::{Idempotency, IdempotencyEnforcement, Operation, ValueSourceIn};
-use seampact_plan::{JSON_MEDIA_TYPE, headers::fingerprint_header_names};
+use seampact_plan::{
+    JSON_MEDIA_TYPE,
+    headers::{IF_MATCH_HEADER, fingerprint_header_names},
+};
 use seampact_target::{
     IrLocation, NotGeneratedForm, Refusal, refuse_inconsistent_ir, refuse_not_generated_yet,
     refuse_unknown_value_at,
@@ -9,8 +12,6 @@ use seampact_target::{
 
 use crate::refusal_code;
 use crate::route_table_source::SourceValue;
-
-const IF_MATCH_HEADER: &str = "if-match";
 
 /// The entry of the request body of `operation`; a body that is not JSON is pushed on `refusals`.
 pub fn input_entry(

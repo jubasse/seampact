@@ -1,0 +1,82 @@
+dir	crates/family-go/src/steps_module		
+sub	crates/family-go/src/steps_module/access_steps	
+file	crates/family-go/src/steps_module/access_steps.rs	The steps of the method `access`: the caller, the scopes, the outermost first, then the rights and rules in their declared order.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps	struct	pub(super)		What the steps of one operation are written from, and to.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.ask_right	method	private	2	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.assign	method	private	5	Writes `variables, err` from `call`, declared with the first call that sets one of them.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.authentication	method	private	3	Writes to `body` the question to the hook of the identity `id`, whose answer is `principal` or `err`.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.caller	method	private	4	Writes who calls: nobody for a public operation, a guest or a principal for an optional access.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.declare	method	private	5	Records a variable no hook is asked with as it stands.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.denial_codes	method	private	2	The codes the hook of the identity `id` may deny with: those this operation declares, since it answers one.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.fields_of	method	private	3	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.is_declared	method	private	2	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.question	method	private	9	What `hook` is asked with: `given`, the caller and the ids of `resolved`; none when a value has another type.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.requirement	method	private	13	Writes the question to the hook of a right or a rule, which lets the caller through or stops the request.
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.right	method	private	6	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.rule	method	private	4	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.scope	method	private	3	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.scope_field	method	private	3	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.stop_on_error	method	private	4	
+sym	crates/family-go/src/steps_module/access_steps.rs	AccessSteps.write	method	pub(super)		
+sym	crates/family-go/src/steps_module/access_steps.rs	AskedRight	struct	private		A right the caller needs, for the operation or for a member of its body.
+sym	crates/family-go/src/steps_module/access_steps.rs	Given	struct	private		A value a hook is asked with.
+sym	crates/family-go/src/steps_module/access_steps.rs	Given.held	method	private		
+sym	crates/family-go/src/steps_module/access_steps.rs	Given.typed	method	private		
+sym	crates/family-go/src/steps_module/access_steps.rs	GivenFields	typedef	private	2	
+sym	crates/family-go/src/steps_module/access_steps.rs	Guarded	enum	private	2	What a right or a rule guards, a member by its field pointer.
+sym	crates/family-go/src/steps_module/access_steps.rs	Moment	enum	pub(super)	2	What a request has gone through when a hook is asked.
+sym	crates/family-go/src/steps_module/access_steps.rs	PRINCIPAL_VARIABLE	constant	private		
+sym	crates/family-go/src/steps_module/access_steps.rs	Requested	struct	private		What the hook of a right or a rule is asked.
+sym	crates/family-go/src/steps_module/access_steps.rs	Variable	struct	pub(super)	2	A variable of the method.
+sym	crates/family-go/src/steps_module/access_steps.rs	access_values	module	private		
+sym	crates/family-go/src/steps_module/access_steps.rs	bindings	module	private		
+sym	crates/family-go/src/steps_module/access_steps.rs	code_arguments	function	private	4	`codes` as the last arguments of a call.
+sym	crates/family-go/src/steps_module/access_steps.rs	named	function	private	5	
+sym	crates/family-go/src/steps_module/access_steps.rs	replied_members	module	private		
+sym	crates/family-go/src/steps_module/access_steps.rs	restricted_members	module	private		
+sym	crates/family-go/src/steps_module/access_steps.rs	str	variable	private	6	
+sym	crates/family-go/src/steps_module/access_steps.rs	write_principal_check	function	private	4	Writes the check of a principal by the function `check`, before anything uses it.
+sym	crates/family-go/src/steps_module/access_steps.rs	write_return_on_error	function	private	4	
+file	crates/family-go/src/steps_module/cache_headers.rs	The headers of an operation's cache, on a success: `Cache-Control` for the caller's kind, and `Vary`.
+sym	crates/family-go/src/steps_module/cache_headers.rs	CacheControl	enum	private	6	The value of `Cache-Control`, none for a caller the cache has no directive for.
+sym	crates/family-go/src/steps_module/cache_headers.rs	CacheControl.of	method	private	6	
+sym	crates/family-go/src/steps_module/cache_headers.rs	NO_STORE_DIRECTIVE	constant	private		
+sym	crates/family-go/src/steps_module/cache_headers.rs	write_added_header	function	private	3	Adds rather than sets: a header the handler answers under the same name stays.
+sym	crates/family-go/src/steps_module/cache_headers.rs	write_cache_control	function	private	3	
+sym	crates/family-go/src/steps_module/cache_headers.rs	write_cache_headers	function	pub(super)		Writes the statements that add the headers of the operation's cache to `reply`; nothing for a cache without any.
+sym	crates/family-go/src/steps_module/cache_headers.rs	write_for_caller	function	private	3	
+file	crates/family-go/src/steps_module/claim_steps.rs	The method `claim`: the client's key of an operation whose retries are safe, taken for its caller.
+sym	crates/family-go/src/steps_module/claim_steps.rs	write_claim	function	private	2	
+sym	crates/family-go/src/steps_module/claim_steps.rs	write_claim_method	function	pub(super)		Writes the method that claims the key of `operation`; none when its retries run again.
+file	crates/family-go/src/steps_module/input_steps.rs	The steps of the method `check`: every issue of the request in one refusal, then the version and the limit the handler gets in place of t...
+sym	crates/family-go/src/steps_module/input_steps.rs	InputSteps	struct	pub(super)		What the steps of one operation are written from.
+sym	crates/family-go/src/steps_module/input_steps.rs	InputSteps.limit	method	private	4	Writes the limit a list serves: the default of the contract for a request without one, and its largest one for a request above it, unless...
+sym	crates/family-go/src/steps_module/input_steps.rs	InputSteps.version	method	private	9	Writes the read of the version a write sends in a header, which refuses the request before its issues do.
+sym	crates/family-go/src/steps_module/input_steps.rs	InputSteps.write	method	pub(super)		
+sym	crates/family-go/src/steps_module/input_steps.rs	ServedParam	struct	private		A parameter the handler gets another value of than the one sent.
+sym	crates/family-go/src/steps_module/input_steps.rs	served_place	function	private	3	The field of the parameter `name` in the part `part` of the input.
+file	crates/family-go/src/steps_module/params_literal.rs	The parameters the contract gives where it asks a right or a rule, as a Go literal of their type.
+sym	crates/family-go/src/steps_module/params_literal.rs	AccessSteps.object_literal	method	private	2	
+sym	crates/family-go/src/steps_module/params_literal.rs	AccessSteps.params_literal	method	pub(super)		The literal of `params`, of the schema `schema_id`; none for a form refused by name.
+sym	crates/family-go/src/steps_module/params_literal.rs	AccessSteps.unwritten	method	private	9	
+sym	crates/family-go/src/steps_module/params_literal.rs	AccessSteps.value_literal	method	private	2	
+sym	crates/family-go/src/steps_module/params_literal.rs	PARAMS_CODE	constant	private		A value the contract gives and this library does not write.
+file	crates/family-go/src/steps_module/restrict_method.rs	The method `restrict`: what the caller may not see of a reply leaves it before it is sent.
+sym	crates/family-go/src/steps_module/restrict_method.rs	ASKED	constant	private		The variable of the input the rights of the reply are asked with.
+sym	crates/family-go/src/steps_module/restrict_method.rs	AskedInput	struct	pub(super)		The input the rights of a reply are asked with.
+sym	crates/family-go/src/steps_module/restrict_method.rs	REPLY_RIGHTS	constant	pub(super)		The variable that readies the context of each question asked of the reply.
+sym	crates/family-go/src/steps_module/restrict_method.rs	asked_input	function	pub(super)		What the rights of the reply of `operation` are asked with: `input` itself when nothing the handler does with its own copy reaches the ca...
+sym	crates/family-go/src/steps_module/restrict_method.rs	write_restrict_method	function	pub(super)		Writes the method `restrict` of the input of `operation` from the `questions` of its rights; nothing without any.
+file	crates/family-go/src/steps_module/rule_steps.rs	The method `applyRules`: the app's own rule of each part of the input, asked with a copy of it, then every issue in one refusal.
+sym	crates/family-go/src/steps_module/rule_steps.rs	BODY_COPY	constant	private		The variable of the copy of a body that an assignment does not copy.
+sym	crates/family-go/src/steps_module/rule_steps.rs	RULE	constant	private		The variable of the rule the app set for a part.
+sym	crates/family-go/src/steps_module/rule_steps.rs	RULES	constant	private		The argument that holds the app's rules.
+sym	crates/family-go/src/steps_module/rule_steps.rs	write_rule_call	function	private	3	Writes the call of the rule of one part, when the app set it, with `copy`: an expression, or the variable of the body that the statements...
+sym	crates/family-go/src/steps_module/rule_steps.rs	write_rule_calls	function	private	2	
+sym	crates/family-go/src/steps_module/rule_steps.rs	write_rules_method	function	pub(super)		Writes the method that asks each rule of `operation`, then refuses what they found; none for a relay or an operation without an input.
+file	crates/family-go/src/steps_module/serve_function.rs	The function that serves one operation: its steps in the check order, then the app's handler and its reply.
+sym	crates/family-go/src/steps_module/serve_function.rs	INPUT	constant	pub(super)		
+sym	crates/family-go/src/steps_module/serve_function.rs	write_handler_call	function	private	2	
+sym	crates/family-go/src/steps_module/serve_function.rs	write_return_on_error	function	private	3	
+sym	crates/family-go/src/steps_module/serve_function.rs	write_serve_function	function	pub(super)		Writes the function `seampact.Serve` runs for `operation`, whose handler `interface` holds.
+sym	crates/family-go/src/steps_module/serve_function.rs	write_step	function	private	6	Writes the call of a `step` that answers an error alone, and stops the request on it.

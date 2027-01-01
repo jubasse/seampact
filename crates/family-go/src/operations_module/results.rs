@@ -1,27 +1,44 @@
 //! The successes of an operation: a sealed interface, and the struct of each status that turns itself into a reply.
 
-use seampact_code_model::is_nullable;
+use seampact_code_model::{
+    is_nullable, output_rights, refuse_open_variant, refuse_unheld_rights, rights_of_response,
+};
 use seampact_ir::{Operation, Response, ResponseHeader, ResponseShape, ScalarType, TypeUse};
 use seampact_plan::server_forms::{
     FORMAT_DATE_TIME, refuse_header_type, refuse_missing_body, refuse_server_header,
     refuse_unwritten_media, refuse_unwritten_shape,
 };
-use seampact_target::IrLocation;
+use seampact_target::{IrLocation, TargetFailure};
 
-use super::{OperationsModule, StructMember};
+use super::OperationsModule;
+use super::derived_headers::links_to_successor;
 use crate::doc_comment::declaration_comment;
 use crate::go_literal::string_literal;
 use crate::go_types::RUNTIME_PACKAGE;
 use crate::go_value::one_line_value;
 use crate::go_writer::GoWriter;
 use crate::operation_names::{BODY_FIELD, OperationNames, ResponseNames};
+use crate::struct_member::StructMember;
 use crate::value_walk::{Place, VALUE};
 
 const HTTP_PACKAGE: &str = "net/http";
 const TEXT_CONVERSION_PACKAGE: &str = "strconv";
 /// The receiver of each method of a response.
-const RESPONSE: &str = "r";
+pub(super) const RESPONSE: &str = "r";
 const RETURN_TYPES: &str = "(seampact.Reply, error)";
+/// The variable of the JSON the members a caller may not see are removed from.
+const RESTRICTED_BODY: &str = "body";
+
+/// What a method gives its reply as the body.
+enum SentBody<'run> {
+    Nothing,
+    Handler,
+    /// The body the runtime function `constructor` makes of the one of the handler, whose field pointers start at `schema`.
+    Restricted {
+        constructor: &'static str,
+        schema: &'run str,
+    },
+}
 
 /// What a reply holds of the contract's type `item`.
 #[derive(Clone, Copy)]
@@ -43,9 +60,22 @@ impl<'run> OperationsModule<'_, 'run> {
         operation: &'run Operation,
         names: &'run OperationNames,
         at: &IrLocation,
-    ) {
+    ) -> Result<(), TargetFailure> {
         let result = &names.result;
-        let method = format!("{}()", unexported(result));
+        let parameter = if links_to_successor(operation) {
+            "x *seampact.Exchange"
+        } else {
+            ""
+        };
+        let method = format!("{}({parameter})", result_method(result));
+
+        refuse_unheld_rights(operation, at, self.refusals);
+
+        for (index, field_right) in output_rights(operation) {
+            let at = at.below_index("fieldRights", index);
+
+            refuse_open_variant(self.ir, operation, field_right, &at, self.refusals);
+        }
 
         self.imports.module(RUNTIME_PACKAGE);
         self.writer.blank_line();
@@ -63,9 +93,11 @@ impl<'run> OperationsModule<'_, 'run> {
             if let Some(response_names) = names.responses.get(&response.status) {
                 let response_at = at.below_index("responses", index);
 
-                self.response(operation, response, response_names, &method, &response_at);
+                self.response(operation, response, response_names, &method, &response_at)?;
             }
         }
+
+        Ok(())
     }
 
     fn response(
@@ -75,7 +107,7 @@ impl<'run> OperationsModule<'_, 'run> {
         names: &ResponseNames,
         method: &str,
         at: &IrLocation,
-    ) {
+    ) -> Result<(), TargetFailure> {
         let body = self.reply_body(response, at);
         let mut members = Vec::with_capacity(names.headers.len() + 1);
 
@@ -89,7 +121,12 @@ impl<'run> OperationsModule<'_, 'run> {
                 Holds::Table => format!("map[string]{item_type}"),
             };
 
-            members.push(self.answered_member(BODY_FIELD, type_text, item));
+            members.push(StructMember::holding(
+                BODY_FIELD,
+                type_text,
+                item,
+                &self.sensitive,
+            ));
         }
 
         let mut written_headers = GoWriter::new();
@@ -102,6 +139,8 @@ impl<'run> OperationsModule<'_, 'run> {
                 members.extend(self.header(header, field, &header_at, &mut written_headers));
             }
         }
+
+        self.write_derived_headers(operation, response, at, &mut written_headers)?;
 
         let type_name = &names.type_name;
         let status = response.status;
@@ -121,7 +160,7 @@ impl<'run> OperationsModule<'_, 'run> {
             type_name,
             method,
             status,
-            body.is_some(),
+            &sent_body(operation, response, body),
             &headers,
             !checks.is_empty(),
         );
@@ -129,6 +168,8 @@ impl<'run> OperationsModule<'_, 'run> {
         if !checks.is_empty() {
             self.check_method(type_name, &checks);
         }
+
+        Ok(())
     }
 
     /// What `response` holds; none for an empty one, and for a form that is refused.
@@ -197,7 +238,7 @@ impl<'run> OperationsModule<'_, 'run> {
 
             format!("*{plain}")
         };
-        let mut member = self.answered_member(field, type_text, &header.r#type);
+        let mut member = StructMember::holding(field, type_text, &header.r#type, &self.sensitive);
 
         member.printed.log_key.clone_from(&header.name);
 
@@ -260,7 +301,7 @@ impl<'run> OperationsModule<'_, 'run> {
         type_name: &str,
         method: &str,
         status: i64,
-        has_body: bool,
+        sent: &SentBody<'_>,
         headers: &str,
         is_checked: bool,
     ) {
@@ -270,21 +311,29 @@ impl<'run> OperationsModule<'_, 'run> {
             entries.push(("Header".to_owned(), "header".to_owned()));
         }
 
-        if has_body {
-            entries.push(("Body".to_owned(), format!("{RESPONSE}.{BODY_FIELD}")));
+        match sent {
+            SentBody::Nothing => {}
+            SentBody::Handler => {
+                entries.push(("Body".to_owned(), format!("{RESPONSE}.{BODY_FIELD}")));
+            }
+            SentBody::Restricted { .. } => {
+                entries.push(("Body".to_owned(), RESTRICTED_BODY.to_owned()));
+            }
         }
 
         let reply = one_line_value("seampact.Reply", &entries);
-        let error = if is_checked {
+        let is_restricted = matches!(sent, SentBody::Restricted { .. });
+        let error = if is_checked && !is_restricted {
             format!("{RESPONSE}.check()")
         } else {
             "nil".to_owned()
         };
-        let receiver = if has_body || !headers.is_empty() {
-            format!("{RESPONSE} {type_name}")
-        } else {
-            type_name.to_owned()
-        };
+        let receiver =
+            if !matches!(sent, SentBody::Nothing) || headers.contains(&format!("{RESPONSE}.")) {
+                format!("{RESPONSE} {type_name}")
+            } else {
+                type_name.to_owned()
+            };
 
         self.writer.blank_line();
         self.writer.block(
@@ -294,6 +343,14 @@ impl<'run> OperationsModule<'_, 'run> {
                     body.line("header := http.Header{}");
                     body.line(headers.trim_end());
                     body.blank_line();
+                }
+
+                if let SentBody::Restricted {
+                    constructor,
+                    schema,
+                } = sent
+                {
+                    write_restricted_body(constructor, schema, is_checked, body);
                 }
 
                 body.line(&format!("return {reply}, {error}"));
@@ -318,6 +375,49 @@ impl<'run> OperationsModule<'_, 'run> {
             },
         );
     }
+}
+
+fn sent_body<'run>(
+    operation: &'run Operation,
+    response: &Response,
+    body: Option<ReplyBody<'_>>,
+) -> SentBody<'run> {
+    let Some(body) = body else {
+        return SentBody::Nothing;
+    };
+    let Some(field_right) = rights_of_response(operation, response).next() else {
+        return SentBody::Handler;
+    };
+
+    SentBody::Restricted {
+        constructor: match body.holds {
+            Holds::Item | Holds::List => "NewRestrictedBody",
+            Holds::Table => "NewRestrictedTable",
+        },
+        schema: field_right.schema.as_str(),
+    }
+}
+
+/// Writes the variable of the restricted body, once the contract allows the one of the handler.
+fn write_restricted_body(constructor: &str, schema: &str, is_checked: bool, method: &mut GoWriter) {
+    let give_up = |failed: &mut GoWriter| {
+        failed.line("return seampact.Reply{}, err");
+    };
+
+    if is_checked {
+        method.block(
+            &format!("if err := {RESPONSE}.check(); err != nil"),
+            give_up,
+        );
+        method.blank_line();
+    }
+
+    method.line(&format!(
+        "{RESTRICTED_BODY}, err := seampact.{constructor}({}, {RESPONSE}.{BODY_FIELD})",
+        string_literal(schema)
+    ));
+    method.block("if err != nil", give_up);
+    method.blank_line();
 }
 
 /// The expression of the text of a header that `held` is the value of, and the package it needs; `place` is the field,
@@ -353,9 +453,10 @@ fn header_text(
     }
 }
 
-/// The unexported name of the method of `type_name`. One letter alone changes, so that two types never share it.
-fn unexported(type_name: &str) -> String {
-    let mut characters = type_name.chars();
+/// The unexported method that turns a success of the type `result` into a reply. One letter alone changes, so that two
+/// types never share it.
+pub(crate) fn result_method(result: &str) -> String {
+    let mut characters = result.chars();
 
     characters
         .next()

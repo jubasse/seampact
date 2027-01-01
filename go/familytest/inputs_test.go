@@ -11,7 +11,7 @@ import (
 
 	calls "github.com/jubasse/seampact/go/familytest/generated/calls"
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // The rules, the pointers and the order below are those the Node boundary gave for the same requests, but for the
@@ -359,7 +359,7 @@ func TestInputs_PrincipalWithAnEmptyVariant(t *testing.T) {
 }
 
 func TestInputs_Principal(t *testing.T) {
-	response, reported := checkedPrincipal(t, calls.VetUserPrincipal, map[string]any{"userId": someID, "extra": 1})
+	response, reported := checkedPrincipal(t, calls.VetUserPrincipal, map[string]any{"userId": someID, "deputyId": nil, "extra": 1})
 	if response.Status != http.StatusOK || len(reported) != 0 {
 		t.Errorf("answered %d %s, reported %v", response.Status, response.Body, reported)
 	}

@@ -10,6 +10,8 @@ import (
 	"io"
 	"log/slog"
 	"time"
+
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // ReauthIntent is the enum ReauthIntent of the contract.
@@ -196,8 +198,9 @@ type Channel struct {
 
 // CreateTask is the schema CreateTask of the contract.
 type CreateTask struct {
-	Title  string `json:"title"`
-	Effort *int64 `json:"effort,omitzero"`
+	Title    string                   `json:"title"`
+	Effort   seampact.Optional[int64] `json:"effort,omitzero"`
+	Planning *Planning                `json:"planning,omitzero"`
 }
 
 // Draft is the schema Draft of the contract.
@@ -261,6 +264,11 @@ type PaymentEvent struct {
 	Data jsontext.Value `json:"data"`
 }
 
+// Planning is the schema Planning of the contract.
+type Planning struct {
+	Effort *int64 `json:"effort,omitzero"`
+}
+
 // Preferences is the schema Preferences of the contract.
 type Preferences struct {
 	Locale string `json:"locale"`
@@ -295,8 +303,8 @@ type Task struct {
 
 // TaskQuery is the schema TaskQuery of the contract.
 type TaskQuery struct {
-	Text   *string     `json:"text,omitzero"`
-	States []TaskState `json:"states,omitzero"`
+	Text   seampact.Optional[string] `json:"text,omitzero"`
+	States []TaskState               `json:"states,omitzero"`
 }
 
 // TaskSearchResult is the schema TaskSearchResult of the contract.
@@ -321,7 +329,8 @@ type UpdateTask struct {
 
 // UserPrincipal is the schema UserPrincipal of the contract.
 type UserPrincipal struct {
-	UserID string `json:"userId"`
+	UserID   string  `json:"userId"`
+	DeputyID *string `json:"deputyId"`
 }
 
 // Visitor is the schema Visitor of the contract.

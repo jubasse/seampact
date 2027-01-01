@@ -12,7 +12,7 @@ import (
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls"
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // printedEverywhere is the text of value under each verb and in both logs of slog.
@@ -44,7 +44,7 @@ func TestCalls_AReplyHasTheStatusTheHeadersAndTheBody(t *testing.T) {
 		}
 	}
 
-	if _, isTask := reply.Body.(schemas.Task); reply.Status != 201 || !isTask {
+	if _, isRestricted := reply.Body.(*seampact.RestrictedBody); reply.Status != 201 || !isRestricted {
 		t.Errorf("got %d with a %T", reply.Status, reply.Body)
 	}
 

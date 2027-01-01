@@ -1,8 +1,8 @@
 //! What the boundary makes of an operation's success: the reply of its status, its body and its headers.
 
-use seampact_ir::{Direction, FieldRight, Operation, Response, ResponseShape, SchemaId, TypeUse};
+use seampact_code_model::{output_rights, root_schema};
+use seampact_ir::{Operation, ResponseShape};
 use seampact_plan::JSON_MEDIA_TYPE;
-use seampact_target::IrLocation;
 
 use super::OperationsModule;
 use super::derived_headers::DerivedHeader;
@@ -13,8 +13,6 @@ use crate::rust_types::TEXT;
 use crate::rust_writer::{RustWriter, string_literal};
 
 const NO_HEADERS: &str = "Headers::new()";
-/// An output right names a schema that is the body of no response.
-const FIELD_RIGHT_RESPONSE_MISSING: &str = "fieldRight.response.missing";
 
 /// The JSON a reply is written from.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -25,51 +23,7 @@ enum BodySource {
     Restricted,
 }
 
-/// The rights `operation` asks on the members of its replies.
-pub(super) fn output_rights(operation: &Operation) -> impl Iterator<Item = (usize, &FieldRight)> {
-    operation
-        .field_rights
-        .iter()
-        .enumerate()
-        .filter(|(_, field_right)| field_right.direction == Direction::Output)
-}
-
-/// The schema the field pointers of `response` start at: that of its body, or of each item of a list.
-pub(super) fn root_schema(response: &Response) -> Option<&SchemaId> {
-    let mut body = response.body.as_ref()?;
-
-    while let TypeUse::Array(list) = body {
-        body = &list.items;
-    }
-
-    match body {
-        TypeUse::Ref(root) => Some(&root.schema),
-        _ => None,
-    }
-}
-
 impl OperationsModule<'_> {
-    /// Refuses each output right of `operation` that no response holds: nothing would ask it.
-    pub(super) fn refuse_unheld_rights(&mut self, operation: &Operation, at: &IrLocation) {
-        for (index, field_right) in output_rights(operation) {
-            let is_held = operation
-                .responses
-                .iter()
-                .any(|response| root_schema(response) == Some(&field_right.schema));
-
-            if !is_held {
-                self.refusals.inconsistent(
-                    FIELD_RIGHT_RESPONSE_MISSING,
-                    &format!(
-                        "No response of the operation has a body of the schema '{}', whose member asks a right",
-                        field_right.schema.as_str()
-                    ),
-                    &at.below_index("fieldRights", index).below(&["schema"]),
-                );
-            }
-        }
-    }
-
     /// Writes the methods that turn the enum `result` of `operation` into a reply.
     pub(super) fn reply_conversion(
         &mut self,

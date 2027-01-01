@@ -9,6 +9,8 @@ mod path_segments;
 mod record_wire;
 mod types;
 
+pub use access::read_signature_scheme;
+
 use std::collections::HashSet;
 
 use indexmap::{IndexMap, IndexSet};
@@ -25,7 +27,8 @@ use crate::server_forms::response_header_entries::ResponseHeaderEntries;
 use crate::server_forms::{
     Delivery, FormRelease, KeptForms, KeptFormsRequest, KeptOperation, OPERATION_FIX, PendingForm,
     Refusals, ResponseHeaderEntry, SchemaReading, StatusHeaders, arrival_of, handler_headers,
-    refuse_after_one_zero_members, refuse_api_members, refuse_waiting_members,
+    refuse_after_one_zero_members, refuse_api_members, refuse_principal_bindings,
+    refuse_waiting_members,
 };
 
 /// Which parameters of an operation a read covers.
@@ -311,6 +314,7 @@ impl<'run> KeptFormsReader<'run> {
     // and Spring targets.
     fn read_after_one_zero_members(&mut self, operation: &Operation, at: &IrLocation) {
         refuse_after_one_zero_members(operation, at, &mut self.refusals);
+        refuse_principal_bindings(operation, at, &mut self.refusals);
 
         for (index, field_right) in operation.field_rights.iter().enumerate() {
             if field_right.direction != Direction::Output

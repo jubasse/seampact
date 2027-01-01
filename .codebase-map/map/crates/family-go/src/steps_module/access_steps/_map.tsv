@@ -1,0 +1,40 @@
+dir	crates/family-go/src/steps_module/access_steps		
+file	crates/family-go/src/steps_module/access_steps/access_values.rs	The values the hooks are asked with: the bucket, the path parameters, the scope ids, the members of the principal and the proofs, each ch...
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.bucket	method	pub(super)	3	The bucket `id`, with the key of this request, written before it; none when a source of its key is refused.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.early_value	method	pub(super)	2	Writes the check of `member`, whose issues alone answer the request, and keeps its value in `variable`.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.input_member	method	private	2	The member `place` of the input, of the type `type_use`.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.path_value	method	pub(super)	3	The path parameter `name`: a variable, checked where it is first needed, or the member of a checked input.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.principal_member	method	private	2	The member `name` of the principal; none when a caller may have no value for it.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.scope_id	method	private	2	The checked id of the scope `id`; none when the operation has no such scope in its path.
+sym	crates/family-go/src/steps_module/access_steps/access_values.rs	AccessSteps.source_value	method	pub(super)	2	The value `source` names, checked before it is read; none when this library reads none there, refused as `form`.
+file	crates/family-go/src/steps_module/access_steps/bindings.rs	The values of the request that must be the caller's own, compared once the whole request is checked.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.binding	method	private	5	
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.binding_refusal	method	private	2	The error a mismatch answers, the operation's code of a caller who may not; none when it is refused.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.bindings	method	pub(incrate::steps_module)		Writes the refusal of each value of the request that is not the one of the caller, in the order of the contract.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.is_forbidden	method	private	2	
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.member_side	method	private	3	The member `name` of the object `schema` at `place`; none when it is no object or has no such member.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.needs_params	method	private	2	Whether the code cannot be answered bare: one of its parameters is always there, or the contract writes one from anything else than the r...
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.param_side	method	private	3	The parameter `name` among `params`, a field of the part of the input given with its names.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.principal_side	method	private	2	The value of the caller `source` names; none when it is refused.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.refuse_side	method	private	3	
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.sent_side	method	private	2	The value of the request `source` names; none when it is refused.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.side	method	private	12	The value at `place`; none for a type whose values Go cannot compare, or not as the JSON does.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	AccessSteps.types	method	private	5	
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	BoundSide	struct	private		One side of a binding, as the condition of its mismatch reads it.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	RESTRICTED_MEMBER_SLOT	constant	private		The datum of a refusal that names a restricted member.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	SENT	constant	private		The variable of a value taken from a `seampact.Optional`.
+sym	crates/family-go/src/steps_module/access_steps/bindings.rs	writes_the_restricted_member_alone	function	private	2	
+file	crates/family-go/src/steps_module/access_steps/replied_members.rs	The rights of the members of the reply only some callers may see, asked of each object that has one.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	AccessSteps.replied_members	method	pub(incrate::steps_module)		Writes the questions of each restricted member the reply has, in the order of the contract.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	AccessSteps.replied_subject	method	pub(super)		The id a right is asked of when `source` is beside the member it guards, for the field right at `at`; none for a hook that takes no text.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	HOLDER	constant	pub(super)		The variable of an object of the reply that has the member.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	RESTRICTED_BODY	constant	pub(incrate::steps_module)		The variable of the JSON of the reply, in the method `restrict`.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	SUBJECT_ID	constant	private		
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	TEXT_TYPE	constant	private		The Go type of the only id the runtime reads in a reply.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	hidden_member	function	private	2	The statement that removes the member of an object from the reply.
+sym	crates/family-go/src/steps_module/access_steps/replied_members.rs	write_hidden_member	function	private	3	Writes the end of the turn of an object that loses its member, and nothing is asked.
+file	crates/family-go/src/steps_module/access_steps/restricted_members.rs	The rights of the members of the request only some callers may send, asked once the whole request is checked.
+sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	AccessSteps.restricted_members	method	pub(incrate::steps_module)	2	Writes the question of each restricted member that was sent, in the order of the contract.
+sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	SENT_MEMBER_FUNCTIONS	constant	private		The functions the questions of [`AccessSteps::restricted_members`] call.
+sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	member_path	function	private	2	The names that lead from the body, or from each of its items, to the member a field right restricts.
+sym	crates/family-go/src/steps_module/access_steps/restricted_members.rs	write_sent_member_functions	function	pub(incrate::steps_module)		Writes the functions that look for a restricted member, when one of `operations` has any.

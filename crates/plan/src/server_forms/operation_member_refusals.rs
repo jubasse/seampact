@@ -88,11 +88,6 @@ pub fn refuse_after_one_zero_members(
             "A principal requirement",
         ),
         (
-            "bindings",
-            !operation.bindings.is_empty(),
-            "A principal binding",
-        ),
-        (
             "upstream",
             !operation.upstream.is_empty(),
             "An upstream service call",
@@ -143,6 +138,26 @@ pub fn refuse_filtered_list(
         "A list filtered by a right",
         &at.below(&["filteredBy"]),
         Delivery::Consumer,
+    );
+
+    false
+}
+
+/// Refuses the principal bindings of `operation`, which only the Go targets write, and answers whether it has none.
+pub fn refuse_principal_bindings(
+    operation: &Operation,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) -> bool {
+    if operation.bindings.is_empty() {
+        return true;
+    }
+
+    refusals.waiting(
+        "bindings",
+        "A principal binding",
+        &at.below(&["bindings"]),
+        Delivery::AfterOneZero,
     );
 
     false

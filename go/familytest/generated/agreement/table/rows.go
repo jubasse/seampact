@@ -4,7 +4,7 @@ package table
 
 import (
 	"github.com/jubasse/seampact/go/familytest/generated/agreement/operations"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // Row is a body, the function that reads it, and whether every server accepts it.

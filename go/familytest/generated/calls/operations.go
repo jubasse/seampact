@@ -13,7 +13,35 @@ import (
 	"time"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
+)
+
+// OperationID is the contract's id of an operation.
+type OperationID string
+
+const (
+	OperationIDArchiveTask       OperationID = "archiveTask"
+	OperationIDAssignTask        OperationID = "assignTask"
+	OperationIDCreateTask        OperationID = "createTask"
+	OperationIDDeleteDraft       OperationID = "deleteDraft"
+	OperationIDGetChannel        OperationID = "getChannel"
+	OperationIDGetDraft          OperationID = "getDraft"
+	OperationIDGetPreferences    OperationID = "getPreferences"
+	OperationIDGetTask           OperationID = "getTask"
+	OperationIDGetTasksBatch     OperationID = "getTasksBatch"
+	OperationIDHealth            OperationID = "health"
+	OperationIDListChannels      OperationID = "listChannels"
+	OperationIDListTasks         OperationID = "listTasks"
+	OperationIDPayments          OperationID = "payments"
+	OperationIDPurgeTask         OperationID = "purgeTask"
+	OperationIDSearchTasks       OperationID = "searchTasks"
+	OperationIDUpdatePreferences OperationID = "updatePreferences"
+	OperationIDUpdateTask        OperationID = "updateTask"
+	OperationIDDiscardDraft      OperationID = "discardDraft"
+	OperationIDImportTasks       OperationID = "importTasks"
+	OperationIDReviseTask        OperationID = "reviseTask"
+	OperationIDReadTask          OperationID = "readTask"
+	OperationIDPreviewTasks      OperationID = "previewTasks"
 )
 
 // ArchiveTaskPath holds the path parameters of archiveTask.
@@ -105,7 +133,16 @@ type ArchiveTaskResponse200 struct {
 }
 
 func (r ArchiveTaskResponse200) archiveTaskResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -206,7 +243,16 @@ type AssignTaskResponse200 struct {
 }
 
 func (r AssignTaskResponse200) assignTaskResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -322,7 +368,16 @@ func (r CreateTaskResponse201) createTaskResult() (seampact.Reply, error) {
 		header.Set("X-First", strconv.FormatBool(*r.XFirst))
 	}
 
-	return seampact.Reply{Status: 201, Header: header, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 201, Header: header, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -342,13 +397,14 @@ type DeleteDraftPath struct {
 // DeleteDraftHeaders holds the headers of deleteDraft.
 type DeleteDraftHeaders struct {
 	IdempotencyKey string `json:"idempotency-key"`
+	IfMatch        string `json:"if-match"`
 }
 
 // DeleteDraftInput is what the handler of deleteDraft receives.
 type DeleteDraftInput struct {
 	Path      DeleteDraftPath
 	Headers   DeleteDraftHeaders
-	Principal schemas.UserPrincipal
+	Principal *schemas.UserPrincipal
 }
 
 // String is the text of the value, without what is sensitive in it.
@@ -467,10 +523,16 @@ type GetChannelResult interface {
 // GetChannelResponse200 is the 200 of getChannel.
 type GetChannelResponse200 struct {
 	Body schemas.Channel
+	Vary *string
 }
 
 func (r GetChannelResponse200) getChannelResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, nil
+	header := http.Header{}
+	if r.Vary != nil {
+		header.Set("Vary", *r.Vary)
+	}
+
+	return seampact.Reply{Status: 200, Header: header, Body: r.Body}, nil
 }
 
 // GetDraftPath holds the path parameters of getDraft.
@@ -566,7 +628,7 @@ func (value GetPreferencesHeaders) clone() GetPreferencesHeaders {
 // GetPreferencesInput is what the handler of getPreferences receives.
 type GetPreferencesInput struct {
 	Headers   GetPreferencesHeaders
-	Principal schemas.UserPrincipal
+	Principal *schemas.UserPrincipal
 }
 
 // String is the text of the value, without what is sensitive in it.
@@ -606,7 +668,10 @@ type GetPreferencesResponse200 struct {
 }
 
 func (r GetPreferencesResponse200) getPreferencesResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, nil
+	header := http.Header{}
+	header.Add("Deprecation", "@1798675200")
+
+	return seampact.Reply{Status: 200, Header: header, Body: r.Body}, nil
 }
 
 // GetTaskPath holds the path parameters of getTask.
@@ -687,7 +752,16 @@ type GetTaskResponse200 struct {
 }
 
 func (r GetTaskResponse200) getTaskResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -735,7 +809,7 @@ func (GetTasksBatchScopes) LogValue() slog.Value {
 type GetTasksBatchInput struct {
 	Path      GetTasksBatchPath
 	Body      schemas.GetTasksBatchInput
-	Principal schemas.UserPrincipal
+	Principal *schemas.UserPrincipal
 	Scopes    GetTasksBatchScopes
 }
 
@@ -779,7 +853,16 @@ type GetTasksBatchResponse200 struct {
 }
 
 func (r GetTasksBatchResponse200) getTasksBatchResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedTable("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -832,7 +915,7 @@ func (value ListChannelsQuery) clone() ListChannelsQuery {
 // ListChannelsInput is what the handler of listChannels receives.
 type ListChannelsInput struct {
 	Query     ListChannelsQuery
-	Principal schemas.UserPrincipal
+	Principal *schemas.UserPrincipal
 }
 
 // String is the text of the value, without what is sensitive in it.
@@ -980,7 +1063,16 @@ type ListTasksResponse200 struct {
 }
 
 func (r ListTasksResponse200) listTasksResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -1260,7 +1352,16 @@ type SearchTasksResponse200 struct {
 }
 
 func (r SearchTasksResponse200) searchTasksResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("TaskSearchResult", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
@@ -1415,13 +1516,531 @@ type UpdateTaskResponse200 struct {
 }
 
 func (r UpdateTaskResponse200) updateTaskResult() (seampact.Reply, error) {
-	return seampact.Reply{Status: 200, Body: r.Body}, r.check()
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
 }
 
 // check refuses what the contract does not allow in the body.
 func (r UpdateTaskResponse200) check() error {
 	if err := checkTask(r.Body); err != nil {
 		return fmt.Errorf("the body of the 200 of updateTask at #%w", err)
+	}
+
+	return nil
+}
+
+// DiscardDraftPath holds the path parameters of discardDraft.
+type DiscardDraftPath struct {
+	DraftID string `json:"draftId"`
+}
+
+// DiscardDraftHeaders holds the headers of discardDraft.
+type DiscardDraftHeaders struct {
+	IdempotencyKey *string `json:"idempotency-key,omitzero"`
+}
+
+// clone copies value in depth: no change of the copy reaches it.
+func (value DiscardDraftHeaders) clone() DiscardDraftHeaders {
+	if value.IdempotencyKey != nil {
+		value.IdempotencyKey = new(*value.IdempotencyKey)
+	}
+
+	return value
+}
+
+// DiscardDraftInput is what the handler of discardDraft receives.
+type DiscardDraftInput struct {
+	Path    DiscardDraftPath
+	Headers DiscardDraftHeaders
+}
+
+// DiscardDraftResult is a success of discardDraft: one of the responses below.
+type DiscardDraftResult interface {
+	discardDraftResult() (seampact.Reply, error)
+}
+
+// DiscardDraftResponse200 is the 200 of discardDraft.
+type DiscardDraftResponse200 struct {
+	Body schemas.Draft
+}
+
+func (r DiscardDraftResponse200) discardDraftResult() (seampact.Reply, error) {
+	return seampact.Reply{Status: 200, Body: r.Body}, nil
+}
+
+// ImportTasksPath holds the path parameters of importTasks.
+type ImportTasksPath struct {
+	ChannelID string `json:"channelId"`
+}
+
+// ImportTasksHeaders holds the headers of importTasks.
+type ImportTasksHeaders struct {
+	IdempotencyKey string `json:"idempotency-key"`
+}
+
+// ImportTasksScopes holds the resolved scopes of importTasks.
+type ImportTasksScopes struct {
+	Channel seampact.ResolvedScope
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (ImportTasksScopes) String() string {
+	return "ImportTasksScopes{Channel:[redacted]}"
+}
+
+// GoString is the text of String.
+func (v ImportTasksScopes) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v ImportTasksScopes) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (ImportTasksScopes) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.String("channel", "[redacted]"),
+	)
+}
+
+// ImportTasksInput is what the handler of importTasks receives.
+type ImportTasksInput struct {
+	Path      ImportTasksPath
+	Headers   ImportTasksHeaders
+	Body      []schemas.CreateTask
+	Principal schemas.UserPrincipal
+	Scopes    ImportTasksScopes
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (v ImportTasksInput) String() string {
+	return fmt.Sprintf(
+		"ImportTasksInput{Path:%+v Headers:%+v Body:%+v Principal:[redacted] Scopes:[redacted]}",
+		v.Path,
+		v.Headers,
+		v.Body,
+	)
+}
+
+// GoString is the text of String.
+func (v ImportTasksInput) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v ImportTasksInput) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (v ImportTasksInput) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.Any("path", v.Path),
+		slog.Any("headers", v.Headers),
+		slog.Any("body", v.Body),
+		slog.String("principal", "[redacted]"),
+		slog.String("scopes", "[redacted]"),
+	)
+}
+
+// ImportTasksResult is a success of importTasks: one of the responses below.
+type ImportTasksResult interface {
+	importTasksResult() (seampact.Reply, error)
+}
+
+// ImportTasksResponse201 is the 201 of importTasks.
+//
+// The task and where it is.
+type ImportTasksResponse201 struct {
+	Body     schemas.Task
+	Location string
+	XRank    *int64
+	XFirst   *bool
+}
+
+func (r ImportTasksResponse201) importTasksResult() (seampact.Reply, error) {
+	header := http.Header{}
+	header.Set("Location", r.Location)
+
+	if r.XRank != nil {
+		header.Set("X-Rank", strconv.FormatInt(*r.XRank, 10))
+	}
+
+	if r.XFirst != nil {
+		header.Set("X-First", strconv.FormatBool(*r.XFirst))
+	}
+
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 201, Header: header, Body: body}, nil
+}
+
+// check refuses what the contract does not allow in the body.
+func (r ImportTasksResponse201) check() error {
+	if err := checkTask(r.Body); err != nil {
+		return fmt.Errorf("the body of the 201 of importTasks at #%w", err)
+	}
+
+	return nil
+}
+
+// ReviseTaskPath holds the path parameters of reviseTask.
+type ReviseTaskPath struct {
+	ChannelID string `json:"channelId"`
+	TaskID    string `json:"taskId"`
+}
+
+// ReviseTaskHeaders holds the headers of reviseTask.
+type ReviseTaskHeaders struct {
+	IdempotencyKey string `json:"idempotency-key"`
+	IfMatch        string `json:"if-match"`
+}
+
+// ReviseTaskScopes holds the resolved scopes of reviseTask.
+type ReviseTaskScopes struct {
+	Channel seampact.ResolvedScope
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (ReviseTaskScopes) String() string {
+	return "ReviseTaskScopes{Channel:[redacted]}"
+}
+
+// GoString is the text of String.
+func (v ReviseTaskScopes) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v ReviseTaskScopes) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (ReviseTaskScopes) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.String("channel", "[redacted]"),
+	)
+}
+
+// ReviseTaskInput is what the handler of reviseTask receives.
+type ReviseTaskInput struct {
+	Path      ReviseTaskPath
+	Headers   ReviseTaskHeaders
+	Body      schemas.UpdateTask
+	Principal schemas.UserPrincipal
+	Scopes    ReviseTaskScopes
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (v ReviseTaskInput) String() string {
+	return fmt.Sprintf(
+		"ReviseTaskInput{Path:%+v Headers:%+v Body:%+v Principal:[redacted] Scopes:[redacted]}",
+		v.Path,
+		v.Headers,
+		v.Body,
+	)
+}
+
+// GoString is the text of String.
+func (v ReviseTaskInput) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v ReviseTaskInput) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (v ReviseTaskInput) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.Any("path", v.Path),
+		slog.Any("headers", v.Headers),
+		slog.Any("body", v.Body),
+		slog.String("principal", "[redacted]"),
+		slog.String("scopes", "[redacted]"),
+	)
+}
+
+// ReviseTaskResult is a success of reviseTask: one of the responses below.
+type ReviseTaskResult interface {
+	reviseTaskResult(x *seampact.Exchange) (seampact.Reply, error)
+}
+
+// ReviseTaskResponse200 is the 200 of reviseTask.
+type ReviseTaskResponse200 struct {
+	Body schemas.Task
+}
+
+func (r ReviseTaskResponse200) reviseTaskResult(x *seampact.Exchange) (seampact.Reply, error) {
+	header := http.Header{}
+	tag, err := seampact.VersionETag("version", r.Body.Version)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	header.Add("ETag", tag)
+	header.Add("Deprecation", "@1798675200")
+	header.Add("Sunset", "Wed, 30 Jun 2027 00:00:00 GMT")
+
+	link, err := x.SuccessorLink("/api/v1/channels/{channelId}/tasks/{taskId}", "successor-version")
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	header.Add("Link", link)
+
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Header: header, Body: body}, nil
+}
+
+// check refuses what the contract does not allow in the body.
+func (r ReviseTaskResponse200) check() error {
+	if err := checkTask(r.Body); err != nil {
+		return fmt.Errorf("the body of the 200 of reviseTask at #%w", err)
+	}
+
+	return nil
+}
+
+// ReadTaskPath holds the path parameters of readTask.
+type ReadTaskPath struct {
+	ChannelID string `json:"channelId"`
+	TaskID    string `json:"taskId"`
+}
+
+// ReadTaskScopes holds the resolved scopes of readTask.
+type ReadTaskScopes struct {
+	Channel seampact.ResolvedScope
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (ReadTaskScopes) String() string {
+	return "ReadTaskScopes{Channel:[redacted]}"
+}
+
+// GoString is the text of String.
+func (v ReadTaskScopes) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v ReadTaskScopes) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (ReadTaskScopes) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.String("channel", "[redacted]"),
+	)
+}
+
+// ReadTaskInput is what the handler of readTask receives.
+type ReadTaskInput struct {
+	Path      ReadTaskPath
+	Principal schemas.UserPrincipal
+	Scopes    ReadTaskScopes
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (v ReadTaskInput) String() string {
+	return fmt.Sprintf(
+		"ReadTaskInput{Path:%+v Principal:[redacted] Scopes:[redacted]}",
+		v.Path,
+	)
+}
+
+// GoString is the text of String.
+func (v ReadTaskInput) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v ReadTaskInput) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (v ReadTaskInput) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.Any("path", v.Path),
+		slog.String("principal", "[redacted]"),
+		slog.String("scopes", "[redacted]"),
+	)
+}
+
+// ReadTaskResult is a success of readTask: one of the responses below.
+type ReadTaskResult interface {
+	readTaskResult(x *seampact.Exchange) (seampact.Reply, error)
+}
+
+// ReadTaskResponse200 is the 200 of readTask.
+type ReadTaskResponse200 struct {
+	Body schemas.Task
+}
+
+func (r ReadTaskResponse200) readTaskResult(x *seampact.Exchange) (seampact.Reply, error) {
+	header := http.Header{}
+	tag, err := seampact.VersionETag("version", r.Body.Version)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	header.Add("ETag", tag)
+	header.Add("Deprecation", "@1798675200")
+	header.Add("Sunset", "Wed, 30 Jun 2027 00:00:00 GMT")
+
+	link, err := x.SuccessorLink("/api/v1/channels/{channelId}/tasks/{taskId}", "successor-version")
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	header.Add("Link", link)
+
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedBody("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Header: header, Body: body}, nil
+}
+
+// check refuses what the contract does not allow in the body.
+func (r ReadTaskResponse200) check() error {
+	if err := checkTask(r.Body); err != nil {
+		return fmt.Errorf("the body of the 200 of readTask at #%w", err)
+	}
+
+	return nil
+}
+
+// PreviewTasksPath holds the path parameters of previewTasks.
+type PreviewTasksPath struct {
+	ChannelID string `json:"channelId"`
+}
+
+// PreviewTasksScopes holds the resolved scopes of previewTasks.
+type PreviewTasksScopes struct {
+	Channel seampact.ResolvedScope
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (PreviewTasksScopes) String() string {
+	return "PreviewTasksScopes{Channel:[redacted]}"
+}
+
+// GoString is the text of String.
+func (v PreviewTasksScopes) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v PreviewTasksScopes) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (PreviewTasksScopes) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.String("channel", "[redacted]"),
+	)
+}
+
+// PreviewTasksInput is what the handler of previewTasks receives.
+type PreviewTasksInput struct {
+	Path   PreviewTasksPath
+	Body   schemas.GetTasksBatchInput
+	Scopes PreviewTasksScopes
+}
+
+// String is the text of the value, without what is sensitive in it.
+func (v PreviewTasksInput) String() string {
+	return fmt.Sprintf(
+		"PreviewTasksInput{Path:%+v Body:%+v Scopes:[redacted]}",
+		v.Path,
+		v.Body,
+	)
+}
+
+// GoString is the text of String.
+func (v PreviewTasksInput) GoString() string {
+	return v.String()
+}
+
+// Format writes the text of String, whatever the verb.
+func (v PreviewTasksInput) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, v.String())
+}
+
+// LogValue is the value for a log, without what is sensitive in it.
+func (v PreviewTasksInput) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.Any("path", v.Path),
+		slog.Any("body", v.Body),
+		slog.String("scopes", "[redacted]"),
+	)
+}
+
+// PreviewTasksResult is a success of previewTasks: one of the responses below.
+type PreviewTasksResult interface {
+	previewTasksResult() (seampact.Reply, error)
+}
+
+// PreviewTasksResponse200 is the 200 of previewTasks.
+type PreviewTasksResponse200 struct {
+	Body map[string]schemas.Task
+}
+
+func (r PreviewTasksResponse200) previewTasksResult() (seampact.Reply, error) {
+	if err := r.check(); err != nil {
+		return seampact.Reply{}, err
+	}
+
+	body, err := seampact.NewRestrictedTable("Task", r.Body)
+	if err != nil {
+		return seampact.Reply{}, err
+	}
+
+	return seampact.Reply{Status: 200, Body: body}, nil
+}
+
+// check refuses what the contract does not allow in the body.
+func (r PreviewTasksResponse200) check() error {
+	for _, value := range r.Body {
+		if err := checkTask(value); err != nil {
+			return fmt.Errorf("a member of the body of the 200 of previewTasks at #%w", err)
+		}
 	}
 
 	return nil
