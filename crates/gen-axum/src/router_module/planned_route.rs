@@ -58,6 +58,8 @@ pub(super) struct PlannedRoute<'run> {
     pub(super) access_steps: Vec<AccessStep<'run>>,
     /// The hooks asked for the restricted members a valid body sends, in their order.
     pub(super) member_steps: Vec<AccessStep<'run>>,
+    /// The hooks asked for the restricted members the handler's body has, in their order.
+    pub(super) reply_steps: Vec<AccessStep<'run>>,
     /// The variables of the app's values of its scopes, which the handler is given.
     pub(super) scope_values: Vec<&'run str>,
     /// Whether the version the request changes comes in a header, read before the input is validated.
@@ -145,7 +147,8 @@ pub(super) fn planned_route<'run>(
         outcomes: names.operation_outcomes.get(id)?,
         caller,
         access_steps,
-        member_steps: access.field_rights(refusals)?,
+        member_steps: access.field_rights(&Direction::Input, refusals)?,
+        reply_steps: access.field_rights(&Direction::Output, refusals)?,
         scope_values: scope_value_names(names, operation)
             .map(|value| value.field.as_str())
             .collect(),
@@ -176,38 +179,17 @@ fn refuse_waiting_forms(
     at: &IrLocation,
     refusals: &mut Refusals,
 ) -> bool {
-    let forms = [
-        (
-            matches!(operation.access, Access::Optional(_)) && is_signed(ir, operation),
-            "access.optional.signed",
-            "A signature a request may leave out",
-            "access",
-            Delivery::LaterRelease,
-        ),
-        (
-            operation
-                .field_rights
-                .iter()
-                .any(|field_right| field_right.direction == Direction::Output),
-            "fieldRights",
-            "A member of a response that asks a right",
-            "fieldRights",
-            Delivery::LaterRelease,
-        ),
-    ];
     let mut is_served = true;
 
-    for (is_present, form, description, member, release) in forms {
-        if is_present {
-            refusals.waiting_with_fix(
-                form,
-                description,
-                &at.below(&[member]),
-                release,
-                OPERATION_FIX,
-            );
-            is_served = false;
-        }
+    if matches!(operation.access, Access::Optional(_)) && is_signed(ir, operation) {
+        refusals.waiting_with_fix(
+            "access.optional.signed",
+            "A signature a request may leave out",
+            &at.below(&["access"]),
+            Delivery::LaterRelease,
+            OPERATION_FIX,
+        );
+        is_served = false;
     }
 
     if operation.filtered_by.is_some() {
@@ -227,12 +209,22 @@ fn refuse_waiting_forms(
     is_served && has_no_waiting_member && has_no_later_member && has_no_unread_member
 }
 
-/// Refuses each restricted member of the request the router cannot look for, and answers whether there is none.
+/// Refuses each restricted member the router cannot look for or has no step for, and answers whether there is none.
 fn refuse_unread_members(operation: &Operation, at: &IrLocation, refusals: &mut Refusals) -> bool {
     let mut is_served = true;
 
     for (index, field_right) in operation.field_rights.iter().enumerate() {
         let at = at.below_index("fieldRights", index);
+
+        if field_right.always.is_some() {
+            refusals.waiting(
+                "fieldRight.always",
+                "A member an operation never sends",
+                &at.below(&["always"]),
+                Delivery::Consumer,
+            );
+            is_served = false;
+        }
 
         match &field_right.direction {
             Direction::Input if field_right.pointer.split('/').any(|key| key == EACH_ITEM) => {

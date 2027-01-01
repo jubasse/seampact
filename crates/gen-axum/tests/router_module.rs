@@ -105,16 +105,6 @@ fn served_ir() -> TestResult<ContractIr> {
     })
 }
 
-/// Takes from `operation` the forms the router refuses, so that its requirements are served.
-fn without_waiting_forms(operation: &mut Value) -> TestResult {
-    json_at_mut(operation, "/fieldRights")?
-        .as_array_mut()
-        .ok_or("no list")?
-        .retain(|right| right["direction"] == "input");
-
-    Ok(())
-}
-
 /// Adds `wipe`, which asks the rule of `purgeTask` then the right of `assignTask`, and `amend`, which
 /// asks the right of `updateTask` of the caller's own id, then that of `createTask` on `/title` after its own on
 /// `/effort`.
@@ -161,7 +151,7 @@ fn add_requirement_copies(operations: &mut Vec<Value>) -> TestResult {
     Ok(())
 }
 
-/// Adds two copies of `createTask` outside its scope, which ask nothing: `announce`, a public one, and one with a long
+/// Adds two copies of `createTask` outside its scope, which ask only the right of `/effort` of the reply: `announce`, a public one, and one with a long
 /// name whose caller may be a guest.
 fn add_guest_copies(operations: &mut Vec<Value>) -> TestResult {
     let create_task = operation_named(operations, "createTask")?;
@@ -186,9 +176,14 @@ fn add_guest_copies(operations: &mut Vec<Value>) -> TestResult {
 
         *json_at_mut(&mut copy, "/access")? = access;
 
-        for list in ["/params/path", "/scopes", "/requires", "/fieldRights"] {
+        for list in ["/params/path", "/scopes", "/requires"] {
             *json_at_mut(&mut copy, list)? = json!([]);
         }
+
+        json_at_mut(&mut copy, "/fieldRights")?
+            .as_array_mut()
+            .ok_or("no list")?
+            .retain(|right| right["direction"] == "output");
 
         operations.push(copy);
     }
@@ -425,10 +420,6 @@ fn guarded_ir() -> TestResult<ContractIr> {
                 .any(|guarded| has_id(operation, guarded))
         });
 
-        for operation in operations.iter_mut() {
-            without_waiting_forms(operation)?;
-        }
-
         add_requirement_copies(operations)?;
         add_guest_copies(operations)?;
         add_list_copy(operations)?;
@@ -604,8 +595,8 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
     let ir = reference_ir("tasks")?;
 
     for (operation, expected) in [
-        ("updateTask", &["fieldRights"][..]),
-        ("createTask", &["fieldRights"]),
+        ("updateTask", &[][..]),
+        ("createTask", &[]),
         ("listChannels", &["paging"]),
         ("getDraft", &[]),
     ] {
@@ -653,7 +644,6 @@ fn a_rule_proof_outside_the_body_is_refused_by_name() -> TestResult {
         let operations = operations_of(document)?;
         let mut purge = operation_named(operations, "purgeTask")?;
 
-        without_waiting_forms(&mut purge)?;
         // The compiler puts a header proof among the headers, so the operation has no body.
         purge.as_object_mut().ok_or("no operation")?.remove("input");
         *operations = vec![purge];
@@ -701,13 +691,13 @@ fn the_hook_of_a_signed_identity_says_which_signature_the_app_checks() -> TestRe
     Ok(())
 }
 
-/// The `tasks` contract whose only operation is `updateTask`, without the forms the router refuses, after `change`.
+/// The `tasks` contract whose only operation is `updateTask`, after `change`. Its first field right is on `/effort` of the
+/// reply, its second on that of the request.
 fn update_task_ir(change: impl FnOnce(&mut Value) -> TestResult) -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let operations = operations_of(document)?;
         let mut update_task = operation_named(operations, "updateTask")?;
 
-        without_waiting_forms(&mut update_task)?;
         change(&mut update_task)?;
         *operations = vec![update_task];
 
@@ -766,22 +756,45 @@ fn a_member_the_router_has_no_step_for_is_refused_by_name() -> TestResult {
 
 #[test]
 fn a_restricted_member_the_router_cannot_look_for_is_refused() -> TestResult {
-    for (member, value, code) in [
-        ("pointer", "/steps/*/effort", "fieldRight.pointer.items"),
-        ("direction", "output", "fieldRights"),
+    for (place, member, value, form) in [
+        (1, "pointer", "/steps/*/effort", "fieldRight.pointer.items"),
+        (0, "always", "absent", "fieldRight.always"),
     ] {
         let ir = update_task_ir(|operation| {
-            *json_at_mut(operation, &format!("/fieldRights/0/{member}"))? = json!(value);
+            json_at_mut(operation, &format!("/fieldRights/{place}"))?[member] = json!(value);
 
             Ok(())
         })?;
-        let codes: Vec<String> = refused_on(&ir, "updateTask")?
-            .into_iter()
-            .map(|(code, _)| code)
-            .collect();
 
-        assert_eq!(codes, [format!("{code}.unsupported")], "{member} {value}");
+        assert_eq!(
+            refused_on(&ir, "updateTask")?,
+            [(
+                format!("{form}.unsupported"),
+                format!("/operations/0/fieldRights/{place}/{member}")
+            )]
+        );
     }
+
+    Ok(())
+}
+
+#[test]
+fn a_right_on_a_member_of_a_reply_asked_of_an_id_that_is_no_text_is_refused() -> TestResult {
+    let ir = reference_ir_with("tasks", |document| {
+        *json_at_mut(document, "/rights/tasks.seeEffort/subject/idSchema")? =
+            json!({ "kind": "scalar", "type": "integer", "refinements": {} });
+        operations_of(document)?.retain(|operation| has_id(operation, "updateTask"));
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        refused_on(&ir, "updateTask")?,
+        [(
+            "fieldRight.subject.type.unsupported".to_owned(),
+            "/operations/0/fieldRights/0/subject".to_owned()
+        )]
+    );
 
     Ok(())
 }
@@ -835,11 +848,7 @@ fn refused_with_key(
         *json_at_mut(document, "/buckets/write/key/0")? = source.clone();
         change(document)?;
 
-        let operations = operations_of(document)?;
-        let mut create_task = operation_named(operations, "createTask")?;
-
-        without_waiting_forms(&mut create_task)?;
-        *operations = vec![create_task];
+        operations_of(document)?.retain(|operation| has_id(operation, "createTask"));
 
         Ok(())
     })?;

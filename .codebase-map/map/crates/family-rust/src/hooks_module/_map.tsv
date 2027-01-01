@@ -15,6 +15,7 @@ sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.arguments_in_tra
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.fields	method	pub	3	The fields, in the order of the struct.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequest.write	method	pub(super)		
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField	struct	pub	2	A field of what a hook is asked with.
+sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField.is_text	method	pub		Whether its value is a text the request lends.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField.name	method	pub	3	The name of the field.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookRequestField.value_of	method	pub		The field's value, from what the operation has for it; none for a field every operation fills, without a value.
 sym	crates/family-rust/src/hooks_module/requests.rs	HookValue	enum	pub		What a route has for a field of a question, as the text of a Rust expression.
@@ -29,7 +30,7 @@ sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.has_subject	meth
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.raw_body_comment	method	private	2	The comment of the raw body of the identity `id`.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.refuse_other_scopes	method	private	2	Refuses each ask whose subject is not the resolved scope the request holds.
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.refuse_scope_sources	method	private	2	Refuses each id of the scope `id` that is not in the path.
-sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.request	method	private	6	
+sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.request	method	private	7	
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.resolve_request	method	pub(super)		
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.right_asks	method	private	2	
 sym	crates/family-rust/src/hooks_module/requests.rs	HooksModule.right_request	method	pub(super)		

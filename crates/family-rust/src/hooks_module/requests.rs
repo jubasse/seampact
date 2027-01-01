@@ -54,6 +54,12 @@ impl HookRequestField {
         &self.name
     }
 
+    /// Whether its value is a text the request lends.
+    #[must_use]
+    pub fn is_text(&self) -> bool {
+        self.type_text == BORROWED_TEXT
+    }
+
     /// The field's value, from what the operation has for it; none for a field every operation fills, without a value.
     #[must_use]
     pub fn value_of(&self, given: Option<&HookValue>) -> Option<String> {

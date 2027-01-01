@@ -269,6 +269,7 @@ The order is ADR 0012's ([The check order](0012-access-hooks/05-the-check-order.
 | idempotency claim | runtime guard, adapter awaits | "Idempotency" |
 | 8b. app input rules | adapter awaits the rule | "App input rules" |
 | 9. handler | adapter awaits, a panic caught | A panic is the api's 500 on both, with `catch_unwind`. No effect under `panic = "abort"` |
+| 10. restricted fields of the reply | adapter awaits the hook, runtime removes | None. The right is asked for each object of the handler's body that has the member. A denial, or an object without the id the right is asked of, makes the member absent, never `null`, and tells the caller nothing; a hook that fails is the 500 and releases the idempotency claim. The store keeps the reply without the member. The members of such a reply are sorted by name |
 | 10. reply | runtime renders | Typed results leave no undeclared status. A layer or middleware of the app can still change the reply after the boundary; no check sees it |
 
 - In step 1, the raw path is an input the adapter gives to the runtime, never read back from the framework's routed URI, which may have been normalised.
@@ -410,6 +411,8 @@ An actix-web app on Rust 1.89 to 1.94 runs `cargo update tokio --precise 1.54.0`
 | `generate` | `filteredBy` (`filteredBy.unsupported`), or a deadline budget, `budgetMs` or `deadlineHeader` (`deadline.unsupported`), until an app needs it | remove it, or the operation from `operations` |
 | `generate` | `cache`, its `ETag` and the `no-store` of a sensitive response included (`cache.unsupported`), until axum-3 | remove it, or the operation from `operations` |
 | `generate` | a right on the member of a reply its `ETag` is written from (`fieldRight.entityTag.unsupported`): the header would tell the value to a caller who may not see it | version the operation by another member, or remove it from `operations` |
+| `generate` | a member an operation never sends (`fieldRight.always.unsupported`), until a contract needs it | leave the member out of the operation's schema, or remove the operation from `operations` |
+| `generate` | a right on a member of a reply asked of an id that is no text (`fieldRight.subject.type.unsupported`), until a contract needs it | make the id a string, or remove the operation from `operations` |
 | `generate` | a right on a member of each item of a list or a map of the request (`fieldRight.pointer.items.unsupported`), until axum-3 | ask it of the list itself, or remove the operation from `operations` |
 | `generate` | the other forms ADR 0012's [target obligations](0012-access-hooks/13-target-obligations.md) name | as that list says |
 | the generated route, on the request | a nest or a scope around the contract routes | set the entry's `mount` |

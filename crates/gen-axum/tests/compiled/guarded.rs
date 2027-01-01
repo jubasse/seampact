@@ -40,9 +40,9 @@ const EDITED_CHANNEL: &str = "/v1/channels/10000000-0000-4000-8000-0000000000cc"
 const TASK: &str = "/tasks/20000000-0000-4000-8000-000000000002";
 /// Another user's.
 const FOREIGN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000aa";
-/// The caller may change it, and not its effort.
+/// The caller may change it, and neither change nor see its effort.
 const PLANNED_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000cc";
-/// The hook cannot tell who may change its effort.
+/// The hook cannot tell who may change or see its effort.
 const EFFORTLESS_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000bb";
 const HIDDEN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000ff";
 const WORKSPACE: &str = "/v1/workspaces/30000000-0000-4000-8000-000000000001";
@@ -57,6 +57,10 @@ const GRACE: &str = "00000000-0000-4000-8000-000000000003";
 const THROTTLED: &str = "00000000-0000-4000-8000-000000000029";
 /// A caller whose bucket the app cannot read.
 const UNCOUNTED: &str = "00000000-0000-4000-8000-000000000050";
+
+/// The title of a change whose task has an effort.
+const WEIGHED: &str = "Weighed";
+const EFFORT: i64 = 4321;
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -205,6 +209,14 @@ fn task(task_id: String, title: String) -> Task {
     }
 }
 
+/// The same task, with its effort.
+fn weighed(task: Task) -> Task {
+    Task {
+        effort: Some(EFFORT),
+        ..task
+    }
+}
+
 impl TasksEndpoints for App {
     type ChannelScope = Membership;
 
@@ -224,7 +236,7 @@ impl TasksEndpoints for App {
         _: TallyContext<Membership>,
         input: TallyInput,
     ) -> Result<TallyResult, TallyErrors> {
-        Ok(task(input.path.task_id, "counted".to_owned()).into())
+        Ok(weighed(task(input.path.task_id, "counted".to_owned())).into())
     }
 
     async fn recount(
@@ -307,7 +319,14 @@ impl TasksEndpoints for App {
         _: UpdateTaskContext<Membership>,
         input: UpdateTaskInput,
     ) -> Result<UpdateTaskResult, UpdateTaskErrors> {
-        Ok(task(input.path.task_id, "updated".to_owned()).into())
+        let updated = task(input.path.task_id, "updated".to_owned());
+
+        add(&self.shared.handled, "updated".to_owned());
+
+        Ok(match input.body.title.as_deref() {
+            Some(WEIGHED) => weighed(updated).into(),
+            _ => updated.into(),
+        })
     }
 
     async fn revise(
@@ -364,6 +383,10 @@ fn asked_member(purpose: Purpose) -> String {
             pointer,
             direction: FieldDirection::Input,
         } => format!(" to send {pointer}"),
+        Purpose::Field {
+            pointer,
+            direction: FieldDirection::Output,
+        } => format!(" to see {pointer}"),
         _ => String::new(),
     }
 }
@@ -1124,6 +1147,115 @@ async fn a_hook_of_a_restricted_member_that_fails_is_the_500() -> TestResult {
 
     assert_refused(&answer, 500, "api.internal", None);
     assert!(!answer.body.to_string().contains("effort"));
+
+    Ok(())
+}
+
+/// The answer of `served` to `ADA`, who changes `task` to one of that title.
+async fn change_title(
+    served: &Served,
+    task: &str,
+    title: &str,
+) -> Result<Answer, Box<dyn Error>> {
+    let bearer = bearer(ADA);
+    let headers = [("authorization", bearer.as_str()), KEY];
+    let body = Some(json!({ "title": title, "expectedVersion": 1 }));
+
+    served
+        .send("PATCH", &format!("{CHANNEL}{task}"), &headers, body)
+        .await
+}
+
+/// The JSON of the task at `path` the handlers answer, without its effort.
+fn task_without_effort(path: &str, title: &str) -> Value {
+    json!({
+        "taskId": path.replace("/tasks/", ""),
+        "title": title,
+        "state": "open",
+        "version": 2,
+        "createdAt": "2026-01-01T00:00:00Z"
+    })
+}
+
+#[tokio::test]
+async fn a_member_of_a_reply_goes_out_when_its_right_allows_it() -> TestResult {
+    let served = Served::start()?;
+    let updated = change_title(&served, TASK, WEIGHED).await?;
+    let (counted, _) = tally(ADA, TASK).await?;
+
+    for (answer, title) in [(updated, "updated"), (counted, "counted")] {
+        let mut expected = task_without_effort(TASK, title);
+
+        expected["effort"] = json!(EFFORT);
+
+        assert_eq!(answer.status, 200, "{}", answer.body);
+        assert_eq!(answer.body, expected);
+        assert_eq!(answer.asked[2..], ["effort 02 to see /effort"]);
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_member_of_a_reply_is_absent_when_its_right_is_denied() -> TestResult {
+    let served = Served::start()?;
+    let updated = change_title(&served, PLANNED_TASK, WEIGHED).await?;
+    let (counted, _) = tally(ADA, PLANNED_TASK).await?;
+
+    for (answer, title) in [(&updated, "updated"), (&counted, "counted")] {
+        assert_eq!(answer.status, 200, "{}", answer.body);
+        assert_eq!(answer.body, task_without_effort(PLANNED_TASK, title));
+        assert_eq!(answer.asked[2..], ["effort cc to see /effort"]);
+    }
+
+    let replay = change_title(&served, PLANNED_TASK, WEIGHED).await?;
+
+    assert_eq!(replay.header(REPLAYED), Some("true"));
+    assert_eq!(replay.text, updated.text);
+    assert_eq!(served.handled(), ["updated"]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn the_right_of_a_member_the_reply_has_not_is_not_asked() -> TestResult {
+    let served = Served::start()?;
+    let answer = change_title(&served, EFFORTLESS_TASK, "Renamed").await?;
+
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    assert_eq!(answer.body, task_without_effort(EFFORTLESS_TASK, "updated"));
+    assert_eq!(answer.asked.len(), 2, "{:?}", answer.asked);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_hook_of_a_member_of_a_reply_that_fails_is_the_500_and_releases_the_key() -> TestResult {
+    let served = Served::start()?;
+    let updated = change_title(&served, EFFORTLESS_TASK, WEIGHED).await?;
+    let (counted, _) = tally(ADA, EFFORTLESS_TASK).await?;
+
+    for (answer, title) in [(&updated, "updated"), (&counted, "counted")] {
+        assert_refused(answer, 500, "api.internal", None);
+
+        for kept_in in ["effort", &EFFORT.to_string(), title] {
+            assert!(!answer.text.contains(kept_in), "{}", answer.text);
+        }
+
+        assert_eq!(
+            answer.asked[2..],
+            ["effort bb to see /effort", "failed: the efforts are gone"]
+        );
+    }
+
+    let retry = change_title(&served, EFFORTLESS_TASK, "Renamed").await?;
+
+    assert_eq!(retry.status, 200, "{}", retry.body);
+    assert_eq!(retry.header(REPLAYED), None);
+    assert_eq!(
+        served.store_calls(),
+        ["begin", "abandon", "begin", "complete"]
+    );
 
     Ok(())
 }
