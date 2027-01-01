@@ -342,9 +342,17 @@ async fn a_page_is_served_with_its_link_and_the_limit_the_handler_is_handed() ->
         assert_eq!(answer.link.as_deref(), Some(next), "{query:?}");
     }
 
-    let refused = answer("GET", &format!("{path}?limit=0"), &[("authorization", ADA)], "").await?;
+    for query in ["?limit=0", "?limit=x"] {
+        let sent = format!("{path}{query}");
+        let refused = answer("GET", &sent, &[("authorization", ADA)], "").await?;
 
-    assert_refused(&refused, 400, "api.schema_invalid");
+        assert_refused(&refused, 400, "api.schema_invalid");
+        assert!(
+            refused.body.to_string().contains(r#""pointer":"/limit""#),
+            "{query}: {}",
+            refused.body
+        );
+    }
 
     Ok(())
 }

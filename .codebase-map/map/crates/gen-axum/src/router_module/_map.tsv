@@ -92,6 +92,6 @@ sym	crates/gen-axum/src/router_module/route_steps.rs	write_principal_check	funct
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_question	function	pub(super)	3	Writes the call of `hook`, asked with the operation, the request and `own_fields`.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_reply	function	private	3	Writes the reply of the handler's answer, without the members the caller has no right to see.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_route_steps	function	pub(super)		Writes the function of `route`.
-sym	crates/gen-axum/src/router_module/route_steps.rs	write_served_limit	function	private	2	Writes the check of the request as it was sent, before the limit the handler is served replaces the sent one.
+sym	crates/gen-axum/src/router_module/route_steps.rs	write_served_limit	function	private	2	Writes the limit the handler is served in the request.
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_steps	function	private	2	
 sym	crates/gen-axum/src/router_module/route_steps.rs	write_text	function	private	6	

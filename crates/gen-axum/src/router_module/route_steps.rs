@@ -164,7 +164,7 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     }
 
     if let Some(limit) = &route.served_limit {
-        write_served_limit(steps, route, limit);
+        write_served_limit(steps, limit);
     }
 
     steps.call_after(
@@ -215,19 +215,14 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     write_text(steps, SETTLED_RESTRICTED_ANSWER);
 }
 
-/// Writes the check of the request as it was sent, before the limit the handler is served replaces the sent one.
-fn write_served_limit(steps: &mut RustWriter, route: &PlannedRoute<'_>, limit: &ServedLimit) {
+/// Writes the limit the handler is served in the request. A wrong sent value is kept, so its validation refuses it.
+fn write_served_limit(steps: &mut RustWriter, limit: &ServedLimit) {
     let bound = |bound: Option<i64>| match bound {
         Some(bound) => format!("Some({bound})"),
         None => "None".to_owned(),
     };
 
-    steps.line("// Judged as sent, then read again with the limit the handler is served.");
-    steps.call(
-        &format!("validate::{}(", route.function),
-        &["&request".to_owned()],
-        ")?;",
-    );
+    steps.line("// A wrong sent limit is kept, for the validation to refuse.");
     steps.call(
         "request.serve_limit(",
         &[

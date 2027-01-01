@@ -192,7 +192,8 @@ impl DecodedRequest {
     /// Writes in the decoded query the limit the handler of a list is served: the default when none
     /// was sent, the clamped limit for a larger one. Any other sent value is kept.
     ///
-    /// Call it on a request that passed validation: what it replaces is not judged again.
+    /// Call it before the validation: only a sent integer above the clamp is replaced, so a wrong value
+    /// is still refused.
     pub fn serve_limit(
         &mut self,
         limit_param: &str,
