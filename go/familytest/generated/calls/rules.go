@@ -6,7 +6,7 @@ import (
 	"context"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // ArchiveTaskInputRules are the app's own rules of archiveTask, none for a part left nil.

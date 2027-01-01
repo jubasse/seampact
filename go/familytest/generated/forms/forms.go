@@ -8,7 +8,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // Task is the schema Task.

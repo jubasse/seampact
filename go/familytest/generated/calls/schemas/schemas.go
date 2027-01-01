@@ -11,7 +11,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // ReauthIntent is the enum ReauthIntent of the contract.

@@ -13,7 +13,7 @@ import (
 	"time"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // OperationID is the contract's id of an operation.

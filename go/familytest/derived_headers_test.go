@@ -10,7 +10,7 @@ import (
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls"
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 const (

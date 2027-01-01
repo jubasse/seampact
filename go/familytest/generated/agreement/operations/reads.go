@@ -8,7 +8,7 @@ import (
 	"regexp"
 
 	"github.com/jubasse/seampact/go/familytest/generated/agreement/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // ReadBounds reads a Bounds.

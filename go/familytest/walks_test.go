@@ -10,7 +10,7 @@ import (
 
 	"github.com/jubasse/seampact/go/familytest/generated/presences/operations"
 	"github.com/jubasse/seampact/go/familytest/generated/presences/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 func readPresences(t *testing.T) schemas.Presences {

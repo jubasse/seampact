@@ -423,16 +423,16 @@ Four modules in this repository, under `go/` as `php/` and `python/` are. A publ
 
 | Module path | Tag | Imports |
 |---|---|---|
-| `github.com/jubasse/seampact/go/seampact/v2` | `go/seampact/vX.Y.Z` | the standard library only |
-| `github.com/jubasse/seampact/go/seampactecho/v2` | `go/seampactecho/vX.Y.Z` | the core, echo v5 |
-| `github.com/jubasse/seampact/go/seampactgin/v2` | `go/seampactgin/vX.Y.Z` | the core, gin, and `x/net` v0.64.0, `x/crypto` v0.60.0, `x/text` v0.44.0 and `quic-go` v0.59.1 at least, since `govulncheck` finds reachable advisories in gin v1.12.0's own minimums |
-| `github.com/jubasse/seampact/go/seampactvalidator/v2` | `go/seampactvalidator/vX.Y.Z` | the core, validator v10 |
+| `github.com/jubasse/seampact/go/seampact` | `go/seampact/vX.Y.Z` | the standard library only |
+| `github.com/jubasse/seampact/go/seampactecho` | `go/seampactecho/vX.Y.Z` | the core, echo v5 |
+| `github.com/jubasse/seampact/go/seampactgin` | `go/seampactgin/vX.Y.Z` | the core, gin, and `x/net` v0.64.0, `x/crypto` v0.60.0, `x/text` v0.44.0 and `quic-go` v0.59.1 at least, since `govulncheck` finds reachable advisories in gin v1.12.0's own minimums |
+| `github.com/jubasse/seampact/go/seampactvalidator` | `go/seampactvalidator/vX.Y.Z` | the core, validator v10 |
 
 - One module per framework, so no app downloads the other framework. The core is not named `runtime`, which would shadow the standard package.
 - An adapter serves one major of its framework, since its public types are that major's. The next major gets a module and a target id of its own, such as `seampactecho6` and `echo6`, beside the first; `seampactecho` stays on echo v5 for good. The same holds for `seampactvalidator` and validator v10.
 - The core takes its own request and reply types, and the context as a function, never a framework's type or `http.ResponseWriter`, so an adapter for another router needs no change to it, and one whose framework writes the reply itself hands back the core's reply value.
 - Generated code imports the core and its adapter. `seampactvalidator` is an optional helper it never imports.
-- All four carry the seampact version, in lockstep (ADR 0025 "Version guards"). A major 3 moves every path to `/v3`.
+- All four carry the seampact version, in lockstep (ADR 0025 "Version guards"). The paths have no suffix in majors 0 and 1; from major 2, Go wants each to end with its major, such as `/v2`.
 - The generate-time check of ADR 0025 reads the version from the `go.mod` that covers the output directory, or the `Version` constant of a `replace` or `go.work` directory. The fix of `runtime.missing` is the `go get` line.
 - Go has no launcher: the app downloads the binary, as ADR 0031 "Launchers" says.
 

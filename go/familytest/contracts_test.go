@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 func TestEveryOperationHasItsRouteAndItsErrorFormat(t *testing.T) {

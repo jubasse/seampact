@@ -9,7 +9,7 @@ import (
 	"net/http"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // Hooks are the app's answers on who calls the api tasks and what a caller may do.

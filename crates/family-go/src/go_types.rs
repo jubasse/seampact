@@ -16,7 +16,7 @@ use crate::go_names::GoNames;
 use crate::schemas_module::SCHEMAS_PACKAGE;
 
 /// The import path of the runtime every generated package calls.
-pub const RUNTIME_PACKAGE: &str = "github.com/jubasse/seampact/go/seampact/v2";
+pub const RUNTIME_PACKAGE: &str = "github.com/jubasse/seampact/go/seampact";
 pub(crate) const JSON_TEXT_PACKAGE: &str = "encoding/json/jsontext";
 const TIME_PACKAGE: &str = "time";
 const TEXT: &str = "string";

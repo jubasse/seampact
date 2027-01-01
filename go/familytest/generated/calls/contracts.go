@@ -5,7 +5,7 @@ package calls
 import (
 	"time"
 
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 var errorFormat = &seampact.ErrorFormat{

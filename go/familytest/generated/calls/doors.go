@@ -6,14 +6,14 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // newProblems are what New refuses whatever the framework, the version of the runtime first.
 func newProblems(generator string, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore) []error {
 	var problems []error
 
-	if err := seampact.CheckVersion("github.com/jubasse/seampact/go/seampact/v2", seampact.Version, "tasks", generator); err != nil {
+	if err := seampact.CheckVersion("github.com/jubasse/seampact/go/seampact", seampact.Version, "tasks", generator); err != nil {
 		problems = append(problems, err)
 	}
 

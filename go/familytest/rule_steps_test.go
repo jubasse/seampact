@@ -13,7 +13,7 @@ import (
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls"
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // inputRule is the app's own rule of a part of a request.

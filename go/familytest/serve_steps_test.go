@@ -13,7 +13,7 @@ import (
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls"
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // scriptedHandlers answers createTask as its test says, and keeps what the handler received.

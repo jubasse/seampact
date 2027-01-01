@@ -8,7 +8,7 @@ import (
 	"log/slog"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // APICsrfInvalidError is the error api.csrf_invalid of the contract.

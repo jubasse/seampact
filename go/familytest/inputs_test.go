@@ -11,7 +11,7 @@ import (
 
 	calls "github.com/jubasse/seampact/go/familytest/generated/calls"
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // The rules, the pointers and the order below are those the Node boundary gave for the same requests, but for the

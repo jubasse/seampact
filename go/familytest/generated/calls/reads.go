@@ -6,7 +6,7 @@ import (
 	"regexp"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // read checks a request of archiveTask and converts it, all its issues at once.

@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/jubasse/seampact/go/familytest/generated/calls/schemas"
-	"github.com/jubasse/seampact/go/seampact/v2"
+	"github.com/jubasse/seampact/go/seampact"
 )
 
 // access tells who calls archiveTask, then asks its scopes, rights and rules in the order of the contract.
