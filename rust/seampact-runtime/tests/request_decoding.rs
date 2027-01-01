@@ -264,12 +264,31 @@ fn the_served_limit_is_the_default_when_none_was_sent_and_the_clamp_above_it() {
             ParameterRule::new("limit", WireDecoding::One(ScalarDecoding::Number)),
         ]);
 
-    let cases: [(&str, Option<i64>, Option<i64>, Value); 11] = [
+    let cases: [(&str, Option<i64>, Option<i64>, Value); 14] = [
         ("", Some(30), Some(100), json!({ "limit": 30 })),
         ("limit=99", Some(30), Some(100), json!({ "limit": 99 })),
         ("limit=100", Some(30), Some(100), json!({ "limit": 100 })),
         ("limit=101", Some(30), Some(100), json!({ "limit": 100 })),
         ("limit=1e3", Some(30), Some(100), json!({ "limit": 100 })),
+        (
+            "limit=9007199254740991",
+            Some(30),
+            Some(100),
+            json!({ "limit": 100 }),
+        ),
+        // Past 2^53 - 1 the value stays, and the validation answers `maximum`, as Node does.
+        (
+            "limit=9007199254740992",
+            Some(30),
+            Some(100),
+            json!({ "limit": 9_007_199_254_740_992_i64 }),
+        ),
+        (
+            "limit=9223372036854775807",
+            Some(30),
+            Some(100),
+            json!({ "limit": i64::MAX }),
+        ),
         ("", None, Some(100), json!({})),
         ("limit=101", Some(30), None, json!({ "limit": 101 })),
         (

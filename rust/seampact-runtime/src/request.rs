@@ -6,6 +6,7 @@ use std::fmt;
 use serde_json::{Map, Value};
 
 use crate::headers::Headers;
+use crate::input_value::MAX_SAFE_INTEGER;
 use crate::issue::Issue;
 use crate::parameter::{ParameterRule, ScalarDecoding, WireDecoding};
 use crate::path_template::PathTemplate;
@@ -192,8 +193,8 @@ impl DecodedRequest {
     /// Writes in the decoded query the limit the handler of a list is served: the default when none
     /// was sent, the clamped limit for a larger one. Any other sent value is kept.
     ///
-    /// Call it before the validation: only a sent integer above the clamp is replaced, so a wrong value
-    /// is still refused.
+    /// Call it before the validation: only a sent integer above the clamp, up to 2^53 - 1, is replaced,
+    /// so a wrong value is still refused.
     pub fn serve_limit(
         &mut self,
         limit_param: &str,
@@ -203,8 +204,9 @@ impl DecodedRequest {
         let served = match self.query.get(limit_param) {
             None => default_limit,
             Some(sent) => clamped_limit.filter(|clamped| {
-                sent.as_i64()
-                    .is_some_and(|sent_limit| sent_limit > *clamped)
+                sent.as_i64().is_some_and(|sent_limit| {
+                    sent_limit > *clamped && sent_limit <= MAX_SAFE_INTEGER
+                })
             }),
         };
 
