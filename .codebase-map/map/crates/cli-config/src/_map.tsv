@@ -264,6 +264,7 @@ sym	crates/cli-config/src/go_module.rs	declared_version	function	private	3
 sym	crates/cli-config/src/go_module.rs	directives_of	function	private	2	
 sym	crates/cli-config/src/go_module.rs	is_file_path	function	private	2	Whether the right side of a `replace` is a directory, as the `go` command tells it.
 sym	crates/cli-config/src/go_module.rs	module_path_of	function	private	3	
+sym	crates/cli-config/src/go_module.rs	plain_word	function	private	2	The word that starts `rest` and what follows it, which a comment ends.
 sym	crates/cli-config/src/go_module.rs	quoted_word	function	private	2	The text between the `quote` that starts `rest` and the one that closes it, and what follows.
 sym	crates/cli-config/src/go_module.rs	read_directives	function	private	4	The directives of `file`, `None` when it does not exist.
 sym	crates/cli-config/src/go_module.rs	read_replace	function	private	3	The `replace` of `directive`, in the file `file` of `directory`.

@@ -406,16 +406,7 @@ fn tokens_of(line: &str) -> Result<Vec<String>, String> {
     while !rest.is_empty() && !rest.starts_with("//") {
         let (token, after) = match rest.chars().next() {
             Some(quote @ ('"' | '`')) => quoted_word(rest, quote)?,
-            _ => {
-                let end = rest.find(char::is_whitespace).unwrap_or(rest.len());
-                let (word, after) = rest.split_at(end);
-                let (word, comment) = match word.find("//") {
-                    Some(start) => word.split_at(start),
-                    None => (word, ""),
-                };
-
-                (word.to_owned(), if comment.is_empty() { after } else { "" })
-            }
+            Some(_) | None => plain_word(rest),
         };
 
         tokens.push(token);
@@ -423,6 +414,17 @@ fn tokens_of(line: &str) -> Result<Vec<String>, String> {
     }
 
     Ok(tokens)
+}
+
+/// The word that starts `rest` and what follows it, which a comment ends.
+fn plain_word(rest: &str) -> (String, &str) {
+    let end = rest.find(char::is_whitespace).unwrap_or(rest.len());
+    let (word, after) = rest.split_at(end);
+
+    match word.split_once("//") {
+        Some((before_comment, _)) => (before_comment.to_owned(), ""),
+        None => (word.to_owned(), after),
+    }
 }
 
 /// The text between the `quote` that starts `rest` and the one that closes it, and what follows.
