@@ -1,5 +1,9 @@
 //! What the `echo` target writes of the reference contract, and the paths it refuses.
 
+#[path = "../../family-go/tests/familytest/calls_contract.rs"]
+mod calls_contract;
+
+use calls_contract::contract_with_every_call;
 use seampact_gen_echo::ECHO;
 use seampact_ir::ContractIr;
 use seampact_json::JsonValue;
@@ -41,6 +45,31 @@ fn api_go_builds_the_api_and_types_its_middleware_by_the_operation_id() -> TestR
     }
 
     assert!(!api.contains("ClientAddress"), "{api}");
+
+    Ok(())
+}
+
+#[test]
+fn api_go_binds_every_call_of_the_family_and_embeds_the_boundary() -> TestResult {
+    let ir = contract_with_every_call()?;
+    let generated = generate(&ir)?;
+    let api = file_text(&generated, "api.go")?;
+
+    for expected in [
+        "func New(handlers Handlers, hooks Hooks, options Options) (*API, error) {",
+        "type API struct {\n\t*seampactecho.Boundary\n}",
+        "Register, RegisterGroup, Check and ErrorHandler are those of its boundary.",
+        "func(operation OperationID) []echo.MiddlewareFunc",
+        "return middleware(OperationID(operation))",
+    ] {
+        assert!(api.contains(expected), "no {expected:?} in\n{api}");
+    }
+
+    assert_eq!(
+        api.matches("Operation: ").count(),
+        ir.operations.len(),
+        "one route per operation in\n{api}"
+    );
 
     Ok(())
 }
