@@ -1,7 +1,6 @@
 package seampactecho
 
 import (
-	"maps"
 	"net/http"
 	"strconv"
 
@@ -9,7 +8,7 @@ import (
 )
 
 func writeReply(writer http.ResponseWriter, reply seampact.StoredResponse) {
-	maps.Copy(writer.Header(), reply.Header)
+	seampact.MergeReplyHeader(writer.Header(), reply.Header)
 
 	if len(reply.Body) > 0 {
 		writer.Header().Set("Content-Length", strconv.Itoa(len(reply.Body)))

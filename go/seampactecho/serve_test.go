@@ -303,6 +303,24 @@ func TestBoundary_WritesItsReplyBehindEachStack(t *testing.T) {
 	}
 }
 
+// A shared cache would otherwise give the reply of one origin, or a gzip body, to a client it does not suit.
+func TestBoundary_KeepsTheVaryOfCORSAndGzipBesideThatOfItsReply(t *testing.T) {
+	steps := func(*echo.Context, *seampact.Exchange) (seampact.StoredResponse, error) {
+		header := http.Header{"Vary": {"Accept-Language, Authorization, origin"}}
+
+		return seampact.StoredResponse{Status: http.StatusOK, Header: header, Body: []byte(strings.Repeat("a", 2048))}, nil
+	}
+	boundary := unchecked(seampactecho.Settings{}, seampactecho.Route{Operation: get("read", "/v1/tasks"), Steps: steps})
+	server := serve(t, boundary, echo.New(), middleware.CORS("https://a.test", "https://b.test"), middleware.Gzip())
+
+	got := mustSend(t, server, http.MethodGet, "/v1/tasks", nil, "Origin: https://a.test", acceptGzip)
+
+	const want = "Origin, Accept-Encoding, Accept-Language, Authorization"
+	if vary := got.header.Values("Vary"); len(vary) != 1 || vary[0] != want {
+		t.Errorf("Vary %q, want %q", vary, want)
+	}
+}
+
 func TestBoundary_AnswersAPanicWithThe500AndCutsTheConnectionOnAbort(t *testing.T) {
 	for stack, chain := range stacks() {
 		t.Run(stack, func(t *testing.T) {

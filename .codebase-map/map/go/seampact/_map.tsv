@@ -503,10 +503,14 @@ sym	go/seampact/refusal.go	refusalOf	function	private	2	refusalOf is false for a
 sym	go/seampact/refusal.go	refusedError	struct	private	2	refusedError ends a request the boundary refuses after step 1.
 sym	go/seampact/refusal.go	refusedError.Error	method	export	2	
 file	go/seampact/reply.go	
+sym	go/seampact/reply.go	MergeReplyHeader	function	export	2	MergeReplyHeader writes the headers of a reply over those already on a response, each replacing the one of its name.
 sym	go/seampact/reply.go	Reply	struct	export	2	Reply is what a generated result gives the boundary to encode.
 sym	go/seampact/reply.go	StoredResponse	struct	export	2	StoredResponse is an encoded reply, as an idempotency store keeps it.
 sym	go/seampact/reply.go	StoredResponse.Format	method	export	2	Format writes the status only, whatever the verb.
 sym	go/seampact/reply.go	StoredResponse.LogValue	method	export	2	LogValue shows the status only.
+sym	go/seampact/reply.go	everyHeader	constant	private	2	everyHeader in Vary says that the reply varies on more than headers, so no name beside it means anything.
+sym	go/seampact/reply.go	mergedVary	function	private	3	mergedVary lists each name of the Vary values once, whatever its case, in the order they come.
+sym	go/seampact/reply.go	varyHeader	constant	private		
 file	go/seampact/reply_rights.go	
 sym	go/seampact/reply_rights.go	Exchange.ReplyRights	method	export	4	ReplyRights starts the questions asked of a reply; set replaces the context of the framework's request.
 sym	go/seampact/reply_rights.go	ReplyRights	struct	export	2	ReplyRights gives the hooks asked of a reply a context the client cannot end.
