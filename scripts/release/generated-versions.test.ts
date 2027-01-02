@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { GOLDEN_TREES, generatedVersionEdits } from "./generated-versions.ts";
+import { GENERATED_HEADER, GOLDEN_TREES, generatedVersionEdits } from "./generated-versions.ts";
 import { isJsonRecord } from "./json-record.ts";
 import { ReleaseError } from "./release-version.ts";
 
@@ -56,7 +56,9 @@ function carriesGeneratorVersion(file: string): boolean {
   return GOLDEN_TREES.some(
     (tree) =>
       file.endsWith(tree.form.extension) &&
-      [...content.matchAll(tree.form.line)].some((match) => match[2] === STAMPED_VERSION),
+      [tree.form, GENERATED_HEADER].some((form) =>
+        [...content.matchAll(form.line)].some((match) => match[2] === STAMPED_VERSION),
+      ),
   );
 }
 

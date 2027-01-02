@@ -65,6 +65,7 @@ pub use rule_ids::{
 };
 pub use run::{Selection, run_oracle};
 pub use run_root::{GIT_SOURCE_REPOSITORY, ROOT_TOKEN, RunRoot, prepared_run_root};
+pub use stabilized::with_built_pack_versions;
 pub use subject::{
     ApiDeltas, ApiRecord, Compilation, CompiledApi, ExpectedDelta, HalfInput, HalfOutput,
     HalfRecord, OracleSubject, SubjectAnswer,

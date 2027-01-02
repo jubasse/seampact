@@ -17,7 +17,7 @@ use crate::expected::{
 use crate::fixtures::{discover_fixtures, read_excluded};
 use crate::missing_pack::missing_pack_problem;
 use crate::rule_ids::{ObservedRuleIds, check_rule_ids};
-use crate::stabilized::stabilized_text;
+use crate::stabilized::{stabilized_text, with_built_pack_versions};
 use crate::time_limit::FixtureTimer;
 use crate::verdict::{FirstFailure, ServiceCalls, Verdict};
 use crate::{
@@ -182,7 +182,7 @@ fn selected_fixtures(
 }
 
 /// The expected files of each fixture, every one checked to be JSON: a file no reader can parse
-/// fails the run whatever the subject has ported.
+/// fails the run whatever the subject has ported. A first-party pack is read at this version.
 fn expected_files_of(
     repository_root: &Utf8Path,
     fixtures: &[Fixture],
@@ -190,13 +190,14 @@ fn expected_files_of(
     fixtures
         .iter()
         .map(|fixture| {
-            let expected_files = read_expected_files(repository_root, fixture)?;
+            let mut expected_files = read_expected_files(repository_root, fixture)?;
 
-            for (name, text) in &expected_files {
+            for (name, text) in &mut expected_files {
                 serde_json::from_str::<Value>(text).map_err(|source| OracleError::Json {
                     path: expected_directory_of(repository_root, fixture).join(name),
                     source,
                 })?;
+                *text = with_built_pack_versions(name, text, &fixture.directory);
             }
 
             Ok(expected_files)

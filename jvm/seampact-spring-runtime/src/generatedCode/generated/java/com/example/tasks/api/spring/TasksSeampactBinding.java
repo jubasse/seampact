@@ -307,7 +307,7 @@ public final class TasksSeampactBinding implements ApiBinding {
 
     @Override
     public String generatorVersion() {
-        return "1.1.0";
+        return "0.1.0-rc.1";
     }
 
     @Override

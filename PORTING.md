@@ -1,6 +1,6 @@
-# Porting rules: TypeScript to Rust (2.0.0)
+# Porting rules: TypeScript to Rust (0.1.0)
 
-The rulebook every port lane follows. What the port is and how it is checked: [the 2.0.0 Rust rewrite](docs/maintainers/rust-rewrite.md); what it changes: [ADR 0031](docs/adr/0031-rust-core.md). The first layers amend it.
+The rulebook every port lane follows. What the port is and how it is checked: [the 0.1.0 Rust rewrite](docs/maintainers/rust-rewrite.md); what it changes: [ADR 0031](docs/adr/0031-rust-core.md). The first layers amend it.
 
 The skills `seampact-rust` (how Rust is written here) and `seampact-rust-port-ts` (the port procedure) apply these rules; this file is the source.
 
@@ -76,7 +76,7 @@ Each row is a known trap. Use the shared helper named in the row, never a local 
 - Read a TypeScript test only to list the behaviours it checks, then write the Rust tests.
 - Each section 2 row a ported function touches gets Rust tests on its edge values (`1e-17`, `-0`, `2^53 + 1`, a non-ASCII key, an astral character), even when the TypeScript tests have none: the oracle holds only what the fixtures produce, so a green first run proves nothing about them.
 - A helper function in a `tests/` crate returns `Result` or carries `#[expect(clippy::unwrap_used, reason = "...")]`: the test exemptions of `clippy.toml` cover `#[test]` functions only.
-- A 2.0.0 feature that changes a behaviour gets a new test of the new behaviour.
+- A 0.1.0 feature that changes a behaviour gets a new test of the new behaviour.
 - `proptest` on the loader and naming; `cargo-fuzz` targets on the YAML loader and the bundle reader.
 
 ## 7. Cargo and git in a lane

@@ -87,9 +87,9 @@ sym	scripts/checklist/model.ts	Proof	interface	export
 sym	scripts/checklist/model.ts	TestRef	interface	export		
 sym	scripts/checklist/model.ts	chkNumber	function	export		
 sym	scripts/checklist/model.ts	formatProblem	function	export		
-file	scripts/checklist/release-scope.ts	What the release gate does not require in the version it gates (1.1.0): the checklist items it leaves out, each with its reason, and the ...
+file	scripts/checklist/release-scope.ts	What the release gate does not require in the version it gates (0.1.0): the checklist items it leaves out, each with its reason, and the ...
 sym	scripts/checklist/release-scope.ts	ADAPTERS	constant	private		
-sym	scripts/checklist/release-scope.ts	ADAPTERS_IN_1_1	constant	private		
+sym	scripts/checklist/release-scope.ts	ADAPTERS_LATER	constant	private		
 sym	scripts/checklist/release-scope.ts	BODY_AND_QUERY_FORMS_REFUSED_ON	constant	private		The targets whose generators refuse the body and query forms below by name, each with a refusal test.
 sym	scripts/checklist/release-scope.ts	DECLARED_DEFERRALS	constant	export		
 sym	scripts/checklist/release-scope.ts	DEFERRED_TARGETS	constant	export		The targets the gate does not require yet, each with its reason: every pair of the target waits.

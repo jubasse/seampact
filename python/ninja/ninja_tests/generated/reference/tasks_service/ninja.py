@@ -21,7 +21,7 @@ from .operations import (
     TasksServiceContractError,
 )
 
-GENERATED_BY: _typing.Final = "1.1.0"
+GENERATED_BY: _typing.Final = "0.1.0-rc.1"
 
 
 PLACEMENT: _typing.Final = _runtime.ApiPlacement(

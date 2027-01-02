@@ -1,6 +1,6 @@
 ---
 name: seampact-rust
-description: How Rust is written in seampact's 2.0.0 Rust core, beyond what PORTING.md and clippy enforce. Use when writing, reviewing or fixing any Rust code, Cargo.toml or Rust test in the seampact repository; where it disagrees with rust-best-practices, this skill wins.
+description: How Rust is written in seampact's 0.1.0 Rust core, beyond what PORTING.md and clippy enforce. Use when writing, reviewing or fixing any Rust code, Cargo.toml or Rust test in the seampact repository; where it disagrees with rust-best-practices, this skill wins.
 ---
 
 # Rust in seampact

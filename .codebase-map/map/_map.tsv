@@ -1,7 +1,7 @@
 dir	.		Declare your API once in YAML.
 sub	.changeset	
 sub	.claude/agents	
-sub	.claude/skills/seampact-rust	How Rust is written in seampact's 2.0.0 Rust core, beyond...
+sub	.claude/skills/seampact-rust	How Rust is written in seampact's 0.1.0 Rust core, beyond...
 sub	.claude/skills/seampact-rust-port-ts	The procedure for porting a seampact TypeScript module to...
 sub	.github/actions/compiler-binary	Puts the linux-x64 compiler binary at its dist path, from...
 sub	.github/actions/composer-cache	Caches Composer's downloaded archives per workflow and jo...
@@ -138,7 +138,7 @@ doc	AGENTS.md	##	Long tasks
 doc	AGENTS.md	##	Hand-back		
 doc	AGENTS.md	##	Shell output		
 doc	AGENTS.md	##	Development phase (A47)		
-doc	AGENTS.md	##	Rust (2.0.0 port)		xtask
+doc	AGENTS.md	##	Rust (0.1.0 port)		xtask
 doc	AGENTS.md	##	Code style		
 file	ARCHITECTURE.md	This guide is the map for a new contributor: how the compiler runs, where each folder lives, and the files to touch for the four common c...
 doc	ARCHITECTURE.md	#	Architecture		cli compiler diagnostics diff docs-site finalize gen-zod generators hooks lint load openapi pack-api-platform pack-crud-rights pack-hal pack-jsonapi pack-laravel pack-spring pipeline server-runtime signed-webhooks spec target validate
@@ -162,7 +162,7 @@ doc	CONTRIBUTING.md	##	Release
 doc	CONTRIBUTING.md	##	CI		xtask
 doc	CONTRIBUTING.md	##	Dependencies		
 file	PORTING.md	The rulebook every port lane follows.
-doc	PORTING.md	#	Porting rules: TypeScript to Rust (2.0.0)		bundle-fetch format generate js json oracle xtask
+doc	PORTING.md	#	Porting rules: TypeScript to Rust (0.1.0)		bundle-fetch format generate js json oracle xtask
 doc	PORTING.md	##	1. Shape of a port		
 doc	PORTING.md	##	2. Where JavaScript and Rust differ		js json
 doc	PORTING.md	##	3. Errors and diagnostics		

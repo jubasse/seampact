@@ -10,7 +10,7 @@ class TasksBoundary(_ninja_runtime.NinjaContractBoundary):
     """The boundary middleware of api 'tasks'."""
 
     api = "tasks"
-    generated_by = "1.1.0"
+    generated_by = "0.1.0-rc.1"
     contract = _contract.CONTRACT
     responses = "strict"
     body_validation = False

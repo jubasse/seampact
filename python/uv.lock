@@ -1336,7 +1336,7 @@ wheels = [
 
 [[package]]
 name = "seampact-codegen"
-version = "1.1.0"
+version = "0.1.0rc1"
 source = { editable = "codegen" }
 dependencies = [
     { name = "seampact-hooks" },
@@ -1356,12 +1356,12 @@ provides-extras = ["pydantic"]
 
 [[package]]
 name = "seampact-compiler"
-version = "1.1.0"
+version = "0.1.0rc1"
 source = { editable = "compiler" }
 
 [[package]]
 name = "seampact-django"
-version = "1.1.0"
+version = "0.1.0rc1"
 source = { editable = "django" }
 dependencies = [
     { name = "django" },
@@ -1383,7 +1383,7 @@ provides-extras = ["generate"]
 
 [[package]]
 name = "seampact-drf"
-version = "1.1.0"
+version = "0.1.0rc1"
 source = { editable = "drf" }
 dependencies = [
     { name = "djangorestframework" },
@@ -1405,7 +1405,7 @@ provides-extras = ["generate"]
 
 [[package]]
 name = "seampact-fastapi"
-version = "1.1.0"
+version = "0.1.0rc1"
 source = { editable = "fastapi" }
 dependencies = [
     { name = "fastapi" },
@@ -1429,12 +1429,12 @@ provides-extras = ["generate"]
 
 [[package]]
 name = "seampact-hooks"
-version = "1.1.0"
+version = "0.1.0rc1"
 source = { editable = "hooks" }
 
 [[package]]
 name = "seampact-ninja"
-version = "1.1.0"
+version = "0.1.0rc1"
 source = { editable = "ninja" }
 dependencies = [
     { name = "django-ninja" },
@@ -1460,7 +1460,7 @@ provides-extras = ["generate"]
 
 [[package]]
 name = "seampact-signed-webhooks"
-version = "1.1.0"
+version = "0.1.0rc1"
 source = { editable = "signed-webhooks" }
 
 [[package]]

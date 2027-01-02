@@ -839,7 +839,7 @@ describe("checklist release scope", () => {
     ]);
   });
 
-  describe("the release scope of 1.1.0", () => {
+  describe("the release scope of 0.1.0", () => {
     const item = (id: string) => {
       const found = loadModel(REPO, []).items.find((i) => i.id === id);
 

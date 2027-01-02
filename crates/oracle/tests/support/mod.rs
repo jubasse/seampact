@@ -11,7 +11,7 @@ use camino::{Utf8Path, Utf8PathBuf};
 use seampact_json::JsonValue;
 use seampact_oracle::{
     Compilation, CompiledApi, DIAGNOSTICS_FILE, Fixture, HalfInput, HalfOutput, OracleSubject,
-    RecordedCall, RuleIdRegistry, SubjectAnswer, expected_directory_of,
+    RecordedCall, RuleIdRegistry, SubjectAnswer, expected_directory_of, with_built_pack_versions,
 };
 
 /// The repository root, two levels above this crate.
@@ -30,8 +30,8 @@ pub fn scratch_directory(name: &str) -> Utf8PathBuf {
     directory
 }
 
-/// A subject that answers every fixture with its expected files, each text passed through
-/// `rewrite` (the file name under the fixture's expected directory, the text).
+/// A subject that answers every fixture with its expected files as a build has to answer them, each
+/// text passed through `rewrite` (the file name under the fixture's expected directory, the text).
 pub struct ExpectedFilesSubject {
     pub repository_root: Utf8PathBuf,
     pub rewrite: fn(&str, &str) -> String,
@@ -41,6 +41,8 @@ impl ExpectedFilesSubject {
     fn expected_text(&self, fixture: &Fixture, name: &str) -> Option<String> {
         let path = expected_directory_of(&self.repository_root, fixture).join(name);
         let text = fs::read_to_string(path).ok()?;
+
+        let text = with_built_pack_versions(name, &text, &fixture.directory);
 
         Some((self.rewrite)(name, &text))
     }
