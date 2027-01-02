@@ -11,6 +11,7 @@ use seampact_gen_api_platform::API_PLATFORM;
 use seampact_gen_axum::AXUM;
 use seampact_gen_class_validator::CLASS_VALIDATOR;
 use seampact_gen_drf::DRF;
+use seampact_gen_echo::ECHO;
 use seampact_gen_fastapi::FASTAPI;
 use seampact_gen_fastify::FASTIFY;
 use seampact_gen_fetch::FETCH;
@@ -56,5 +57,6 @@ pub fn registry() -> Registry {
         &NINJA,
         &DRF,
         &AXUM,
+        &ECHO,
     ])
 }

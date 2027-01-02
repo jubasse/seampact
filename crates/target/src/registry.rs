@@ -18,8 +18,8 @@ const fn first_party(id: &'static str, legacy_names: &'static [&'static str]) ->
     }
 }
 
-/// Every first-party target of ADR 0031 "Target ids": the TypeScript targets and `axum`, then the
-/// PHP, JVM and Python generators; a short id with no generator yet answers
+/// Every first-party target of ADR 0031 "Target ids": the TypeScript targets, `axum` and `echo`,
+/// then the PHP, JVM and Python generators; a short id with no generator yet answers
 /// `config.target.not-built`.
 pub const FIRST_PARTY_TARGETS: &[FirstPartyTarget] = &[
     first_party("adonis", &["@seampact/codegen-adonis"]),
@@ -27,6 +27,7 @@ pub const FIRST_PARTY_TARGETS: &[FirstPartyTarget] = &[
     first_party("axum", &[]),
     first_party("axios", &["@seampact/codegen-axios"]),
     first_party("class-validator", &["@seampact/codegen-class-validator"]),
+    first_party("echo", &[]),
     first_party("express", &["@seampact/codegen-express"]),
     first_party("fastify", &["@seampact/codegen-fastify"]),
     first_party("fetch", &["@seampact/codegen-fetch"]),

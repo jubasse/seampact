@@ -419,7 +419,7 @@ sym	crates/target/src/refusal_code.rs	WRITER_MANIFEST_OTHER_OWNER	constant	pub		
 sym	crates/target/src/refusal_code.rs	WRITER_PATH_OUTSIDE	constant	pub		A generated path that leaves the output directory.
 file	crates/target/src/registry.rs	The generators of a build and the lookup of a `use` string.
 sym	crates/target/src/registry.rs	EXEC_USE	constant	pub		The `use` string of an entry run by the external generator protocol.
-sym	crates/target/src/registry.rs	FIRST_PARTY_TARGETS	constant	pub		Every first-party target of ADR 0031 "Target ids": the TypeScript targets and `axum`, then the PHP, JVM and Python generators; a short id...
+sym	crates/target/src/registry.rs	FIRST_PARTY_TARGETS	constant	pub		Every first-party target of ADR 0031 "Target ids": the TypeScript targets, `axum` and `echo`, then the PHP, JVM and Python generators; a ...
 sym	crates/target/src/registry.rs	FirstPartyTarget	struct	pub		A first-party short id and its 1.x `use` strings, whether or not this build has its generator.
 sym	crates/target/src/registry.rs	Registry	struct	pub		The generators of a build, scanned by short id; nothing runs before a lookup.
 sym	crates/target/src/registry.rs	Registry.fmt	method	public	2	

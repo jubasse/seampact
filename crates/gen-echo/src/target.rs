@@ -2,11 +2,13 @@
 
 use seampact_json::{JsonObject, JsonValue};
 use seampact_target::{
-    ACCESS_HOOKS_ARTEFACT, ArtefactDeclaration, BOOT_CHECK_ARTEFACT, FrameworkDocsOff,
-    GenerateInput, Generated, RefusalCodeLists, TargetDefinition, TargetFailure, TargetId,
-    TargetMetadata, TargetRole, TunableBootCheck, current_ir_support, parse_option_object,
+    ACCESS_HOOKS_ARTEFACT, ArtefactDeclaration, BOOT_CHECK_ARTEFACT, CodeLanguage,
+    CompatibilityKey, FrameworkDocsOff, GenerateInput, Generated, RefusalCodeLists,
+    TargetDefinition, TargetFailure, TargetId, TargetMetadata, TargetRole, TunableBootCheck,
+    current_ir_support, parse_option_object,
 };
 
+use crate::api_module::ADAPTER_PACKAGE;
 use crate::generate::generate_echo;
 
 /// The target's short id.
@@ -28,6 +30,10 @@ const FRAMEWORK_DOCS_OFF_FIX: &str = "this framework writes no document of its o
 static ECHO_METADATA: TargetMetadata = TargetMetadata {
     id: ECHO_ID,
     role: TargetRole::Server,
+    compatibility: Some(CompatibilityKey::Native {
+        language: CodeLanguage::Go,
+        package: ADAPTER_PACKAGE,
+    }),
     ir_support: current_ir_support(KINDS),
     artefacts: ECHO_ARTEFACTS,
     boot_checks: ECHO_BOOT_CHECKS,

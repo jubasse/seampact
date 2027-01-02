@@ -2572,6 +2572,7 @@ dependencies = [
  "seampact-gen-axum",
  "seampact-gen-class-validator",
  "seampact-gen-drf",
+ "seampact-gen-echo",
  "seampact-gen-fastapi",
  "seampact-gen-fastify",
  "seampact-gen-fetch",

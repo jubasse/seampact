@@ -10,7 +10,7 @@ use seampact_target::GENERATOR_VERSION;
 use crate::generate::ECHO_PACKAGE;
 
 /// The import path of the adapter, whose version `New` checks beside that of the runtime.
-const ADAPTER_PACKAGE: &str = "github.com/jubasse/seampact/go/seampactecho";
+pub(crate) const ADAPTER_PACKAGE: &str = "github.com/jubasse/seampact/go/seampactecho";
 
 const STEPS_SIGNATURE: &str =
     "func(c *echo.Context, x *seampact.Exchange) (seampact.StoredResponse, error)";

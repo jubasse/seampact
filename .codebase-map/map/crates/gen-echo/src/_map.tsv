@@ -1,6 +1,6 @@
 dir	crates/gen-echo/src		The `echo` target: per api one Go package of the app, who...
 file	crates/gen-echo/src/api_module.rs	The file of what the app calls: `Options`, `API`, `New` and the route of each operation.
-sym	crates/gen-echo/src/api_module.rs	ADAPTER_PACKAGE	constant	private		The import path of the adapter, whose version `New` checks beside that of the runtime.
+sym	crates/gen-echo/src/api_module.rs	ADAPTER_PACKAGE	constant	pub(crate)		The import path of the adapter, whose version `New` checks beside that of the runtime.
 sym	crates/gen-echo/src/api_module.rs	STEPS_SIGNATURE	constant	private		
 sym	crates/gen-echo/src/api_module.rs	api_module	function	pub(crate)		The file `api.go` of the package `package`.
 sym	crates/gen-echo/src/api_module.rs	field	function	private		
