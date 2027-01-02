@@ -1,4 +1,5 @@
-//! The `go.mod` that covers a directory, read as text: no `go` command is run.
+//! The `go.mod` that covers a directory, with the `go.work` that uses it, read as text: no `go`
+//! command is run.
 
 use std::fmt;
 use std::fs;
@@ -10,6 +11,8 @@ use seampact_paths::node_path;
 use thiserror::Error;
 
 const MODULE_FILE: &str = "go.mod";
+
+const WORKSPACE_FILE: &str = "go.work";
 
 const MODULE_VERB: &str = "module";
 
@@ -24,6 +27,8 @@ const VERSION_FILE: &str = "version.go";
 
 const VERSION_DECLARATION: &str = "const Version = \"";
 
+const USE_VERB: &str = "use";
+
 const BLOCK_START: &str = "(";
 
 const BLOCK_END: &str = ")";
@@ -35,6 +40,14 @@ pub struct GoModule {
     path: String,
     /// The version each required module is written at.
     requires: IndexMap<String, String>,
+    replaces: Vec<Replace>,
+    workspace: Option<Workspace>,
+}
+
+/// The `go.work` that uses the module: the directories it uses and what it replaces.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Workspace {
+    used: Vec<Utf8PathBuf>,
     replaces: Vec<Replace>,
 }
 
@@ -85,7 +98,11 @@ impl GoModule {
                 continue;
             };
 
-            return Self::of(ancestor, &file, &directives).map(Some);
+            let mut module = Self::of(ancestor, &file, &directives)?;
+
+            module.workspace = Workspace::using(ancestor)?;
+
+            return Ok(Some(module));
         }
 
         Ok(None)
@@ -103,18 +120,30 @@ impl GoModule {
         &self.directory
     }
 
-    /// The version, without its `v`, that the module builds `module` at, its `replace` followed;
-    /// `None` when it does not require it.
+    /// The version, without its `v`, that the module builds `module` at: the one of the directory
+    /// its `go.work` uses, else the required one, its `replace` followed. `None` when the module
+    /// neither uses nor requires it.
     ///
     /// # Errors
     ///
-    /// [`GoModuleError`] when a directory that replaces `module` declares no version.
+    /// [`GoModuleError`] when a directory that provides `module` declares no version, or a used one
+    /// has no `go.mod` to name it.
     pub fn version_of(&self, module: &str) -> Result<Option<String>, GoModuleError> {
+        if let Some(workspace) = &self.workspace
+            && let Some(directory) = workspace.directory_of(module)?
+        {
+            return declared_version(directory).map(Some);
+        }
+
         let Some(required) = self.requires.get(module) else {
             return Ok(None);
         };
+        let of_workspace = self
+            .workspace
+            .as_ref()
+            .and_then(|workspace| replacement_of(&workspace.replaces, module, required));
 
-        match replacement_of(&self.replaces, module, required) {
+        match of_workspace.or_else(|| replacement_of(&self.replaces, module, required)) {
             None => Ok(Some(release_of(required))),
             Some(Replacement::Version(version)) => Ok(Some(release_of(version))),
             Some(Replacement::Directory(directory)) => declared_version(directory).map(Some),
@@ -126,16 +155,7 @@ impl GoModule {
         file: &Utf8Path,
         directives: &[Directive],
     ) -> Result<Self, GoModuleError> {
-        let named = directives
-            .iter()
-            .find(|directive| directive.verb == MODULE_VERB);
-        let Some([path]) = named.map(|directive| directive.arguments.as_slice()) else {
-            return Err(unreadable(
-                file,
-                "it holds no `module` line naming one path",
-            ));
-        };
-
+        let path = module_path_of(file, directives)?;
         let mut requires = IndexMap::new();
         let mut replaces = Vec::new();
 
@@ -151,18 +171,16 @@ impl GoModule {
             }
 
             if directive.verb == REPLACE_VERB {
-                let replace = replace_of(directory, &directive.arguments)
-                    .ok_or_else(|| refused("`replace path [version] => replacement [version]`"))?;
-
-                replaces.push(replace);
+                replaces.push(read_replace(file, directory, directive)?);
             }
         }
 
         Ok(Self {
             directory: directory.to_owned(),
-            path: path.clone(),
+            path,
             requires,
             replaces,
+            workspace: None,
         })
     }
 }
@@ -233,6 +251,100 @@ fn declared_version(directory: &Utf8Path) -> Result<String, GoModuleError> {
 
 fn release_of(version: &str) -> String {
     version.strip_prefix('v').unwrap_or(version).to_owned()
+}
+
+impl Workspace {
+    /// The nearest `go.work` at or above `module_directory`, when it uses that directory: the `go`
+    /// command refuses to build a module its workspace leaves out, so such a file says nothing.
+    fn using(module_directory: &Utf8Path) -> Result<Option<Self>, GoModuleError> {
+        for ancestor in module_directory.ancestors() {
+            let file = ancestor.join(WORKSPACE_FILE);
+            let Some(directives) = read_directives(&file)? else {
+                continue;
+            };
+            let workspace = Self::of(ancestor, &file, &directives)?;
+            let uses_module = workspace.used.iter().any(|used| used == module_directory);
+
+            return Ok(uses_module.then_some(workspace));
+        }
+
+        Ok(None)
+    }
+
+    fn of(
+        directory: &Utf8Path,
+        file: &Utf8Path,
+        directives: &[Directive],
+    ) -> Result<Self, GoModuleError> {
+        let mut used = Vec::new();
+        let mut replaces = Vec::new();
+
+        for directive in directives {
+            if directive.verb == USE_VERB {
+                let [path] = directive.arguments.as_slice() else {
+                    return Err(unreadable(
+                        file,
+                        format!("{directive} of it is not a `use` of one directory"),
+                    ));
+                };
+
+                used.push(node_path::resolve(directory, path));
+            }
+
+            if directive.verb == REPLACE_VERB {
+                replaces.push(read_replace(file, directory, directive)?);
+            }
+        }
+
+        Ok(Self { used, replaces })
+    }
+
+    /// The used directory whose `go.mod` names `module`.
+    fn directory_of(&self, module: &str) -> Result<Option<&Utf8Path>, GoModuleError> {
+        for directory in &self.used {
+            let file = directory.join(MODULE_FILE);
+            let Some(directives) = read_directives(&file)? else {
+                return Err(unreadable(
+                    &file,
+                    "a `go.work` uses its directory, and it does not exist",
+                ));
+            };
+
+            if module_path_of(&file, &directives)? == module {
+                return Ok(Some(directory));
+            }
+        }
+
+        Ok(None)
+    }
+}
+
+fn module_path_of(file: &Utf8Path, directives: &[Directive]) -> Result<String, GoModuleError> {
+    let named = directives
+        .iter()
+        .find(|directive| directive.verb == MODULE_VERB);
+
+    match named.map(|directive| directive.arguments.as_slice()) {
+        Some([path]) => Ok(path.clone()),
+        _ => Err(unreadable(
+            file,
+            "it holds no `module` line naming one path",
+        )),
+    }
+}
+
+/// The `replace` of `directive`, in the file `file` of `directory`.
+fn read_replace(
+    file: &Utf8Path,
+    directory: &Utf8Path,
+    directive: &Directive,
+) -> Result<Replace, GoModuleError> {
+    replace_of(directory, &directive.arguments).ok_or_else(|| {
+        unreadable(
+            file,
+            format!("{directive} of it is not `replace path [version] => replacement [version]`"),
+        )
+    })
 }
 
 fn unreadable(file: &Utf8Path, reason: impl Into<String>) -> GoModuleError {

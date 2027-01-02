@@ -156,3 +156,85 @@ fn a_replaced_directory_without_a_version_to_read_is_refused_naming_its_file() {
         assert_eq!(refused.file, root.join("core/version.go"));
     }
 }
+
+const CORE_MODULE_FILE: &str = "module github.com/jubasse/seampact/go/seampact\n";
+
+/// The version the module at `app` of the tree of `files` builds the core at.
+fn app_core_version_of(files: &[(&str, &str)]) -> Option<String> {
+    let (_guard, root) = write_tree(files);
+
+    GoModule::covering(&root.join("app"))
+        .expect("a readable tree")
+        .expect("a module")
+        .version_of(CORE)
+        .expect("a readable version")
+}
+
+#[test]
+fn a_go_work_that_uses_the_runtime_directory_gives_its_version_without_a_require() {
+    let version = version_file("0.1.8");
+
+    assert_eq!(
+        app_core_version_of(&[
+            ("go.work", "go 1.27\nuse (\n\t./app\n\t./core\n)\n"),
+            ("app/go.mod", "module a\n"),
+            ("core/go.mod", CORE_MODULE_FILE),
+            ("core/version.go", &version),
+        ]),
+        Some("0.1.8".to_owned())
+    );
+}
+
+#[test]
+fn a_replace_of_a_go_work_wins_over_the_one_of_the_go_mod() {
+    let module =
+        format!("module a\nrequire {CORE} v0.1.0\nreplace {CORE} => example.com/mod v0.2.0\n");
+    let workspace = format!("use ./app\nreplace {CORE} => example.com/work v0.3.0\n");
+
+    assert_eq!(
+        app_core_version_of(&[("go.work", &workspace), ("app/go.mod", &module)]),
+        Some("0.3.0".to_owned())
+    );
+}
+
+#[test]
+fn a_go_work_that_does_not_use_the_module_says_nothing_of_it() {
+    let module = format!("module a\nrequire {CORE} v0.1.0\n");
+    let workspace = format!("use ./other\nreplace {CORE} => example.com/work v0.3.0\n");
+
+    assert_eq!(
+        app_core_version_of(&[("go.work", &workspace), ("app/go.mod", &module)]),
+        Some("0.1.0".to_owned())
+    );
+}
+
+#[test]
+fn a_used_directory_without_a_go_mod_is_refused_naming_it() {
+    let (_guard, root) = write_tree(&[
+        ("go.work", "use ./app\nuse ./gone\n"),
+        ("app/go.mod", "module a\n"),
+    ]);
+
+    let refused = GoModule::covering(&root.join("app"))
+        .expect("a readable tree")
+        .expect("a module")
+        .version_of(CORE)
+        .expect_err("a used directory that is gone");
+
+    assert_eq!(refused.file, root.join("gone/go.mod"));
+}
+
+#[test]
+fn the_nearest_go_mod_above_a_directory_gives_its_own_path() {
+    let (_guard, root) = write_tree(&[
+        ("go.mod", "module example.com/app\n"),
+        ("services/tasks/go.mod", "module example.com/tasks\n"),
+    ]);
+
+    let module = GoModule::covering(&root.join("services/tasks/internal"))
+        .expect("a readable tree")
+        .expect("a module");
+
+    assert_eq!(module.path(), "example.com/tasks");
+    assert_eq!(module.directory(), root.join("services/tasks"));
+}
