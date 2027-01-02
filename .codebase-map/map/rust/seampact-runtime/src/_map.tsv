@@ -29,7 +29,7 @@ sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.for_anonymous	method	
 sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.for_identified	method	pub		The same with the `Cache-Control` of an identified caller.
 sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.held_tag	method	private	3	The tag of the reply when the request says the caller holds it, so that a 304 answers.
 sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.new	method	pub		A cache with that kind of tag, and neither `Cache-Control` nor `Vary`.
-sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.reply	method	pub	9	The success as it goes out: with its cache headers, or the 304 when the request names its tag.
+sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.reply	method	pub	10	The success as it goes out: with its cache headers, or the 304 when the request names its tag.
 sym	rust/seampact-runtime/src/cache_reply.rs	CacheContract.varying_on	method	pub		The same with the value of `Vary`, the names joined with `, `.
 sym	rust/seampact-runtime/src/cache_reply.rs	CallerKind	enum	pub		Who asks, for the choice of `Cache-Control`.
 sym	rust/seampact-runtime/src/cache_reply.rs	ETAG	constant	private		
@@ -474,13 +474,14 @@ sym	rust/seampact-runtime/src/query.rs	with_member	function	pub(crate)		The raw 
 sym	rust/seampact-runtime/src/query.rs	without_members	function	pub(crate)		The raw query without the members of those names, every other pair kept as received, made link-safe.
 file	rust/seampact-runtime/src/reply.rs	The reply of the boundary, whatever the framework that sends it.
 sym	rust/seampact-runtime/src/reply.rs	CLIENT_ERROR_STATUS	constant	pub(crate)		The first status that is an error of the request, and the first that is one of the server.
+sym	rust/seampact-runtime/src/reply.rs	KEPT_BY_NOT_MODIFIED	constant	private		What a cache updates from a 304, so that a 304 keeps it when the 200 has it (RFC 9110, 15.4.5).
 sym	rust/seampact-runtime/src/reply.rs	Reply	struct	pub		A reply ready to send: its status, its header fields and the bytes of its body.
 sym	rust/seampact-runtime/src/reply.rs	Reply.body	method	pub	7	The bytes of the body, empty when the reply has none.
 sym	rust/seampact-runtime/src/reply.rs	Reply.fmt	method	public	3	
 sym	rust/seampact-runtime/src/reply.rs	Reply.headers	method	pub	6	The header fields, in the order they are sent.
 sym	rust/seampact-runtime/src/reply.rs	Reply.into_parts	method	pub		The status, the header fields and the body, to build the framework's own reply.
 sym	rust/seampact-runtime/src/reply.rs	Reply.new	method	pub(crate)		
-sym	rust/seampact-runtime/src/reply.rs	Reply.page_headers	method	pub(crate)		The header fields the paging style wrote: the only ones of the reply a 304 keeps.
+sym	rust/seampact-runtime/src/reply.rs	Reply.not_modified_headers	method	pub(crate)		The header fields of the reply a 304 keeps: those of its page, and of the others the ones a cache updates.
 sym	rust/seampact-runtime/src/reply.rs	Reply.status	method	pub	7	The HTTP status.
 sym	rust/seampact-runtime/src/reply.rs	Reply.with_page_headers	method	pub(crate)		The same, whose last `page_header_count` header fields are those of its page.
 sym	rust/seampact-runtime/src/reply.rs	SERVER_ERROR_STATUS	constant	pub(crate)		

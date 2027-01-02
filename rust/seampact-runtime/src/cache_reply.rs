@@ -89,8 +89,8 @@ impl CacheContract {
     /// The success as it goes out: with its cache headers, or the 304 when the request names its tag.
     ///
     /// The reply is the encoded one, after the rights, so that a tag of the body is of what this caller reads. A
-    /// success without a body takes no cache header. A 304 keeps the headers of a page and drops every other header
-    /// the reply had.
+    /// success without a body takes no cache header. A 304 keeps the headers of a page and the reply's own `Vary`,
+    /// `Content-Location` and `Expires`, and drops every other header the reply had.
     pub fn reply(&self, reply: Reply, caller: CallerKind, request_headers: &Headers) -> Reply {
         if reply.body().is_empty() {
             return reply;
@@ -99,7 +99,7 @@ impl CacheContract {
         let tag = self.entity_tag(&reply);
 
         if let Some(held_tag) = self.held_tag(&tag, request_headers) {
-            let mut headers: Headers = reply.page_headers().collect();
+            let mut headers: Headers = reply.not_modified_headers().collect();
 
             self.append_cache_headers(&mut headers, caller);
             headers.append(ETAG, held_tag);

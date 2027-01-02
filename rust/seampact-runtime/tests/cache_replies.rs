@@ -20,6 +20,7 @@ const fn cache(tag: ReplyTag) -> CacheContract {
         .varying_on(VARY)
 }
 
+const EXPIRES: &str = "Thu, 01 Jan 2099 00:00:00 GMT";
 const BODY: CacheContract = cache(ReplyTag::Body);
 const VERSION: CacheContract = cache(ReplyTag::Version);
 
@@ -148,12 +149,15 @@ fn a_304_has_the_cache_headers_and_the_tag_without_body_nor_content_type() -> Re
 }
 
 #[test]
-fn a_304_drops_the_headers_of_the_handler_and_of_a_deprecation() -> Result<(), Failure> {
+fn a_304_keeps_of_the_handler_only_what_a_cache_updates_from_it() -> Result<(), Failure> {
     let answered = success(&[
         ("etag", VERSION_TAG),
         ("deprecation", "@1"),
         ("link", "</v2/tasks>; rel=\"successor-version\""),
         ("x-handler", "1"),
+        ("Vary", "Accept-Language"),
+        ("content-location", "/v1/fr/tasks/1"),
+        ("expires", EXPIRES),
     ])?;
     let reply = VERSION.reply(answered, CallerKind::Identified, &if_none_match(&["*"]));
 
@@ -161,6 +165,9 @@ fn a_304_drops_the_headers_of_the_handler_and_of_a_deprecation() -> Result<(), F
     assert_eq!(
         fields(&reply),
         owned(&[
+            ("vary", "Accept-Language"),
+            ("content-location", "/v1/fr/tasks/1"),
+            ("expires", EXPIRES),
             ("cache-control", PRIVATE),
             ("vary", VARY),
             ("etag", VERSION_TAG),
