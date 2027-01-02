@@ -180,8 +180,6 @@ fn end_of(log: &Utf8Path) -> String {
 
 #[cfg(test)]
 mod tests {
-    use std::io::Read;
-
     use super::*;
 
     /// Serves one request with `status_line`, and answers the port.
@@ -191,8 +189,14 @@ mod tests {
 
         thread::spawn(move || {
             let (mut connection, _) = listener.accept().unwrap();
-            let mut request = [0; 1024];
-            let _read = connection.read(&mut request).unwrap();
+
+            // The whole request, up to its empty line: closing on unread bytes breaks the client's pipe.
+            let request = BufReader::new(&connection);
+            let _headers = request
+                .lines()
+                .map(Result::unwrap)
+                .take_while(|line| !line.is_empty())
+                .count();
 
             write!(connection, "{status_line}\r\nContent-Length: 0\r\n\r\n").unwrap();
         });
