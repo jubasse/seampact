@@ -113,6 +113,20 @@ mod tests {
     }
 
     #[test]
+    fn a_minor_below_1_0_is_another_line_of_generated_code() {
+        assert_eq!(runtime_verdict("0.1.4", "0.1.0"), RuntimeVerdict::Serves);
+        assert_eq!(
+            runtime_verdict("0.2.0", "0.1.0"),
+            RuntimeVerdict::OtherMinor
+        );
+        assert_eq!(
+            runtime_verdict("0.1.9", "0.2.0"),
+            RuntimeVerdict::OtherMinor
+        );
+        assert_eq!(written_for_versions("0.1.0"), "0.1.x");
+    }
+
+    #[test]
     fn writes_for_the_minor_of_a_release_and_for_a_prerelease_itself() {
         assert_eq!(written_for_versions("1.4.2"), "1.4.x");
         assert_eq!(written_for_versions("2.0.0-alpha.1"), "2.0.0-alpha.1");
