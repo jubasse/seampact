@@ -127,6 +127,7 @@ sym	crates/generate/src/go_import_path.rs	IMPORT_PATH_INVALID_CODE	constant	priv
 sym	crates/generate/src/go_import_path.rs	IMPORT_PATH_PUNCTUATION	constant	private		The punctuation go accepts in an element of an import path, beside ASCII letters and digits.
 sym	crates/generate/src/go_import_path.rs	MODULE_MISSING_CODE	constant	private		
 sym	crates/generate/src/go_import_path.rs	MODULE_UNREADABLE_CODE	constant	private		
+sym	crates/generate/src/go_import_path.rs	OUTPUT_IGNORED_CODE	constant	private		
 sym	crates/generate/src/go_import_path.rs	REFUSED_DIRECTORY_STARTS	constant	private		What a package directory cannot start with, though an element above it can.
 sym	crates/generate/src/go_import_path.rs	WINDOWS_DEVICE_NAMES	constant	private		The names Windows keeps for devices, which go refuses on every system, whatever the extension.
 sym	crates/generate/src/go_import_path.rs	go_place_of	function	pub(crate)		The place of `directory`, which need not exist, in its Go module.
@@ -134,6 +135,7 @@ sym	crates/generate/src/go_import_path.rs	import_path_problem	function	private	2
 sym	crates/generate/src/go_import_path.rs	is_import_path_element	function	private	2	
 sym	crates/generate/src/go_import_path.rs	module_missing_problem	function	private	2	
 sym	crates/generate/src/go_import_path.rs	module_unreadable_problem	function	private	2	
+sym	crates/generate/src/go_import_path.rs	output_ignored_problem	function	private	2	
 sym	crates/generate/src/go_import_path.rs	refused_element	function	private	2	The element for which go refuses the import path made of `elements`.
 file	crates/generate/src/import_specifier_styles.rs	The one import specifier style each group of linked entries generates in.
 sym	crates/generate/src/import_specifier_styles.rs	AskedBy	typedef	private		The entry ids asking for each style that one asks for.

@@ -83,7 +83,7 @@ Schemas have their own package because a schema and an operation type may share 
 
 The package name is the api's segments joined in lowercase (`tasks`, `tasksservice`); the option `package` renames it. A name that is a Go keyword, `main`, `_` or no Go identifier, as one that starts with a digit, is refused (`package.name.unsupported`). An app with its own `tasks` package imports this one under an alias.
 
-The `go` command skips directories whose name starts with `_` or `.` in `./...`, so `go vet ./...` and `go test ./...` would never see the default `__generated__` (ADR 0011). A Go entry whose output path holds such an element, or `testdata` or `vendor`, is refused (`out.package.unsupported`); `seampact init` writes `outDir: internal/generated`.
+The `go` command skips directories whose name starts with `_` or `.` in `./...`, so `go vet ./...` and `go test ./...` would never see the default `__generated__` (ADR 0011). A Go entry whose output path holds such an element, or `testdata` or `vendor`, is refused (`out.package.unsupported`), as is one an `ignore` line of `go.mod` covers (`config.go.output-ignored`); `seampact init` writes `outDir: internal/generated`.
 
 Every file starts with the facts of ADR 0015's header in the wording Go tools recognise:
 

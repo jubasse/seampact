@@ -58,8 +58,25 @@ fn a_require_block_gives_the_versions_of_its_modules() {
 }
 
 #[test]
+fn a_block_is_read_without_a_space_before_its_parenthesis() {
+    let module = format!(
+        "module(\n\ta\n)\nrequire(\n\t{CORE} v0.1.2\n)\nreplace(\n\t{CORE} => example.com/fork v0.1.3\n)\n"
+    );
+    let empty = format!("module a\nrequire ()\nreplace()\nrequire {CORE} v0.1.2\n");
+
+    assert_eq!(
+        core_version_of(&[("go.mod", &module)]),
+        Some("0.1.3".to_owned())
+    );
+    assert_eq!(
+        core_version_of(&[("go.mod", &empty)]),
+        Some("0.1.2".to_owned())
+    );
+}
+
+#[test]
 fn a_comment_requires_nothing_and_a_quoted_path_is_read_without_its_quotes() {
-    let commented = format!("module a\n// require {CORE} v0.1.2\n/// {CORE} v0.1.2\n");
+    let commented = format!("module a\n// require {CORE} v0.1.2\n/// {CORE} /* v0.1.2\n");
     let quoted = format!(
         "module \"a\" // the app\nrequire (// its runtime\n\t\"{CORE}\" v0.1.2//pinned\n)\n"
     );
@@ -78,6 +95,14 @@ fn a_go_mod_that_cannot_be_read_as_one_is_refused_naming_it() {
         ("module a\nrequire (\n", "not closed"),
         ("module a\nrequire \"b v1\n", "quoted"),
         ("module a\nrequire example.com/b\n", "`require`"),
+        ("module a\n/* the app */\n", "`/*`"),
+        (
+            "module a\nrequire example.com/b v1.0.0/* pinned */\n",
+            "`/*`",
+        ),
+        ("module a\nmodule b\n", "two `module`"),
+        ("module (\n\ta\n\tb\n)\n", "two `module`"),
+        ("module a\nignore\n", "`ignore`"),
     ] {
         let (_guard, root) = write_tree(&[("go.mod", text)]);
 

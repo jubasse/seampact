@@ -11,6 +11,8 @@ const MODULE_UNREADABLE_CODE: &str = "config.go.module-unreadable";
 
 const IMPORT_PATH_INVALID_CODE: &str = "config.go.import-path-invalid";
 
+const OUTPUT_IGNORED_CODE: &str = "config.go.output-ignored";
+
 /// The punctuation go accepts in an element of an import path, beside ASCII letters and digits.
 const IMPORT_PATH_PUNCTUATION: &str = "-._~+";
 
@@ -37,7 +39,8 @@ pub(crate) struct GoPlace {
 /// # Errors
 ///
 /// The boxed [`CliProblem`] that refuses the directory, located at `location`: no `go.mod` covers
-/// it, that file cannot be read, or go does not accept its import path.
+/// it, that file cannot be read or has an `ignore` line for it, or go does not accept its import
+/// path.
 pub(crate) fn go_place_of(
     directory: &Utf8Path,
     location: &str,
@@ -59,6 +62,11 @@ pub(crate) fn go_place_of(
     }
 
     let path_below_module = elements.join("/");
+
+    if let Some(line) = module.ignore_line_of(&path_below_module) {
+        return Err(Box::new(output_ignored_problem(directory, line, location)));
+    }
+
     let import_path = if elements.is_empty() {
         module.path().to_owned()
     } else {
@@ -123,6 +131,17 @@ fn module_unreadable_problem(
         MODULE_UNREADABLE_CODE,
         format!("The Go module of {directory} cannot be read: {error}."),
         "Repair the file the message names, until `go list -m` reads the module.",
+        location.to_owned(),
+    )
+}
+
+fn output_ignored_problem(directory: &Utf8Path, line: &str, location: &str) -> CliProblem {
+    located_problem(
+        OUTPUT_IGNORED_CODE,
+        format!(
+            "The line `ignore {line}` of go.mod covers {directory}, so `go vet ./...` and `go test ./...` skip the generated package."
+        ),
+        "Set `outDir` to a directory that no `ignore` line of go.mod covers, or remove that line.",
         location.to_owned(),
     )
 }
@@ -263,6 +282,38 @@ mod tests {
                 "{directory:?}: {}",
                 problem.message
             );
+        }
+    }
+
+    #[test]
+    fn a_directory_an_ignore_line_of_go_mod_lists_is_refused() {
+        // `./` is the module directory alone, any other path a directory at any depth.
+        let app = app_of(&[(
+            "go.mod",
+            "module example.com/app\nignore ./web/generated\nignore(\n\tnode_modules/seampact/\n)\n",
+        )]);
+
+        for (directory, line) in [
+            ("web/generated", "./web/generated"),
+            ("web/generated/tasks", "./web/generated"),
+            ("node_modules/seampact", "node_modules/seampact/"),
+            ("web/node_modules/seampact/tasks", "node_modules/seampact/"),
+        ] {
+            let problem = refusal_of(&app, directory);
+
+            assert_eq!(problem.code, "config.go.output-ignored", "{directory}");
+            assert!(
+                problem.message.contains(&format!("`ignore {line}`")),
+                "{directory}: {}",
+                problem.message
+            );
+            assert!(problem.fix.contains("outDir"), "{}", problem.fix);
+        }
+
+        for directory in ["internal/web/generated", "web/generated2", "node_modules"] {
+            let place = go_place_of(&app.root.join(directory), LOCATION).unwrap();
+
+            assert_eq!(place.path_below_module, directory);
         }
     }
 

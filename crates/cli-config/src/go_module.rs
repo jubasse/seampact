@@ -22,6 +22,8 @@ const REPLACE_VERB: &str = "replace";
 
 const REPLACE_ARROW: &str = "=>";
 
+const IGNORE_VERB: &str = "ignore";
+
 /// The file of a runtime module that declares its version, and the start of the line that does.
 const VERSION_FILE: &str = "version.go";
 
@@ -33,6 +35,12 @@ const BLOCK_START: &str = "(";
 
 const BLOCK_END: &str = ")";
 
+/// The characters go reads as a word of their own, with or without a space around them.
+const PUNCTUATION: [char; 7] = ['(', ')', '[', ']', '{', '}', ','];
+
+/// What opens the comment form go refuses in its files.
+const BLOCK_COMMENT_START: &str = "/*";
+
 /// The Go module that covers a directory.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GoModule {
@@ -41,6 +49,8 @@ pub struct GoModule {
     /// The version each required module is written at.
     requires: IndexMap<String, String>,
     replaces: Vec<Replace>,
+    /// The paths of the `ignore` lines, as written.
+    ignores: Vec<String>,
     workspace: Option<Workspace>,
 }
 
@@ -120,6 +130,26 @@ impl GoModule {
         &self.directory
     }
 
+    /// The path of the `ignore` line that covers `path_below_module`, written with `/` from the
+    /// directory of the `go.mod`, which `./...` then skips. As the `go` command reads it, a path
+    /// after `./` starts at that directory and any other one matches at every depth.
+    #[must_use]
+    pub fn ignore_line_of(&self, path_below_module: &str) -> Option<&str> {
+        if path_below_module.is_empty() {
+            return None;
+        }
+
+        let directory = between_slashes(path_below_module);
+
+        self.ignores
+            .iter()
+            .find(|line| match line.strip_prefix("./") {
+                Some(from_module) => directory.starts_with(&between_slashes(from_module)),
+                None => directory.contains(&between_slashes(line)),
+            })
+            .map(String::as_str)
+    }
+
     /// The version, without its `v`, that the module builds `module` at: the one of the directory
     /// its `go.work` uses, else the required one, its `replace` followed. `None` when the module
     /// neither uses nor requires it.
@@ -158,6 +188,7 @@ impl GoModule {
         let path = module_path_of(file, directives)?;
         let mut requires = IndexMap::new();
         let mut replaces = Vec::new();
+        let mut ignores = Vec::new();
 
         for directive in directives {
             let refused = |form: &str| unreadable(file, format!("{directive} of it is not {form}"));
@@ -173,6 +204,14 @@ impl GoModule {
             if directive.verb == REPLACE_VERB {
                 replaces.push(read_replace(file, directory, directive)?);
             }
+
+            if directive.verb == IGNORE_VERB {
+                let [skipped_path] = directive.arguments.as_slice() else {
+                    return Err(refused("an `ignore` of one path"));
+                };
+
+                ignores.push(skipped_path.clone());
+            }
         }
 
         Ok(Self {
@@ -180,6 +219,7 @@ impl GoModule {
             path,
             requires,
             replaces,
+            ignores,
             workspace: None,
         })
     }
@@ -320,12 +360,14 @@ impl Workspace {
 }
 
 fn module_path_of(file: &Utf8Path, directives: &[Directive]) -> Result<String, GoModuleError> {
-    let named = directives
+    let mut named = directives
         .iter()
-        .find(|directive| directive.verb == MODULE_VERB);
+        .filter(|directive| directive.verb == MODULE_VERB)
+        .map(|directive| directive.arguments.as_slice());
 
-    match named.map(|directive| directive.arguments.as_slice()) {
-        Some([path]) => Ok(path.clone()),
+    match (named.next(), named.next()) {
+        (Some([path]), None) => Ok(path.clone()),
+        (Some(_), Some(_)) => Err(unreadable(file, "it holds two `module` lines")),
         _ => Err(unreadable(
             file,
             "it holds no `module` line naming one path",
@@ -375,6 +417,8 @@ fn directives_of(text: &str) -> Result<Vec<Directive>, String> {
         match (&block, tokens.as_slice()) {
             (_, []) => {}
             (Some(_), [only]) if only == BLOCK_END => block = None,
+            // An empty block.
+            (None, [_, opening, closing]) if opening == BLOCK_START && closing == BLOCK_END => {}
             (Some(verb), _) => directives.push(Directive {
                 verb: verb.clone(),
                 arguments: tokens,
@@ -406,7 +450,12 @@ fn tokens_of(line: &str) -> Result<Vec<String>, String> {
     while !rest.is_empty() && !rest.starts_with("//") {
         let (token, after) = match rest.chars().next() {
             Some(quote @ ('"' | '`')) => quoted_word(rest, quote)?,
-            Some(_) | None => plain_word(rest),
+            Some(mark) if PUNCTUATION.contains(&mark) => {
+                let (word, after) = rest.split_at(mark.len_utf8());
+
+                (word.to_owned(), after)
+            }
+            Some(_) | None => plain_word(rest)?,
         };
 
         tokens.push(token);
@@ -416,15 +465,28 @@ fn tokens_of(line: &str) -> Result<Vec<String>, String> {
     Ok(tokens)
 }
 
-/// The word that starts `rest` and what follows it, which a comment ends.
-fn plain_word(rest: &str) -> (String, &str) {
-    let end = rest.find(char::is_whitespace).unwrap_or(rest.len());
+/// The word that starts `rest` and what follows it, which a space, a punctuation or a comment
+/// ends.
+fn plain_word(rest: &str) -> Result<(String, &str), String> {
+    let end = rest
+        .find(|character: char| character.is_whitespace() || PUNCTUATION.contains(&character))
+        .unwrap_or(rest.len());
     let (word, after) = rest.split_at(end);
+    let (word, after) = match word.split_once("//") {
+        Some((before_comment, _)) => (before_comment, ""),
+        None => (word, after),
+    };
 
-    match word.split_once("//") {
-        Some((before_comment, _)) => (before_comment.to_owned(), ""),
-        None => (word.to_owned(), after),
+    if word.contains(BLOCK_COMMENT_START) {
+        return Err("it holds a `/*` comment, which go refuses: write it with `//`".to_owned());
     }
+
+    Ok((word.to_owned(), after))
+}
+
+/// `path` with one `/` at each end, so that a search matches whole elements.
+fn between_slashes(path: &str) -> String {
+    format!("/{}/", path.trim_matches('/'))
 }
 
 /// The text between the `quote` that starts `rest` and the one that closes it, and what follows.
