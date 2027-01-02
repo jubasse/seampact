@@ -19,6 +19,7 @@ from seampact.codegen.runtime.access_steps import (
     subject_of,
     subject_type,
 )
+from seampact.codegen.runtime.contract import ApiContract
 from seampact.codegen.runtime.failures import ContractRefusal
 from seampact.codegen.runtime.ir_view import IrMap, ir_map, ir_maps, ir_string
 from seampact.codegen.runtime.replies import role_params
@@ -72,6 +73,13 @@ async def checked_input_fields(state: AccessState, hooks: AccessHooks, call: Hoo
         raise _forbidden_field(state, answer, pointer)
 
     return body
+
+
+def asks_on_output(contract: ApiContract, operation_id: str) -> bool:
+    """Whether the operation can leave a member out of its reply by right."""
+    field_rights = ir_maps(contract.operation(operation_id), "fieldRights")
+
+    return any(ir_string(field_right, "direction") == _OUTPUT for field_right in field_rights)
 
 
 async def visible_output(

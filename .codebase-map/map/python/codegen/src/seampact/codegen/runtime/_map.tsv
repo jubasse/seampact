@@ -157,6 +157,7 @@ sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_holders	functio
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_instances	function	protected	2	A table's values and a list's or page's items are each an instance of the body's schema.
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_pointer_segments	function	protected	3	The member names a JSON pointer walks, `~1` and `~0` unescaped.
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	_request	function	protected	3	
+sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	asks_on_output	function	public		Whether the operation can leave a member out of its reply by right.
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	checked_input_fields	function	public		The decoded body with each restricted member the decider denies left out under `strip`.
 sym	python/codegen/src/seampact/codegen/runtime/field_rights.py	visible_output	function	public		
 file	python/codegen/src/seampact/codegen/runtime/framework_routes.py	The entry's `frameworkRoutes` allow-list as the Python boot checks read it (FR-25): an app route at or under one of

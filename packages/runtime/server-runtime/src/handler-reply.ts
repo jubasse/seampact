@@ -104,8 +104,16 @@ async function successReply(
 
     if (derived.entityTag === undefined) headers.push(["etag", etag]);
 
+    // A version tag names the item, not what this caller may read of it: beside an output right it proves no body.
+    const tagProvesBody =
+      derived.entityTag === undefined ||
+      !route.fieldRights.some((fieldRight) => fieldRight.direction === "output");
+
     // A 304 is no success: it carries no deprecation header (ADR 0004 section 7).
-    if (ifNoneMatchHolds(headerValue(state.request.headers, "if-none-match"), etag)) {
+    if (
+      tagProvesBody &&
+      ifNoneMatchHolds(headerValue(state.request.headers, "if-none-match"), etag)
+    ) {
       return {
         status: NOT_MODIFIED,
         headers: headers.filter(([name]) => name !== "content-type"),

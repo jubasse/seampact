@@ -26,6 +26,15 @@ final class OutputFieldRights {
 
     private OutputFieldRights() {}
 
+    /** True when a member of the operation's success bodies asks a right. */
+    static boolean asksOnOutput(JsonNode operation) {
+        for (JsonNode fieldRight : operation.path("fieldRights")) {
+            if (OUTPUT.equals(fieldRight.path("direction").asString())) return true;
+        }
+
+        return false;
+    }
+
     static void apply(SeampactBoundary boundary, BoundaryExchange exchange, RequestView view, JsonNode response, JsonNode body) {
         Map<String, Boolean> decisions = new HashMap<>();
 

@@ -1,6 +1,7 @@
 package io.github.jubasse.seampact.springboot.runtime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -67,6 +68,48 @@ class DerivedResponseHeadersTest {
         assertEquals(NOT_MODIFIED, response.getStatus());
         assertEquals(List.of("\"1\""), response.getHeaders("ETag"));
         assertNull(response.getHeader("Deprecation"));
+    }
+
+    // The legacy read with a body schema one of whose members asks a right in [direction].
+    private static String tableAskingARight(String direction) {
+        String read = "\"cache\": {\"etag\": true},\n    \"responses\": [{\"status\": 200, \"shape\": \"item\", \"media\": \"application/json\", \"headers\": []}],";
+        String restricted = "\"cache\": {\"etag\": true},\n    \"fieldRights\": [{\"direction\": \"" + direction + "\", \"schema\": \"Note\", \"pointer\": \"/secret\", \"right\": \"seeSecret\"}],\n"
+                + "    \"responses\": [{\"status\": 200, \"shape\": \"item\", \"media\": \"application/json\", \"headers\": [], \"body\": {\"schema\": \"Note\"}}],";
+        assertTrue(NotesTestContract.TABLE.contains(read), "the legacy read of the test table moved");
+
+        return NotesTestContract.TABLE.replace(read, restricted);
+    }
+
+    private static MockHttpServletResponse conditionalRead(String table, String ifNoneMatch) throws Exception {
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/v1/notes/n1/legacy");
+        request.addHeader("If-None-Match", ifNoneMatch);
+
+        return answer(NotesTestContract.boundary(table, failure -> { }), request, new NotesTestContract.NoteOk(Map.of("revision", 1, "secret", "s")));
+    }
+
+    @Test
+    void aVersionTagAnswersNoNotModifiedToACallerWithoutAnOutputRightOfTheOperation() throws Exception {
+        for (String ifNoneMatch : List.of("\"1\"", "W/\"1\"", "*")) {
+            MockHttpServletResponse response = conditionalRead(tableAskingARight("output"), ifNoneMatch);
+
+            assertEquals(OK, response.getStatus(), ifNoneMatch);
+            assertEquals("\"1\"", response.getHeader("ETag"), ifNoneMatch);
+            assertEquals("{\"revision\":1}", response.getContentAsString(), ifNoneMatch);
+        }
+    }
+
+    @Test
+    void anInputRightKeepsTheNotModifiedOfAVersionTag() throws Exception {
+        assertEquals(NOT_MODIFIED, conditionalRead(tableAskingARight("input"), "\"1\"").getStatus());
+    }
+
+    @Test
+    void aBodyTagKeepsItsNotModifiedBesideAnOutputRight() throws Exception {
+        String unversioned = tableAskingARight("output").replaceFirst("(successor-version\"}),\\s*\\{\"kind\": \"entityTag\"[^}]*}", "$1");
+        String bodyTag = conditionalRead(unversioned, "\"1\"").getHeader("ETag");
+
+        assertNotEquals("\"1\"", bodyTag);
+        assertEquals(NOT_MODIFIED, conditionalRead(unversioned, bodyTag).getStatus());
     }
 
     @Test

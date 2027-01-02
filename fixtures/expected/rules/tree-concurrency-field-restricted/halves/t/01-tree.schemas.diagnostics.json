@@ -1,0 +1,35 @@
+[
+  {
+    "severity": "error",
+    "rule": "seampact/tree/required-property",
+    "message": "'revision' is listed in 'required', but a restricted property is optional by nature",
+    "fix": "remove it from 'required'",
+    "origin": {
+      "layer": "api",
+      "pointer": "/schemas/Memo/properties/revision"
+    },
+    "related": []
+  },
+  {
+    "severity": "error",
+    "rule": "seampact/tree/concurrency-field-restricted",
+    "message": "the version field 'revision' asks a right, and its ETag would tell the value to a caller without it",
+    "fix": "write the version in a member every caller may read",
+    "origin": {
+      "layer": "api",
+      "pointer": "/surfaces/app/routes/notes/concurrency/field"
+    },
+    "related": []
+  },
+  {
+    "severity": "error",
+    "rule": "seampact/tree/concurrency-field-restricted",
+    "message": "the version field 'revision' asks a right, and its ETag would tell the value to a caller without it",
+    "fix": "write the version in a member every caller may read",
+    "origin": {
+      "layer": "api",
+      "pointer": "/surfaces/app/routes/drafts/concurrency/field"
+    },
+    "related": []
+  }
+]

@@ -41,6 +41,7 @@ pub const RULE_IDS: &[RuleId] = &[
     RuleId::from_static("seampact/tree/annotation-position"),
     RuleId::from_static("seampact/tree/batch-ids"),
     RuleId::from_static("seampact/tree/concurrency-field"),
+    RuleId::from_static("seampact/tree/concurrency-field-restricted"),
     RuleId::from_static("seampact/tree/concurrency-version"),
     RuleId::from_static("seampact/tree/derived-field"),
     RuleId::from_static("seampact/tree/derived-overlay"),

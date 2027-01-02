@@ -10,7 +10,8 @@ import tools.jackson.databind.JsonNode;
  * The cache headers of a success the boundary writes (ADR 0012 step 10): `Cache-Control` by caller kind, `Vary`, and
  * the strong ETag over the body bytes, with its 304 when `If-None-Match` names it. The ETag is the SHA-256 base64url of
  * the body as on the Node targets, so a client's tag stays valid across them; on an item versioned by `If-Match` it
- * is the version's tag instead (grammar section 6), which the reply path writes.
+ * is the version's tag instead (grammar section 6), which the reply path writes. The version's tag answers no 304 on an
+ * operation with an output field right, since it is the same for a caller with the right and one without.
  */
 final class CacheHeaders {
     static final String NO_STORE_DIRECTIVE = "no-store";
@@ -42,7 +43,10 @@ final class CacheHeaders {
 
         if (!cache.path("etag").asBoolean(false)) return false;
 
-        if (versionTag.isPresent()) return ifNoneMatchHolds(request.getHeader(IF_NONE_MATCH_HEADER), versionTag.get());
+        // The version does not tell which members a caller was sent: beside an output right, its tag answers no 304.
+        if (versionTag.isPresent()) {
+            return !OutputFieldRights.asksOnOutput(exchange.route().operation()) && ifNoneMatchHolds(request.getHeader(IF_NONE_MATCH_HEADER), versionTag.get());
+        }
 
         String etag = "\"" + Digests.base64UrlOf(body) + "\"";
         response.setBoundaryHeader(ETAG_HEADER, etag);
