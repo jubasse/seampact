@@ -3,8 +3,6 @@
 use std::fmt;
 use std::sync::Arc;
 
-use tracing::Instrument;
-
 use crate::failure::{BoxError, Failure};
 use crate::idempotency_store::{IdempotencyClaim, IdempotencyStore, StoredReply};
 use crate::operation::OperationContract;
@@ -173,7 +171,7 @@ impl<Store: IdempotencyStore> IdempotencyGuard<Store> {
                 })
         };
 
-        let cause = match spawner.run(settling.in_current_span()).await {
+        let cause = match spawner.run(settling).await {
             TaskEnd::Finished(Ok(reply)) => return Ok(reply),
             TaskEnd::Finished(Err(mut untaken)) => untaken.cause.take(),
             TaskEnd::Dropped => None,

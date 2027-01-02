@@ -26,6 +26,7 @@ validator = { workspace = true, optional = true }
 
 [dev-dependencies]
 proptest.workspace = true
+tracing-core.workspace = true
 validator = { workspace = true, features = ["derive"] }
 
 [[test]]

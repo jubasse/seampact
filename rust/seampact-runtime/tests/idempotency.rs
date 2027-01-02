@@ -694,7 +694,7 @@ fn an_outcome_that_fails_in_its_task_releases_the_key() {
 }
 
 #[test]
-fn a_failure_of_an_outcome_no_request_waits_for_is_logged() {
+fn a_failure_no_request_waits_for_is_logged_in_the_span_of_its_request() {
     let app = App::default();
     let guard = app
         .start(&request(Some("k1"), "Plan").unwrap())
@@ -703,13 +703,17 @@ fn a_failure_of_an_outcome_no_request_waits_for_is_logged() {
     let log = Log::default();
 
     log.capture(|| {
-        assert!(finished(guard.settle_in_task(&CREATE_TASK, outcome)).is_none());
+        tracing::info_span!("http_request").in_scope(|| {
+            assert!(finished(guard.settle_in_task(&CREATE_TASK, outcome)).is_none());
+        });
 
+        // The executor runs the task outside the span.
         app.run_tasks();
     });
 
     assert_eq!(app.store.calls(), [Call::Begin, Call::Abandon]);
     assert_logged(&log, "the rights are gone");
+    assert_logged(&log, "span=http_request");
 }
 
 #[test]

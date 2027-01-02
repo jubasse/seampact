@@ -594,7 +594,7 @@ sym	rust/seampact-runtime/src/strict_json.rs	nests_too_deep	function	private	2	C
 sym	rust/seampact-runtime/src/strict_json.rs	parse	function	pub(crate)		The value of a body: UTF-8 without a byte order mark, no member twice, no number past every double.
 file	rust/seampact-runtime/src/task_spawner.rs	The tasks that outlive the request that started them, on whatever executor the framework runs.
 sym	rust/seampact-runtime/src/task_spawner.rs	EndSignal	struct	private	2	Tells the end of its task, when it is dropped with the task too: no request waits for one that never ends.
-sym	rust/seampact-runtime/src/task_spawner.rs	EndSignal.drop	method	public		
+sym	rust/seampact-runtime/src/task_spawner.rs	EndSignal.drop	method	public	2	
 sym	rust/seampact-runtime/src/task_spawner.rs	EndSignal.finish	method	private	2	
 sym	rust/seampact-runtime/src/task_spawner.rs	StoreTask	typedef	pub		A call to the app's store that goes on when the client is gone.
 sym	rust/seampact-runtime/src/task_spawner.rs	TaskCompletion	struct	pub(crate)	3	Waits for the end of a task.
