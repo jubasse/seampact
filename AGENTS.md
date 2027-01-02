@@ -58,7 +58,7 @@ Repository conventions every agent follows. Your task prompt adds the task, the 
 - Unit tests for bricks that will not move (IR format, YAML reader, naming); other code is covered by the end-to-end slice; a bug fix still gets a test that failed before.
 - A case no consumer needs yet is refused by name with a diagnostic, never modelled.
 
-## Rust (2.0.0 port)
+## Rust (0.1.0 port)
 
 - Rust work follows [PORTING.md](PORTING.md) and the skills `seampact-rust` (how Rust is written here) and `seampact-rust-port-ts` (the port procedure).
 - Toolchain from rustup (`export PATH=$HOME/.cargo/bin:$PATH`); the target dir stays inside your worktree (`unset CARGO_TARGET_DIR RUSTC_WRAPPER`).

@@ -64,10 +64,10 @@ export interface ItemDeferred {
 const SCALE_CAPACITY = "generated code at scale: no behaviour a fix would change";
 
 const ADAPTERS: readonly string[] = ["nestjs-casl", "laravel-spatie"];
-const ADAPTERS_IN_1_1 = "the CASL and spatie adapters ship in 1.1 (A24 amended)";
+const ADAPTERS_LATER = "the CASL and spatie adapters ship in a later release (A24 amended)";
 const VALIDATORS: readonly string[] = ["zod", "yup", "class-validator"];
 const UNKNOWN_KEYS_POLICIES =
-  "1.0 refuses the unknown keys policies ignore and keep of an operation input by name at generation, on the validators targets";
+  "0.1.0 refuses the unknown keys policies ignore and keep of an operation input by name at generation, on the validators targets";
 
 export const SERVERS_WITH_TESTED_REFUSALS: readonly string[] = SERVER_TARGETS;
 
@@ -112,7 +112,7 @@ const BODY_AND_QUERY_FORMS_REFUSED_ON: readonly string[] = [
 const refusedForm = (form: string, targets: readonly string[]): ItemDeferred => ({
   targets,
   refusedOn: targets,
-  reason: `1.0 refuses ${form} by name at generation on ${targets.join(", ")}`,
+  reason: `0.1.0 refuses ${form} by name at generation on ${targets.join(", ")}`,
 });
 
 // Laravel writes the JSON:API record slots (`$collection` and the item ids); it refuses `$resource`, as the others.
@@ -123,20 +123,20 @@ const SERVERS_WITHOUT_RECORD_WIRE = SERVERS_WITH_TESTED_REFUSALS.filter(
 const refusedOnEveryServer = (form: string): ItemDeferred => ({
   targets: SERVERS_WITH_TESTED_REFUSALS,
   refusedOn: SERVERS_WITH_TESTED_REFUSALS,
-  reason: `1.0 refuses ${form} by name at generation`,
+  reason: `0.1.0 refuses ${form} by name at generation`,
 });
 
 const refusedOnTheNodeServers = (form: string): ItemDeferred => ({
   targets: NODE_SERVERS,
   refusedOn: NODE_SERVERS,
-  reason: `1.0 refuses ${form} by name at generation on the Node servers`,
+  reason: `0.1.0 refuses ${form} by name at generation on the Node servers`,
 });
 
 // A response form every server and the clients named refuse by name.
 const refusedOnEveryServerAndClient = (form: string, clients: readonly string[]): ItemDeferred => ({
   targets: [...SERVERS_WITH_TESTED_REFUSALS, ...clients],
   refusedOn: [...SERVERS_WITH_TESTED_REFUSALS, ...clients],
-  reason: `1.0 refuses ${form} by name at generation on every server and in ${clients.join(" and ")}`,
+  reason: `0.1.0 refuses ${form} by name at generation on every server and in ${clients.join(" and ")}`,
 });
 
 /** The deferred list from its entries; an id listed twice is refused by name, as a Map would keep the last one. */
@@ -164,7 +164,7 @@ export const ITEMS_DEFERRED: ReadonlyMap<string, ItemDeferred> = indexItemsDefer
     {
       refusedOn: ["fetch", ...NODE_SERVERS, ...JVM_AND_PHP_SERVERS, ...PYTHON_SERVERS],
       reason:
-        "1.0 refuses the rights-version response header by name at generation: the fetch client as a response header it does not read, and every server (the Node servers, Spring, Laravel, Symfony, FastAPI, DRF, Ninja) as identity.response.header.unsupported, since no handler can write a response header; writing and comparing it at the boundary comes after 1.0",
+        "0.1.0 refuses the rights-version response header by name at generation: the fetch client as a response header it does not read, and every server (the Node servers, Spring, Laravel, Symfony, FastAPI, DRF, Ninja) as identity.response.header.unsupported, since no handler can write a response header; writing and comparing it at the boundary comes after 0.1.0",
     },
   ],
   ["CHK-019", refusedOnEveryServer("a principal requirement")],
@@ -182,7 +182,7 @@ export const ITEMS_DEFERRED: ReadonlyMap<string, ItemDeferred> = indexItemsDefer
       targets: SERVERS_WITHOUT_RECORD_WIRE,
       refusedOn: SERVERS_WITHOUT_RECORD_WIRE,
       reason:
-        "1.0 refuses a page or an item that writes the `$collection`, `$resource` or item id slots (JSON:API, HAL, JSON-LD) by name at generation; Laravel writes the JSON:API record slots",
+        "0.1.0 refuses a page or an item that writes the `$collection`, `$resource` or item id slots (JSON:API, HAL, JSON-LD) by name at generation; Laravel writes the JSON:API record slots",
     },
   ],
   ["CHK-131", refusedOnEveryServer("a signature scheme verified by the application")],
@@ -195,7 +195,7 @@ export const ITEMS_DEFERRED: ReadonlyMap<string, ItemDeferred> = indexItemsDefer
       targets: SERVERS_WITH_TESTED_REFUSALS,
       refusedOn: NODE_SERVERS,
       reason:
-        "1.0 refuses `idempotency.enforce: none` by name at generation on the Node servers; Spring Boot, Laravel, Symfony, FastAPI, DRF and Ninja generate it, not covered by the 1.0 suite",
+        "0.1.0 refuses `idempotency.enforce: none` by name at generation on the Node servers; Spring Boot, Laravel, Symfony, FastAPI, DRF and Ninja generate it, not covered by the 0.1.0 suite",
     },
   ],
   [
@@ -217,17 +217,17 @@ export const ITEMS_DEFERRED: ReadonlyMap<string, ItemDeferred> = indexItemsDefer
   ["CHK-163", refusedOnEveryServer("native access (accessHooks: false)")],
   ...["CHK-074", "CHK-077", "CHK-078", "CHK-103"].map((id): [string, ItemDeferred] => [
     id,
-    { targets: ADAPTERS, reason: ADAPTERS_IN_1_1 },
+    { targets: ADAPTERS, reason: ADAPTERS_LATER },
   ]),
-  ["CHK-096", { targets: ["nestjs-casl"], reason: ADAPTERS_IN_1_1 }],
-  ["CHK-097", { targets: ["laravel-spatie"], reason: ADAPTERS_IN_1_1 }],
+  ["CHK-096", { targets: ["nestjs-casl"], reason: ADAPTERS_LATER }],
+  ["CHK-097", { targets: ["laravel-spatie"], reason: ADAPTERS_LATER }],
   [
     "CHK-048",
     {
       targets: ["fetch", "axios"],
       refusedOn: ["fetch"],
       reason:
-        "1.0 refuses an open enum's fallback by name at generation, in the types a client is generated beside: the axios client generates no types of its own, so the refusal is the types target's, proved beside the fetch client",
+        "0.1.0 refuses an open enum's fallback by name at generation, in the types a client is generated beside: the axios client generates no types of its own, so the refusal is the types target's, proved beside the fetch client",
     },
   ],
   [
@@ -244,7 +244,7 @@ export const ITEMS_DEFERRED: ReadonlyMap<string, ItemDeferred> = indexItemsDefer
       targets: ["fetch", "axios"],
       refusedOn: ["fetch", "axios"],
       reason:
-        "1.0 refuses an error format that writes the code only inside a text template by name at generation, so the client does not recover a code from a template",
+        "0.1.0 refuses an error format that writes the code only inside a text template by name at generation, so the client does not recover a code from a template",
     },
   ],
   ["CHK-134", { targets: VALIDATORS, refusedOn: VALIDATORS, reason: UNKNOWN_KEYS_POLICIES }],
@@ -294,7 +294,7 @@ export const ITEMS_DEFERRED: ReadonlyMap<string, ItemDeferred> = indexItemsDefer
     {
       targets: ["nestjs", "laravel"],
       refusedOn: ["nestjs", "laravel"],
-      reason: "1.0 refuses a right's custom metadata by name at generation on NestJS and Laravel",
+      reason: "0.1.0 refuses a right's custom metadata by name at generation on NestJS and Laravel",
     },
   ],
   [
@@ -303,7 +303,7 @@ export const ITEMS_DEFERRED: ReadonlyMap<string, ItemDeferred> = indexItemsDefer
       targets: ["spring-boot", "laravel", "nestjs"],
       refusedOn: ["spring-boot", "laravel", "nestjs"],
       reason:
-        "1.0 refuses the suffixes option and handlers perOperation by name at generation, and NestJS also refuses codeName; Spring Boot and Laravel serve codeName",
+        "0.1.0 refuses the suffixes option and handlers perOperation by name at generation, and NestJS also refuses codeName; Spring Boot and Laravel serve codeName",
     },
   ],
   [
@@ -366,7 +366,7 @@ export const ITEMS_DEFERRED: ReadonlyMap<string, ItemDeferred> = indexItemsDefer
       targets: ["fetch", "axios"],
       refusedOn: ["fetch", "axios"],
       reason:
-        "1.0 refuses a deprecated operation by name at generation in the fetch and axios clients",
+        "0.1.0 refuses a deprecated operation by name at generation in the fetch and axios clients",
     },
   ],
   [
