@@ -1,0 +1,18 @@
+dir	.agents/guides		
+file	.agents/guides/docs.md	Aim: a page that a mid-to-advanced developer or an AI agent can act on at once.
+doc	.agents/guides/docs.md	#	Guide: docs		
+doc	.agents/guides/docs.md	##	Before you hand back		
+file	.agents/guides/implement.md	Aim: the behaviour the brief asks for, proved by tests, in the smallest diff that reads well.
+doc	.agents/guides/implement.md	#	Guide: implement		xtask
+doc	.agents/guides/implement.md	##	Keep in mind		
+doc	.agents/guides/implement.md	##	Often missed		xtask
+doc	.agents/guides/implement.md	##	Before you hand back		
+file	.agents/guides/refactor.md	Aim: a repository-wide move, rename, codemod or reformat done by a one-shot script, with nothing lost.
+doc	.agents/guides/refactor.md	#	Guide: refactor		xtask
+doc	.agents/guides/refactor.md	##	Before you hand back		
+file	.agents/guides/review.md	Aim: find what would hurt if this change landed, and prove it.
+doc	.agents/guides/review.md	#	Guide: review		
+doc	.agents/guides/review.md	##	How		
+doc	.agents/guides/review.md	##	Recurring defects		
+doc	.agents/guides/review.md	##	Result		
+doc	.agents/guides/review.md	##	Before you hand back		

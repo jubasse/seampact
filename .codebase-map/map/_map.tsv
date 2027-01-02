@@ -1,4 +1,5 @@
 dir	.		Declare your API once in YAML.
+sub	.agents/guides	
 sub	.changeset	
 sub	.claude/agents	
 sub	.claude/skills/seampact-rust	How Rust is written in seampact's 0.1.0 Rust core, beyond...
