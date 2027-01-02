@@ -31,11 +31,11 @@ type API struct {
 func New(handlers Handlers, hooks Hooks, options Options) (*API, error) {
 	var problems []error
 
-	if err := seampact.CheckVersion("github.com/jubasse/seampact/go/seampactecho", seampactecho.Version, "tasksPaging", "2.0.0-alpha.1"); err != nil {
+	if err := seampact.CheckVersion("github.com/jubasse/seampact/go/seampactecho", seampactecho.Version, "tasksPaging", "0.1.0-rc.1"); err != nil {
 		problems = append(problems, err)
 	}
 
-	problems = append(problems, newProblems("2.0.0-alpha.1", handlers, hooks, options.IdempotencyStore)...)
+	problems = append(problems, newProblems("0.1.0-rc.1", handlers, hooks, options.IdempotencyStore)...)
 
 	if len(problems) > 0 {
 		return nil, errors.Join(problems...)
