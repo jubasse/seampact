@@ -1,5 +1,10 @@
 //! The forms of `go.mod` and `go.work` the CLI reads, one sentence each.
 
+#![allow(
+    clippy::expect_used,
+    reason = "test code: a failed lookup is the failed test"
+)]
+
 mod support;
 
 use seampact_cli_config::GoModule;

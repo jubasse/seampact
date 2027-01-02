@@ -1,6 +1,11 @@
 //! The check that a Go app requires the runtime modules of its entry's target, at the generator's
 //! version.
 
+#![allow(
+    clippy::expect_used,
+    reason = "test code: a failed lookup is the failed test"
+)]
+
 mod support;
 
 use camino::Utf8PathBuf;
