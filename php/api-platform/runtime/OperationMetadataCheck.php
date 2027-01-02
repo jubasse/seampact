@@ -30,7 +30,6 @@ final class OperationMetadataCheck implements CacheWarmerInterface
 
     public const INPUT_RULES_TAG_SUFFIX = '.input_rules';
     public const INPUT_RULES_REFUSAL = 'input.rules.unsupported';
-    public const INPUT_RULES_RELEASE = '2.0.0';
 
     /**
      * @param list<class-string> $resourceClasses the api's generated resources
@@ -74,7 +73,7 @@ final class OperationMetadataCheck implements CacheWarmerInterface
     {
         $problems = [];
         foreach ($this->inputRules as $rules) {
-            $problems[] = self::INPUT_RULES_REFUSAL . ': ' . $rules::class . ' is tagged as app input rules, which the API Platform target does not run before ' . self::INPUT_RULES_RELEASE . '; untag it, or serve the api on the Symfony target';
+            $problems[] = self::INPUT_RULES_REFUSAL . ': ' . $rules::class . ' is tagged as app input rules, which the API Platform target does not run; untag it, or serve the api on the Symfony target';
         }
 
         return $problems;

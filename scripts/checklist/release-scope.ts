@@ -1,4 +1,4 @@
-// What the release gate does not require in the version it gates (1.1.0): the checklist items it leaves out, each
+// What the release gate does not require in the version it gates (0.1.0): the checklist items it leaves out, each
 // with its reason, and the declared deferrals of a suite case a server refuses until a later version. A release
 // policy over the checklist, which stays the list of facts.
 import type { Item, Problem } from "./model.ts";
@@ -7,7 +7,7 @@ import { CONCRETE_TARGETS, expandTargets, SERVER_TARGETS } from "./targets.ts";
 export const RELEASE_SCOPE_FILE = "scripts/checklist/release-scope.ts";
 
 /** The version the release gate gates. */
-export const GATED_VERSION = "1.1.0";
+export const GATED_VERSION = "0.1.0";
 
 /** The targets the gate does not require yet, each with its reason: every pair of the target waits. */
 export const DEFERRED_TARGETS: ReadonlyMap<string, string> = new Map([]);

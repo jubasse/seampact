@@ -55,7 +55,7 @@ final class OperationMetadataCheckTest extends TestCase
     public function testATaggedInputRulesServiceIsRefusedByName(): void
     {
         $this->expectException(\LogicException::class);
-        $this->expectExceptionMessage('input.rules.unsupported: ' . \ArrayObject::class . ' is tagged as app input rules');
+        $this->expectExceptionMessage('input.rules.unsupported: ' . \ArrayObject::class . ' is tagged as app input rules, which the API Platform target does not run; untag it');
 
         self::check(self::operation([]), [new \ArrayObject()])->warmUp('/tmp');
     }
