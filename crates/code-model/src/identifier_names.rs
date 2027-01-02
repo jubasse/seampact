@@ -64,6 +64,7 @@ fn naming_language(language: CodeLanguage) -> Language {
         CodeLanguage::Php => Language::Php,
         CodeLanguage::Python => Language::Python,
         CodeLanguage::Java => Language::Java,
+        CodeLanguage::Go => Language::Go,
     }
 }
 

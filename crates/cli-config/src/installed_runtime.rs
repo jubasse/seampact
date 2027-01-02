@@ -5,6 +5,9 @@ use seampact_target::{Generator, RuntimeVerdict, runtime_verdict, written_for_ve
 
 use crate::{CliProblem, located_problem};
 
+/// The code of an installed runtime whose version cannot be read.
+pub(crate) const UNREADABLE_CODE: &str = "config.matrix.version-unreadable";
+
 /// The refusal of a run whose app does not install `runtime`, which `install` adds.
 pub(crate) fn runtime_missing_problem(
     runtime: &str,

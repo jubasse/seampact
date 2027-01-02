@@ -719,9 +719,12 @@ fn one_per_line_value(argument: &Argument, rules: &LanguageRules) -> String {
 }
 
 /// Strings joined by what the language joins them with: Java's `+`, PHP's `.`.
+///
+/// No rules print Go, whose family writes its own text: where this printer must still name it, it
+/// writes the Java form, which is Go's here and does not compile as Go in a map or a choice.
 fn print_concat(parts: &[Expression], rules: &LanguageRules) -> String {
     let joiner = match rules.language {
-        CodeLanguage::Java => " + ",
+        CodeLanguage::Java | CodeLanguage::Go => " + ",
         CodeLanguage::Php if rules.follows_pint() => ".",
         CodeLanguage::Php | CodeLanguage::Python => " . ",
     };
@@ -821,7 +824,7 @@ fn print_map(entries: &[(Expression, Expression)], rules: &LanguageRules) -> Str
 
             format!("{{{}}}", items.join(", "))
         }
-        CodeLanguage::Java => {
+        CodeLanguage::Java | CodeLanguage::Go => {
             let items: Vec<String> = written
                 .iter()
                 .flat_map(|(key, value)| [key.clone(), value.clone()])
@@ -845,7 +848,9 @@ fn print_conditional(
 
     match rules.language {
         CodeLanguage::Python => format!("{then} if {condition} else {otherwise}"),
-        CodeLanguage::Php | CodeLanguage::Java => format!("{condition} ? {then} : {otherwise}"),
+        CodeLanguage::Php | CodeLanguage::Java | CodeLanguage::Go => {
+            format!("{condition} ? {then} : {otherwise}")
+        }
     }
 }
 

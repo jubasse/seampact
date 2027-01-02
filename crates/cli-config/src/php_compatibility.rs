@@ -16,7 +16,7 @@ use crate::compatibility_check::{
 use crate::composer_packages::{
     ComposerInstall, ComposerInstallProblem, ComposerPackage, read_composer_install,
 };
-use crate::installed_runtime::{runtime_missing_problem, runtime_version_problem};
+use crate::installed_runtime::{UNREADABLE_CODE, runtime_missing_problem, runtime_version_problem};
 use crate::installed_version::{InstalledVersion, major_minor_of};
 use crate::{CliProblem, TargetEntrySettings, entry_where, located_problem};
 
@@ -32,8 +32,6 @@ const RUNTIME_VERSION_FILE: &str = "runtime/RuntimeVersion.php";
 const RUNTIME_VERSION_DECLARATION: &str = "public const VERSION = '";
 
 const UNRESOLVED_CODE: &str = "framework.version.unresolved";
-
-const UNREADABLE_CODE: &str = "config.matrix.version-unreadable";
 
 /// The record the matrix holds for a PHP target; `None` for any other target.
 pub(crate) fn php_support<'matrix>(

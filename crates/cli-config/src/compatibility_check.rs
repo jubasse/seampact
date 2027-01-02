@@ -11,6 +11,7 @@ use seampact_target::{
 
 use crate::artefact_switches::select_artefacts;
 use crate::check_level::MatrixCheckLevel;
+use crate::go_compatibility::check_go_entries;
 use crate::installed_modules::InstalledModules;
 use crate::installed_version::{
     FRAMEWORK_MISSING_CODE, InstalledPackageRole, InstalledVersion, InstalledVersionOutcome,
@@ -144,6 +145,8 @@ pub fn check_app_compatibility(
         outcome.problems.extend(native.problems);
         outcome.warnings.extend(native.warnings);
     }
+
+    outcome.problems.extend(check_go_entries(targets));
 
     let mut entries = Vec::with_capacity(targets.len());
     let mut problems = Vec::new();

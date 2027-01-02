@@ -25,6 +25,7 @@ mod document_plan;
 mod error;
 mod find_root_config;
 mod framework_route_entry;
+mod go_compatibility;
 mod go_module;
 mod installed_modules;
 mod installed_runtime;
