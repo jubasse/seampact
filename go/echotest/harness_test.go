@@ -16,6 +16,7 @@ import (
 	"github.com/jubasse/seampact/go/echotest/generated/calls"
 	"github.com/jubasse/seampact/go/echotest/generated/calls/schemas"
 	"github.com/jubasse/seampact/go/seampact"
+	"github.com/jubasse/seampact/go/seampactecho"
 	"github.com/labstack/echo/v5"
 )
 
@@ -142,6 +143,16 @@ func (s *memoryStore) Abandon(_ context.Context, claim seampact.ClaimID) error {
 func (a *app) serve(t *testing.T, middleware ...echo.MiddlewareFunc) *httptest.Server {
 	t.Helper()
 
+	engine := echo.New()
+	engine.Use(middleware...)
+
+	return serveAPIs(t, engine, a.api(t))
+}
+
+// api builds the api of calls on this app, with an empty store.
+func (a *app) api(t *testing.T) *calls.API {
+	t.Helper()
+
 	api, err := calls.New(a, a, calls.Options{
 		IdempotencyStore: &memoryStore{claims: map[string]*storedClaim{}},
 		OnUnexpectedError: func(_ *echo.Context, err error, _ seampact.Failure) {
@@ -152,17 +163,33 @@ func (a *app) serve(t *testing.T, middleware ...echo.MiddlewareFunc) *httptest.S
 		t.Fatal(err)
 	}
 
-	engine := echo.New()
-	engine.Use(middleware...)
+	return api
+}
 
-	if err := api.Register(engine); err != nil {
-		t.Fatal(err)
+// mountable is what the API of every generated package offers to mount it.
+type mountable interface {
+	Register(router seampactecho.Router) error
+	ErrorHandler(next echo.HTTPErrorHandler) echo.HTTPErrorHandler
+	Check(engine *echo.Echo) error
+}
+
+// serveAPIs mounts the apis on the engine, beside what it already serves, and starts a real server on it.
+// Each api is checked once all of them are mounted.
+func serveAPIs(t *testing.T, engine *echo.Echo, apis ...mountable) *httptest.Server {
+	t.Helper()
+
+	for _, api := range apis {
+		if err := api.Register(engine); err != nil {
+			t.Fatal(err)
+		}
+
+		engine.HTTPErrorHandler = api.ErrorHandler(engine.HTTPErrorHandler)
 	}
 
-	engine.HTTPErrorHandler = api.ErrorHandler(engine.HTTPErrorHandler)
-
-	if err := api.Check(engine); err != nil {
-		t.Fatal(err)
+	for _, api := range apis {
+		if err := api.Check(engine); err != nil {
+			t.Fatal(err)
+		}
 	}
 
 	server := httptest.NewServer(engine)
@@ -206,10 +233,22 @@ func createHeaders() http.Header {
 func post(t *testing.T, server *httptest.Server, path string, headers http.Header, body string) answer {
 	t.Helper()
 
+	return send(t, server, http.MethodPost, path, headers, strings.NewReader(body))
+}
+
+func get(t *testing.T, server *httptest.Server, path string, headers http.Header) answer {
+	t.Helper()
+
+	return send(t, server, http.MethodGet, path, headers, http.NoBody)
+}
+
+func send(t *testing.T, server *httptest.Server, method, path string, headers http.Header, body io.Reader) answer {
+	t.Helper()
+
 	ctx, cancel := context.WithTimeout(t.Context(), serverTimeLimit)
 	defer cancel()
 
-	request, err := http.NewRequestWithContext(ctx, http.MethodPost, server.URL+path, strings.NewReader(body))
+	request, err := http.NewRequestWithContext(ctx, method, server.URL+path, body)
 	if err != nil {
 		t.Fatal(err)
 	}
