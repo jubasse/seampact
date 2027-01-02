@@ -18,6 +18,9 @@ sym	crates/target-testing/src/agreement.rs	left_out_reason	function	private		Why
 sym	crates/target-testing/src/agreement.rs	remove_what_is_left_out	function	private		
 sym	crates/target-testing/src/agreement.rs	table_rows	function	pub		The rows of the agreement table for the readers of a server.
 sym	crates/target-testing/src/agreement.rs	wide_members	function	private		The optional text members that make a schema wide.
+file	crates/target-testing/src/committed_go_files.rs	Generated Go files committed for a module to compile, held to what a crate writes.
+sym	crates/target-testing/src/committed_go_files.rs	CommittedGoFiles	struct	pub		The committed Go files one crate writes.
+sym	crates/target-testing/src/committed_go_files.rs	CommittedGoFiles.assert_committed	method	pub		Compares the committed file at `path` with the Go `file` below its header; writes it instead when the environment asks for it.
 file	crates/target-testing/src/every_form.rs	The reference contract with every form a server module writes, and the edits of an IR document it is made with.
 sym	crates/target-testing/src/every_form.rs	LONGEST_ERROR_CODE	constant	private		Past the length at which each statement about an error breaks.
 sym	crates/target-testing/src/every_form.rs	LONGEST_OPERATION_NAME	constant	private		Past the length at which each statement of a reader breaks.
@@ -59,6 +62,7 @@ sym	crates/target-testing/src/lib.rs	REFERENCE_IR_DIRECTORY	constant	private		Th
 sym	crates/target-testing/src/lib.rs	TestResult	typedef	pub		The result of a test or a test helper: any failure ends the test with its message.
 sym	crates/target-testing/src/lib.rs	agreement	module	pub		
 sym	crates/target-testing/src/lib.rs	client_link	function	pub		A link to the fetch client written at `../client`, in the `error_style` (`result` or `throw`).
+sym	crates/target-testing/src/lib.rs	committed_go_files	module	private		
 sym	crates/target-testing/src/lib.rs	every_form	module	private		
 sym	crates/target-testing/src/lib.rs	file_text	function	pub		The contents of the generated file at `path`.
 sym	crates/target-testing/src/lib.rs	golden_ir	function	pub		The recorded IR of the contract `api` of the golden set `set` (`pack-hal`, for example).
@@ -67,6 +71,7 @@ sym	crates/target-testing/src/lib.rs	json_items_at_mut	function	pub		The array a
 sym	crates/target-testing/src/lib.rs	module_reference	function	pub	8	The reference of a link descriptor to the `export` of `module`.
 sym	crates/target-testing/src/lib.rs	operation_index	function	pub		The index of the operation `operation_id` in the IR document's `operations`.
 sym	crates/target-testing/src/lib.rs	operation_named	function	pub		The operation `id` of `ir`.
+sym	crates/target-testing/src/lib.rs	reference_api_names	function	pub		The names of the apis the reference contract has, sorted.
 sym	crates/target-testing/src/lib.rs	reference_ir	function	pub		The reference contract `api` (`tasks`, for example), as a decoded IR.
 sym	crates/target-testing/src/lib.rs	reference_ir_with	function	pub	2	The reference contract `api` (`tasks`, for example) after `edit`, as a decoded IR.
 sym	crates/target-testing/src/lib.rs	refusals_of	function	pub		The refusals of a target that refused the IR.

@@ -28,7 +28,7 @@ sym	crates/target/src/artefacts.rs	is_switchable_id	function	private	2
 sym	crates/target/src/artefacts.rs	problems_of	function	private	2	
 sym	crates/target/src/artefacts.rs	refuse_undeclared_artefacts	function	pub		One `artefact.unknown` refusal per requested id the target does not declare.
 file	crates/target/src/code_language.rs	The languages the native families generate.
-sym	crates/target/src/code_language.rs	CodeLanguage	enum	pub		A language a native family generates and the code model prints.
+sym	crates/target/src/code_language.rs	CodeLanguage	enum	pub		A language a native family generates; the code model prints each but Go.
 sym	crates/target/src/code_language.rs	CodeLanguage.display_name	method	pub		The language as a message writes it.
 file	crates/target/src/compatibility.rs	The per-target capability data of `spec/compatibility`: tested framework majors, libraries, validator and client styles, the first-party ...
 sym	crates/target/src/compatibility.rs	CompatibilityError	enum	pub		Why the compatibility data cannot be read, or holds no record a caller asked for.
@@ -203,6 +203,7 @@ sym	crates/target/src/generator.rs	GenerateRequest.with_native_docs_document	met
 sym	crates/target/src/generator.rs	GenerateRequest.with_needs	method	pub		With the target's needs, styles read.
 sym	crates/target/src/generator.rs	GenerateRequest.with_options	method	pub		With the entry's raw options; absent options read as `{}`.
 sym	crates/target/src/generator.rs	GenerateRequest.with_output_namespace	method	pub		With the namespace the language's project file gives the entry's output directory (the PSR-4 entries of `composer.json` for PHP); set for...
+sym	crates/target/src/generator.rs	GenerateRequest.with_output_path_below_module	method	pub		The output directory below the module of a Go app.
 sym	crates/target/src/generator.rs	Generated	struct	pub		What a generator answers when it writes.
 sym	crates/target/src/generator.rs	GeneratedFile	struct	pub		One file a generator writes; the writer checks the path.
 sym	crates/target/src/generator.rs	Generator	interface	pub		What the registry holds and the run planning calls: the erased `Target` of `define-target.ts`.
@@ -418,7 +419,7 @@ sym	crates/target/src/refusal_code.rs	WRITER_MANIFEST_OTHER_OWNER	constant	pub		
 sym	crates/target/src/refusal_code.rs	WRITER_PATH_OUTSIDE	constant	pub		A generated path that leaves the output directory.
 file	crates/target/src/registry.rs	The generators of a build and the lookup of a `use` string.
 sym	crates/target/src/registry.rs	EXEC_USE	constant	pub		The `use` string of an entry run by the external generator protocol.
-sym	crates/target/src/registry.rs	FIRST_PARTY_TARGETS	constant	pub		Every first-party target of ADR 0031 "Target ids": the TypeScript targets and `axum`, then the PHP, JVM and Python generators; a short id...
+sym	crates/target/src/registry.rs	FIRST_PARTY_TARGETS	constant	pub		Every first-party target of ADR 0031 "Target ids": the TypeScript targets, `axum` and `echo`, then the PHP, JVM and Python generators; a ...
 sym	crates/target/src/registry.rs	FirstPartyTarget	struct	pub		A first-party short id and its 1.x `use` strings, whether or not this build has its generator.
 sym	crates/target/src/registry.rs	Registry	struct	pub		The generators of a build, scanned by short id; nothing runs before a lookup.
 sym	crates/target/src/registry.rs	Registry.fmt	method	public	2	

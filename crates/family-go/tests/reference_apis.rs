@@ -5,16 +5,11 @@ mod familytest;
 mod printed_package;
 
 use std::collections::BTreeMap;
-use std::fs;
 
 use seampact_family_go::ServerPackage;
 use seampact_target::Refusal;
-use seampact_target_testing::{TestResult, reference_ir};
+use seampact_target_testing::{TestResult, reference_api_names, reference_ir};
 
-const REFERENCE_DIRECTORY: &str = concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/../../fixtures/golden/reference"
-);
 const GENERATED_PACKAGES: &str = "github.com/jubasse/seampact/go/familytest/generated/reference";
 
 /// What the family refuses of each api, as `operation: code`; an api with nothing here is served whole.
@@ -49,24 +44,6 @@ const REFUSED: [(&str, &[&str]); 9] = [
     ("tasksSplitSort", &["api: paging.sort.style.unsupported"]),
 ];
 
-/// The names of the apis the reference contract has.
-fn reference_apis() -> TestResult<Vec<String>> {
-    let mut apis = Vec::new();
-
-    for entry in fs::read_dir(REFERENCE_DIRECTORY)? {
-        let name = entry?.file_name();
-        let name = name.to_str().ok_or("a file name is no text")?;
-
-        if let Some(api) = name.strip_suffix(".ir.json") {
-            apis.push(api.to_owned());
-        }
-    }
-
-    apis.sort_unstable();
-
-    Ok(apis)
-}
-
 /// Each refusal as `operation: code`, sorted; one of the api itself has `api` for its operation.
 fn operation_codes(refusals: &[Refusal]) -> Vec<String> {
     let mut codes: Vec<String> = refusals
@@ -98,7 +75,7 @@ fn each_reference_api_is_served_whole_or_refused_operation_by_operation() -> Tes
         .collect();
     let mut refused = BTreeMap::new();
 
-    for api in reference_apis()? {
+    for api in reference_api_names()? {
         let package = api.to_lowercase();
         let schemas_path = format!("{GENERATED_PACKAGES}/{package}/schemas");
         let (files, refusals) = printed_package::printed(

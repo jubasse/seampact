@@ -139,6 +139,15 @@ pub const OPTIONS_FRAMEWORK_ETAG_INVALID: &str = "options.frameworkEtag.invalid"
 /// The `catchAll` option is not a boolean.
 pub const OPTIONS_CATCH_ALL_INVALID: &str = "options.catchAll.invalid";
 
+/// `catchAll` is set, but the target cannot leave, or take, the unknown paths as it says.
+pub const OPTIONS_CATCH_ALL_UNSUPPORTED: &str = "options.catchAll.unsupported";
+
+/// `responses` is set, but the target checks no reply as it says.
+pub const OPTIONS_RESPONSES_UNSUPPORTED: &str = "options.responses.unsupported";
+
+/// `bodyValidation` is set, but the target checks no reply as it says.
+pub const OPTIONS_BODY_VALIDATION_UNSUPPORTED: &str = "options.bodyValidation.unsupported";
+
 /// The `handlers` option of a native target is something else than `perResource`.
 pub const OPTIONS_HANDLERS_UNSUPPORTED: &str = "options.handlers.unsupported";
 
@@ -202,4 +211,7 @@ pub const ALL: &[&str] = &[
     OPTIONS_BODY_VALIDATION_INVALID,
     OPTIONS_FRAMEWORK_ETAG_INVALID,
     OPTIONS_CATCH_ALL_INVALID,
+    OPTIONS_CATCH_ALL_UNSUPPORTED,
+    OPTIONS_RESPONSES_UNSUPPORTED,
+    OPTIONS_BODY_VALIDATION_UNSUPPORTED,
 ];

@@ -126,7 +126,7 @@ impl<'run> ContractTables<'_, 'run> {
             return Ok(());
         };
         let stem = names.stem().to_owned();
-        let name = format!("operation{stem}");
+        let name = names.operation_value();
         let version = self.version_header(operation, at);
         let idempotency = self.idempotency(operation, at);
         let read_headers: Vec<&str> = [&version, &idempotency]

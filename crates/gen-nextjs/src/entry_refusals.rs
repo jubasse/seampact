@@ -4,6 +4,7 @@
 
 use seampact_family_node_server::PlacementEntry;
 use seampact_plan::mounted_base_paths;
+use seampact_plan::refusal_code::OPTIONS_CATCH_ALL_UNSUPPORTED;
 use seampact_target::{AskedRouteCheck, Refusal};
 
 use crate::refusal_code;
@@ -60,7 +61,7 @@ fn catch_all_refusals(entry: &PlacementEntry<'_>) -> Vec<Refusal> {
     }
 
     vec![Refusal::new(
-        refusal_code::OPTIONS_CATCH_ALL_UNSUPPORTED,
+        OPTIONS_CATCH_ALL_UNSUPPORTED,
         "The entry sets 'catchAll: false', but on Next.js the api's catch-all route file is its only route: no app route could serve a path it leaves.",
         "Remove 'catchAll' or set it to true.",
     )]

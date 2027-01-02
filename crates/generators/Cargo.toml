@@ -17,6 +17,7 @@ seampact-gen-axum.workspace = true
 seampact-gen-class-validator.workspace = true
 seampact-gen-fetch.workspace = true
 seampact-gen-drf.workspace = true
+seampact-gen-echo.workspace = true
 seampact-gen-fastapi.workspace = true
 seampact-gen-fastify.workspace = true
 seampact-gen-laravel.workspace = true

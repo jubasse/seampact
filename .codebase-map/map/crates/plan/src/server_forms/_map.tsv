@@ -24,12 +24,13 @@ sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_OFF_DESCRIPTION
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_OFF_FORM	constant	private		
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_WARN_DESCRIPTION	constant	private		
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	HOOKS_WARN_FORM	constant	private		
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	NATIVE_ACCESS_DESCRIPTION	constant	pub		How a target with no wording of its own names the switch [`refuse_native_access`] refuses.
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	NATIVE_ACCESS_FORM	constant	private		
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_boot_check_off	function	pub		Refuses `bootCheck: false` as a form that waits for a consumer.
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_hooks_level	function	private	3	
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_hooks_off	function	pub		Refuses `bootCheck.hooks: off` as a form that waits for a consumer.
 sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_hooks_warn	function	pub		Refuses `bootCheck.hooks: warn` as a form that waits for a consumer.
-sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_native_access	function	pub		Refuses native access, `accessHooks: false`, as a form that waits for a consumer; the target words the switch in `description`.
+sym	crates/plan/src/server_forms/hook_artefact_refusals.rs	refuse_native_access	function	pub	2	Refuses native access, `accessHooks: false`, as a form that waits for a consumer; the target words the switch in `description`.
 file	crates/plan/src/server_forms/integer_step.rs	The exact integer step of a `multipleOf` on an integer, as a 64-bit integer (`IntegerStep.php`).
 sym	crates/plan/src/server_forms/integer_step.rs	FACTORS_OF_TEN	constant	private		The prime factors of 10: the only ones `gcd(p, 10^d)` can hold.
 sym	crates/plan/src/server_forms/integer_step.rs	MAX_INT_DIGITS	constant	private		Up to 18 digits always fit a 64-bit integer.

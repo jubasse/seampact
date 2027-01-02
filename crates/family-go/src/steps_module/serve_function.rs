@@ -15,6 +15,43 @@ use crate::steps_module::restrict_method::AskedInput;
 
 pub(super) const INPUT: &str = "input";
 
+/// A parameter of a serve function beyond those every operation has.
+struct ExtraParameter {
+    name: &'static str,
+    type_text: &'static str,
+}
+
+/// The parameters an operation's serve function takes after `c`, `x`, `handlers` and `hooks`: the
+/// store of an operation that claims an idempotency key, then the rules of one the app may set
+/// rules for.
+fn extra_parameters(operation: &Operation, names: &OperationNames) -> Vec<ExtraParameter> {
+    let store = claimed_idempotency(operation).map(|_| ExtraParameter {
+        name: "store",
+        type_text: "seampact.IdempotencyStore",
+    });
+    let rules = names.input_rules.as_ref().map(|_| ExtraParameter {
+        name: "rules",
+        type_text: INPUT_RULES_TYPE,
+    });
+
+    store.into_iter().chain(rules).collect()
+}
+
+/// The call of the function that serves `operation`, over variables named as its parameters are:
+/// `serve<Method>(c, x, handlers, hooks[, store][, rules])`.
+#[must_use]
+pub fn serve_call(operation: &Operation, names: &OperationNames) -> String {
+    let mut arguments = vec!["c", "x", "handlers", "hooks"];
+
+    arguments.extend(
+        extra_parameters(operation, names)
+            .iter()
+            .map(|parameter| parameter.name),
+    );
+
+    format!("serve{}({})", names.method, arguments.join(", "))
+}
+
 /// Writes the function `seampact.Serve` runs for `operation`, whose handler `interface` holds.
 pub(super) fn write_serve_function(
     operation: &Operation,
@@ -27,7 +64,6 @@ pub(super) fn write_serve_function(
 ) {
     let id = &operation.id;
     let is_claimed = claimed_idempotency(operation).is_some();
-    let has_rules = names.input_rules.is_some();
     let mut arguments = vec![
         format!("c {}", framework.context_type),
         "x *seampact.Exchange".to_owned(),
@@ -35,13 +71,11 @@ pub(super) fn write_serve_function(
         format!("hooks {HOOKS_INTERFACE}"),
     ];
 
-    if is_claimed {
-        arguments.push("store seampact.IdempotencyStore".to_owned());
-    }
-
-    if has_rules {
-        arguments.push(format!("rules {INPUT_RULES_TYPE}"));
-    }
+    arguments.extend(
+        extra_parameters(operation, names)
+            .iter()
+            .map(|parameter| format!("{} {}", parameter.name, parameter.type_text)),
+    );
 
     imports.standard("errors");
     writer.blank_line();
@@ -71,7 +105,7 @@ pub(super) fn write_serve_function(
                 body.blank_line();
             }
 
-            if has_rules {
+            if names.input_rules.is_some() {
                 write_step(body, &format!("{INPUT}.applyRules(x, rules)"));
             }
 

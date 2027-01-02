@@ -228,6 +228,56 @@ file	crates/cli-config/src/framework_route_entry.rs	A server route outside the c
 sym	crates/cli-config/src/framework_route_entry.rs	FrameworkRouteEntry	struct	pub		A path or pattern, for one method or every method, with its reason.
 sym	crates/cli-config/src/framework_route_entry.rs	HttpMethod	enum	pub		The HTTP methods a framework route entry names.
 sym	crates/cli-config/src/framework_route_entry.rs	HttpMethod.as_str	method	pub		The method as the config and the generators write it: upper case.
+file	crates/cli-config/src/go_compatibility.rs	The checks of the Go entries against what the `go.mod` that covers their output directory requires.
+sym	crates/cli-config/src/go_compatibility.rs	CORE_MODULE	constant	private		The module of the core of the runtime, which generated code imports beside its adapter.
+sym	crates/cli-config/src/go_compatibility.rs	adapter_of	function	private		The adapter module the code of `target` imports, when it generates Go.
+sym	crates/cli-config/src/go_compatibility.rs	check_go_entries	function	pub(crate)		The refusal of the runtime of each Go entry of `targets` whose app does not build on it.
+sym	crates/cli-config/src/go_compatibility.rs	runtime_problem	function	private	2	
+file	crates/cli-config/src/go_module.rs	The `go.mod` that covers a directory, with the `go.work` that uses it, read as text: no `go` command is run.
+sym	crates/cli-config/src/go_module.rs	BLOCK_COMMENT_START	constant	private		What opens the comment form go refuses in its files.
+sym	crates/cli-config/src/go_module.rs	BLOCK_END	constant	private		
+sym	crates/cli-config/src/go_module.rs	BLOCK_START	constant	private		
+sym	crates/cli-config/src/go_module.rs	Directive	struct	private		One line of a file, with the verb of the block that holds it.
+sym	crates/cli-config/src/go_module.rs	Directive.fmt	method	public	3	
+sym	crates/cli-config/src/go_module.rs	GoModule	struct	pub		The Go module that covers a directory.
+sym	crates/cli-config/src/go_module.rs	GoModule.covering	method	pub		The module of the nearest `go.mod` at or above `directory`, which need not exist; `None` without one.
+sym	crates/cli-config/src/go_module.rs	GoModule.directory	method	pub	9	The directory of the `go.mod`.
+sym	crates/cli-config/src/go_module.rs	GoModule.ignore_line_of	method	pub		The path of the `ignore` line that covers `path_below_module`, written with `/` from the directory of the `go.mod`, which `./...` then sk...
+sym	crates/cli-config/src/go_module.rs	GoModule.of	method	private	14	
+sym	crates/cli-config/src/go_module.rs	GoModule.path	method	pub	3	The path the `module` line writes, which every import path of the module starts with.
+sym	crates/cli-config/src/go_module.rs	GoModule.version_of	method	pub		The version, without its `v`, that the module builds `module` at: the one of the directory its `go.work` uses, else the required one, its...
+sym	crates/cli-config/src/go_module.rs	GoModuleError	struct	pub		A `go.mod`, or a file it leads to, that cannot be read.
+sym	crates/cli-config/src/go_module.rs	IGNORE_VERB	constant	private		
+sym	crates/cli-config/src/go_module.rs	MODULE_FILE	constant	private		
+sym	crates/cli-config/src/go_module.rs	MODULE_VERB	constant	private		
+sym	crates/cli-config/src/go_module.rs	PUNCTUATION	constant	private		The characters go reads as a word of their own, with or without a space around them.
+sym	crates/cli-config/src/go_module.rs	REPLACE_ARROW	constant	private		
+sym	crates/cli-config/src/go_module.rs	REPLACE_VERB	constant	private		
+sym	crates/cli-config/src/go_module.rs	REQUIRE_VERB	constant	private		
+sym	crates/cli-config/src/go_module.rs	Replace	struct	private	3	A `replace`, of every version of `module` or of one.
+sym	crates/cli-config/src/go_module.rs	Replacement	enum	private	2	
+sym	crates/cli-config/src/go_module.rs	USE_VERB	constant	private		
+sym	crates/cli-config/src/go_module.rs	VERSION_DECLARATION	constant	private		
+sym	crates/cli-config/src/go_module.rs	VERSION_FILE	constant	private		The file of a runtime module that declares its version, and the start of the line that does.
+sym	crates/cli-config/src/go_module.rs	WORKSPACE_FILE	constant	private		
+sym	crates/cli-config/src/go_module.rs	Workspace	struct	private	2	The `go.work` that uses the module: the directories it uses and what it replaces.
+sym	crates/cli-config/src/go_module.rs	Workspace.directory_of	method	private	2	The used directory whose `go.mod` names `module`.
+sym	crates/cli-config/src/go_module.rs	Workspace.of	method	private	22	
+sym	crates/cli-config/src/go_module.rs	Workspace.using	method	private	2	The nearest `go.work` at or above `module_directory`, when it uses that directory: the `go` command refuses to build a module its workspa...
+sym	crates/cli-config/src/go_module.rs	between_slashes	function	private	4	`path` with one `/` at each end, so that a search matches whole elements.
+sym	crates/cli-config/src/go_module.rs	declared_version	function	private	3	
+sym	crates/cli-config/src/go_module.rs	directives_of	function	private	2	
+sym	crates/cli-config/src/go_module.rs	is_file_path	function	private	2	Whether the right side of a `replace` is a directory, as the `go` command tells it.
+sym	crates/cli-config/src/go_module.rs	module_path_of	function	private	3	
+sym	crates/cli-config/src/go_module.rs	plain_word	function	private	2	The word that starts `rest` and what follows it, which a space, a punctuation or a comment ends.
+sym	crates/cli-config/src/go_module.rs	quoted_word	function	private	2	The text between the `quote` that starts `rest` and the one that closes it, and what follows.
+sym	crates/cli-config/src/go_module.rs	read_directives	function	private	4	The directives of `file`, `None` when it does not exist.
+sym	crates/cli-config/src/go_module.rs	read_replace	function	private	3	The `replace` of `directive`, in the file `file` of `directory`.
+sym	crates/cli-config/src/go_module.rs	release_of	function	private	3	
+sym	crates/cli-config/src/go_module.rs	replace_of	function	private		The `replace` written with `arguments` in a file of `directory`.
+sym	crates/cli-config/src/go_module.rs	replacement_of	function	private	3	The replacement of `module` required at `required`: the one of that version, else of every.
+sym	crates/cli-config/src/go_module.rs	tokens_of	function	private	2	The words of one line, without its comment and the quotes of a quoted word.
+sym	crates/cli-config/src/go_module.rs	unreadable	function	private	9	
 file	crates/cli-config/src/installed_modules.rs	The installed versions a build tool or the Python launcher hands over (`--installed <coordinates>=<version>`): only the build resolves th...
 sym	crates/cli-config/src/installed_modules.rs	InstalledModule	enum	pub		What one value of `--installed` names.
 sym	crates/cli-config/src/installed_modules.rs	InstalledModule.coordinates	method	private	9	
@@ -252,6 +302,7 @@ sym	crates/cli-config/src/installed_modules.rs	PythonDistribution.name	method	pu
 sym	crates/cli-config/src/installed_modules.rs	listed_coordinates	function	pub(crate)		The coordinates of every JVM module, as a message lists them.
 sym	crates/cli-config/src/installed_modules.rs	offered_coordinates	function	private		The coordinates a refusal of the unknown `coordinates` offers: those of its ecosystem.
 file	crates/cli-config/src/installed_runtime.rs	The refusals of the runtime package an app installed for the code of a native target, in the words every ecosystem shares.
+sym	crates/cli-config/src/installed_runtime.rs	UNREADABLE_CODE	constant	pub(crate)		The code of an installed runtime whose version cannot be read.
 sym	crates/cli-config/src/installed_runtime.rs	generator_of	function	private	3	
 sym	crates/cli-config/src/installed_runtime.rs	runtime_missing_problem	function	pub(crate)		The refusal of a run whose app does not install `runtime`, which `install` adds.
 sym	crates/cli-config/src/installed_runtime.rs	runtime_version_problem	function	pub(crate)		The refusal of the installed `version` of `runtime`, `None` when it serves the code `target` generates.
@@ -304,6 +355,8 @@ sym	crates/cli-config/src/lib.rs	document_plan	module	private
 sym	crates/cli-config/src/lib.rs	error	module	private		
 sym	crates/cli-config/src/lib.rs	find_root_config	module	private		
 sym	crates/cli-config/src/lib.rs	framework_route_entry	module	private		
+sym	crates/cli-config/src/lib.rs	go_compatibility	module	private		
+sym	crates/cli-config/src/lib.rs	go_module	module	private		
 sym	crates/cli-config/src/lib.rs	installed_modules	module	private		
 sym	crates/cli-config/src/lib.rs	installed_runtime	module	private		
 sym	crates/cli-config/src/lib.rs	installed_version	module	private		
@@ -382,7 +435,6 @@ file	crates/cli-config/src/php_compatibility.rs	The checks of an app's PHP entri
 sym	crates/cli-config/src/php_compatibility.rs	RUNTIME_VERSION_DECLARATION	constant	private		What precedes the version on the line declaring it, as the release stamps it.
 sym	crates/cli-config/src/php_compatibility.rs	RUNTIME_VERSION_FILE	constant	private		The file of `seampact/codegen` that declares the runtime's version, which the boot check of the generated code compares with (ADR 0025 "V...
 sym	crates/cli-config/src/php_compatibility.rs	SHARED_RUNTIME_PACKAGE	constant	private		The package every PHP target's runtime requires, whose constant versions them all.
-sym	crates/cli-config/src/php_compatibility.rs	UNREADABLE_CODE	constant	private		
 sym	crates/cli-config/src/php_compatibility.rs	UNRESOLVED_CODE	constant	private		
 sym	crates/cli-config/src/php_compatibility.rs	check_php_entries	function	pub(crate)		Checks the PHP entries of `targets`.
 sym	crates/cli-config/src/php_compatibility.rs	check_php_framework	function	private	2	

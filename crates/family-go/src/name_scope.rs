@@ -2,18 +2,12 @@
 
 use std::collections::HashMap;
 
+use crate::refusal_code::{NAME_COLLISION, NAME_INVALID, NAME_SEGMENT_MISSING};
 use seampact_diagnostics::InternalError;
 use seampact_ir::Name as IrName;
 use seampact_naming::{IdentifierOptions, Language, Name, Role, identifier};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure};
-
-/// The refusal code of two items of one scope that give one Go name.
-pub(crate) const COLLISION_CODE: &str = "name.collision";
-/// The refusal code of a name with no word to write an identifier from.
-const NO_SEGMENT_CODE: &str = "name.segment.missing";
-/// The refusal code of a name ADR 0007 builds no identifier from.
-const INVALID_CODE: &str = "name.invalid";
 
 /// The names of a package or a struct, each with what took it. Go has one scope for the types and the constants of a
 /// package.
@@ -39,7 +33,7 @@ impl NameScope {
     ) {
         if let Some(earlier) = self.taken.get(written) {
             refusals.add(
-                COLLISION_CODE,
+                NAME_COLLISION,
                 format!(
                     "The {} at {} and the {kind} at {} both give the Go name '{written}'.",
                     earlier.kind,
@@ -88,7 +82,7 @@ pub(crate) fn planned_identifier(
         Ok(written) => written,
         Err(error) => {
             refusals.inconsistent(
-                INVALID_CODE,
+                NAME_INVALID,
                 &format!("The name is not one ADR 0007 builds an identifier from ({error})"),
                 at,
             );
@@ -128,7 +122,7 @@ pub(crate) fn status_identifier(
 ) -> Result<Option<String>, TargetFailure> {
     if name.segments.is_empty() {
         refusals.inconsistent(
-            NO_SEGMENT_CODE,
+            NAME_SEGMENT_MISSING,
             &format!("The {kind} '{wire_name}' has no name segment"),
             at,
         );

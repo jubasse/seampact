@@ -1,0 +1,37 @@
+dir	crates/gen-echo/src		The `echo` target: per api one Go package of the app, who...
+file	crates/gen-echo/src/api_module.rs	The file of what the app calls: `Options`, `API`, `New` and the route of each operation.
+sym	crates/gen-echo/src/api_module.rs	ADAPTER_PACKAGE	constant	pub(crate)		The import path of the adapter, whose version `New` checks beside that of the runtime.
+sym	crates/gen-echo/src/api_module.rs	STEPS_SIGNATURE	constant	private		
+sym	crates/gen-echo/src/api_module.rs	api_module	function	pub(crate)		The file `api.go` of the package `package`.
+sym	crates/gen-echo/src/api_module.rs	field	function	private		
+sym	crates/gen-echo/src/api_module.rs	write_new	function	private	2	
+sym	crates/gen-echo/src/api_module.rs	write_routes	function	private	2	Writes `routes`, which binds each operation to the function that serves it.
+sym	crates/gen-echo/src/api_module.rs	write_types	function	private	2	
+file	crates/gen-echo/src/generate.rs	The files of one api: those of `seampact-family-go`, and `api.go`.
+sym	crates/gen-echo/src/generate.rs	ECHO_PACKAGE	constant	pub(crate)	2	The import path of echo, of the major the adapter serves.
+sym	crates/gen-echo/src/generate.rs	FRAMEWORK	constant	private		
+sym	crates/gen-echo/src/generate.rs	WRAPPERS	constant	private		What the app installs where another server has `catchAll`, as Go writes it.
+sym	crates/gen-echo/src/generate.rs	generate_echo	function	pub(crate)		Writes the files of the entry, sorted by path.
+file	crates/gen-echo/src/lib.rs	The `echo` target: per api one Go package of the app, whose files `seampact-family-go` writes but for `api.go`, which this crate does.
+sym	crates/gen-echo/src/lib.rs	api_module	module	private		
+sym	crates/gen-echo/src/lib.rs	generate	module	private		
+sym	crates/gen-echo/src/lib.rs	path_refusals	module	private		
+sym	crates/gen-echo/src/lib.rs	target	module	private	2	
+file	crates/gen-echo/src/path_refusals.rs	The path segments echo cannot route as the contract writes them.
+sym	crates/gen-echo/src/path_refusals.rs	LITERAL_DESCRIPTION	constant	private		
+sym	crates/gen-echo/src/path_refusals.rs	MIXED_DESCRIPTION	constant	private		
+sym	crates/gen-echo/src/path_refusals.rs	is_parameter_before_verb	function	private	2	Whether `segment` is one parameter followed by `:` and a text without another one.
+sym	crates/gen-echo/src/path_refusals.rs	refuse_echo_segments	function	pub(crate)		Refuses each operation whose path holds a literal `*`, or mixes a parameter and text echo would read as part of the parameter's name; `{n...
+file	crates/gen-echo/src/target.rs	The `echo` target as the registry holds it.
+sym	crates/gen-echo/src/target.rs	ECHO	variable	pub		The instance the registry holds.
+sym	crates/gen-echo/src/target.rs	ECHO_ARTEFACTS	constant	private		
+sym	crates/gen-echo/src/target.rs	ECHO_BOOT_CHECKS	constant	private		
+sym	crates/gen-echo/src/target.rs	ECHO_ID	constant	pub(crate)		The target's short id.
+sym	crates/gen-echo/src/target.rs	ECHO_METADATA	variable	private		
+sym	crates/gen-echo/src/target.rs	EchoServer	struct	pub		The `echo` target: it reads the IR alone and writes one package per api.
+sym	crates/gen-echo/src/target.rs	EchoServer.Options	typedef	public		
+sym	crates/gen-echo/src/target.rs	EchoServer.generate	method	public	2	
+sym	crates/gen-echo/src/target.rs	EchoServer.metadata	method	public		
+sym	crates/gen-echo/src/target.rs	EchoServer.parse_options	method	public		
+sym	crates/gen-echo/src/target.rs	FRAMEWORK_DOCS_OFF_FIX	constant	private		
+sym	crates/gen-echo/src/target.rs	KINDS	constant	private		The declaration kinds the target reads.

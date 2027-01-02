@@ -163,7 +163,8 @@ fn generate_api(
         .with_import_specifiers(style)
         .with_native_docs_document(native_docs.as_ref())
         .with_installed_runtimes(&consumer.installed_runtimes)
-        .with_output_namespace(planned_api.output_namespace.as_deref());
+        .with_output_namespace(planned_api.output_namespace.as_deref())
+        .with_output_path_below_module(planned_api.output_path_below_module.as_deref());
 
     let generated = match consumer.target.generate(&request) {
         Ok(generated) => generated,

@@ -1,6 +1,7 @@
 //! Where the package of an api goes: its name, and the output path the `go` command must not skip (ADR 0032 "The
 //! generated tree").
 
+use crate::refusal_code::{OUT_PACKAGE_UNSUPPORTED, PACKAGE_NAME_UNSUPPORTED};
 use seampact_diagnostics::InternalError;
 use seampact_ir::ContractIr;
 use seampact_json::JsonObject;
@@ -8,12 +9,8 @@ use seampact_naming::{Language, Role, is_reserved};
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{IrLocation, TargetFailure, refusal_code};
 
-const PACKAGE_OPTION: &str = "package";
+pub(crate) const PACKAGE_OPTION: &str = "package";
 const OUT_OPTION: &str = "out";
-/// The refusal code of a name no Go package takes.
-const NAME_CODE: &str = "package.name.unsupported";
-/// The refusal code of an output path `./...` skips.
-const OUTPUT_CODE: &str = "out.package.unsupported";
 
 /// The name of the package of the api of `ir`: the option `package`, else the api's segments joined. None when it is
 /// refused.
@@ -50,7 +47,7 @@ pub fn package_name(
 
     if is_keyword || !is_package_identifier(&name) {
         refusals.add(
-            NAME_CODE,
+            PACKAGE_NAME_UNSUPPORTED,
             format!(
                 "'{name}' is no name of a Go package: it is a keyword, `main`, `_`, or not letters, digits and `_` after a first letter or `_`."
             ),
@@ -89,7 +86,7 @@ pub fn refuse_skipped_output_path(path_below_module: &str, refusals: &mut Refusa
     };
 
     refusals.add(
-        OUTPUT_CODE,
+        OUT_PACKAGE_UNSUPPORTED,
         format!(
             "The output path '{path_below_module}' holds '{element}', which `go vet ./...` and `go test ./...` skip."
         ),

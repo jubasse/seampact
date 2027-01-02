@@ -202,7 +202,10 @@ fn directories_of(directories: &JsonValue) -> Vec<&str> {
     }
 }
 
-fn segments_below<'path>(root: &Utf8Path, directory: &'path Utf8Path) -> Vec<&'path str> {
+pub(crate) fn segments_below<'path>(
+    root: &Utf8Path,
+    directory: &'path Utf8Path,
+) -> Vec<&'path str> {
     let Ok(below) = directory.strip_prefix(root) else {
         return Vec::new();
     };

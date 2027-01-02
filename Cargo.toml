@@ -41,6 +41,7 @@ seampact-gen-adonis = { path = "crates/gen-adonis", version = "=0.1.0-rc.1" }
 seampact-gen-angular = { path = "crates/gen-angular", version = "=0.1.0-rc.1" }
 seampact-gen-api-platform = { path = "crates/gen-api-platform", version = "=0.1.0-rc.1" }
 seampact-gen-axum = { path = "crates/gen-axum", version = "=0.1.0-rc.1" }
+seampact-gen-echo = { path = "crates/gen-echo", version = "=0.1.0-rc.1" }
 seampact-gen-class-validator = { path = "crates/gen-class-validator", version = "=0.1.0-rc.1" }
 seampact-gen-fetch = { path = "crates/gen-fetch", version = "=0.1.0-rc.1" }
 seampact-gen-drf = { path = "crates/gen-drf", version = "=0.1.0-rc.1" }

@@ -18,6 +18,7 @@ mod filter_operations;
 mod framework_docs;
 mod framework_route_check;
 mod generated_output;
+mod go_import_path;
 mod import_specifier_styles;
 mod in_app;
 mod link_set;

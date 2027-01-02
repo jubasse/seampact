@@ -1,6 +1,6 @@
 //! The languages the native families generate.
 
-/// A language a native family generates and the code model prints.
+/// A language a native family generates; the code model prints each but Go.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum CodeLanguage {
     /// PHP 8.
@@ -9,6 +9,8 @@ pub enum CodeLanguage {
     Python,
     /// Java 17.
     Java,
+    /// Go, whose family writes its own text.
+    Go,
 }
 
 impl CodeLanguage {
@@ -19,6 +21,7 @@ impl CodeLanguage {
             Self::Php => "PHP",
             Self::Python => "Python",
             Self::Java => "Java",
+            Self::Go => "Go",
         }
     }
 }

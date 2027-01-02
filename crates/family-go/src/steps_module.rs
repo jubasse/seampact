@@ -10,6 +10,8 @@ mod restrict_method;
 mod rule_steps;
 mod serve_function;
 
+pub use serve_function::serve_call;
+
 use std::mem;
 
 use seampact_diagnostics::InternalError;

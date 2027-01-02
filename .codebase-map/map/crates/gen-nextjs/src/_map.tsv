@@ -19,7 +19,6 @@ sym	crates/gen-nextjs/src/next_module.rs	ROUTES_MODULE	constant	private
 sym	crates/gen-nextjs/src/next_module.rs	next_module_source	function	pub		The source of the `next` module; pushes the refusals of the paths and handler names.
 file	crates/gen-nextjs/src/refusal_code.rs	The literal refusal codes of the `nextjs` target, one `const` each, and their list.
 sym	crates/gen-nextjs/src/refusal_code.rs	ALL	constant	pub		Every code of this module, in declaration order.
-sym	crates/gen-nextjs/src/refusal_code.rs	OPTIONS_CATCH_ALL_UNSUPPORTED	constant	pub		The entry sets `catchAll: false`, but the catch-all route file is the api's only route.
 sym	crates/gen-nextjs/src/refusal_code.rs	PATH_BASE_EMPTY_UNSUPPORTED	constant	pub		The api is served under an empty base path, so its catch-all route file would take every page.
 file	crates/gen-nextjs/src/target.rs	The `nextjs` target as the registry holds it: its framework row over the Node server adapter.
 sym	crates/gen-nextjs/src/target.rs	NEXTJS	variable	pub		The Next.js target, the instance the registry holds.

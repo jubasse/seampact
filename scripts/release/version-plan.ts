@@ -6,7 +6,7 @@ import { cargoVersionEdits } from "./cargo-versions.ts";
 import { changesetAccessEdit } from "./changeset-access.ts";
 import { docsVersionEdits } from "./docs-versions.ts";
 import { generatedVersionEdits } from "./generated-versions.ts";
-import { goVersionEdit } from "./go-versions.ts";
+import { goVersionEdits } from "./go-versions.ts";
 import { jvmVersionEdits } from "./jvm-versions.ts";
 import { npmVersionEdits } from "./npm-versions.ts";
 import { packVersionEdits } from "./pack-versions.ts";
@@ -29,7 +29,7 @@ export function releaseVersionEdits(root: string, version: string): VersionEdit[
 export function versionFileEdits(root: string, version: string): VersionEdit[] {
   return [
     ...cargoVersionEdits(root, version),
-    goVersionEdit(root, version),
+    ...goVersionEdits(root, version),
     ...packVersionEdits(root, version),
     ...runtimeVersionEdits(root, version),
     ...jvmVersionEdits(root, version),

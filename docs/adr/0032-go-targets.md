@@ -66,14 +66,16 @@ One package per api, plus its schemas, under the entry's `out`:
 
 ```text
 internal/generated/server/tasks/
-  api.go         New, Register, Check, the error wrappers, Options
+  api.go         New, Register, Check, the error wrappers, Options, the route list
   handlers.go    TasksEndpoints and the other interfaces, Handlers
   hooks.go       Hooks and its request types
   operations.go  inputs, results
   errors.go      one type per error code
   rules.go       InputRules
-  checks.go      step 6, unexported
-  routes.go      the route table and the route helpers
+  contracts.go   what each operation declares to the runtime
+  steps.go       the steps of each operation and the call of its handler
+  reads.go       the decoding of the requests
+  checks.go      the clones and the reply checks
   schemas/schemas.go
 ```
 
@@ -81,7 +83,7 @@ Schemas have their own package because a schema and an operation type may share 
 
 The package name is the api's segments joined in lowercase (`tasks`, `tasksservice`); the option `package` renames it. A name that is a Go keyword, `main`, `_` or no Go identifier, as one that starts with a digit, is refused (`package.name.unsupported`). An app with its own `tasks` package imports this one under an alias.
 
-The `go` command skips directories whose name starts with `_` or `.` in `./...`, so `go vet ./...` and `go test ./...` would never see the default `__generated__` (ADR 0011). A Go entry whose output path holds such an element, or `testdata` or `vendor`, is refused (`out.package.unsupported`); `seampact init` writes `outDir: internal/generated`.
+The `go` command skips directories whose name starts with `_` or `.` in `./...`, so `go vet ./...` and `go test ./...` would never see the default `__generated__` (ADR 0011). A Go entry whose output path holds such an element, or `testdata` or `vendor`, is refused (`out.package.unsupported`), as is one an `ignore` line of `go.mod` covers (`config.go.output-ignored`); `seampact init` writes `outDir: internal/generated`.
 
 Every file starts with the facts of ADR 0015's header in the wording Go tools recognise:
 
@@ -155,7 +157,6 @@ type Options struct {
 	InputRules        InputRules
 	Middleware        func(operation OperationID) []echo.MiddlewareFunc
 	OnUnexpectedError func(c *echo.Context, err error, failure seampact.Failure)
-	ClientAddress     func(c *echo.Context) string
 }
 
 func New(handlers Handlers, hooks Hooks, options Options) (*API, error)
@@ -174,6 +175,8 @@ func (a *API) Check(engine *gin.Engine) error
 func (a *API) NoRoute(next gin.HandlerFunc) gin.HandlerFunc
 func (a *API) NoMethod(next gin.HandlerFunc) gin.HandlerFunc
 ```
+
+`Options` has no field for the client address: nothing reads it, since `generate` refuses a value read from `address`. The field comes with that form, in a minor.
 
 A nil `next` is the framework's own answer. A struct may gain a field in a minor, so apps write keyed literals. An interface the app implements, `IdempotencyStore` first, gains no method inside a major: a new store ability is an optional interface the core looks for. `Handlers` and `Hooks` change with the contract alone.
 
@@ -337,7 +340,7 @@ type IdempotencyStore interface {
 
 - Full mounted paths are registered. `Register` takes the `AddRoute` interface on echo and `Handle` with `BasePath` on gin. The boundary creates no group.
 - Middleware for one operation, such as a timeout or a rate limit, is `Options.Middleware`. `Register` asks it once per operation and places what it returns just outside the boundary of that route, inside the app's and the group's middleware, on the `HEAD` of a `GET` too. It takes a generated `OperationID`, with one constant per operation, so a misspelt constant does not compile. The guide also shows two entries with `operations`.
-- A prefixed group is accepted when its prefix is the start of `mount`, cut at a segment: `e.Group("/api")` serves a contract mounted on `/api`. The rest of each path is registered under it, so the final routes, `Check`, the wrappers, the OpenAPI document and the clients stay the same. gin gives the prefix through `BasePath`. echo's `Group` does not expose it, so the app states it at `RegisterGroup`, which compares it with the path echo returns. Any other prefix, one with a parameter or known only at run time included, is refused, and the message names the `mount` to set: `mount` stays the only source of the path (ADR 0011). `Group.Use` called after `RegisterGroup`, on a group whose prefix is the base path, replaces the api's 404 routes: `Check` refuses that and says to call `Use` first. The guide says that on echo a group with middleware replaces the app's 404 and turns 405 into 404 under its prefix, outside the api's base paths.
+- A prefixed group is accepted when its prefix is the start of `mount`, cut at a segment: `e.Group("/api")` serves a contract mounted on `/api`. The rest of each path is registered under it, so the final routes, `Check`, the wrappers, the OpenAPI document and the clients stay the same. gin gives the prefix through `BasePath`. echo's `Group` does not expose it, so the app states it at `RegisterGroup`, which compares it with the path echo returns. Any other prefix, one with a parameter or known only at run time included, is refused, and the message names the `mount` to set: `mount` stays the only source of the path (ADR 0011). On echo a prefix holding a text that takes two echo routes, its percent-encoded form and its decoded one, such as `a%20b`, is refused by name, since a group has one prefix; a prefix that ends before that text is accepted. `Group.Use` called after `RegisterGroup`, on a group whose prefix is the base path, replaces the api's 404 routes: `Check` refuses that and says to call `Use` first. The guide says that on echo a group with middleware replaces the app's 404 and turns 405 into 404 under its prefix, outside the api's base paths.
 - The raw path is an input the adapter gives to the core, since a framework may normalise the URL first. Every adapter reads it with the core's `ReceivedPath`, never with `URL.EscapedPath()`: beside a byte Go would have encoded, such as `|`, that method encodes the decoded path again, and an encoded slash comes out as a separator. gin matches that decoded path too, so the route it chose proves nothing. The boundary matches it against the contract template and decodes each value itself. When that match and the route the framework ran differ, or a parameter is empty or holds a raw `/`, it answers the `notFound` 404 of ADR 0016. Engine flags such as gin's `UseRawPath` therefore change nothing it accepts.
 - `HEAD` is registered beside each `GET` and runs it, as ADR 0016 says. On echo the explicit route wins over `AutoHandleHEAD`, which changes nothing on a contract route.
 - gin parameters take the contract's names. When two operations differ at a position, the first name serves both. `Register` recovers gin's panic and returns an error with its message, which names the new route and the existing one or its prefix. The app must stop on it, since operations are missing.
@@ -362,6 +365,8 @@ Go compiles a literal that omits a required field. So the generated encoder refu
 The wrappers give the framework's own 404 and 405 the api's format, as the `notFound` 404 of ADR 0016, on paths under the api's base paths only. The contract has no 405. A base path that another api of the app also claims is left to `next`. The wrappers are opt-in: without them the framework's body answers. On gin, a 405 exists only when the app sets `HandleMethodNotAllowed`.
 
 On echo a catch-all of the app, such as `e.GET("/*", page)`, would answer a contract path with its page. So `Register` also adds two routes per base path, `/v1` and `/v1/*`, since the second does not cover the first, with the method `echo.RouteNotFound` and the name `seampact.<api>.notFound`. They go through the given group, so its middleware runs on them. Such a route hides the router's 405 and its answer to `OPTIONS`, so its handler gives them back: on a path that matches a template of an api checked on the engine, a method the contract does not serve gets the 405 with its `Allow`, and `OPTIONS` the 204 with `Allow`, as echo does. Any other path gets the 404, and so does another method on a path of `frameworkRoutes`. Two apis that share a base path may replace each other's routes, without effect.
+
+By default `Check` does not report a catch-all or a parameter that stands in place of a base path, such as `GET /*`, since the api's 404 routes win over it. An operation on the base path itself is the exception: for another method echo goes on past the 404 route, so `GET /*` would answer `GET /v1` beside `POST /v1`, and `Check` asks to list it in `frameworkRoutes` or to remove it.
 
 The echo wrapper acts on a 404 or a 405 only when the router raised it, where `c.RouteInfo().Path` is empty, or when one of these routes did, known by its method and its `seampact.` name together, since an operation may be called `notFound`. The contract's 404 then replaces that 405 too, and the `OPTIONS` answer stays. An app route's own 404 goes to `next`. An api whose base path is `/` cannot stand beside a catch-all: `Check` refuses it as any app route under a base path. `middleware.Static` with `HTML5: true` still turns the 404 into the app's page, and the echo guide gives it a `Skipper` for the base path.
 
@@ -413,9 +418,9 @@ type InputRules struct {
 |---|---|
 | `New` | another runtime version (ADR 0025 "Version guards"), checked first on the core and the adapter; nil handlers or hooks; a missing idempotency store |
 | `Register` | a group whose prefix does not start `mount`; a second call; a route the framework refuses |
-| `Check`, both | an app route under a base path that `frameworkRoutes` does not list; another seampact api's route is none. `artefacts.bootCheck.frameworkRoutes` as `strict` reads every app route, and off reads none |
+| `Check`, both | an app route under a base path that `frameworkRoutes` does not list; another seampact api's route is none, nor, on echo, is a `RouteNotFound` route, such as the two every `Group.Use` adds. `artefacts.bootCheck.frameworkRoutes` as `strict` reads every app route, and off reads none |
 | `Check`, both | a contract route that is not on this engine, naming `Register`: it ran on another engine, or its error was ignored |
-| `Check`, echo | a contract route the app replaced: its `RouteInfo.Name` is no longer `seampact.<api>.<operationId>` |
+| `Check`, echo | any other route in the place of a contract route, one with other parameter names included, since echo keeps the last one added: its `RouteInfo.Name` is not `seampact.<api>.<operationId>`. Refused even with `artefacts.bootCheck.frameworkRoutes` off |
 | `Check`, gin | `RedirectTrailingSlash` or `RedirectFixedPath` true, with the line to write, such as `e.RedirectTrailingSlash = false` |
 
 Either setting redirects `/v1/tasks/7/` or `/v1//tasks/7`, and both are the whole engine's, so turning them off also changes the app's own routes. `Options.AcceptPathRedirects` keeps them, knowingly losing the contract's 404. Wrapping the engine in an `http.Handler` was rejected: the app would have to serve our wrapper instead of its engine.
@@ -436,7 +441,7 @@ Four modules in this repository, under `go/` as `php/` and `python/` are. A publ
 - The core takes its own request and reply types, and the context as a function, never a framework's type or `http.ResponseWriter`, so an adapter for another router needs no change to it, and one whose framework writes the reply itself hands back the core's reply value.
 - Generated code imports the core and its adapter. `seampactvalidator` is an optional helper it never imports.
 - All four carry the seampact version, in lockstep (ADR 0025 "Version guards"). The paths have no suffix in majors 0 and 1; from major 2, Go wants each to end with its major, such as `/v2`.
-- The generate-time check of ADR 0025 reads the version from the `go.mod` that covers the output directory, or the `Version` constant of a `replace` or `go.work` directory. The fix of `runtime.missing` is the `go get` line.
+- The generate-time check of ADR 0025 reads the version from the `go.mod` that covers the output directory, or the `Version` constant of a `replace` or `go.work` directory. The fix of `runtime.missing` is the `go get` line. The import path of the output directory is read from the same `go.mod`, and no `go` command is run.
 - Go has no launcher: the app downloads the binary, as ADR 0031 "Launchers" says.
 
 ### Names and format
@@ -461,7 +466,6 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | `Options` | `InputRules` | none |
 | `Options` | `Middleware` | none |
 | `Options` | `OnUnexpectedError` | logs through `slog` |
-| `Options` | `ClientAddress` | the connection's peer. Not gin's `c.ClientIP()`, which trusts a forged `X-Forwarded-For` until the app calls `SetTrustedProxies` |
 | `Options`, gin | `AcceptPathRedirects` | false |
 
 ### Refused by name
@@ -474,7 +478,7 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | echo | a mixed segment other than `{param}:text`, the one shape probed | `path.segment.mixed.unsupported` | a segment of its own |
 | both | a literal `*`, which neither router can escape | `path.segment.literal.unsupported` | rename the segment |
 | both | a package name that is a Go keyword, `main`, `_` or no Go identifier (a leading digit, a `-`) | `package.name.unsupported` | the option `package` |
-| both | an output path `./...` skips | `out.package.unsupported` | `outDir: internal/generated` |
+| both | an output path below `go.mod` that `./...` skips | `out.package.unsupported` | `outDir: internal/generated` |
 | both | two identifiers equal in one package, struct or interface ("Names and format") | `name.collision` | rename one |
 | both | a member or a union tag whose wire name holds a comma, a quote, a backtick or a backslash, or is `-`: `encoding/json/v2` cannot read it in a tag | `member.name.unsupported` | rename the member |
 | both | a query parameter whose wire style is not `form`, such as an object under `conventions.query.objects: deepObject` | `query.wire.unsupported` | declare its members as parameters of their own |
@@ -517,8 +521,8 @@ Each lane is one PR and ends green.
 | go-1 | the compile check: a hand-written boundary for `createTask`, `getTask` and `payments` on both frameworks, covering the points of "Spike" | tests at the floor and the latest versions |
 | go-2 | `go/seampact`: decoding, path match, steps 1 to 10, idempotency, versions | unit tests; the shared vectors |
 | go-3 | the Go column of ADR 0007, the Go printer, the shared generator family: types, checks, errors, rules | naming vectors; goldens under `gofmt`, `go vet`, golangci-lint |
-| echo-1 | `go/seampactecho`, the `echo` generator, its compatibility row | golden compiled |
-| echo-2 | the sample app, its workflow, `docs/backend/echo.md` | the suite, `input-rules` included |
+| echo-1 | `go/seampactecho`, the `echo` generator, the generate-time runtime check | golden compiled |
+| echo-2 | the sample app, its workflow, the compatibility row, `docs/backend/echo.md` | the suite, `input-rules` included |
 | gin-1 | `go/seampactgin`, the `gin` generator, its compatibility row | golden compiled; `govulncheck` |
 | gin-2 | the sample app, its workflow, `docs/backend/gin.md` | the suite, `input-rules` included |
 | go-4 | `go/seampactvalidator`; the release step that tags the core, then the modules that require it | unit tests; an install from the published tags |
@@ -532,7 +536,7 @@ go-1 checked the points this section listed ("Spike"), but for the module paths 
 |---|---|
 | go-2 | the api's 500 before `Check`, given before the body is read; the cap of 100 issues; `app.invalid` for an alternative tag; `no-store` errors; the ETag; the version guard; the problem's exact members |
 | go-3 | the encoder's refusal of an unlisted enum value and of a nil required union |
-| echo-1, gin-1 | `ClientAddress`; on gin, `AcceptPathRedirects` |
+| gin-1 | `AcceptPathRedirects` |
 | echo-2, gin-2 | a request id, a proxy, a client disconnect and a graceful stop; on gin, CORS |
 
 ## Spike

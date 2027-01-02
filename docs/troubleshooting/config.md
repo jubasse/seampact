@@ -64,6 +64,10 @@ Codes that start with `config.` come from `seampact.config.yaml`. Each line name
 | `config.php.autoload-missing` | PHP: no PSR-4 entry of `composer.json` holds `outDir`. Add one, such as `"App\\Generated\\": "src/Generated/"`, then run `composer dump-autoload`. |
 | `config.php.namespace-invalid` | PHP: a folder name is not a PHP namespace name. An entry `id` such as `laravel-api` needs an `out` such as `LaravelApi`. Use letters, digits and `_`. |
 | `config.php.namespace-ambiguous` | PHP: `composer.json` maps the folder to two namespaces. Map it to one. |
+| `config.go.module-missing` | Go: no `go.mod` is at or above the output directory. Run `go mod init <module path>` in the app, or set `outDir` below the directory of its `go.mod`. |
+| `config.go.module-unreadable` | Go: the `go.mod` above the output directory, or its `go.work`, cannot be read. Repair the file the message names until `go list -m` reads the module. |
+| `config.go.output-ignored` | Go: an `ignore` line of `go.mod` covers the output directory, so `./...` would skip the generated package. Set `outDir` to a directory no `ignore` line covers, or remove that line. |
+| `config.go.import-path-invalid` | Go: a folder name is not one Go accepts in an import path. Use ASCII letters, digits and `-`, `.`, `_`, `~` or `+`: no trailing dot, no Windows device name such as `con`, no `~` before digits, and no `-`, `~` or `+` first in the last folder. |
 | `config.namespace.language-unsupported` | The target generates a language (Python or Java) whose output namespace seampact cannot read from the project yet. Use a target of a supported language, or wait for that language's generator. |
 | `config.artefacts.none` | Every artefact of the entry is off, so it would generate nothing. Remove the entry. |
 | `config.frameworkDocs.unsupported` | DRF cannot switch its framework's document off, because seampact does not own it. Remove `frameworkDocs: off`, and remove your own schema view if you want no document. |

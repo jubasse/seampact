@@ -28,6 +28,7 @@ use crate::go_types::{GoTypes, RUNTIME_PACKAGE, Shape};
 use crate::go_value::one_per_line;
 use crate::go_writer::GoWriter;
 use crate::reached_schemas::ReachedSchemas;
+use crate::refusal_code::SCALAR_PATTERN_UNSUPPORTED;
 use crate::schemas_module::WRAPPED_FIELD;
 use crate::value_walk::{VALUE, ValueWalk, WalkedMember, WalkedType};
 
@@ -39,7 +40,6 @@ const WRITTEN_FORMS: &[NotGeneratedForm] = &[
     NotGeneratedForm::PropertyCodeName,
     NotGeneratedForm::EnumCodeNames,
 ];
-const PATTERN_REFUSED_CODE: &str = "scalar.pattern.unsupported";
 const REGEXP_PACKAGE: &str = "regexp";
 /// The first word of the name of each function that reads a request. `check` is that of the functions that check a reply.
 const REQUEST_VERB: &str = "read";
@@ -773,7 +773,7 @@ fn pattern_rule(normalized: &str, at: &IrLocation, output: &mut Output<'_>) -> O
         Ok(pattern) => pattern,
         Err(reason) => {
             output.refusals.add(
-                PATTERN_REFUSED_CODE,
+                SCALAR_PATTERN_UNSUPPORTED,
                 format!(
                     "The pattern '{normalized}' does not compile in the `regexp` package, which checks it in Go: {reason}."
                 ),

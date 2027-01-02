@@ -4,12 +4,11 @@
 use indexmap::IndexSet;
 use seampact_code_model::{access_identity, principal_schema};
 use seampact_family_go::{
-    CheckFunctions, CloneFunctions, GoFramework, GoImports, GoNames, GoPackage, GoWriter,
-    OperationNames, RUNTIME_PACKAGE, ReadFunctions, ServerPackage, contract_tables, errors_module,
-    go_file, go_names, handlers_module, hooks_module, operations_module, rules_module,
-    schemas_module, steps_module, write_new_checks,
+    GoFramework, GoImports, GoNames, GoPackage, GoWriter, OperationNames, RUNTIME_PACKAGE,
+    ReadFunctions, ServerPackage, ServerSettings, go_file, go_names, serve_call, server_package,
+    write_new_checks,
 };
-use seampact_ir::{ContractIr, SchemaId};
+use seampact_ir::{ContractIr, Operation, SchemaId};
 use seampact_naming::IdentifierOptions;
 use seampact_plan::server_forms::Refusals;
 use seampact_target::{FrameworkRouteCheck, Refusal, TargetId};
@@ -33,7 +32,7 @@ pub struct Printed {
     pub hooks: String,
     pub rules: String,
     pub errors: String,
-    pub functions: String,
+    pub checks: String,
     pub reads: String,
     pub steps: String,
     pub doors: String,
@@ -51,7 +50,7 @@ impl Printed {
             ("rules.go", &self.rules),
             ("errors.go", &self.errors),
             ("contracts.go", &self.contracts),
-            ("functions.go", &self.functions),
+            ("checks.go", &self.checks),
             ("reads.go", &self.reads),
             ("steps.go", &self.steps),
             ("doors.go", &self.doors),
@@ -68,62 +67,49 @@ impl Printed {
 pub fn printed(ir: &ContractIr, package: ServerPackage<'_>) -> TestResult<(Printed, Vec<Refusal>)> {
     let mut refusals = Refusals::new(TargetId::new("echo"));
     let names = go_names(ir, &IdentifierOptions::default(), &mut refusals)?;
-    let mut clones = CloneFunctions::new(ir, &names, package.schemas_path);
-    let mut checks = CheckFunctions::new(ir, &names, package.schemas_path);
-    let operations = operations_module(
-        ir,
-        &names,
-        package,
-        MOUNT,
-        &mut clones,
-        &mut checks,
-        &mut refusals,
-    )?;
-    let mut files = Printed {
-        doors: String::new(),
-        reads: String::new(),
-        steps: String::new(),
-        handlers: handlers_module(ir, &names, package),
-        hooks: hooks_module(ir, &names, package, FRAMEWORK, &mut refusals),
-        rules: rules_module(ir, &names, package, &mut refusals),
-        errors: errors_module(ir, &names, package, &mut refusals),
-        functions: String::new(),
-        schemas: schemas_module(ir, &names, &mut refusals),
-        contracts: contract_tables(
-            ir,
-            &names,
-            package,
-            MOUNT,
-            &FrameworkRouteCheck::DEFAULT,
-            &mut refusals,
-        )?,
-        operations,
+    let settings = ServerSettings {
+        mount: MOUNT,
+        framework: FRAMEWORK,
+        framework_routes: &FrameworkRouteCheck::DEFAULT,
     };
-    let (reads, steps, principals) =
-        printed_reads(ir, &names, package, &mut clones, &mut refusals)?;
-    let mut imports = GoImports::default();
-    let mut writer = GoWriter::new();
+    let mut written = server_package(ir, &names, package, settings, &mut refusals)?;
+    let mut file = |name: &str| {
+        written
+            .shift_remove(name)
+            .ok_or_else(|| format!("the server package has no {name}"))
+    };
+    let mut files = Printed {
+        operations: file("operations.go")?,
+        handlers: file("handlers.go")?,
+        hooks: file("hooks.go")?,
+        rules: file("rules.go")?,
+        errors: file("errors.go")?,
+        schemas: file("schemas/schemas.go")?,
+        contracts: file("contracts.go")?,
+        reads: file("reads.go")?,
+        steps: file("steps.go")?,
+        checks: file("checks.go")?,
+        doors: String::new(),
+    };
 
-    clones.write_functions(&mut imports, &mut writer);
-    checks.write_functions(&mut imports, &mut writer);
-
-    files.doors = doors(ir, &names, package, &files.operations, &steps, &principals);
-    files.functions = go_file(package.name, &[], &imports, writer);
-    files.reads = reads;
-    files.steps = steps;
+    assert_eq!(
+        written.keys().collect::<Vec<_>>(),
+        Vec::<&&str>::new(),
+        "every file of the server package is committed"
+    );
+    files.doors = doors(ir, &names, package, &files)?;
 
     Ok((files, refusals.into_refusals()))
 }
 
-/// The files of the functions that read a request and of the steps that call them, and the names of those that check a principal.
-fn printed_reads<'run>(
-    ir: &'run ContractIr,
-    names: &'run GoNames,
-    package: ServerPackage<'run>,
-    clones: &mut CloneFunctions<'run>,
-    refusals: &mut Refusals,
-) -> TestResult<(String, String, Vec<String>)> {
-    let mut reads = ReadFunctions::try_new(ir, names, package.schemas_path, refusals)?;
+/// The names of the functions of `reads.go` that check a principal.
+fn principal_checks(
+    ir: &ContractIr,
+    names: &GoNames,
+    package: ServerPackage<'_>,
+) -> TestResult<Vec<String>> {
+    let mut refusals = Refusals::new(TargetId::new("echo"));
+    let mut reads = ReadFunctions::try_new(ir, names, package.schemas_path, &mut refusals)?;
     let principal_schemas: IndexSet<&SchemaId> = ir
         .operations
         .iter()
@@ -136,18 +122,7 @@ fn printed_reads<'run>(
         principals.push(reads.principal(schema_id)?);
     }
 
-    let mut imports = GoImports::default();
-    let mut writer = GoWriter::new();
-    let steps = steps_module(ir, names, package, FRAMEWORK, &mut reads, clones, refusals)?;
-
-    if refusals.is_empty() {
-        reads.write_input_methods(&mut imports, refusals, &mut writer)?;
-        reads.write_functions(&mut imports, refusals, &mut writer)?;
-    }
-
-    let reads = go_file(package.name, &[], &imports, writer);
-
-    Ok((reads, steps, principals))
+    Ok(principals)
 }
 
 /// The exported functions through which the tests of `go/familytest` reach the unexported methods.
@@ -155,10 +130,11 @@ fn doors(
     ir: &ContractIr,
     names: &GoNames,
     package: ServerPackage<'_>,
-    operations: &str,
-    steps: &str,
-    principals: &[String],
-) -> String {
+    files: &Printed,
+) -> TestResult<String> {
+    let operations = &files.operations;
+    let steps = &files.steps;
+    let principals = principal_checks(ir, names, package)?;
     let mut imports = GoImports::default();
     let mut writer = GoWriter::new();
 
@@ -219,8 +195,14 @@ fn doors(
         .collect();
 
     for (id, operation) in &names.operations {
+        let contract_operation = ir
+            .operations
+            .iter()
+            .find(|candidate| candidate.id.as_str() == id)
+            .ok_or_else(|| format!("the contract has no operation {id}"))?;
+
         input_doors(operation, steps, &mut writer);
-        serve_door(operation, steps, &mut writer);
+        serve_door(contract_operation, operation, &mut writer);
 
         let result = &operation.result;
         let (first, others) = result.split_at_checked(1).unwrap_or((result, ""));
@@ -251,7 +233,7 @@ fn doors(
         }
     }
 
-    go_file(package.name, &[], &imports, writer)
+    Ok(go_file(package.name, &[], &imports, writer))
 }
 
 /// The functions that run the steps of one operation, each up to the one it is named after.
@@ -329,17 +311,8 @@ fn input_doors(operation: &OperationNames, steps: &str, writer: &mut GoWriter) {
 }
 
 /// The function that serves one operation, with the same arguments whatever the operation.
-fn serve_door(operation: &OperationNames, steps: &str, writer: &mut GoWriter) {
-    let method = &operation.method;
-    let mut arguments = vec!["c", "x", "handlers", "hooks"];
-
-    if steps.contains(&format!("(value *{}) claim(", operation.input)) {
-        arguments.push("store");
-    }
-
-    if operation.input_rules.is_some() {
-        arguments.push("rules");
-    }
+fn serve_door(operation: &Operation, names: &OperationNames, writer: &mut GoWriter) {
+    let method = &names.method;
 
     writer.blank_line();
     writer.line(&format!(
@@ -349,6 +322,6 @@ fn serve_door(operation: &OperationNames, steps: &str, writer: &mut GoWriter) {
         &format!(
             "func Serve{method}(c *http.Request, x *seampact.Exchange, handlers Handlers, hooks Hooks, store seampact.IdempotencyStore, rules InputRules) (seampact.StoredResponse, error)"
         ),
-        |body| body.line(&format!("return serve{method}({})", arguments.join(", "))),
+        |body| body.line(&format!("return {}", serve_call(operation, names))),
     );
 }

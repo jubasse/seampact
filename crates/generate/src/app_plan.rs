@@ -272,23 +272,24 @@ fn planned_api_of(
     } else {
         entry.root.join(&resolved.api)
     };
-    let output_namespace = namespaces
+    let place = namespaces
         .map(|namespaces| {
-            namespaces.namespace_of(
+            namespaces.place_of(
                 entry,
                 &root,
                 &entry_where(&settings.id, Some(&resolved.api)),
             )
         })
         .transpose()?
-        .flatten();
+        .unwrap_or_default();
 
     Ok(PlannedApi {
         api: resolved.api.clone(),
         source: resolved.source.clone(),
         ir,
         root,
-        output_namespace,
+        output_namespace: place.namespace,
+        output_path_below_module: place.path_below_module,
         located: resolved.lint_input.as_ref().map(LintInput::project_located),
     })
 }

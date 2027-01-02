@@ -17,6 +17,7 @@ use crate::go_types::{GoTypes, JSON_TEXT_PACKAGE};
 use crate::go_value::{indented_text, one_line_value};
 use crate::go_writer::{GoConstant, GoField, GoWriter};
 use crate::redaction::{MemberDisplay, PrintedMember, SensitiveSchemas, write_redacted_methods};
+use crate::refusal_code::MEMBER_NAME_UNSUPPORTED;
 
 pub(crate) const SCHEMAS_PACKAGE: &str = "schemas";
 const PACKAGE_LINE: &str = "// Package schemas holds the types of the contract's schemas.";
@@ -30,8 +31,6 @@ const HIDDEN_FIELD_NAME: &str = "-";
 pub(crate) const WRAPPED_FIELD: &str = "Value";
 /// The key under which `slog` writes the members of a group beside the others, as the JSON of a variant does.
 const INLINED_LOG_KEY: &str = "";
-const NAME_CODE: &str = "member.name.unsupported";
-
 /// The file of the package `schemas` of `ir`: its enums, then its schemas, each kind in the order of its ids.
 ///
 /// A form this library does not write is refused through `refusals`.
@@ -311,7 +310,7 @@ pub(crate) fn refuse_unwritable_name(name: &str, at: &IrLocation, refusals: &mut
     }
 
     refusals.add(
-        NAME_CODE,
+        MEMBER_NAME_UNSUPPORTED,
         format!("Go cannot write the member name {name:?} in a `json` tag."),
         "Rename the member without comma, quote, backtick or backslash; `-` alone is no name either.",
         at,

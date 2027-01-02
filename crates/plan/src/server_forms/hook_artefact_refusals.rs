@@ -12,6 +12,8 @@ const NATIVE_ACCESS_FORM: &str = "artefacts.accessHooks";
 const HOOKS_WARN_FORM: &str = "artefacts.bootCheck.hooks.warn";
 const HOOKS_WARN_DESCRIPTION: &str = "'bootCheck.hooks: warn' (start with hooks missing)";
 const HOOKS_OFF_FORM: &str = "artefacts.bootCheck.hooks.off";
+/// How a target with no wording of its own names the switch [`refuse_native_access`] refuses.
+pub const NATIVE_ACCESS_DESCRIPTION: &str = "'accessHooks: false' (native access)";
 const HOOKS_OFF_DESCRIPTION: &str = "'bootCheck.hooks: off' (start with hooks missing)";
 const BOOT_CHECK_OFF_FORM: &str = "artefacts.bootCheck";
 const BOOT_CHECK_OFF_DESCRIPTION: &str = "'bootCheck: false' (start with no check)";
