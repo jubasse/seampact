@@ -2,11 +2,13 @@
 //! edit, the golden IRs, JSON pointers into them, links, and the refusals and files a target answers.
 
 pub mod agreement;
+mod committed_go_files;
 mod every_form;
 mod rust_crate;
 
 use std::error::Error;
 
+pub use committed_go_files::CommittedGoFiles;
 pub use rust_crate::{assert_succeeds, cargo, cargo_doc, check_format, copy_rust_lock_file};
 use seampact_ir::{ContractIr, Operation};
 use seampact_target::{Generated, Link, Refusal, TargetFailure};
@@ -55,6 +57,28 @@ pub fn reference_ir_with(
 
 /// The directory of the golden fixtures, each set holding one `<api>.ir.json` per contract.
 const GOLDEN_DIRECTORY: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/golden");
+
+/// The names of the apis the reference contract has, sorted.
+///
+/// # Errors
+///
+/// When the golden set of the reference contract cannot be listed.
+pub fn reference_api_names() -> TestResult<Vec<String>> {
+    let mut apis = Vec::new();
+
+    for entry in std::fs::read_dir(format!("{GOLDEN_DIRECTORY}/reference"))? {
+        let name = entry?.file_name();
+        let name = name.to_str().ok_or("a file name is no text")?;
+
+        if let Some(api) = name.strip_suffix(".ir.json") {
+            apis.push(api.to_owned());
+        }
+    }
+
+    apis.sort_unstable();
+
+    Ok(apis)
+}
 
 /// The recorded IR of the contract `api` of the golden set `set` (`pack-hal`, for example).
 ///

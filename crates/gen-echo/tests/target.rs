@@ -6,25 +6,98 @@ mod calls_contract;
 use calls_contract::contract_with_every_call;
 use seampact_gen_echo::ECHO;
 use seampact_ir::ContractIr;
-use seampact_json::JsonValue;
+use seampact_json::{JsonObject, JsonValue};
 use seampact_target::{ArtefactSet, GenerateRequest, Generated, Generator, TargetFailure};
 use seampact_target_testing::{
-    TestResult, file_text, operation_mut, reference_ir, reference_ir_with, refusals_of,
+    CommittedGoFiles, TestResult, file_text, operation_mut, reference_api_names, reference_ir,
+    reference_ir_with, refusals_of,
 };
 use serde_json::{Value, json};
 
 const IMPORT_PATH: &str = "example.com/app/internal/generated/tasksdevices";
 
+const ECHOTEST: CommittedGoFiles = CommittedGoFiles {
+    directory: concat!(env!("CARGO_MANIFEST_DIR"), "/../../go/echotest/generated"),
+    update_variable: "UPDATE_GO_ECHOTEST",
+    writer_crate: "gen-echo",
+};
+const ECHOTEST_IMPORT_PATH: &str = "github.com/jubasse/seampact/go/echotest/generated";
+
+/// The reference apis served whole; the tests of `seampact-family-go` hold why the others are refused.
+const SERVED: [&str; 4] = [
+    "tasksDevices",
+    "tasksOptionalAuth",
+    "tasksPaging",
+    "tasksResponses",
+];
+
 fn generate(ir: &ContractIr) -> Result<Generated, TargetFailure> {
+    generate_at(ir, IMPORT_PATH, &JsonValue::Object(JsonObject::default()))
+}
+
+fn generate_at(
+    ir: &ContractIr,
+    import_path: &str,
+    options: &JsonValue,
+) -> Result<Generated, TargetFailure> {
     let artefacts = ArtefactSet::new(["bootCheck".to_owned(), "accessHooks".to_owned()]);
 
     Generator::generate(
         &ECHO,
         &GenerateRequest::new(ir)
             .with_mount(Some("/api"))
+            .with_options(Some(options))
             .with_artefacts(&artefacts)
-            .with_output_namespace(Some(IMPORT_PATH)),
+            .with_output_namespace(Some(import_path)),
     )
+}
+
+/// Holds the package committed below `directory` of `go/echotest/generated` to the one written for `ir`.
+fn assert_committed_package(
+    ir: &ContractIr,
+    directory: &str,
+    options: &JsonValue,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let import_path = format!("{ECHOTEST_IMPORT_PATH}/{directory}");
+
+    for file in generate_at(ir, &import_path, options)?.files {
+        ECHOTEST.assert_committed(&format!("{directory}/{}", file.path), &file.contents)?;
+    }
+
+    Ok(())
+}
+
+#[test]
+fn the_committed_reference_packages_are_those_of_the_apis_served_whole() -> TestResult {
+    let mut served = Vec::new();
+
+    for api in reference_api_names()? {
+        let ir = reference_ir(&api)?;
+
+        match generate(&ir) {
+            Ok(_) => {}
+            Err(TargetFailure::Refused(_)) => continue,
+            Err(failure) => return Err(failure.into()),
+        }
+
+        assert_committed_package(
+            &ir,
+            &format!("reference/{}", api.to_lowercase()),
+            &JsonValue::Object(JsonObject::default()),
+        )?;
+        served.push(api);
+    }
+
+    assert_eq!(served, SERVED);
+
+    Ok(())
+}
+
+#[test]
+fn the_committed_package_of_the_contract_with_every_call_is_the_written_one() -> TestResult {
+    let options = JsonValue::try_from(json!({ "package": "calls" }))?;
+
+    assert_committed_package(&contract_with_every_call()?, "calls", &options)
 }
 
 #[test]
