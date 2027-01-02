@@ -441,7 +441,7 @@ Four modules in this repository, under `go/` as `php/` and `python/` are. A publ
 - The core takes its own request and reply types, and the context as a function, never a framework's type or `http.ResponseWriter`, so an adapter for another router needs no change to it, and one whose framework writes the reply itself hands back the core's reply value.
 - Generated code imports the core and its adapter. `seampactvalidator` is an optional helper it never imports.
 - All four carry the seampact version, in lockstep (ADR 0025 "Version guards"). The paths have no suffix in majors 0 and 1; from major 2, Go wants each to end with its major, such as `/v2`.
-- The generate-time check of ADR 0025 reads the version from the `go.mod` that covers the output directory, or the `Version` constant of a `replace` or `go.work` directory. The fix of `runtime.missing` is the `go get` line.
+- The generate-time check of ADR 0025 reads the version from the `go.mod` that covers the output directory, or the `Version` constant of a `replace` or `go.work` directory. The fix of `runtime.missing` is the `go get` line. The import path of the output directory is read from the same `go.mod`, and no `go` command is run.
 - Go has no launcher: the app downloads the binary, as ADR 0031 "Launchers" says.
 
 ### Names and format
@@ -478,7 +478,7 @@ The printer emits gofmt's output and only the imports a file uses. CI runs `gofm
 | echo | a mixed segment other than `{param}:text`, the one shape probed | `path.segment.mixed.unsupported` | a segment of its own |
 | both | a literal `*`, which neither router can escape | `path.segment.literal.unsupported` | rename the segment |
 | both | a package name that is a Go keyword, `main`, `_` or no Go identifier (a leading digit, a `-`) | `package.name.unsupported` | the option `package` |
-| both | an output path `./...` skips | `out.package.unsupported` | `outDir: internal/generated` |
+| both | an output path below `go.mod` that `./...` skips | `out.package.unsupported` | `outDir: internal/generated` |
 | both | two identifiers equal in one package, struct or interface ("Names and format") | `name.collision` | rename one |
 | both | a member or a union tag whose wire name holds a comma, a quote, a backtick or a backslash, or is `-`: `encoding/json/v2` cannot read it in a tag | `member.name.unsupported` | rename the member |
 | both | a query parameter whose wire style is not `form`, such as an object under `conventions.query.objects: deepObject` | `query.wire.unsupported` | declare its members as parameters of their own |
@@ -521,8 +521,8 @@ Each lane is one PR and ends green.
 | go-1 | the compile check: a hand-written boundary for `createTask`, `getTask` and `payments` on both frameworks, covering the points of "Spike" | tests at the floor and the latest versions |
 | go-2 | `go/seampact`: decoding, path match, steps 1 to 10, idempotency, versions | unit tests; the shared vectors |
 | go-3 | the Go column of ADR 0007, the Go printer, the shared generator family: types, checks, errors, rules | naming vectors; goldens under `gofmt`, `go vet`, golangci-lint |
-| echo-1 | `go/seampactecho`, the `echo` generator, its compatibility row | golden compiled |
-| echo-2 | the sample app, its workflow, `docs/backend/echo.md` | the suite, `input-rules` included |
+| echo-1 | `go/seampactecho`, the `echo` generator, the generate-time runtime check | golden compiled |
+| echo-2 | the sample app, its workflow, the compatibility row, `docs/backend/echo.md` | the suite, `input-rules` included |
 | gin-1 | `go/seampactgin`, the `gin` generator, its compatibility row | golden compiled; `govulncheck` |
 | gin-2 | the sample app, its workflow, `docs/backend/gin.md` | the suite, `input-rules` included |
 | go-4 | `go/seampactvalidator`; the release step that tags the core, then the modules that require it | unit tests; an install from the published tags |
