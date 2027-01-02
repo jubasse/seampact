@@ -8,6 +8,7 @@ import (
 	"github.com/jubasse/seampact/go/echotest/generated/calls"
 	"github.com/jubasse/seampact/go/echotest/generated/calls/schemas"
 	"github.com/labstack/echo/v5"
+	"github.com/labstack/echo/v5/middleware"
 )
 
 func TestACreatedTaskIsA201AndItsRetryTheSameReplyWithOneHandlerCall(t *testing.T) {
@@ -76,4 +77,28 @@ func TestAHooksRefusalIsTheApis401(t *testing.T) {
 	if handlerCalls := probe.createCalls.Load(); handlerCalls != 0 {
 		t.Errorf("%d handler calls", handlerCalls)
 	}
+}
+
+func TestAGzipBodyIsReadAndRefusedBehindDecompress(t *testing.T) {
+	headers := createHeaders()
+	headers.Set("Content-Encoding", "gzip")
+
+	probe := &app{}
+	got := post(t, probe.serve(t), createTaskPath, headers, gzipped(t, createTaskBody))
+
+	if got.status != http.StatusCreated || !strings.Contains(got.body, `"title":"water the plants"`) {
+		t.Errorf("read: %d %s", got.status, got.body)
+	}
+
+	// Decompress of echo leaves Content-Encoding in place: the boundary is given plain text that says it is gzip.
+	probe = &app{}
+	got = post(t, probe.serve(t, middleware.Decompress()), createTaskPath, headers, gzipped(t, createTaskBody))
+
+	refusal := `{"type":"api.schema_invalid","status":400,"code":"api.schema_invalid","nature":"refused",` +
+		`"issues":[{"pointer":"","rule":"type"}]}`
+
+	if got.status != http.StatusBadRequest || got.body != refusal || probe.createCalls.Load() != 0 {
+		t.Errorf("behind Decompress: %d %s, %d handler calls", got.status, got.body, probe.createCalls.Load())
+	}
+
 }

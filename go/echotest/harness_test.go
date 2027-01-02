@@ -1,6 +1,8 @@
 package echotest_test
 
 import (
+	"bytes"
+	"compress/gzip"
 	"context"
 	"io"
 	"net/http"
@@ -167,6 +169,23 @@ func (a *app) serve(t *testing.T, middleware ...echo.MiddlewareFunc) *httptest.S
 	t.Cleanup(server.Close)
 
 	return server
+}
+
+func gzipped(t *testing.T, text string) string {
+	t.Helper()
+
+	var compressed bytes.Buffer
+
+	writer := gzip.NewWriter(&compressed)
+	if _, err := writer.Write([]byte(text)); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := writer.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	return compressed.String()
 }
 
 type answer struct {
