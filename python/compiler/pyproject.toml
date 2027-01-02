@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "seampact-compiler"
-version = "1.1.0"
+version = "0.1.0rc1"
 description = "The seampact command for Python projects: the seampact binary of one platform, checked against its SHA-256 and run."
 keywords = ["cli", "compiler", "python", "seampact", "api-contract", "openapi", "codegen"]
 readme = "README.md"

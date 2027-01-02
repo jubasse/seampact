@@ -3,7 +3,7 @@ resolver = "3"
 members = ["seampact-axum", "seampact-runtime"]
 
 [workspace.package]
-version = "2.0.0-alpha.1"
+version = "0.1.0-rc.1"
 edition = "2024"
 rust-version = "1.85"
 license = "MIT"
@@ -11,7 +11,7 @@ repository = "https://github.com/jubasse/seampact"
 publish = false
 
 [workspace.dependencies]
-seampact-runtime = { path = "seampact-runtime", version = "2.0.0-alpha.1" }
+seampact-runtime = { path = "seampact-runtime", version = "0.1.0-rc.1" }
 # The app picks the HTTP versions; `tokio` brings the address of the peer.
 axum = { version = "0.8.9", default-features = false, features = ["tokio"] }
 flate2 = "1.1.11"

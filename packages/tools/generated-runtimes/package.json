@@ -1,7 +1,7 @@
 {
   "name": "@seampact/generated-runtimes",
   "description": "Typechecks and tests the runtime files the generators copy into generated trees, which live beside the Rust crates that embed them.",
-  "version": "1.1.0",
+  "version": "0.1.0-rc.1",
   "private": true,
   "type": "module",
   "seampact": {

@@ -8,7 +8,7 @@ from . import schemas as _schemas
 
 CONTRACT: _typing.Final = _contract.ApiContract(
     api="tasks",
-    generated_by="1.1.0",
+    generated_by="0.1.0-rc.1",
     mount="",
     ir_view={
         "api": {

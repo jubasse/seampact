@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "seampact-drf"
-version = "1.1.0"
+version = "0.1.0rc1"
 description = "Seampact target for Django REST Framework: the runtime of the generated server code."
 keywords = ["django", "django-rest-framework", "drf", "server", "python", "seampact", "api-contract", "openapi", "codegen"]
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-dependencies = ["djangorestframework>=3.18", "seampact-django==1.1.0"]
+dependencies = ["djangorestframework>=3.18", "seampact-django==0.1.0rc1"]
 classifiers = [
     "Intended Audience :: Developers",
     "Topic :: Software Development :: Code Generators",
@@ -32,7 +32,7 @@ Issues = "https://github.com/jubasse/seampact/issues"
 
 [project.optional-dependencies]
 # What the generator needs; a production install of an app leaves it out.
-generate = ["seampact-django[generate]==1.1.0"]
+generate = ["seampact-django[generate]==0.1.0rc1"]
 
 # PEP 420: `seampact` is a namespace shared by every seampact distribution, so it has no `__init__.py`.
 [tool.hatch.build.targets.wheel]
