@@ -16,3 +16,68 @@ fn the_module_line_names_the_module_that_covers_a_directory_below_it() {
     assert_eq!(module.path(), "example.com/app");
     assert_eq!(module.directory(), root);
 }
+
+const CORE: &str = "github.com/jubasse/seampact/go/seampact";
+
+/// The version the module of `files`, whose `go.mod` is at the root, builds the core at.
+fn core_version_of(files: &[(&str, &str)]) -> Option<String> {
+    let (_guard, root) = write_tree(files);
+
+    GoModule::covering(&root)
+        .expect("a readable tree")
+        .expect("a module")
+        .version_of(CORE)
+}
+
+#[test]
+fn a_require_line_gives_the_version_of_its_module() {
+    let module = format!("module a\nrequire {CORE} v0.1.2\n");
+
+    assert_eq!(
+        core_version_of(&[("go.mod", &module)]),
+        Some("0.1.2".to_owned())
+    );
+}
+
+#[test]
+fn a_require_block_gives_the_versions_of_its_modules() {
+    let module = format!(
+        "module a\r\nrequire (\r\n\tgithub.com/labstack/echo/v5 v5.4.7\r\n\t{CORE} v0.1.2 // indirect\r\n)\r\n"
+    );
+
+    assert_eq!(
+        core_version_of(&[("go.mod", &module)]),
+        Some("0.1.2".to_owned())
+    );
+}
+
+#[test]
+fn a_comment_requires_nothing_and_a_quoted_path_is_read_without_its_quotes() {
+    let commented = format!("module a\n// require {CORE} v0.1.2\n/// {CORE} v0.1.2\n");
+    let quoted = format!(
+        "module \"a\" // the app\nrequire (// its runtime\n\t\"{CORE}\" v0.1.2//pinned\n)\n"
+    );
+
+    assert_eq!(core_version_of(&[("go.mod", &commented)]), None);
+    assert_eq!(
+        core_version_of(&[("go.mod", &quoted)]),
+        Some("0.1.2".to_owned())
+    );
+}
+
+#[test]
+fn a_go_mod_that_cannot_be_read_as_one_is_refused_naming_it() {
+    for (text, reason) in [
+        ("go 1.27\n", "`module`"),
+        ("module a\nrequire (\n", "not closed"),
+        ("module a\nrequire \"b v1\n", "quoted"),
+        ("module a\nrequire example.com/b\n", "`require`"),
+    ] {
+        let (_guard, root) = write_tree(&[("go.mod", text)]);
+
+        let refused = GoModule::covering(&root).expect_err(text);
+
+        assert_eq!(refused.file, root.join("go.mod"), "{text:?}");
+        assert!(refused.reason.contains(reason), "{text:?}: {refused}");
+    }
+}

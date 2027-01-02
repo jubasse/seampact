@@ -1,14 +1,18 @@
 //! The `go.mod` that covers a directory, read as text: no `go` command is run.
 
+use std::fmt;
 use std::fs;
 use std::io::ErrorKind;
 
 use camino::{Utf8Path, Utf8PathBuf};
+use indexmap::IndexMap;
 use thiserror::Error;
 
 const MODULE_FILE: &str = "go.mod";
 
 const MODULE_VERB: &str = "module";
+
+const REQUIRE_VERB: &str = "require";
 
 const BLOCK_START: &str = "(";
 
@@ -19,6 +23,8 @@ const BLOCK_END: &str = ")";
 pub struct GoModule {
     directory: Utf8PathBuf,
     path: String,
+    /// The version each required module is written at.
+    requires: IndexMap<String, String>,
 }
 
 /// A `go.mod`, or a file it leads to, that cannot be read.
@@ -70,6 +76,15 @@ impl GoModule {
         &self.directory
     }
 
+    /// The version, without its `v`, that the module builds `module` at; `None` when it does not
+    /// require it.
+    #[must_use]
+    pub fn version_of(&self, module: &str) -> Option<String> {
+        self.requires
+            .get(module)
+            .map(|required| release_of(required))
+    }
+
     fn of(
         directory: &Utf8Path,
         file: &Utf8Path,
@@ -85,11 +100,39 @@ impl GoModule {
             ));
         };
 
+        let mut requires = IndexMap::new();
+
+        for directive in directives {
+            if directive.verb != REQUIRE_VERB {
+                continue;
+            }
+
+            let [module, version] = directive.arguments.as_slice() else {
+                return Err(unreadable(
+                    file,
+                    format!("a `require` of it is not a path and a version: {directive}"),
+                ));
+            };
+
+            requires.insert(module.clone(), version.clone());
+        }
+
         Ok(Self {
             directory: directory.to_owned(),
             path: path.clone(),
+            requires,
         })
     }
+}
+
+impl fmt::Display for Directive {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "`{} {}`", self.verb, self.arguments.join(" "))
+    }
+}
+
+fn release_of(version: &str) -> String {
+    version.strip_prefix('v').unwrap_or(version).to_owned()
 }
 
 fn unreadable(file: &Utf8Path, reason: impl Into<String>) -> GoModuleError {
