@@ -5,6 +5,8 @@ use std::pin::Pin;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::task::{Context, Poll, Waker};
 
+use tracing::Instrument;
+
 /// A call to the app's store that goes on when the client is gone.
 pub type StoreTask = Pin<Box<dyn Future<Output = ()> + Send>>;
 
@@ -34,7 +36,8 @@ impl TaskSpawner {
 
     /// Starts the task now. What it returns waits for the end of the task and does not stop it when dropped.
     ///
-    /// An answer no one waits for any more is dropped once the task has ended.
+    /// An answer no one waits for any more is dropped once the task has ended. The task keeps the `tracing` span it
+    /// is started in, so what it logs, that drop included, names its request.
     pub(crate) fn run<Answer: Send + 'static>(
         &self,
         task: impl Future<Output = Answer> + Send + 'static,
@@ -47,10 +50,13 @@ impl TaskSpawner {
             progress: Arc::clone(&progress),
         };
 
-        self.spawn(async move {
-            let answer = task.await;
-            signal.finish(answer);
-        });
+        self.spawn(
+            async move {
+                let answer = task.await;
+                signal.finish(answer);
+            }
+            .in_current_span(),
+        );
 
         TaskCompletion { progress }
     }

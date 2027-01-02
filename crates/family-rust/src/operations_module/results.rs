@@ -4,7 +4,7 @@ use seampact_code_model::{is_nullable, refuse_unheld_rights};
 use seampact_ir::{Operation, Response, ResponseHeader, ResponseShape, ScalarType, TypeUse};
 use seampact_plan::bodies;
 use seampact_plan::server_forms::{
-    is_sensitive, refuse_header_type, refuse_missing_body, refuse_server_header,
+    Refusals, is_sensitive, refuse_header_type, refuse_missing_body, refuse_server_header,
     refuse_unwritten_media, refuse_unwritten_shape,
 };
 use seampact_target::{IrLocation, NotGeneratedForm, TargetFailure, refuse_not_generated_yet};
@@ -15,6 +15,9 @@ use super::{OperationsModule, STRUCT_DERIVES, plain_field};
 use crate::doc_comment::doc_comment;
 use crate::rust_names::{BODY_FIELD, OperationOutcomeNames, ResponseNames};
 use crate::rust_struct::write_struct;
+
+const CACHE_CONTROL_HEADER: &str = "cache-control";
+const ETAG_HEADER: &str = "etag";
 
 const RESULT_DERIVES: &str = "#[derive(Clone, Debug, PartialEq)]";
 /// The body of a success.
@@ -123,6 +126,7 @@ impl OperationsModule<'_> {
                 let header_at = at.below_index("headers", index);
 
                 refuse_server_header(response, header, &header_at, self.refusals);
+                refuse_cache_header(operation, header, &header_at, self.refusals);
                 self.refuse_unwritten_header(header, &header_at);
                 headers.push(AnsweredHeader { header, field });
             }
@@ -281,6 +285,32 @@ impl OperationsModule<'_> {
                     }
                 });
             });
+    }
+}
+
+/// Refuses `header`, which the handler answers, when the cache of `operation` writes it: the handler's value would be lost,
+/// or sent beside the contract's.
+fn refuse_cache_header(
+    operation: &Operation,
+    header: &ResponseHeader,
+    at: &IrLocation,
+    refusals: &mut Refusals,
+) {
+    let Some(cache) = &operation.cache else {
+        return;
+    };
+    let is_written = header.name.eq_ignore_ascii_case(CACHE_CONTROL_HEADER)
+        || (cache.etag && header.name.eq_ignore_ascii_case(ETAG_HEADER));
+
+    if is_written {
+        refusals.add_at_free_places(vec![refuse_not_generated_yet(
+            NotGeneratedForm::ResponseHeader,
+            &format!(
+                "The response header '{}', which the cache of the operation writes itself,",
+                header.name
+            ),
+            at,
+        )]);
     }
 }
 

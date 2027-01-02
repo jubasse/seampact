@@ -121,6 +121,8 @@ impl PageContract {
         let mut fields = Headers::from_iter([("content-type", self.media)]);
 
         fields.extend(headers);
+        let field_count_before_page = fields.iter().len();
+
         self.append_page_headers(&mut fields, &slots)?;
 
         if !relations.is_empty() {
@@ -129,7 +131,9 @@ impl PageContract {
 
         check_sendable(&fields)?;
 
-        Ok(Reply::new(self.status, fields, body))
+        let page_header_count = fields.iter().len() - field_count_before_page;
+
+        Ok(Reply::new(self.status, fields, body).with_page_headers(page_header_count))
     }
 
     fn sent_limit<'query>(&self, query: &'query Map<String, Value>) -> Option<&'query Value> {
@@ -214,6 +218,8 @@ impl PageContract {
         let last_position = counts.total_pages.and_then(|total_pages| {
             position_at(i64::try_from(total_pages.saturating_sub(1)).ok()?)
         });
+        // A route refuses a position past 2^53 - 1, so no page links to one.
+        let is_accepted = |position: &i64| *position <= MAX_SAFE_INTEGER;
         let item_count = i64::try_from(counts.item_count)
             .ok()
             .filter(|count| *count > 0);
@@ -225,11 +231,10 @@ impl PageContract {
             to: item_count.and_then(|count| offset?.checked_add(count)),
             first: position_at(0).map(url_with),
             previous: previous_position.map(url_with),
-            // A route refuses a position past 2^53 - 1, so no page links to one.
             next: next_position
-                .filter(|position| has_next && *position <= MAX_SAFE_INTEGER)
+                .filter(|position| has_next && is_accepted(position))
                 .map(url_with),
-            last: last_position.map(url_with),
+            last: last_position.filter(is_accepted).map(url_with),
         })
     }
 

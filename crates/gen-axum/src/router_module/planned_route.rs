@@ -21,13 +21,9 @@ use seampact_target::IrLocation;
 use super::access_steps::{AccessPlan, AccessStep};
 
 /// The members the router has no step for yet that the other native targets refuse too.
-const WAITING_MEMBERS: [FormRelease; 4] = [
+const WAITING_MEMBERS: [FormRelease; 3] = [
     FormRelease {
         form: PendingForm::AbsoluteUrls,
-        arrival: FormArrival::Later(Delivery::LaterRelease),
-    },
-    FormRelease {
-        form: PendingForm::Cache,
         arrival: FormArrival::Later(Delivery::LaterRelease),
     },
     FormRelease {
@@ -66,6 +62,8 @@ pub(super) struct PlannedRoute<'run> {
     pub(super) reads_version_header: bool,
     /// Whether a retry with the same idempotency key gets the reply of the first request.
     pub(super) is_idempotent: bool,
+    /// Whose `Cache-Control` its successes have, none when they have no cache headers.
+    pub(super) cached_for: Option<CachedCaller>,
     pub(super) takes_input_rules: bool,
     /// What a list with a limit serves in place of the one sent, or of none.
     pub(super) served_limit: Option<ServedLimit>,
@@ -90,6 +88,17 @@ impl PlannedRoute<'_> {
                 .iter()
                 .any(AccessStep::counts_the_principal)
     }
+
+    /// Whether a hook is asked between the answer of the handler and the reply.
+    pub(super) fn asks_on_its_reply(&self) -> bool {
+        self.reply_steps.iter().any(AccessStep::asks_its_hook)
+    }
+
+    /// Whether the reply of the handler's answer is made in a task of its own, so that a client that leaves while its
+    /// hooks are asked does not make a retry run the handler again.
+    pub(super) fn replies_in_a_task(&self) -> bool {
+        self.is_idempotent && self.asks_on_its_reply()
+    }
 }
 
 /// Who may call an operation.
@@ -112,6 +121,28 @@ pub(super) enum Guests {
     WithoutCredentials,
     /// Those too whose credentials the authenticate hook denies.
     WithoutValidCredentials,
+}
+
+/// The kind of caller a cached success is for.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum CachedCaller {
+    Anonymous,
+    Identified,
+    /// Known at each request: a guest or a caller with a principal.
+    OfTheRequest,
+}
+
+impl CachedCaller {
+    const fn of(caller: &Caller<'_>) -> Self {
+        match caller {
+            Caller::Anyone => Self::Anonymous,
+            Caller::Authenticated {
+                guests: Guests::None,
+                ..
+            } => Self::Identified,
+            Caller::Authenticated { .. } => Self::OfTheRequest,
+        }
+    }
 }
 
 /// What an authenticate hook judges.
@@ -149,6 +180,7 @@ pub(super) fn planned_route<'run>(
         .iter()
         .find(|endpoints| endpoints.operations.contains(id))?;
     let caller = planned_caller(ir, names, operation, at, refusals)?;
+    let cached_for = operation.cache.as_ref().map(|_| CachedCaller::of(&caller));
     let mut access = AccessPlan::new(ir, names, questions, operation, at, &caller);
     let mut access_steps = access.scopes(refusals)?;
 
@@ -174,6 +206,7 @@ pub(super) fn planned_route<'run>(
             .as_ref()
             .is_some_and(|concurrency| concurrency.version.r#in == ValueSourceIn::Header),
         is_idempotent: matches!(operation.idempotency, Some(Idempotency::Derived(_))),
+        cached_for,
         takes_input_rules: takes_input_rules(operation),
         served_limit: served_limit(ir, operation, at, refusals),
     })
@@ -240,12 +273,30 @@ fn refuse_waiting_forms(
     let has_no_binding = refuse_principal_bindings(operation, at, refusals);
     let has_no_unread_member = refuse_unread_members(ir, operation, at, refusals);
 
+    refuse_tagged_retries(operation, at, refusals);
+
     is_served
         && has_no_filter
         && has_no_waiting_member
         && has_no_later_member
         && has_no_binding
         && has_no_unread_member
+}
+
+/// Refuses an idempotent operation with a tag: its store would keep the 304 of one request for the retry of another.
+/// The compiler writes none, since it tags a `GET` only and gives a key to the other methods.
+fn refuse_tagged_retries(operation: &Operation, at: &IrLocation, refusals: &mut Refusals) {
+    let is_idempotent = matches!(operation.idempotency, Some(Idempotency::Derived(_)));
+    let is_tagged = operation.cache.as_ref().is_some_and(|cache| cache.etag);
+
+    if is_idempotent && is_tagged {
+        refusals.waiting(
+            "cache.etag.idempotency",
+            "An ETag on an operation with an idempotency key",
+            &at.below(&["cache", "etag"]),
+            Delivery::Consumer,
+        );
+    }
 }
 
 /// Refuses each restricted member the router cannot look for or has no step for, and answers whether there is none.

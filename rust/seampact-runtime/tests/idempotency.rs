@@ -407,11 +407,8 @@ fn a_declared_error_of_the_handler_is_kept_and_an_unexpected_one_releases_the_cl
 
     assert_eq!(app.store.calls(), [Call::Begin, Call::Abandon]);
     assert_eq!(
-        CREATE_TASK
-            .failure_reply(failure)
-            .unexpected
-            .map(|cause| cause.to_string()),
-        Some("the disk is full".to_owned())
+        unexpected_cause(failure).as_deref(),
+        Some("the disk is full")
     );
 
     let refusal = settle(Err(Failure::declared(&FULL))).unwrap();
@@ -651,6 +648,106 @@ fn a_request_cancelled_while_its_reply_is_recorded_still_records_it() {
     assert_eq!(app.run_tasks(), 1, "the record, and no release");
     assert_eq!(app.store.records(), [Some(201)]);
     assert_eq!(app.store.calls(), [Call::Begin, Call::Complete]);
+}
+
+#[test]
+fn a_request_cancelled_while_its_outcome_is_awaited_still_records_it() {
+    let app = App::default();
+    let request = request(Some("k1"), "Plan").unwrap();
+    let guard = app.start(&request).expect("a guard");
+    let created = reply(201, &[]).unwrap();
+    let settling = guard.settle_in_task(&CREATE_TASK, async move { Ok(created) });
+
+    assert!(finished(settling).is_none(), "it waits");
+    assert_eq!(app.store.records(), [None]);
+    assert_eq!(app.refusal(&request), Some(409), "its retry");
+
+    // The outcome, then the record, then the end of the first.
+    for _ in 0..3 {
+        app.run_tasks();
+    }
+
+    assert_eq!(app.store.records(), [Some(201)]);
+    assert_eq!(
+        app.store.calls(),
+        [Call::Begin, Call::Begin, Call::Complete]
+    );
+}
+
+#[test]
+fn an_outcome_that_fails_in_its_task_releases_the_key() {
+    let app = App::default();
+    let guard = app
+        .start(&request(Some("k1"), "Plan").unwrap())
+        .expect("a guard");
+    let outcome = async { Err(Failure::unexpected("the rights are gone")) };
+    let settled = app.run_with(guard.settle_in_task(&CREATE_TASK, outcome));
+    let Some(Err(failure)) = settled else {
+        panic!("a failure, not {settled:?}");
+    };
+
+    assert_eq!(
+        unexpected_cause(failure).as_deref(),
+        Some("the rights are gone")
+    );
+    assert_eq!(app.store.calls(), [Call::Begin, Call::Abandon]);
+}
+
+#[test]
+fn a_failure_no_request_waits_for_is_logged_in_the_span_of_its_request() {
+    let app = App::default();
+    let guard = app
+        .start(&request(Some("k1"), "Plan").unwrap())
+        .expect("a guard");
+    let outcome = async { Err(Failure::unexpected("the rights are gone")) };
+    let log = Log::default();
+
+    log.capture(|| {
+        tracing::info_span!("http_request").in_scope(|| {
+            assert!(finished(guard.settle_in_task(&CREATE_TASK, outcome)).is_none());
+        });
+
+        // The executor runs the task outside the span.
+        app.run_tasks();
+    });
+
+    assert_eq!(app.store.calls(), [Call::Begin, Call::Abandon]);
+    assert_logged(&log, "the rights are gone");
+    assert_logged(&log, "span=http_request");
+}
+
+#[test]
+fn an_executor_that_drops_an_outcome_gives_the_api_s_500_and_keeps_the_claim() {
+    let app = App::default();
+    let guard = app
+        .start(&request(Some("k1"), "Plan").unwrap())
+        .expect("a guard");
+    let created = reply(201, &[]).unwrap();
+    let mut settling = pin!(guard.settle_in_task(&CREATE_TASK, async move { Ok(created) }));
+
+    assert!(poll_once(settling.as_mut()).is_pending());
+
+    locked(&app.tasks).clear();
+
+    let Poll::Ready(Err(failure)) = poll_once(settling) else {
+        panic!("no failure");
+    };
+
+    assert!(unexpected_cause(failure).is_some_and(|cause| cause.contains("ended early")));
+    assert_eq!(app.run_tasks(), 0);
+    assert_eq!(
+        app.store.calls(),
+        [Call::Begin],
+        "the handler ran: never released"
+    );
+}
+
+/// The cause of a failure the client is not told of.
+fn unexpected_cause(failure: Failure) -> Option<String> {
+    CREATE_TASK
+        .failure_reply(failure)
+        .unexpected
+        .map(|cause| cause.to_string())
 }
 
 #[test]

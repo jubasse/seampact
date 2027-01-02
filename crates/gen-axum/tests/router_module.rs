@@ -25,8 +25,10 @@ const RUST_WORKSPACE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../rust");
 const SERVED_TEST: &str = include_str!("compiled/served.rs");
 const GUESTS_TEST: &str = include_str!("compiled/guests.rs");
 const GUARDED_TEST: &str = include_str!("compiled/guarded.rs");
+const GONE_CLIENT_MODULE: &str = include_str!("compiled/gone_client.rs");
 const PAGED_TEST: &str = include_str!("compiled/paged.rs");
 const STORE_MODULE: &str = include_str!("compiled/store.rs");
+const CACHED_TEST: &str = include_str!("compiled/cached.rs");
 /// Where the service serves its api, before the paths of the contract.
 const MOUNT: &str = "/tasks-service";
 const SERVED_OPERATIONS: [&str; 5] = [
@@ -37,8 +39,9 @@ const SERVED_OPERATIONS: [&str; 5] = [
     "listChannels",
 ];
 /// Those inside a scope; all but the first ask a right or a rule, or the right of a member of a body.
-const GUARDED_OPERATIONS: [&str; 7] = [
+const GUARDED_OPERATIONS: [&str; 8] = [
     "getChannel",
+    "getTask",
     "assignTask",
     "purgeTask",
     "createTask",
@@ -125,38 +128,70 @@ fn positions_ir() -> TestResult<ContractIr> {
     })
 }
 
-/// Adds `find`, a copy of `listTasks` that writes under the idempotency of `createTask`, and two that a guest may call:
-/// `browse`, and `explore`, which asks the right `tasks.seeOpen`.
-fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestResult {
-    let list = operation_named(operations, "listTasks")?;
-    let mut find = renamed(&list, "find", "post", "/v1/channels/{channelId}/tasks/find")?;
-    let mut written = create_task.clone();
+/// Adds to the list `list` of `operation` the item of that of `declared` whose `key` is `name`.
+fn copy_item(
+    operation: &mut Value,
+    declared: &Value,
+    (list, key, name): (&str, &str, &str),
+) -> TestResult {
+    let copied = declared
+        .pointer(list)
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .find(|item| item[key] == name)
+        .ok_or_else(|| format!("no {name}"))?
+        .clone();
 
-    *json_at_mut(&mut find, "/safe")? = json!(false);
-    find.as_object_mut().ok_or("no operation")?.insert(
-        "idempotency".to_owned(),
-        json_at_mut(&mut written, "/idempotency")?.clone(),
-    );
+    json_items_at_mut(operation, list)?.push(copied);
 
-    for (list, key, name) in [
+    Ok(())
+}
+
+/// Gives `read` the cache of `cached`, whose `ETag` is that of the body, with the header that asks it and its 304.
+fn add_tagged_cache(read: &mut Value, cached: &Value) -> TestResult {
+    insert(read, "", "cache", cached["cache"].clone())?;
+
+    copy_item(read, cached, ("/params/header", "name", "If-None-Match"))?;
+    copy_item(read, cached, ("/responses/0/headers", "name", "ETag"))?;
+
+    let not_modified = cached.pointer("/responses/1").ok_or("no 304")?.clone();
+
+    json_items_at_mut(read, "/responses")?.push(not_modified);
+
+    Ok(())
+}
+
+/// Makes `operation` write under the idempotency of `written`, with the header, the errors and the reply header that
+/// `written` declares for it.
+fn add_idempotency(operation: &mut Value, written: &Value) -> TestResult {
+    let idempotency = written.get("idempotency").ok_or("no idempotency")?.clone();
+
+    operation
+        .as_object_mut()
+        .ok_or("no operation")?
+        .insert("idempotency".to_owned(), idempotency);
+
+    for item in [
         ("/params/header", "name", "Idempotency-Key"),
         ("/errors", "code", "api.idempotency_in_progress"),
         ("/errors", "code", "api.idempotency_key_reused"),
         ("/responses/0/headers", "name", "Idempotency-Replayed"),
     ] {
-        let declared = written.pointer(list).and_then(Value::as_array);
-        let copied = declared
-            .into_iter()
-            .flatten()
-            .find(|item| item[key] == name)
-            .ok_or_else(|| format!("no {name}"))?
-            .clone();
-
-        json_at_mut(&mut find, list)?
-            .as_array_mut()
-            .ok_or("no list")?
-            .push(copied);
+        copy_item(operation, written, item)?;
     }
+
+    Ok(())
+}
+
+/// Adds `find`, a copy of `listTasks` that writes under the idempotency of `createTask`, and two that a guest may call:
+/// `browse`, and `explore`, which asks the right `tasks.seeOpen`.
+fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestResult {
+    let list = operation_named(operations, "listTasks")?;
+    let mut find = renamed(&list, "find", "post", "/v1/channels/{channelId}/tasks/find")?;
+
+    *json_at_mut(&mut find, "/safe")? = json!(false);
+    add_idempotency(&mut find, create_task)?;
 
     let mut browse = renamed(
         &list,
@@ -185,7 +220,40 @@ fn add_listed_copies(operations: &mut Vec<Value>, create_task: &Value) -> TestRe
     Ok(())
 }
 
-/// The list of tasks and the copies of `add_listed_copies`, whose items keep the member `x/y` behind the right of
+/// Gives the reads of the tasks the cache of `preferences`, whose replies to guests any cache may keep.
+fn cache_by_body(operations: &mut [Value], preferences: &Value) -> TestResult {
+    for operation in operations.iter_mut().filter(|read| read["method"] == "get") {
+        add_tagged_cache(operation, preferences)?;
+
+        if operation
+            .pointer("/access/kind")
+            .is_some_and(|kind| kind == "optional")
+        {
+            *json_at_mut(operation, "/cache/anonymous")? = json!("public");
+            json_items_at_mut(operation, "/cache/perCallerKind")?
+                .push(json!({ "caller": "anonymous", "cacheControl": "public, max-age=60" }));
+        }
+    }
+
+    Ok(())
+}
+
+/// `chart`, a copy of `get_task` which answers a table of tasks, the member `x/y` of each behind the right of `effort`.
+fn chart_of(get_task: &Value) -> TestResult<Value> {
+    let mut chart = renamed(
+        get_task,
+        "chart",
+        "get",
+        "/v1/channels/{channelId}/tasks/{taskId}/chart",
+    )?;
+
+    *json_at_mut(&mut chart, "/fieldRights/0/pointer")? = json!("/x~1y");
+    *json_at_mut(&mut chart, "/responses/0/shape")? = json!("table");
+
+    Ok(chart)
+}
+
+/// The list of tasks, `chart` and the copies of `add_listed_copies`, whose items keep the member `x/y` behind the right of
 /// `effort`, or behind a copy of it that guests may have.
 fn listed_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
@@ -215,6 +283,8 @@ fn listed_ir() -> TestResult<ContractIr> {
 
         let operations = operations_of(document)?;
         let create_task = operation_named(operations, "createTask")?;
+        let get_task = operation_named(operations, "getTask")?;
+        let preferences = operation_named(operations, "getPreferences")?;
 
         operations.retain(|operation| has_id(operation, "listTasks"));
 
@@ -225,7 +295,9 @@ fn listed_ir() -> TestResult<ContractIr> {
             .remove("filteredBy");
         *json_at_mut(list, "/fieldRights/0/pointer")? = json!("/x~1y");
 
-        add_listed_copies(operations, &create_task)
+        add_listed_copies(operations, &create_task)?;
+        operations.push(chart_of(&get_task)?);
+        cache_by_body(operations, &preferences)
     })
 }
 
@@ -240,12 +312,6 @@ fn served_ir() -> TestResult<ContractIr> {
                 .iter()
                 .any(|served| has_id(operation, served))
         });
-
-        for operation in operations.iter_mut() {
-            if let Some(members) = operation.as_object_mut() {
-                members.remove("cache");
-            }
-        }
 
         let health = operation_named(operations, "health")?;
         let get_draft = operation_named(operations, "getDraft")?;
@@ -262,6 +328,46 @@ fn served_ir() -> TestResult<ContractIr> {
             "get",
             "/v1/me/drafts/{draftId}/copy",
         )?);
+
+        Ok(())
+    })
+}
+
+/// `getPreferences` alone, changed by `change`.
+fn preferences_ir(change: impl FnOnce(&mut Value) -> TestResult) -> TestResult<ContractIr> {
+    reference_ir_with("tasks", |document| {
+        let operations = operations_of(document)?;
+        let mut preferences = operation_named(operations, "getPreferences")?;
+
+        change(&mut preferences)?;
+        *operations = vec![preferences];
+
+        Ok(())
+    })
+}
+
+/// The cached reads of `tasksResponses`, `updateNote`, without which the version tag of `getNote` is refused, and `rotate`, a copy of `keyNote` posted under the idempotency of
+/// `saveNote`, changed by `change`.
+fn cached_ir(change: impl FnOnce(&mut Value) -> TestResult) -> TestResult<ContractIr> {
+    reference_ir_with("tasksResponses", |document| {
+        let operations = operations_of(document)?;
+        let save_note = operation_named(operations, "saveNote")?;
+        let mut rotate = renamed(
+            &operation_named(operations, "keyNote")?,
+            "rotate",
+            "post",
+            "/responses/v1/notes/{noteId}/key",
+        )?;
+
+        *json_at_mut(&mut rotate, "/safe")? = json!(false);
+        add_idempotency(&mut rotate, &save_note)?;
+        change(&mut rotate)?;
+        operations.retain(|operation| {
+            ["digest", "getNote", "keyNote", "updateNote"]
+                .iter()
+                .any(|kept| has_id(operation, kept))
+        });
+        operations.push(rotate);
 
         Ok(())
     })
@@ -464,9 +570,8 @@ fn add_list_copy(operations: &mut Vec<Value>) -> TestResult {
     Ok(())
 }
 
-/// Adds `revise`, a copy of `updateTask` whose version is in the `If-Match` header, as that of `updateNote` is, and which
-/// is deprecated as `legacyNote` is, with the headers of its success; its successor is `updateTask`.
-fn add_versioned_copy(document: &mut Value) -> TestResult {
+/// The IR document of the contract of the notes.
+fn notes_document() -> TestResult<Value> {
     let mut notes = Value::Null;
 
     reference_ir_with("tasksResponses", |responses| {
@@ -475,6 +580,29 @@ fn add_versioned_copy(document: &mut Value) -> TestResult {
         Ok(())
     })?;
 
+    Ok(notes)
+}
+
+/// Gives `getTask`, whose `effort` is behind a right, the cache of `preferences`, with the version of the task as its
+/// `ETag`, as that of `getNote` is.
+fn cache_by_version(document: &mut Value, preferences: &Value) -> TestResult {
+    let get_note = operation_named(operations_of(&mut notes_document()?)?, "getNote")?;
+    let get_task = operation_mut(document, "getTask")?;
+
+    add_tagged_cache(get_task, preferences)?;
+    json_items_at_mut(get_task, "/responses/0/headers")?.clear();
+
+    copy_item(
+        get_task,
+        &get_note,
+        ("/responses/0/headers", "name", "ETag"),
+    )
+}
+
+/// Adds `revise`, a copy of `updateTask` whose version is in the `If-Match` header, as that of `updateNote` is, and which
+/// is deprecated as `legacyNote` is, with the headers of its success; its successor is `updateTask`.
+fn add_versioned_copy(document: &mut Value) -> TestResult {
+    let mut notes = notes_document()?;
     let mut update_note = operation_named(operations_of(&mut notes)?, "updateNote")?;
     let operations = operations_of(document)?;
     let mut revise = renamed(
@@ -653,7 +781,8 @@ fn exempt_from_idempotency(operations: &mut [Value], id: &str) -> TestResult {
 }
 
 /// The operations inside a scope with the copies of `add_requirement_copies`, `add_guest_copies`,
-/// `add_list_copy`, `add_versioned_copy`, `add_reply_copies` and `add_counted_copies`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
+/// `add_list_copy`, `add_versioned_copy`, `add_reply_copies` and `add_counted_copies`, `getTask` cached by
+/// `cache_by_version`, and a copy of `getChannel` with a long name whose channel is inside a second scope, the workspace.
 fn guarded_ir() -> TestResult<ContractIr> {
     reference_ir_with("tasks", |document| {
         let mut workspace = json_at_mut(document, "/scopes/channel")?.clone();
@@ -665,6 +794,7 @@ fn guarded_ir() -> TestResult<ContractIr> {
         }
 
         let operations = operations_of(document)?;
+        let preferences = operation_named(operations, "getPreferences")?;
 
         operations.retain(|operation| {
             GUARDED_OPERATIONS
@@ -704,6 +834,7 @@ fn guarded_ir() -> TestResult<ContractIr> {
         operations.push(nested);
 
         add_versioned_copy(document)?;
+        cache_by_version(document, &preferences)?;
         add_reply_copies(document)?;
         add_counted_copies(document)
     })
@@ -825,7 +956,7 @@ fn write_api(api: &Path, ir: &ContractIr, mount: &str, options: Option<&JsonValu
     Ok(())
 }
 
-/// Writes the crate that serves five apis, under the lock file of the runtime crates.
+/// Writes the crate that serves seven apis, under the lock file of the runtime crates.
 fn served_crate() -> TestResult<PathBuf> {
     let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("served-crate");
 
@@ -835,7 +966,7 @@ fn served_crate() -> TestResult<PathBuf> {
          seampact-axum = {{ path = \"{RUST_WORKSPACE}/seampact-axum\" }}\n\
          seampact-runtime = {{ path = \"{RUST_WORKSPACE}/seampact-runtime\" }}\n\
          serde = {{ version = \"1\", features = [\"derive\"] }}\nserde_json = \"1\"\n\n\
-         [dev-dependencies]\ntokio = {{ version = \"1\", features = [\"macros\", \"rt\", \"sync\"] }}\n\
+         [dev-dependencies]\ntokio = {{ version = \"1\", features = [\"macros\", \"rt\", \"sync\", \"time\"] }}\n\
          tower = {{ version = \"0.5\", features = [\"util\"] }}\n\n[workspace]\n"
     );
 
@@ -861,17 +992,32 @@ fn served_crate() -> TestResult<PathBuf> {
         "",
         Some(&left_to_app),
     )?;
+    write_api(
+        &root.join("src/preferences"),
+        &preferences_ir(|_| Ok(()))?,
+        "",
+        Some(&left_to_app),
+    )?;
+    write_api(
+        &root.join("src/responses"),
+        &cached_ir(|_| Ok(()))?,
+        "",
+        Some(&left_to_app),
+    )?;
+    fs::create_dir_all(root.join("tests/gone_client"))?;
     fs::create_dir_all(root.join("tests/store"))?;
     fs::write(root.join("Cargo.toml"), manifest)?;
     copy_rust_lock_file(&root)?;
     fs::write(
         root.join("src/lib.rs"),
-        "pub mod guarded;\npub mod listed;\npub mod paged;\npub mod tasks;\npub mod welcome;\n",
+        "pub mod guarded;\npub mod listed;\npub mod paged;\npub mod preferences;\npub mod responses;\npub mod tasks;\npub mod welcome;\n",
     )?;
     fs::write(root.join("tests/served.rs"), SERVED_TEST)?;
     fs::write(root.join("tests/guests.rs"), GUESTS_TEST)?;
     fs::write(root.join("tests/guarded.rs"), GUARDED_TEST)?;
     fs::write(root.join("tests/paged.rs"), PAGED_TEST)?;
+    fs::write(root.join("tests/cached.rs"), CACHED_TEST)?;
+    fs::write(root.join("tests/gone_client/mod.rs"), GONE_CLIENT_MODULE)?;
     fs::write(root.join("tests/store/mod.rs"), STORE_MODULE)?;
 
     Ok(root)
@@ -893,6 +1039,12 @@ fn the_router_compiles_and_serves_requests() -> TestResult {
                 "src/listed/mod.rs",
                 "src/paged/router.rs",
                 "src/listed/router.rs",
+                "src/preferences/mod.rs",
+                "src/preferences/router.rs",
+                "src/preferences/contract.rs",
+                "src/responses/mod.rs",
+                "src/responses/router.rs",
+                "src/responses/contract.rs",
                 "src/tasks/router.rs",
                 "src/welcome/router.rs",
                 "src/guarded/router.rs",
@@ -974,7 +1126,7 @@ fn a_form_without_its_step_is_refused_by_name() -> TestResult {
 
 #[test]
 fn a_refusal_says_a_later_release_generates_the_form_and_names_none() -> TestResult {
-    let messages: Vec<String> = router_refusals(&reference_ir("tasks")?)?
+    let messages: Vec<String> = router_refusals(&reference_ir("tasksAbsoluteUrls")?)?
         .into_iter()
         .map(|refusal| refusal.message)
         .collect();
@@ -1153,8 +1305,6 @@ fn the_parameters_of_a_right_on_a_member_of_a_reply_are_in_the_contract() -> Tes
 fn a_member_the_router_has_no_step_for_is_refused_by_name() -> TestResult {
     let origin = json!({ "layer": "api", "pointer": "" });
     let source = json!({ "in": "path", "name": "taskId" });
-    let cache = json!({ "family": "never", "anonymous": "private", "vary": [], "etag": false,
-        "perCallerKind": [], "noStore": true, "origin": origin });
 
     for (member, value, form) in [
         (
@@ -1175,7 +1325,6 @@ fn a_member_the_router_has_no_step_for_is_refused_by_name() -> TestResult {
             "degradable",
         ),
         ("filteredBy", json!("tasks.read"), "filteredBy"),
-        ("cache", cache, "cache"),
         ("budgetMs", json!(500), "deadline"),
         ("deadlineHeader", json!("X-Deadline"), "deadline"),
     ] {
@@ -1192,6 +1341,63 @@ fn a_member_the_router_has_no_step_for_is_refused_by_name() -> TestResult {
                 format!("/operations/0/{member}")
             )],
             "{member}"
+        );
+    }
+
+    Ok(())
+}
+
+#[test]
+fn an_etag_on_an_operation_with_an_idempotency_key_is_refused_by_name() -> TestResult {
+    let ir = cached_ir(|rotate| {
+        *json_at_mut(rotate, "/cache/etag")? = json!(true);
+
+        Ok(())
+    })?;
+
+    assert_eq!(
+        refused_on(&ir, "rotate")?,
+        [(
+            "cache.etag.idempotency.unsupported".to_owned(),
+            "/operations/4/cache/etag".to_owned()
+        )]
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_header_the_cache_writes_is_refused_when_the_handler_answers_it() -> TestResult {
+    for name in ["ETag", "Cache-Control"] {
+        // The derived `ETag` of the reply, turned into a header the handler answers.
+        let ir = preferences_ir(|operation| {
+            let header = json_at_mut(operation, "/responses/0/headers/0")?
+                .as_object_mut()
+                .ok_or("no header")?;
+
+            header.remove("derivedFrom");
+            header.insert("name".to_owned(), json!(name));
+
+            Ok(())
+        })?;
+        let failure = match generate(&ir, MOUNT, None) {
+            Ok(_) => return Err(format!("{name} is accepted").into()),
+            Err(error) => error.downcast::<TargetFailure>()?,
+        };
+        let TargetFailure::Refused(Refused(found)) = *failure else {
+            return Err(format!("{name} is not refused: {failure:?}").into());
+        };
+        let [refusal] = found.as_slice() else {
+            return Err(format!("{name}: {found:?}").into());
+        };
+
+        assert_eq!(refusal.code.as_str(), "response.header.unsupported");
+        assert!(
+            refusal
+                .message
+                .contains(&format!("The response header '{name}', which the cache")),
+            "{}",
+            refusal.message
         );
     }
 

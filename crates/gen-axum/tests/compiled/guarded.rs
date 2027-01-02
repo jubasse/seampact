@@ -27,6 +27,7 @@ use served_api::guarded::schemas::{
 use tokio::sync::Notify;
 use tower::ServiceExt;
 
+mod gone_client;
 mod store;
 
 use store::{MemoryStore, add, copy_of};
@@ -48,6 +49,10 @@ const FOREIGN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000aa";
 const PLANNED_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000cc";
 /// The hook cannot tell who may change or see its effort.
 const EFFORTLESS_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000bb";
+/// The hook that tells who sees its effort waits.
+const AWAITED_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000dd";
+/// The same hook panics.
+const PANICKING_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000ee";
 const HIDDEN_TASK: &str = "/tasks/20000000-0000-4000-8000-0000000000ff";
 const WORKSPACE: &str = "/v1/workspaces/30000000-0000-4000-8000-000000000001";
 const HIDDEN_WORKSPACE: &str = "/v1/workspaces/30000000-0000-4000-8000-0000000000ff";
@@ -57,6 +62,8 @@ const EDITED: &str = "the edited channel";
 const ADA: &str = "00000000-0000-4000-8000-000000000001";
 /// A caller who has a team.
 const GRACE: &str = "00000000-0000-4000-8000-000000000003";
+/// A caller who may see the effort of no task.
+const EFFORTLESS: &str = "00000000-0000-4000-8000-000000000004";
 /// A caller whose bucket is full.
 const THROTTLED: &str = "00000000-0000-4000-8000-000000000029";
 /// A caller whose bucket the app cannot read.
@@ -77,9 +84,9 @@ struct Shared {
     buckets: Mutex<Vec<ThrottleBucket>>,
     /// The titles the handlers were given.
     handled: Mutex<Vec<String>>,
-    /// Told when a handler waits.
+    /// Told when a handler or a hook waits.
     waits: Notify,
-    /// Lets the handler that waits go on.
+    /// Lets the one that waits go on.
     goes_on: Notify,
 }
 
@@ -177,6 +184,14 @@ impl TasksEndpoints for App {
         let channel = context.channel_scope.channel_name;
 
         Ok(task(input.path.task_id, format!("for {assignee} in {channel}")).into())
+    }
+
+    async fn get_task(
+        &self,
+        _: GetTaskContext<Membership>,
+        input: GetTaskInput,
+    ) -> Result<GetTaskResult, GetTaskErrors> {
+        Ok(weighed(task(input.path.task_id, "read".to_owned())).into())
     }
 
     async fn tally(
@@ -548,10 +563,20 @@ impl TasksHooks for Hooks {
         self.hear(format!("effort {task}{}", asked_member(request.purpose)));
 
         match task {
+            _ if request.principal.user_id == EFFORTLESS => Decision::Deny(
+                RightTasksSeeEffortDenial::ApiForbidden(ApiForbiddenParams { pointer: None }),
+            ),
             "cc" => Decision::Deny(RightTasksSeeEffortDenial::ApiForbidden(
                 ApiForbiddenParams { pointer: None },
             )),
             "bb" => Decision::Internal("the efforts are gone".into()),
+            "dd" => {
+                self.shared.waits.notify_one();
+                self.shared.goes_on.notified().await;
+
+                Decision::Allow
+            }
+            "ee" => panic!("no effort"),
             _ => Decision::Allow,
         }
     }
@@ -1033,6 +1058,34 @@ async fn a_version_that_is_no_entity_tag_is_the_500_without_derived_headers() ->
 
     assert_refused(&answer, 500, "api.internal", None);
     assert_eq!(derived_headers(&answer), [None; 4]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_versioned_read_answers_each_caller_their_own_body_and_never_a_304() -> TestResult {
+    let served = Served::start()?;
+    let path = format!("{CHANNEL}{TASK}");
+    let without_effort = task_without_effort(TASK, "read");
+    let mut with_effort = without_effort.clone();
+
+    with_effort["effort"] = json!(EFFORT);
+
+    for (user_id, expected) in [(ADA, &with_effort), (EFFORTLESS, &without_effort)] {
+        let bearer = bearer(user_id);
+
+        // The version is the same for both callers, so a reply to one of them says nothing of what the other may read.
+        for known in ["\"0\"", "\"2\"", "W/\"2\"", "*"] {
+            let sent = [("authorization", bearer.as_str()), ("if-none-match", known)];
+            let answer = served.send("GET", &path, &sent, None).await?;
+
+            assert_eq!(answer.status, 200, "{user_id} {known}");
+            assert_eq!(&answer.body, expected, "{user_id} {known}");
+            assert_eq!(answer.header("etag"), Some("\"2\""));
+            assert_eq!(answer.header("cache-control"), Some("private, max-age=60"));
+            assert_eq!(answer.header("vary"), Some("Authorization, Cookie"));
+        }
+    }
 
     Ok(())
 }

@@ -5,9 +5,9 @@
 use std::error::Error;
 
 use seampact_runtime::{
-    AbsentMember, Failure, Headers, MemberName, ObjectTemplate, PageContract, PageFacts,
-    PageHeader, PageLink, PagePosition, PageRequest, Reply, SlotPath, Template, TemplateMember,
-    TextPart, UrlRole,
+    AbsentMember, CacheContract, CallerKind, Failure, Headers, MemberName, ObjectTemplate,
+    PageContract, PageFacts, PageHeader, PageLink, PagePosition, PageRequest, Reply, ReplyTag,
+    SlotPath, Template, TemplateMember, TextPart, UrlRole,
 };
 use serde_json::{Map, Value, json};
 
@@ -220,6 +220,57 @@ fn the_page_headers_follow_the_media_type_and_those_of_the_handler() -> Result<(
             ("x-total-count", b"7".as_slice()),
         ]
     );
+
+    Ok(())
+}
+
+#[test]
+fn a_304_of_a_page_keeps_the_headers_and_the_links_of_the_page() -> Result<(), Failure> {
+    const PAGED: PageContract = PageContract::new(
+        200,
+        MEDIA,
+        PagePosition::Offset,
+        "offset",
+        Template::Object(ObjectTemplate::new(&[member("items")])),
+        AbsentMember::Omitted,
+    )
+    .with_default_limit(2)
+    .with_headers(&[PageHeader::new("X-Total-Count", slot("total"))])
+    .with_links(EVERY_LINK);
+
+    let page = Asked {
+        raw_query: "",
+        query: json!({}),
+        item_count: 2,
+        facts: total(7),
+    }
+    .reply(
+        &PAGED,
+        Headers::from_iter([("link", "</v2/p>; rel=\"successor-version\"")]),
+    )?;
+    let paged_link = page
+        .headers()
+        .iter()
+        .filter(|(name, _)| *name == "link")
+        .last()
+        .map(|(_, value)| value.to_vec());
+    let reply = CacheContract::new(ReplyTag::Body).reply(
+        page,
+        CallerKind::Anonymous,
+        &Headers::from_iter([("if-none-match", "*")]),
+    );
+
+    assert_eq!(reply.status(), 304);
+    assert_eq!(header(&reply, "x-total-count").as_deref(), Some("7"));
+    assert_eq!(
+        reply
+            .headers()
+            .iter()
+            .map(|(name, _)| name)
+            .collect::<Vec<_>>(),
+        ["x-total-count", "link", "etag"]
+    );
+    assert_eq!(header(&reply, "link").map(String::into_bytes), paged_link);
 
     Ok(())
 }
@@ -746,6 +797,39 @@ fn no_next_link_leads_past_the_largest_safe_integer() -> Result<(), Failure> {
 
         assert_eq!(body.get("next").is_some(), has_next, "{raw_query}");
         assert_eq!(link.contains("rel=\"next\""), has_next, "{raw_query}");
+    }
+
+    Ok(())
+}
+
+#[test]
+fn no_last_link_leads_past_the_largest_safe_integer() -> Result<(), Failure> {
+    let cases = [
+        (&PAGES, "size=1&page=1", 9_007_199_254_740_991_u64, true),
+        (&PAGES, "size=1&page=1", 9_007_199_254_740_992, false),
+        (&OFFSET, "limit=2&offset=0", 9_007_199_254_740_992, true),
+        (&OFFSET, "limit=2&offset=0", 9_007_199_254_740_993, false),
+    ];
+
+    for (contract, raw_query, records, has_last) in cases {
+        let (body, link) = Asked {
+            raw_query,
+            query: json!({ "size": 1, "page": 1, "limit": 2, "offset": 0 }),
+            item_count: 1,
+            facts: total(records),
+        }
+        .rendered(contract)?;
+
+        assert_eq!(
+            body.get("last").is_some(),
+            has_last,
+            "{raw_query} {records}"
+        );
+        assert_eq!(
+            link.contains("rel=\"last\""),
+            has_last,
+            "{raw_query} {records}"
+        );
     }
 
     Ok(())

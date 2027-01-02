@@ -37,6 +37,8 @@ tracing = { version = "0.1.45", default-features = false, features = ["std"] }
 validator = "0.21.0"
 # Tests.
 proptest = "1.6.0"
+# Its `Current` is what a test subscriber answers about spans; `tracing` does not re-export it.
+tracing-core = { version = "0.1.36", default-features = false, features = ["std"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

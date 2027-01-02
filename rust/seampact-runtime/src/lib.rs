@@ -8,6 +8,7 @@
 
 mod body_proofs;
 mod boot_check;
+mod cache_reply;
 mod canonical_json;
 mod content_coding;
 mod contract_params;
@@ -55,6 +56,7 @@ mod violation;
 
 pub use body_proofs::BodyProofs;
 pub use boot_check::{BootCheck, BootError, UrlForm};
+pub use cache_reply::{CacheContract, CallerKind, ReplyTag};
 pub use contract_params::ContractParams;
 pub use decision_request::{FieldDirection, Purpose, ThrottleBucket};
 pub use digest::{

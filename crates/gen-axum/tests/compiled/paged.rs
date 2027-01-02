@@ -18,6 +18,8 @@ use store::{MemoryStore, add, copy_of};
 type TestResult = Result<(), Box<dyn Error>>;
 
 const BEARER: &str = "Bearer 00000000-0000-4000-8000-000000000001";
+/// A caller who may see the guarded member of no task.
+const LIMITED_BEARER: &str = "Bearer 00000000-0000-4000-8000-000000000004";
 const TASKS: &str = "/v1/channels/10000000-0000-4000-8000-000000000001/tasks";
 const SHOWN_TASK: &str = "20000000-0000-4000-8000-000000000001";
 /// Its `x/y` is denied to the caller.
@@ -127,6 +129,7 @@ mod positions {
 }
 
 mod listed {
+    use std::collections::BTreeMap;
     use std::sync::{Arc, Mutex};
 
     use seampact_runtime::{Authentication, Decision, ScopeResolution};
@@ -136,7 +139,7 @@ mod listed {
     use served_api::listed::rules::TasksInputRules;
     use served_api::listed::schemas::{ApiForbiddenParams, Task, TaskState, UserPrincipal};
 
-    use super::{KEPT_TASK, SHOWN_TASK, add};
+    use super::{KEPT_TASK, LIMITED_BEARER, SHOWN_TASK, add};
 
     pub struct App;
 
@@ -179,6 +182,19 @@ mod listed {
             .into())
         }
 
+        async fn chart(
+            &self,
+            _: ChartContext<()>,
+            _: ChartInput,
+        ) -> Result<ChartResult, ChartErrors> {
+            let tasks: BTreeMap<String, Task> = tasks()
+                .into_iter()
+                .map(|task| (task.task_id.clone(), task))
+                .collect();
+
+            Ok(tasks.into())
+        }
+
         async fn browse(
             &self,
             _: BrowseContext,
@@ -209,9 +225,12 @@ mod listed {
         pub asked: Arc<Mutex<Vec<String>>>,
     }
 
-    /// Denies the member of one task.
-    fn is_denied(task_id: &str) -> bool {
-        task_id == KEPT_TASK
+    /// Denies the member of one task, and that of every task to one caller.
+    fn is_denied(task_id: &str, principal: Option<&UserPrincipal>) -> bool {
+        let is_limited =
+            principal.is_some_and(|principal| LIMITED_BEARER.ends_with(&principal.user_id));
+
+        is_limited || task_id == KEPT_TASK
     }
 
     impl TasksHooks for Hooks {
@@ -240,7 +259,7 @@ mod listed {
         ) -> Decision<RightTasksSeeEffortDenial> {
             add(&self.asked, request.subject_id.to_owned());
 
-            if is_denied(request.subject_id) {
+            if is_denied(request.subject_id, Some(request.principal)) {
                 Decision::Deny(RightTasksSeeEffortDenial::ApiForbidden(
                     ApiForbiddenParams { pointer: None },
                 ))
@@ -255,7 +274,7 @@ mod listed {
         ) -> Decision<RightTasksSeeOpenDenial> {
             add(&self.asked, request.subject_id.to_owned());
 
-            if is_denied(request.subject_id) {
+            if is_denied(request.subject_id, request.principal) {
                 Decision::Deny(RightTasksSeeOpenDenial::ApiForbidden(ApiForbiddenParams {
                     pointer: None,
                 }))
@@ -273,6 +292,7 @@ mod listed {
 struct Answer {
     status: u16,
     headers: HeaderMap,
+    /// Null when it is empty.
     body: Value,
 }
 
@@ -298,11 +318,16 @@ async fn send(
     let status = response.status().as_u16();
     let headers = response.headers().clone();
     let bytes = to_bytes(response.into_body(), usize::MAX).await?;
+    let body = if bytes.is_empty() {
+        Value::Null
+    } else {
+        serde_json::from_slice(&bytes)?
+    };
 
     Ok(Answer {
         status,
         headers,
-        body: serde_json::from_slice(&bytes)?,
+        body,
     })
 }
 
@@ -514,4 +539,119 @@ async fn a_guest_is_asked_a_right_open_to_guests_for_each_item_of_a_page() -> Te
     assert_eq!(copy_of(&listed.asked), [SHOWN_TASK, KEPT_TASK]);
 
     Ok(())
+}
+
+/// The answer to a read of `path` by a caller, none for a guest, who holds the reply of the tag `known`.
+async fn read(
+    path: &str,
+    bearer: Option<&str>,
+    known: Option<&str>,
+) -> Result<Answer, Box<dyn Error>> {
+    let headers: Vec<(&str, &str)> = [("authorization", bearer), ("if-none-match", known)]
+        .into_iter()
+        .filter_map(|(name, value)| Some((name, value?)))
+        .collect();
+
+    send(listed()?.app, "GET", path, &headers).await
+}
+
+/// Asserts that two callers of `path` get the bodies given, each under a tag which is a 304 for that caller only.
+async fn assert_read_apart(path: &str, callers: [(Option<&str>, Value); 2]) -> TestResult {
+    let mut tags = Vec::new();
+
+    for (bearer, body) in &callers {
+        let answer = read(path, *bearer, None).await?;
+
+        assert_eq!((answer.status, &answer.body), (200, body), "{path} {bearer:?}");
+        tags.push(answer.header("etag").ok_or("no etag")?.to_owned());
+    }
+
+    assert_ne!(tags[0], tags[1], "{path}");
+
+    for (index, (bearer, body)) in callers.iter().enumerate() {
+        let full = read(path, *bearer, None).await?;
+        let own = read(path, *bearer, Some(&tags[index])).await?;
+        let other = read(path, *bearer, Some(&tags[1 - index])).await?;
+
+        assert_eq!((own.status, &own.body), (304, &Value::Null), "{path} {bearer:?}");
+        assert_eq!((other.status, &other.body), (200, body), "{path} {bearer:?}");
+
+        for name in ["etag", "cache-control", "vary", "link"] {
+            assert_eq!(own.header(name), full.header(name), "{path} {bearer:?} {name}");
+        }
+    }
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_cached_page_has_a_tag_for_what_each_caller_may_see() -> TestResult {
+    let callers = [
+        (Some(BEARER), restricted_tasks()),
+        (Some(LIMITED_BEARER), hidden_tasks()),
+    ];
+    let page = read(TASKS, Some(BEARER), None).await?;
+
+    assert_eq!(page.header("cache-control"), Some("private, max-age=60"));
+    assert_eq!(page.header("link"), Some("<?cursor=c2>; rel=\"next\""));
+
+    assert_read_apart(TASKS, callers).await
+}
+
+#[tokio::test]
+async fn a_304_is_answered_after_the_rights_of_the_page_are_asked_again() -> TestResult {
+    let page = read(TASKS, Some(BEARER), None).await?;
+    let tag = page.header("etag").ok_or("no etag")?;
+    let listed = listed()?;
+    let headers = [("authorization", BEARER), ("if-none-match", tag)];
+    let answer = send(listed.app, "GET", TASKS, &headers).await?;
+
+    assert_eq!(answer.status, 304);
+    assert_eq!(copy_of(&listed.asked), [SHOWN_TASK, KEPT_TASK]);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_guest_and_a_caller_read_a_cached_page_under_directives_of_their_own() -> TestResult {
+    let browse = format!("{TASKS}/browse");
+    let explore = format!("{TASKS}/explore");
+
+    for path in [&browse, &explore] {
+        for (bearer, expected) in [
+            (None, "public, max-age=60"),
+            (Some(BEARER), "private, max-age=60"),
+        ] {
+            let answer = read(path, bearer, None).await?;
+
+            assert_eq!(answer.header("cache-control"), Some(expected), "{path} {bearer:?}");
+            assert_eq!(answer.header("vary"), Some("Authorization, Cookie"), "{path}");
+        }
+    }
+
+    // The right of `browse` is no guest's, that of `explore` is open to them.
+    assert_read_apart(
+        &browse,
+        [(None, hidden_tasks()), (Some(BEARER), restricted_tasks())],
+    )
+    .await?;
+    assert_read_apart(
+        &explore,
+        [
+            (None, restricted_tasks()),
+            (Some(LIMITED_BEARER), hidden_tasks()),
+        ],
+    )
+    .await
+}
+
+#[tokio::test]
+async fn a_member_of_each_value_of_a_cached_table_is_kept_from_who_may_not_see_it() -> TestResult {
+    let chart = |tasks: &Value| json!({ SHOWN_TASK: tasks[0], KEPT_TASK: tasks[1] });
+    let callers = [
+        (Some(BEARER), chart(&restricted_tasks())),
+        (Some(LIMITED_BEARER), chart(&hidden_tasks())),
+    ];
+
+    assert_read_apart(&format!("{TASKS}/{SHOWN_TASK}/chart"), callers).await
 }

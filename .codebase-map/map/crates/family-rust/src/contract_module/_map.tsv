@@ -6,6 +6,13 @@ sym	crates/family-rust/src/contract_module/access.rs	ContractModule.idempotency	
 sym	crates/family-rust/src/contract_module/access.rs	ContractModule.identity	method	pub(super)	2	Writes the identity `operation` authenticates, if any.
 sym	crates/family-rust/src/contract_module/access.rs	ContractModule.refuse_key_header	method	private	2	Refuses the header of a key the runtime could not read as one text: it would run every retry again.
 sym	crates/family-rust/src/contract_module/access.rs	source	function	private	4	
+file	crates/family-rust/src/contract_module/cache.rs	The table of the cache of an operation's successes: their `Cache-Control`, `Vary` and kind of `ETag`.
+sym	crates/family-rust/src/contract_module/cache.rs	CACHE_IMPORT	constant	pub(super)		The runtime names of a cache table, imported only by an api that has one.
+sym	crates/family-rust/src/contract_module/cache.rs	ContractModule.cache	method	pub(super)	4	Writes the table of the cache of `operation`, none when it has no cache.
+sym	crates/family-rust/src/contract_module/cache.rs	NO_STORE	constant	private		
+sym	crates/family-rust/src/contract_module/cache.rs	TagKind	enum	private		Where the `ETag` of an operation's successes comes from, the one that answers fewer 304 last.
+sym	crates/family-rust/src/contract_module/cache.rs	has_version_tag	function	private	2	Whether the boundary writes the `ETag` of `response` from the version of its item.
+sym	crates/family-rust/src/contract_module/cache.rs	tag_kind	function	private	2	The kind of tag of every success of `operation`.
 file	crates/family-rust/src/contract_module/pages.rs	The table of a page: where the request carries its position, and what the paging style writes.
 sym	crates/family-rust/src/contract_module/pages.rs	ContractModule.page	method	pub(super)	5	Writes the table of the page of `operation`, none when it answers no page.
 sym	crates/family-rust/src/contract_module/pages.rs	ContractModule.page_additions	method	private	2	What the paging style declares beside the position and the body.

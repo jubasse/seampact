@@ -1,4 +1,4 @@
-//! A `tracing` subscriber that keeps what the runtime logs.
+//! A `tracing` subscriber that keeps what the runtime logs, and the span it logs it in.
 
 use std::fmt::{self, Write};
 use std::sync::{Arc, Mutex, MutexGuard, Once, PoisonError};
@@ -6,11 +6,20 @@ use std::sync::{Arc, Mutex, MutexGuard, Once, PoisonError};
 use tracing::field::{Field, Visit};
 use tracing::span::{Attributes, Id, Record};
 use tracing::{Event, Metadata, Subscriber};
+use tracing_core::span::Current;
 
-/// One line per event: the fields, then the message.
+/// One line per event: the span it is logged in, if any, the fields, then the message.
 #[derive(Clone, Default)]
 pub struct Log {
     lines: Arc<Mutex<Vec<String>>>,
+    spans: Arc<Mutex<Spans>>,
+}
+
+/// The spans made so far, the id of each its place from 1, and those entered now.
+#[derive(Default)]
+struct Spans {
+    made: Vec<&'static Metadata<'static>>,
+    entered: Vec<Id>,
 }
 
 #[derive(Default)]
@@ -48,6 +57,19 @@ impl Log {
     fn locked(&self) -> MutexGuard<'_, Vec<String>> {
         self.lines.lock().unwrap_or_else(PoisonError::into_inner)
     }
+
+    fn spans(&self) -> MutexGuard<'_, Spans> {
+        self.spans.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    fn entered_span(&self) -> Option<(Id, &'static Metadata<'static>)> {
+        let spans = self.spans();
+        let id = spans.entered.last()?.clone();
+        let place = usize::try_from(id.into_u64() - 1).ok()?;
+        let metadata = *spans.made.get(place)?;
+
+        Some((id, metadata))
+    }
 }
 
 impl Subscriber for Log {
@@ -55,8 +77,11 @@ impl Subscriber for Log {
         true
     }
 
-    fn new_span(&self, _: &Attributes<'_>) -> Id {
-        Id::from_u64(1)
+    fn new_span(&self, attributes: &Attributes<'_>) -> Id {
+        let mut spans = self.spans();
+        spans.made.push(attributes.metadata());
+
+        Id::from_u64(spans.made.len() as u64)
     }
 
     fn record(&self, _: &Id, _: &Record<'_>) {}
@@ -65,12 +90,28 @@ impl Subscriber for Log {
 
     fn event(&self, event: &Event<'_>) {
         let mut line = LogLine::default();
+
+        if let Some((_, span)) = self.entered_span() {
+            line.0 = format!("span={} ", span.name());
+        }
+
         event.record(&mut line);
 
         self.locked().push(line.0);
     }
 
-    fn enter(&self, _: &Id) {}
+    fn enter(&self, id: &Id) {
+        self.spans().entered.push(id.clone());
+    }
 
-    fn exit(&self, _: &Id) {}
+    fn exit(&self, _: &Id) {
+        self.spans().entered.pop();
+    }
+
+    fn current_span(&self) -> Current {
+        match self.entered_span() {
+            Some((id, metadata)) => Current::new(id, metadata),
+            None => Current::none(),
+        }
+    }
 }

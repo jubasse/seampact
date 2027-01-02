@@ -3,13 +3,17 @@
 use std::fmt;
 use std::sync::Arc;
 
-use crate::failure::Failure;
+use crate::failure::{BoxError, Failure};
 use crate::idempotency_store::{IdempotencyClaim, IdempotencyStore, StoredReply};
 use crate::operation::OperationContract;
 use crate::reply::{CLIENT_ERROR_STATUS, Reply, SERVER_ERROR_STATUS};
 use crate::task_spawner::{TaskEnd, TaskSpawner};
 
 const NO_STORE_DIRECTIVE: &str = "no-store";
+
+const REPLY_ENDED_EARLY: &str = "\
+the task that ends a reply ended early; a retry with the same key is refused as in progress until the record expires. \
+Check that the app's runtime outlives its requests";
 
 /// The claim of a request that runs, from before the store records it until its reply is settled.
 ///
@@ -102,6 +106,17 @@ impl<Store: IdempotencyStore> IdempotencyGuard<Store> {
         operation: &OperationContract,
         outcome: Result<Reply, Failure>,
     ) -> Result<Reply, Failure> {
+        self.settle_or_release(operation, outcome)
+            .await
+            .map_err(Failure::unexpected)
+    }
+
+    /// What [`Self::settle_outcome`] does, with the cause of the unexpected failure as its error.
+    async fn settle_or_release(
+        self,
+        operation: &OperationContract,
+        outcome: Result<Reply, Failure>,
+    ) -> Result<Reply, BoxError> {
         let reply = match outcome {
             Ok(reply) => reply,
             Err(failure) => {
@@ -110,7 +125,7 @@ impl<Store: IdempotencyStore> IdempotencyGuard<Store> {
                 if let Some(cause) = answer.unexpected {
                     self.release().await;
 
-                    return Err(Failure::unexpected(cause));
+                    return Err(cause);
                 }
 
                 answer.reply
@@ -120,6 +135,51 @@ impl<Store: IdempotencyStore> IdempotencyGuard<Store> {
         self.settle(&reply).await;
 
         Ok(reply)
+    }
+
+    /// Settles the claim with an outcome that still has the app to ask, in a task that goes on when the client is gone.
+    ///
+    /// For what follows the answer of the handler: a request cancelled there would otherwise release the claim, and a
+    /// retry would run the handler again. The task keeps the `tracing` span of the request.
+    ///
+    /// The `outcome` turns a panic of the app's code into a failure. One that panics, or that its executor drops,
+    /// leaves the claim to expire.
+    ///
+    /// An unexpected failure that no request takes, its client gone, is logged. The app's hook does not hear of it.
+    ///
+    /// # Errors
+    ///
+    /// The unexpected failure of the outcome, once the claim is released, or that of a task that ended early.
+    pub async fn settle_in_task(
+        mut self,
+        operation: &'static OperationContract,
+        outcome: impl Future<Output = Result<Reply, Failure>> + Send + 'static,
+    ) -> Result<Reply, Failure> {
+        let spawner = self.spawner.clone();
+
+        // The handler has run: dropped before its outcome, the guard must not release the claim.
+        let claim = self.claim.take();
+        let settling = async move {
+            let outcome = outcome.await;
+
+            self.claim = claim;
+            self.settle_or_release(operation, outcome)
+                .await
+                .map_err(|cause| UntakenCause {
+                    cause: Some(cause),
+                    operation,
+                })
+        };
+
+        let cause = match spawner.run(settling).await {
+            TaskEnd::Finished(Ok(reply)) => return Ok(reply),
+            TaskEnd::Finished(Err(mut untaken)) => untaken.cause.take(),
+            TaskEnd::Dropped => None,
+        };
+
+        Err(Failure::unexpected(
+            cause.unwrap_or_else(|| REPLY_ENDED_EARLY.into()),
+        ))
     }
 
     /// Releases the claim of a request that an input rule of the app refuses, before its reply goes out.
@@ -155,6 +215,25 @@ impl<Store: IdempotencyStore> fmt::Debug for IdempotencyGuard<Store> {
             .debug_struct("IdempotencyGuard")
             .field("claim", &self.claim)
             .finish_non_exhaustive()
+    }
+}
+
+/// The unexpected failure of a task, logged when it is dropped before a request takes its cause.
+struct UntakenCause {
+    cause: Option<BoxError>,
+    operation: &'static OperationContract,
+}
+
+impl Drop for UntakenCause {
+    fn drop(&mut self) {
+        if let Some(cause) = &self.cause {
+            tracing::error!(
+                api = self.operation.api.id,
+                operation = self.operation.id,
+                error = cause.as_ref(),
+                "a request failed after its client was gone; no reply reports it."
+            );
+        }
     }
 }
 

@@ -796,6 +796,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "tracing",
+ "tracing-core",
  "validator",
 ]
 

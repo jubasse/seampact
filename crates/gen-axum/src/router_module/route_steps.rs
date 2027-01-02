@@ -3,8 +3,7 @@
 use seampact_family_rust::{HookMethodNames, RustWriter, STRUCT_VALUE_WIDTH, string_literal};
 
 use super::Bounds;
-use super::access_steps::AccessStep;
-use super::planned_route::{Caller, Guests, PlannedRoute, Proof, ServedLimit};
+use super::planned_route::{CachedCaller, Caller, Guests, PlannedRoute, Proof, ServedLimit};
 
 const CHECKED_PRINCIPAL: &str =
     "let checked_principal = identity.checked_principal(&principal, read_principal)?;";
@@ -14,6 +13,8 @@ let checked_principal = match &principal {
     Some(principal) => Some(identity.checked_principal(principal, read_principal)?),
     None => None,
 };";
+
+const HOOK_REQUEST: &str = "let hook_request = HookRequest::new(&parts);";
 
 const CLAIM: &str = "\
 let spawner = store_spawner()?;
@@ -57,6 +58,25 @@ const SETTLED_RESTRICTED_ANSWER: &str = "\
 
 guard.settle_outcome(operation, outcome).await";
 
+/// Found before the context takes the principal.
+const KIND_OF_CALLER_OR_GUEST: &str = "\
+let caller_kind = if principal.is_some() {
+    CallerKind::Identified
+} else {
+    CallerKind::Anonymous
+};";
+
+/// What the task of a reply shares with its request.
+const SHARED_WITH_REPLY_TASK: &str = "\
+let server = Arc::clone(&server);
+let parts = Arc::clone(&parts);";
+
+/// The client may leave while the hooks are asked: the task goes on, so that a retry gets this reply.
+const SETTLED_IN_TASK: &str = "\
+});
+
+guard.settle_in_task(operation, outcome).await";
+
 /// Writes the function of `route`.
 ///
 /// Every call of the app goes through its trait: a method call on an operation named `into` or `clone` would reach the
@@ -77,6 +97,11 @@ pub(super) fn write_route_steps(
         body.binding("operation", &format!("&contract::{prefix}_OPERATION"));
         body.binding("expected", &format!("&contract::{prefix}_REQUEST"));
         body.line("let (parts, body) = request.into_parts();");
+
+        if route.replies_in_a_task() {
+            body.line("let parts = Arc::new(parts);");
+        }
+
         body.line("let steps = async {");
         body.indented(|steps| write_steps(steps, route, bounds));
         body.line("};");
@@ -111,9 +136,9 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     if matches!(route.caller, Caller::Authenticated { .. })
         || !route.access_steps.is_empty()
         || !route.member_steps.is_empty()
-        || route.reply_steps.iter().any(AccessStep::asks_its_hook)
+        || (route.asks_on_its_reply() && !route.is_idempotent)
     {
-        steps.line("let hook_request = HookRequest::new(&parts);");
+        steps.line(HOOK_REQUEST);
     }
 
     if let Caller::Authenticated {
@@ -191,6 +216,10 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         write_input_rules(steps, route, bounds);
     }
 
+    if route.cached_for == Some(CachedCaller::OfTheRequest) {
+        write_text(steps, KIND_OF_CALLER_OR_GUEST);
+    }
+
     write_context(steps, route);
     steps.awaited_call_after(
         "let answer =",
@@ -198,15 +227,30 @@ fn write_steps(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
         &["&server.api", "context", "input"].map(str::to_owned),
     );
 
-    if !route.is_idempotent {
+    if route.is_idempotent {
+        write_settled_reply(steps, route, bounds);
+    } else {
         write_reply(steps, route, bounds);
+    }
+}
+
+/// Writes the reply of the handler's answer, and the settlement of the claim with it.
+fn write_settled_reply(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds) {
+    // The constant answer passes the path only, which a page is not written from, and has no step of the cache.
+    if route.reply_steps.is_empty() && route.outcomes.page.is_none() && route.cached_for.is_none() {
+        write_text(steps, SETTLED_ANSWER);
 
         return;
     }
 
-    // The constant answer passes the path only, which a page is not written from.
-    if route.reply_steps.is_empty() && route.outcomes.page.is_none() {
-        write_text(steps, SETTLED_ANSWER);
+    if route.replies_in_a_task() {
+        write_text(steps, SHARED_WITH_REPLY_TASK);
+        steps.line("let outcome = catch_panic(async move {");
+        steps.indented(|outcome| {
+            outcome.line(HOOK_REQUEST);
+            write_reply(outcome, route, bounds);
+        });
+        write_text(steps, SETTLED_IN_TASK);
 
         return;
     }
@@ -264,7 +308,7 @@ fn write_reply(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
 
     if route.reply_steps.is_empty() {
         steps.blank_line();
-        steps.call("result.into_reply(", &arguments, ")");
+        write_last_step(steps, route, &arguments);
 
         return;
     }
@@ -276,7 +320,26 @@ fn write_reply(steps: &mut RustWriter, route: &PlannedRoute<'_>, bounds: &Bounds
     }
 
     arguments.push("&reply_body".to_owned());
-    steps.call("result.into_reply(", &arguments, ")");
+    write_last_step(steps, route, &arguments);
+}
+
+/// Writes the call that makes the reply, and the cache of it: the tag is of the body this caller may read.
+fn write_last_step(steps: &mut RustWriter, route: &PlannedRoute<'_>, arguments: &[String]) {
+    let Some(cached_for) = route.cached_for else {
+        steps.call("result.into_reply(", arguments, ")");
+
+        return;
+    };
+    let caller_kind = match cached_for {
+        CachedCaller::Anonymous => "CallerKind::Anonymous",
+        CachedCaller::Identified => "CallerKind::Identified",
+        CachedCaller::OfTheRequest => "caller_kind",
+    };
+
+    steps.call_after("let reply =", "result.into_reply(", arguments, ")?;");
+    steps.binding("cache", &format!("&contract::{}_CACHE", route.table_prefix));
+    steps.blank_line();
+    steps.line(&format!("Ok(cache.reply(reply, {caller_kind}, &headers))"));
 }
 
 /// Writes the claim of the request on its idempotency key, or the reply of the first request with that key.

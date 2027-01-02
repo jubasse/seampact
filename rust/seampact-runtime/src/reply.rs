@@ -8,6 +8,9 @@ use crate::headers::Headers;
 pub(crate) const CLIENT_ERROR_STATUS: u16 = 400;
 pub(crate) const SERVER_ERROR_STATUS: u16 = 500;
 
+/// What a cache updates from a 304, so that a 304 keeps it when the 200 has it (RFC 9110, 15.4.5).
+const KEPT_BY_NOT_MODIFIED: [&str; 3] = ["vary", "content-location", "expires"];
+
 /// A reply ready to send: its status, its header fields and the bytes of its body.
 ///
 /// `Debug` shows neither the body nor the value of a header.
@@ -17,6 +20,8 @@ pub struct Reply {
     status: u16,
     headers: Headers,
     body: Vec<u8>,
+    /// How many of the last header fields the paging style wrote.
+    page_header_count: usize,
 }
 
 impl Reply {
@@ -25,7 +30,28 @@ impl Reply {
             status,
             headers,
             body,
+            page_header_count: 0,
         }
+    }
+
+    /// The same, whose last `page_header_count` header fields are those of its page.
+    pub(crate) const fn with_page_headers(mut self, page_header_count: usize) -> Self {
+        self.page_header_count = page_header_count;
+
+        self
+    }
+
+    /// The header fields of the reply a 304 keeps: those of its page, and of the others the ones a cache updates.
+    pub(crate) fn not_modified_headers(&self) -> impl Iterator<Item = (&str, &[u8])> {
+        let fields = self.headers.iter();
+        let first_of_page = fields.len().saturating_sub(self.page_header_count);
+
+        fields
+            .enumerate()
+            .filter(move |&(place, (name, _))| {
+                place >= first_of_page || KEPT_BY_NOT_MODIFIED.contains(&name)
+            })
+            .map(|(_, field)| field)
     }
 
     /// The HTTP status.
