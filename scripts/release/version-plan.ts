@@ -18,19 +18,18 @@ export function releaseVersionEdits(root: string, version: string): VersionEdit[
   return [
     ...npmVersionEdits(root, version),
     changesetAccessEdit(root),
-    ...cargoVersionEdits(root, version),
-    goVersionEdit(root, version),
     ...versionFileEdits(root, version),
   ];
 }
 
 /**
  * The version fields the package rules hold to the version of the npm packages. The rules read the npm manifests and
- * the changesets config themselves; the crates and the Go module are at a version of their own until the first stamp
- * that writes them.
+ * the changesets config themselves.
  */
 export function versionFileEdits(root: string, version: string): VersionEdit[] {
   return [
+    ...cargoVersionEdits(root, version),
+    goVersionEdit(root, version),
     ...packVersionEdits(root, version),
     ...runtimeVersionEdits(root, version),
     ...jvmVersionEdits(root, version),

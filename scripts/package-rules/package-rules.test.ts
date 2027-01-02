@@ -322,6 +322,8 @@ describe("package rules", () => {
       "packages/runtime/server-runtime/src/version.ts",
       "jvm/gradle.properties",
       "python/hooks/pyproject.toml",
+      "Cargo.toml",
+      "go/seampact/version.go",
     ];
 
     // Each restored file at the development version, whatever version this checkout carries.
@@ -341,6 +343,12 @@ describe("package rules", () => {
     );
     expect(found.some((v) => v.startsWith("jvm/gradle.properties: namespaces: "))).toBe(true);
     expect(found.some((v) => v.startsWith("python/hooks/pyproject.toml: namespaces: "))).toBe(true);
+    expect(found).toContain(
+      `Cargo.toml: namespaces: version is "0.0.0", not "${RELEASE}" in a stamped release: run scripts/release/stamp.ts`,
+    );
+    expect(found).toContain(
+      `go/seampact/version.go: namespaces: Version is "0.0.0", not "${RELEASE}" in a stamped release: run scripts/release/stamp.ts`,
+    );
   });
 
   it("refuses a mixed tree by name", () => {
