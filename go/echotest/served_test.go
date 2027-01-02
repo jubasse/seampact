@@ -1,6 +1,7 @@
 package echotest_test
 
 import (
+	"context"
 	"net/http"
 	"strings"
 	"testing"
@@ -100,5 +101,49 @@ func TestAGzipBodyIsReadAndRefusedBehindDecompress(t *testing.T) {
 	if got.status != http.StatusBadRequest || got.body != refusal || probe.createCalls.Load() != 0 {
 		t.Errorf("behind Decompress: %d %s, %d handler calls", got.status, got.body, probe.createCalls.Load())
 	}
+}
 
+// contextKey names a value that the app puts in the context of a request.
+type contextKey string
+
+const (
+	putByMiddleware contextKey = "middleware"
+	putByHook       contextKey = "hook"
+)
+
+// putInContext adds a value to the context that the request of c holds from now on.
+func putInContext(c *echo.Context, key contextKey) {
+	ctx := context.WithValue(c.Request().Context(), key, "put by the "+string(key))
+	c.SetRequest(c.Request().WithContext(ctx))
+}
+
+func TestAValueOfAMiddlewareAndOneOfAHookReachTheHandler(t *testing.T) {
+	var fromMiddleware, fromHook any
+
+	probe := &app{
+		authenticate: func(c *echo.Context) (*schemas.UserPrincipal, error) {
+			putInContext(c, putByHook)
+			return &schemas.UserPrincipal{UserID: userID}, nil
+		},
+		create: func(ctx context.Context, _ calls.CreateTaskInput) {
+			fromMiddleware, fromHook = ctx.Value(putByMiddleware), ctx.Value(putByHook)
+		},
+	}
+
+	middlewarePuts := func(next echo.HandlerFunc) echo.HandlerFunc {
+		return func(c *echo.Context) error {
+			putInContext(c, putByMiddleware)
+			return next(c)
+		}
+	}
+
+	got := post(t, probe.serve(t, middlewarePuts), createTaskPath, createHeaders(), createTaskBody)
+
+	if got.status != http.StatusCreated {
+		t.Fatalf("%d %s", got.status, got.body)
+	}
+
+	if fromMiddleware != "put by the middleware" || fromHook != "put by the hook" {
+		t.Errorf("the handler read %v and %v", fromMiddleware, fromHook)
+	}
 }
