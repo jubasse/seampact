@@ -1,5 +1,6 @@
 //! What a blessed expected file holds in place of what changes between runs and releases: the run
 //! root and the version of this workspace. The comparison applies the same to an actual output.
+//! An expected file that names a first-party pack is read at the version of this workspace.
 
 use std::ops::Range;
 
@@ -8,7 +9,7 @@ use indexmap::IndexMap;
 use serde_json::Value;
 
 use crate::generated_manifest::manifest_directory;
-use crate::generator_version::RUST_VERSION;
+use crate::generator_version::{RECORDED_TYPESCRIPT_VERSION, RUST_VERSION};
 use crate::source_tokens::{file_tokens, has_tokens};
 use crate::{ROOT_TOKEN, sha256_hex};
 
@@ -30,10 +31,20 @@ const VERSION_LITERAL_PREFIXES: [&[&str]; 5] = [
     &["GENERATED_BY", ":", "_typing", ".", "Final", "="],
 ];
 
-/// The tokens of the `compiler` member of a bundle manifest around the name, which the manifest
-/// writes before the version.
+/// The tokens before the name of the `compiler` member of a bundle manifest and of a pack the IR
+/// lists, and those between either name and the version written after it.
 const COMPILER_NAME_PREFIX: [&str; 5] = ["\"compiler\"", ":", "{", "\"name\"", ":"];
-const COMPILER_VERSION_PREFIX: [&str; 3] = [",", "\"version\"", ":"];
+const PACK_NAME_PREFIX: [&str; 2] = ["\"name\"", ":"];
+const VERSION_AFTER_NAME_PREFIX: [&str; 3] = [",", "\"version\"", ":"];
+
+/// What the name of a first-party convention pack starts with.
+const FIRST_PARTY_PACK_PREFIX: &str = "@seampact/pack-";
+
+/// What a quoted path of a source map starts with before the `<name>@<version>` of a vendored pack.
+const VENDORED_PACK_PATH_PREFIX: &str = "\".packs/";
+
+/// Where a fixture keeps the packages it carries.
+const FIXTURE_PACKAGES_DIRECTORY: &str = "node_modules";
 
 /// `text`, the output written at `path`, with the run root written `<root>` and the version of
 /// this workspace written `<version>` where the build writes it: after its name, as a version
@@ -51,12 +62,14 @@ pub(crate) fn stabilized_text(path: &str, text: &str, root: Option<&Utf8Path>) -
     }
 
     let tokens = file_tokens(path, &named);
+    let compiler_versions =
+        named_version_positions(&tokens, &COMPILER_NAME_PREFIX, RUST_VERSION, |_| true);
     let literals: Vec<usize> = version_literal_positions(&tokens, &[RUST_VERSION])
         .into_iter()
-        .chain(compiler_version_positions(&tokens))
+        .chain(compiler_versions)
         .collect();
 
-    with_literals_replaced(&named, &tokens, literals)
+    with_literals_replaced(&named, &tokens, literals, VERSION_TOKEN)
 }
 
 /// [`stabilized_text`] for the bytes of a written file; bytes that are no text are kept.
@@ -140,6 +153,57 @@ fn stabilized_manifest(
     stable
 }
 
+/// `text`, the JSON expected file `name` of the fixture at `fixture_directory`, with each
+/// first-party pack recorded at the TypeScript version at the version of this workspace, which the
+/// packs move with: where the IR lists it and where a source map names its vendored files. A pack
+/// the fixture carries itself keeps what it was recorded with.
+#[must_use]
+pub fn with_built_pack_versions(name: &str, text: &str, fixture_directory: &Utf8Path) -> String {
+    let tokens = file_tokens(name, text);
+    let packages = fixture_directory.join(FIXTURE_PACKAGES_DIRECTORY);
+    let of_workspace =
+        |pack: &str| pack.starts_with(FIRST_PARTY_PACK_PREFIX) && !packages.join(pack).is_dir();
+    let listed = named_version_positions(
+        &tokens,
+        &PACK_NAME_PREFIX,
+        RECORDED_TYPESCRIPT_VERSION,
+        |literal| of_workspace(literal.trim_matches('"')),
+    );
+    let mut recorded: Vec<Range<usize>> = listed
+        .into_iter()
+        .filter_map(|position| tokens.get(position))
+        .map(|token| quoted_content(text, token))
+        .chain(
+            tokens
+                .iter()
+                .filter_map(|token| vendored_version(text, token, of_workspace)),
+        )
+        .collect();
+
+    recorded.sort_unstable_by_key(|range| range.start);
+
+    with_ranges_replaced(text, recorded, RUST_VERSION)
+}
+
+/// Where `text` holds the TypeScript version in `token`, a quoted path of a vendored file of a
+/// pack `is_wanted` accepts.
+fn vendored_version(
+    text: &str,
+    token: &str,
+    is_wanted: impl Fn(&str) -> bool,
+) -> Option<Range<usize>> {
+    let path = token.strip_prefix(VENDORED_PACK_PATH_PREFIX)?;
+    let (name, after_name) = path.rsplit_once('@')?;
+
+    after_name
+        .strip_prefix(RECORDED_TYPESCRIPT_VERSION)?
+        .strip_prefix('/')?;
+
+    let start = offset_in(text, after_name);
+
+    is_wanted(name).then(|| start..start + RECORDED_TYPESCRIPT_VERSION.len())
+}
+
 /// The positions of the string tokens that follow a version property and hold exactly one of
 /// `versions`; another string, key or text that merely holds a version is not one.
 #[must_use]
@@ -163,22 +227,31 @@ pub(crate) fn version_literal_positions(tokens: &[&str], versions: &[&str]) -> V
         .collect()
 }
 
-/// The position of the compiler version of a bundle manifest, when it is this workspace's.
-fn compiler_version_positions(tokens: &[&str]) -> Vec<usize> {
-    let name_position = COMPILER_NAME_PREFIX.len();
-    let version_position = name_position + 1 + COMPILER_VERSION_PREFIX.len();
+/// The positions of the versions that are `version` and follow a name: one that `before_name`
+/// leads to and `is_wanted` accepts, quotes included.
+fn named_version_positions(
+    tokens: &[&str],
+    before_name: &[&str],
+    version: &str,
+    is_wanted: impl Fn(&str) -> bool,
+) -> Vec<usize> {
+    let name_position = before_name.len();
+    let version_position = name_position + 1 + VERSION_AFTER_NAME_PREFIX.len();
 
     tokens
         .windows(version_position + 1)
         .enumerate()
         .filter(|(_, window)| {
-            window.starts_with(&COMPILER_NAME_PREFIX)
+            window.starts_with(before_name)
+                && window
+                    .get(name_position)
+                    .is_some_and(|name| is_wanted(name))
                 && window
                     .get(name_position + 1..version_position)
-                    .is_some_and(|between| between == COMPILER_VERSION_PREFIX)
+                    .is_some_and(|between| between == VERSION_AFTER_NAME_PREFIX)
                 && window
                     .last()
-                    .is_some_and(|literal| is_string_of(literal, RUST_VERSION))
+                    .is_some_and(|literal| is_string_of(literal, version))
         })
         .map(|(start, _)| start + version_position)
         .collect()
@@ -204,7 +277,7 @@ fn with_named_version_token(text: &str) -> String {
         .filter(|version| !goes_on(text.get(version.end..).unwrap_or_default()))
         .collect();
 
-    with_ranges_replaced(text, versions)
+    with_ranges_replaced(text, versions, VERSION_TOKEN)
 }
 
 /// Whether `rest` continues the version before it: a full stop ending a sentence does not.
@@ -220,32 +293,45 @@ fn goes_on(rest: &str) -> bool {
     }
 }
 
-/// `text` with the content of the quoted tokens at `positions` written `<version>`; the tokens
+/// `text` with the content of the quoted tokens at `positions` written `replacement`; the tokens
 /// are slices of `text`.
-fn with_literals_replaced(text: &str, tokens: &[&str], mut positions: Vec<usize>) -> String {
+fn with_literals_replaced(
+    text: &str,
+    tokens: &[&str],
+    mut positions: Vec<usize>,
+    replacement: &str,
+) -> String {
     positions.sort_unstable();
 
     let contents = positions
         .into_iter()
         .filter_map(|position| tokens.get(position))
-        .map(|token| {
-            let start = token.as_ptr().addr() - text.as_ptr().addr();
-
-            start + 1..start + token.len() - 1
-        })
+        .map(|token| quoted_content(text, token))
         .collect();
 
-    with_ranges_replaced(text, contents)
+    with_ranges_replaced(text, contents, replacement)
 }
 
-/// `text` with each of the ascending, separate `ranges` written `<version>`.
-fn with_ranges_replaced(text: &str, ranges: Vec<Range<usize>>) -> String {
+/// Where `text` holds what the quoted `token`, one of its slices, has between its quotes.
+fn quoted_content(text: &str, token: &str) -> Range<usize> {
+    let start = offset_in(text, token);
+
+    start + 1..start + token.len() - 1
+}
+
+/// Where `slice`, a slice of `text`, starts in it.
+fn offset_in(text: &str, slice: &str) -> usize {
+    slice.as_ptr().addr() - text.as_ptr().addr()
+}
+
+/// `text` with each of the ascending, separate `ranges` written `replacement`.
+fn with_ranges_replaced(text: &str, ranges: Vec<Range<usize>>, replacement: &str) -> String {
     let mut replaced = String::with_capacity(text.len());
     let mut copied = 0;
 
     for range in ranges {
         replaced.push_str(text.get(copied..range.start).unwrap_or_default());
-        replaced.push_str(VERSION_TOKEN);
+        replaced.push_str(replacement);
         copied = range.end;
     }
 
@@ -260,6 +346,64 @@ mod tests {
 
     fn stable(path: &str, text: &str) -> String {
         stabilized_text(path, text, None)
+    }
+
+    /// A pack as an expected file names it: listed by the IR, and in a path of a source map.
+    fn expected_pack(name: &str, version: &str) -> String {
+        format!(
+            "{{\n  \"packs\": [\n    {{\n      \"name\": \"{name}\",\n      \"version\": \"{version}\"\n    }}\n  ],\n  \
+             \"file\": \".packs/{name}@{version}/pack.yaml\"\n}}\n"
+        )
+    }
+
+    /// The expected text of a fixture that carries no package of its own.
+    fn expected_of_build(text: &str) -> String {
+        let fixture = tempfile::tempdir().unwrap();
+        let directory = Utf8Path::from_path(fixture.path()).unwrap();
+
+        with_built_pack_versions("ir/tasks.json", text, directory)
+    }
+
+    #[test]
+    fn a_first_party_pack_recorded_at_the_typescript_version_is_expected_at_the_build_version() {
+        let recorded = expected_pack("@seampact/pack-hal", RECORDED_TYPESCRIPT_VERSION);
+
+        assert_eq!(
+            expected_of_build(&recorded),
+            expected_pack("@seampact/pack-hal", RUST_VERSION)
+        );
+    }
+
+    #[test]
+    fn a_first_party_pack_at_another_version_is_expected_as_written() {
+        for version in ["1.2.0", "1.1.0-rc.1", "11.1.0"] {
+            let recorded = expected_pack("@seampact/pack-hal", version);
+
+            assert_eq!(expected_of_build(&recorded), recorded);
+        }
+    }
+
+    #[test]
+    fn another_pack_or_package_is_expected_as_written() {
+        for name in ["@acme/pack-hal", "acme-pack", "@seampact/runtime"] {
+            let recorded = expected_pack(name, RECORDED_TYPESCRIPT_VERSION);
+
+            assert_eq!(expected_of_build(&recorded), recorded);
+        }
+    }
+
+    #[test]
+    fn a_pack_the_fixture_carries_is_expected_as_written() {
+        let fixture = tempfile::tempdir().unwrap();
+        let directory = Utf8Path::from_path(fixture.path()).unwrap();
+        let recorded = expected_pack("@seampact/pack-laravel", RECORDED_TYPESCRIPT_VERSION);
+
+        std::fs::create_dir_all(directory.join("node_modules/@seampact/pack-laravel")).unwrap();
+
+        assert_eq!(
+            with_built_pack_versions("ir/tasks.json", &recorded, directory),
+            recorded
+        );
     }
 
     #[test]

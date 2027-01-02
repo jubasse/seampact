@@ -107,7 +107,7 @@ sym	crates/oracle/src/generated_manifest.rs	text_member	function	private	4
 sym	crates/oracle/src/generated_manifest.rs	unhashed_manifest_paths	function	pub(crate)		The listed paths whose `source` or `sha256` is not the hash of the file now in `directory`.
 file	crates/oracle/src/generator_version.rs	The two generator versions the oracle knows: the one the stub runtime packages of the case trees were recorded with and the one of the Ru...
 sym	crates/oracle/src/generator_version.rs	RECORDED_TYPESCRIPT_VERSION	constant	pub(crate)		The version of the TypeScript generators the frozen fixtures were recorded with, which the stub runtime packages of every case tree carry.
-sym	crates/oracle/src/generator_version.rs	RUST_VERSION	constant	pub(crate)		The version of the Rust build, which its outputs may name.
+sym	crates/oracle/src/generator_version.rs	RUST_VERSION	constant	pub(crate)	2	The version of the Rust build, which its outputs may name.
 file	crates/oracle/src/glob.rs	The fixture glob of the command line, which also matches below a path.
 sym	crates/oracle/src/glob.rs	FixtureGlob	struct	pub		The glob of `cargo xtask oracle [<glob>]`: `**` any path, `*` one segment, `?` one character; a glob also matches every path below what i...
 sym	crates/oracle/src/glob.rs	FixtureGlob.matches	method	pub	4	Whether `path` matches the glob, or lies below a path that does.
@@ -314,23 +314,31 @@ sym	crates/oracle/src/source_tokens.rs	source_tokens	function	private	2	The toke
 sym	crates/oracle/src/source_tokens.rs	template_length	function	private	2	The length of a template literal, its `${...}` substitutions included.
 sym	crates/oracle/src/source_tokens.rs	token_length	function	pub(crate)	2	The length in bytes of the token `rest` starts with, `first` its first character; always on a character boundary and at least that charac...
 file	crates/oracle/src/stabilized.rs	What a blessed expected file holds in place of what changes between runs and releases: the run root and the version of this workspace.
-sym	crates/oracle/src/stabilized.rs	COMPILER_NAME_PREFIX	constant	private		The tokens of the `compiler` member of a bundle manifest around the name, which the manifest writes before the version.
-sym	crates/oracle/src/stabilized.rs	COMPILER_VERSION_PREFIX	constant	private		
+sym	crates/oracle/src/stabilized.rs	COMPILER_NAME_PREFIX	constant	private		The tokens before the name of the `compiler` member of a bundle manifest and of a pack the IR lists, and those between either name and th...
+sym	crates/oracle/src/stabilized.rs	FIRST_PARTY_PACK_PREFIX	constant	private		What the name of a first-party convention pack starts with.
+sym	crates/oracle/src/stabilized.rs	FIXTURE_PACKAGES_DIRECTORY	constant	private		Where a fixture keeps the packages it carries.
 sym	crates/oracle/src/stabilized.rs	NAMED_VERSION_PREFIX	constant	private		The name the build writes its version after: in a generated header and in the CLI's texts.
+sym	crates/oracle/src/stabilized.rs	PACK_NAME_PREFIX	constant	private		
+sym	crates/oracle/src/stabilized.rs	VENDORED_PACK_PATH_PREFIX	constant	private		What a quoted path of a source map starts with before the `<name>@<version>` of a vendored pack.
+sym	crates/oracle/src/stabilized.rs	VERSION_AFTER_NAME_PREFIX	constant	private		
 sym	crates/oracle/src/stabilized.rs	VERSION_LITERAL_PREFIXES	constant	private		The token sequences that lead to the version literal of a generated file: a TypeScript route table's `generatorVersion:`, the `GENERATED_...
 sym	crates/oracle/src/stabilized.rs	VERSION_TOKEN	constant	pub(crate)		What the version of this workspace is written as.
-sym	crates/oracle/src/stabilized.rs	compiler_version_positions	function	private	2	The position of the compiler version of a bundle manifest, when it is this workspace's.
 sym	crates/oracle/src/stabilized.rs	goes_on	function	private	2	Whether `rest` continues the version before it: a full stop ending a sentence does not.
 sym	crates/oracle/src/stabilized.rs	is_string_of	function	private	3	Whether `token` is a single or double quoted string whose content is exactly `text`.
+sym	crates/oracle/src/stabilized.rs	named_version_positions	function	private	3	The positions of the versions that are `version` and follow a name: one that `before_name` leads to and `is_wanted` accepts, quotes inclu...
+sym	crates/oracle/src/stabilized.rs	offset_in	function	private	3	Where `slice`, a slice of `text`, starts in it.
+sym	crates/oracle/src/stabilized.rs	quoted_content	function	private	3	Where `text` holds what the quoted `token`, one of its slices, has between its quotes.
 sym	crates/oracle/src/stabilized.rs	stabilized_bytes	function	pub(crate)		[`stabilized_text`] for the bytes of a written file; bytes that are no text are kept.
 sym	crates/oracle/src/stabilized.rs	stabilized_files	function	pub(crate)		[`stabilized_bytes`] for every file a step wrote, by path.
 sym	crates/oracle/src/stabilized.rs	stabilized_manifest	function	private	2	The manifest of a generated directory with the hash of each listed file taken over its stable bytes.
 sym	crates/oracle/src/stabilized.rs	stabilized_text	function	pub(crate)		`text`, the output written at `path`, with the run root written `<root>` and the version of this workspace written `<version>` where the ...
 sym	crates/oracle/src/stabilized.rs	stabilized_written_files	function	pub(crate)		[`stabilized_files`] for the files a command or a call wrote under `root`, each hash of a written manifest taken over the stable bytes of...
+sym	crates/oracle/src/stabilized.rs	vendored_version	function	private	2	Where `text` holds the TypeScript version in `token`, a quoted path of a vendored file of a pack `is_wanted` accepts.
 sym	crates/oracle/src/stabilized.rs	version_literal_positions	function	pub(crate)	2	The positions of the string tokens that follow a version property and hold exactly one of `versions`; another string, key or text that me...
-sym	crates/oracle/src/stabilized.rs	with_literals_replaced	function	private	2	`text` with the content of the quoted tokens at `positions` written `<version>`; the tokens are slices of `text`.
+sym	crates/oracle/src/stabilized.rs	with_built_pack_versions	function	pub		`text`, the JSON expected file `name` of the fixture at `fixture_directory`, with each first-party pack recorded at the TypeScript versio...
+sym	crates/oracle/src/stabilized.rs	with_literals_replaced	function	private	2	`text` with the content of the quoted tokens at `positions` written `replacement`; the tokens are slices of `text`.
 sym	crates/oracle/src/stabilized.rs	with_named_version_token	function	private	2	`seampact <version of this workspace>` written `seampact <version>`, unless the version goes on, as in `-alpha.10` after `-alpha.1`.
-sym	crates/oracle/src/stabilized.rs	with_ranges_replaced	function	private	3	`text` with each of the ascending, separate `ranges` written `<version>`.
+sym	crates/oracle/src/stabilized.rs	with_ranges_replaced	function	private	4	`text` with each of the ascending, separate `ranges` written `replacement`.
 file	crates/oracle/src/subject.rs	The compiler side of the oracle: what a subject answers for a fixture and a pass half.
 sym	crates/oracle/src/subject.rs	ApiDeltas	struct	pub		The expected deltas of one api of the fixture, in run order.
 sym	crates/oracle/src/subject.rs	ApiRecord	struct	pub		What the halves of one api did in a run of the whole compiler.
