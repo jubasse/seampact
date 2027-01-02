@@ -206,6 +206,16 @@ name = "seampact-runtime"
 version = "2.0.0"
 `;
 
+const GO_ECHO_MODULE = `module github.com/jubasse/seampact/go/seampactecho
+
+require (
+\tgithub.com/jubasse/seampact/go/seampact v2.0.0
+\tgithub.com/labstack/echo/v5 v5.4.7
+)
+
+replace github.com/jubasse/seampact/go/seampact => ../seampact
+`;
+
 const RUST_AND_GO_SOURCES: Record<string, string> = {
   "Cargo.toml": CARGO_WORKSPACE,
   "Cargo.lock": CARGO_LOCK,
@@ -213,6 +223,7 @@ const RUST_AND_GO_SOURCES: Record<string, string> = {
   "rust/Cargo.lock": CARGO_RUNTIME_LOCK,
   "go/seampact/version.go": GO_VERSION,
   "go/seampactecho/version.go": GO_ECHO_VERSION,
+  "go/seampactecho/go.mod": GO_ECHO_MODULE,
 };
 
 const trees: string[] = [];
@@ -570,6 +581,16 @@ describe("the release stamp", () => {
     }
   });
 
+  it("writes the core version the echo module requires, and that line only", () => {
+    const root = developmentTree();
+
+    stamp(root, RELEASE);
+
+    expect(readTreeFile(root, "go/seampactecho/go.mod")).toBe(
+      GO_ECHO_MODULE.replace("go/seampact v2.0.0", `go/seampact v${RELEASE}`),
+    );
+  });
+
   it("refuses a Cargo workspace or a Go module it cannot read, by file", () => {
     const refusals: readonly [file: string, text: string, message: string][] = [
       [
@@ -782,6 +803,9 @@ describe("the version check", () => {
     );
     expect(pending).toContain(`go/seampact/version.go: Version is "2.0.0", not "${RELEASE}"`);
     expect(pending).toContain(`go/seampactecho/version.go: Version is "2.0.0", not "${RELEASE}"`);
+    expect(pending).toContain(
+      `go/seampactecho/go.mod: the github.com/jubasse/seampact/go/seampact requirement is "2.0.0", not "${RELEASE}"`,
+    );
     expect(pending).toContain(`Cargo.lock: xtask is locked at "2.0.0", not "${RELEASE}"`);
     expect(pending).toContain(
       `rust/Cargo.lock: seampact-runtime is locked at "2.0.0", not "${RELEASE}"`,

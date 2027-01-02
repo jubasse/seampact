@@ -67,7 +67,10 @@ sym	scripts/release/generated-versions.ts	generatedVersionEdits	function	export
 sym	scripts/release/generated-versions.ts	goldenTreeEdits	function	private	2	A tree whose files hold no generator version has outgrown the stamp's pattern: refused by name, never skipped.
 sym	scripts/release/generated-versions.ts	refuseUnreadHeader	function	private	2	
 sym	scripts/release/generated-versions.ts	treeFiles	function	private	2	
-file	scripts/release/go-versions.ts	The Go side of the stamp: the `Version` constant of each module that generated code checks.
+file	scripts/release/go-versions.ts	The Go side of the stamp: the `Version` constant of each module that generated code checks, and the core version the echo module requires.
+sym	scripts/release/go-versions.ts	CORE_MODULE	constant	private		
+sym	scripts/release/go-versions.ts	CORE_REQUIREMENT	constant	private		The line of a `require` block; the `replace` line does not start with a tab.
+sym	scripts/release/go-versions.ts	ECHO_MODULE_FILE	constant	private		
 sym	scripts/release/go-versions.ts	GO_VERSION_FILES	constant	private		
 sym	scripts/release/go-versions.ts	VERSION_CONSTANT	constant	private		
 sym	scripts/release/go-versions.ts	goVersionEdits	function	export		
