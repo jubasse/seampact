@@ -392,6 +392,7 @@ sym	crates/family-go/src/operation_names.rs	MemberNames	struct	pub	5	A struct an
 sym	crates/family-go/src/operation_names.rs	OPERATION_ID_KIND	constant	private		
 sym	crates/family-go/src/operation_names.rs	OPERATION_ID_TYPE	constant	pub(crate)		The type of an operation id, which starts the name of each of its constants.
 sym	crates/family-go/src/operation_names.rs	OperationNames	struct	pub		The types of one operation.
+sym	crates/family-go/src/operation_names.rs	OperationNames.operation_value	method	pub		The variable of `contracts.go` that holds what the runtime reads of the operation.
 sym	crates/family-go/src/operation_names.rs	OperationNames.stem	method	pub(crate)		The words of the operation, as its types and its contract variables hold them.
 sym	crates/family-go/src/operation_names.rs	OperationTypes	struct	private	2	
 sym	crates/family-go/src/operation_names.rs	OperationTypes.header_fields	method	private	2	The headers the handler answers, those the boundary writes itself left out.

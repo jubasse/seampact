@@ -60,6 +60,12 @@ impl OperationNames {
     pub(crate) fn stem(&self) -> &str {
         self.input.strip_suffix("Input").unwrap_or(&self.input)
     }
+
+    /// The variable of `contracts.go` that holds what the runtime reads of the operation.
+    #[must_use]
+    pub fn operation_value(&self) -> String {
+        format!("operation{}", self.stem())
+    }
 }
 
 /// A struct and its fields.
