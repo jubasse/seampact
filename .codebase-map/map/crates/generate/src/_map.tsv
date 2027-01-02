@@ -121,6 +121,20 @@ sym	crates/generate/src/framework_route_check.rs	framework_route_check_of	functi
 sym	crates/generate/src/framework_route_check.rs	unread_framework_route_key_problems	function	pub		One problem for each key of `entry` that tunes a boot check its target does not generate.
 file	crates/generate/src/generated_output.rs	The files of one entry and api, generated in memory before anything is written.
 sym	crates/generate/src/generated_output.rs	GeneratedOutput	struct	pub		The files and warnings of one entry and api; `level` is the `checks.generated` that governs their drift, `app` the app of a root run.
+file	crates/generate/src/go_import_path.rs	The import path of a Go output directory, read from the `go.mod` that covers it.
+sym	crates/generate/src/go_import_path.rs	GoPlace	struct	pub(crate)		Where an output directory sits in its Go module.
+sym	crates/generate/src/go_import_path.rs	IMPORT_PATH_INVALID_CODE	constant	private		
+sym	crates/generate/src/go_import_path.rs	IMPORT_PATH_PUNCTUATION	constant	private		The punctuation go accepts in an element of an import path, beside ASCII letters and digits.
+sym	crates/generate/src/go_import_path.rs	MODULE_MISSING_CODE	constant	private		
+sym	crates/generate/src/go_import_path.rs	MODULE_UNREADABLE_CODE	constant	private		
+sym	crates/generate/src/go_import_path.rs	REFUSED_DIRECTORY_STARTS	constant	private		What a package directory cannot start with, though an element above it can.
+sym	crates/generate/src/go_import_path.rs	WINDOWS_DEVICE_NAMES	constant	private		The names Windows keeps for devices, which go refuses on every system, whatever the extension.
+sym	crates/generate/src/go_import_path.rs	go_place_of	function	pub(crate)		The place of `directory`, which need not exist, in its Go module.
+sym	crates/generate/src/go_import_path.rs	import_path_problem	function	private	2	
+sym	crates/generate/src/go_import_path.rs	is_import_path_element	function	private	2	
+sym	crates/generate/src/go_import_path.rs	module_missing_problem	function	private	2	
+sym	crates/generate/src/go_import_path.rs	module_unreadable_problem	function	private	2	
+sym	crates/generate/src/go_import_path.rs	refused_element	function	private	2	The element for which go refuses the import path made of `elements`.
 file	crates/generate/src/import_specifier_styles.rs	The one import specifier style each group of linked entries generates in.
 sym	crates/generate/src/import_specifier_styles.rs	AskedBy	typedef	private		The entry ids asking for each style that one asks for.
 sym	crates/generate/src/import_specifier_styles.rs	MIXED_STYLES_CODE	constant	private		
@@ -155,6 +169,7 @@ sym	crates/generate/src/lib.rs	filter_operations	module	private
 sym	crates/generate/src/lib.rs	framework_docs	module	private		
 sym	crates/generate/src/lib.rs	framework_route_check	module	private		
 sym	crates/generate/src/lib.rs	generated_output	module	private		
+sym	crates/generate/src/lib.rs	go_import_path	module	private		
 sym	crates/generate/src/lib.rs	import_specifier_styles	module	private		
 sym	crates/generate/src/lib.rs	in_app	module	private		
 sym	crates/generate/src/lib.rs	link_set	module	private		
@@ -196,8 +211,9 @@ sym	crates/generate/src/native_docs_document.rs	quoted	function	private	4
 file	crates/generate/src/output_namespaces.rs	The namespace of each native entry's output directory, read from its language's project file.
 sym	crates/generate/src/output_namespaces.rs	NO_RESOLVER_CODE	constant	private		
 sym	crates/generate/src/output_namespaces.rs	OutputNamespaces	struct	pub(crate)		What decides the namespace of an output directory, per native language.
-sym	crates/generate/src/output_namespaces.rs	OutputNamespaces.namespace_of	method	pub(crate)		The namespace of `directory` for `entry`; `None` for an entry that is not native.
+sym	crates/generate/src/output_namespaces.rs	OutputNamespaces.place_of	method	pub(crate)		The place of `directory` for `entry`; empty for an entry that is not native.
 sym	crates/generate/src/output_namespaces.rs	OutputNamespaces.read	method	pub(crate)	3	The resolvers the planned entries need, with the problems of the entries and the `outDir` they cannot resolve added to `problems`; none w...
+sym	crates/generate/src/output_namespaces.rs	OutputPlace	struct	pub(crate)		What the project of an app says of one output directory.
 sym	crates/generate/src/output_namespaces.rs	native_language_of	function	private	3	The language `entry`'s target generates, when it is a native one.
 sym	crates/generate/src/output_namespaces.rs	no_resolver_problem	function	private	2	
 file	crates/generate/src/planned_document.rs	The OpenAPI documents an app plans, each with the IR it serves.

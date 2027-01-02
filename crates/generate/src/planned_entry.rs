@@ -20,6 +20,8 @@ pub struct PlannedApi {
     pub root: Utf8PathBuf,
     /// The namespace of the output directory; set for a native target.
     pub output_namespace: Option<String>,
+    /// The output directory below the one of `go.mod`; set for a Go target.
+    pub output_path_below_module: Option<String>,
     /// The file and line of each declaration; absent for an api read from a bundle.
     pub located: Option<IndexMap<String, Location>>,
 }
