@@ -25,6 +25,7 @@ mod document_plan;
 mod error;
 mod find_root_config;
 mod framework_route_entry;
+mod go_module;
 mod installed_modules;
 mod installed_runtime;
 mod installed_version;
@@ -86,6 +87,7 @@ pub use document_plan::{
 pub use error::CliConfigError;
 pub use find_root_config::{RootDiscovery, find_root_config};
 pub use framework_route_entry::{FrameworkRouteEntry, HttpMethod};
+pub use go_module::{GoModule, GoModuleError};
 pub use installed_modules::{
     InstalledModule, InstalledModules, JvmModule, ParseInstalledModulesError, PythonDistribution,
 };

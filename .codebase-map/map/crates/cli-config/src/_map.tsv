@@ -228,6 +228,23 @@ file	crates/cli-config/src/framework_route_entry.rs	A server route outside the c
 sym	crates/cli-config/src/framework_route_entry.rs	FrameworkRouteEntry	struct	pub		A path or pattern, for one method or every method, with its reason.
 sym	crates/cli-config/src/framework_route_entry.rs	HttpMethod	enum	pub		The HTTP methods a framework route entry names.
 sym	crates/cli-config/src/framework_route_entry.rs	HttpMethod.as_str	method	pub		The method as the config and the generators write it: upper case.
+file	crates/cli-config/src/go_module.rs	The `go.mod` that covers a directory, read as text: no `go` command is run.
+sym	crates/cli-config/src/go_module.rs	BLOCK_END	constant	private		
+sym	crates/cli-config/src/go_module.rs	BLOCK_START	constant	private		
+sym	crates/cli-config/src/go_module.rs	Directive	struct	private		One line of a file, with the verb of the block that holds it.
+sym	crates/cli-config/src/go_module.rs	GoModule	struct	pub		The Go module that covers a directory.
+sym	crates/cli-config/src/go_module.rs	GoModule.covering	method	pub		The module of the nearest `go.mod` at or above `directory`, which need not exist; `None` without one.
+sym	crates/cli-config/src/go_module.rs	GoModule.directory	method	pub	8	The directory of the `go.mod`.
+sym	crates/cli-config/src/go_module.rs	GoModule.of	method	private	6	
+sym	crates/cli-config/src/go_module.rs	GoModule.path	method	pub	3	The path the `module` line writes, which every import path of the module starts with.
+sym	crates/cli-config/src/go_module.rs	GoModuleError	struct	pub		A `go.mod`, or a file it leads to, that cannot be read.
+sym	crates/cli-config/src/go_module.rs	MODULE_FILE	constant	private		
+sym	crates/cli-config/src/go_module.rs	MODULE_VERB	constant	private		
+sym	crates/cli-config/src/go_module.rs	directives_of	function	private	2	
+sym	crates/cli-config/src/go_module.rs	quoted_word	function	private	2	The text between the `quote` that starts `rest` and the one that closes it, and what follows.
+sym	crates/cli-config/src/go_module.rs	read_directives	function	private	2	The directives of `file`, `None` when it does not exist.
+sym	crates/cli-config/src/go_module.rs	tokens_of	function	private	2	The words of one line, without its comment and the quotes of a quoted word.
+sym	crates/cli-config/src/go_module.rs	unreadable	function	private	2	
 file	crates/cli-config/src/installed_modules.rs	The installed versions a build tool or the Python launcher hands over (`--installed <coordinates>=<version>`): only the build resolves th...
 sym	crates/cli-config/src/installed_modules.rs	InstalledModule	enum	pub		What one value of `--installed` names.
 sym	crates/cli-config/src/installed_modules.rs	InstalledModule.coordinates	method	private	9	
@@ -304,6 +321,7 @@ sym	crates/cli-config/src/lib.rs	document_plan	module	private
 sym	crates/cli-config/src/lib.rs	error	module	private		
 sym	crates/cli-config/src/lib.rs	find_root_config	module	private		
 sym	crates/cli-config/src/lib.rs	framework_route_entry	module	private		
+sym	crates/cli-config/src/lib.rs	go_module	module	private		
 sym	crates/cli-config/src/lib.rs	installed_modules	module	private		
 sym	crates/cli-config/src/lib.rs	installed_runtime	module	private		
 sym	crates/cli-config/src/lib.rs	installed_version	module	private		
