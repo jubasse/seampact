@@ -27,6 +27,7 @@ fn core_version_of(files: &[(&str, &str)]) -> Option<String> {
         .expect("a readable tree")
         .expect("a module")
         .version_of(CORE)
+        .expect("a readable version")
 }
 
 #[test]
@@ -79,5 +80,79 @@ fn a_go_mod_that_cannot_be_read_as_one_is_refused_naming_it() {
 
         assert_eq!(refused.file, root.join("go.mod"), "{text:?}");
         assert!(refused.reason.contains(reason), "{text:?}: {refused}");
+    }
+}
+
+/// A `version.go` of the runtime that declares `version`.
+fn version_file(version: &str) -> String {
+    format!(
+        "package seampact\n\n// Version is the version of this module.\nconst Version = \"{version}\"\n"
+    )
+}
+
+#[test]
+fn a_replace_by_a_local_directory_gives_the_version_its_version_go_declares() {
+    let module = format!("module a\nrequire {CORE} v0.1.0\nreplace {CORE} => ./third/core\n");
+    let version = version_file("0.1.7");
+
+    assert_eq!(
+        core_version_of(&[("go.mod", &module), ("third/core/version.go", &version)]),
+        Some("0.1.7".to_owned())
+    );
+}
+
+#[test]
+fn a_replace_by_another_module_gives_the_version_on_its_right() {
+    let module = format!(
+        "module a\nrequire {CORE} v0.1.0\nreplace (\n\t{CORE} => example.com/fork v0.3.0\n)\n"
+    );
+
+    assert_eq!(
+        core_version_of(&[("go.mod", &module)]),
+        Some("0.3.0".to_owned())
+    );
+}
+
+#[test]
+fn a_replace_of_one_version_applies_to_that_version_alone_and_wins() {
+    let replaced = |required: &str| {
+        format!(
+            "module a\nrequire {CORE} {required}\nreplace {CORE} v0.1.0 => example.com/one v0.5.0\nreplace {CORE} => example.com/any v0.6.0\n"
+        )
+    };
+
+    assert_eq!(
+        core_version_of(&[("go.mod", &replaced("v0.1.0"))]),
+        Some("0.5.0".to_owned())
+    );
+    assert_eq!(
+        core_version_of(&[("go.mod", &replaced("v0.2.0"))]),
+        Some("0.6.0".to_owned())
+    );
+}
+
+#[test]
+fn a_replace_of_a_module_that_is_not_required_adds_nothing() {
+    let module = format!("module a\nreplace {CORE} => ./core\n");
+
+    assert_eq!(core_version_of(&[("go.mod", &module)]), None);
+}
+
+#[test]
+fn a_replaced_directory_without_a_version_to_read_is_refused_naming_its_file() {
+    for files in [&[][..], &[("core/version.go", "package seampact\n")][..]] {
+        let module = format!("module a\nrequire {CORE} v0.1.0\nreplace {CORE} => ./core\n");
+        let mut files = files.to_vec();
+
+        files.push(("go.mod", &module));
+
+        let (_guard, root) = write_tree(&files);
+        let refused = GoModule::covering(&root)
+            .expect("a readable tree")
+            .expect("a module")
+            .version_of(CORE)
+            .expect_err("no version");
+
+        assert_eq!(refused.file, root.join("core/version.go"));
     }
 }

@@ -6,6 +6,7 @@ use std::io::ErrorKind;
 
 use camino::{Utf8Path, Utf8PathBuf};
 use indexmap::IndexMap;
+use seampact_paths::node_path;
 use thiserror::Error;
 
 const MODULE_FILE: &str = "go.mod";
@@ -13,6 +14,15 @@ const MODULE_FILE: &str = "go.mod";
 const MODULE_VERB: &str = "module";
 
 const REQUIRE_VERB: &str = "require";
+
+const REPLACE_VERB: &str = "replace";
+
+const REPLACE_ARROW: &str = "=>";
+
+/// The file of a runtime module that declares its version, and the start of the line that does.
+const VERSION_FILE: &str = "version.go";
+
+const VERSION_DECLARATION: &str = "const Version = \"";
 
 const BLOCK_START: &str = "(";
 
@@ -25,6 +35,23 @@ pub struct GoModule {
     path: String,
     /// The version each required module is written at.
     requires: IndexMap<String, String>,
+    replaces: Vec<Replace>,
+}
+
+/// A `replace`, of every version of `module` or of one.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Replace {
+    module: String,
+    only_version: Option<String>,
+    by: Replacement,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum Replacement {
+    /// The sources of a directory, whose `version.go` says their version.
+    Directory(Utf8PathBuf),
+    /// Another module, at this version.
+    Version(String),
 }
 
 /// A `go.mod`, or a file it leads to, that cannot be read.
@@ -76,13 +103,22 @@ impl GoModule {
         &self.directory
     }
 
-    /// The version, without its `v`, that the module builds `module` at; `None` when it does not
-    /// require it.
-    #[must_use]
-    pub fn version_of(&self, module: &str) -> Option<String> {
-        self.requires
-            .get(module)
-            .map(|required| release_of(required))
+    /// The version, without its `v`, that the module builds `module` at, its `replace` followed;
+    /// `None` when it does not require it.
+    ///
+    /// # Errors
+    ///
+    /// [`GoModuleError`] when a directory that replaces `module` declares no version.
+    pub fn version_of(&self, module: &str) -> Result<Option<String>, GoModuleError> {
+        let Some(required) = self.requires.get(module) else {
+            return Ok(None);
+        };
+
+        match replacement_of(&self.replaces, module, required) {
+            None => Ok(Some(release_of(required))),
+            Some(Replacement::Version(version)) => Ok(Some(release_of(version))),
+            Some(Replacement::Directory(directory)) => declared_version(directory).map(Some),
+        }
     }
 
     fn of(
@@ -101,26 +137,32 @@ impl GoModule {
         };
 
         let mut requires = IndexMap::new();
+        let mut replaces = Vec::new();
 
         for directive in directives {
-            if directive.verb != REQUIRE_VERB {
-                continue;
+            let refused = |form: &str| unreadable(file, format!("{directive} of it is not {form}"));
+
+            if directive.verb == REQUIRE_VERB {
+                let [module, version] = directive.arguments.as_slice() else {
+                    return Err(refused("a `require` of a path and a version"));
+                };
+
+                requires.insert(module.clone(), version.clone());
             }
 
-            let [module, version] = directive.arguments.as_slice() else {
-                return Err(unreadable(
-                    file,
-                    format!("a `require` of it is not a path and a version: {directive}"),
-                ));
-            };
+            if directive.verb == REPLACE_VERB {
+                let replace = replace_of(directory, &directive.arguments)
+                    .ok_or_else(|| refused("`replace path [version] => replacement [version]`"))?;
 
-            requires.insert(module.clone(), version.clone());
+                replaces.push(replace);
+            }
         }
 
         Ok(Self {
             directory: directory.to_owned(),
             path: path.clone(),
             requires,
+            replaces,
         })
     }
 }
@@ -129,6 +171,64 @@ impl fmt::Display for Directive {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(formatter, "`{} {}`", self.verb, self.arguments.join(" "))
     }
+}
+
+/// The `replace` written with `arguments` in a file of `directory`.
+fn replace_of(directory: &Utf8Path, arguments: &[String]) -> Option<Replace> {
+    let arrow = arguments.iter().position(|word| word == REPLACE_ARROW)?;
+    let (left, right) = arguments.split_at_checked(arrow)?;
+    let (module, only_version) = match left {
+        [module] => (module, None),
+        [module, version] => (module, Some(version.clone())),
+        _ => return None,
+    };
+    let by = match right {
+        [_, path] if is_file_path(path) => {
+            Replacement::Directory(node_path::resolve(directory, path))
+        }
+        [_, _, version] => Replacement::Version(version.clone()),
+        _ => return None,
+    };
+
+    Some(Replace {
+        module: module.clone(),
+        only_version,
+        by,
+    })
+}
+
+/// Whether the right side of a `replace` is a directory, as the `go` command tells it.
+fn is_file_path(path: &str) -> bool {
+    path == "."
+        || path == ".."
+        || path.starts_with("./")
+        || path.starts_with("../")
+        || Utf8Path::new(path).is_absolute()
+}
+
+/// The replacement of `module` required at `required`: the one of that version, else of every.
+fn replacement_of<'replaces>(
+    replaces: &'replaces [Replace],
+    module: &str,
+    required: &str,
+) -> Option<&'replaces Replacement> {
+    let of_module = || replaces.iter().filter(|replace| replace.module == module);
+
+    of_module()
+        .find(|replace| replace.only_version.as_deref() == Some(required))
+        .or_else(|| of_module().find(|replace| replace.only_version.is_none()))
+        .map(|replace| &replace.by)
+}
+
+fn declared_version(directory: &Utf8Path) -> Result<String, GoModuleError> {
+    let file = directory.join(VERSION_FILE);
+    let text = fs::read_to_string(&file).map_err(|error| unreadable(&file, error.to_string()))?;
+
+    text.lines()
+        .find_map(|line| line.strip_prefix(VERSION_DECLARATION))
+        .and_then(|declared| declared.split_once('"'))
+        .map(|(version, _)| version.to_owned())
+        .ok_or_else(|| unreadable(&file, "it declares no `const Version` text"))
 }
 
 fn release_of(version: &str) -> String {
