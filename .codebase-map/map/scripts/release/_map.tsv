@@ -67,10 +67,10 @@ sym	scripts/release/generated-versions.ts	generatedVersionEdits	function	export
 sym	scripts/release/generated-versions.ts	goldenTreeEdits	function	private	2	A tree whose files hold no generator version has outgrown the stamp's pattern: refused by name, never skipped.
 sym	scripts/release/generated-versions.ts	refuseUnreadHeader	function	private	2	
 sym	scripts/release/generated-versions.ts	treeFiles	function	private	2	
-file	scripts/release/go-versions.ts	The Go side of the stamp: the `Version` constant of the module, which its generated code is checked against.
-sym	scripts/release/go-versions.ts	GO_VERSION_FILE	constant	private		
+file	scripts/release/go-versions.ts	The Go side of the stamp: the `Version` constant of each module that generated code checks.
+sym	scripts/release/go-versions.ts	GO_VERSION_FILES	constant	private		
 sym	scripts/release/go-versions.ts	VERSION_CONSTANT	constant	private		
-sym	scripts/release/go-versions.ts	goVersionEdit	function	export		
+sym	scripts/release/go-versions.ts	goVersionEdits	function	export		
 file	scripts/release/json-record.ts	The JSON object test the release scripts read manifests and registry answers with.
 sym	scripts/release/json-record.ts	isJsonRecord	function	export		The JSON object test the release scripts read manifests and registry answers with.
 file	scripts/release/jvm-versions.ts	The JVM side of the stamp: `version` in `jvm/gradle.properties`, which Gradle gives every project of the build, and the `seampact.version...

@@ -177,6 +177,8 @@ const Version = "2.0.0"
 const generatedForOtherVersion = "2.0.0"
 `;
 
+const GO_ECHO_VERSION = GO_VERSION.replace("package seampact\n", "package seampactecho\n");
+
 // A registry package at the version of the workspace, which the stamp leaves alone.
 const CARGO_LOCK = `version = 4
 
@@ -210,6 +212,7 @@ const RUST_AND_GO_SOURCES: Record<string, string> = {
   "rust/Cargo.toml": CARGO_RUNTIME_WORKSPACE,
   "rust/Cargo.lock": CARGO_RUNTIME_LOCK,
   "go/seampact/version.go": GO_VERSION,
+  "go/seampactecho/version.go": GO_ECHO_VERSION,
 };
 
 const trees: string[] = [];
@@ -552,14 +555,19 @@ describe("the release stamp", () => {
     }
   });
 
-  it("writes the Version of the Go module, and that constant only", () => {
+  it("writes the Version of each Go module, and that constant only", () => {
     const root = developmentTree();
 
     stamp(root, RELEASE);
 
-    expect(readTreeFile(root, "go/seampact/version.go")).toBe(
-      GO_VERSION.replace('const Version = "2.0.0"', `const Version = "${RELEASE}"`),
-    );
+    for (const [file, source] of [
+      ["go/seampact/version.go", GO_VERSION],
+      ["go/seampactecho/version.go", GO_ECHO_VERSION],
+    ] as const) {
+      expect(readTreeFile(root, file)).toBe(
+        source.replace('const Version = "2.0.0"', `const Version = "${RELEASE}"`),
+      );
+    }
   });
 
   it("refuses a Cargo workspace or a Go module it cannot read, by file", () => {
@@ -773,6 +781,7 @@ describe("the version check", () => {
       `rust/Cargo.toml: seampact-runtime is required at "2.0.0", not "${RELEASE}"`,
     );
     expect(pending).toContain(`go/seampact/version.go: Version is "2.0.0", not "${RELEASE}"`);
+    expect(pending).toContain(`go/seampactecho/version.go: Version is "2.0.0", not "${RELEASE}"`);
     expect(pending).toContain(`Cargo.lock: xtask is locked at "2.0.0", not "${RELEASE}"`);
     expect(pending).toContain(
       `rust/Cargo.lock: seampact-runtime is locked at "2.0.0", not "${RELEASE}"`,
