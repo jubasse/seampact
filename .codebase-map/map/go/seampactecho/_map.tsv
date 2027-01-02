@@ -19,6 +19,7 @@ sym	go/seampactecho/check.go	mountedRoutes.isPassedBy	method	private	3	isPassedB
 sym	go/seampactecho/check.go	mountedRoutes.ofTheApp	method	private	3	ofTheApp gives the routes that are no api's, a 404 route being none.
 sym	go/seampactecho/check.go	namesOf	function	private	2	
 sym	go/seampactecho/check.go	pathsOf	function	private	2	
+sym	go/seampactecho/check.go	placesOf	function	private	3	placesOf names each place once: the decoded route of a text with a brace stands in the place of the received one.
 file	go/seampactecho/error_handler.go	
 sym	go/seampactecho/error_handler.go	Boundary.ErrorHandler	method	export	2	ErrorHandler gives the api's format to the 404 and the 405 of the router, and to a 401, a 403 or a 429 of the app's middleware.
 sym	go/seampactecho/error_handler.go	Boundary.replyTo	method	private	2	
@@ -64,11 +65,11 @@ sym	go/seampactecho/route.go	Router	interface	export	2	Router is what Register n
 sym	go/seampactecho/route.go	Router.AddRoute	method	export		
 sym	go/seampactecho/route.go	Steps	type	export	2	Steps are the generated steps of one operation, after the transport step.
 sym	go/seampactecho/route.go	decodedPath	function	private	2	decodedPath is the received one again for a path that needs one route.
+sym	go/seampactecho/route.go	decodedRoute	function	private	3	decodedRoute writes a contract path in echo's syntax with its texts decoded, a brace of a text being no parameter.
 sym	go/seampactecho/route.go	echoPaths	function	private	2	echoPaths are the echo routes of a contract path, whose texts are percent-encoded.
 sym	go/seampactecho/route.go	echoSyntax	variable	private		
-sym	go/seampactecho/route.go	isWrittenByGo	function	private	3	isWrittenByGo tells whether Go encodes a decoded path as the template does, which leaves URL.RawPath empty.
+sym	go/seampactecho/route.go	echoTextColon	variable	private		
 sym	go/seampactecho/route.go	methodsOf	function	private		
-sym	go/seampactecho/route.go	placeholderMarks	variable	private		
 sym	go/seampactecho/route.go	receivedPath	function	private		
 file	go/seampactecho/route_name.go	
 sym	go/seampactecho/route_name.go	isOfSeampact	function	private		

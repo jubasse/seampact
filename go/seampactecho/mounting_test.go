@@ -121,6 +121,22 @@ func TestBoundary_Register_AnswersTheNotFoundUnderAPercentEncodedBasePath(t *tes
 	}
 }
 
+func TestBoundary_Register_AnswersTheNotFoundUnderABasePathWithBraces(t *testing.T) {
+	engine := echo.New()
+	boundary := boundaryOf("api", "/a%7Bb%7D", get("things", "/a%7Bb%7D/things"))
+	mustRegister(t, engine, boundary)
+	engine.GET("/*", page)
+	mustCheck(t, engine, boundary)
+	wrap(engine, boundary)
+
+	server := listen(t, engine)
+	assertAnswer(t, mustSend(t, server, http.MethodGet, "/a%7Bb%7D/things", nil), "served", 200, "things")
+
+	for _, path := range []string{"/a%7Bb%7D/unknown", "/a%7Bb%7D"} {
+		assertAnswer(t, mustSend(t, server, http.MethodGet, path, nil), path, 404, notFoundOf("api"))
+	}
+}
+
 // The 404 routes hide echo's own 405 and OPTIONS answers: the reference is an engine without them.
 func TestBoundary_Register_KeepsTheAnswerOfEchoToAnUnservedMethod(t *testing.T) {
 	bare := echo.New()

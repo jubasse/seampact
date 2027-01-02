@@ -86,9 +86,7 @@ func (m mountedRoutes) checkNotFoundRoutes() error {
 // compare looks for the routes a registration adds under one name. It tells whether one has no route at all, and gives
 // the routes that stand in the same place under another name: echo keeps the handler of the last one added.
 func (m mountedRoutes) compare(methods, paths []string, name string) (isAbsent bool, others []echo.RouteInfo) {
-	for _, path := range paths {
-		place := placeOf(path)
-
+	for _, place := range placesOf(paths) {
 		for _, method := range methods {
 			isFound := false
 
@@ -109,6 +107,19 @@ func (m mountedRoutes) compare(methods, paths []string, name string) (isAbsent b
 	}
 
 	return isAbsent, others
+}
+
+// placesOf names each place once: the decoded route of a text with a brace stands in the place of the received one.
+func placesOf(paths []string) []string {
+	var places []string
+
+	for _, path := range paths {
+		if place := placeOf(path); !slices.Contains(places, place) {
+			places = append(places, place)
+		}
+	}
+
+	return places
 }
 
 // ofTheApp gives the routes that are no api's, a 404 route being none. Those already reported are left out, and, unless

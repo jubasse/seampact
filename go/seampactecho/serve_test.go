@@ -84,6 +84,10 @@ func TestBoundary_ServesAPercentEncodedTextAndATextWithAColon(t *testing.T) {
 		"verb after a parameter":     {"/v1/tasks/{id}:cancel", "/v1/tasks/1:cancel"},
 		"text Go would have encoded": {"/v1/a!/{id}", "/v1/a!/1"},
 		"both encodings":             {"/v1/a!%20b", "/v1/a!%20b"},
+		"closing brace":              {"/v1/x%7Dy", "/v1/x%7Dy"},
+		"opening brace":              {"/v1/x%7By/{id}", "/v1/x%7By/1"},
+		"braces, encoded parameter":  {"/v1/%7Bid%7D/{id}", "/v1/%7Bid%7D/a%2Fb"},
+		"brace and a colon":          {"/v1/a:%7D/{id}:cancel", "/v1/a:%7D/1:cancel"},
 	}
 
 	for name, test := range cases {

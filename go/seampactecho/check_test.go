@@ -53,6 +53,19 @@ func TestBoundary_Check_ListsEveryProblemInOneError(t *testing.T) {
 	}
 }
 
+// echo keeps the decoded and the received route of a text with a brace apart, Check reads them as one place.
+func TestBoundary_Check_NamesARouteThatReplacedATextWithABraceOnce(t *testing.T) {
+	engine := echo.New()
+	boundary := boundaryOf("api", "/v1", get("read", "/v1/x%7Dy"))
+	mustRegister(t, engine, boundary)
+	engine.GET("/v1/x}y", page)
+
+	got := checked(engine, boundary)
+	if strings.Count(got, "'GET /v1/x}y'") != 1 {
+		t.Errorf("got %s", got)
+	}
+}
+
 func TestBoundary_Check_NamesRegisterForAnEngineWithoutTheApi(t *testing.T) {
 	for name, operations := range map[string][]*seampact.Operation{
 		`does not serve the operations "read", "list": call Register`: {get("read", "/v1/tasks/{id}"), get("list", "/v1/tasks")},

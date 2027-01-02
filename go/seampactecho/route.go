@@ -32,8 +32,8 @@ func methodsOf(operation *seampact.Operation) []string {
 }
 
 var (
-	echoSyntax       = strings.NewReplacer(":", `\:`, "{", ":", "}", "")
-	placeholderMarks = strings.NewReplacer("{", "", "}", "")
+	echoSyntax    = strings.NewReplacer(":", `\:`, "{", ":", "}", "")
+	echoTextColon = strings.NewReplacer(":", `\:`)
 )
 
 // echoPaths are the echo routes of a contract path, whose texts are percent-encoded. echo matches the path as received
@@ -42,13 +42,41 @@ var (
 func echoPaths(template string) []string {
 	received := echoSyntax.Replace(template)
 
-	// A text with a % that starts no escape has no decoded form: it is matched as received only.
-	decoded, err := url.PathUnescape(template)
-	if err != nil || decoded == template || !isWrittenByGo(decoded, template) {
+	decoded, isWritten := decodedRoute(template)
+	if !isWritten || decoded == received {
 		return []string{received}
 	}
 
-	return []string{received, echoSyntax.Replace(decoded)}
+	return []string{received, decoded}
+}
+
+// decodedRoute writes a contract path in echo's syntax with its texts decoded, a brace of a text being no parameter. It
+// is false when Go writes one of the texts otherwise than the template does, which keeps URL.RawPath.
+func decodedRoute(template string) (string, bool) {
+	var route strings.Builder
+
+	rest := template
+
+	for {
+		text, placeholder, hasPlaceholder := strings.Cut(rest, "{")
+
+		// A text with a % that starts no escape has no decoded form: it is matched as received only.
+		decoded, err := url.PathUnescape(text)
+		if err != nil || (&url.URL{Path: decoded}).EscapedPath() != text {
+			return "", false
+		}
+
+		route.WriteString(echoTextColon.Replace(decoded))
+
+		if !hasPlaceholder {
+			return route.String(), true
+		}
+
+		var name string
+
+		name, rest, _ = strings.Cut(placeholder, "}")
+		route.WriteString(":" + name)
+	}
 }
 
 func receivedPath(template string) string { return echoPaths(template)[0] }
@@ -58,11 +86,4 @@ func decodedPath(template string) string {
 	paths := echoPaths(template)
 
 	return paths[len(paths)-1]
-}
-
-// isWrittenByGo tells whether Go encodes a decoded path as the template does, which leaves URL.RawPath empty.
-func isWrittenByGo(decoded, template string) bool {
-	written := &url.URL{Path: placeholderMarks.Replace(decoded)}
-
-	return written.EscapedPath() == placeholderMarks.Replace(template)
 }
