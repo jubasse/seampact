@@ -3,7 +3,7 @@
 use seampact_diagnostics::InternalError;
 use seampact_family_go::{
     GoEntry, GoFramework, GoPackage, ServerPackage, ServerSettings, go_names, package_name,
-    read_entry_settings, server_package,
+    read_entry_settings, refuse_skipped_output_path, server_package,
 };
 use seampact_json::JsonObject;
 use seampact_plan::server_forms::{Refusals, handler_form_warnings};
@@ -30,7 +30,7 @@ pub(crate) const ECHO_PACKAGE: &str = "github.com/labstack/echo/v5";
 /// # Errors
 ///
 /// [`TargetFailure::Refused`] with every refusal found, [`TargetFailure::Internal`] for a name
-/// the generator cannot write, or without the import path of the output directory.
+/// the generator cannot write, or without the place of the output directory in its module.
 pub(crate) fn generate_echo(
     input: &GenerateInput<'_, JsonObject>,
 ) -> Result<Generated, TargetFailure> {
@@ -48,6 +48,14 @@ pub(crate) fn generate_echo(
     );
 
     refuse_echo_segments(ir, &mut refusals);
+
+    let path_below_module = input.output_path_below_module.ok_or_else(|| {
+        InternalError::new(
+            "the echo target has no path of its output directory below its module".to_owned(),
+        )
+    })?;
+
+    refuse_skipped_output_path(path_below_module, &mut refusals);
 
     let package = package_name(ir, &input.options, &mut refusals)?;
     let names = go_names(ir, &naming, &mut refusals)?;

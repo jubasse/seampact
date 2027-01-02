@@ -203,6 +203,7 @@ sym	crates/target/src/generator.rs	GenerateRequest.with_native_docs_document	met
 sym	crates/target/src/generator.rs	GenerateRequest.with_needs	method	pub		With the target's needs, styles read.
 sym	crates/target/src/generator.rs	GenerateRequest.with_options	method	pub		With the entry's raw options; absent options read as `{}`.
 sym	crates/target/src/generator.rs	GenerateRequest.with_output_namespace	method	pub		With the namespace the language's project file gives the entry's output directory (the PSR-4 entries of `composer.json` for PHP); set for...
+sym	crates/target/src/generator.rs	GenerateRequest.with_output_path_below_module	method	pub		The output directory below the module of a Go app.
 sym	crates/target/src/generator.rs	Generated	struct	pub		What a generator answers when it writes.
 sym	crates/target/src/generator.rs	GeneratedFile	struct	pub		One file a generator writes; the writer checks the path.
 sym	crates/target/src/generator.rs	Generator	interface	pub		What the registry holds and the run planning calls: the erased `Target` of `define-target.ts`.

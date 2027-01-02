@@ -101,6 +101,7 @@ pub struct GenerateRequest<'run> {
     native_docs_document: Option<&'run NativeDocsDocument>,
     installed_runtimes: &'run InstalledRuntimes,
     output_namespace: Option<&'run str>,
+    output_path_below_module: Option<&'run str>,
 }
 
 static NO_NEEDS: ResolvedLinkNeeds = ResolvedLinkNeeds::NONE;
@@ -129,6 +130,7 @@ impl<'run> GenerateRequest<'run> {
             native_docs_document: None,
             installed_runtimes: &NO_RUNTIMES,
             output_namespace: None,
+            output_path_below_module: None,
         }
     }
 
@@ -237,6 +239,16 @@ impl<'run> GenerateRequest<'run> {
         self
     }
 
+    /// The output directory below the module of a Go app.
+    #[must_use]
+    pub const fn with_output_path_below_module(
+        mut self,
+        output_path_below_module: Option<&'run str>,
+    ) -> Self {
+        self.output_path_below_module = output_path_below_module;
+        self
+    }
+
     /// The entry's raw options, for a generator that picks its definition by them before the
     /// checks run.
     #[must_use]
@@ -279,6 +291,9 @@ pub struct GenerateInput<'run, Options> {
     /// The namespace of the entry's output directory, from the language's own project file
     /// (the PSR-4 entries of `composer.json` for PHP); present for a native target.
     pub output_namespace: Option<&'run str>,
+    /// The entry's output directory as a path with `/` from the directory of the `go.mod` that
+    /// covers it, empty for that directory itself; present for a Go target.
+    pub output_path_below_module: Option<&'run str>,
 }
 
 /// What a family implements: the typed half of `defineTarget`.
@@ -400,6 +415,7 @@ impl<Definition: TargetDefinition> Generator for Definition {
             native_docs_document: request.native_docs_document,
             installed_runtimes: request.installed_runtimes,
             output_namespace: request.output_namespace,
+            output_path_below_module: request.output_path_below_module,
         };
 
         TargetDefinition::generate(self, &input)

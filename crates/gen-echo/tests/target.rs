@@ -35,6 +35,9 @@ fn generate(ir: &ContractIr) -> Result<Generated, TargetFailure> {
     generate_at(ir, IMPORT_PATH, &JsonValue::Object(JsonObject::default()))
 }
 
+/// Where the entries of these tests write, below their module.
+const OUTPUT_PATH: &str = "internal/generated";
+
 fn generate_at(
     ir: &ContractIr,
     import_path: &str,
@@ -48,7 +51,8 @@ fn generate_at(
             .with_mount(Some("/api"))
             .with_options(Some(options))
             .with_artefacts(&artefacts)
-            .with_output_namespace(Some(import_path)),
+            .with_output_namespace(Some(import_path))
+            .with_output_path_below_module(Some(OUTPUT_PATH)),
     )
 }
 
@@ -224,7 +228,8 @@ fn each_refusal_code_of_the_entry_is_listed_in_the_metadata() -> TestResult {
     let request = GenerateRequest::new(&ir)
         .with_options(Some(&options))
         .with_artefacts(&artefacts)
-        .with_output_namespace(Some(IMPORT_PATH));
+        .with_output_namespace(Some(IMPORT_PATH))
+        .with_output_path_below_module(Some(OUTPUT_PATH));
     let failure = Generator::generate(&ECHO, &request)
         .err()
         .ok_or("the entry is accepted")?;
@@ -241,6 +246,26 @@ fn each_refusal_code_of_the_entry_is_listed_in_the_metadata() -> TestResult {
             "{code} is not listed"
         );
     }
+
+    Ok(())
+}
+
+#[test]
+fn an_output_directory_the_go_command_skips_is_refused() -> TestResult<()> {
+    let ir = reference_ir("tasksDevices")?;
+    let artefacts = ArtefactSet::new(["bootCheck".to_owned(), "accessHooks".to_owned()]);
+    let request = GenerateRequest::new(&ir)
+        .with_artefacts(&artefacts)
+        .with_output_namespace(Some(IMPORT_PATH))
+        .with_output_path_below_module(Some("internal/testdata/tasks"));
+    let failure = Generator::generate(&ECHO, &request)
+        .err()
+        .ok_or("the directory is accepted")?;
+    let [refusal] = <[_; 1]>::try_from(refusals_of(failure)?)
+        .map_err(|refusals| format!("one refusal: {refusals:?}"))?;
+
+    assert_eq!(refusal.code.as_str(), "out.package.unsupported");
+    assert!(refusal.message.contains("'testdata'"), "{refusal:?}");
 
     Ok(())
 }
