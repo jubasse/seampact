@@ -2,6 +2,7 @@ package echotest_test
 
 import (
 	"net/http"
+	"strings"
 	"testing"
 )
 
@@ -25,6 +26,31 @@ func TestACreatedTaskIsA201AndItsRetryTheSameReplyWithOneHandlerCall(t *testing.
 	}
 
 	if handlerCalls := probe.createCalls.Load(); handlerCalls != 1 {
+		t.Errorf("%d handler calls", handlerCalls)
+	}
+}
+
+func TestEveryIssueOfABadRequestIsInOneReply(t *testing.T) {
+	probe := &app{}
+	server := probe.serve(t)
+
+	headers := createHeaders()
+	headers.Del("Idempotency-Key")
+
+	got := post(t, server, createTaskPath+"?unknown=1", headers, `{"title":"","effort":-1,"extra":true}`)
+
+	issues := `"issues":[` +
+		`{"pointer":"/unknown","rule":"unknownKeys"},` +
+		`{"pointer":"/idempotency-key","rule":"required"},` +
+		`{"pointer":"/title","rule":"minLength"},` +
+		`{"pointer":"/effort","rule":"minimum"},` +
+		`{"pointer":"/extra","rule":"unknownKeys"}]`
+
+	if got.status != http.StatusBadRequest || !strings.Contains(got.body, issues) {
+		t.Errorf("%d %s", got.status, got.body)
+	}
+
+	if handlerCalls := probe.createCalls.Load(); handlerCalls != 0 {
 		t.Errorf("%d handler calls", handlerCalls)
 	}
 }
