@@ -1,6 +1,6 @@
 # Orchestrator
 
-For the lead session only: subagents never read this file. The lead reads it once per session, after `.work/HANDOFF.md` (which holds the state; this file holds the stable rules). The rules of each role are in `.claude/agents/seampact-<role>.md`; read the one you judge against before accepting a hand-back.
+For the lead session only: subagents never read this file. The lead reads it once per session, after `.work/HANDOFF.md` (which holds the state; this file holds the stable rules). The rules of each activity are in `.agents/guides/`; read the one you judge against before accepting a hand-back.
 
 ## Agents
 
@@ -8,16 +8,18 @@ Spawn and message agents as the mode file named by the SessionStart hook says (a
 
 Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high.
 
-| Task | Type | Level |
+Two types: `seampact-worker` (every activity, its guide named by the brief) and `seampact-writer` (planning files, no shell). No type sets the level of a worker: give `model` and `effort` at each spawn.
+
+| Task | Type and guide | Level |
 |---|---|---|
-| lane PR, review fixes, committed docs | `seampact-implementer` | N2; N4 for shared runtime code |
-| single review, lens review, synthesis | `seampact-reviewer` | one review per PR: N2; N5 for a freeze (ADR, IR, format), N4 for shared runtime code; lens panel (N3) and synthesis (N5) only for an IR change or a layer review |
-| listed nits, rebase plus gate, regeneration | `seampact-mechanical` | N1 |
-| one-shot repo-wide script | `seampact-refactor` | N2 |
+| lane PR, review fixes, committed docs | worker, `implement` (docs: `docs`) | N2; N4 for shared runtime code |
+| single review, lens review, synthesis | a fresh worker, `review`, given the diff and the brief, never the author's summary | one review per PR: N2; N5 for a freeze (ADR, IR, format), N4 for shared runtime code; lens panel (N3) and synthesis (N5) only for an IR change or a layer review |
+| listed nits, rebase plus gate, regeneration | worker, the precise list in its prompt | N1 |
+| one-shot repo-wide script | worker, `refactor` | N2 |
 | `.work/` brief or decision synthesis | `seampact-writer` | N5 for design, else N4 |
 
-- `general-purpose` only when a task needs a tool the types lack (WebFetch, an MCP server other than context7, the Agent tool); its prompt starts with "Read `.claude/agents/seampact-<role>.md` first"; note the case in the handoff.
-- The `seampact-writer` type has no shell: its prompt carries the git output it needs (commit SHAs, `git show --stat`, a diff saved to a file it can read); an audit or brief that must read develop runs as `seampact-reviewer` in a worktree detached at `origin/develop` (the main worktree stays where it is).
+- `general-purpose` only when a task needs a tool the types lack (WebFetch, an MCP server other than context7, the Agent tool); its prompt starts with "Read `.claude/agents/seampact-worker.md` and `.agents/guides/<activity>.md` first"; note the case in the handoff.
+- The `seampact-writer` type has no shell: its prompt carries the git output it needs (commit SHAs, `git show --stat`, a diff saved to a file it can read); an audit or brief that must read develop runs as a `seampact-worker` in a worktree detached at `origin/develop` (the main worktree stays where it is).
 - Follow-ups on a branch (a CI failure, review fixes, a rebase) go to the agent that wrote it (message the agent); after a "continue", a remainder under about 30 calls resumes it by message, a longer one goes to a fresh agent on the same branch from the report's resume state (setup about 25 calls, 110k tokens).
 - Target PR size (A47): one PR per feature when the oracle or an end-to-end case covers it, whatever its size; seams stay small and land first.
 - Agent count follows the remaining work, at most 10 at once, never raised back when fewer lanes are open; run them in the background; new or edited agent files load only after a session restart.
@@ -62,7 +64,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 - A paused lane with one command left is finished by the lead, not by a fresh agent.
 - Lane reports give Rust code lines, Rust test lines and TypeScript lines apart. Layer 1 came out at 4.4 times the TypeScript against 2.4 budgeted, layer 3.3 at 3.3 times its note: budget from the measured code-line ratio (about 2x).
 - An Opus pattern review after the first merged brief of a layer catches test or pattern bloat early. The layer review still runs at the layer end.
-- In herdr mode, a planning or review agent that must hand back through `hc send` needs a shell: use `seampact-reviewer` or `seampact-implementer`, not `seampact-writer`.
+- In herdr mode, a planning or review agent that must hand back through `hc send` needs a shell: use `seampact-worker`, not `seampact-writer`.
 
 ## Economy
 
@@ -75,7 +77,7 @@ Levels: N1 Haiku, N2 Sonnet medium, N3 Sonnet high, N4 Opus medium, N5 Opus high
 
 ## Prompt
 
-One line each, in this order: task and PR or lane; worktree, branch and tip, lane id, report or review output path (absolute, review files named `pr<n>.iter<k>[.<lens>].md`); inputs (review file or brief section, decision ids to grep, ADR or grammar section files) with "read only the cited ranges"; owned paths and lead grants; first step (rebase, known gate failure); commit trailer: the `Co-Authored-By` line the agent's session gives it, which names the model it runs on (none given: `Co-Authored-By: Claude <exact model name> <noreply@anthropic.com>`); the gates to end with; the return (max lines: tip, gate result, per-finding status, items for the lead). Never repeat AGENTS.md or the role file.
+One line each, in this order: task and PR or lane; worktree, branch and tip, lane id, report or review output path (absolute, review files named `pr<n>.iter<k>[.<lens>].md`); the guide of `.agents/guides/`; the base branch; a "Skills" line ("none" is valid, 3 at most, each with when to read it); inputs (review file or brief section, decision ids to grep, ADR or grammar section files) with "read only the cited ranges"; owned paths and lead grants; first step (rebase, known gate failure); commit trailer: the `Co-Authored-By` line the agent's session gives it, which names the model it runs on (none given: `Co-Authored-By: Claude <exact model name> <noreply@anthropic.com>`); the gates to end with; the return (max lines: tip, gate result, per-finding status, items for the lead). Never repeat AGENTS.md or a guide.
 
 Code map: the lead runs `codebase-map query` before its own `rg` searches and before writing a prompt; a lane prompt names one `codebase-map query` line in its first step; a `seampact-writer` prompt carries the map rows it needs, since the writer has no shell. Every path a prompt names was checked with `ls` or the map.
 
@@ -84,14 +86,14 @@ A docs prompt also states the audience (AI agents and mid-to-advanced developers
 ## Reviews
 
 - Every PR gets a fresh-agent review comment before merge; a merge whose last review is REQUEST_CHANGES is refused.
-- Single review: one `seampact-reviewer`, asked only for a wrong IR or generated code, a silent drop, a valid contract refused or an untested stable brick (A47). Full review (an IR change only): three lens reviewers (correctness, security, cto), each given only its lens's files from `git diff --stat`, writing `pr<n>.iter<k>.<lens>.md`, then one synthesis reviewer writing `pr<n>.iter<k>.md`; the lead checks that every lens file exists before starting the synthesis.
-- REQUEST_CHANGES: settle the open readings as decisions, post the comment, then a fix agent with the finding list; no re-review: the lead checks each fix by the test that failed before, then merges. APPROVE_WITH_NITS: mechanical applies the nits, the lead checks that diff and merges, no new round; an APPROVE_WITH_NITS whose majors fail closed may merge with those majors listed for the lane's next PR.
+- Single review: one fresh worker, asked only for a wrong IR or generated code, a silent drop, a valid contract refused or an untested stable brick (A47). Full review (an IR change only): three lens reviewers (correctness, security, cto), each given only its lens's files from `git diff --stat`, writing `pr<n>.iter<k>.<lens>.md`, then one synthesis reviewer writing `pr<n>.iter<k>.md`; the lead checks that every lens file exists before starting the synthesis.
+- REQUEST_CHANGES: settle the open readings as decisions, post the comment, then a fix agent with the finding list; no re-review: the lead checks each fix by the test that failed before, then merges. APPROVE_WITH_NITS: a worker applies the listed nits, the lead checks that diff and merges, no new round; an APPROVE_WITH_NITS whose majors fail closed may merge with those majors listed for the lane's next PR.
 
 ## Accepting a hand-back
 
 - Complete lane PR: end-of-PR gate green, tests as A47 states, one changeset sentence, maps current (`codebase-map refresh --check`), diff limited to owned files.
 - Author check keywords: no silent drop, `pipelineCopy`, stable bricks tested (A47), no copied helper, consistent rule ids, no `LD-<n>` or `.work/` in committed text.
-- End-of-PR gate: as `seampact-implementer.md` "Before hand-back" states it.
+- End-of-PR gate: "Before you hand back" of the `implement` guide, then the full gate, run by the lead after the fixes of the review.
 - Review: accepted only once its review file exists at the path the prompt gave.
 
 ## Merge loop

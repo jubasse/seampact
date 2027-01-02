@@ -308,6 +308,7 @@ pub const ROWS: &[Row] = &[
             ".codebase-map/",
             ".changeset/",
             ".claude/",
+            ".agents/",
             "skills/",
             "docs/",
             "*.md",
